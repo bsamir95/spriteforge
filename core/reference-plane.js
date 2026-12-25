@@ -121,13 +121,13 @@ function plan(c,o){
   metrics,outputSha256:digest(after.data),...(structure?{structure}:{})}
  const fp=createHash('sha256').update(JSON.stringify(['reference-plane-v1',a.id,layer.id,c.row.version,metadata,a.protectedRegions]))
   .update(raw.data).update(before.data).update(others.data).update(replacement.data).update(after.data).digest('hex')
- return {a,layer,replacement,before,after,changed,metadata,fingerprint:fp}
+ return {a,layer,replacement,before,after,changed,lostMask,metadata,fingerprint:fp}
 }
 register('reference_plane.preview',
- 'Review a user-declared upright flat rectangular visible face using three integer target edge anchors. Native nearest-neighbor inverse sampling preserves exact existing colors, upright height and 80–100% width, with bounded horizontal shear. Rejects transparent source, hidden/overlapping/protected artwork, clipping, total source color loss and unchanged results. The explicit source rectangle defines scope independently of any active selection, which stays unchanged. Reports discarded texels and mandatory spatial metadata review. Optional preserveColumns pins explicitly selected absolute native X columns to prevent structural detail loss; reports retained/dropped columns and actual retained pinned texels. No automatic feature detection. No hidden face or full object perspective inference.',
- shape,example,(c,o)=>{
+ 'Review a user-declared upright flat rectangular visible face using three integer target edge anchors. Native nearest-neighbor inverse sampling preserves exact existing colors, upright height and 80–100% width, with bounded horizontal shear. Rejects transparent source, hidden/overlapping/protected artwork, clipping, total source color loss and unchanged results. The explicit source rectangle defines scope independently of any active selection, which stays unchanged. Reports discarded texels and mandatory spatial metadata review. Optional preserveColumns pins explicitly selected absolute native X columns to prevent structural detail loss; reports retained/dropped columns and actual retained pinned texels. No automatic feature detection. No hidden face or full object perspective inference. Optional includeLostMask returns the exact binary discarded-source-pixel mask in original canvas coordinates.',
+ {...shape,includeLostMask:z.boolean().optional()},example,(c,o)=>{
  const r=plan(c,o);return {mimeType:'image/png',before:enc(r.before),after:enc(r.after),changedMask:enc(r.changed),
-  ...r.metadata,fingerprint:r.fingerprint,reviewedVersion:c.row.version}
+  ...(o.includeLostMask?{lostMask:enc(r.lostMask)}:{}),...r.metadata,fingerprint:r.fingerprint,reviewedVersion:c.row.version}
 },'read')
 register('reference_plane.apply',
  'Save exact reviewed visible planar projection as one editable duplicate in one Undo. Source, unrelated native pixels and existing asset metadata remain unchanged; spatial gameplay metadata needs manual review. Requires explicit planar declaration, approval, version and fingerprint.',

@@ -142,8 +142,27 @@ const referenceReadinessAdditions={
  'reference_segmentation.preview':['32a27ac025d98f572cb0a5c243f61291f89c9fccceb2bc83779b009aadfc006c','sharedColorPolicy'],
  'reference_segmentation.apply':['301255f0cc9f04c4994c45751e07644fd930e0a6552bf8f11206d4397b36c7cd','sharedColorPolicy'],
 }
+// Disconnected candidates are read-only until individually reviewed, with
+// hash-bound selection. Remove only this additive field before validating
+// the previous strict-color and frozen historical contracts.
+const disconnectedReviewAdditions={
+ 'reference_segmentation.preview':'508dd9381b12a63892db93e0679c9598f1dc9d473c2c2f44664f1889bed6b4b1',
+ 'reference_segmentation.apply':'39544d34ef7ff12afe75d603cfcaf9c5dc94dd8d2ffa75dc316e45d34ecb9445',
+}
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(x.name==='reference_plane.preview'){
+  assert.equal(hash(schema),'86ff34560280f4d15016f667bdb5c00b20162b728560d80eb7f3503d57786df0','reviewed lost-source diagnostic input')
+  assert.deepEqual(schema.properties.includeLostMask,{type:'boolean'})
+  assert.ok(!schema.required?.includes('includeLostMask'))
+  delete schema.properties.includeLostMask
+ }
+ if(Object.hasOwn(disconnectedReviewAdditions,x.name)){
+  assert.equal(hash(schema),disconnectedReviewAdditions[x.name],x.name+' reviewed disconnected region input')
+  assert.deepEqual(schema.properties.disconnectedReview,{type:'object',properties:{selectedIds:{maxItems:128,type:'array',items:{type:'string',pattern:'^[a-f0-9]{64}$'}}},additionalProperties:false})
+  assert.ok(!schema.required?.includes('disconnectedReview'))
+  delete schema.properties.disconnectedReview
+ }
  if(Object.hasOwn(referenceReadinessAdditions,x.name)){
   const [digest,field]=referenceReadinessAdditions[x.name]
   assert.equal(hash(schema),digest,x.name+' reviewed reference readiness opt-in')

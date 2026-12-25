@@ -5,8 +5,10 @@ import {bitmap,blit,bounds,check,png} from './raster.js'
 import {asset,id,int,label,register,tools,z,rgb} from './registry.js'
 
 const point=z.strictObject({x:int(0,255),y:int(0,255)})
+const candidateLimit=128
+const stamp=z.string().regex(/^[a-f0-9]{64}$/)
 const shape={...asset,layerId:id,parts:z.array(z.strictObject({name:label,seeds:z.array(point).min(1).max(6),allowedColors:z.array(rgb).min(1).max(32).optional()})).min(2).max(6),
- excluded:z.array(point).max(256).default([]),sharedColorPolicy:z.enum(['local','residual']).default('local'),includeContactSheet:z.boolean().default(false)}
+ excluded:z.array(point).max(256).default([]),sharedColorPolicy:z.enum(['local','residual']).default('local'),disconnectedReview:z.strictObject({selectedIds:z.array(stamp).max(candidateLimit).optional()}).optional(),includeContactSheet:z.boolean().default(false)}
 const example={assetId:'reference',layerId:'artwork',expectedVersion:1,parts:[{name:'Handle',seeds:[{x:4,y:7}]},{name:'Panel',seeds:[{x:12,y:7}]}]}
 const colors=['#f15b64','#30d4c4','#e9c34a','#727ffc','#d382f5','#7ad66e']
 const encode=im=>png(im).toString('base64')
@@ -21,6 +23,51 @@ function sheet(source,groups,rest){
   return {kind,name,x,y,width:w,height:h}
  })
  return {contactSheet:encode(image),layout:{columns,rows,gap,width:image.w,height:image.h,cells}}
+}
+// Strict swatches remove color ambiguity between declared labels, not between
+// known and unknown materials. Discover disconnected exact components for
+// explicit individual review; their colors alone never assign them.
+function reviewDisconnected({o,source,owner,allowedColors,version}){
+ if(o.disconnectedReview===undefined)return null
+ check(o.sharedColorPolicy==='residual','Disconnected review requires shared-color residual policy')
+ const {w,h,raw,sourceFingerprint}=source,n=w*h
+ const requested=o.disconnectedReview.selectedIds??[],selected=new Set(requested)
+ check(selected.size===requested.length,'Review each disconnected component once')
+ const swatchOwners=new Map()
+ for(let k=0;k<allowedColors.length;k++)for(const rgb of allowedColors[k]){
+  swatchOwners.set(rgb,swatchOwners.has(rgb)?-1:k)
+ }
+ const label=new Int8Array(n).fill(-1)
+ for(let i=0;i<n;i++)if(owner[i]===-1){
+  const k=swatchOwners.get(raw.data.readUInt32BE(i*4)>>>8)
+  if(k>=0)label[i]=k
+ }
+ const components=[]
+ for(let i=0;i<n;i++)if(label[i]>=0){
+  const k=label[i],queue=[i];label[i]=-1
+  let minX=i%w,maxX=minX,minY=Math.floor(i/w),maxY=minY
+  function add(j){if(label[j]===k){label[j]=-1;queue.push(j)}}
+  for(let head=0;head<queue.length;head++){
+   const j=queue[head],x=j%w,y=Math.floor(j/w)
+   minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)
+   if(x>0)add(j-1);if(x+1<w)add(j+1);if(y>0)add(j-w);if(y+1<h)add(j+w)
+  }
+  components.push({k,queue,anchor:i,bounds:{x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1}})
+ }
+ // A bounded, deterministic review packet. Unlisted components remain
+ // residual (even if a caller forges an otherwise valid-looking SHA).
+ components.sort((a,b)=>b.queue.length-a.queue.length||a.anchor-b.anchor)
+ const context=hash(JSON.stringify(['disconnected-region-v1',sourceFingerprint,version,o.parts,o.excluded,o.sharedColorPolicy]))
+ const candidates=[],known=new Set();let selectedPixels=0
+ for(const {k,queue,anchor,bounds} of components.slice(0,candidateLimit)){
+  const componentId=hash(JSON.stringify([context,k,queue]))
+  const accept=selected.has(componentId);known.add(componentId)
+  if(accept){for(const i of queue)owner[i]=k;selectedPixels+=queue.length}
+  candidates.push({id:componentId,partIndex:k,partName:o.parts[k].name,pixels:queue.length,bounds,
+   anchor:{x:anchor%w,y:Math.floor(anchor/w)},selected:accept})
+ }
+ check(requested.every(id=>known.has(id)),'Disconnected component review is stale or unknown; discover again','CONFLICT')
+ return {candidates,totalCandidates:components.length,omittedCandidates:Math.max(0,components.length-candidateLimit),selectedPixels}
 }
 function plan(c,o){
  check(o.expectedVersion!==undefined,'Review seeded segmentation at its current project version')
@@ -76,7 +123,9 @@ function plan(c,o){
   if(strictShared&&sharedColors.has(raw.data.readUInt32BE(at)>>>8)){counts.sharedColorPixels++;continue}
   eligible[i]=1
  }
- const owner=seededSegmentation({w,h,data:raw.data,eligible,seeds,allowedColors}),remainder={...raw,data:Buffer.from(raw.data)}
+ const owner=seededSegmentation({w,h,data:raw.data,eligible,seeds,allowedColors})
+ const disconnectedReview=reviewDisconnected({o,source,owner,allowedColors,version:c.row.version})
+ const remainder={...raw,data:Buffer.from(raw.data)}
  const overlay={...before,data:Buffer.from(before.data)}
  const groups=o.parts.map((p,k)=>({mask:bitmap(w,h),image:bitmap(w,h),meta:{...p,pixels:0},
   tint:Buffer.from(colors[k].slice(1),'hex')}))
@@ -99,17 +148,17 @@ function plan(c,o){
   parts:groups.map(g=>({name:g.meta.name,mask:encode(g.mask),sourceFingerprint}))}
  const inner=reason?null:tools.get('reference_component.multi_preview').run(c,args)
  const metadata={status:reason?'abstain':'ready',canApply:!reason,...(reason?{reason}:{}),...(weakParts.length?{weakParts}:{}),parts:groups.map(g=>g.meta),
-  counts,...(strictShared?{sharedColorPolicy:'residual',sharedColors:[...sharedColors].sort((a,b)=>a-b).map(n=>'#'+n.toString(16).padStart(6,'0'))}:{}),overlayColors:colors.slice(0,groups.length),sourceFingerprint,reviewedVersion:c.row.version}
+  counts,...(disconnectedReview?{disconnectedReview}:{}),...(strictShared?{sharedColorPolicy:'residual',sharedColors:[...sharedColors].sort((a,b)=>a-b).map(n=>'#'+n.toString(16).padStart(6,'0'))}:{}),overlayColors:colors.slice(0,groups.length),sourceFingerprint,reviewedVersion:c.row.version}
  const fingerprint=hash(JSON.stringify(['seeded-segmentation-v1',o.parts,o.excluded,metadata,groups.map(g=>hash(g.mask.data)),inner?.fingerprint]))
  return {metadata,fingerprint,args,inner,overlay,groups,remainder,source}
 }
-register('reference_segmentation.preview','Conservative local segmentation using explicitly named positive seeds and optional excluded pixels and exact per-part RGB swatches. Competing 4-neighbor appearance/spatial distance; shared flat colors, unreliable boundaries, protected/nonopaque/overlapping pixels and disconnected unseeded artwork remain residual. Optional sharedColorPolicy: residual requires reviewed swatches for every part, leaves all multiply-declared RGBs as unassigned and disallows shared-color seeds. No semantic recognition or writes.',shape,example,(c,o)=>{
+register('reference_segmentation.preview','Conservative local segmentation using explicitly named positive seeds and optional excluded pixels and exact per-part RGB swatches. Competing 4-neighbor appearance/spatial distance; shared flat colors, unreliable boundaries, protected/nonopaque/overlapping pixels and disconnected unseeded artwork remain residual. Optional sharedColorPolicy: residual requires reviewed swatches for every part, leaves all multiply-declared RGBs as unassigned and disallows shared-color seeds. Optional disconnectedReview discovers disconnected exclusive-swatch candidates for individual review; selectedIds accept only exact current candidate pixels. No auto-ownership, semantic recognition or writes.',shape,example,(c,o)=>{
  const p=plan(c,o)
  const contact=o.includeContactSheet?(p.inner?{contactSheet:p.inner.data,layout:p.inner.layout}:
  sheet(p.source,p.groups,c.store.render(p.source.a,0,undefined,new Map([[p.source.layer.id,p.remainder]])))):{}
  return {mimeType:'image/png',fileName:'reference-segmentation.png',data:encode(p.overlay),...contact,...p.metadata,fingerprint:p.fingerprint}
 },'read')
-register('reference_segmentation.apply','After explicit review, save the exact accepted seeded masks as separate editable layers on a duplicate, preserving original composite and residual. One Undo. Requires current version, matching fingerprint, the same reviewed shared-color policy and approved:true. No external provider.',{...shape,fingerprint:z.string().regex(/^[a-f0-9]{64}$/),approved:z.literal(true)},{...example,approved:true},(c,o)=>{
+register('reference_segmentation.apply','After explicit review, save the exact accepted seeded masks as separate editable layers on a duplicate, preserving original composite and residual. One Undo. Requires current version, matching fingerprint, the same reviewed shared-color policy, any selected disconnected candidate IDs and approved:true. No external provider.',{...shape,fingerprint:z.string().regex(/^[a-f0-9]{64}$/),approved:z.literal(true)},{...example,approved:true},(c,o)=>{
  const p=plan(c,o)
  check(p.metadata.canApply,'No safe seeded segmentation to apply')
  check(p.fingerprint===o.fingerprint,'Seeded segmentation changed; preview again','CONFLICT')

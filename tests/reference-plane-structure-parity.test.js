@@ -80,6 +80,33 @@ test('actual paired windows: exact old raster hash, pinned structure oracle, sam
   assert.equal(images.length,3);assert.deepEqual(new Set(images),new Set([p.before,p.after,p.changedMask]));for(const k of ['before','after','changedMask'])assert.equal(remote.structuredContent.result[k],undefined)
   assert.deepEqual({...remote.structuredContent.result,before:p.before,after:p.after,changedMask:p.changedMask},p)
   for(const img of images)assert.ok(!remote.content.filter(c=>c.type==='text').map(c=>c.text).join('').includes(img.slice(0,160)))
+  // The old contact sheet showed only changed output pixels. This optional
+  // native source-coordinate mask identifies exactly which sampled texels
+  // compression removed (including the central one-pixel wooden mullion).
+  assert.equal(base.lostMask,undefined);assert.equal(p.lostMask,undefined)
+  const verifyLost=(result,expected,sourceResult)=>{
+    const {lostMask,...original}=result;assert.ok(lostMask);assert.deepEqual(original,sourceResult)
+    const mask=read(lostMask);assert.equal(mask.w,im.w);assert.equal(mask.h,im.h)
+    let n=0;const cols=new Set()
+    for(let y=0;y<im.h;y++)for(let x=0;x<im.w;x++){
+      const i=y*im.w+x,lost=x>=rect.x&&x<rect.x+rect.width&&y>=rect.y&&y<rect.y+rect.height&&!expected.sampled.has(i)
+      assert.equal(mask.data[i*4+3],lost?255:0);if(lost){n++;cols.add(x)}
+    }
+    assert.equal(n,result.metrics.droppedSourceTexels);return [...cols]
+  }
+  const legacyLost=H.call(PRE,{...legacy,includeLostMask:true}).result
+  assert.deepEqual(verifyLost(legacyLost,oracle(im,rect,target),base),[32])
+  const lostArgs={...args,includeLostMask:true},lost=H.call(PRE,lostArgs).result
+  assert.deepEqual(verifyLost(lost,expected,p),[33]);assert.equal(lost.fingerprint,p.fingerprint)
+  assert.deepEqual(H.call(PRE,{...args,includeLostMask:false}).result,p)
+  assert.deepEqual((await sdk.call(PRE,lostArgs)).result,lost)
+  const lossCli=spawnSync(process.execPath,['cli.js',PRE,JSON.stringify(lostArgs)],{env,encoding:'utf8',maxBuffer:8_000_000});assert.equal(lossCli.status,0,lossCli.stderr||lossCli.stdout);assert.deepEqual(JSON.parse(lossCli.stdout).result,lost)
+  const lossHttp=await fetch(server.url+'/api/call',{method:'POST',headers:{'content-type':'application/json',connection:'close'},body:JSON.stringify({tool:PRE,args:lostArgs})});assert.equal(lossHttp.status,200);assert.deepEqual((await lossHttp.json()).result,lost)
+  const lossRemote=await invoke(PRE,{...rest,includeLostMask:true},v),lossImages=lossRemote.content.filter(c=>c.type==='image').map(c=>c.data)
+  assert.equal(lossRemote.structuredContent.ok,true,JSON.stringify(lossRemote.structuredContent.error));assert.equal(lossImages.length,4);assert.equal(lossImages[3],lost.lostMask)
+  assert.equal(lossRemote.structuredContent.result.lostMask,undefined);assert.deepEqual({...lossRemote.structuredContent.result,before:lost.before,after:lost.after,changedMask:lost.changedMask,lostMask:lost.lostMask},lost)
+  const noLoss=H.call(PRE,{...legacy,target:[[24,65],[42,62],[24,88]],includeLostMask:true}).result
+  assert.equal(noLoss.metrics.droppedSourceTexels,0);assert.ok(read(noLoss.lostMask).data.every(v=>v===0))
   assert.deepEqual(H.snap(),old);assert.equal(H.ver(),v)
   H.refuse(APPLY,{...args,approved:false,fingerprint:p.fingerprint});H.refuse(APPLY,{...args,preserveColumns:[24,32,41],approved:true,fingerprint:p.fingerprint});H.refuse(APPLY,{...legacy,approved:true,fingerprint:p.fingerprint})
   H.call('asset.update',{assetId,patch:{description:'changed reviewed state'}});H.refuse(APPLY,{...args,expectedVersion:H.ver(),approved:true,fingerprint:p.fingerprint})
