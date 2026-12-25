@@ -5,6 +5,25 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {spawnSync} from 'node:child_process'
 const run=(args)=>{const r=spawnSync(process.execPath,args,{encoding:'utf8',timeout:60000,maxBuffer:1024*1024});assert.equal(r.status,0,r.stderr||String(r.error));return r}
+import {isDirectInvocation} from '../scripts/quality-learning/guided-reward-sweep.js'
+import {fileURLToPath} from 'node:url'
+test('direct script entry uses the complete file URL on both Windows and POSIX',()=>{
+ const winUrl='file:///C:/Repo%20%231/scripts/quality-learning/guided-reward-sweep.js'
+ const winPath=fileURLToPath(winUrl,{windows:true})
+ assert.equal(winPath.endsWith('/guided-reward-sweep.js'),false)
+ assert.equal(isDirectInvocation(winUrl,winPath,true),true)
+ assert.equal(isDirectInvocation(winUrl,fileURLToPath('file:///C:/Other/guided-reward-sweep.js',{windows:true}),true),false)
+ assert.equal(isDirectInvocation(winUrl,undefined,true),false)
+ const posixUrl='file:///tmp/Repo%20%231/scripts/quality-learning/guided-reward-sweep.js'
+ assert.equal(isDirectInvocation(posixUrl,fileURLToPath(posixUrl,{windows:false}),false),true)
+ assert.equal(isDirectInvocation(posixUrl,fileURLToPath('file:///tmp/Other/guided-reward-sweep.js',{windows:false}),false),false)
+ assert.equal(isDirectInvocation(posixUrl,undefined,false),false)
+})
+test('quality learning modules can be imported without a script entry argument',()=>{
+ const result=run(['--input-type=module','-e',"await import('./scripts/quality-learning/guided-reward-sweep.js');await import('./scripts/quality-learning/merge-manifests.js');await import('./scripts/quality-learning/reference-index.js');"])
+ assert.equal(result.stdout,'')
+})
+
 const src='sample/quality-learning-pro/guided'
 const read=p=>JSON.parse(readFileSync(p))
 test('reward recipe is validation-selected, low scores excluded, exposed V3 test rasters never read',()=>{

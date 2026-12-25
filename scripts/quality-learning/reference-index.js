@@ -72,7 +72,7 @@ export function lookup(index,{category,query='',limit=5}={}){
  }).sort((a,b)=>b.rewardUnits-a.rewardUnits||a.id.localeCompare(b.id)).slice(0,limit)
  return {researchOnly:true,category:category??null,query,records:chosen,...(!chosen.length?{reason:'No reviewed high-quality references in this category. Do not substitute unreviewed or rejected candidates.'}:{}),guidedRecipe:index.guidedRecipe}
 }
-if(import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
   const [command,...args]=process.argv.slice(2)
   if(command==='build'){
     const [manifest,ledger,out,recipe,materialManifestPath]=args;assert.ok(manifest&&ledger&&out)

@@ -330,6 +330,7 @@ Bərpa yoxlandı, ayrıca work/native-asset-quality-pro branch açıldı. Beş m
 
 - Yekun regression: 853 test/852 pass/0 fail/1 optional skip; ayrı tileset route 4/4; 15 yeni test hamısı keçdi.
 
+
 ### 2026-12-25 — Critic Refinement Pro
 Baza GitHub fc8409d, yeni work/critic-refinement-pro. docs/CRITIC-REFINEMENT-PRO.az.md. Phase1 11/11 focus, real native two controlled pixel faults recovered exact Python→JS→SDK, natural tree/rock abstain, no art reward or production changes. Phase2 scene grammar next.
 
@@ -340,3 +341,10 @@ Baza GitHub fc8409d, yeni work/critic-refinement-pro. docs/CRITIC-REFINEMENT-PRO
 ### 2026-12-25 — Python Structural Quality Pro
 
 `work/python-structural-quality-pro`, parent `a8e9d1b`. Mənbə-only, Python könüllüdür. Mövcud plugin 7/7; yeni rigid layer diaqnostikası V5 worker-motion native arxivində 4 istiqamət × 26 kadr × 5 qat, 520/520 eyni, injected 1 RGB dəyişməsi/58 itmiş piksel/1px sürüşmə və məcburi gizli qat aşkarlanıb; 3/3 test. Ayrı kontur pilotunda old oak-da 2 reviewer-marked alpha pikseli düzəldi, rock abstain, 3/3 test, source və qorunan metadata saxlanır. Bədii bal/mükafat və runtime model deploy yoxdur. Tam reqressiya 886 total / 885 pass / 0 fail / 1 optional skip; tileset route 4/4; sənəd əlavəsindən əvvəl npm pack 5 466 003 bayt / 8 896 856 unpacked / 454 fayl. Bax `docs/PYTHON-STRUCTURAL-QUALITY-PRO.az.md`, `docs/PYTHON-STRUCTURAL-CONTOUR-PILOT.az.md`. Növbəti iş 12 tapşırıq planı: prioritet 1→2→3→4→6, əvvəl 10–20 asset Style DNA QA, sonra 100 stress, mövcud profil əsasında. Commit hash yekun checkpoint-də qeyd ediləcək; push/main/release yoxdur.
+
+### 2026-12-25 — Köhnə branch-ların inteqrasiya yoxlaması
+
+Baza fc8409d, main 78cd075. Əvvəlki yeddi branch xətti tarixçədədir. GitHub Windows CI #93: iki guided-reward testində ENOENT; MSI-də eyni 0/2 nəticə təkrarlandı. CLI giriş yoxlaması platformadan asılı slash əvəzinə tam fayl URL-i ilə müqayisə olunur; arqumentsiz import qorundu. Düzəlişdən sonra faktiki Windows-da 8/8 əlaqəli test keçdi. Engine CI vaxt həddi 12-dən 30 dəqiqəyə artırıldı, heç bir test söndürülmədi. Main yalnız tam GitHub yoxlamaları uğurlu olduqda fast-forward ediləcək; yeni tədqiqat branch-ları ayrıca saxlanılır.
+
+
+GitHub CI #98: Linux, Windows, macOS və browser 4/4 uğurlu. 13:12 Bakı vaxtı origin/main fast-forward 09a6210; əvvəlki yeddi branch qorunur. Yeni Style DNA tədqiqat branch-i bu yoxlanmış main-i və 0a05b81 checkpoint-i birləşdirir; push/release yoxdur.
