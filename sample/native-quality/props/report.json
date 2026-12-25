@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "sourceProjectSha256": "6084db2822753a81910c0da1bac10afa4cf2853dda644ea1931aaef77db738a7",
+  "sourcePreserved": true,
+  "artisticReview": "pending independent review",
+  "props": [
+    {
+      "name": "Harvest stall · weathered canvas and joinery",
+      "sourceId": "6465a6a2-1ae",
+      "slug": "stall",
+      "beforeSha256": "a2d34f4a49e31045bb784aaa8f3ba01cfa63eca1d0cfe6ce638a79daa0992241",
+      "afterSha256": "f6a8965637c0d31e2dfea3368ab7a75ed1f706a9b2e3147acbb094ef1e04c799",
+      "width": 88,
+      "height": 80,
+      "pivot": [
+        0.4431818181818182,
+        0.875
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "collision": {
+        "x": 12,
+        "y": 56,
+        "width": 61,
+        "height": 15
+      },
+      "layers": [
+        "Ground shadow",
+        "Open timber posts and shelf",
+        "Wooden counter and side panel",
+        "Timber · fitted plank depth and grain",
+        "Produce trays and fruit",
+        "Ceramic jars and utensils",
+        "Striped cloth canopy",
+        "Canvas · tension folds and stitched hem",
+        "Hanging price sign and market sack"
+      ],
+      "changedPixels": 238,
+      "alphaExact": true,
+      "originalLayersExact": true,
+      "archiveRestoreExact": true,
+      "visibilityRevertsSource": true,
+      "undoExact": true,
+      "portableExact": true,
+      "overlays": [
+        {
+          "name": "Canvas · tension folds and stitched hem",
+          "target": "Striped cloth canopy",
+          "changedPixels": 154
+        },
+        {
+          "name": "Timber · fitted plank depth and grain",
+          "target": "Wooden counter and side panel",
+          "changedPixels": 101
+        }
+      ]
+    },
+    {
+      "name": "Brookside well · hand-set stone and water depth",
+      "sourceId": "d90ae8e5-e98",
+      "slug": "well",
+      "beforeSha256": "175b430836e5967de5437c57b4da81f9a247e9c3ad69d9d84517a9e938102172",
+      "afterSha256": "7fb50b1681dd8c8ebae0588c706e9b7053b833487375f6e5d38d377079488ced",
+      "width": 52,
+      "height": 56,
+      "pivot": [
+        0.5,
+        0.8928571428571429
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "collision": {
+        "x": 9,
+        "y": 32,
+        "width": 34,
+        "height": 17
+      },
+      "layers": [
+        "Ground shadow",
+        "Curved stone foundation",
+        "Masonry · irregular curved courses",
+        "Recessed circular rim and water",
+        "Water · recessed cool reflection",
+        "Timber posts and crank",
+        "Shingled canopy",
+        "Rope and bucket",
+        "Moss and wear"
+      ],
+      "changedPixels": 114,
+      "alphaExact": true,
+      "originalLayersExact": true,
+      "archiveRestoreExact": true,
+      "visibilityRevertsSource": true,
+      "undoExact": true,
+      "portableExact": true,
+      "overlays": [
+        {
+          "name": "Masonry · irregular curved courses",
+          "target": "Curved stone foundation",
+          "changedPixels": 100
+        },
+        {
+          "name": "Water · recessed cool reflection",
+          "target": "Recessed circular rim and water",
+          "changedPixels": 44
+        }
+      ]
+    }
+  ]
+}
