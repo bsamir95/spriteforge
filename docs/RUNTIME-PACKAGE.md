@@ -2,7 +2,7 @@
 
 SpriteForge's locally built npm tarball is an application runtime, not an archive of development or pilot evidence. No tracked Git sample, artwork or proof is removed. The full Git checkout retains those artifacts; the existing release:source command creates its separately scoped source preview with a checked inventory. The npm tarball is not a registry publication or a standalone desktop executable.
 
-The runtime packages the core/ and public/ trees, entry points (server.js, cli.js, mcp.js, sdk.js, sdk.d.ts), text documentation/licenses and the two original raster inputs sample/cottage.png and sample/woodland.png plus PROMPTS.md. core/content.js needs those two PNGs to initialize the Woodland Tales project. Do not remove them. Generated pilot directories, screenshots, editable fixture archives and engine-test ZIPs are not runtime dependencies.
+The runtime packages the core/ and public/ trees, entry points (server.js, cli.js, mcp.js, sdk.js, sdk.d.ts), text documentation/licenses, the curated native README screenshots and the two original raster inputs sample/cottage.png and sample/woodland.png plus PROMPTS.md. core/content.js needs those two PNGs to initialize the Woodland Tales project. Do not remove them. Generated pilot directories, research screenshots, editable fixture archives and engine-test ZIPs are not runtime dependencies. The small docs/images/native PNG/GIF gallery is explicitly packaged so both README image links work in a clean installation; the package checker verifies every relative image link.
 
 At the release-integrity baseline (78cd075), npm pack --dry-run --json reported:
 

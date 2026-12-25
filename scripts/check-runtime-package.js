@@ -26,6 +26,17 @@ const npmRun=(args,options={})=>npm?run(process.execPath,[npm,...args],options):
 try{
  const meta=JSON.parse(npmRun(['pack','--json','--pack-destination',root]))[0]
  const names=meta.files.map(f=>f.path)
+ // Curated README visuals are part of the user-facing runtime docs.
+ // Source-only research and bulky proof archives remain excluded.
+ for(const readme of ['README.md','docs/README.az.md']){
+  const markdown=await readFile(readme,'utf8')
+  const images=[...markdown.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map(m=>m[1]).filter(p=>!p.includes('://'))
+  assert.ok(images.length>0,readme+' must contain actual screenshots')
+  for(const relative of images){
+   const path=readme.startsWith('docs/')?'docs/'+relative:relative
+   assert.ok(names.includes(path),'Missing packaged README image: '+path)
+  }
+ }
  assert.deepEqual(names.filter(x=>x.startsWith('sample/')).sort(),sampleFiles)
  assert.ok(meta.size<=limit.compressed&&meta.unpackedSize<=limit.unpacked,
    'Runtime package budget exceeded: '+meta.size+' compressed, '+meta.unpackedSize+' unpacked bytes')

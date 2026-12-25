@@ -93,3 +93,7 @@ node cli.js make oak,pine,tower --style cartoon --out woodland.zip
 
 
 **İstəyə bağlı Python Analysis:** əsas Node.js mühərriki Python tələb etmir; [ayrıca lokal OpenCV modulunu qoşmaq](PYTHON-ANALYSIS.az.md) mümkün olur. Kontur, komponent, palitra və kadr fərqlərini mənbəni dəyişdirmədən ölçür.
+
+### 0.6 namizədinə hazırlıq
+
+Ortaq rənglərdə təhlükəsiz abstention, adlandırılmış material maskaları ilə relyef və alternativ piksel şəbəkələrinin təsdiqli bərpası. [Faktiki nəticələr, qalan məhdudiyyətlər və qəbul yoxlaması](REFERENCE-06-GUIDED-READINESS.az.md). Paket hələ 0.5.0; avtomatik semantik tanıma və premium nəticə iddiası yoxdur.
