@@ -77,7 +77,7 @@ register('scene.prop_brush.preview',
       rasterBounds.set(m.assetId,bounds(p.raster))
     }
     check(o.points.every(([x,y])=>x<width&&y<height),'Brush points must lie within the scene')
-    const blocked=new Set(scene.blocked.map(pairKey)),spawn=pairKey(scene.spawn)
+    const blocked=new Set(initial.effectiveBlocked.map(pairKey)),spawn=pairKey(scene.spawn)
     const permitted=o.allowedCells?new Set(o.allowedCells.map(pairKey)):null
     if(permitted)check(permitted.size===o.allowedCells.length&&o.allowedCells.every(([x,y])=>y<map.grid.length&&x<map.grid[0].length),'Allowed cells must be unique and inside scene')
     const terrain=o.allowedTerrain?new Set(o.allowedTerrain):null
@@ -141,7 +141,7 @@ register('scene.prop_brush.preview',
       added.push({index:draft.props.length,...chosen.p});draft.props.push(chosen.p);existingBoxes.push(...chosen.colliders)
     }
     const final=prepareSceneStage(ctx,{scene:draft})
-    return {scene:final.scene,width,height,tileSize:32,requested:o.requestedCount,placed:added.length,unplaced:o.requestedCount-added.length,
+    return {scene:final.scene,width,height,tileSize:32,...(final.scene.terrainCollision?{effectiveBlocked:final.effectiveBlocked}:{}),requested:o.requestedCount,placed:added.length,unplaced:o.requestedCount-added.length,
       capacityLimited:Math.max(0,o.requestedCount-target),attempts,attemptLimit:Math.min(area,budget),eligibleCount,
       rejected,memberRejected,added,usage:o.members.map(m=>({assetId:m.assetId,count:counts.get(m.assetId)})),
       mimeType:'image/png',fileName:'scene-prop-brush.png',data:png(final.preview).toString('base64')}

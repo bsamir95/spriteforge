@@ -1,6 +1,7 @@
 import { t, errorText } from './i18n.js'
 import { scenePlayerClips, scenePlayerViews } from './scene-player-clips.js'
 import { scenePropAnimationClips, scenePropAnimationPlan } from './scene-prop-animation.js'
+import { sceneEffectiveBlocked } from './scene-terrain-collision.js'
 
 // A selector is only a metadata eligibility check. Actual tool/hand/cell
 // contacts still require the authoritative server preview before save/export.
@@ -67,6 +68,11 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<div class="split"><label class="control">' + label('Scene map') + '<select name="stageMap" aria-label="' + label('Scene map') +
     '">' + choices(maps) + '</select></label><label class="control">' + label('Scene name') +
     '<input name="stageName" required maxlength="96" value="New scene"></label></div>' +
+    '<details id="stage-terrain-collision"><summary>'+label('Terrain collision')+'</summary>'+
+    '<p class="muted">'+label('Choose the blocked map grid class only after reviewing its material. This is whole-cell collision, not a pixel or water detector. Manual blocked cells and explicit passable bridges stay separate.')+'</p>'+
+    '<label class="control">'+label('Blocked terrain class')+'<select name="stageTerrainClass" aria-label="'+label('Blocked terrain class')+'">'+
+    '<option value="">'+label('Manual cells only')+'</option><option value="0">0</option><option value="1">1</option></select></label>'+
+    '<p class="muted" id="stage-terrain-info" role="status"></p></details>'+
     '<details id="stage-path-overlay"><summary>' + label('Continuous path overlay') + '</summary>' +
     '<p class="muted">' + label('Use a saved path raster at the exact map size. It is placed above terrain and below props and players. It does not change the tilemap or collision.') + '</p>' +
     '<div class="split"><label class="control">' + label('Saved path raster') +
@@ -76,7 +82,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<p id="stage-path-info" class="muted" role="status"></p>' +
     '<img id="stage-path-mini" hidden alt="' + label('Scene preview') + '"></details>' +
     '<div class="split"><label class="control">' + label('Scene tool') + '<select name="stageMode" aria-label="' + label('Scene tool') + '">' +
-    [['spawn','Set player spawn'],['place','Place prop'],['animate','Place animated decor'],['move','Move selected prop'],['remove','Remove prop'],['blocked','Toggle blocked cell'],['brush','Prop brush stroke']]
+    [['spawn','Set player spawn'],['place','Place prop'],['animate','Place animated decor'],['move','Move selected prop'],['remove','Remove prop'],['blocked','Toggle blocked cell'],['passable','Toggle passable terrain cell'],['brush','Prop brush stroke']]
       .map(([k, v]) => '<option value="' + k + '">' + label(v) + '</option>').join('') + '</select></label>' +
     '<label class="control">' + label('Library prop') + '<select name="stageProp" aria-label="' + label('Library prop') +
     '">' + choices(props) + '</select></label></div>' +
@@ -379,6 +385,16 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     f.stageWalkSpeed.disabled=f.stageWalkProjectionY.disabled=f.stageAuthoredAnchor.disabled=busy||!scene?.player
     $('#stage-speed-control').hidden=!scene?.player
     syncPathOverlay()
+    f.stageTerrainClass.value=scene?.terrainCollision?.blockedClass??''
+    const collisionMap=maps.find(a=>a.id===scene?.mapId)
+    const collisionAtlas=(s.p?.assets??project.assets).find(a=>a.id===collisionMap?.atlasId)?.tileset
+    f.stageTerrainClass.disabled=busy||!scene||!collisionAtlas?.renderProfile
+    const className=value=>value?t(value[0].toUpperCase()+value.slice(1)):'?'
+    f.stageMode.querySelector('[value=blocked]').textContent=t(scene?.terrainCollision?'Toggle manual blocked cell':'Toggle blocked cell')
+    $('#stage-terrain-info').textContent=scene?.terrainCollision
+      ? t('Class 0: {background}; class 1: {foreground}. Passable overrides: {count}. Confirm the actual map artwork.',{background:className(collisionAtlas?.background),foreground:className(collisionAtlas?.foreground),count:scene.terrainCollision.passable.length})
+      : t(collisionAtlas?.renderProfile?'Manual cells only':'Terrain collision requires a verified Tileset Creator map')
+    f.stageMode.querySelector('[value=passable]').disabled=busy||!scene?.terrainCollision
     const library = s.p?.assets ?? project.assets
     const hasAnimated=scene?.props.some(p=>p.animation)??false
     const specialActions=!!(scene?.player?.carry||scene?.player?.field)
@@ -548,7 +564,9 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     const height = map.grid.length
     board.style.setProperty('--stage-cols', cols)
     board.style.setProperty('--stage-rows', height)
-    const blocked = new Set(scene.blocked.map(([x,y]) => coord(x,y)))
+    const blocked = new Set(sceneEffectiveBlocked(scene,map.grid).map(([x,y]) => coord(x,y)))
+    const passable=new Set((scene.terrainCollision?.passable??[]).map(([x,y])=>coord(x,y)))
+    const manual=new Set(scene.blocked.map(([x,y])=>coord(x,y)))
     const selectedIndex = f.placedProp.value
     const propsAt = new Map()
     scene.props.forEach((p, i) => {
@@ -567,15 +585,16 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       const hit = blocked.has(key)
       if (spawn) c.dataset.spawn = ''
       if (hit) c.dataset.blocked = ''
+      if (passable.has(key)) c.dataset.passable = ''
       if (list.some(({ i }) => String(i) === selectedIndex)) c.dataset.selected = ''
       const fieldCell=scene.player?.field?.cells.some(([a,b])=>a===x&&b===y)
       if(fieldCell)c.style.boxShadow='inset 0 0 0 2px #e6c873'
-      const suffix = [...(fieldCell?[t('Field plot')]:[]), ...(spawn ? [t('Player spawn')] : []), ...(hit ? [t('Blocked cell')] : []),
+      const suffix = [...(fieldCell?[t('Field plot')]:[]), ...(spawn ? [t('Player spawn')] : []), ...(hit ? [t(scene.terrainCollision?(manual.has(key)?'Manual blocked cell':'Terrain blocked cell'):'Blocked cell')] : []), ...(passable.has(key)?[t('Passable terrain override')]:[]),
         ...list.map(({ p }) => assetName(p.assetId))].join(', ')
       const name = t('Column {column}, row {row}', { column: x + 1, row: y + 1 })
       c.setAttribute('aria-label', suffix ? name + ' · ' + suffix : name)
       c.title = c.getAttribute('aria-label')
-      c.textContent = spawn ? '●' : hit ? '×' : fieldCell ? '◇' : list.length ? '·' : ''
+      c.textContent = spawn ? '●' : hit ? '×' : passable.has(key)?'○':fieldCell ? '◇' : list.length ? '·' : ''
       cells.append(c)
     }
     for (const p of scene.props) for(const box of p.collisionFootprints??(p.collision?[{...p.collision,dx:0,dy:0}]:[])) {
@@ -782,8 +801,16 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     if (mode === 'spawn') scene.spawn = [x, y]
     else if (mode === 'blocked') {
       const index = scene.blocked.findIndex(([a,b]) => a === x && b === y)
-      if (index < 0) scene.blocked.push([x,y])
-      else scene.blocked.splice(index,1)
+      if (index < 0) {
+        scene.blocked.push([x,y])
+        if(scene.terrainCollision)scene.terrainCollision.passable=scene.terrainCollision.passable.filter(([a,b])=>a!==x||b!==y)
+      } else scene.blocked.splice(index,1)
+    } else if(mode==='passable'&&scene.terrainCollision) {
+      const cells=scene.terrainCollision.passable,index=cells.findIndex(([a,b])=>a===x&&b===y)
+      if(index<0){
+        cells.push([x,y])
+        scene.blocked=scene.blocked.filter(([a,b])=>a!==x||b!==y)
+      }else cells.splice(index,1)
     } else if (mode === 'place' && f.stageProp.value) {
       if (scene.props.length >= 32) return error(Error(t('A scene can contain up to 32 props.')))
       const a=props.find(a=>a.id===f.stageProp.value)
@@ -838,6 +865,11 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     if(event.target===f.stageMode||event.target===f.stageProp||event.target===f.stageCollision||event.target===f.stageAnimatedProp||event.target===f.stageAnimatedClip){controls()}
     if(event.target===f.brushLibraryAsset||event.target===f.brushPreset)controls()
     if (event.target === f.stageMap) chooseMap(f.stageMap.value)
+    if(event.target===f.stageTerrainClass&&scene){
+      if(f.stageTerrainClass.value)scene.terrainCollision={blockedClass:f.stageTerrainClass.value,passable:scene.terrainCollision?.passable??[]}
+      else delete scene.terrainCollision
+      schedule()
+    }
     if(event.target===f.stagePathAsset&&scene)changePathAsset(f.stagePathAsset.value)
     if(event.target===f.stagePathLayer&&scene?.pathOverlay){
       const asset=pathSources().find(a=>a.id===scene.pathOverlay.assetId)
@@ -1151,6 +1183,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
         if (!current()) return
         scene = result.scene
         if(scene.pathOverlay)$('#stage-path-overlay').open=true
+        if(scene.terrainCollision)$('#stage-terrain-collision').open=true
         brushPoints=[]
         editingId = savedScene.id
         f.stageName.value = savedScene.name
@@ -1236,7 +1269,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     if (!current()) return clearInterval(freshness)
     if (polling || busy || !scene || document.hidden || !load || mustReopen) return
     const source = s.p.assets.find(a=>a.id===scene.mapId)
-    if (!scene.pathOverlay && !s.p.assets.some(a=>a.id===source?.atlasId && a.tileset?.rendererRevision===4)) return
+    if (!scene.terrainCollision&&!scene.pathOverlay && !s.p.assets.some(a=>a.id===source?.atlasId && a.tileset?.rendererRevision===4)) return
     polling = true
     try {
       const versionBefore = s.version

@@ -1649,6 +1649,7 @@ body.focus {
 #stage-board button { position: relative; min-width: 0; min-height: 0; padding: 0; color: white; line-height: 1; border: 1px solid #fff3; border-radius: 0; text-shadow: 1px 1px 2px black; }
 #stage-board button:hover, #stage-board button:focus-visible { background: #ffd90055; border-color: #fff; }
 #stage-board button[data-blocked] { background: #ff223366; }
+#stage-board button[data-passable] { background: #42bb8066; }
 #stage-board button[data-selected], #stage-board button[data-spawn] { border-color: #ffe83b; }
 
 .stage-footprint-outline { position: absolute; z-index: 1; pointer-events: none; box-sizing: border-box; background: #ff9e2244; border: 1px solid #ffcf77; }

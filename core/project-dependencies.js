@@ -4,6 +4,7 @@
 // deletion or rewrite of source data.
 import {check} from './raster.js'
 import {scenePropAnimationPlan,scenePropAnimationMaxPixels} from '../public/scene-prop-animation.js'
+import {sceneEffectiveBlocked} from '../public/scene-terrain-collision.js'
 
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)
 const own=(v,k)=>object(v)&&Object.hasOwn(v,k)
@@ -87,8 +88,17 @@ export function assetDependencies(p,a,key=a?.id){
         if(!inside(s.spawn))issue('scene.spawn',s.mapId,'INVALID','Saved scene player start is outside the map')
         if(!Array.isArray(s.blocked)||!s.blocked.every(inside)||new Set(s.blocked.map(c=>c.join(','))).size!==s.blocked.length)
           issue('scene.blocked',s.mapId,'INVALID','Saved scene blocked cells must be distinct and inside the map')
-        else if(inside(s.spawn)&&s.blocked.some(c=>c[0]===s.spawn[0]&&c[1]===s.spawn[1]))
-          issue('scene.spawn',s.mapId,'BLOCKED','Saved scene player start is blocked')
+        else {
+          try {
+            const effective=sceneEffectiveBlocked(s,map.grid)
+            if(inside(s.spawn)&&effective.some(c=>c[0]===s.spawn[0]&&c[1]===s.spawn[1]))
+              issue('scene.spawn',s.mapId,'BLOCKED','Saved scene player start is blocked')
+          } catch(error) {issue('scene.terrain-collision',s.mapId,'INVALID',error.message)}
+          if(s.terrainCollision!==undefined){
+            const atlas=own(p.assets,map.atlasId)?p.assets[map.atlasId]:undefined
+            if(!atlas?.tileset?.renderProfile)issue('scene.terrain-collision',s.mapId,'UNSUPPORTED','Terrain collision requires a verified Tileset Creator map')
+          }
+        }
         if(Array.isArray(s.props))for(const [index,prop] of s.props.entries()){
           const entry=own(p.assets,prop?.assetId)?p.assets[prop.assetId]:undefined
           if(!Number.isInteger(prop?.x)||!Number.isInteger(prop?.y)||prop.x<0||prop.x>=map.width||prop.y<=0||prop.y>map.height)

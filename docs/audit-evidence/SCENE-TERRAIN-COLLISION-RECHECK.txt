@@ -1,0 +1,15 @@
+✔ explicit grid collision, manual and bridge overrides update atomically, survive history and portable archives; legacy unchanged (3919.020861ms)
+✔ class choice is explicit; reject inconsistent or out-of-bounds overrides, blocked spawn, and brush respects effective mask (875.473114ms)
+✔ SDK, CLI, editor REST and compact lean MCP return same effective block mask; reject spawn repaint on each entry point (4907.334325ms)
+✔ e9f24c2 baseline plus reviewed optional fields: every prior registered ID, schema, annotation, effect and full/compact startup retained (8660.956235ms)
+✔ legacy exact, filter, keyword, pagination and no-match responses stay unchanged (926.842017ms)
+✔ curated workflow intent returns actual exact tools, filters and pages without unrelated fallback (517.389889ms)
+✔ agent intent discovery parity: actual SDK, CLI, REST, compact lean MCP; read-only project state (5638.325471ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16802.970364

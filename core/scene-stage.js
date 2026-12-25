@@ -18,6 +18,7 @@ import {sceneFieldSchema,prepareNativeField} from './scene-field.js'
 import {drawInitialCultivation} from './scene-cultivation.js'
 import {scenePropAnimationPlan,scenePropAnimationMaxPixels} from '../public/scene-prop-animation.js'
 import {bindLinkedSceneRenderer} from './scene-linked-refresh.js'
+import {sceneEffectiveBlocked} from '../public/scene-terrain-collision.js'
 
 const tileSize = 32
 const stageSize = 32
@@ -36,6 +37,7 @@ export const sceneSchema = z.strictObject({
   player: z.strictObject({ assetId: id, walkSpeed: z.number().min(1).max(512).optional(), runSpeed: z.number().min(1).max(512).optional(), walkProjectionY: z.number().min(0.25).max(1).optional(), directionMode:z.literal('eight').optional(), anchorMode:z.literal('authored').optional(), carry:sceneCarrySchema.optional(), field:sceneFieldSchema.optional() }).optional(),
   props: z.array(z.strictObject({ assetId: id, x: point, y: point, style: styleId.optional(), collision: collisionSpec.optional(), collisionFootprints:z.array(footprintSpec).min(1).max(maxBuildingFootprints).optional(), anchor: z.tuple([int(0,256),int(0,256)]).optional(), animation:propAnimationSpec.optional() })).max(32),
   blocked: z.array(cell).max(stageSize ** 2),
+  terrainCollision: z.strictObject({blockedClass:z.enum(['0','1']),passable:z.array(cell).max(stageSize ** 2)}).optional(),
 })
 const fields = { scene: sceneSchema.optional(), assetId: id.optional() }
 
@@ -203,10 +205,14 @@ export function prepareSceneStage(ctx, o) {
   const inGrid = ([x,y]) => x<columns && y<rows
   check(inGrid(scene.spawn), 'Player start is outside the map')
   check(scene.blocked.every(inGrid), 'Blocked cell is outside the map')
-  const blocked = new Set(scene.blocked.map(p => p.join(',')))
-  check(blocked.size===scene.blocked.length, 'Duplicate blocked cell')
-  check(!blocked.has(scene.spawn.join(',')), 'Player start is blocked')
+  check(new Set(scene.blocked.map(p => p.join(','))).size===scene.blocked.length, 'Duplicate blocked cell')
+  let effectiveBlocked
+  try{effectiveBlocked=sceneEffectiveBlocked(scene,map.grid)}catch(error){check(false,error.message)}
+  check(!effectiveBlocked.some(([x,y])=>x===scene.spawn[0]&&y===scene.spawn[1]), 'Player start is blocked')
   const terrain=store.render(map)
+  const terrainExport=scene.terrainCollision?linkedTerrainExport(ctx,map,terrain):undefined
+  if(scene.terrainCollision)check(terrainExport,'Terrain collision requires a verified Tileset Creator map')
+  const effectiveScene=scene.terrainCollision?{...scene,blocked:effectiveBlocked}:scene
   const pathOverlay=prepareScenePathOverlay(ctx,scene,width,height)
   const playerX = scene.spawn[0]*tileSize+16, playerY = scene.spawn[1]*tileSize+16
   const propRasters=new Map()
@@ -220,9 +226,9 @@ export function prepareSceneStage(ctx, o) {
   check(animationPixels<=scenePropAnimationMaxPixels,'Animated decorative props exceed the 16-megapixel playback budget')
   const props=scene.props.map((entry,i)=>prepareSceneProp(ctx,scene,width,height,entry,i,propRasters))
   const player=preparePlayer(ctx,scene.player)
-  const carry=prepareNativeCarry(ctx,scene,player,props,width,height)
+  const carry=prepareNativeCarry(ctx,effectiveScene,player,props,width,height)
   if(carry) player.carry=carry
-  const field=scene.player?.field?prepareNativeField(ctx,scene,player,props,terrain,pathOverlay,linkedTerrainExport(ctx,map,terrain)):undefined
+  const field=scene.player?.field?prepareNativeField(ctx,effectiveScene,player,props,terrain,pathOverlay,terrainExport??linkedTerrainExport(ctx,map,terrain)):undefined
   if(field) player.field=field
   const drawn=props.map(({x,y,raster,anchor})=>({x,y,raster,anchor:anchor??[raster.w/2,raster.h]}))
   if (player) drawn.push({x:playerX,y:playerY,raster:player.still,anchor:player.anchor})
@@ -232,12 +238,12 @@ export function prepareSceneStage(ctx, o) {
   for (const {x,y,raster,anchor} of drawn.sort((a,b)=>a.y-b.y)) {
     blit(preview,raster,Math.floor(x-anchor[0]),y-anchor[1])
   }
-  return {scene,map,width,height,terrain,pathOverlay,props,preview,player}
+  return {scene,map,width,height,terrain,pathOverlay,props,preview,player,effectiveBlocked,terrainExport}
 }
 
 bindLinkedSceneRenderer(prepareSceneStage)
 export { linkedScenesToRefresh, verifyLinkedSceneSnapshot, refreshLinkedScenePreview } from './scene-linked-refresh.js'
-const publicResult = p => ({ scene:p.scene,width:p.width,height:p.height,tileSize })
+const publicResult = p => ({ scene:p.scene,width:p.width,height:p.height,tileSize,...(p.scene.terrainCollision?{effectiveBlocked:p.effectiveBlocked}:{}) })
 const example = {scene:{mapId:'existing-tileset-map',spawn:[1,1],blocked:[],props:[]}}
 register('scene.stage.preview','Preview a linked tilemap, static props, blocked cells, player start and optional library player without writing.',
   fields,example,(ctx,o) => {
@@ -309,7 +315,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
   {...fields,target:z.enum(['godot','phaser']).default('godot')},example,(ctx,o) => {
     const p=prepareSceneStage(ctx,o)
     const terrain=png(p.terrain)
-    const editable=p.player?.field?.terrainExport??linkedTerrainExport(ctx,p.map,p.terrain)
+    const editable=p.player?.field?.terrainExport??p.terrainExport??linkedTerrainExport(ctx,p.map,p.terrain)
     const terrainMode=editable ? 'tilemap' : 'image'
     if (o.target === 'phaser')
       check(editable, 'Phaser export needs a map saved in Tileset Creator. Save or import a 32px map there first.')
@@ -333,7 +339,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
     const overlayInfo=p.pathOverlay?{image:p.pathOverlay.image,width:p.width,height:p.height,sha256:digest(overlayBytes)}:null
     const { actor, playerFrames, playerAudio }=exportPlayer(ctx,p.player)
     const manifest={schemaVersion:1,width:p.width,height:p.height,tileSize,terrainMode,
-      spawn:p.scene.spawn,blocked:p.scene.blocked,props,terrainSha256:digest(terrain),...(overlayInfo?{pathOverlay:overlayInfo}:{}),...(p.scene.style ? {style:p.scene.style} : {}),...(actor ? {player:actor} : {})}
+      spawn:p.scene.spawn,blocked:p.effectiveBlocked,props,terrainSha256:digest(terrain),...(overlayInfo?{pathOverlay:overlayInfo}:{}),...(p.scene.style ? {style:p.scene.style} : {}),...(actor ? {player:actor} : {})}
     let entries
     if (o.target === 'phaser') {
       entries=scenePhaserProjectFiles({manifest,...editable,props:files,playerFrames,playerAudio,pathOverlay:overlayBytes})

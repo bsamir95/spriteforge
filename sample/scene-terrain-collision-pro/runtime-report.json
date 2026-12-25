@@ -1,0 +1,60 @@
+{
+  "grid": [
+    "11011",
+    "11011",
+    "11011",
+    "11011"
+  ],
+  "sceneRule": {
+    "blockedClass": "0",
+    "passable": [
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  "manualBlocked": [
+    [
+      4,
+      0
+    ]
+  ],
+  "manifestBlocked": [
+    [
+      2,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "godot": "PASS: Godot CharacterBody2D east 120.60009765625 west -120.600112915039 blocked water 42.998722076416",
+  "phaser": {
+    "version": "4.0.0",
+    "east": [
+      142.49999999999994,
+      48
+    ],
+    "west": [
+      17.50000000000008,
+      48
+    ],
+    "bank": [
+      59,
+      16
+    ],
+    "bankContacts": [
+      "tile-0"
+    ]
+  }
+}
