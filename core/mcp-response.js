@@ -41,7 +41,12 @@ export function leanMcpResponse(response) {
   }
   const summary = pick(result, ['assetId', 'assetIds', 'atlasId', 'count', 'name', 'preview',
     'fileName', 'mimeType', 'committed', 'ephemeralIds', 'reviewToken', 'reviewScope', 'unreviewedOutputs',
-    'total', 'next', 'directionSet'])
+    'total', 'next', 'directionSet', 'fingerprint', 'packetFingerprint', 'reviewFingerprint', 'reviewedVersion',
+    'status', 'validated', 'available'])
+  // Preview/review pins and explicit readiness must survive text-first transport.
+  // A completed invalid local review is not an approved proposal. Preserve the
+  // bounded diagnostic; full evidence and masks remain in structuredContent.
+  if (isObject(result.diagnostic)) summary.diagnostic=pick(result.diagnostic,['code','message'])
   // Text-first MCP clients must be able to discover exact IDs and required
   // arguments even when the full structured result exceeds the text budget.
   // Keep structuredContent unchanged; omit long duplicate descriptions and

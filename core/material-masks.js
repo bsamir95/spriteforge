@@ -132,7 +132,7 @@ register('material_masks.save','Save a reviewed named canvas-space material mask
   a.materialMasks=[...entries,{id:maskId,name:o.name,mask:c.store.put(r.mask)}]
   return {...update(a,[]),maskId,masks:listMasks(c.store,a),...metrics(r)}
 })
-register('material_masks.list','List named canvas-space material masks; no pixel or selection changes.',asset,example,({p,store},o)=>({masks:listMasks(store,target(p,o.assetId))}),'read')
+register('material_masks.list','List named canvas-space material masks; no pixel or selection changes.',asset,{assetId:example.assetId},({p,store},o)=>({masks:listMasks(store,target(p,o.assetId))}),'read')
 register('material_masks.activate','Load a named material mask as current editable selection, excluding currently protected pixels; one Undo. Stored canvas coordinates are fixed, not live semantic classification.',{...asset,maskId:id},{assetId:'drawing',maskId:'saved-mask'},({p,store},o)=>{
   const a=target(p,o.assetId);editable(a)
   const entry=a.materialMasks?.find(m=>m.id===o.maskId)
