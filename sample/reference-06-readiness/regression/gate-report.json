@@ -1,0 +1,130 @@
+{
+  "scope": "local-guided-reference-technical-readiness",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "cases": [
+    {
+      "name": "python-health",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 194,
+      "log": "python-health.log",
+      "ok": true
+    },
+    {
+      "name": "independent-pixel-evidence",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 237,
+      "log": "independent-pixel-evidence.log",
+      "ok": true
+    },
+    {
+      "name": "native-and-optional-python",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 84798,
+      "log": "native-and-optional-python.log",
+      "tests": 230,
+      "pass": 230,
+      "fail": 0,
+      "skipped": 0,
+      "ok": true
+    },
+    {
+      "name": "check-reference-studio-flow",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 23316,
+      "log": "check-reference-studio-flow.log",
+      "ok": true
+    },
+    {
+      "name": "check-seeded-segmentation-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 23203,
+      "log": "check-seeded-segmentation-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-approx-grid-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 28395,
+      "log": "check-approx-grid-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-reference-plane-structure-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 15799,
+      "log": "check-reference-plane-structure-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-reference-multiface-fit-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 13650,
+      "log": "check-reference-multiface-fit-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-reference-rectify-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 17091,
+      "log": "check-reference-rectify-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-reference-style-adapt-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 20488,
+      "log": "check-reference-style-adapt-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-reference-vision-provider-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 17554,
+      "log": "check-reference-vision-provider-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-reference-vision-refinement-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 19400,
+      "log": "check-reference-vision-refinement-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-native-region-volume-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 27694,
+      "log": "check-native-region-volume-browser.log",
+      "ok": true
+    },
+    {
+      "name": "check-material-mask-plane-browser",
+      "exitCode": 0,
+      "signal": null,
+      "elapsedMs": 17069,
+      "log": "check-material-mask-plane-browser.log",
+      "ok": true
+    }
+  ],
+  "passed": true,
+  "limitations": [
+    "No human first-use acceptance",
+    "No claim of premium visual quality or automatic semantic recognition",
+    "Vision provider browser proof uses loopback fixtures, not a live model",
+    "No version promotion or publication"
+  ]
+}

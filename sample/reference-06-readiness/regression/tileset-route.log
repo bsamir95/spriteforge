@@ -1,0 +1,13 @@
+✔ Tileset Creator has canonical 47/16 layouts, exact map replay and reproducible read-only preview/export (2111.759514ms)
+ℹ {"seed":222,"palette":["#19384a","#35566b","#588893","#95d8c4","#324937","#527247","#7ea166","#a7bc74","#d3d796"],"validated":[{"system":"blob47","hash":"9cf2d1c331c438c66e3bbcf0048e8440205ba60adfc3785c0261accf3403417a","previewHash":"51ef25f92b1864c8905194ac52a8e3635d8170cc3041bedf53a6142b44780c6f"},{"system":"edge16","hash":"3375700fcac7dfecc5e234653924214e0ef34d3613f7afc40ab75a025ae0ad62","previewHash":"326e505a9c39d5f35cefee31621c851d6e2ccde45cd31cccf20cf9d4d4f32a25"}]}
+✔ Tileset Creator rejects invalid grids and incompatible asset exports without project mutations (439.785133ms)
+✔ Tileset package imports two linked assets atomically and refuses an altered cell (889.861611ms)
+✔ Tileset Creator SDK, CLI, REST and MCP previews/exports agree (15136.6383ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20073.859134

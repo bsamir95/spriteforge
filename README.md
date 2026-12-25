@@ -251,6 +251,8 @@ This source is the **0.5.0 development preview**, not a published release, npm r
 
 Run `npm test` for engine, renderer, and transport tests. GitHub Actions is configured for Windows, macOS, and Linux with Node.js 24, plus a Chromium editor check on Linux. See [Contributing](CONTRIBUTING.md) for browser tests and packaging.
 
+Latest local 0.6 candidate readiness (2026-12-25): 940 distinct engine/transport tests passed (one opt-in route verified separately), 230-focused test subset and 11 Chromium workflows passed, and the actual runtime npm package passed clean installation with optional Python and interactive Quick Start. [Scope and remaining release blockers (AZ)](docs/REFERENCE-06-GUIDED-READINESS.az.md). No release or live-provider generalization is claimed.
+
 Reference Studio verification (2026-12-21): **287 automated tests passed**, with one optional Tileset Creator transport-parity test skipped in that run. The lantern flow was also checked separately in Chromium and by a headless Godot asset import. An independent first-time-user trial and Unity Editor playback were not verified. The 2026-12-24 Workflow Simplification full suite passed 727 tests with one optional Tileset transport test skipped; that test passed separately with its opt-in env flag. Browser regression: 33/34 migrated checkers passed, one blocked by unavailable historical Watermill fixture. The guided UI A/B passed on EN1440 and AZ390.
 
 ## License

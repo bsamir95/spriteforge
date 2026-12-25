@@ -47,3 +47,12 @@ Dəqiqlik 85.28%→100%, amma coverage azalır. Bu 3 local holdout-un ölçüsü
 5. Ən azı bir real ilk dəfə istifadəçi, köhnə layihələrin reopen, clean npm/source install, Godot/Phaser sample və exact candidate cross-platform CI. 0.6 nömrəsi yalnız qəbul nəticəsi və Samirin təsdiqindən sonra dəyişdirilməlidir.
 
 Sübutlar: `sample/reference-06-readiness/`, `sample/material-relief-mask-plane-pilot/`, [müstəqil audit](REFERENCE-06-READINESS-AUDIT.az.md). Qəbul testi: `SPRITEFORGE_TEST_PYTHON=/path/to/venv/bin/python node scripts/check-reference-06-readiness.js`.
+
+## Yekun faktiki yoxlamalar (25 dekabr)
+
+- Tam `npm test` (optional Python və Chromium açıq): **940 test, 939 uğurlu, 0 uğursuz, 1 şərti Tileset route skip**, 382.89 s. Eyni şərti test ayrıca route check-də 4/4 keçdi. Beləliklə **940 fərqli test uğurludur**, iki dəfə sayılmır.
+- Yeni gate: **14/14 addım**, 230 fokus test (hamısı pass, skip yoxdur), 11 real Chromium iş axını, Python health və müstəqil PNG ölçmə. 230 tam dəstin tərkibindədir. SDK/CLI/REST/MCP frozen registry 4/4, 372 default public tool və 19 compact startup qorunur.
+- Təmiz npm runtime install + Chromium Quick Start uğurlu: 5 958 981 sıxılmış / 9 870 695 açılmış bayt, 480 fayl (yekun bu hesabatdan əvvəl). Optional Python həqiqətən işləyir, default deaktivdir; Godot/Phaser ZIP-ləri yaradıldı. Bu run ayrıca real mühərrik playback deyil.
+- Müstəqil audit və hər üç düzəliş üzrə actual SDK/CLI/MCP, reversibility, UI; EN/AZ/RU düzəliş sınaqları. Loopback mock vision provider təsdiqlənib, canlı model deyil.
+- Kod commit `2a9e947`, CI və paket docs `3d2626c`. Dörd branch-dan ibarət checkpoint ayrıca bare repository-də restore və fsck keçib. Yekun loglar `sample/reference-06-readiness/regression/`.
+- 0.6 qəbulunun texniki hissəsi güclənib; istixana coverage və universal material tanıma, bədii keyfiyyət, first-use və exact post-push CI açıq qalır. GitHub-a push, main merge və buraxılış edilməyib.
