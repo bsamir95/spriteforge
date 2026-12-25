@@ -358,7 +358,7 @@ function strictSelection({p,store},o){
 }
 register('material_samples.classify',
  'Read-only comparison of an explicitly selected visible isolated material area against independent user-reviewed local examples. Opt into appearance-v2 for richer descriptors; legacy records do not provide v2 evidence. Unknown is returned when insufficient, ambiguous, outside known appearance, or counterexamples disagree. No semantic inference or artwork changes.',
- {...refs,descriptor:classifyMode},{...example,descriptor:'appearance-v2'},(c,o)=>{
+ {...refs,descriptor:classifyMode},{assetId:example.assetId,layerId:example.layerId,descriptor:'appearance-v2'},(c,o)=>{
   const {a,layer,raster,composite,indices,box}=strictSelection(c,o)
   const rows=sampleCandidates(c.p,a,layer)
   const appearance=o.descriptor!=='legacy'

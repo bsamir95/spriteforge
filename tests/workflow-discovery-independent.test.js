@@ -169,6 +169,19 @@ const worldGraphAdditions={
 }
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ // The two stale discovery examples are corrected without changing any
+ // accepted inputs. Check the exact reviewed descriptors, then reconstruct
+ // their historical examples before comparing to the untouched oracle.
+ if(x.name==='material_samples.classify'){
+  assert.equal(hash(schema),'87880fa731802a720df7000ca1644fcf9aab7da9c88bd83a36ebc3d0fde02700')
+  assert.deepEqual(schema.examples,[{assetId:'drawing',layerId:'ink',descriptor:'appearance-v2'}])
+  schema.examples=[{assetId:'drawing',layerId:'ink',material:'wood',confirmed:true,descriptor:'appearance-v2'}]
+ }
+ if(x.name==='material_masks.list'){
+  assert.equal(hash(schema),'a6f09b4ba00f441b5ef01b1540a1318d07ad6b635e55fa15844e1ef8b5201f7b')
+  assert.deepEqual(schema.examples,[{assetId:'drawing'}])
+  schema.examples=[{assetId:'drawing',layerIds:['ink'],colors:['#664432','#aa7755'],seeds:[[10,10]]}]
+ }
  // Optional explicit humanoid roles; identity/default inputs remain intact.
  const bodyRoleHashes={'skeleton.retarget_dimensions':'9783024089a4f4124c85f9514351c35e743895dad893751798876de1fc156e1c',
    'character.retarget_dimensions_set':'e9b29a8be3a0986e31c2776b43c4d0b5709fc3e82fa708111843e76db533ea93'}
