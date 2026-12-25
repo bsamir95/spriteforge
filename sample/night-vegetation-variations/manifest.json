@@ -1,0 +1,1084 @@
+{
+  "schemaVersion": 1,
+  "projectId": "a13b76e0-c1a",
+  "portable": "riverside-grove.spriteforge",
+  "portableSha256": "b5f53e6b13b0ddae80c951c0afa29d6781eeae53686848872f20df1623439044",
+  "lighting": "upper-left",
+  "tileSize": 32,
+  "pixelScale": 1,
+  "worldScale": 32,
+  "perspective": "Three-quarter",
+  "palette": [
+    "#503c42",
+    "#694936",
+    "#896047",
+    "#b47b52",
+    "#d9a36a",
+    "#28483d",
+    "#3e6548",
+    "#58804d",
+    "#79a15a",
+    "#a9bc72",
+    "#365345",
+    "#486448",
+    "#627e4c",
+    "#87a05d",
+    "#afba77",
+    "#55755a",
+    "#45654e",
+    "#38563f",
+    "#ebbf88"
+  ],
+  "styleLocked": true,
+  "sourceModules": {
+    "soil-shadow": {
+      "id": "6d8d5ab7-ea0",
+      "layerIds": [
+        "b39b5e14-774"
+      ],
+      "sha256": "7e4c26f8c17092f496745831f0ba14227cf40ad808234dc9ff9451696f057af4",
+      "strokes": 2,
+      "nativeSize": [
+        32,
+        12
+      ]
+    },
+    "fork-root": {
+      "id": "42a91d2a-52d",
+      "layerIds": [
+        "30fc551b-fad"
+      ],
+      "sha256": "7223012a7a38f2ec59c13d0ca64d1b9cc1ba2201d4f5e4d3106bc8a5005a9724",
+      "strokes": 12,
+      "nativeSize": [
+        27,
+        43
+      ]
+    },
+    "slim-root": {
+      "id": "553812dc-6e7",
+      "layerIds": [
+        "b137517d-6e1"
+      ],
+      "sha256": "b0be4f905f615fddc5aa96cfa9a3b6da83e6a8beb814b581810db7969c6d5ab2",
+      "strokes": 8,
+      "nativeSize": [
+        21,
+        53
+      ]
+    },
+    "scar-root": {
+      "id": "4c2283f7-be5",
+      "layerIds": [
+        "bc5aa278-b9b"
+      ],
+      "sha256": "3d501ec328faf6a141ceaca10ed07f102135f81ff2f2ac43506321e535355a1a",
+      "strokes": 12,
+      "nativeSize": [
+        28,
+        43
+      ]
+    },
+    "left-bough": {
+      "id": "62710c7c-92e",
+      "layerIds": [
+        "7394db71-2ba"
+      ],
+      "sha256": "654dbbd925fd3c876e6452e61f8db8441578b1b982394cffdee0724c0a7a2ef4",
+      "strokes": 6,
+      "nativeSize": [
+        24,
+        23
+      ]
+    },
+    "right-bough": {
+      "id": "95ee16de-51d",
+      "layerIds": [
+        "a501bfe6-167"
+      ],
+      "sha256": "1bf88941499267d2899ae4ed5cd21b4881d548424893f1d91138334bbe1eb9dc",
+      "strokes": 6,
+      "nativeSize": [
+        25,
+        22
+      ]
+    },
+    "twig": {
+      "id": "683f638c-372",
+      "layerIds": [
+        "4cca4943-780"
+      ],
+      "sha256": "283c555c278d4f8d43280d23ee837597061c779459341ef435d95f630eb19107",
+      "strokes": 4,
+      "nativeSize": [
+        16,
+        19
+      ]
+    },
+    "willow-left": {
+      "id": "f6527205-1cb",
+      "layerIds": [
+        "aa3aca50-2b2",
+        "96b57635-294"
+      ],
+      "sha256": "0f92e1d566bc21ddc13097fc002f626c8d33b2fcac7ac4c21947dd821e0db4c1",
+      "strokes": 23,
+      "nativeSize": [
+        33,
+        42
+      ]
+    },
+    "willow-center": {
+      "id": "beafa811-154",
+      "layerIds": [
+        "4f2c171c-776",
+        "5983f519-c88"
+      ],
+      "sha256": "7b6d70b2bd18e84802f62bc4a1d7acf3834e81393d39200ab290886dae582848",
+      "strokes": 20,
+      "nativeSize": [
+        42,
+        38
+      ]
+    },
+    "willow-right": {
+      "id": "e36fe17e-d63",
+      "layerIds": [
+        "36c2804a-634",
+        "328c5bbd-21c"
+      ],
+      "sha256": "e769aabd4ed7f06444bd38611f7dc65ad87141070b9f6c05cf64ea12c567e317",
+      "strokes": 16,
+      "nativeSize": [
+        37,
+        39
+      ]
+    },
+    "poplar-crown": {
+      "id": "9156857f-9d7",
+      "layerIds": [
+        "fd77f553-7cb",
+        "2005cf4f-c4f"
+      ],
+      "sha256": "c73ef6ee2c590d1d87f56557a60607aae472db8e508cc6b098d89a259dd177d7",
+      "strokes": 29,
+      "nativeSize": [
+        31,
+        49
+      ]
+    },
+    "poplar-small": {
+      "id": "7b99d284-8d2",
+      "layerIds": [
+        "e373628f-f4d",
+        "fb98aafc-f9e"
+      ],
+      "sha256": "3133af9a339f414008db9323c0f4bb7223b4ad645e28872f318baa6f9f5449e3",
+      "strokes": 8,
+      "nativeSize": [
+        22,
+        23
+      ]
+    }
+  },
+  "assets": [
+    {
+      "slug": "weeping-willow",
+      "id": "f9abdbe9-c27",
+      "name": "River willow · three hanging crowns",
+      "width": 80,
+      "height": 82,
+      "anchor": [
+        40,
+        75
+      ],
+      "normalizedAnchor": [
+        0.5,
+        0.9146341463414634
+      ],
+      "collision": {
+        "x": 33,
+        "y": 68,
+        "width": 15,
+        "height": 7
+      },
+      "tileSize": 32,
+      "pixelScale": 1,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "lighting": "upper-left",
+      "bounds": {
+        "x": 9,
+        "y": 10,
+        "width": 64,
+        "height": 69,
+        "opaque": 2295
+      },
+      "opaqueStructure": 2219,
+      "connectedComponents": 1,
+      "sha256": "d1f6c0b5d46b70b922cf6d1a56ac8d11548965dd71196ade8ee8d49a0384d4e1",
+      "sourcePartCount": 7,
+      "layerCount": 10,
+      "layers": [
+        {
+          "name": "soil-shadow · Ground shadow",
+          "layerId": "140bc39d-a54",
+          "partIndex": 0,
+          "sha256": "8f704f657c146f2b68b75dcc6c805d70af262d29a8aff74636c6bb380cc81f41",
+          "file": "weeping-willow-layer-0.png"
+        },
+        {
+          "name": "fork-root · Bark shape",
+          "layerId": "3a04e902-254",
+          "partIndex": 1,
+          "sha256": "a5ae746a0d40075e41b71b8e223bad7f7235d3d5a187a2c81daa130f020dbb5c",
+          "file": "weeping-willow-layer-1.png"
+        },
+        {
+          "name": "left-bough · Swept branch",
+          "layerId": "fef6d25d-c41",
+          "partIndex": 2,
+          "sha256": "60f58e5bbd0d7f663daa99b37332a3de39f5d4da7167e490b9530eb834676a11",
+          "file": "weeping-willow-layer-2.png"
+        },
+        {
+          "name": "right-bough · Rising branch",
+          "layerId": "ebb43a45-c9e",
+          "partIndex": 3,
+          "sha256": "7912509c80b2296f51d11fc2e25c194af62bd34522acf4aa2829a4e25923bc1b",
+          "file": "weeping-willow-layer-3.png"
+        },
+        {
+          "name": "willow-left · Canopy mass",
+          "layerId": "45079949-b3c",
+          "partIndex": 4,
+          "sha256": "f2f273bd95672e1a0843b81a5cd3cb7633e6f6dc9f6b0d8307e80c537d6e5ede",
+          "file": "weeping-willow-layer-4.png"
+        },
+        {
+          "name": "willow-left · Leaf curtains and light",
+          "layerId": "f782d8e2-0f3",
+          "partIndex": 4,
+          "sha256": "6b11e6c149f66dd66d4815d8076cb18e7febc5a518ce88ffca16db253f319bf3",
+          "file": "weeping-willow-layer-5.png"
+        },
+        {
+          "name": "willow-right · Canopy mass",
+          "layerId": "b0db1c2f-3a3",
+          "partIndex": 5,
+          "sha256": "0e50522f5595a402fe1aa7f53fab8bd726c67f9b273642394f5a74a24d9a42b2",
+          "file": "weeping-willow-layer-6.png"
+        },
+        {
+          "name": "willow-right · Leaf curtains and light",
+          "layerId": "7219e24c-2f4",
+          "partIndex": 5,
+          "sha256": "34b78e8d495db7a92f712df7bc497c2315517bbfb7a2f0aa5ec0d3d829f76cc1",
+          "file": "weeping-willow-layer-7.png"
+        },
+        {
+          "name": "willow-center · Canopy mass",
+          "layerId": "832fa23e-173",
+          "partIndex": 6,
+          "sha256": "a04a6302afe4e3e08738c64ab83071f8440fc3080ad5a64009db2e74590c2a8c",
+          "file": "weeping-willow-layer-8.png"
+        },
+        {
+          "name": "willow-center · Leaf curtains and light",
+          "layerId": "dd75c8c8-7cc",
+          "partIndex": 6,
+          "sha256": "d2530fb4a325aca1f8bca35bf3096cd00d2ca9932d464d74d3fe8036605d04c6",
+          "file": "weeping-willow-layer-9.png"
+        }
+      ],
+      "attachments": [
+        {
+          "partIndex": 2,
+          "parentPart": 1,
+          "target": [
+            37,
+            54
+          ],
+          "contactPixels": 31,
+          "parentPixels": 36,
+          "childPixels": 31,
+          "overlapPixels": 28,
+          "minPixels": 2,
+          "radius": 3
+        },
+        {
+          "partIndex": 3,
+          "parentPart": 1,
+          "target": [
+            43,
+            47
+          ],
+          "contactPixels": 26,
+          "parentPixels": 31,
+          "childPixels": 26,
+          "overlapPixels": 23,
+          "minPixels": 2,
+          "radius": 3
+        },
+        {
+          "partIndex": 4,
+          "parentPart": 2,
+          "target": [
+            22,
+            40
+          ],
+          "contactPixels": 30,
+          "parentPixels": 30,
+          "childPixels": 39,
+          "overlapPixels": 30,
+          "minPixels": 2,
+          "radius": 3
+        },
+        {
+          "partIndex": 5,
+          "parentPart": 3,
+          "target": [
+            59,
+            32
+          ],
+          "contactPixels": 40,
+          "parentPixels": 40,
+          "childPixels": 47,
+          "overlapPixels": 40,
+          "minPixels": 2,
+          "radius": 3
+        },
+        {
+          "partIndex": 6,
+          "parentPart": 1,
+          "target": [
+            39,
+            40
+          ],
+          "contactPixels": 31,
+          "parentPixels": 31,
+          "childPixels": 44,
+          "overlapPixels": 31,
+          "minPixels": 2,
+          "radius": 3
+        }
+      ],
+      "recipe": {
+        "name": "River willow · three hanging crowns",
+        "width": 80,
+        "height": 82,
+        "category": "Nature props",
+        "pivot": [
+          40,
+          75
+        ],
+        "collision": {
+          "x": 33,
+          "y": 68,
+          "width": 15,
+          "height": 7
+        },
+        "parts": [
+          {
+            "sourceAssetId": "6d8d5ab7-ea0",
+            "layerIds": [
+              "b39b5e14-774"
+            ],
+            "x": 40,
+            "y": 75,
+            "sourceAnchor": [
+              15,
+              7
+            ],
+            "name": "soil-shadow"
+          },
+          {
+            "sourceAssetId": "42a91d2a-52d",
+            "layerIds": [
+              "30fc551b-fad"
+            ],
+            "x": 40,
+            "y": 75,
+            "sourceAnchor": [
+              12,
+              40
+            ],
+            "name": "fork-root"
+          },
+          {
+            "sourceAssetId": "62710c7c-92e",
+            "layerIds": [
+              "7394db71-2ba"
+            ],
+            "attachment": {
+              "parentPart": 1,
+              "parentSocket": "left",
+              "socket": "base"
+            },
+            "name": "left-bough"
+          },
+          {
+            "sourceAssetId": "95ee16de-51d",
+            "layerIds": [
+              "a501bfe6-167"
+            ],
+            "attachment": {
+              "parentPart": 1,
+              "parentSocket": "right",
+              "socket": "base"
+            },
+            "name": "right-bough"
+          },
+          {
+            "sourceAssetId": "f6527205-1cb",
+            "layerIds": [
+              "aa3aca50-2b2",
+              "96b57635-294"
+            ],
+            "attachment": {
+              "parentPart": 2,
+              "parentSocket": "tip",
+              "socket": "bough"
+            },
+            "name": "willow-left"
+          },
+          {
+            "sourceAssetId": "e36fe17e-d63",
+            "layerIds": [
+              "36c2804a-634",
+              "328c5bbd-21c"
+            ],
+            "attachment": {
+              "parentPart": 3,
+              "parentSocket": "tip",
+              "socket": "bough"
+            },
+            "name": "willow-right"
+          },
+          {
+            "sourceAssetId": "beafa811-154",
+            "layerIds": [
+              "4f2c171c-776",
+              "5983f519-c88"
+            ],
+            "attachment": {
+              "parentPart": 1,
+              "parentSocket": "top",
+              "socket": "bough"
+            },
+            "name": "willow-center"
+          }
+        ],
+        "contactGuard": {
+          "radius": 3,
+          "minPixels": 2
+        }
+      },
+      "exactIndividualRoundTrip": true
+    },
+    {
+      "slug": "lombardy-poplar",
+      "id": "b7dec272-630",
+      "name": "River poplar · tall narrow crown",
+      "width": 64,
+      "height": 90,
+      "anchor": [
+        32,
+        81
+      ],
+      "normalizedAnchor": [
+        0.5,
+        0.9
+      ],
+      "collision": {
+        "x": 27,
+        "y": 75,
+        "width": 11,
+        "height": 6
+      },
+      "tileSize": 32,
+      "pixelScale": 1,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "lighting": "upper-left",
+      "bounds": {
+        "x": 18,
+        "y": 15,
+        "width": 30,
+        "height": 70,
+        "opaque": 1226
+      },
+      "opaqueStructure": 1131,
+      "connectedComponents": 1,
+      "sha256": "bb4ffc20a7416139933c9aabf3784facb7b4a8c1372540176c99726dc2ada5ef",
+      "sourcePartCount": 3,
+      "layerCount": 4,
+      "layers": [
+        {
+          "name": "soil-shadow · Ground shadow",
+          "layerId": "ad0d4abb-894",
+          "partIndex": 0,
+          "sha256": "31c4f16cb032f9dcc4c698b6ef259df1eb41700565430ca2e9b8bb256eb6b9f4",
+          "file": "lombardy-poplar-layer-0.png"
+        },
+        {
+          "name": "slim-root · Bark shape",
+          "layerId": "cddc21aa-065",
+          "partIndex": 1,
+          "sha256": "9029cb053069f1cf2fae757ee0ebc487c6730abf66f1eb482e39c61aae1da098",
+          "file": "lombardy-poplar-layer-1.png"
+        },
+        {
+          "name": "poplar-crown · Canopy mass",
+          "layerId": "48d91a3f-85e",
+          "partIndex": 2,
+          "sha256": "131645bc3362f0225b761e5810cf09cc22eb0a766b91cd0bfa97223655e86ed5",
+          "file": "lombardy-poplar-layer-2.png"
+        },
+        {
+          "name": "poplar-crown · Foliage planes",
+          "layerId": "aee8951f-fce",
+          "partIndex": 2,
+          "sha256": "b0fe0748fa523513bf4653c271d79be4612a53c57674a45fd4ce59fb31022768",
+          "file": "lombardy-poplar-layer-3.png"
+        }
+      ],
+      "attachments": [
+        {
+          "partIndex": 2,
+          "parentPart": 1,
+          "target": [
+            32,
+            50
+          ],
+          "contactPixels": 38,
+          "parentPixels": 38,
+          "childPixels": 45,
+          "overlapPixels": 38,
+          "minPixels": 2,
+          "radius": 3
+        }
+      ],
+      "recipe": {
+        "name": "River poplar · tall narrow crown",
+        "width": 64,
+        "height": 90,
+        "category": "Nature props",
+        "pivot": [
+          32,
+          81
+        ],
+        "collision": {
+          "x": 27,
+          "y": 75,
+          "width": 11,
+          "height": 6
+        },
+        "parts": [
+          {
+            "sourceAssetId": "6d8d5ab7-ea0",
+            "layerIds": [
+              "b39b5e14-774"
+            ],
+            "x": 32,
+            "y": 81,
+            "sourceAnchor": [
+              15,
+              7
+            ],
+            "name": "soil-shadow"
+          },
+          {
+            "sourceAssetId": "553812dc-6e7",
+            "layerIds": [
+              "b137517d-6e1"
+            ],
+            "x": 32,
+            "y": 81,
+            "sourceAnchor": [
+              10,
+              50
+            ],
+            "name": "slim-root"
+          },
+          {
+            "sourceAssetId": "9156857f-9d7",
+            "layerIds": [
+              "fd77f553-7cb",
+              "2005cf4f-c4f"
+            ],
+            "attachment": {
+              "parentPart": 1,
+              "parentSocket": "crown",
+              "socket": "bough"
+            },
+            "name": "poplar-crown"
+          }
+        ],
+        "contactGuard": {
+          "radius": 3,
+          "minPixels": 2
+        }
+      },
+      "exactIndividualRoundTrip": true
+    },
+    {
+      "slug": "storm-snag",
+      "id": "4a9ad973-566",
+      "name": "Storm snag · broken, open forks",
+      "width": 76,
+      "height": 78,
+      "anchor": [
+        39,
+        71
+      ],
+      "normalizedAnchor": [
+        0.5131578947368421,
+        0.9102564102564102
+      ],
+      "collision": {
+        "x": 31,
+        "y": 64,
+        "width": 17,
+        "height": 7
+      },
+      "tileSize": 32,
+      "pixelScale": 1,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "lighting": "upper-left",
+      "bounds": {
+        "x": 14,
+        "y": 19,
+        "width": 49,
+        "height": 56,
+        "opaque": 846
+      },
+      "opaqueStructure": 776,
+      "connectedComponents": 1,
+      "sha256": "a4c4e7ce936efefdd7d2e88949c15c299e20008c93b038c2846da08cf3af1bb9",
+      "sourcePartCount": 5,
+      "layerCount": 5,
+      "layers": [
+        {
+          "name": "soil-shadow · Ground shadow",
+          "layerId": "d7ba63fe-f98",
+          "partIndex": 0,
+          "sha256": "3ee2daf2c81836395a64362eac03650e4b91beb605f270c36a763979e90d41ad",
+          "file": "storm-snag-layer-0.png"
+        },
+        {
+          "name": "scar-root · Broken wood",
+          "layerId": "dcb0743f-027",
+          "partIndex": 1,
+          "sha256": "32afc4f949b40827a4a3612ae258c9d7baaea74842c9100018e119e52e634307",
+          "file": "storm-snag-layer-1.png"
+        },
+        {
+          "name": "left-bough · Swept branch",
+          "layerId": "a9b3b5db-6e8",
+          "partIndex": 2,
+          "sha256": "1593b31296772b93970d18f538803de2bb320057d8935c354f8fbc61ef6b8083",
+          "file": "storm-snag-layer-2.png"
+        },
+        {
+          "name": "right-bough · Rising branch",
+          "layerId": "a42cdde1-290",
+          "partIndex": 3,
+          "sha256": "0b1598d996cc112fc1839248a8bad5b369b09bb5777e2bed86abc36dc876eadf",
+          "file": "storm-snag-layer-3.png"
+        },
+        {
+          "name": "twig · Twigs",
+          "layerId": "f1c0f006-2bc",
+          "partIndex": 4,
+          "sha256": "a74be06d784713ba5cd479b60dbb10f7bdf92f9b4c5500c7bf5538b19677c6b0",
+          "file": "storm-snag-layer-4.png"
+        }
+      ],
+      "attachments": [
+        {
+          "partIndex": 2,
+          "parentPart": 1,
+          "target": [
+            35,
+            48
+          ],
+          "contactPixels": 31,
+          "parentPixels": 41,
+          "childPixels": 31,
+          "overlapPixels": 31,
+          "minPixels": 2,
+          "radius": 3
+        },
+        {
+          "partIndex": 3,
+          "parentPart": 1,
+          "target": [
+            42,
+            42
+          ],
+          "contactPixels": 19,
+          "parentPixels": 24,
+          "childPixels": 19,
+          "overlapPixels": 15,
+          "minPixels": 2,
+          "radius": 3
+        },
+        {
+          "partIndex": 4,
+          "parentPart": 2,
+          "target": [
+            20,
+            34
+          ],
+          "contactPixels": 15,
+          "parentPixels": 20,
+          "childPixels": 15,
+          "overlapPixels": 12,
+          "minPixels": 2,
+          "radius": 3
+        }
+      ],
+      "recipe": {
+        "name": "Storm snag · broken, open forks",
+        "width": 76,
+        "height": 78,
+        "category": "Nature props",
+        "pivot": [
+          39,
+          71
+        ],
+        "collision": {
+          "x": 31,
+          "y": 64,
+          "width": 17,
+          "height": 7
+        },
+        "parts": [
+          {
+            "sourceAssetId": "6d8d5ab7-ea0",
+            "layerIds": [
+              "b39b5e14-774"
+            ],
+            "x": 39,
+            "y": 71,
+            "sourceAnchor": [
+              15,
+              7
+            ],
+            "name": "soil-shadow"
+          },
+          {
+            "sourceAssetId": "4c2283f7-be5",
+            "layerIds": [
+              "bc5aa278-b9b"
+            ],
+            "x": 39,
+            "y": 71,
+            "sourceAnchor": [
+              13,
+              40
+            ],
+            "name": "scar-root"
+          },
+          {
+            "sourceAssetId": "62710c7c-92e",
+            "layerIds": [
+              "7394db71-2ba"
+            ],
+            "attachment": {
+              "parentPart": 1,
+              "parentSocket": "left",
+              "socket": "base"
+            },
+            "name": "left-bough"
+          },
+          {
+            "sourceAssetId": "95ee16de-51d",
+            "layerIds": [
+              "a501bfe6-167"
+            ],
+            "attachment": {
+              "parentPart": 1,
+              "parentSocket": "right",
+              "socket": "base"
+            },
+            "name": "right-bough"
+          },
+          {
+            "sourceAssetId": "683f638c-372",
+            "layerIds": [
+              "4cca4943-780"
+            ],
+            "attachment": {
+              "parentPart": 2,
+              "parentSocket": "tip",
+              "socket": "base"
+            },
+            "name": "twig"
+          }
+        ],
+        "contactGuard": {
+          "radius": 3,
+          "minPixels": 2
+        }
+      },
+      "exactIndividualRoundTrip": true
+    },
+    {
+      "slug": "wind-shaped-poplar",
+      "id": "62783c88-bd3",
+      "name": "Wind-shaped poplar · surviving side shoot",
+      "width": 72,
+      "height": 86,
+      "anchor": [
+        36,
+        78
+      ],
+      "normalizedAnchor": [
+        0.5,
+        0.9069767441860465
+      ],
+      "collision": {
+        "x": 31,
+        "y": 72,
+        "width": 11,
+        "height": 6
+      },
+      "tileSize": 32,
+      "pixelScale": 1,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "lighting": "upper-left",
+      "bounds": {
+        "x": 20,
+        "y": 15,
+        "width": 40,
+        "height": 67,
+        "opaque": 1474
+      },
+      "opaqueStructure": 1379,
+      "connectedComponents": 1,
+      "sha256": "f8a9f73dea769de8430a81f46141a96126aca4c4dc6df2387b8f309b9bff481d",
+      "sourcePartCount": 5,
+      "layerCount": 7,
+      "layers": [
+        {
+          "name": "soil-shadow · Ground shadow",
+          "layerId": "b129fb6d-d00",
+          "partIndex": 0,
+          "sha256": "2ab1a9ea38bf84ff91268d6b7f0bdab0a8dfc85413c605dc293adaec5d885b96",
+          "file": "wind-shaped-poplar-layer-0.png"
+        },
+        {
+          "name": "slim-root · Bark shape",
+          "layerId": "c4999b49-ef4",
+          "partIndex": 1,
+          "sha256": "610b78500892dcda84675dd4c84f6ecb13079926453864e6d824c2aa5e4ecaec",
+          "file": "wind-shaped-poplar-layer-1.png"
+        },
+        {
+          "name": "right-bough · Rising branch",
+          "layerId": "34e11b1a-859",
+          "partIndex": 2,
+          "sha256": "44e6a49778e31af74c07b2d5831e07a4b283652bdea20dd87510804a4fb13f39",
+          "file": "wind-shaped-poplar-layer-2.png"
+        },
+        {
+          "name": "poplar-crown · Canopy mass",
+          "layerId": "bea2cfdf-479",
+          "partIndex": 3,
+          "sha256": "35ac1c855bcd620d6c401876b6116ae24797e13ee70e99652b55dde8bd9dfd4e",
+          "file": "wind-shaped-poplar-layer-3.png"
+        },
+        {
+          "name": "poplar-crown · Foliage planes",
+          "layerId": "306dca51-4b7",
+          "partIndex": 3,
+          "sha256": "053795ac5a93594ab4670806d36a8a310653383da7d820c9238cf2197c3aeaef",
+          "file": "wind-shaped-poplar-layer-4.png"
+        },
+        {
+          "name": "poplar-small · Canopy mass",
+          "layerId": "cabebfac-926",
+          "partIndex": 4,
+          "sha256": "f792ca581b62c304179e3fea414926ffd9370426f15fc22e58d5da64a5c35606",
+          "file": "wind-shaped-poplar-layer-5.png"
+        },
+        {
+          "name": "poplar-small · Foliage planes",
+          "layerId": "22999fed-408",
+          "partIndex": 4,
+          "sha256": "0bfda7759401537156d83b8e3f79fe9e4653ac50fcd5b502a004aa57a4260296",
+          "file": "wind-shaped-poplar-layer-6.png"
+        }
+      ],
+      "attachments": [
+        {
+          "partIndex": 2,
+          "parentPart": 1,
+          "target": [
+            37,
+            42
+          ],
+          "contactPixels": 14,
+          "parentPixels": 15,
+          "childPixels": 14,
+          "overlapPixels": 8,
+          "minPixels": 2,
+          "radius": 3
+        },
+        {
+          "partIndex": 3,
+          "parentPart": 1,
+          "target": [
+            34,
+            55
+          ],
+          "contactPixels": 38,
+          "parentPixels": 38,
+          "childPixels": 45,
+          "overlapPixels": 38,
+          "minPixels": 2,
+          "radius": 3
+        },
+        {
+          "partIndex": 4,
+          "parentPart": 2,
+          "target": [
+            48,
+            33
+          ],
+          "contactPixels": 40,
+          "parentPixels": 40,
+          "childPixels": 44,
+          "overlapPixels": 40,
+          "minPixels": 2,
+          "radius": 3
+        }
+      ],
+      "recipe": {
+        "name": "Wind-shaped poplar · surviving side shoot",
+        "width": 72,
+        "height": 86,
+        "category": "Nature props",
+        "pivot": [
+          36,
+          78
+        ],
+        "collision": {
+          "x": 31,
+          "y": 72,
+          "width": 11,
+          "height": 6
+        },
+        "parts": [
+          {
+            "sourceAssetId": "6d8d5ab7-ea0",
+            "layerIds": [
+              "b39b5e14-774"
+            ],
+            "x": 36,
+            "y": 78,
+            "sourceAnchor": [
+              15,
+              7
+            ],
+            "name": "soil-shadow"
+          },
+          {
+            "sourceAssetId": "553812dc-6e7",
+            "layerIds": [
+              "b137517d-6e1"
+            ],
+            "x": 36,
+            "y": 78,
+            "sourceAnchor": [
+              10,
+              50
+            ],
+            "name": "slim-root"
+          },
+          {
+            "sourceAssetId": "95ee16de-51d",
+            "layerIds": [
+              "a501bfe6-167"
+            ],
+            "attachment": {
+              "parentPart": 1,
+              "parentSocket": "right",
+              "socket": "base"
+            },
+            "name": "right-bough"
+          },
+          {
+            "sourceAssetId": "9156857f-9d7",
+            "layerIds": [
+              "fd77f553-7cb",
+              "2005cf4f-c4f"
+            ],
+            "attachment": {
+              "parentPart": 1,
+              "parentSocket": "left",
+              "socket": "bough"
+            },
+            "name": "poplar-crown"
+          },
+          {
+            "sourceAssetId": "7b99d284-8d2",
+            "layerIds": [
+              "e373628f-f4d",
+              "fb98aafc-f9e"
+            ],
+            "attachment": {
+              "parentPart": 2,
+              "parentSocket": "fork",
+              "socket": "bough"
+            },
+            "name": "poplar-small"
+          }
+        ],
+        "contactGuard": {
+          "radius": 3,
+          "minPixels": 2
+        }
+      },
+      "exactIndividualRoundTrip": true
+    }
+  ],
+  "pairwiseSilhouetteIoU": [
+    {
+      "a": "weeping-willow",
+      "b": "lombardy-poplar",
+      "iou": 0.4395
+    },
+    {
+      "a": "weeping-willow",
+      "b": "storm-snag",
+      "iou": 0.3521
+    },
+    {
+      "a": "weeping-willow",
+      "b": "wind-shaped-poplar",
+      "iou": 0.5253
+    },
+    {
+      "a": "lombardy-poplar",
+      "b": "storm-snag",
+      "iou": 0.3897
+    },
+    {
+      "a": "lombardy-poplar",
+      "b": "wind-shaped-poplar",
+      "iou": 0.6473
+    },
+    {
+      "a": "storm-snag",
+      "b": "wind-shaped-poplar",
+      "iou": 0.3679
+    }
+  ],
+  "exactProjectRoundTrip": true,
+  "sourceUnchanged": true
+}

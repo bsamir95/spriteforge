@@ -1,0 +1,115 @@
+{
+  "format": "spriteforge.modular-assembly.recipe.v1",
+  "projectId": "a13b76e0-c1a",
+  "recipe": {
+    "name": "River willow · three hanging crowns",
+    "width": 80,
+    "height": 82,
+    "category": "Nature props",
+    "pivot": [
+      40,
+      75
+    ],
+    "collision": {
+      "x": 33,
+      "y": 68,
+      "width": 15,
+      "height": 7
+    },
+    "parts": [
+      {
+        "sourceAssetId": "6d8d5ab7-ea0",
+        "layerIds": [
+          "b39b5e14-774"
+        ],
+        "x": 40,
+        "y": 75,
+        "sourceAnchor": [
+          15,
+          7
+        ],
+        "name": "soil-shadow"
+      },
+      {
+        "sourceAssetId": "42a91d2a-52d",
+        "layerIds": [
+          "30fc551b-fad"
+        ],
+        "x": 40,
+        "y": 75,
+        "sourceAnchor": [
+          12,
+          40
+        ],
+        "name": "fork-root"
+      },
+      {
+        "sourceAssetId": "62710c7c-92e",
+        "layerIds": [
+          "7394db71-2ba"
+        ],
+        "attachment": {
+          "parentPart": 1,
+          "parentSocket": "left",
+          "socket": "base"
+        },
+        "name": "left-bough"
+      },
+      {
+        "sourceAssetId": "95ee16de-51d",
+        "layerIds": [
+          "a501bfe6-167"
+        ],
+        "attachment": {
+          "parentPart": 1,
+          "parentSocket": "right",
+          "socket": "base"
+        },
+        "name": "right-bough"
+      },
+      {
+        "sourceAssetId": "f6527205-1cb",
+        "layerIds": [
+          "aa3aca50-2b2",
+          "96b57635-294"
+        ],
+        "attachment": {
+          "parentPart": 2,
+          "parentSocket": "tip",
+          "socket": "bough"
+        },
+        "name": "willow-left"
+      },
+      {
+        "sourceAssetId": "e36fe17e-d63",
+        "layerIds": [
+          "36c2804a-634",
+          "328c5bbd-21c"
+        ],
+        "attachment": {
+          "parentPart": 3,
+          "parentSocket": "tip",
+          "socket": "bough"
+        },
+        "name": "willow-right"
+      },
+      {
+        "sourceAssetId": "beafa811-154",
+        "layerIds": [
+          "4f2c171c-776",
+          "5983f519-c88"
+        ],
+        "attachment": {
+          "parentPart": 1,
+          "parentSocket": "top",
+          "socket": "bough"
+        },
+        "name": "willow-center"
+      }
+    ],
+    "contactGuard": {
+      "radius": 3,
+      "minPixels": 2
+    }
+  }
+}

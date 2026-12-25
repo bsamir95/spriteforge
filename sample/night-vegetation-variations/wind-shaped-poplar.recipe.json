@@ -1,0 +1,90 @@
+{
+  "format": "spriteforge.modular-assembly.recipe.v1",
+  "projectId": "a13b76e0-c1a",
+  "recipe": {
+    "name": "Wind-shaped poplar · surviving side shoot",
+    "width": 72,
+    "height": 86,
+    "category": "Nature props",
+    "pivot": [
+      36,
+      78
+    ],
+    "collision": {
+      "x": 31,
+      "y": 72,
+      "width": 11,
+      "height": 6
+    },
+    "parts": [
+      {
+        "sourceAssetId": "6d8d5ab7-ea0",
+        "layerIds": [
+          "b39b5e14-774"
+        ],
+        "x": 36,
+        "y": 78,
+        "sourceAnchor": [
+          15,
+          7
+        ],
+        "name": "soil-shadow"
+      },
+      {
+        "sourceAssetId": "553812dc-6e7",
+        "layerIds": [
+          "b137517d-6e1"
+        ],
+        "x": 36,
+        "y": 78,
+        "sourceAnchor": [
+          10,
+          50
+        ],
+        "name": "slim-root"
+      },
+      {
+        "sourceAssetId": "95ee16de-51d",
+        "layerIds": [
+          "a501bfe6-167"
+        ],
+        "attachment": {
+          "parentPart": 1,
+          "parentSocket": "right",
+          "socket": "base"
+        },
+        "name": "right-bough"
+      },
+      {
+        "sourceAssetId": "9156857f-9d7",
+        "layerIds": [
+          "fd77f553-7cb",
+          "2005cf4f-c4f"
+        ],
+        "attachment": {
+          "parentPart": 1,
+          "parentSocket": "left",
+          "socket": "bough"
+        },
+        "name": "poplar-crown"
+      },
+      {
+        "sourceAssetId": "7b99d284-8d2",
+        "layerIds": [
+          "e373628f-f4d",
+          "fb98aafc-f9e"
+        ],
+        "attachment": {
+          "parentPart": 2,
+          "parentSocket": "fork",
+          "socket": "bough"
+        },
+        "name": "poplar-small"
+      }
+    ],
+    "contactGuard": {
+      "radius": 3,
+      "minPixels": 2
+    }
+  }
+}

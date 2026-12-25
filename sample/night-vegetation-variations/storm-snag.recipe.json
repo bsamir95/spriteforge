@@ -1,0 +1,88 @@
+{
+  "format": "spriteforge.modular-assembly.recipe.v1",
+  "projectId": "a13b76e0-c1a",
+  "recipe": {
+    "name": "Storm snag · broken, open forks",
+    "width": 76,
+    "height": 78,
+    "category": "Nature props",
+    "pivot": [
+      39,
+      71
+    ],
+    "collision": {
+      "x": 31,
+      "y": 64,
+      "width": 17,
+      "height": 7
+    },
+    "parts": [
+      {
+        "sourceAssetId": "6d8d5ab7-ea0",
+        "layerIds": [
+          "b39b5e14-774"
+        ],
+        "x": 39,
+        "y": 71,
+        "sourceAnchor": [
+          15,
+          7
+        ],
+        "name": "soil-shadow"
+      },
+      {
+        "sourceAssetId": "4c2283f7-be5",
+        "layerIds": [
+          "bc5aa278-b9b"
+        ],
+        "x": 39,
+        "y": 71,
+        "sourceAnchor": [
+          13,
+          40
+        ],
+        "name": "scar-root"
+      },
+      {
+        "sourceAssetId": "62710c7c-92e",
+        "layerIds": [
+          "7394db71-2ba"
+        ],
+        "attachment": {
+          "parentPart": 1,
+          "parentSocket": "left",
+          "socket": "base"
+        },
+        "name": "left-bough"
+      },
+      {
+        "sourceAssetId": "95ee16de-51d",
+        "layerIds": [
+          "a501bfe6-167"
+        ],
+        "attachment": {
+          "parentPart": 1,
+          "parentSocket": "right",
+          "socket": "base"
+        },
+        "name": "right-bough"
+      },
+      {
+        "sourceAssetId": "683f638c-372",
+        "layerIds": [
+          "4cca4943-780"
+        ],
+        "attachment": {
+          "parentPart": 2,
+          "parentSocket": "tip",
+          "socket": "base"
+        },
+        "name": "twig"
+      }
+    ],
+    "contactGuard": {
+      "radius": 3,
+      "minPixels": 2
+    }
+  }
+}
