@@ -1,0 +1,46 @@
+✔ body variants preserve the master, face pixels, ground contacts and tool constraints in four directions (6908.279552ms)
+✔ native four-view rig with renamed contact chains retargets identically to canonical names (6671.243407ms)
+✔ explicit custom anatomy scales editable rasters, poses and contacts; undeclared/invalid mappings fail atomically (411.188697ms)
+✔ real native right-side work clips with near-grip/near-plant contacts now scale without renaming (9344.266909ms)
+✔ explicit role body retarget has SDK, CLI, REST and compact lean MCP operation parity (3323.155162ms)
+Directions bytes default / lean wire / lean structured: 1910084 14720 12344
+Tileset bytes default / lean wire / lean structured: 894220 629049 5864
+✔ actual stdio lean summaries remove repeated rig frames and atlasData without losing IDs or images (4882.102008ms)
+✔ lean preserves downloadable ZIP bytes and full structured errors (1853.043044ms)
+✔ lean selected editable project export keeps exact archive once and exposes compact selection counts (1428.028815ms)
+✔ native right chop: missing axe artwork blocks event-bearing append; reviewed strip preserves pose and timing, complete art exact (8561.382356ms)
+✔ eventless raster-dependent clips still append; partial artwork with otherwise no omitted raster key blocks generic event (345.967697ms)
+✔ explicit bone and chain mapping retargets different native dimensions, FK rest-relative and uniform IK, with exact API transport/export/undo (4056.535582ms)
+✔ proportion retarget rejects ambiguous/missing mappings, facing, topology, unsupported active chains and invalid limits without mutation (390.480656ms)
+✔ target IK failure produces a diagnostic preview and cannot be committed; differing chain bend rejects (404.316815ms)
+✔ linked paint and fill materialize all dependent scenes; preserve unrelated assets, metadata, history, portable and native exports (1895.034992ms)
+✔ approved or modified relocked dependent cache rejects whole paint; no-op and unrelated map retain prior behavior (1060.444739ms)
+✔ scene refresh limit rejects 49 real dependent scenes atomically; same helper enforces 16MP total (554.420455ms)
+✔ real compact lean MCP paint yields identical SDK cached and live PNGs (2045.357964ms)
+✔ existing native field contract stays valid; post-render terrain rejection rolls back even another refreshed scene (11764.461803ms)
+✔ CLI and REST mutations on persistent scene materialize identical SDK PNGs with one version step (2031.167578ms)
+✔ explicit grid collision, manual and bridge overrides update atomically, survive history and portable archives; legacy unchanged (3892.897049ms)
+✔ class choice is explicit; reject inconsistent or out-of-bounds overrides, blocked spawn, and brush respects effective mask (690.928768ms)
+✔ SDK, CLI, editor REST and compact lean MCP return same effective block mask; reject spawn repaint on each entry point (3606.293545ms)
+✔ native imported artwork cannot silently copy motion without usable bindings; rig-only is explicit and neutral (10969.828255ms)
+✔ e9f24c2 baseline plus reviewed optional fields: every prior registered ID, schema, annotation, effect and full/compact startup retained (8239.346347ms)
+✔ legacy exact, filter, keyword, pagination and no-match responses stay unchanged (551.699795ms)
+✔ curated workflow intent returns actual exact tools, filters and pages without unrelated fallback (155.869274ms)
+✔ agent intent discovery parity: actual SDK, CLI, REST, compact lean MCP; read-only project state (4080.609981ms)
+{"supported":20,"negative":1,"baselineTop1":0,"baselineTop3":0,"baselineFalseMatches":0,"top1":20,"top3":20,"falseMatches":0}
+{"supported":24,"negative":8,"baselineTop1":0,"baselineTop3":0,"baselineFalseMatches":0,"top1":21,"top3":23,"falseMatches":0}
+✔ bounded task discovery improves frozen supported EN/AZ task set and independent holdout without routing unsupported requests (650.942156ms)
+{"name":"system.search","args":{"namespace":"timeline"},"oldText":157,"newText":1211,"oldWire":4645,"newWire":6077}
+{"name":"system.search","args":{"namespace":"terrain"},"oldText":155,"newText":1299,"oldWire":4212,"newWire":5522}
+{"name":"system.describe","args":{"tool":"timeline.preview_motion_pack"},"oldText":174,"newText":1253,"oldWire":4087,"newWire":5436}
+{"name":"system.describe","args":{"tool":"scene.stage.preview"},"oldText":165,"newText":726,"oldWire":6169,"newWire":7175}
+{"name":"system.describe","args":{"tool":"draw.native_path_preview"},"oldText":170,"newText":1064,"oldWire":5001,"newWire":5997}
+✔ actual compact lean MCP search text preserves page IDs and effects; describe exposes argument names with bounded extra bytes and exact full structured result (1260.298204ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59746.870791
