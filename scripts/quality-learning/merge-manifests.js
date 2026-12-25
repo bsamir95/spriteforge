@@ -19,7 +19,7 @@ export function mergeManifests(manifests,previousLedger){
  }
  return {schemaVersion:1,groupLocks:Object.fromEntries(Object.entries(groupLocks).sort()),candidates:candidates.sort((a,b)=>a.id.localeCompare(b.id)),...(previousLedger?{previousLedger}:{})}
 }
-if(import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  const [out,...rest]=process.argv.slice(2)
  assert.ok(out&&rest.length>0,'Usage: node merge-manifests.js new.json manifest1.json ... [--previous path]')
  const idx=rest.indexOf('--previous')

@@ -329,3 +329,7 @@ Bərpa yoxlandı, ayrıca work/native-asset-quality-pro branch açıldı. Beş m
 - Native Asset Quality Pro mərhələ 3–5: bina 7,8→8,1; stall 8,1→8,1; quyu 7,8→7,8. Beş placement scene-də 3486 pixel dəyişib; Godot/Phaser mövcud hərəkət/prop collision parity, 11/11 world water/elevation tests. 62 namizəd: 6 reward, 47 reject, 9 quarantine. Yeni material modeli təlimə buraxılmayıb; həqiqi yeni lisenziyalı data gözlənir.
 
 - Yekun regression: 853 test/852 pass/0 fail/1 optional skip; ayrı tileset route 4/4; 15 yeni test hamısı keçdi.
+
+### 2026-12-25 — Köhnə branch-ların inteqrasiya yoxlaması
+
+Baza fc8409d, main 78cd075. Əvvəlki yeddi branch xətti tarixçədədir. GitHub Windows CI #93: iki guided-reward testində ENOENT; MSI-də eyni 0/2 nəticə təkrarlandı. CLI giriş yoxlaması platformadan asılı slash əvəzinə tam fayl URL-i ilə müqayisə olunur; arqumentsiz import qorundu. Düzəlişdən sonra faktiki Windows-da 8/8 əlaqəli test keçdi. Engine CI vaxt həddi 12-dən 30 dəqiqəyə artırıldı, heç bir test söndürülmədi. Main yalnız tam GitHub yoxlamaları uğurlu olduqda fast-forward ediləcək; yeni tədqiqat branch-ları ayrıca saxlanılır.

@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync,writeFileSync,existsSync,mkdirSync } from 'node:fs'
 import { join,dirname } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { createHash } from 'node:crypto'
 import { Engine } from '../../core/index.js'
 import { png, decode, bitmap, blit } from '../../core/raster.js'
@@ -196,7 +197,10 @@ export function replayExternalDiagnostic(manifestPath, frozenPath, out){
  writeFileSync(out,JSON.stringify(report,null,2)+'\n')
  return report
 }
-if(process.argv[1]?.endsWith('/guided-reward-sweep.js')){
+export function isDirectInvocation(moduleUrl,entry,windows=process.platform==='win32'){
+ return Boolean(entry)&&pathToFileURL(entry,{windows}).href===moduleUrl
+}
+if(isDirectInvocation(import.meta.url,process.argv[1])){
  if(process.argv[2]==='--external-diagnostic'){
    const report=replayExternalDiagnostic(...process.argv.slice(3));console.log(JSON.stringify({baseline:report.baseline,selected:report.selected,limitation:report.limitation},null,2))
  }else{
