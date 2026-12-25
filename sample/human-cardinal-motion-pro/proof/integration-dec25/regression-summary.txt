@@ -1,0 +1,64 @@
+STABLE HEAD bb79d5ca5a823d178dd8ea6059b13647593c7c44 - full npm test
+ℹ tests 976
+ℹ suites 0
+ℹ pass 944
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 31
+ℹ todo 0
+ℹ duration_ms 746048.531452
+✖ native scene replay changes only the selected two prop placements and retains editable project (90898.733615ms)
+✖ native scene replay changes only the selected two prop placements and retains editable project (90898.733615ms)
+  AssertionError [ERR_ASSERTION]: Error: spawnSync /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node ETIMEDOUT
+
+OPTIONAL PYTHON GROUP
+ℹ tests 26
+ℹ suites 0
+ℹ pass 25
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 320634.743185
+✖ all four optional Python review modes agree across SDK, CLI, REST and compact lean MCP with no writes (29557.725476ms)
+✖ all four optional Python review modes agree across SDK, CLI, REST and compact lean MCP with no writes (29557.725476ms)
+      code: 'UND_ERR_SOCKET',
+
+ISOLATED NATIVE SCENE REPLAY
+✔ native scene replay changes only the selected two prop placements and retains editable project (40676.230441ms)
+✔ five role and material changes replay actual scene with no pixels changed outside native placement bounds (39458.913934ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80546.665173
+
+ISOLATED ORIGINAL PYTHON PARITY
+Grid, palette, motion, terrain: 4 modes × 4 surfaces + common core; no revisions or blobs changed.
+✔ all four optional Python review modes agree across SDK, CLI, REST and compact lean MCP with no writes (29342.143244ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30408.094759
+
+ISOLATED FIXED PYTHON PARITY
+Grid, palette, motion, terrain: 4 modes × 4 surfaces + common core; no revisions or blobs changed.
+✔ all four optional Python review modes agree across SDK, CLI, REST and compact lean MCP with no writes (27256.594451ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28108.526168
+
+RUNTIME TARBALL
+Runtime tarball: 6048317 packed bytes; 10143751 unpacked bytes; 494 files
