@@ -1,0 +1,6 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: scene uses native editable Terrain TileMapLayer (192 cells), with no flattened backdrop.
+PASS: active CharacterBody2D walks from spawn and stops against 0 prop anchors, 22 blocked terrain tiles, 4 world edges (26 total).
+PASS: 14 props plus player share Godot Y-sort and bottom/foot anchors.
+NOTE: no traversable opaque canopy probe found in this scene.
