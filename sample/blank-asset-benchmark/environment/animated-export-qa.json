@@ -1,0 +1,109 @@
+{
+  "scope": "Pillow standalone read-only GIF/APNG decode; GIF timing 10ms granularity",
+  "rows": [
+    {
+      "asset": "wind-reed",
+      "file": "native.gif",
+      "frames": 8,
+      "loop": 0,
+      "frameDurationMs": [
+        150,
+        120,
+        90,
+        120,
+        140,
+        110,
+        140,
+        150
+      ],
+      "durationDriftMs": 0,
+      "visibleRgbaMismatch": 0
+    },
+    {
+      "asset": "wind-reed",
+      "file": "native.apng",
+      "frames": 8,
+      "loop": 0,
+      "frameDurationMs": [
+        150.0,
+        120.0,
+        90.0,
+        120.0,
+        140.0,
+        110.0,
+        140.0,
+        150.0
+      ],
+      "durationDriftMs": 0.0,
+      "visibleRgbaMismatch": 0
+    },
+    {
+      "asset": "butterfly",
+      "file": "native.gif",
+      "frames": 6,
+      "loop": 0,
+      "frameDurationMs": [
+        100,
+        90,
+        80,
+        80,
+        90,
+        100
+      ],
+      "durationDriftMs": 20,
+      "visibleRgbaMismatch": 0
+    },
+    {
+      "asset": "butterfly",
+      "file": "native.apng",
+      "frames": 6,
+      "loop": 0,
+      "frameDurationMs": [
+        95.0,
+        90.0,
+        75.0,
+        75.0,
+        90.0,
+        95.0
+      ],
+      "durationDriftMs": 0.0,
+      "visibleRgbaMismatch": 0
+    },
+    {
+      "asset": "shoreline-wave",
+      "file": "native.gif",
+      "frames": 8,
+      "loop": 0,
+      "frameDurationMs": [
+        160,
+        130,
+        110,
+        110,
+        130,
+        150,
+        170,
+        160
+      ],
+      "durationDriftMs": 20,
+      "visibleRgbaMismatch": 0
+    },
+    {
+      "asset": "shoreline-wave",
+      "file": "native.apng",
+      "frames": 8,
+      "loop": 0,
+      "frameDurationMs": [
+        155.0,
+        130.0,
+        110.0,
+        105.0,
+        130.0,
+        145.0,
+        165.0,
+        160.0
+      ],
+      "durationDriftMs": 0.0,
+      "visibleRgbaMismatch": 0
+    }
+  ]
+}

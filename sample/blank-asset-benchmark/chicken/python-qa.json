@@ -1,0 +1,651 @@
+{
+  "scope": "native board and isolated feet, temporal delta evidence (not a biological movement rating)",
+  "frames": 36,
+  "binaryAlpha": true,
+  "withinLockedPalette": true,
+  "distinctNeutralViews": 4,
+  "allWalkFramesHaveAuthoredFootContact": true,
+  "reports": [
+    {
+      "direction": "down",
+      "walkFrameDeltaPixels": [
+        133,
+        127,
+        134
+      ],
+      "walkLoopDeltaPixels": 126,
+      "contactsAtY21": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "visibleBodyComponents8Connected": [
+        [
+          156
+        ],
+        [
+          158
+        ],
+        [
+          155
+        ],
+        [
+          157
+        ],
+        [
+          155
+        ],
+        [
+          156
+        ],
+        [
+          156
+        ],
+        [
+          136
+        ],
+        [
+          156
+        ]
+      ],
+      "gifs": {
+        "idle": {
+          "gif": {
+            "frames": 2,
+            "alphaErrors4x": [
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              112,
+              144
+            ],
+            "durationMs": [
+              360,
+              360
+            ]
+          },
+          "apng": {
+            "frames": 2,
+            "alphaErrors4x": [
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              0,
+              0
+            ],
+            "durationMs": [
+              360.0,
+              360.0
+            ]
+          }
+        },
+        "walk": {
+          "gif": {
+            "frames": 4,
+            "alphaErrors4x": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              96,
+              128,
+              96,
+              128
+            ],
+            "durationMs": [
+              150,
+              150,
+              150,
+              150
+            ]
+          },
+          "apng": {
+            "frames": 4,
+            "alphaErrors4x": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "durationMs": [
+              145.0,
+              145.0,
+              145.0,
+              145.0
+            ]
+          }
+        },
+        "peck": {
+          "gif": {
+            "frames": 3,
+            "alphaErrors4x": [
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              112,
+              64,
+              112
+            ],
+            "durationMs": [
+              180,
+              180,
+              240
+            ]
+          },
+          "apng": {
+            "frames": 3,
+            "alphaErrors4x": [
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              0,
+              0,
+              0
+            ],
+            "durationMs": [
+              180.0,
+              180.0,
+              240.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "direction": "up",
+      "walkFrameDeltaPixels": [
+        133,
+        127,
+        134
+      ],
+      "walkLoopDeltaPixels": 126,
+      "contactsAtY21": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "visibleBodyComponents8Connected": [
+        [
+          156
+        ],
+        [
+          158
+        ],
+        [
+          155
+        ],
+        [
+          157
+        ],
+        [
+          155
+        ],
+        [
+          156
+        ],
+        [
+          156
+        ],
+        [
+          135
+        ],
+        [
+          156
+        ]
+      ],
+      "gifs": {
+        "idle": {
+          "gif": {
+            "frames": 2,
+            "alphaErrors4x": [
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              112,
+              144
+            ],
+            "durationMs": [
+              360,
+              360
+            ]
+          },
+          "apng": {
+            "frames": 2,
+            "alphaErrors4x": [
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              0,
+              0
+            ],
+            "durationMs": [
+              360.0,
+              360.0
+            ]
+          }
+        },
+        "walk": {
+          "gif": {
+            "frames": 4,
+            "alphaErrors4x": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              96,
+              128,
+              96,
+              128
+            ],
+            "durationMs": [
+              150,
+              150,
+              150,
+              150
+            ]
+          },
+          "apng": {
+            "frames": 4,
+            "alphaErrors4x": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "durationMs": [
+              145.0,
+              145.0,
+              145.0,
+              145.0
+            ]
+          }
+        },
+        "peck": {
+          "gif": {
+            "frames": 3,
+            "alphaErrors4x": [
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              112,
+              80,
+              112
+            ],
+            "durationMs": [
+              180,
+              180,
+              240
+            ]
+          },
+          "apng": {
+            "frames": 3,
+            "alphaErrors4x": [
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              0,
+              0,
+              0
+            ],
+            "durationMs": [
+              180.0,
+              180.0,
+              240.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "direction": "left",
+      "walkFrameDeltaPixels": [
+        151,
+        145,
+        147
+      ],
+      "walkLoopDeltaPixels": 151,
+      "contactsAtY21": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "visibleBodyComponents8Connected": [
+        [
+          169
+        ],
+        [
+          171
+        ],
+        [
+          168
+        ],
+        [
+          168
+        ],
+        [
+          168
+        ],
+        [
+          167
+        ],
+        [
+          169
+        ],
+        [
+          151
+        ],
+        [
+          169
+        ]
+      ],
+      "gifs": {
+        "idle": {
+          "gif": {
+            "frames": 2,
+            "alphaErrors4x": [
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              112,
+              144
+            ],
+            "durationMs": [
+              360,
+              360
+            ]
+          },
+          "apng": {
+            "frames": 2,
+            "alphaErrors4x": [
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              0,
+              0
+            ],
+            "durationMs": [
+              360.0,
+              360.0
+            ]
+          }
+        },
+        "walk": {
+          "gif": {
+            "frames": 4,
+            "alphaErrors4x": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              96,
+              128,
+              96,
+              96
+            ],
+            "durationMs": [
+              150,
+              150,
+              150,
+              150
+            ]
+          },
+          "apng": {
+            "frames": 4,
+            "alphaErrors4x": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "durationMs": [
+              145.0,
+              145.0,
+              145.0,
+              145.0
+            ]
+          }
+        },
+        "peck": {
+          "gif": {
+            "frames": 3,
+            "alphaErrors4x": [
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              112,
+              96,
+              112
+            ],
+            "durationMs": [
+              180,
+              180,
+              240
+            ]
+          },
+          "apng": {
+            "frames": 3,
+            "alphaErrors4x": [
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              0,
+              0,
+              0
+            ],
+            "durationMs": [
+              180.0,
+              180.0,
+              240.0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "direction": "right",
+      "walkFrameDeltaPixels": [
+        150,
+        144,
+        146
+      ],
+      "walkLoopDeltaPixels": 150,
+      "contactsAtY21": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "visibleBodyComponents8Connected": [
+        [
+          169
+        ],
+        [
+          171
+        ],
+        [
+          168
+        ],
+        [
+          168
+        ],
+        [
+          168
+        ],
+        [
+          167
+        ],
+        [
+          169
+        ],
+        [
+          151
+        ],
+        [
+          169
+        ]
+      ],
+      "gifs": {
+        "idle": {
+          "gif": {
+            "frames": 2,
+            "alphaErrors4x": [
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              112,
+              144
+            ],
+            "durationMs": [
+              360,
+              360
+            ]
+          },
+          "apng": {
+            "frames": 2,
+            "alphaErrors4x": [
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              0,
+              0
+            ],
+            "durationMs": [
+              360.0,
+              360.0
+            ]
+          }
+        },
+        "walk": {
+          "gif": {
+            "frames": 4,
+            "alphaErrors4x": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              96,
+              128,
+              96,
+              96
+            ],
+            "durationMs": [
+              150,
+              150,
+              150,
+              150
+            ]
+          },
+          "apng": {
+            "frames": 4,
+            "alphaErrors4x": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "durationMs": [
+              145.0,
+              145.0,
+              145.0,
+              145.0
+            ]
+          }
+        },
+        "peck": {
+          "gif": {
+            "frames": 3,
+            "alphaErrors4x": [
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              112,
+              96,
+              112
+            ],
+            "durationMs": [
+              180,
+              180,
+              240
+            ]
+          },
+          "apng": {
+            "frames": 3,
+            "alphaErrors4x": [
+              0,
+              0,
+              0
+            ],
+            "visibleRgbErrors4x": [
+              0,
+              0,
+              0
+            ],
+            "durationMs": [
+              180.0,
+              180.0,
+              240.0
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "artisticScore": null
+}

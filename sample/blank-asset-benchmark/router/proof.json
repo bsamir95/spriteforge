@@ -1,0 +1,675 @@
+{
+  "scope": "disposable blank project, existing local keyword router, no old samples loaded, successful render is not semantic pass",
+  "schemaEvidence": {
+    "illustrationSubjects": [
+      "oak",
+      "pine",
+      "cherry",
+      "palm",
+      "bush",
+      "mushroom",
+      "flower",
+      "grass",
+      "rock",
+      "cactus",
+      "cloud",
+      "cottage",
+      "tower",
+      "fence",
+      "lantern",
+      "chest",
+      "potion",
+      "gem"
+    ],
+    "treeSpecies": [
+      "oak",
+      "pine"
+    ],
+    "characterTypes": [
+      "forest-traveler",
+      "orchard-keeper"
+    ],
+    "particleKinds": [
+      "fireflies",
+      "snow",
+      "rain",
+      "embers"
+    ]
+  },
+  "targets": [
+    {
+      "target": "anvil",
+      "language": "EN",
+      "prompt": "blacksmith anvil",
+      "status": "unsupported-or-rejected",
+      "error": {
+        "code": "NO_GENERATOR",
+        "message": "No matching local generator. Try tree, pine, cottage, chest, campfire, mushrooms, well, barrel, rocks, sign, grass, stone, snow, soil, wood or water."
+      },
+      "ms": 3,
+      "assetsAfter": 0
+    },
+    {
+      "target": "anvil",
+      "language": "AZ",
+      "prompt": "dəmirçi zindanı",
+      "status": "unsupported-or-rejected",
+      "error": {
+        "code": "NO_GENERATOR",
+        "message": "No matching local generator. Try tree, pine, cottage, chest, campfire, mushrooms, well, barrel, rocks, sign, grass, stone, snow, soil, wood or water."
+      },
+      "ms": 1,
+      "assetsAfter": 0
+    },
+    {
+      "target": "castle",
+      "language": "EN",
+      "prompt": "stone castle",
+      "status": "rendered-needs-semantic-review",
+      "ms": 11,
+      "assetId": "05e695ad-028",
+      "name": "stone texture",
+      "source": "Procedural",
+      "provenance": "",
+      "generator": {
+        "projectId": "cc9a6a94-63f",
+        "style": "pixel",
+        "seed": 752,
+        "width": 64,
+        "height": 64,
+        "density": 1,
+        "trunk": 0.46,
+        "season": "summer",
+        "species": "oak",
+        "prompt": "stone castle",
+        "kind": "stone"
+      },
+      "renderer": null,
+      "assetWidth": 64,
+      "assetHeight": 64,
+      "shape": [
+        64,
+        64
+      ],
+      "rgbaSha256": "6eba287de9f95f283827d8d62ff53fc6fcd8c5e66d8401268ccdb81b93a29285",
+      "png": "sample/blank-asset-benchmark/router/castle-EN.png"
+    },
+    {
+      "target": "castle",
+      "language": "AZ",
+      "prompt": "daş qəsr",
+      "status": "rendered-needs-semantic-review",
+      "ms": 7,
+      "assetId": "8feb1f8c-c11",
+      "name": "stone texture",
+      "source": "Procedural",
+      "provenance": "",
+      "generator": {
+        "projectId": "5e881759-d5d",
+        "style": "pixel",
+        "seed": 752,
+        "width": 64,
+        "height": 64,
+        "density": 1,
+        "trunk": 0.46,
+        "season": "summer",
+        "species": "oak",
+        "prompt": "daş qəsr",
+        "kind": "stone"
+      },
+      "renderer": null,
+      "assetWidth": 64,
+      "assetHeight": 64,
+      "shape": [
+        64,
+        64
+      ],
+      "rgbaSha256": "6eba287de9f95f283827d8d62ff53fc6fcd8c5e66d8401268ccdb81b93a29285",
+      "png": "sample/blank-asset-benchmark/router/castle-AZ.png"
+    },
+    {
+      "target": "greenhouse",
+      "language": "EN",
+      "prompt": "glass greenhouse",
+      "status": "rendered-needs-semantic-review",
+      "ms": 43,
+      "assetId": "b36f99b2-2cd",
+      "name": "Forest Cottage",
+      "source": "Procedural",
+      "provenance": "",
+      "generator": {
+        "kind": "cottage",
+        "revision": 2,
+        "style": "pixel",
+        "seed": 752,
+        "width": 64,
+        "height": 64,
+        "season": "summer",
+        "mood": "day",
+        "shadow": true,
+        "resolution": 80,
+        "detail": 1,
+        "density": 1,
+        "trunk": 0.46,
+        "wind": 0,
+        "thickness": 1
+      },
+      "renderer": "pixel",
+      "assetWidth": 64,
+      "assetHeight": 64,
+      "shape": [
+        64,
+        64
+      ],
+      "rgbaSha256": "30cdfe6c3ebf3e1517765edce210422c60237e936ef7a31d6b8786a8a16bff2f",
+      "png": "sample/blank-asset-benchmark/router/greenhouse-EN.png"
+    },
+    {
+      "target": "greenhouse",
+      "language": "AZ",
+      "prompt": "şüşəli istixana",
+      "status": "unsupported-or-rejected",
+      "error": {
+        "code": "NO_GENERATOR",
+        "message": "No matching local generator. Try tree, pine, cottage, chest, campfire, mushrooms, well, barrel, rocks, sign, grass, stone, snow, soil, wood or water."
+      },
+      "ms": 0,
+      "assetsAfter": 0
+    },
+    {
+      "target": "willow",
+      "language": "EN",
+      "prompt": "weeping willow tree",
+      "status": "rendered-needs-semantic-review",
+      "ms": 18,
+      "assetId": "406098b6-0b5",
+      "name": "Wild Oak",
+      "source": "Procedural",
+      "provenance": "",
+      "generator": {
+        "kind": "oak",
+        "revision": 2,
+        "style": "pixel",
+        "seed": 752,
+        "width": 64,
+        "height": 64,
+        "season": "summer",
+        "mood": "day",
+        "shadow": true,
+        "resolution": 80,
+        "detail": 1,
+        "density": 1,
+        "trunk": 0.46,
+        "wind": 0,
+        "thickness": 1
+      },
+      "renderer": "pixel",
+      "assetWidth": 64,
+      "assetHeight": 64,
+      "shape": [
+        64,
+        64
+      ],
+      "rgbaSha256": "c64f40ddbe1967ed3f458a33a86d288569e0d5b8165053a2780413d95f13a84d",
+      "png": "sample/blank-asset-benchmark/router/willow-EN.png"
+    },
+    {
+      "target": "willow",
+      "language": "AZ",
+      "prompt": "söyüd ağacı",
+      "status": "rendered-needs-semantic-review",
+      "ms": 15,
+      "assetId": "37c98c12-55f",
+      "name": "Wild Oak",
+      "source": "Procedural",
+      "provenance": "",
+      "generator": {
+        "kind": "oak",
+        "revision": 2,
+        "style": "pixel",
+        "seed": 752,
+        "width": 64,
+        "height": 64,
+        "season": "summer",
+        "mood": "day",
+        "shadow": true,
+        "resolution": 80,
+        "detail": 1,
+        "density": 1,
+        "trunk": 0.46,
+        "wind": 0,
+        "thickness": 1
+      },
+      "renderer": "pixel",
+      "assetWidth": 64,
+      "assetHeight": 64,
+      "shape": [
+        64,
+        64
+      ],
+      "rgbaSha256": "c64f40ddbe1967ed3f458a33a86d288569e0d5b8165053a2780413d95f13a84d",
+      "png": "sample/blank-asset-benchmark/router/willow-AZ.png"
+    },
+    {
+      "target": "birch",
+      "language": "EN",
+      "prompt": "silver birch tree",
+      "status": "rendered-needs-semantic-review",
+      "ms": 15,
+      "assetId": "f6708547-97a",
+      "name": "Wild Oak",
+      "source": "Procedural",
+      "provenance": "",
+      "generator": {
+        "kind": "oak",
+        "revision": 2,
+        "style": "pixel",
+        "seed": 752,
+        "width": 64,
+        "height": 64,
+        "season": "summer",
+        "mood": "day",
+        "shadow": true,
+        "resolution": 80,
+        "detail": 1,
+        "density": 1,
+        "trunk": 0.46,
+        "wind": 0,
+        "thickness": 1
+      },
+      "renderer": "pixel",
+      "assetWidth": 64,
+      "assetHeight": 64,
+      "shape": [
+        64,
+        64
+      ],
+      "rgbaSha256": "c64f40ddbe1967ed3f458a33a86d288569e0d5b8165053a2780413d95f13a84d",
+      "png": "sample/blank-asset-benchmark/router/birch-EN.png"
+    },
+    {
+      "target": "birch",
+      "language": "AZ",
+      "prompt": "ağcaqayın",
+      "status": "unsupported-or-rejected",
+      "error": {
+        "code": "NO_GENERATOR",
+        "message": "No matching local generator. Try tree, pine, cottage, chest, campfire, mushrooms, well, barrel, rocks, sign, grass, stone, snow, soil, wood or water."
+      },
+      "ms": 0,
+      "assetsAfter": 0
+    },
+    {
+      "target": "dead-tree",
+      "language": "EN",
+      "prompt": "dead crooked tree",
+      "status": "rendered-needs-semantic-review",
+      "ms": 16,
+      "assetId": "90c625d7-ec9",
+      "name": "Wild Oak",
+      "source": "Procedural",
+      "provenance": "",
+      "generator": {
+        "kind": "oak",
+        "revision": 2,
+        "style": "pixel",
+        "seed": 752,
+        "width": 64,
+        "height": 64,
+        "season": "summer",
+        "mood": "day",
+        "shadow": true,
+        "resolution": 80,
+        "detail": 1,
+        "density": 1,
+        "trunk": 0.46,
+        "wind": 0,
+        "thickness": 1
+      },
+      "renderer": "pixel",
+      "assetWidth": 64,
+      "assetHeight": 64,
+      "shape": [
+        64,
+        64
+      ],
+      "rgbaSha256": "c64f40ddbe1967ed3f458a33a86d288569e0d5b8165053a2780413d95f13a84d",
+      "png": "sample/blank-asset-benchmark/router/dead-tree-EN.png"
+    },
+    {
+      "target": "dead-tree",
+      "language": "AZ",
+      "prompt": "qurumuş əyri ağac",
+      "status": "rendered-needs-semantic-review",
+      "ms": 16,
+      "assetId": "4064671c-209",
+      "name": "Wild Oak",
+      "source": "Procedural",
+      "provenance": "",
+      "generator": {
+        "kind": "oak",
+        "revision": 2,
+        "style": "pixel",
+        "seed": 752,
+        "width": 64,
+        "height": 64,
+        "season": "summer",
+        "mood": "day",
+        "shadow": true,
+        "resolution": 80,
+        "detail": 1,
+        "density": 1,
+        "trunk": 0.46,
+        "wind": 0,
+        "thickness": 1
+      },
+      "renderer": "pixel",
+      "assetWidth": 64,
+      "assetHeight": 64,
+      "shape": [
+        64,
+        64
+      ],
+      "rgbaSha256": "c64f40ddbe1967ed3f458a33a86d288569e0d5b8165053a2780413d95f13a84d",
+      "png": "sample/blank-asset-benchmark/router/dead-tree-AZ.png"
+    },
+    {
+      "target": "lily",
+      "language": "EN",
+      "prompt": "water lily and lily pad",
+      "status": "rendered-needs-semantic-review",
+      "ms": 6,
+      "assetId": "290e2666-243",
+      "name": "water texture",
+      "source": "Procedural",
+      "provenance": "",
+      "generator": {
+        "projectId": "50c47de6-103",
+        "style": "pixel",
+        "seed": 752,
+        "width": 64,
+        "height": 64,
+        "density": 1,
+        "trunk": 0.46,
+        "season": "summer",
+        "species": "oak",
+        "prompt": "water lily and lily pad",
+        "kind": "water"
+      },
+      "renderer": null,
+      "assetWidth": 64,
+      "assetHeight": 64,
+      "shape": [
+        64,
+        64
+      ],
+      "rgbaSha256": "af4d33f3f9bf5d976ef410ab93c8b5e2babb494a8ba5ea6fd3de82b3e48594e0",
+      "png": "sample/blank-asset-benchmark/router/lily-EN.png"
+    },
+    {
+      "target": "lily",
+      "language": "AZ",
+      "prompt": "su zanbağı",
+      "status": "rendered-needs-semantic-review",
+      "ms": 6,
+      "assetId": "ca1c4987-7dd",
+      "name": "water texture",
+      "source": "Procedural",
+      "provenance": "",
+      "generator": {
+        "projectId": "049d742c-3f9",
+        "style": "pixel",
+        "seed": 752,
+        "width": 64,
+        "height": 64,
+        "density": 1,
+        "trunk": 0.46,
+        "season": "summer",
+        "species": "oak",
+        "prompt": "su zanbağı",
+        "kind": "water"
+      },
+      "renderer": null,
+      "assetWidth": 64,
+      "assetHeight": 64,
+      "shape": [
+        64,
+        64
+      ],
+      "rgbaSha256": "af4d33f3f9bf5d976ef410ab93c8b5e2babb494a8ba5ea6fd3de82b3e48594e0",
+      "png": "sample/blank-asset-benchmark/router/lily-AZ.png"
+    },
+    {
+      "target": "chicken",
+      "language": "EN",
+      "prompt": "four direction chicken",
+      "status": "unsupported-or-rejected",
+      "error": {
+        "code": "NO_GENERATOR",
+        "message": "No matching local generator. Try tree, pine, cottage, chest, campfire, mushrooms, well, barrel, rocks, sign, grass, stone, snow, soil, wood or water."
+      },
+      "ms": 0,
+      "assetsAfter": 0
+    },
+    {
+      "target": "chicken",
+      "language": "AZ",
+      "prompt": "dörd istiqamətli toyuq",
+      "status": "unsupported-or-rejected",
+      "error": {
+        "code": "NO_GENERATOR",
+        "message": "No matching local generator. Try tree, pine, cottage, chest, campfire, mushrooms, well, barrel, rocks, sign, grass, stone, snow, soil, wood or water."
+      },
+      "ms": 0,
+      "assetsAfter": 0
+    },
+    {
+      "target": "gazelle",
+      "language": "EN",
+      "prompt": "gazelle animal",
+      "status": "unsupported-or-rejected",
+      "error": {
+        "code": "NO_GENERATOR",
+        "message": "No matching local generator. Try tree, pine, cottage, chest, campfire, mushrooms, well, barrel, rocks, sign, grass, stone, snow, soil, wood or water."
+      },
+      "ms": 0,
+      "assetsAfter": 0
+    },
+    {
+      "target": "gazelle",
+      "language": "AZ",
+      "prompt": "ceyran",
+      "status": "unsupported-or-rejected",
+      "error": {
+        "code": "NO_GENERATOR",
+        "message": "No matching local generator. Try tree, pine, cottage, chest, campfire, mushrooms, well, barrel, rocks, sign, grass, stone, snow, soil, wood or water."
+      },
+      "ms": 0,
+      "assetsAfter": 0
+    },
+    {
+      "target": "swamp",
+      "language": "EN",
+      "prompt": "swamp wetland mud and shallow water",
+      "status": "rendered-needs-semantic-review",
+      "ms": 4,
+      "assetId": "66ea3cf1-357",
+      "name": "water texture",
+      "source": "Procedural",
+      "provenance": "",
+      "generator": {
+        "projectId": "59f74a8e-623",
+        "style": "pixel",
+        "seed": 752,
+        "width": 64,
+        "height": 64,
+        "density": 1,
+        "trunk": 0.46,
+        "season": "summer",
+        "species": "oak",
+        "prompt": "swamp wetland mud and shallow water",
+        "kind": "water"
+      },
+      "renderer": null,
+      "assetWidth": 64,
+      "assetHeight": 64,
+      "shape": [
+        64,
+        64
+      ],
+      "rgbaSha256": "af4d33f3f9bf5d976ef410ab93c8b5e2babb494a8ba5ea6fd3de82b3e48594e0",
+      "png": "sample/blank-asset-benchmark/router/swamp-EN.png"
+    },
+    {
+      "target": "swamp",
+      "language": "AZ",
+      "prompt": "bataqlıq və dayaz su",
+      "status": "rendered-needs-semantic-review",
+      "ms": 4,
+      "assetId": "092676e2-d8c",
+      "name": "water texture",
+      "source": "Procedural",
+      "provenance": "",
+      "generator": {
+        "projectId": "da7c0479-256",
+        "style": "pixel",
+        "seed": 752,
+        "width": 64,
+        "height": 64,
+        "density": 1,
+        "trunk": 0.46,
+        "season": "spring",
+        "species": "oak",
+        "prompt": "bataqlıq və dayaz su",
+        "kind": "water"
+      },
+      "renderer": null,
+      "assetWidth": 64,
+      "assetHeight": 64,
+      "shape": [
+        64,
+        64
+      ],
+      "rgbaSha256": "af4d33f3f9bf5d976ef410ab93c8b5e2babb494a8ba5ea6fd3de82b3e48594e0",
+      "png": "sample/blank-asset-benchmark/router/swamp-AZ.png"
+    },
+    {
+      "target": "fence",
+      "language": "EN",
+      "prompt": "wooden fence",
+      "status": "rendered-needs-semantic-review",
+      "ms": 14,
+      "assetId": "0dfc3d2b-8d0",
+      "name": "Wooden Fence",
+      "source": "Procedural",
+      "provenance": "",
+      "generator": {
+        "kind": "fence",
+        "revision": 2,
+        "style": "pixel",
+        "seed": 752,
+        "width": 64,
+        "height": 64,
+        "season": "summer",
+        "mood": "day",
+        "shadow": true,
+        "resolution": 80,
+        "detail": 1,
+        "density": 1,
+        "trunk": 0.46,
+        "wind": 0,
+        "thickness": 1
+      },
+      "renderer": "pixel",
+      "assetWidth": 64,
+      "assetHeight": 64,
+      "shape": [
+        64,
+        64
+      ],
+      "rgbaSha256": "85fd5837d4b7b6ce87546d78413d92edbe905bf4c2a9069012dee52842e2d579",
+      "png": "sample/blank-asset-benchmark/router/fence-EN.png"
+    },
+    {
+      "target": "fence",
+      "language": "AZ",
+      "prompt": "taxta hasar",
+      "status": "rendered-needs-semantic-review",
+      "ms": 8,
+      "assetId": "6ffb4df6-9c5",
+      "name": "wood texture",
+      "source": "Procedural",
+      "provenance": "",
+      "generator": {
+        "projectId": "fa99b081-6a4",
+        "style": "pixel",
+        "seed": 752,
+        "width": 64,
+        "height": 64,
+        "density": 1,
+        "trunk": 0.46,
+        "season": "summer",
+        "species": "oak",
+        "prompt": "taxta hasar",
+        "kind": "wood"
+      },
+      "renderer": null,
+      "assetWidth": 64,
+      "assetHeight": 64,
+      "shape": [
+        64,
+        64
+      ],
+      "rgbaSha256": "2e7a162b85625cf4a0932a588c2ad38d68371d899958751c663c7bade691dfdd",
+      "png": "sample/blank-asset-benchmark/router/fence-AZ.png"
+    },
+    {
+      "target": "butterfly",
+      "language": "EN",
+      "prompt": "butterfly",
+      "status": "unsupported-or-rejected",
+      "error": {
+        "code": "NO_GENERATOR",
+        "message": "No matching local generator. Try tree, pine, cottage, chest, campfire, mushrooms, well, barrel, rocks, sign, grass, stone, snow, soil, wood or water."
+      },
+      "ms": 0,
+      "assetsAfter": 0
+    },
+    {
+      "target": "butterfly",
+      "language": "AZ",
+      "prompt": "kəpənək",
+      "status": "unsupported-or-rejected",
+      "error": {
+        "code": "NO_GENERATOR",
+        "message": "No matching local generator. Try tree, pine, cottage, chest, campfire, mushrooms, well, barrel, rocks, sign, grass, stone, snow, soil, wood or water."
+      },
+      "ms": 0,
+      "assetsAfter": 0
+    },
+    {
+      "target": "wave",
+      "language": "EN",
+      "prompt": "shoreline breaking wave",
+      "status": "unsupported-or-rejected",
+      "error": {
+        "code": "NO_GENERATOR",
+        "message": "No matching local generator. Try tree, pine, cottage, chest, campfire, mushrooms, well, barrel, rocks, sign, grass, stone, snow, soil, wood or water."
+      },
+      "ms": 0,
+      "assetsAfter": 0
+    },
+    {
+      "target": "wave",
+      "language": "AZ",
+      "prompt": "sahilə vuran dalğa",
+      "status": "unsupported-or-rejected",
+      "error": {
+        "code": "NO_GENERATOR",
+        "message": "No matching local generator. Try tree, pine, cottage, chest, campfire, mushrooms, well, barrel, rocks, sign, grass, stone, snow, soil, wood or water."
+      },
+      "ms": 0,
+      "assetsAfter": 0
+    }
+  ]
+}

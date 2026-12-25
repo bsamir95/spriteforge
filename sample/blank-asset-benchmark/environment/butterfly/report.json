@@ -1,0 +1,133 @@
+{
+  "id": "butterfly",
+  "name": "Amber butterfly flutter",
+  "scope": "original flutter loop; no flight path or particle emitter",
+  "dimensions": [
+    24,
+    24
+  ],
+  "frameCount": 6,
+  "frameHashes": [
+    "ad2cda17b027e1bf4c763f769d794a7bbd81a19d5c960e2ca5b557c4d5f76565",
+    "7d252b2330c301a2f9b726571ce0e4662cec12334f73e59854c4f5a115752653",
+    "d273ab2c3706fcbb39c8079f10efe93c7c94ad1e2cee8220cb1f1a700d231dae",
+    "524543c0c0f65c1afa0a1f8c45e94ba261e32721b693322a68b62b1cb74f0895",
+    "1aa49d2a3e39e6bba4580369d0e25ae04c07884ed7e39134c6ef88dd9fc91e77",
+    "c58da89852497c3e8a6f8d6c38fbf12b6aa97961f9914c0b15e9bc488e9c8e14"
+  ],
+  "uniqueFrames": 6,
+  "frameDurationMs": [
+    95,
+    90,
+    75,
+    75,
+    90,
+    95
+  ],
+  "totalLoopMs": 520,
+  "loop": true,
+  "colors": [
+    "#342a32",
+    "#633e49",
+    "#94534d",
+    "#bd7459",
+    "#de9b70",
+    "#f1d79a"
+  ],
+  "offPalette": 0,
+  "partialAlphaPixels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "rootStable": null,
+  "seams": null,
+  "transitions": [
+    {
+      "changed": 127,
+      "covered": 224,
+      "fraction": 0.567
+    },
+    {
+      "changed": 136,
+      "covered": 193,
+      "fraction": 0.7047
+    },
+    {
+      "changed": 81,
+      "covered": 115,
+      "fraction": 0.7043
+    },
+    {
+      "changed": 75,
+      "covered": 109,
+      "fraction": 0.6881
+    },
+    {
+      "changed": 126,
+      "covered": 181,
+      "fraction": 0.6961
+    },
+    {
+      "changed": 117,
+      "covered": 216,
+      "fraction": 0.5417
+    }
+  ],
+  "source": "blank canvas, hand-authored native SDK draw strokes",
+  "sdkCalls": 45,
+  "atomicDrawingSteps": 59,
+  "toolCounts": {
+    "asset.create": 1,
+    "layer.update": 1,
+    "layer.create": 1,
+    "asset.update": 1,
+    "workflow.batch": 7,
+    "timeline.frame": 11,
+    "timeline.clip": 1,
+    "asset.inspect": 2,
+    "render.preview": 12,
+    "export.asset": 5,
+    "editable_asset.export": 1,
+    "project.export_file": 1,
+    "project.import_file": 1
+  },
+  "elapsedMs": 239,
+  "editableArchive": {
+    "file": "editable-project.spriteforge",
+    "sha256": "bc96c956f9f50f26cc864c47bfcbf46d29208c79b27cef84532206a995eae01b",
+    "bytes": 79950,
+    "reopenedAllFramesExact": true,
+    "editableSingleAssetUnsupported": "Editable archive requires a standalone static raster asset up to 256 px per side and 24 layers; animation, cels, rigs, vector and linked assets are unsupported"
+  },
+  "exports": {
+    "gif": {
+      "file": "native.gif",
+      "sha256": "caa7c73542fda0ecc984a879b7f9ba1acaef484656eb3fde9af9645464bbe25e",
+      "bytes": 1052
+    },
+    "apng": {
+      "file": "native.apng",
+      "sha256": "cf72aab02e285bcb0447d7161c57090981f012eb748f375850b0e7cf72f8f5a4",
+      "bytes": 2402
+    },
+    "frames": {
+      "file": "frames.zip",
+      "sha256": "c38cbbb292d4c20da559aca746ddf1e9797941853513cb9029cdf9c772fa16aa",
+      "bytes": 3310
+    },
+    "sheet": {
+      "file": "sheet.zip",
+      "sha256": "aec11d45408448e99081fcf0e20421bc64af94305ca8bb459e89717c1b587cbe",
+      "bytes": 1708
+    }
+  },
+  "preview": "board-1x.png",
+  "animatedPreview": "preview-4x.gif",
+  "assetId": "7bb174e7-9ce",
+  "artisticScore": null,
+  "reward": null
+}

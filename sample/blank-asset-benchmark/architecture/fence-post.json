@@ -1,0 +1,91 @@
+{
+  "id": "054ebe23-dc1",
+  "name": "Native cedar fence post",
+  "category": "Architecture",
+  "width": 12,
+  "height": 27,
+  "description": "",
+  "tags": [],
+  "favorite": false,
+  "projectId": "308a890e-912",
+  "styleId": "main",
+  "styleVersion": 2,
+  "pixelScale": 1,
+  "tileSize": 32,
+  "worldScale": 32,
+  "perspective": "Three-quarter",
+  "created": "2026-12-25T10:04:33.149Z",
+  "modified": "2026-12-25T10:04:33.161Z",
+  "version": 9,
+  "source": "Drawing",
+  "license": "Original",
+  "provenance": "",
+  "references": [],
+  "anchor": [
+    0.5,
+    0.8888888888888888
+  ],
+  "pivot": [
+    0.5,
+    0.8888888888888888
+  ],
+  "frames": [
+    {
+      "duration": 125,
+      "tag": "Idle",
+      "overrides": {}
+    }
+  ],
+  "layers": [
+    {
+      "name": "Cedar post",
+      "id": "2e0fd708-034",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    }
+  ],
+  "status": "Draft",
+  "approved": false,
+  "collision": {
+    "x": 2,
+    "y": 19,
+    "width": 8,
+    "height": 5
+  },
+  "modularComponent": {
+    "kind": "cedar-post",
+    "sockets": [
+      {
+        "name": "east",
+        "point": [
+          7,
+          10
+        ],
+        "accepts": [
+          "fence-corner-rail",
+          "fence-gate-span",
+          "fence-rail"
+        ]
+      },
+      {
+        "name": "west",
+        "point": [
+          3,
+          10
+        ],
+        "accepts": [
+          "fence-corner-rail",
+          "fence-gate-span",
+          "fence-rail"
+        ]
+      }
+    ]
+  },
+  "previewKey": "91ccab327bf3a1d41cbd86b6",
+  "hasSelection": false
+}

@@ -1,0 +1,87 @@
+{
+  "id": "5e756e6d-6b6",
+  "name": "Native cedar rail span",
+  "category": "Architecture",
+  "width": 26,
+  "height": 27,
+  "description": "",
+  "tags": [],
+  "favorite": false,
+  "projectId": "308a890e-912",
+  "styleId": "main",
+  "styleVersion": 2,
+  "pixelScale": 1,
+  "tileSize": 32,
+  "worldScale": 32,
+  "perspective": "Three-quarter",
+  "created": "2026-12-25T10:04:33.170Z",
+  "modified": "2026-12-25T10:04:33.181Z",
+  "version": 12,
+  "source": "Drawing",
+  "license": "Original",
+  "provenance": "",
+  "references": [],
+  "anchor": [
+    0.5,
+    0.8888888888888888
+  ],
+  "pivot": [
+    0.5,
+    0.8888888888888888
+  ],
+  "frames": [
+    {
+      "duration": 125,
+      "tag": "Idle",
+      "overrides": {}
+    }
+  ],
+  "layers": [
+    {
+      "name": "Two cedar rails",
+      "id": "d775718e-bf6",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    }
+  ],
+  "status": "Draft",
+  "approved": false,
+  "collision": {
+    "x": 0,
+    "y": 18,
+    "width": 26,
+    "height": 4
+  },
+  "modularComponent": {
+    "kind": "fence-rail",
+    "sockets": [
+      {
+        "name": "end",
+        "point": [
+          25,
+          10
+        ],
+        "accepts": [
+          "cedar-post"
+        ]
+      },
+      {
+        "name": "start",
+        "point": [
+          0,
+          10
+        ],
+        "accepts": [
+          "cedar-post"
+        ]
+      }
+    ]
+  },
+  "previewKey": "f44bbc2581ada54a57c9eb81",
+  "hasSelection": false
+}

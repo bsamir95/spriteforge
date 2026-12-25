@@ -1,0 +1,834 @@
+{
+  "scope": "Original blank native architecture benchmark, no imported art; constructor not used for unsupported battlement or glazed roof; walls/roof/fence manually authored; gate static, corner uses conservative rectangular collision not a full multi-rect collision mesh.",
+  "profile": "Blank Benchmark — Rustwater",
+  "reference": {
+    "url": "https://www.slynyrd.com/blog/2019/9/18/pixelblog-21-top-down-objects",
+    "principles": "Consistent 3/4 projection, tile-scale sizing and subtle ground-contact shadows; no assets used from reference."
+  },
+  "testCommand": "node scripts/blank-asset-benchmark/architecture-pilot.js",
+  "engineExports": [
+    {
+      "engine": "godot",
+      "byteLength": 13031,
+      "sha256": "9fd2005ea9afef0ea41ee252425d5ab0e50793eb8c3efc6c954af86806f954e6",
+      "exactNativeAtlasFrames": 6,
+      "metadataExact": true,
+      "runtimeExecuted": false
+    },
+    {
+      "engine": "phaser",
+      "byteLength": 12801,
+      "sha256": "0e29b54ac57ffdce80207d68246d92bf36a992b49f8be52d74e5ccf9904c32f6",
+      "exactNativeAtlasFrames": 6,
+      "metadataExact": true,
+      "runtimeExecuted": false
+    }
+  ],
+  "rows": [
+    {
+      "slug": "anvil-tongs",
+      "name": "Rustwater smithy · anvil and tongs",
+      "assetId": "eeaa53f0-7ca",
+      "frameCount": 1,
+      "technical": "pass",
+      "reason": "Native palette, editable archive and output PNG verified",
+      "profile": "Blank Benchmark — Rustwater",
+      "pngPath": "anvil-tongs.png",
+      "archivePath": "anvil-tongs.sfasset.zip",
+      "jsonPath": "anvil-tongs.json",
+      "dimensions": [
+        48,
+        40
+      ],
+      "anchor": [
+        0.5,
+        0.775
+      ],
+      "pivot": [
+        0.5,
+        0.775
+      ],
+      "collision": {
+        "x": 8,
+        "y": 21,
+        "width": 29,
+        "height": 10
+      },
+      "layerCount": 4,
+      "colors": [
+        "#28483d",
+        "#342a32",
+        "#503c42",
+        "#51505b",
+        "#6b6870",
+        "#8a8580",
+        "#ada49a",
+        "#d1c5b0"
+      ],
+      "visiblePixels": 819,
+      "nativePngSha256": "22a2f21978b18f4bdd2ab29d37546d2c9914af0bc1a61bd5188794de632ca765",
+      "editableBytes": 1469,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank-native",
+      "toolCounts": {
+        "asset.create": 1,
+        "render.preview": 11,
+        "asset.update": 1,
+        "layer.update": 1,
+        "draw.stroke": 16,
+        "layer.create": 3,
+        "history.undo": 2,
+        "history.redo": 1,
+        "asset.inspect": 3,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1,
+        "export.asset": 2
+      },
+      "actualApiCalls": 44,
+      "wallMs": 112,
+      "nativeStrokeCount": 16,
+      "lastDrawingUndoRedoExact": true
+    },
+    {
+      "slug": "castle",
+      "name": "Rustwater · stone gatehouse castle",
+      "assetId": "f727262a-557",
+      "frameCount": 1,
+      "technical": "pass",
+      "reason": "Native palette, editable archive and output PNG verified",
+      "profile": "Blank Benchmark — Rustwater",
+      "pngPath": "castle.png",
+      "archivePath": "castle.sfasset.zip",
+      "jsonPath": "castle.json",
+      "dimensions": [
+        128,
+        120
+      ],
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "pivot": [
+        0.5,
+        0.9
+      ],
+      "collision": {
+        "x": 12,
+        "y": 75,
+        "width": 105,
+        "height": 33
+      },
+      "layerCount": 7,
+      "colors": [
+        "#28483d",
+        "#342a32",
+        "#3e6548",
+        "#503c42",
+        "#51505b",
+        "#633e49",
+        "#694936",
+        "#6b6870",
+        "#896047",
+        "#8a8580",
+        "#ada49a",
+        "#b18b52",
+        "#bd7459",
+        "#d1c5b0",
+        "#e0b969"
+      ],
+      "visiblePixels": 9851,
+      "nativePngSha256": "946e8bf9967c1afc46ca50161d792b19c8ea999703be2363d1ae341987b6472e",
+      "editableBytes": 5907,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank-native",
+      "toolCounts": {
+        "asset.create": 1,
+        "render.preview": 14,
+        "asset.update": 1,
+        "layer.update": 1,
+        "draw.stroke": 179,
+        "layer.create": 6,
+        "history.undo": 2,
+        "history.redo": 1,
+        "asset.inspect": 3,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1,
+        "export.asset": 2
+      },
+      "actualApiCalls": 213,
+      "wallMs": 663,
+      "nativeStrokeCount": 179,
+      "lastDrawingUndoRedoExact": true
+    },
+    {
+      "slug": "greenhouse",
+      "name": "Rustwater · timber and glass greenhouse",
+      "assetId": "db8de86d-cc2",
+      "frameCount": 1,
+      "technical": "pass",
+      "reason": "Native palette, editable archive and output PNG verified",
+      "profile": "Blank Benchmark — Rustwater",
+      "pngPath": "greenhouse.png",
+      "archivePath": "greenhouse.sfasset.zip",
+      "jsonPath": "greenhouse.json",
+      "dimensions": [
+        96,
+        84
+      ],
+      "anchor": [
+        0.5,
+        0.8809523809523809
+      ],
+      "pivot": [
+        0.5,
+        0.8809523809523809
+      ],
+      "collision": {
+        "x": 10,
+        "y": 51,
+        "width": 76,
+        "height": 21
+      },
+      "layerCount": 6,
+      "colors": [
+        "#28483d",
+        "#31535a",
+        "#342a32",
+        "#3e6548",
+        "#47777c",
+        "#503c42",
+        "#51505b",
+        "#694936",
+        "#6b6870",
+        "#70a2a0",
+        "#896047",
+        "#8a8580",
+        "#a4c7b8",
+        "#ada49a",
+        "#b18b52",
+        "#b47b52",
+        "#d1c5b0",
+        "#d9a36a"
+      ],
+      "visiblePixels": 5222,
+      "nativePngSha256": "65f4a74a297321fd63e5832c4907cbddd693f9ea871caebade51c2a891d16890",
+      "editableBytes": 3987,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank-native",
+      "toolCounts": {
+        "asset.create": 1,
+        "render.preview": 13,
+        "asset.update": 1,
+        "layer.update": 1,
+        "draw.stroke": 65,
+        "layer.create": 5,
+        "history.undo": 2,
+        "history.redo": 1,
+        "asset.inspect": 3,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1,
+        "export.asset": 2
+      },
+      "actualApiCalls": 97,
+      "wallMs": 235,
+      "nativeStrokeCount": 65,
+      "lastDrawingUndoRedoExact": true
+    },
+    {
+      "slug": "fence-post",
+      "name": "Native cedar fence post",
+      "assetId": "054ebe23-dc1",
+      "frameCount": 1,
+      "technical": "pass",
+      "reason": "Native palette, editable archive and output PNG verified",
+      "profile": "Blank Benchmark — Rustwater",
+      "pngPath": "fence-post.png",
+      "archivePath": "fence-post.sfasset.zip",
+      "jsonPath": "fence-post.json",
+      "dimensions": [
+        12,
+        27
+      ],
+      "anchor": [
+        0.5,
+        0.8888888888888888
+      ],
+      "pivot": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": {
+        "x": 2,
+        "y": 19,
+        "width": 8,
+        "height": 5
+      },
+      "layerCount": 1,
+      "colors": [
+        "#342a32",
+        "#694936",
+        "#896047",
+        "#b47b52",
+        "#d9a36a"
+      ],
+      "visiblePixels": 189,
+      "nativePngSha256": "f4309e81de2121ea93643edc6a802a9dd482aa005039817b1159e6ea811c4bd8",
+      "editableBytes": 807,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank-native",
+      "toolCounts": {
+        "asset.create": 1,
+        "render.preview": 8,
+        "asset.update": 1,
+        "layer.update": 1,
+        "draw.stroke": 5,
+        "history.undo": 2,
+        "history.redo": 1,
+        "asset.inspect": 4,
+        "modular_component.register": 1,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1,
+        "export.asset": 2
+      },
+      "actualApiCalls": 29,
+      "wallMs": 21,
+      "nativeStrokeCount": 5,
+      "registeredSocketKind": "cedar-post"
+    },
+    {
+      "slug": "fence-rail",
+      "name": "Native cedar rail span",
+      "assetId": "5e756e6d-6b6",
+      "frameCount": 1,
+      "technical": "pass",
+      "reason": "Native palette, editable archive and output PNG verified",
+      "profile": "Blank Benchmark — Rustwater",
+      "pngPath": "fence-rail.png",
+      "archivePath": "fence-rail.sfasset.zip",
+      "jsonPath": "fence-rail.json",
+      "dimensions": [
+        26,
+        27
+      ],
+      "anchor": [
+        0.5,
+        0.8888888888888888
+      ],
+      "pivot": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": {
+        "x": 0,
+        "y": 18,
+        "width": 26,
+        "height": 4
+      },
+      "layerCount": 1,
+      "colors": [
+        "#342a32",
+        "#694936",
+        "#896047",
+        "#b47b52",
+        "#d9a36a"
+      ],
+      "visiblePixels": 336,
+      "nativePngSha256": "d76f9ba14716a3f4cd91a80c1f9f850e145ebc78239055e4272c75ecc0af9b2d",
+      "editableBytes": 803,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank-native",
+      "toolCounts": {
+        "asset.create": 1,
+        "render.preview": 8,
+        "asset.update": 1,
+        "layer.update": 1,
+        "draw.stroke": 8,
+        "history.undo": 2,
+        "history.redo": 1,
+        "asset.inspect": 4,
+        "modular_component.register": 1,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1,
+        "export.asset": 2
+      },
+      "actualApiCalls": 32,
+      "wallMs": 19,
+      "nativeStrokeCount": 8,
+      "registeredSocketKind": "fence-rail"
+    },
+    {
+      "slug": "fence-corner-rail",
+      "name": "Native cedar corner return",
+      "assetId": "e8cf9e75-8c8",
+      "frameCount": 1,
+      "technical": "pass",
+      "reason": "Native palette, editable archive and output PNG verified",
+      "profile": "Blank Benchmark — Rustwater",
+      "pngPath": "fence-corner-rail.png",
+      "archivePath": "fence-corner-rail.sfasset.zip",
+      "jsonPath": "fence-corner-rail.json",
+      "dimensions": [
+        22,
+        36
+      ],
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "pivot": [
+        0.5,
+        0.9166666666666666
+      ],
+      "collision": {
+        "x": 0,
+        "y": 22,
+        "width": 22,
+        "height": 10
+      },
+      "layerCount": 1,
+      "colors": [
+        "#342a32",
+        "#694936",
+        "#896047",
+        "#b47b52"
+      ],
+      "visiblePixels": 330,
+      "nativePngSha256": "0e6d53f7226ef6f57e2030d3f9867a0a7f694f921f02e600d3bac7d639b5a7fe",
+      "editableBytes": 900,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank-native",
+      "toolCounts": {
+        "asset.create": 1,
+        "render.preview": 8,
+        "asset.update": 1,
+        "layer.update": 1,
+        "draw.stroke": 6,
+        "history.undo": 2,
+        "history.redo": 1,
+        "asset.inspect": 4,
+        "modular_component.register": 1,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1,
+        "export.asset": 2
+      },
+      "actualApiCalls": 30,
+      "wallMs": 18,
+      "nativeStrokeCount": 6,
+      "registeredSocketKind": "fence-corner-rail"
+    },
+    {
+      "slug": "fence-gate-span",
+      "name": "Native cedar gate with hinge",
+      "assetId": "a0aaca2b-3ad",
+      "frameCount": 1,
+      "technical": "pass",
+      "reason": "Native palette, editable archive and output PNG verified",
+      "profile": "Blank Benchmark — Rustwater",
+      "pngPath": "fence-gate-span.png",
+      "archivePath": "fence-gate-span.sfasset.zip",
+      "jsonPath": "fence-gate-span.json",
+      "dimensions": [
+        26,
+        27
+      ],
+      "anchor": [
+        0.5,
+        0.8888888888888888
+      ],
+      "pivot": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": {
+        "x": 0,
+        "y": 18,
+        "width": 26,
+        "height": 4
+      },
+      "layerCount": 1,
+      "colors": [
+        "#342a32",
+        "#503c42",
+        "#694936",
+        "#896047",
+        "#b18b52",
+        "#b47b52",
+        "#d9a36a"
+      ],
+      "visiblePixels": 390,
+      "nativePngSha256": "ddf61a7564039c176b2acdb7f27a33c4cdb9a3259d7a349b4c1f30f1f1755eda",
+      "editableBytes": 891,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank-native",
+      "toolCounts": {
+        "asset.create": 1,
+        "render.preview": 8,
+        "asset.update": 1,
+        "layer.update": 1,
+        "draw.stroke": 13,
+        "history.undo": 2,
+        "history.redo": 1,
+        "asset.inspect": 4,
+        "modular_component.register": 1,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1,
+        "export.asset": 2
+      },
+      "actualApiCalls": 37,
+      "wallMs": 24,
+      "nativeStrokeCount": 13,
+      "registeredSocketKind": "fence-gate-span"
+    },
+    {
+      "slug": "fence-straight",
+      "name": "Rustwater fence-straight",
+      "assetId": "97d9db1f-722",
+      "frameCount": 1,
+      "technical": "pass",
+      "reason": "Native palette, editable archive and output PNG verified",
+      "profile": "Blank Benchmark — Rustwater",
+      "pngPath": "fence-straight.png",
+      "archivePath": "fence-straight.sfasset.zip",
+      "jsonPath": "fence-straight.json",
+      "dimensions": [
+        42,
+        34
+      ],
+      "anchor": [
+        0.5,
+        0.8529411764705882
+      ],
+      "pivot": [
+        0.5,
+        0.8529411764705882
+      ],
+      "collision": {
+        "x": 3,
+        "y": 23,
+        "width": 36,
+        "height": 7
+      },
+      "layerCount": 3,
+      "colors": [
+        "#342a32",
+        "#694936",
+        "#896047",
+        "#b47b52",
+        "#d9a36a"
+      ],
+      "visiblePixels": 638,
+      "nativePngSha256": "dde3dc6255f566e9956c2874a535870709ee197702bddfe0c2eaa3eb1a78dc9f",
+      "editableBytes": 1237,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank-native",
+      "toolCounts": {
+        "workspace.inspect": 2,
+        "modular_assembly.preview": 2,
+        "modular_assembly.apply": 2,
+        "render.preview": 7,
+        "history.undo": 2,
+        "asset.inspect": 4,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1,
+        "export.asset": 2
+      },
+      "actualApiCalls": 24,
+      "wallMs": 37,
+      "assembly": "registered compatible sockets",
+      "socketPlacements": [
+        {
+          "origin": [
+            2,
+            4
+          ],
+          "target": [
+            2,
+            4
+          ]
+        },
+        {
+          "origin": [
+            9,
+            4
+          ],
+          "target": [
+            9,
+            14
+          ]
+        },
+        {
+          "origin": [
+            31,
+            4
+          ],
+          "target": [
+            34,
+            14
+          ]
+        }
+      ],
+      "assemblyUndoExact": true
+    },
+    {
+      "slug": "fence-corner",
+      "name": "Rustwater fence-corner",
+      "assetId": "83a8024a-1a9",
+      "frameCount": 1,
+      "technical": "pass",
+      "reason": "Native palette, editable archive and output PNG verified",
+      "profile": "Blank Benchmark — Rustwater",
+      "pngPath": "fence-corner.png",
+      "archivePath": "fence-corner.sfasset.zip",
+      "jsonPath": "fence-corner.json",
+      "dimensions": [
+        74,
+        58
+      ],
+      "anchor": [
+        0.47297297297297297,
+        0.7413793103448276
+      ],
+      "pivot": [
+        0.47297297297297297,
+        0.7413793103448276
+      ],
+      "collision": {
+        "x": 3,
+        "y": 25,
+        "width": 68,
+        "height": 17
+      },
+      "layerCount": 5,
+      "colors": [
+        "#342a32",
+        "#694936",
+        "#896047",
+        "#b47b52",
+        "#d9a36a"
+      ],
+      "visiblePixels": 1065,
+      "nativePngSha256": "edae2774d7f75b2e4294ad0a954c1e441df02b6867ed5262fa7b6c13f1b0f081",
+      "editableBytes": 1764,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank-native",
+      "toolCounts": {
+        "workspace.inspect": 2,
+        "modular_assembly.preview": 2,
+        "modular_assembly.apply": 2,
+        "render.preview": 9,
+        "history.undo": 2,
+        "asset.inspect": 4,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1,
+        "export.asset": 2
+      },
+      "actualApiCalls": 26,
+      "wallMs": 37,
+      "assembly": "five-part L: registered compatible sockets, straight run plus receding native return",
+      "socketPlacements": [
+        {
+          "origin": [
+            2,
+            16
+          ],
+          "target": [
+            2,
+            16
+          ]
+        },
+        {
+          "origin": [
+            9,
+            16
+          ],
+          "target": [
+            9,
+            26
+          ]
+        },
+        {
+          "origin": [
+            31,
+            16
+          ],
+          "target": [
+            34,
+            26
+          ]
+        },
+        {
+          "origin": [
+            38,
+            16
+          ],
+          "target": [
+            38,
+            26
+          ]
+        },
+        {
+          "origin": [
+            56,
+            7
+          ],
+          "target": [
+            59,
+            17
+          ]
+        }
+      ],
+      "assemblyUndoExact": true
+    },
+    {
+      "slug": "fence-gate",
+      "name": "Rustwater fence-gate",
+      "assetId": "da374437-627",
+      "frameCount": 1,
+      "technical": "pass",
+      "reason": "Native palette, editable archive and output PNG verified",
+      "profile": "Blank Benchmark — Rustwater",
+      "pngPath": "fence-gate.png",
+      "archivePath": "fence-gate.sfasset.zip",
+      "jsonPath": "fence-gate.json",
+      "dimensions": [
+        42,
+        34
+      ],
+      "anchor": [
+        0.5,
+        0.8529411764705882
+      ],
+      "pivot": [
+        0.5,
+        0.8529411764705882
+      ],
+      "collision": {
+        "x": 3,
+        "y": 23,
+        "width": 36,
+        "height": 7
+      },
+      "layerCount": 3,
+      "colors": [
+        "#342a32",
+        "#503c42",
+        "#694936",
+        "#896047",
+        "#b18b52",
+        "#b47b52",
+        "#d9a36a"
+      ],
+      "visiblePixels": 678,
+      "nativePngSha256": "65353d7b090e5a522ab3a15385a0057d9cf33bcf33d234e6efe07084d5af4f49",
+      "editableBytes": 1306,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank-native",
+      "toolCounts": {
+        "workspace.inspect": 2,
+        "modular_assembly.preview": 2,
+        "modular_assembly.apply": 2,
+        "render.preview": 7,
+        "history.undo": 2,
+        "asset.inspect": 4,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1,
+        "export.asset": 2
+      },
+      "actualApiCalls": 24,
+      "wallMs": 43,
+      "assembly": "registered compatible sockets; closed gate, no gameplay open animation",
+      "socketPlacements": [
+        {
+          "origin": [
+            2,
+            4
+          ],
+          "target": [
+            2,
+            4
+          ]
+        },
+        {
+          "origin": [
+            9,
+            4
+          ],
+          "target": [
+            9,
+            14
+          ]
+        },
+        {
+          "origin": [
+            31,
+            4
+          ],
+          "target": [
+            34,
+            14
+          ]
+        }
+      ],
+      "assemblyUndoExact": true
+    }
+  ],
+  "totalApiCalls": 597,
+  "tools": {
+    "project.create": 1,
+    "workspace.inspect": 9,
+    "style.update": 1,
+    "asset.create": 7,
+    "render.preview": 125,
+    "asset.update": 7,
+    "layer.update": 7,
+    "draw.stroke": 292,
+    "layer.create": 14,
+    "history.undo": 20,
+    "history.redo": 7,
+    "asset.inspect": 37,
+    "editable_asset.export": 10,
+    "editable_asset.preview": 10,
+    "editable_asset.restore": 10,
+    "export.asset": 20,
+    "modular_component.register": 4,
+    "modular_assembly.preview": 6,
+    "modular_assembly.apply": 6,
+    "export.engine": 2,
+    "project.export_file": 1,
+    "project.import_file": 1
+  },
+  "elapsedMs": 1439,
+  "portableAllFramesExact": true,
+  "artisticScore": null,
+  "productionChanged": false
+}

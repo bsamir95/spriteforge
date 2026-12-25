@@ -1,0 +1,708 @@
+{
+  "schemaVersion": 1,
+  "group": "botany",
+  "originalBlankProject": true,
+  "profileLocked": true,
+  "profile": {
+    "id": "main",
+    "name": "Blank Benchmark — Rustwater",
+    "version": 2,
+    "primary": "Detailed pixel art",
+    "secondary": "Rustic fantasy",
+    "atmosphere": "Cozy rustic",
+    "perspective": "Three-quarter",
+    "palette": [
+      "#342a32",
+      "#503c42",
+      "#694936",
+      "#896047",
+      "#b47b52",
+      "#d9a36a",
+      "#eac58a",
+      "#51505b",
+      "#6b6870",
+      "#8a8580",
+      "#ada49a",
+      "#d1c5b0",
+      "#28483d",
+      "#3e6548",
+      "#58804d",
+      "#79a15a",
+      "#a9bc72",
+      "#633e49",
+      "#94534d",
+      "#bd7459",
+      "#de9b70",
+      "#31535a",
+      "#47777c",
+      "#70a2a0",
+      "#a4c7b8",
+      "#b18b52",
+      "#e0b969",
+      "#f1d79a"
+    ],
+    "locked": true,
+    "tileSize": 32,
+    "pixelScale": 1,
+    "worldScale": 32,
+    "lighting": "Upper left",
+    "shadow": "Lower right",
+    "outline": 1,
+    "outlineColor": "#342a32",
+    "shading": "Clustered",
+    "references": [],
+    "masters": [],
+    "constraints": [],
+    "forbidden": [],
+    "materials": {
+      "grass": [
+        "#28483D",
+        "#3E6548",
+        "#58804D",
+        "#79A15A"
+      ],
+      "soil": [
+        "#694936",
+        "#896047",
+        "#B47B52",
+        "#D9A36A"
+      ]
+    },
+    "notes": ""
+  },
+  "sourceImagesImported": 0,
+  "sourceImageGeneration": false,
+  "projectFile": "botany.spriteforge",
+  "projectSha256": "4ae52a3718274baed46f298d763fac2a35424671a08bb2f70c406c17ddabb9a3",
+  "toolUsage": {
+    "project.create": 8,
+    "workspace.inspect": 1,
+    "style.update": 1,
+    "style.get": 1,
+    "asset.create": 7,
+    "render.preview": 98,
+    "layer.update": 7,
+    "workflow.batch": 31,
+    "layer.create": 28,
+    "asset.update": 7,
+    "asset.inspect": 14,
+    "editable_asset.export": 7,
+    "editable_asset.preview": 7,
+    "editable_asset.restore": 7,
+    "project.export_file": 1,
+    "project.import_file": 1
+  },
+  "durationMs": 2079.12,
+  "targets": [
+    {
+      "id": "cd98d974-f83",
+      "slug": "willow",
+      "name": "River weeping willow",
+      "width": 80,
+      "height": 96,
+      "frames": 1,
+      "assetMode": "blank transparent source",
+      "blankBefore": true,
+      "blankFile": "willow-blank.png",
+      "blankSha256": "2aec679714d1e773f17ffa6d301db83b26fa2941ecf9a45de342556cd894a2ce",
+      "nativeFile": "willow.png",
+      "nativeSha256": "52138e98ddf5b4db88c622d8f98393764690422c58515875c52ae35d6bdf6900",
+      "archiveFile": "willow.sfasset.zip",
+      "archiveSha256": "d18b9abbb9066d2dee36b57eeb1733e272c0e8eeca3cd5e0126825f8a8efa946",
+      "layers": [
+        {
+          "name": "Ground shadow",
+          "file": "willow-layer-0.png",
+          "sha256": "8443dc86b6dbc7ca2f1dd03e721c07b6c6feee4a75b19ed0e6485e978bdaf9a4"
+        },
+        {
+          "name": "Rear branches and canopy",
+          "file": "willow-layer-1.png",
+          "sha256": "bdbdc923cb098fc3c2c47bd87e68bed1f253f08e6d4a94615dd9f3fcd4a5b7d5"
+        },
+        {
+          "name": "Trunk and roots",
+          "file": "willow-layer-2.png",
+          "sha256": "c86b4c3dfb2019c5f5fe2f2e5e6d9e52b8979af86994a6f2dc09064e506541bc"
+        },
+        {
+          "name": "Main foliage or snow",
+          "file": "willow-layer-3.png",
+          "sha256": "9b2031ca672c597e033563dc703246c5ddecaef980dfccdb29711d8e1f3b3ccd"
+        },
+        {
+          "name": "Light-side clusters and bark details",
+          "file": "willow-layer-4.png",
+          "sha256": "40ad4f6ddfdd7088059f1cbc88efdafe6d697b4354d93640bd279eec3b1dde08"
+        }
+      ],
+      "anchor": [
+        0.5125,
+        0.8854166666666666
+      ],
+      "collision": {
+        "x": 34,
+        "y": 78,
+        "width": 14,
+        "height": 8
+      },
+      "toolUsage": {
+        "project.create": 1,
+        "asset.create": 1,
+        "render.preview": 13,
+        "layer.update": 1,
+        "workflow.batch": 5,
+        "layer.create": 4,
+        "asset.update": 1,
+        "asset.inspect": 2,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1
+      },
+      "nativeDrawStrokes": 59,
+      "durationMs": 321.57,
+      "paletteHistogram": {
+        "#28483d": 863,
+        "#3e6548": 1031,
+        "#58804d": 804,
+        "#79a15a": 337,
+        "#a9bc72": 16,
+        "#342a32": 233,
+        "#694936": 217,
+        "#b47b52": 36,
+        "#896047": 75,
+        "#d9a36a": 12,
+        "#503c42": 1
+      },
+      "exactEditableRoundTrip": true,
+      "layerPixelsExact": true,
+      "attempts": 2,
+      "exactPortableReopen": true
+    },
+    {
+      "id": "86b50957-e35",
+      "slug": "birch",
+      "name": "Silver birch",
+      "width": 48,
+      "height": 96,
+      "frames": 1,
+      "assetMode": "blank transparent source",
+      "blankBefore": true,
+      "blankFile": "birch-blank.png",
+      "blankSha256": "8d0681679f41decdc52ed7d1b090f2e6abc28f99624da6435a912ca835c8f271",
+      "nativeFile": "birch.png",
+      "nativeSha256": "3f7094a4a9a0a763a06ae938e6c3d154330b942952cc6e7a2f03834c43004877",
+      "archiveFile": "birch.sfasset.zip",
+      "archiveSha256": "92e2499d0cd202effab33ce5b6a0181c46e840507ae9a3f0ead3a28cbea85021",
+      "layers": [
+        {
+          "name": "Ground shadow",
+          "file": "birch-layer-0.png",
+          "sha256": "742ad200c440b2fb5952bcd6c131792e6f0bd4153fb9bbc538d93d0fff5066bb"
+        },
+        {
+          "name": "Rear branches and canopy",
+          "file": "birch-layer-1.png",
+          "sha256": "adc5b2b6f38ecaa343e2e38f8441fa464ac8153f868bcac01381b079c8e59caf"
+        },
+        {
+          "name": "Trunk and roots",
+          "file": "birch-layer-2.png",
+          "sha256": "c18bf0161462afd351300ea8fde2fa2e1f21d394800a23413f68fdc33f04c3de"
+        },
+        {
+          "name": "Main foliage or snow",
+          "file": "birch-layer-3.png",
+          "sha256": "5589628f713f2a795b4329039a324f430dd98235e025a669145614a700ee1f2a"
+        },
+        {
+          "name": "Light-side clusters and bark details",
+          "file": "birch-layer-4.png",
+          "sha256": "f7c0abe6c1fb5cc5b010d7cf96eedf9c71339677ca2731f16b884093dc85920d"
+        }
+      ],
+      "anchor": [
+        0.5,
+        0.8854166666666666
+      ],
+      "collision": {
+        "x": 20,
+        "y": 79,
+        "width": 8,
+        "height": 7
+      },
+      "toolUsage": {
+        "project.create": 1,
+        "asset.create": 1,
+        "render.preview": 13,
+        "layer.update": 1,
+        "workflow.batch": 5,
+        "layer.create": 4,
+        "asset.update": 1,
+        "asset.inspect": 2,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1
+      },
+      "nativeDrawStrokes": 59,
+      "durationMs": 189.91,
+      "paletteHistogram": {
+        "#28483d": 788,
+        "#58804d": 426,
+        "#3e6548": 56,
+        "#79a15a": 165,
+        "#a9bc72": 26,
+        "#51505b": 129,
+        "#d1c5b0": 112,
+        "#ada49a": 84,
+        "#6b6870": 3,
+        "#8a8580": 4,
+        "#503c42": 8
+      },
+      "exactEditableRoundTrip": true,
+      "layerPixelsExact": true,
+      "attempts": 2,
+      "exactPortableReopen": true
+    },
+    {
+      "id": "7c177d71-196",
+      "slug": "dead",
+      "name": "Wind-split dead tree",
+      "width": 64,
+      "height": 80,
+      "frames": 1,
+      "assetMode": "blank transparent source",
+      "blankBefore": true,
+      "blankFile": "dead-blank.png",
+      "blankSha256": "43476b547f7c7fca226ace449fe270c01a8bbcf682e9b6ac77eb0871da42c354",
+      "nativeFile": "dead.png",
+      "nativeSha256": "ab213b6537ac8c39bc92826423e10a8f4482a5d500e6854de788d270a4d20e46",
+      "archiveFile": "dead.sfasset.zip",
+      "archiveSha256": "e14a50a788dd090da4a914dbe4008cdbbdda2460640ecc09eb14bb5b7460173a",
+      "layers": [
+        {
+          "name": "Ground shadow",
+          "file": "dead-layer-0.png",
+          "sha256": "5803a63ac8eccfa8035595aa49d7956c4274222762cab1102eadd4fcf1e084ee"
+        },
+        {
+          "name": "Rear branches and canopy",
+          "file": "dead-layer-1.png",
+          "sha256": "43476b547f7c7fca226ace449fe270c01a8bbcf682e9b6ac77eb0871da42c354"
+        },
+        {
+          "name": "Trunk and roots",
+          "file": "dead-layer-2.png",
+          "sha256": "b35199cd2a2f606baa500a19dae7a65d828fe9871c68ccc341bab970658dd6e9"
+        },
+        {
+          "name": "Main foliage or snow",
+          "file": "dead-layer-3.png",
+          "sha256": "43476b547f7c7fca226ace449fe270c01a8bbcf682e9b6ac77eb0871da42c354"
+        },
+        {
+          "name": "Light-side clusters and bark details",
+          "file": "dead-layer-4.png",
+          "sha256": "26f29c593ff663f0da12c572b881b8abc9d8fd930ce2b139d9fa7f5929c8d6a0"
+        }
+      ],
+      "anchor": [
+        0.34375,
+        0.875
+      ],
+      "collision": {
+        "x": 16,
+        "y": 63,
+        "width": 12,
+        "height": 8
+      },
+      "toolUsage": {
+        "project.create": 1,
+        "asset.create": 1,
+        "render.preview": 13,
+        "layer.update": 1,
+        "workflow.batch": 3,
+        "layer.create": 4,
+        "asset.update": 1,
+        "asset.inspect": 2,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1
+      },
+      "nativeDrawStrokes": 24,
+      "durationMs": 214.71,
+      "paletteHistogram": {
+        "#342a32": 454,
+        "#694936": 374,
+        "#b47b52": 98,
+        "#896047": 97,
+        "#d9a36a": 4,
+        "#503c42": 8,
+        "#28483d": 65
+      },
+      "exactEditableRoundTrip": true,
+      "layerPixelsExact": true,
+      "attempts": 1,
+      "exactPortableReopen": true
+    },
+    {
+      "id": "2fe2fd9d-c19",
+      "slug": "spring",
+      "name": "Hollow orchard tree · spring blossom",
+      "width": 72,
+      "height": 88,
+      "frames": 1,
+      "assetMode": "blank transparent source",
+      "blankBefore": true,
+      "blankFile": "spring-blank.png",
+      "blankSha256": "1552ae523307e40618d10ae8952c4b9f479f5e8ee5b9abdabf300afc6157ce92",
+      "nativeFile": "spring.png",
+      "nativeSha256": "7140f227eacd141f1c1951fae6d2c442b5a85659f94f27a6d2bcd39d4ca661d4",
+      "archiveFile": "spring.sfasset.zip",
+      "archiveSha256": "1e0635bac54d06677755b9aef7727c7cfca00f63beaf91bc695138c237d0f978",
+      "layers": [
+        {
+          "name": "Ground shadow",
+          "file": "spring-layer-0.png",
+          "sha256": "2b77c9862fbb094868f0bbb9f76d1716b6445a2af95e09f572e415ffb585ce9e"
+        },
+        {
+          "name": "Rear branches and canopy",
+          "file": "spring-layer-1.png",
+          "sha256": "7efb7287ff3e9832f046799091b0232be25ce0a8d2e9ca85eda622519c56922c"
+        },
+        {
+          "name": "Trunk and roots",
+          "file": "spring-layer-2.png",
+          "sha256": "cb4591525d41eea0260ab1a9a294c9fdc7cc0632ebfa4d25035ad4f71b17777b"
+        },
+        {
+          "name": "Main foliage or snow",
+          "file": "spring-layer-3.png",
+          "sha256": "8a1e6451ad69a27bc5008545a32da0843c7209f81d6cef95c5b5833b8c0d893b"
+        },
+        {
+          "name": "Light-side clusters and bark details",
+          "file": "spring-layer-4.png",
+          "sha256": "615ecb82399d9a525fad5995cfb99256c72d0ede0575990bda1f6166e4c2483a"
+        }
+      ],
+      "anchor": [
+        0.4861111111111111,
+        0.875
+      ],
+      "collision": {
+        "x": 28,
+        "y": 69,
+        "width": 14,
+        "height": 9
+      },
+      "toolUsage": {
+        "project.create": 1,
+        "asset.create": 1,
+        "render.preview": 13,
+        "layer.update": 1,
+        "workflow.batch": 5,
+        "layer.create": 4,
+        "asset.update": 1,
+        "asset.inspect": 2,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1
+      },
+      "nativeDrawStrokes": 98,
+      "durationMs": 453.66,
+      "paletteHistogram": {
+        "#94534d": 267,
+        "#de9b70": 186,
+        "#f1d79a": 78,
+        "#b18b52": 13,
+        "#eac58a": 88,
+        "#28483d": 196,
+        "#3e6548": 51,
+        "#342a32": 361,
+        "#694936": 353,
+        "#58804d": 17,
+        "#896047": 106,
+        "#b47b52": 51,
+        "#503c42": 8,
+        "#d9a36a": 5
+      },
+      "exactEditableRoundTrip": true,
+      "layerPixelsExact": true,
+      "attempts": 2,
+      "exactPortableReopen": true
+    },
+    {
+      "id": "e7c5f7df-d03",
+      "slug": "summer",
+      "name": "Hollow orchard tree · summer canopy",
+      "width": 72,
+      "height": 88,
+      "frames": 1,
+      "assetMode": "blank transparent source",
+      "blankBefore": true,
+      "blankFile": "summer-blank.png",
+      "blankSha256": "1552ae523307e40618d10ae8952c4b9f479f5e8ee5b9abdabf300afc6157ce92",
+      "nativeFile": "summer.png",
+      "nativeSha256": "f93d1d602aa8472a20fd42090bf651129a05383c6ae226a5a64b48134f78fe70",
+      "archiveFile": "summer.sfasset.zip",
+      "archiveSha256": "7fd973437029c728052b873ee57c5942c6adc647c6af071d21e10558b2da4519",
+      "layers": [
+        {
+          "name": "Ground shadow",
+          "file": "summer-layer-0.png",
+          "sha256": "2b77c9862fbb094868f0bbb9f76d1716b6445a2af95e09f572e415ffb585ce9e"
+        },
+        {
+          "name": "Rear branches and canopy",
+          "file": "summer-layer-1.png",
+          "sha256": "97b2b3033389506df044103d1650a7cffd33ed337358a14e0e5cecd3190ef41b"
+        },
+        {
+          "name": "Trunk and roots",
+          "file": "summer-layer-2.png",
+          "sha256": "cb4591525d41eea0260ab1a9a294c9fdc7cc0632ebfa4d25035ad4f71b17777b"
+        },
+        {
+          "name": "Main foliage or snow",
+          "file": "summer-layer-3.png",
+          "sha256": "c59a5c65fb2ad16c05070ee070dbe8aa8bffd68e5d6ac0946708b3d2ef35ce9b"
+        },
+        {
+          "name": "Light-side clusters and bark details",
+          "file": "summer-layer-4.png",
+          "sha256": "742d4553d1d6a4b1f6d7fa63b6c7c8dc7b76cdf45b1295ecdca777f9631913bf"
+        }
+      ],
+      "anchor": [
+        0.4861111111111111,
+        0.875
+      ],
+      "collision": {
+        "x": 28,
+        "y": 69,
+        "width": 14,
+        "height": 9
+      },
+      "toolUsage": {
+        "project.create": 1,
+        "asset.create": 1,
+        "render.preview": 13,
+        "layer.update": 1,
+        "workflow.batch": 5,
+        "layer.create": 4,
+        "asset.update": 1,
+        "asset.inspect": 2,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1
+      },
+      "nativeDrawStrokes": 62,
+      "durationMs": 382.07,
+      "paletteHistogram": {
+        "#28483d": 999,
+        "#3e6548": 444,
+        "#58804d": 666,
+        "#342a32": 173,
+        "#79a15a": 361,
+        "#a9bc72": 27,
+        "#896047": 37,
+        "#694936": 127,
+        "#503c42": 8,
+        "#b47b52": 45,
+        "#d9a36a": 5
+      },
+      "exactEditableRoundTrip": true,
+      "layerPixelsExact": true,
+      "attempts": 2,
+      "exactPortableReopen": true
+    },
+    {
+      "id": "5d5c669c-996",
+      "slug": "autumn",
+      "name": "Hollow orchard tree · autumn sparse",
+      "width": 72,
+      "height": 88,
+      "frames": 1,
+      "assetMode": "blank transparent source",
+      "blankBefore": true,
+      "blankFile": "autumn-blank.png",
+      "blankSha256": "1552ae523307e40618d10ae8952c4b9f479f5e8ee5b9abdabf300afc6157ce92",
+      "nativeFile": "autumn.png",
+      "nativeSha256": "7556dddc0b935dadab479f67c56cec0e89cb7718f076f2717d778a4008481e5f",
+      "archiveFile": "autumn.sfasset.zip",
+      "archiveSha256": "6faf3743bf7a8f441ceb3ea26dbe29a21318d50eafd4fe30284cdfee4fa4157e",
+      "layers": [
+        {
+          "name": "Ground shadow",
+          "file": "autumn-layer-0.png",
+          "sha256": "0ad55a7906bed9ec08f06cec595c2adb596788d34c0320a6643515963ed92e83"
+        },
+        {
+          "name": "Rear branches and canopy",
+          "file": "autumn-layer-1.png",
+          "sha256": "6269083732225e16bcb7289e9453bdc2396386462768f8d3d39c019a88ea43f3"
+        },
+        {
+          "name": "Trunk and roots",
+          "file": "autumn-layer-2.png",
+          "sha256": "cb4591525d41eea0260ab1a9a294c9fdc7cc0632ebfa4d25035ad4f71b17777b"
+        },
+        {
+          "name": "Main foliage or snow",
+          "file": "autumn-layer-3.png",
+          "sha256": "b7cdb97e06e2f62a45c1d0e2ccee29a3e855a434b04c0a07b26afedaf281ccb0"
+        },
+        {
+          "name": "Light-side clusters and bark details",
+          "file": "autumn-layer-4.png",
+          "sha256": "9e69dcdce0acd7bc06a1357a4311750e31fb313ca2efae9a440fdb1bec2dcc33"
+        }
+      ],
+      "anchor": [
+        0.4861111111111111,
+        0.875
+      ],
+      "collision": {
+        "x": 28,
+        "y": 69,
+        "width": 14,
+        "height": 9
+      },
+      "toolUsage": {
+        "project.create": 1,
+        "asset.create": 1,
+        "render.preview": 13,
+        "layer.update": 1,
+        "workflow.batch": 5,
+        "layer.create": 4,
+        "asset.update": 1,
+        "asset.inspect": 2,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1
+      },
+      "nativeDrawStrokes": 62,
+      "durationMs": 325.81,
+      "paletteHistogram": {
+        "#694936": 530,
+        "#633e49": 374,
+        "#342a32": 340,
+        "#b18b52": 179,
+        "#e0b969": 64,
+        "#b47b52": 57,
+        "#bd7459": 154,
+        "#896047": 104,
+        "#503c42": 8,
+        "#d9a36a": 5,
+        "#28483d": 63
+      },
+      "exactEditableRoundTrip": true,
+      "layerPixelsExact": true,
+      "attempts": 2,
+      "exactPortableReopen": true
+    },
+    {
+      "id": "904ca054-36a",
+      "slug": "winter",
+      "name": "Hollow orchard tree · winter snowfall",
+      "width": 72,
+      "height": 88,
+      "frames": 1,
+      "assetMode": "blank transparent source",
+      "blankBefore": true,
+      "blankFile": "winter-blank.png",
+      "blankSha256": "1552ae523307e40618d10ae8952c4b9f479f5e8ee5b9abdabf300afc6157ce92",
+      "nativeFile": "winter.png",
+      "nativeSha256": "b6a8e8cbd2cfa60c552ae53b79b413f0b7d587e7cee6faa110ffc6ee056aab85",
+      "archiveFile": "winter.sfasset.zip",
+      "archiveSha256": "8b0bb480b99ecb94df1467bb93599daecde9765140d71d3b45fe4103728e37d6",
+      "layers": [
+        {
+          "name": "Ground shadow",
+          "file": "winter-layer-0.png",
+          "sha256": "3fcece72a1224c8b83a3509fe50b31346d884ed5ccbf819da9f4a78109ce45bc"
+        },
+        {
+          "name": "Rear branches and canopy",
+          "file": "winter-layer-1.png",
+          "sha256": "1552ae523307e40618d10ae8952c4b9f479f5e8ee5b9abdabf300afc6157ce92"
+        },
+        {
+          "name": "Trunk and roots",
+          "file": "winter-layer-2.png",
+          "sha256": "cb4591525d41eea0260ab1a9a294c9fdc7cc0632ebfa4d25035ad4f71b17777b"
+        },
+        {
+          "name": "Main foliage or snow",
+          "file": "winter-layer-3.png",
+          "sha256": "1552ae523307e40618d10ae8952c4b9f479f5e8ee5b9abdabf300afc6157ce92"
+        },
+        {
+          "name": "Light-side clusters and bark details",
+          "file": "winter-layer-4.png",
+          "sha256": "66dd6bf6d2dafa92993aa8932e90d7d04f44d8e3779f296d81277cd5cf2d5b56"
+        }
+      ],
+      "anchor": [
+        0.4861111111111111,
+        0.875
+      ],
+      "collision": {
+        "x": 28,
+        "y": 69,
+        "width": 14,
+        "height": 9
+      },
+      "toolUsage": {
+        "project.create": 1,
+        "asset.create": 1,
+        "render.preview": 13,
+        "layer.update": 1,
+        "workflow.batch": 3,
+        "layer.create": 4,
+        "asset.update": 1,
+        "asset.inspect": 2,
+        "editable_asset.export": 1,
+        "editable_asset.preview": 1,
+        "editable_asset.restore": 1
+      },
+      "nativeDrawStrokes": 39,
+      "durationMs": 103.59,
+      "paletteHistogram": {
+        "#342a32": 468,
+        "#d1c5b0": 38,
+        "#70a2a0": 37,
+        "#47777c": 98,
+        "#694936": 421,
+        "#896047": 136,
+        "#b47b52": 45,
+        "#503c42": 8,
+        "#d9a36a": 5,
+        "#28483d": 57,
+        "#a4c7b8": 19
+      },
+      "exactEditableRoundTrip": true,
+      "layerPixelsExact": true,
+      "attempts": 1,
+      "exactPortableReopen": true
+    }
+  ],
+  "tests": {
+    "blankSources": 7,
+    "canonicalPaletteBinaryAlpha": 7,
+    "exactEditableRoundTrip": 7,
+    "exactPortableReopen": 7,
+    "layerPixelRoundTrips": 35
+  },
+  "proof": {
+    "contactSheet": "native-contact-sheet.png",
+    "contactSheet4x": "nearest-4x-contact-sheet.png"
+  },
+  "supportGaps": [
+    "Manually authored shape placements; no tested automatic species inference or seasonal generator.",
+    "No claimed generalized animation, wind, physics, engine import or premium artistic quality."
+  ],
+  "automaticArtScore": false
+}

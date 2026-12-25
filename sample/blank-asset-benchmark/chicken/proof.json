@@ -1,0 +1,1316 @@
+{
+  "scope": "original blank native SDK chicken, 24×24 canvas, four editable assets and generic linked direction-set copies; no humanoid rig",
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "drawMs": 439,
+  "toolCalls": {
+    "style.update": {
+      "count": 1,
+      "ms": 5.959822000000145
+    },
+    "asset.create": {
+      "count": 4,
+      "ms": 4.432835000000068
+    },
+    "asset.update": {
+      "count": 4,
+      "ms": 6.243068999999878
+    },
+    "layer.update": {
+      "count": 4,
+      "ms": 4.33582999999976
+    },
+    "layer.create": {
+      "count": 12,
+      "ms": 9.177519999999959
+    },
+    "workflow.batch": {
+      "count": 52,
+      "ms": 404.4951090000004
+    },
+    "asset.inspect": {
+      "count": 16,
+      "ms": 8.062584000000925
+    },
+    "render.preview": {
+      "count": 252,
+      "ms": 155.42860900000005
+    },
+    "export.asset": {
+      "count": 24,
+      "ms": 96.72298799999953
+    },
+    "character.preview_direction_set": {
+      "count": 1,
+      "ms": 5.637908000000152
+    },
+    "character.create_direction_set": {
+      "count": 1,
+      "ms": 2.538487000000032
+    },
+    "character.export_direction_set": {
+      "count": 1,
+      "ms": 11.332574999999906
+    },
+    "export.engine": {
+      "count": 2,
+      "ms": 27.398547000000008
+    },
+    "project.export_file": {
+      "count": 1,
+      "ms": 30.220419999999876
+    },
+    "project.import_file": {
+      "count": 1,
+      "ms": 20.62866800000006
+    },
+    "quality.review_style_pack": {
+      "count": 1,
+      "ms": 60.269551999999976
+    }
+  },
+  "batchInnerSteps": 998,
+  "frames": 36,
+  "clipCount": 12,
+  "engineExport": [
+    "godot",
+    "phaser"
+  ],
+  "engineRuntimePlayed": false,
+  "portableExact": 36,
+  "linkedPortableExact": 36,
+  "linkedExact": 36,
+  "directionalExportExact": 36,
+  "directionSet": {
+    "id": "d47423d0-a17",
+    "members": {
+      "down": "3d9b32f4-9de",
+      "left": "8c068f06-c93",
+      "right": "a74d39fb-7be",
+      "up": "9f173342-146"
+    }
+  },
+  "editableArchive": "project .spriteforge supports animation; standalone editable_asset.export rejected animation; no false static copy",
+  "rows": [
+    {
+      "dir": "down",
+      "assetId": "2429d6fc-34b",
+      "frames": [
+        {
+          "index": 0,
+          "tag": "idle",
+          "duration": 360,
+          "sha256": "adcf2d1154ec4dea1df9a8c599532f45d6717fbec19cd95452f11bd7ed0d3f2f",
+          "bounds": {
+            "x": 5,
+            "y": 4,
+            "w": 14,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 19,
+            "w": 9,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 4,
+            "w": 9,
+            "h": 11
+          }
+        },
+        {
+          "index": 1,
+          "tag": "idle",
+          "duration": 360,
+          "sha256": "aaa0aa2ef62a391a683b26b5b90ecf0579885d5085272cc175a2ac3c1caec1b8",
+          "bounds": {
+            "x": 5,
+            "y": 3,
+            "w": 14,
+            "h": 20
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 18,
+            "w": 9,
+            "h": 4
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 3,
+            "w": 9,
+            "h": 11
+          }
+        },
+        {
+          "index": 2,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "8c584d42dcb8bfe70890fb32efdd95a53fe569dad6ea4f958e47847564c7dcf4",
+          "bounds": {
+            "x": 5,
+            "y": 4,
+            "w": 14,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 18,
+            "w": 9,
+            "h": 4
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 4,
+            "w": 9,
+            "h": 11
+          }
+        },
+        {
+          "index": 3,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "cd9d9562b0acdb91995692dc39e213d3dae1a8e0b52c1cd72120571622bf5cfe",
+          "bounds": {
+            "x": 5,
+            "y": 3,
+            "w": 14,
+            "h": 20
+          },
+          "feetBounds": {
+            "x": 9,
+            "y": 17,
+            "w": 7,
+            "h": 5
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 3,
+            "w": 9,
+            "h": 11
+          }
+        },
+        {
+          "index": 4,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "aaf0f3e6b81d88c2a1b411ec26310eec7e0ab9ea55ae6a4fd459f88a6adb1f92",
+          "bounds": {
+            "x": 5,
+            "y": 4,
+            "w": 14,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 18,
+            "w": 9,
+            "h": 4
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 4,
+            "w": 9,
+            "h": 11
+          }
+        },
+        {
+          "index": 5,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "2e6b8ad2794b5d32c0c2f5546505060428cc87087cebc3225bafe139b7d2386b",
+          "bounds": {
+            "x": 5,
+            "y": 3,
+            "w": 14,
+            "h": 20
+          },
+          "feetBounds": {
+            "x": 9,
+            "y": 17,
+            "w": 7,
+            "h": 5
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 3,
+            "w": 9,
+            "h": 11
+          }
+        },
+        {
+          "index": 6,
+          "tag": "peck",
+          "duration": 180,
+          "sha256": "adcf2d1154ec4dea1df9a8c599532f45d6717fbec19cd95452f11bd7ed0d3f2f",
+          "bounds": {
+            "x": 5,
+            "y": 4,
+            "w": 14,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 19,
+            "w": 9,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 4,
+            "w": 9,
+            "h": 11
+          }
+        },
+        {
+          "index": 7,
+          "tag": "peck",
+          "duration": 180,
+          "sha256": "cf2b58465f02418d292ce4ad53f7d73b1895d3a2fbb3f8199bb24c6c115df15c",
+          "bounds": {
+            "x": 5,
+            "y": 9,
+            "w": 14,
+            "h": 14
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 19,
+            "w": 9,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 13,
+            "w": 9,
+            "h": 7
+          }
+        },
+        {
+          "index": 8,
+          "tag": "peck",
+          "duration": 240,
+          "sha256": "adcf2d1154ec4dea1df9a8c599532f45d6717fbec19cd95452f11bd7ed0d3f2f",
+          "bounds": {
+            "x": 5,
+            "y": 4,
+            "w": 14,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 19,
+            "w": 9,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 4,
+            "w": 9,
+            "h": 11
+          }
+        }
+      ],
+      "clips": [
+        {
+          "tag": "idle",
+          "direction": "down",
+          "loop": true
+        },
+        {
+          "tag": "walk",
+          "direction": "down",
+          "loop": true
+        },
+        {
+          "tag": "peck",
+          "direction": "down",
+          "loop": false
+        }
+      ],
+      "portableAllFramesExact": true
+    },
+    {
+      "dir": "up",
+      "assetId": "5b9a6e84-7c8",
+      "frames": [
+        {
+          "index": 0,
+          "tag": "idle",
+          "duration": 360,
+          "sha256": "b5a619fb63e36e15e5aa92ee355af19047924160abd5aea1c767f3b838364523",
+          "bounds": {
+            "x": 5,
+            "y": 4,
+            "w": 14,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 19,
+            "w": 9,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 4,
+            "w": 9,
+            "h": 14
+          }
+        },
+        {
+          "index": 1,
+          "tag": "idle",
+          "duration": 360,
+          "sha256": "ac15c0beaa4195dc33533009b94d4f2d8218e541982137d7ef1b342cc5f831a8",
+          "bounds": {
+            "x": 5,
+            "y": 3,
+            "w": 14,
+            "h": 20
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 18,
+            "w": 9,
+            "h": 4
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 3,
+            "w": 9,
+            "h": 14
+          }
+        },
+        {
+          "index": 2,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "b56a92f8e5e628a4f3f077da8a41fa2a4d133bace6d7927ec58fbcafaebc7fb1",
+          "bounds": {
+            "x": 5,
+            "y": 4,
+            "w": 14,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 18,
+            "w": 9,
+            "h": 4
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 4,
+            "w": 9,
+            "h": 14
+          }
+        },
+        {
+          "index": 3,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "358039aec0b7d35e93a061a9ca70847012e7ec6574329b50cc46c708ed64cabb",
+          "bounds": {
+            "x": 5,
+            "y": 3,
+            "w": 14,
+            "h": 20
+          },
+          "feetBounds": {
+            "x": 9,
+            "y": 17,
+            "w": 7,
+            "h": 5
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 3,
+            "w": 9,
+            "h": 14
+          }
+        },
+        {
+          "index": 4,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "a0fc1253f48e1eaab2b96d5eecfac5c5aac25736efa9a6bfa82c39456ef6f195",
+          "bounds": {
+            "x": 5,
+            "y": 4,
+            "w": 14,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 18,
+            "w": 9,
+            "h": 4
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 4,
+            "w": 9,
+            "h": 14
+          }
+        },
+        {
+          "index": 5,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "53815f59f0394ca3daf0ab5c78eb637ef237e05971ced38ebb4e7e940543c3d0",
+          "bounds": {
+            "x": 5,
+            "y": 3,
+            "w": 14,
+            "h": 20
+          },
+          "feetBounds": {
+            "x": 9,
+            "y": 17,
+            "w": 7,
+            "h": 5
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 3,
+            "w": 9,
+            "h": 14
+          }
+        },
+        {
+          "index": 6,
+          "tag": "peck",
+          "duration": 180,
+          "sha256": "b5a619fb63e36e15e5aa92ee355af19047924160abd5aea1c767f3b838364523",
+          "bounds": {
+            "x": 5,
+            "y": 4,
+            "w": 14,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 19,
+            "w": 9,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 4,
+            "w": 9,
+            "h": 14
+          }
+        },
+        {
+          "index": 7,
+          "tag": "peck",
+          "duration": 180,
+          "sha256": "3826a6e8b84abe96401402ceac0723da73e71978c9d968d1f71babeae093546a",
+          "bounds": {
+            "x": 5,
+            "y": 8,
+            "w": 14,
+            "h": 15
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 19,
+            "w": 9,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 9,
+            "y": 8,
+            "w": 7,
+            "h": 8
+          }
+        },
+        {
+          "index": 8,
+          "tag": "peck",
+          "duration": 240,
+          "sha256": "b5a619fb63e36e15e5aa92ee355af19047924160abd5aea1c767f3b838364523",
+          "bounds": {
+            "x": 5,
+            "y": 4,
+            "w": 14,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 19,
+            "w": 9,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 8,
+            "y": 4,
+            "w": 9,
+            "h": 14
+          }
+        }
+      ],
+      "clips": [
+        {
+          "tag": "idle",
+          "direction": "up",
+          "loop": true
+        },
+        {
+          "tag": "walk",
+          "direction": "up",
+          "loop": true
+        },
+        {
+          "tag": "peck",
+          "direction": "up",
+          "loop": false
+        }
+      ],
+      "portableAllFramesExact": true
+    },
+    {
+      "dir": "left",
+      "assetId": "366d0514-637",
+      "frames": [
+        {
+          "index": 0,
+          "tag": "idle",
+          "duration": 360,
+          "sha256": "d16a979f242406088eadada4149bd96ff79b25d85d21856a4a5dee72854a4784",
+          "bounds": {
+            "x": 2,
+            "y": 4,
+            "w": 19,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 7,
+            "y": 19,
+            "w": 8,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 2,
+            "y": 4,
+            "w": 9,
+            "h": 10
+          }
+        },
+        {
+          "index": 1,
+          "tag": "idle",
+          "duration": 360,
+          "sha256": "20627135390a06bcf8eab123c392985c124a4906a4b4ab0795bb1d347894ea7f",
+          "bounds": {
+            "x": 2,
+            "y": 3,
+            "w": 19,
+            "h": 20
+          },
+          "feetBounds": {
+            "x": 7,
+            "y": 18,
+            "w": 8,
+            "h": 4
+          },
+          "headBounds": {
+            "x": 2,
+            "y": 3,
+            "w": 9,
+            "h": 10
+          }
+        },
+        {
+          "index": 2,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "e4ecc479a76b55625842c72e7978923d6fc8c80bb7bf48cf5fb2fcb66f8db93d",
+          "bounds": {
+            "x": 2,
+            "y": 4,
+            "w": 19,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 6,
+            "y": 18,
+            "w": 11,
+            "h": 4
+          },
+          "headBounds": {
+            "x": 2,
+            "y": 4,
+            "w": 9,
+            "h": 10
+          }
+        },
+        {
+          "index": 3,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "5176712c0042381e5f880a010083f8688d7f371932a65703272d015fc1ecbb2d",
+          "bounds": {
+            "x": 2,
+            "y": 3,
+            "w": 19,
+            "h": 20
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 17,
+            "w": 6,
+            "h": 5
+          },
+          "headBounds": {
+            "x": 2,
+            "y": 3,
+            "w": 9,
+            "h": 10
+          }
+        },
+        {
+          "index": 4,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "fedd4823454148418fa72e6dc7d87c9308374ef509b968af25f010579e611d61",
+          "bounds": {
+            "x": 2,
+            "y": 4,
+            "w": 19,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 7,
+            "y": 18,
+            "w": 9,
+            "h": 4
+          },
+          "headBounds": {
+            "x": 2,
+            "y": 4,
+            "w": 9,
+            "h": 10
+          }
+        },
+        {
+          "index": 5,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "5b85a7f4abfcdc275ddb0886fc7ab2ab4c88b9e3a0cc49cec7b5e7c9b9e2f186",
+          "bounds": {
+            "x": 2,
+            "y": 3,
+            "w": 19,
+            "h": 20
+          },
+          "feetBounds": {
+            "x": 9,
+            "y": 17,
+            "w": 5,
+            "h": 5
+          },
+          "headBounds": {
+            "x": 2,
+            "y": 3,
+            "w": 9,
+            "h": 10
+          }
+        },
+        {
+          "index": 6,
+          "tag": "peck",
+          "duration": 180,
+          "sha256": "d16a979f242406088eadada4149bd96ff79b25d85d21856a4a5dee72854a4784",
+          "bounds": {
+            "x": 2,
+            "y": 4,
+            "w": 19,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 7,
+            "y": 19,
+            "w": 8,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 2,
+            "y": 4,
+            "w": 9,
+            "h": 10
+          }
+        },
+        {
+          "index": 7,
+          "tag": "peck",
+          "duration": 180,
+          "sha256": "e11d021fff26da120714928171ea578cc03d75e7388bd916669d6793f8db92e2",
+          "bounds": {
+            "x": 2,
+            "y": 8,
+            "w": 19,
+            "h": 15
+          },
+          "feetBounds": {
+            "x": 7,
+            "y": 19,
+            "w": 8,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 2,
+            "y": 12,
+            "w": 8,
+            "h": 7
+          }
+        },
+        {
+          "index": 8,
+          "tag": "peck",
+          "duration": 240,
+          "sha256": "d16a979f242406088eadada4149bd96ff79b25d85d21856a4a5dee72854a4784",
+          "bounds": {
+            "x": 2,
+            "y": 4,
+            "w": 19,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 7,
+            "y": 19,
+            "w": 8,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 2,
+            "y": 4,
+            "w": 9,
+            "h": 10
+          }
+        }
+      ],
+      "clips": [
+        {
+          "tag": "idle",
+          "direction": "left",
+          "loop": true
+        },
+        {
+          "tag": "walk",
+          "direction": "left",
+          "loop": true
+        },
+        {
+          "tag": "peck",
+          "direction": "left",
+          "loop": false
+        }
+      ],
+      "portableAllFramesExact": true
+    },
+    {
+      "dir": "right",
+      "assetId": "6c005c50-61c",
+      "frames": [
+        {
+          "index": 0,
+          "tag": "idle",
+          "duration": 360,
+          "sha256": "b86aa093e0d2ff6951bfd5c5a3869ac41b2b98a5475eaff3ffb914dd98c868a0",
+          "bounds": {
+            "x": 3,
+            "y": 4,
+            "w": 19,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 9,
+            "y": 19,
+            "w": 8,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 13,
+            "y": 4,
+            "w": 9,
+            "h": 10
+          }
+        },
+        {
+          "index": 1,
+          "tag": "idle",
+          "duration": 360,
+          "sha256": "3ffe9cc313762f26e45382a027e0e1f944f92b49915d903b58a3a37fd4ed27a7",
+          "bounds": {
+            "x": 3,
+            "y": 3,
+            "w": 19,
+            "h": 20
+          },
+          "feetBounds": {
+            "x": 9,
+            "y": 18,
+            "w": 8,
+            "h": 4
+          },
+          "headBounds": {
+            "x": 13,
+            "y": 3,
+            "w": 9,
+            "h": 10
+          }
+        },
+        {
+          "index": 2,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "bc497c5f7930f88ed37a06be079846ad8244e7a431fe5a6eacf1dcf1ff534f53",
+          "bounds": {
+            "x": 3,
+            "y": 4,
+            "w": 19,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 7,
+            "y": 18,
+            "w": 11,
+            "h": 4
+          },
+          "headBounds": {
+            "x": 13,
+            "y": 4,
+            "w": 9,
+            "h": 10
+          }
+        },
+        {
+          "index": 3,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "99a6e78037a5b90abc00ae2eb0d34f5a481f13ad0c31feb6040b320ae4726cac",
+          "bounds": {
+            "x": 3,
+            "y": 3,
+            "w": 19,
+            "h": 20
+          },
+          "feetBounds": {
+            "x": 10,
+            "y": 17,
+            "w": 6,
+            "h": 5
+          },
+          "headBounds": {
+            "x": 13,
+            "y": 3,
+            "w": 9,
+            "h": 10
+          }
+        },
+        {
+          "index": 4,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "77f9e4c4f13ea941ae0c9a9f5e6bba519db2f563ba986232a7b0f32f00442978",
+          "bounds": {
+            "x": 3,
+            "y": 4,
+            "w": 19,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 8,
+            "y": 18,
+            "w": 9,
+            "h": 4
+          },
+          "headBounds": {
+            "x": 13,
+            "y": 4,
+            "w": 9,
+            "h": 10
+          }
+        },
+        {
+          "index": 5,
+          "tag": "walk",
+          "duration": 145,
+          "sha256": "025b2423cf5bdb2393d50b2bed0a61ba1bc2560f80c5465f51d8ecaec4fae00b",
+          "bounds": {
+            "x": 3,
+            "y": 3,
+            "w": 19,
+            "h": 20
+          },
+          "feetBounds": {
+            "x": 10,
+            "y": 17,
+            "w": 5,
+            "h": 5
+          },
+          "headBounds": {
+            "x": 13,
+            "y": 3,
+            "w": 9,
+            "h": 10
+          }
+        },
+        {
+          "index": 6,
+          "tag": "peck",
+          "duration": 180,
+          "sha256": "b86aa093e0d2ff6951bfd5c5a3869ac41b2b98a5475eaff3ffb914dd98c868a0",
+          "bounds": {
+            "x": 3,
+            "y": 4,
+            "w": 19,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 9,
+            "y": 19,
+            "w": 8,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 13,
+            "y": 4,
+            "w": 9,
+            "h": 10
+          }
+        },
+        {
+          "index": 7,
+          "tag": "peck",
+          "duration": 180,
+          "sha256": "5dd6827422df1e7250875020015a9040aeb93de1e06cbe367c120140a4fb157c",
+          "bounds": {
+            "x": 3,
+            "y": 8,
+            "w": 19,
+            "h": 15
+          },
+          "feetBounds": {
+            "x": 9,
+            "y": 19,
+            "w": 8,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 14,
+            "y": 12,
+            "w": 8,
+            "h": 7
+          }
+        },
+        {
+          "index": 8,
+          "tag": "peck",
+          "duration": 240,
+          "sha256": "b86aa093e0d2ff6951bfd5c5a3869ac41b2b98a5475eaff3ffb914dd98c868a0",
+          "bounds": {
+            "x": 3,
+            "y": 4,
+            "w": 19,
+            "h": 19
+          },
+          "feetBounds": {
+            "x": 9,
+            "y": 19,
+            "w": 8,
+            "h": 3
+          },
+          "headBounds": {
+            "x": 13,
+            "y": 4,
+            "w": 9,
+            "h": 10
+          }
+        }
+      ],
+      "clips": [
+        {
+          "tag": "idle",
+          "direction": "right",
+          "loop": true
+        },
+        {
+          "tag": "walk",
+          "direction": "right",
+          "loop": true
+        },
+        {
+          "tag": "peck",
+          "direction": "right",
+          "loop": false
+        }
+      ],
+      "portableAllFramesExact": true
+    }
+  ],
+  "audit": {
+    "schemaVersion": 1,
+    "status": "human-visual-review-required",
+    "detail": "summary",
+    "reviewedVersion": 79,
+    "profile": {
+      "id": "main",
+      "version": 2,
+      "sha256": "1fdad967553b7db6fc8454ccda8d0d64f4b731ec9880a5f203542de5264cc789",
+      "locked": true,
+      "paletteColors": 28,
+      "tileSize": 32,
+      "pixelScale": 1,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "lighting": "Upper left"
+    },
+    "policy": {
+      "requireLockedPalette": true,
+      "unlockedPalette": "advisory-only",
+      "physicalBounds": "explicit role-specific fully opaque visible bounds, not world dimensions",
+      "grid": "candidate is not proof of resolution intent",
+      "context": "declared only",
+      "hiddenLayers": "not-audited",
+      "contract": "raster/metadata only; no PNG or ZIP encoded; export compatibility not verified",
+      "artisticScore": null,
+      "reward": null
+    },
+    "summary": {
+      "assetCount": 4,
+      "frameCount": 36,
+      "nativePixels": 20736,
+      "technicalStatus": {
+        "match": 0,
+        "mismatch": 0,
+        "review-required": 36
+      },
+      "checks": {
+        "palette": {
+          "match": 36,
+          "mismatch": 0,
+          "unknown": 0,
+          "advisory": 0
+        },
+        "alpha": {
+          "match": 36,
+          "mismatch": 0,
+          "unknown": 0,
+          "advisory": 0
+        },
+        "grid": {
+          "match": 0,
+          "mismatch": 0,
+          "unknown": 36,
+          "advisory": 0
+        },
+        "physicalBounds": {
+          "match": 0,
+          "mismatch": 0,
+          "unknown": 36,
+          "advisory": 0
+        },
+        "pixelScale": {
+          "match": 36,
+          "mismatch": 0,
+          "unknown": 0,
+          "advisory": 0
+        },
+        "tileSize": {
+          "match": 36,
+          "mismatch": 0,
+          "unknown": 0,
+          "advisory": 0
+        },
+        "worldScale": {
+          "match": 36,
+          "mismatch": 0,
+          "unknown": 0,
+          "advisory": 0
+        },
+        "perspective": {
+          "match": 0,
+          "mismatch": 0,
+          "unknown": 36,
+          "advisory": 0
+        },
+        "lighting": {
+          "match": 0,
+          "mismatch": 0,
+          "unknown": 36,
+          "advisory": 0
+        },
+        "assetContract": {
+          "match": 36,
+          "mismatch": 0,
+          "unknown": 0,
+          "advisory": 0
+        }
+      },
+      "paletteOutsideFrames": 0,
+      "paletteOutsidePixels": 0,
+      "partialAlphaFrames": 0,
+      "partialAlphaPixels": 0
+    },
+    "coverage": [
+      {
+        "assetId": "2429d6fc-34b",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "totalFrames": 9,
+        "coverage": "all"
+      },
+      {
+        "assetId": "5b9a6e84-7c8",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "totalFrames": 9,
+        "coverage": "all"
+      },
+      {
+        "assetId": "366d0514-637",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "totalFrames": 9,
+        "coverage": "all"
+      },
+      {
+        "assetId": "6c005c50-61c",
+        "frames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "totalFrames": 9,
+        "coverage": "all"
+      }
+    ],
+    "examples": [
+      {
+        "assetId": "2429d6fc-34b",
+        "frame": 0,
+        "technicalStatus": "review-required",
+        "rgbaSha256": "adcf2d1154ec4dea1df9a8c599532f45d6717fbec19cd95452f11bd7ed0d3f2f",
+        "issues": [],
+        "unknownChecks": [
+          "grid",
+          "physicalBounds",
+          "perspective",
+          "lighting"
+        ]
+      },
+      {
+        "assetId": "2429d6fc-34b",
+        "frame": 1,
+        "technicalStatus": "review-required",
+        "rgbaSha256": "aaa0aa2ef62a391a683b26b5b90ecf0579885d5085272cc175a2ac3c1caec1b8",
+        "issues": [],
+        "unknownChecks": [
+          "grid",
+          "physicalBounds",
+          "perspective",
+          "lighting"
+        ]
+      },
+      {
+        "assetId": "2429d6fc-34b",
+        "frame": 2,
+        "technicalStatus": "review-required",
+        "rgbaSha256": "8c584d42dcb8bfe70890fb32efdd95a53fe569dad6ea4f958e47847564c7dcf4",
+        "issues": [],
+        "unknownChecks": [
+          "grid",
+          "physicalBounds",
+          "perspective",
+          "lighting"
+        ]
+      },
+      {
+        "assetId": "2429d6fc-34b",
+        "frame": 3,
+        "technicalStatus": "review-required",
+        "rgbaSha256": "cd9d9562b0acdb91995692dc39e213d3dae1a8e0b52c1cd72120571622bf5cfe",
+        "issues": [],
+        "unknownChecks": [
+          "grid",
+          "physicalBounds",
+          "perspective",
+          "lighting"
+        ]
+      },
+      {
+        "assetId": "2429d6fc-34b",
+        "frame": 4,
+        "technicalStatus": "review-required",
+        "rgbaSha256": "aaf0f3e6b81d88c2a1b411ec26310eec7e0ab9ea55ae6a4fd459f88a6adb1f92",
+        "issues": [],
+        "unknownChecks": [
+          "grid",
+          "physicalBounds",
+          "perspective",
+          "lighting"
+        ]
+      },
+      {
+        "assetId": "2429d6fc-34b",
+        "frame": 5,
+        "technicalStatus": "review-required",
+        "rgbaSha256": "2e6b8ad2794b5d32c0c2f5546505060428cc87087cebc3225bafe139b7d2386b",
+        "issues": [],
+        "unknownChecks": [
+          "grid",
+          "physicalBounds",
+          "perspective",
+          "lighting"
+        ]
+      }
+    ],
+    "flaggedExampleCount": 6,
+    "flaggedFrameCount": 36,
+    "entriesOmitted": 36,
+    "detailHint": "Repeat with detail: rows and expectedVersion for exact per-frame evidence."
+  },
+  "artisticScore": null
+}

@@ -1,0 +1,409 @@
+{
+  "actualNativeFrames": 40,
+  "perDirectionUniqueWalkFrames": 8,
+  "alphaAndPaletteExact": true,
+  "activeDirectionHashesDistinct": true,
+  "leftRightNotExactRastersMirror": true,
+  "sheetCellsExact": 40,
+  "gifClips": {
+    "down-idle": {
+      "frames": 2,
+      "durationMs": [
+        550,
+        190
+      ],
+      "loop": true
+    },
+    "down-walk": {
+      "frames": 8,
+      "durationMs": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "loop": true
+    },
+    "left-idle": {
+      "frames": 2,
+      "durationMs": [
+        550,
+        190
+      ],
+      "loop": true
+    },
+    "left-walk": {
+      "frames": 8,
+      "durationMs": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "loop": true
+    },
+    "right-idle": {
+      "frames": 2,
+      "durationMs": [
+        550,
+        190
+      ],
+      "loop": true
+    },
+    "right-walk": {
+      "frames": 8,
+      "durationMs": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "loop": true
+    },
+    "up-idle": {
+      "frames": 2,
+      "durationMs": [
+        550,
+        190
+      ],
+      "loop": true
+    },
+    "up-walk": {
+      "frames": 8,
+      "durationMs": [
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110
+      ],
+      "loop": true
+    }
+  },
+  "contactChecks": {
+    "down": {
+      "plannedGroundedSupportCounts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "compositeDarkHoofPixelsAtDeclaredCenter": 40,
+      "declaredCenters": 40,
+      "allGroundedFootYMatchNativeProjectedBaseline": true,
+      "alphaBounds": [
+        [
+          13,
+          2,
+          36,
+          42
+        ],
+        [
+          13,
+          2,
+          36,
+          42
+        ],
+        [
+          13,
+          2,
+          36,
+          42
+        ],
+        [
+          13,
+          2,
+          36,
+          42
+        ],
+        [
+          13,
+          3,
+          36,
+          42
+        ],
+        [
+          13,
+          3,
+          36,
+          42
+        ],
+        [
+          12,
+          2,
+          37,
+          42
+        ],
+        [
+          11,
+          2,
+          36,
+          42
+        ],
+        [
+          12,
+          1,
+          36,
+          42
+        ],
+        [
+          13,
+          1,
+          36,
+          42
+        ]
+      ]
+    },
+    "left": {
+      "plannedGroundedSupportCounts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "compositeDarkHoofPixelsAtDeclaredCenter": 38,
+      "declaredCenters": 40,
+      "allGroundedFootYMatchNativeProjectedBaseline": true,
+      "alphaBounds": [
+        [
+          5,
+          2,
+          44,
+          42
+        ],
+        [
+          5,
+          2,
+          44,
+          42
+        ],
+        [
+          5,
+          2,
+          44,
+          42
+        ],
+        [
+          5,
+          2,
+          44,
+          42
+        ],
+        [
+          5,
+          3,
+          44,
+          42
+        ],
+        [
+          5,
+          3,
+          44,
+          42
+        ],
+        [
+          5,
+          2,
+          44,
+          42
+        ],
+        [
+          5,
+          2,
+          44,
+          42
+        ],
+        [
+          5,
+          1,
+          44,
+          42
+        ],
+        [
+          5,
+          1,
+          44,
+          42
+        ]
+      ]
+    },
+    "right": {
+      "plannedGroundedSupportCounts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "compositeDarkHoofPixelsAtDeclaredCenter": 38,
+      "declaredCenters": 40,
+      "allGroundedFootYMatchNativeProjectedBaseline": true,
+      "alphaBounds": [
+        [
+          4,
+          2,
+          43,
+          42
+        ],
+        [
+          4,
+          2,
+          43,
+          42
+        ],
+        [
+          4,
+          2,
+          43,
+          42
+        ],
+        [
+          4,
+          2,
+          43,
+          42
+        ],
+        [
+          4,
+          3,
+          43,
+          42
+        ],
+        [
+          4,
+          3,
+          43,
+          42
+        ],
+        [
+          4,
+          2,
+          43,
+          42
+        ],
+        [
+          4,
+          2,
+          43,
+          42
+        ],
+        [
+          4,
+          1,
+          43,
+          42
+        ],
+        [
+          4,
+          1,
+          43,
+          42
+        ]
+      ]
+    },
+    "up": {
+      "plannedGroundedSupportCounts": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "compositeDarkHoofPixelsAtDeclaredCenter": 40,
+      "declaredCenters": 40,
+      "allGroundedFootYMatchNativeProjectedBaseline": true,
+      "alphaBounds": [
+        [
+          13,
+          2,
+          36,
+          42
+        ],
+        [
+          13,
+          2,
+          36,
+          42
+        ],
+        [
+          12,
+          2,
+          36,
+          42
+        ],
+        [
+          14,
+          2,
+          36,
+          42
+        ],
+        [
+          14,
+          3,
+          36,
+          42
+        ],
+        [
+          14,
+          3,
+          36,
+          42
+        ],
+        [
+          13,
+          2,
+          36,
+          42
+        ],
+        [
+          13,
+          2,
+          36,
+          42
+        ],
+        [
+          12,
+          1,
+          37,
+          42
+        ],
+        [
+          11,
+          1,
+          36,
+          42
+        ]
+      ]
+    }
+  },
+  "scope": "Authored in-place motion and projected contact heights, no calibrated world-speed or IK art claim. Overlapping far/near hooves can occlude each other; dark center count is diagnostic, not unconditional support proof."
+}

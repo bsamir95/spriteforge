@@ -1,0 +1,236 @@
+{
+  "scope": "objective native morphology, only asset layers except ground shadow for silhouette; no subjective art score",
+  "targets": {
+    "willow": {
+      "bodyPixels": 3534,
+      "bodyBounds": [
+        8,
+        6,
+        73,
+        88
+      ],
+      "bodyHeight": 83,
+      "bodyWidth": 66,
+      "alphaColors": [
+        0,
+        255
+      ],
+      "paletteColors": 11,
+      "bodyComponentSizes": [
+        3534
+      ],
+      "largestComponentFraction": 1.0,
+      "collisionContactPixels": 108,
+      "bodyFootY": 88,
+      "silhouetteAboveHalfHeightPixels": 2202,
+      "clippedEdgePixels": 0
+    },
+    "birch": {
+      "bodyPixels": 1731,
+      "bodyBounds": [
+        3,
+        3,
+        43,
+        87
+      ],
+      "bodyHeight": 85,
+      "bodyWidth": 41,
+      "alphaColors": [
+        0,
+        255
+      ],
+      "paletteColors": 11,
+      "bodyComponentSizes": [
+        1731
+      ],
+      "largestComponentFraction": 1.0,
+      "collisionContactPixels": 48,
+      "bodyFootY": 87,
+      "silhouetteAboveHalfHeightPixels": 1380,
+      "clippedEdgePixels": 0
+    },
+    "dead": {
+      "bodyPixels": 1033,
+      "bodyBounds": [
+        8,
+        8,
+        57,
+        73
+      ],
+      "bodyHeight": 66,
+      "bodyWidth": 50,
+      "alphaColors": [
+        0,
+        255
+      ],
+      "paletteColors": 7,
+      "bodyComponentSizes": [
+        1033
+      ],
+      "largestComponentFraction": 1.0,
+      "collisionContactPixels": 82,
+      "bodyFootY": 73,
+      "silhouetteAboveHalfHeightPixels": 448,
+      "clippedEdgePixels": 0
+    },
+    "spring": {
+      "bodyPixels": 1711,
+      "bodyBounds": [
+        5,
+        7,
+        67,
+        81
+      ],
+      "bodyHeight": 75,
+      "bodyWidth": 63,
+      "alphaColors": [
+        0,
+        255
+      ],
+      "paletteColors": 14,
+      "bodyComponentSizes": [
+        1711
+      ],
+      "largestComponentFraction": 1.0,
+      "collisionContactPixels": 108,
+      "bodyFootY": 81,
+      "silhouetteAboveHalfHeightPixels": 1239,
+      "clippedEdgePixels": 0
+    },
+    "summer": {
+      "bodyPixels": 2823,
+      "bodyBounds": [
+        1,
+        2,
+        70,
+        81
+      ],
+      "bodyHeight": 80,
+      "bodyWidth": 70,
+      "alphaColors": [
+        0,
+        255
+      ],
+      "paletteColors": 11,
+      "bodyComponentSizes": [
+        2823
+      ],
+      "largestComponentFraction": 1.0,
+      "collisionContactPixels": 108,
+      "bodyFootY": 81,
+      "silhouetteAboveHalfHeightPixels": 2060,
+      "clippedEdgePixels": 0
+    },
+    "autumn": {
+      "bodyPixels": 1808,
+      "bodyBounds": [
+        3,
+        7,
+        67,
+        81
+      ],
+      "bodyHeight": 75,
+      "bodyWidth": 65,
+      "alphaColors": [
+        0,
+        255
+      ],
+      "paletteColors": 11,
+      "bodyComponentSizes": [
+        1808
+      ],
+      "largestComponentFraction": 1.0,
+      "collisionContactPixels": 108,
+      "bodyFootY": 81,
+      "silhouetteAboveHalfHeightPixels": 1335,
+      "clippedEdgePixels": 0
+    },
+    "winter": {
+      "bodyPixels": 1203,
+      "bodyBounds": [
+        9,
+        8,
+        65,
+        81
+      ],
+      "bodyHeight": 74,
+      "bodyWidth": 57,
+      "alphaColors": [
+        0,
+        255
+      ],
+      "paletteColors": 11,
+      "bodyComponentSizes": [
+        1203
+      ],
+      "largestComponentFraction": 1.0,
+      "collisionContactPixels": 108,
+      "bodyFootY": 81,
+      "silhouetteAboveHalfHeightPixels": 731,
+      "clippedEdgePixels": 0
+    }
+  },
+  "distinctShapeIoU": {
+    "willow/birch": 0.46413,
+    "willow/dead": 0.24238,
+    "birch/dead": 0.24448
+  },
+  "seasonShapeIoU": {
+    "spring/summer": 0.60609,
+    "spring/autumn": 0.8186,
+    "spring/winter": 0.7031,
+    "summer/autumn": 0.63929,
+    "summer/winter": 0.42614,
+    "autumn/winter": 0.66538
+  },
+  "identicalSeasonTrunkLayerSha256": "cb4591525d41eea0260ab1a9a294c9fdc7cc0632ebfa4d25035ad4f71b17777b",
+  "sharedSeasonAnchorAndCollision": true,
+  "attemptComparisons": {
+    "willow": {
+      "silhouetteSymmetricDifferenceFraction": 0.0399,
+      "beforePngSha256": "8155ff433b6801e3123f5ebe704d1807550b489b2efd52100098bbcdfddf01b3",
+      "afterPngSha256": "52138e98ddf5b4db88c622d8f98393764690422c58515875c52ae35d6bdf6900",
+      "attempts": 2
+    },
+    "birch": {
+      "silhouetteSymmetricDifferenceFraction": 0.06844,
+      "beforePngSha256": "47526c191cca0a1c2cfbaa75b114d1433c3f4c8bb868fa9743128f1e966cb8c1",
+      "afterPngSha256": "3f7094a4a9a0a763a06ae938e6c3d154330b942952cc6e7a2f03834c43004877",
+      "attempts": 2
+    },
+    "dead": {
+      "silhouetteSymmetricDifferenceFraction": 0.0,
+      "beforePngSha256": "ab213b6537ac8c39bc92826423e10a8f4482a5d500e6854de788d270a4d20e46",
+      "afterPngSha256": "ab213b6537ac8c39bc92826423e10a8f4482a5d500e6854de788d270a4d20e46",
+      "attempts": 1
+    },
+    "spring": {
+      "silhouetteSymmetricDifferenceFraction": 0.16469,
+      "beforePngSha256": "cf0a734fcb6a47a6ec951629275f754a7645ed2f8a227131c15b2f2d17aee1b0",
+      "afterPngSha256": "7140f227eacd141f1c1951fae6d2c442b5a85659f94f27a6d2bcd39d4ca661d4",
+      "attempts": 2
+    },
+    "summer": {
+      "silhouetteSymmetricDifferenceFraction": 0.01363,
+      "beforePngSha256": "d5ead88d75daef95ada7dd17afe16e4ed563805fbd7c910403ebeffb961909dc",
+      "afterPngSha256": "f93d1d602aa8472a20fd42090bf651129a05383c6ae226a5a64b48134f78fe70",
+      "attempts": 2
+    },
+    "autumn": {
+      "silhouetteSymmetricDifferenceFraction": 0.15683,
+      "beforePngSha256": "449da0d4afcb91490191720463d738001b317e5db11f52b9ce7dc9a789f899f5",
+      "afterPngSha256": "7556dddc0b935dadab479f67c56cec0e89cb7718f076f2717d778a4008481e5f",
+      "attempts": 2
+    },
+    "winter": {
+      "silhouetteSymmetricDifferenceFraction": 0.0,
+      "beforePngSha256": "b6a8e8cbd2cfa60c552ae53b79b413f0b7d587e7cee6faa110ffc6ee056aab85",
+      "afterPngSha256": "b6a8e8cbd2cfa60c552ae53b79b413f0b7d587e7cee6faa110ffc6ee056aab85",
+      "attempts": 1
+    }
+  },
+  "canonicalPaletteAndBinaryAlpha": true,
+  "noStructuralBoundaryClipping": true,
+  "artScore": null,
+  "automaticReward": 0
+}

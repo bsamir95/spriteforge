@@ -1,0 +1,2239 @@
+{
+  "profile": {
+    "id": "main",
+    "name": "Blank Benchmark — Rustwater",
+    "version": 2,
+    "primary": "Detailed pixel art",
+    "secondary": "Rustic fantasy",
+    "atmosphere": "Cozy rustic",
+    "perspective": "Three-quarter",
+    "palette": [
+      "#342a32",
+      "#503c42",
+      "#694936",
+      "#896047",
+      "#b47b52",
+      "#d9a36a",
+      "#eac58a",
+      "#51505b",
+      "#6b6870",
+      "#8a8580",
+      "#ada49a",
+      "#d1c5b0",
+      "#28483d",
+      "#3e6548",
+      "#58804d",
+      "#79a15a",
+      "#a9bc72",
+      "#633e49",
+      "#94534d",
+      "#bd7459",
+      "#de9b70",
+      "#31535a",
+      "#47777c",
+      "#70a2a0",
+      "#a4c7b8",
+      "#b18b52",
+      "#e0b969",
+      "#f1d79a"
+    ],
+    "locked": true,
+    "tileSize": 32,
+    "pixelScale": 1,
+    "worldScale": 32,
+    "lighting": "Upper left",
+    "shadow": "Lower right",
+    "outline": 1,
+    "outlineColor": "#342a32",
+    "shading": "Clustered",
+    "references": [],
+    "masters": [],
+    "constraints": [],
+    "forbidden": [],
+    "materials": {
+      "grass": [
+        "#28483D",
+        "#3E6548",
+        "#58804D",
+        "#79A15A"
+      ],
+      "soil": [
+        "#694936",
+        "#896047",
+        "#B47B52",
+        "#D9A36A"
+      ]
+    },
+    "notes": ""
+  },
+  "blankStart": true,
+  "independentCattailArchiveRoundtrip": true,
+  "independentTilesetZipRoundtrip": true,
+  "originalAssets": {
+    "lily-leaves": {
+      "id": "3debd114-220",
+      "foot": [
+        14,
+        15
+      ],
+      "width": 28,
+      "height": 20,
+      "frameCount": 1,
+      "elapsedMs": 47,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 3,
+          "ms": 2
+        },
+        {
+          "tool": "asset.update",
+          "version": 4,
+          "ms": 2
+        },
+        {
+          "tool": "layer.update",
+          "version": 5,
+          "ms": 2
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 6,
+          "ms": 3
+        },
+        {
+          "tool": "layer.create",
+          "version": 7,
+          "ms": 1
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 8,
+          "ms": 3
+        },
+        {
+          "tool": "render.preview",
+          "version": 8,
+          "ms": 6
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 8,
+          "ms": 14
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 8,
+          "ms": 3
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 8,
+          "ms": 4
+        }
+      ],
+      "layers": 2,
+      "operations": [
+        {
+          "layer": "Water contact",
+          "runCount": 7,
+          "changedPixels": 26,
+          "runSha256": "077f760256c2d1775a0711f83990602da75e178ba22d29087aff49d732c57003"
+        },
+        {
+          "layer": "Overlapping leaves",
+          "runCount": 76,
+          "changedPixels": 202,
+          "runSha256": "a69a4a192d5fc5d65b8ac932851747fda1c54b82104f75c93bf772b417df7d9b"
+        }
+      ],
+      "archiveHash": "16a287b54b55331c7e146dfde8793737b55d4a0d0fd24e69a766fd7059d3a5e6",
+      "sha256": "ecb46971c49b893269654460d78d9ccd661c885f26cf0269a513044c3dfefc11",
+      "opaquePixels": 221,
+      "colors": [
+        "#28483d",
+        "#31535a",
+        "#3e6548",
+        "#58804d",
+        "#70a2a0",
+        "#79a15a"
+      ],
+      "bounds": {
+        "x": 3,
+        "y": 2,
+        "w": 22,
+        "h": 16
+      }
+    },
+    "lily-flower": {
+      "id": "dae0ac36-990",
+      "foot": [
+        14,
+        17
+      ],
+      "width": 28,
+      "height": 23,
+      "frameCount": 1,
+      "elapsedMs": 28,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 9,
+          "ms": 1
+        },
+        {
+          "tool": "asset.update",
+          "version": 10,
+          "ms": 0
+        },
+        {
+          "tool": "layer.update",
+          "version": 11,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 12,
+          "ms": 1
+        },
+        {
+          "tool": "layer.create",
+          "version": 13,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 14,
+          "ms": 2
+        },
+        {
+          "tool": "layer.create",
+          "version": 15,
+          "ms": 1
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 16,
+          "ms": 3
+        },
+        {
+          "tool": "render.preview",
+          "version": 16,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 16,
+          "ms": 3
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 16,
+          "ms": 1
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 16,
+          "ms": 6
+        }
+      ],
+      "layers": 3,
+      "operations": [
+        {
+          "layer": "Water contact",
+          "runCount": 10,
+          "changedPixels": 28,
+          "runSha256": "52db33091e6c6ac46fc5a9af4fd7f42e93beed99b63373dff7c0b04ae48e3b6d"
+        },
+        {
+          "layer": "Notched leaf",
+          "runCount": 54,
+          "changedPixels": 177,
+          "runSha256": "93d9d8d2f30d9e31c92cf93361c0d75af700ce8a149ec23f9ced64ca7ce53f71"
+        },
+        {
+          "layer": "Bloom",
+          "runCount": 44,
+          "changedPixels": 85,
+          "runSha256": "21c83397b2a0b17ad7ea8ce2a55afab2c1dde7a6f655af485af176b4c73447b0"
+        }
+      ],
+      "archiveHash": "8e21ad311805f97613ba445b0fd00a09a13bb3ac98c0ed0025483f573ecd5cc2",
+      "sha256": "948cbfd79879fdd340db4dacc6802b28c9894d9b4802f97eb12a8910b09d5f33",
+      "opaquePixels": 253,
+      "colors": [
+        "#28483d",
+        "#31535a",
+        "#3e6548",
+        "#58804d",
+        "#70a2a0",
+        "#79a15a",
+        "#94534d",
+        "#bd7459",
+        "#d1c5b0",
+        "#de9b70",
+        "#e0b969",
+        "#f1d79a"
+      ],
+      "bounds": {
+        "x": 3,
+        "y": 2,
+        "w": 21,
+        "h": 20
+      }
+    },
+    "cattail-reeds": {
+      "id": "df4f8d4d-04d",
+      "foot": [
+        15,
+        31
+      ],
+      "width": 30,
+      "height": 36,
+      "frameCount": 1,
+      "elapsedMs": 23,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 17,
+          "ms": 1
+        },
+        {
+          "tool": "asset.update",
+          "version": 18,
+          "ms": 1
+        },
+        {
+          "tool": "layer.update",
+          "version": 19,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 20,
+          "ms": 1
+        },
+        {
+          "tool": "layer.create",
+          "version": 21,
+          "ms": 1
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 22,
+          "ms": 1
+        },
+        {
+          "tool": "layer.create",
+          "version": 23,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 24,
+          "ms": 2
+        },
+        {
+          "tool": "layer.create",
+          "version": 25,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 26,
+          "ms": 2
+        },
+        {
+          "tool": "render.preview",
+          "version": 26,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 26,
+          "ms": 2
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 26,
+          "ms": 1
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 26,
+          "ms": 1
+        }
+      ],
+      "layers": 4,
+      "operations": [
+        {
+          "layer": "Water contact",
+          "runCount": 7,
+          "changedPixels": 22,
+          "runSha256": "a51ff7675e838fdddc610dfb5612de058fb24995602cd0ee3736d313f63b3569"
+        },
+        {
+          "layer": "Back blades",
+          "runCount": 81,
+          "changedPixels": 150,
+          "runSha256": "07d808b7ee1770b656bcb69cb253a8e4c145b9ff33de295b2880ed7bedb8345a"
+        },
+        {
+          "layer": "Cattail stems and heads",
+          "runCount": 180,
+          "changedPixels": 217,
+          "runSha256": "c26a33ace3348da4c99523b7bfde143948bb1c28fd071902e73e16f8e48041c1"
+        },
+        {
+          "layer": "Front arching blades",
+          "runCount": 70,
+          "changedPixels": 132,
+          "runSha256": "b6120f44c1d3f2ab2426a2eb7fcf2b19b1d9d41f420371bd355c1ed6d5691c65"
+        }
+      ],
+      "archiveHash": "c8f5e04e4262d034901d6e84cd6178fed26178ac69dc11be5c93fdd06f7f546e",
+      "sha256": "f3797fff2ff056636ebebb21e31ed53373d503beb6ba7c5b2938436951704b79",
+      "opaquePixels": 428,
+      "colors": [
+        "#28483d",
+        "#31535a",
+        "#3e6548",
+        "#58804d",
+        "#694936",
+        "#70a2a0",
+        "#79a15a",
+        "#896047",
+        "#b47b52"
+      ],
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "w": 27,
+        "h": 33
+      }
+    },
+    "driftwood": {
+      "id": "76728820-ccb",
+      "foot": [
+        18,
+        17
+      ],
+      "width": 36,
+      "height": 23,
+      "frameCount": 1,
+      "elapsedMs": 19,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 27,
+          "ms": 1
+        },
+        {
+          "tool": "asset.update",
+          "version": 28,
+          "ms": 0
+        },
+        {
+          "tool": "layer.update",
+          "version": 29,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 30,
+          "ms": 1
+        },
+        {
+          "tool": "layer.create",
+          "version": 31,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 32,
+          "ms": 1
+        },
+        {
+          "tool": "layer.create",
+          "version": 33,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 34,
+          "ms": 1
+        },
+        {
+          "tool": "render.preview",
+          "version": 34,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 34,
+          "ms": 2
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 34,
+          "ms": 1
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 34,
+          "ms": 1
+        }
+      ],
+      "layers": 3,
+      "operations": [
+        {
+          "layer": "Contact and submerged wood",
+          "runCount": 17,
+          "changedPixels": 207,
+          "runSha256": "b20795ee9f87818bb1a379f42e3d2434ca37b4173f7857434fa934bb46efbe79"
+        },
+        {
+          "layer": "Timber body",
+          "runCount": 122,
+          "changedPixels": 308,
+          "runSha256": "9400a8a3af288c6612a5e5ae0e5871127858796ea72062131dcc26805f2c595c"
+        },
+        {
+          "layer": "Water-worn moss",
+          "runCount": 9,
+          "changedPixels": 17,
+          "runSha256": "a060f318ce8d0b145c01e9d485d83e9ed4b0dd77484bd0372adcb5bf4b48d2d0"
+        }
+      ],
+      "archiveHash": "1872fd12bd2f62a0ff0701f00ccc358c8ba5f11fe9b6c9694e37c046f86c3c6e",
+      "sha256": "d2bfd30b6586cfd40efa03b7f61e2bdbe918f6c0b6ea02c53b80f64079a72184",
+      "opaquePixels": 391,
+      "colors": [
+        "#28483d",
+        "#31535a",
+        "#3e6548",
+        "#58804d",
+        "#694936",
+        "#70a2a0",
+        "#896047",
+        "#b47b52",
+        "#d9a36a",
+        "#eac58a"
+      ],
+      "bounds": {
+        "x": 2,
+        "y": 1,
+        "w": 32,
+        "h": 20
+      }
+    },
+    "shore-stones": {
+      "id": "18d37814-989",
+      "foot": [
+        13,
+        13
+      ],
+      "width": 26,
+      "height": 18,
+      "frameCount": 1,
+      "elapsedMs": 32,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 35,
+          "ms": 11
+        },
+        {
+          "tool": "asset.update",
+          "version": 36,
+          "ms": 5
+        },
+        {
+          "tool": "layer.update",
+          "version": 37,
+          "ms": 5
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 38,
+          "ms": 1
+        },
+        {
+          "tool": "layer.create",
+          "version": 39,
+          "ms": 1
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 40,
+          "ms": 1
+        },
+        {
+          "tool": "render.preview",
+          "version": 40,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 40,
+          "ms": 2
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 40,
+          "ms": 1
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 40,
+          "ms": 1
+        }
+      ],
+      "layers": 2,
+      "operations": [
+        {
+          "layer": "Contact",
+          "runCount": 10,
+          "changedPixels": 33,
+          "runSha256": "a94528cfe7f9ffaea59a3aee7328db88fe5602470542bb71d8e3e8e49e84dabb"
+        },
+        {
+          "layer": "Stone clusters",
+          "runCount": 81,
+          "changedPixels": 190,
+          "runSha256": "f9fcd6fbb76cdebede15fc420e0acf77f6f46092bc82b659e294ea7bfd1f2e7e"
+        }
+      ],
+      "archiveHash": "d654ba71e8ff1e34954fe7cc956cc4f49d1edfd3e1ef6edd2485f08c05abd1cd",
+      "sha256": "ad473a9fd8ea85c82ffbf19cc99d02a7ee168a6e8b408c245dc2c1fd6cd08044",
+      "opaquePixels": 214,
+      "colors": [
+        "#31535a",
+        "#3e6548",
+        "#51505b",
+        "#58804d",
+        "#6b6870",
+        "#70a2a0",
+        "#8a8580",
+        "#ada49a"
+      ],
+      "bounds": {
+        "x": 2,
+        "y": 3,
+        "w": 22,
+        "h": 14
+      }
+    },
+    "water-a": {
+      "id": "422ddee9-872",
+      "foot": [
+        16,
+        16
+      ],
+      "width": 32,
+      "height": 32,
+      "frameCount": 1,
+      "elapsedMs": 21,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 41,
+          "ms": 1
+        },
+        {
+          "tool": "asset.update",
+          "version": 42,
+          "ms": 1
+        },
+        {
+          "tool": "layer.update",
+          "version": 43,
+          "ms": 1
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 44,
+          "ms": 2
+        },
+        {
+          "tool": "layer.create",
+          "version": 45,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 46,
+          "ms": 1
+        },
+        {
+          "tool": "render.preview",
+          "version": 46,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 46,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 46,
+          "ms": 1
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 46,
+          "ms": 6
+        }
+      ],
+      "layers": 2,
+      "operations": [
+        {
+          "layer": "Seam-continuous base",
+          "runCount": 32,
+          "changedPixels": 1024,
+          "runSha256": "b46e70890c5f1855aa7929d1d9d566b5d8bd46baf647415d79e5b7b0fe094efc"
+        },
+        {
+          "layer": "Sparse native clusters",
+          "runCount": 4,
+          "changedPixels": 16,
+          "runSha256": "ba9e4f36853d8fc772551b83660b14a9e5acf07d632358f021392ac1ea43f0a0"
+        }
+      ],
+      "archiveHash": "0e70244e3ea58f59e3502ecb616812e49a2a63cc9f6814ccbcb6738e41120ef4",
+      "sha256": "5ebd5132bf5918cb41003455da65955c144634a449a5eff2511129c802433886",
+      "opaquePixels": 1024,
+      "colors": [
+        "#31535a",
+        "#47777c",
+        "#70a2a0"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "water-b": {
+      "id": "e7f3b30a-b10",
+      "foot": [
+        16,
+        16
+      ],
+      "width": 32,
+      "height": 32,
+      "frameCount": 1,
+      "elapsedMs": 12,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 47,
+          "ms": 1
+        },
+        {
+          "tool": "asset.update",
+          "version": 48,
+          "ms": 1
+        },
+        {
+          "tool": "layer.update",
+          "version": 49,
+          "ms": 1
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 50,
+          "ms": 2
+        },
+        {
+          "tool": "layer.create",
+          "version": 51,
+          "ms": 1
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 52,
+          "ms": 1
+        },
+        {
+          "tool": "render.preview",
+          "version": 52,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 52,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 52,
+          "ms": 1
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 52,
+          "ms": 1
+        }
+      ],
+      "layers": 2,
+      "operations": [
+        {
+          "layer": "Seam-continuous base",
+          "runCount": 32,
+          "changedPixels": 1024,
+          "runSha256": "b46e70890c5f1855aa7929d1d9d566b5d8bd46baf647415d79e5b7b0fe094efc"
+        },
+        {
+          "layer": "Sparse native clusters",
+          "runCount": 3,
+          "changedPixels": 10,
+          "runSha256": "b75240543d49320533cb30c02fe157957205ff395b9cd58b3f2b6b77e2a9e5af"
+        }
+      ],
+      "archiveHash": "359babc5e8c7d2c3ec3da36485ccc8bf6535cac9281278911439b5fa6a56cbd4",
+      "sha256": "427471ecbb5d5d909325334fbba4914c0835070be389520fc568e648c83b964f",
+      "opaquePixels": 1024,
+      "colors": [
+        "#31535a",
+        "#47777c",
+        "#70a2a0"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "water-c": {
+      "id": "3cfe8f90-74f",
+      "foot": [
+        16,
+        16
+      ],
+      "width": 32,
+      "height": 32,
+      "frameCount": 1,
+      "elapsedMs": 11,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 53,
+          "ms": 1
+        },
+        {
+          "tool": "asset.update",
+          "version": 54,
+          "ms": 1
+        },
+        {
+          "tool": "layer.update",
+          "version": 55,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 56,
+          "ms": 2
+        },
+        {
+          "tool": "layer.create",
+          "version": 57,
+          "ms": 1
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 58,
+          "ms": 1
+        },
+        {
+          "tool": "render.preview",
+          "version": 58,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 58,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 58,
+          "ms": 1
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 58,
+          "ms": 1
+        }
+      ],
+      "layers": 2,
+      "operations": [
+        {
+          "layer": "Seam-continuous base",
+          "runCount": 32,
+          "changedPixels": 1024,
+          "runSha256": "b46e70890c5f1855aa7929d1d9d566b5d8bd46baf647415d79e5b7b0fe094efc"
+        },
+        {
+          "layer": "Sparse native clusters",
+          "runCount": 2,
+          "changedPixels": 8,
+          "runSha256": "1a0a7cd6a79ad884d1e9a90609eb78e2fb686ec111b59253cd93a1146c93f025"
+        }
+      ],
+      "archiveHash": "ba5b94a159f970d0d450bc94c12af9c20e5e1d52170d3c22c83ee7f8eba849b4",
+      "sha256": "75d5345e4646f6065adee3674c43c2315e0dfad3aa3ddf9bc9bfacfc2328008c",
+      "opaquePixels": 1024,
+      "colors": [
+        "#31535a",
+        "#47777c"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "mud-a": {
+      "id": "814039f4-8ff",
+      "foot": [
+        16,
+        16
+      ],
+      "width": 32,
+      "height": 32,
+      "frameCount": 1,
+      "elapsedMs": 15,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 59,
+          "ms": 1
+        },
+        {
+          "tool": "asset.update",
+          "version": 60,
+          "ms": 1
+        },
+        {
+          "tool": "layer.update",
+          "version": 61,
+          "ms": 1
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 62,
+          "ms": 2
+        },
+        {
+          "tool": "layer.create",
+          "version": 63,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 64,
+          "ms": 1
+        },
+        {
+          "tool": "render.preview",
+          "version": 64,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 64,
+          "ms": 2
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 64,
+          "ms": 2
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 64,
+          "ms": 1
+        }
+      ],
+      "layers": 2,
+      "operations": [
+        {
+          "layer": "Seam-continuous base",
+          "runCount": 32,
+          "changedPixels": 1024,
+          "runSha256": "668c27a66a8bb8d4158eee9a161139d0016b647370f637e6c261b7a274bae045"
+        },
+        {
+          "layer": "Sparse native clusters",
+          "runCount": 14,
+          "changedPixels": 26,
+          "runSha256": "fa1b2ed981b13189ccc95279193c9fe0d90ed932a50b1c16da529d872a6ec2dc"
+        }
+      ],
+      "archiveHash": "6a4e944339433e6accc73ce159a8fe9ec4ebba8dac626d1bd0e2dad755b5e318",
+      "sha256": "62c587141a45a533e7707ea884084585063e50da1cabcc2bc699947a0957c458",
+      "opaquePixels": 1024,
+      "colors": [
+        "#3e6548",
+        "#58804d",
+        "#694936",
+        "#896047",
+        "#b47b52"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "mud-b": {
+      "id": "c374f456-cf9",
+      "foot": [
+        16,
+        16
+      ],
+      "width": 32,
+      "height": 32,
+      "frameCount": 1,
+      "elapsedMs": 14,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 65,
+          "ms": 1
+        },
+        {
+          "tool": "asset.update",
+          "version": 66,
+          "ms": 1
+        },
+        {
+          "tool": "layer.update",
+          "version": 67,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 68,
+          "ms": 1
+        },
+        {
+          "tool": "layer.create",
+          "version": 69,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 70,
+          "ms": 1
+        },
+        {
+          "tool": "render.preview",
+          "version": 70,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 70,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 70,
+          "ms": 1
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 70,
+          "ms": 1
+        }
+      ],
+      "layers": 2,
+      "operations": [
+        {
+          "layer": "Seam-continuous base",
+          "runCount": 32,
+          "changedPixels": 1024,
+          "runSha256": "668c27a66a8bb8d4158eee9a161139d0016b647370f637e6c261b7a274bae045"
+        },
+        {
+          "layer": "Sparse native clusters",
+          "runCount": 5,
+          "changedPixels": 17,
+          "runSha256": "e2ef2636d97e79119d9d70b3320ab7063a4594814bfd8818342838c81db2add9"
+        }
+      ],
+      "archiveHash": "a0579590c20b78afafc4c77ade24bf17c112fc16a64441f89875c6d8688581cd",
+      "sha256": "b8618b34522a53bd59486f9e3ab3bedc074828fa6ccb8df41e37672895f06972",
+      "opaquePixels": 1024,
+      "colors": [
+        "#694936",
+        "#896047",
+        "#b47b52"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "mud-c": {
+      "id": "a1a6a6d3-1d3",
+      "foot": [
+        16,
+        16
+      ],
+      "width": 32,
+      "height": 32,
+      "frameCount": 1,
+      "elapsedMs": 17,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 71,
+          "ms": 1
+        },
+        {
+          "tool": "asset.update",
+          "version": 72,
+          "ms": 1
+        },
+        {
+          "tool": "layer.update",
+          "version": 73,
+          "ms": 1
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 74,
+          "ms": 2
+        },
+        {
+          "tool": "layer.create",
+          "version": 75,
+          "ms": 1
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 76,
+          "ms": 1
+        },
+        {
+          "tool": "render.preview",
+          "version": 76,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 76,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 76,
+          "ms": 1
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 76,
+          "ms": 2
+        }
+      ],
+      "layers": 2,
+      "operations": [
+        {
+          "layer": "Seam-continuous base",
+          "runCount": 32,
+          "changedPixels": 1024,
+          "runSha256": "668c27a66a8bb8d4158eee9a161139d0016b647370f637e6c261b7a274bae045"
+        },
+        {
+          "layer": "Sparse native clusters",
+          "runCount": 10,
+          "changedPixels": 21,
+          "runSha256": "dc71cf8715e01a5271dae1a249219f623e69204bf37aa8a49dd34ab9e7be314d"
+        }
+      ],
+      "archiveHash": "7cdb31c880fbb42fe59a6caecdc3a48480e71aa310363e589694721da286d636",
+      "sha256": "633c96f79c3658391acf0ff41ed6bf2e7254eccc09810c193a45d74693120d47",
+      "opaquePixels": 1024,
+      "colors": [
+        "#3e6548",
+        "#58804d",
+        "#694936",
+        "#896047",
+        "#b47b52"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "snow-a": {
+      "id": "5a599e2d-d9c",
+      "foot": [
+        16,
+        16
+      ],
+      "width": 32,
+      "height": 32,
+      "frameCount": 1,
+      "elapsedMs": 10,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 77,
+          "ms": 1
+        },
+        {
+          "tool": "asset.update",
+          "version": 78,
+          "ms": 1
+        },
+        {
+          "tool": "layer.update",
+          "version": 79,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 80,
+          "ms": 2
+        },
+        {
+          "tool": "layer.create",
+          "version": 81,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 82,
+          "ms": 1
+        },
+        {
+          "tool": "render.preview",
+          "version": 82,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 82,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 82,
+          "ms": 1
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 82,
+          "ms": 1
+        }
+      ],
+      "layers": 2,
+      "operations": [
+        {
+          "layer": "Seam-continuous base",
+          "runCount": 32,
+          "changedPixels": 1024,
+          "runSha256": "e2d902bc8815962e4942338933c46540d07908eef003f72460c81da5e6852e63"
+        },
+        {
+          "layer": "Sparse native clusters",
+          "runCount": 10,
+          "changedPixels": 51,
+          "runSha256": "6004172bfc534e08f7d9e05e0555d13f284f84970ebac8172361a5dc33d1316d"
+        }
+      ],
+      "archiveHash": "2bb6568f21b581625bc74e1fca1d93acf81dedbc1eef76f272d2707dfa195df9",
+      "sha256": "dccb3012acf77b5d7cb905fc958db809b32039335bcc949b0b2b44244ccccee4",
+      "opaquePixels": 1024,
+      "colors": [
+        "#a4c7b8",
+        "#ada49a",
+        "#d1c5b0"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "snow-b": {
+      "id": "dc088237-769",
+      "foot": [
+        16,
+        16
+      ],
+      "width": 32,
+      "height": 32,
+      "frameCount": 1,
+      "elapsedMs": 12,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 83,
+          "ms": 1
+        },
+        {
+          "tool": "asset.update",
+          "version": 84,
+          "ms": 1
+        },
+        {
+          "tool": "layer.update",
+          "version": 85,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 86,
+          "ms": 2
+        },
+        {
+          "tool": "layer.create",
+          "version": 87,
+          "ms": 1
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 88,
+          "ms": 2
+        },
+        {
+          "tool": "render.preview",
+          "version": 88,
+          "ms": 0
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 88,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 88,
+          "ms": 1
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 88,
+          "ms": 1
+        }
+      ],
+      "layers": 2,
+      "operations": [
+        {
+          "layer": "Seam-continuous base",
+          "runCount": 32,
+          "changedPixels": 1024,
+          "runSha256": "e2d902bc8815962e4942338933c46540d07908eef003f72460c81da5e6852e63"
+        },
+        {
+          "layer": "Sparse native clusters",
+          "runCount": 10,
+          "changedPixels": 53,
+          "runSha256": "bac9fcb434033dcb358e637c352ff6ccccc370e87b58187c0680e991d6caab3e"
+        }
+      ],
+      "archiveHash": "4b0ca32a1bcf3b5251babfd47d8703f658da794a3adb827dbf36c06b8d79a5f6",
+      "sha256": "7d8c84b207bc8858d60e9bde00966bfb16c3fa2c2e41dbab157d94ef76416f27",
+      "opaquePixels": 1024,
+      "colors": [
+        "#a4c7b8",
+        "#ada49a",
+        "#d1c5b0"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "snow-c": {
+      "id": "d04c1829-2b5",
+      "foot": [
+        16,
+        16
+      ],
+      "width": 32,
+      "height": 32,
+      "frameCount": 1,
+      "elapsedMs": 12,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 89,
+          "ms": 1
+        },
+        {
+          "tool": "asset.update",
+          "version": 90,
+          "ms": 0
+        },
+        {
+          "tool": "layer.update",
+          "version": 91,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 92,
+          "ms": 1
+        },
+        {
+          "tool": "layer.create",
+          "version": 93,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 94,
+          "ms": 1
+        },
+        {
+          "tool": "render.preview",
+          "version": 94,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 94,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 94,
+          "ms": 1
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 94,
+          "ms": 3
+        }
+      ],
+      "layers": 2,
+      "operations": [
+        {
+          "layer": "Seam-continuous base",
+          "runCount": 32,
+          "changedPixels": 1024,
+          "runSha256": "e2d902bc8815962e4942338933c46540d07908eef003f72460c81da5e6852e63"
+        },
+        {
+          "layer": "Sparse native clusters",
+          "runCount": 4,
+          "changedPixels": 19,
+          "runSha256": "45128e77d30268b5872af69969fe36778558ced3acc067cf6a7ae5306794eb64"
+        }
+      ],
+      "archiveHash": "8bdf13904c8c96f0f5b9b5bd2a956972c68cf1a02fdf4333580749380a6dbb9c",
+      "sha256": "31d10f3dbbadc57a2c7d0e2fed8e265bb42680b2766edf004b6c346ba8a90031",
+      "opaquePixels": 1024,
+      "colors": [
+        "#a4c7b8",
+        "#ada49a",
+        "#d1c5b0"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "grass-a": {
+      "id": "673e7116-c26",
+      "foot": [
+        16,
+        16
+      ],
+      "width": 32,
+      "height": 32,
+      "frameCount": 1,
+      "elapsedMs": 11,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 95,
+          "ms": 1
+        },
+        {
+          "tool": "asset.update",
+          "version": 96,
+          "ms": 1
+        },
+        {
+          "tool": "layer.update",
+          "version": 97,
+          "ms": 1
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 98,
+          "ms": 1
+        },
+        {
+          "tool": "layer.create",
+          "version": 99,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 100,
+          "ms": 1
+        },
+        {
+          "tool": "render.preview",
+          "version": 100,
+          "ms": 0
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 100,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 100,
+          "ms": 1
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 100,
+          "ms": 1
+        }
+      ],
+      "layers": 2,
+      "operations": [
+        {
+          "layer": "Seam-continuous base",
+          "runCount": 32,
+          "changedPixels": 1024,
+          "runSha256": "083ce5e5090da29a7b95d70b69e040ee3aadf0cc73ce677b6583cbdc6befdb24"
+        },
+        {
+          "layer": "Sparse native clusters",
+          "runCount": 14,
+          "changedPixels": 23,
+          "runSha256": "20145d13c5e7ea86929ab70f27d27805a8b08c2b40875ece2e3a479902a68e8b"
+        }
+      ],
+      "archiveHash": "af2d5116d72d35cddb5963545cae5ee2b7edce52a094d1ab88f7effe453b04f0",
+      "sha256": "42dc6a26bbaa9bb11e73736c3490eba83eb98453a643bd2f33750ec5cc796787",
+      "opaquePixels": 1024,
+      "colors": [
+        "#28483d",
+        "#3e6548",
+        "#58804d"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "grass-b": {
+      "id": "c85cd2c7-032",
+      "foot": [
+        16,
+        16
+      ],
+      "width": 32,
+      "height": 32,
+      "frameCount": 1,
+      "elapsedMs": 9,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 101,
+          "ms": 1
+        },
+        {
+          "tool": "asset.update",
+          "version": 102,
+          "ms": 1
+        },
+        {
+          "tool": "layer.update",
+          "version": 103,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 104,
+          "ms": 1
+        },
+        {
+          "tool": "layer.create",
+          "version": 105,
+          "ms": 1
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 106,
+          "ms": 1
+        },
+        {
+          "tool": "render.preview",
+          "version": 106,
+          "ms": 0
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 106,
+          "ms": 1
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 106,
+          "ms": 1
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 106,
+          "ms": 1
+        }
+      ],
+      "layers": 2,
+      "operations": [
+        {
+          "layer": "Seam-continuous base",
+          "runCount": 32,
+          "changedPixels": 1024,
+          "runSha256": "083ce5e5090da29a7b95d70b69e040ee3aadf0cc73ce677b6583cbdc6befdb24"
+        },
+        {
+          "layer": "Sparse native clusters",
+          "runCount": 12,
+          "changedPixels": 18,
+          "runSha256": "f8af6458a15b53c499e6b747da887c74b0a79a6698a88b2d8f19669120958864"
+        }
+      ],
+      "archiveHash": "063efb5990a7c9f756db84e54829c529ef9c280f90df5094b4e40dac2e8b4a1b",
+      "sha256": "c7ddeb0295b1856e74c8ee8620bbd99f4718d5e4af822085338f62d58f2e7b36",
+      "opaquePixels": 1024,
+      "colors": [
+        "#28483d",
+        "#3e6548",
+        "#58804d"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "grass-c": {
+      "id": "8813ea22-f56",
+      "foot": [
+        16,
+        16
+      ],
+      "width": 32,
+      "height": 32,
+      "frameCount": 1,
+      "elapsedMs": 11,
+      "toolCalls": [
+        {
+          "tool": "asset.create",
+          "version": 107,
+          "ms": 1
+        },
+        {
+          "tool": "asset.update",
+          "version": 108,
+          "ms": 0
+        },
+        {
+          "tool": "layer.update",
+          "version": 109,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 110,
+          "ms": 1
+        },
+        {
+          "tool": "layer.create",
+          "version": 111,
+          "ms": 0
+        },
+        {
+          "tool": "draw.pixel_runs",
+          "version": 112,
+          "ms": 1
+        },
+        {
+          "tool": "render.preview",
+          "version": 112,
+          "ms": 0
+        },
+        {
+          "tool": "editable_asset.export",
+          "version": 112,
+          "ms": 2
+        },
+        {
+          "tool": "editable_asset.preview",
+          "version": 112,
+          "ms": 1
+        },
+        {
+          "tool": "export.reusable_asset",
+          "version": 112,
+          "ms": 1
+        }
+      ],
+      "layers": 2,
+      "operations": [
+        {
+          "layer": "Seam-continuous base",
+          "runCount": 32,
+          "changedPixels": 1024,
+          "runSha256": "083ce5e5090da29a7b95d70b69e040ee3aadf0cc73ce677b6583cbdc6befdb24"
+        },
+        {
+          "layer": "Sparse native clusters",
+          "runCount": 4,
+          "changedPixels": 9,
+          "runSha256": "32fab21e5f2f0aa0e32e4472c696c252090170e91dcef8aa319ed86a434d4c17"
+        }
+      ],
+      "archiveHash": "512430d98095b52a39a691eec8371cce5bf2033723adc7159a394375c1ced421",
+      "sha256": "301878a155f13dac21d6ad4e89eb97050f2fede52064be2d46bd2c6612ef8e90",
+      "opaquePixels": 1024,
+      "colors": [
+        "#28483d",
+        "#3e6548",
+        "#58804d"
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    }
+  },
+  "terrain": {
+    "wetland": {
+      "elapsedMs": 499,
+      "toolCalls": [
+        {
+          "tool": "tileset.preview",
+          "version": 112,
+          "ms": 126
+        },
+        {
+          "tool": "tileset.preview",
+          "version": 112,
+          "ms": 45
+        },
+        {
+          "tool": "tileset.preview",
+          "version": 112,
+          "ms": 41
+        },
+        {
+          "tool": "tileset.save",
+          "version": 113,
+          "ms": 41
+        },
+        {
+          "tool": "tileset.preview",
+          "version": 113,
+          "ms": 44
+        },
+        {
+          "tool": "tilemap.paint",
+          "version": 114,
+          "ms": 7
+        },
+        {
+          "tool": "tileset.preview",
+          "version": 114,
+          "ms": 49
+        },
+        {
+          "tool": "tilemap.paint",
+          "version": 115,
+          "ms": 7
+        },
+        {
+          "tool": "tileset.preview",
+          "version": 115,
+          "ms": 48
+        },
+        {
+          "tool": "tileset.export",
+          "version": 115,
+          "ms": 55
+        }
+      ],
+      "width": 512,
+      "height": 384,
+      "frameCount": 1,
+      "mapId": "14530eb6-3d2",
+      "atlasId": "ac5b2e46-cb1",
+      "grid": [
+        "1111111111111111",
+        "1111111111111111",
+        "1111100011111111",
+        "1111000000111111",
+        "1110000000011111",
+        "1100000000001111",
+        "1100000000000111",
+        "1110000000000111",
+        "1111000000001111",
+        "1111110000111111",
+        "1111111111111111",
+        "1111111111111111"
+      ],
+      "mapHash": "b1f16b5c38d5aef436c6282ff589b79402dc5b4ab19b2d6f166f52b99ee87cd9",
+      "atlasHash": "0d455482c15d6026a430cbd61b79af07f2f2cb3936e3e5f15b2a8275bbc3fdb7",
+      "validation": {
+        "status": "Passed",
+        "combinations": 256,
+        "unique": 47,
+        "empty": [],
+        "pairsChecked": 420,
+        "seams": 0,
+        "examples": [],
+        "errors": [],
+        "foregroundSeams": 0,
+        "backgroundSeams": 0,
+        "repeatSeams": 0,
+        "backgroundExamples": [],
+        "repeatExamples": [],
+        "palette": [
+          "#31535a",
+          "#3e6548",
+          "#47777c",
+          "#58804d",
+          "#694936",
+          "#70a2a0",
+          "#896047",
+          "#b47b52"
+        ]
+      },
+      "palette": {
+        "paletteColors": 28,
+        "insidePixels": 196608,
+        "outsidePixels": 0,
+        "insideColors": 8,
+        "outsideColors": 0,
+        "membershipRatio": 1,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "variantCounts": {
+        "16": 4,
+        "20": 2,
+        "24": 1,
+        "26": 3,
+        "31": 2,
+        "33": 3,
+        "34": 3,
+        "38": 1,
+        "41": 5,
+        "42": 2,
+        "44": 4,
+        "45": 4,
+        "46": 26,
+        "48": 18,
+        "49": 21,
+        "50": 21,
+        "51": 1,
+        "52": 4,
+        "53": 3,
+        "54": 30,
+        "55": 34
+      },
+      "lags": {
+        "1": {
+          "pairs": 230,
+          "identical": 0.16521739130434782
+        },
+        "2": {
+          "pairs": 175,
+          "identical": 0.33714285714285713
+        },
+        "4": {
+          "pairs": 104,
+          "identical": 0.3173076923076923
+        }
+      },
+      "brushEdit": {
+        "cell": [
+          8,
+          2
+        ],
+        "terrain": 0,
+        "hash": "14223fffb4be876ec5c77a2a71d5508ed63b031d1d0b0ab79b57cd162c1f21fb",
+        "reverseExact": true,
+        "changedTileIds": 4
+      },
+      "exportEntries": [
+        "atlas.png",
+        "preview.png",
+        "tileset.json",
+        "map.json",
+        "source-atlas.png",
+        "tiled.tmj",
+        "project.godot",
+        "tileset-main.tscn",
+        "tileset-main.gd",
+        "terrain-editable.tres",
+        "terrain-editable.tscn"
+      ],
+      "semantics": "Authored rev4 generic foreground/background, not built-in named material or three-material gameplay."
+    },
+    "snow-grass": {
+      "elapsedMs": 422,
+      "toolCalls": [
+        {
+          "tool": "tileset.preview",
+          "version": 115,
+          "ms": 87
+        },
+        {
+          "tool": "tileset.preview",
+          "version": 115,
+          "ms": 32
+        },
+        {
+          "tool": "tileset.preview",
+          "version": 115,
+          "ms": 37
+        },
+        {
+          "tool": "tileset.save",
+          "version": 116,
+          "ms": 35
+        },
+        {
+          "tool": "tileset.preview",
+          "version": 116,
+          "ms": 35
+        },
+        {
+          "tool": "tilemap.paint",
+          "version": 117,
+          "ms": 5
+        },
+        {
+          "tool": "tileset.preview",
+          "version": 117,
+          "ms": 36
+        },
+        {
+          "tool": "tilemap.paint",
+          "version": 118,
+          "ms": 5
+        },
+        {
+          "tool": "tileset.preview",
+          "version": 118,
+          "ms": 36
+        },
+        {
+          "tool": "tileset.export",
+          "version": 118,
+          "ms": 73
+        }
+      ],
+      "width": 384,
+      "height": 320,
+      "frameCount": 1,
+      "mapId": "732d811a-50d",
+      "atlasId": "054355d8-4ef",
+      "grid": [
+        "000000000000",
+        "001110000000",
+        "011111000000",
+        "011111100000",
+        "001111110000",
+        "000111111100",
+        "000011111110",
+        "000001111100",
+        "000000111000",
+        "000000000000"
+      ],
+      "mapHash": "26a30b3bbdebec818106a84b6b97b6a722315bc8cf393e8866f6e5d8c00c580f",
+      "atlasHash": "25e2e3f4f841fa60c7d4aac5aa572f7ef26f0c99b6ab981d7f441a67fa90087e",
+      "validation": {
+        "status": "Passed",
+        "combinations": 256,
+        "unique": 47,
+        "empty": [],
+        "pairsChecked": 420,
+        "seams": 0,
+        "examples": [],
+        "errors": [],
+        "foregroundSeams": 0,
+        "backgroundSeams": 0,
+        "repeatSeams": 0,
+        "backgroundExamples": [],
+        "repeatExamples": [],
+        "palette": [
+          "#28483d",
+          "#3e6548",
+          "#58804d",
+          "#a4c7b8",
+          "#ada49a",
+          "#d1c5b0"
+        ]
+      },
+      "palette": {
+        "paletteColors": 28,
+        "insidePixels": 122880,
+        "outsidePixels": 0,
+        "insideColors": 6,
+        "outsideColors": 0,
+        "membershipRatio": 1,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 0,
+          "p95": 0,
+          "max": 0
+        }
+      },
+      "variantCounts": {
+        "8": 1,
+        "16": 6,
+        "20": 2,
+        "26": 5,
+        "31": 1,
+        "33": 1,
+        "34": 2,
+        "38": 1,
+        "41": 5,
+        "43": 1,
+        "44": 1,
+        "45": 4,
+        "46": 2,
+        "48": 22,
+        "49": 30,
+        "50": 26,
+        "52": 1,
+        "54": 2,
+        "55": 7
+      },
+      "lags": {
+        "1": {
+          "pairs": 126,
+          "identical": 0.15079365079365079
+        },
+        "2": {
+          "pairs": 87,
+          "identical": 0.3218390804597701
+        },
+        "4": {
+          "pairs": 52,
+          "identical": 0.2692307692307692
+        }
+      },
+      "brushEdit": {
+        "cell": [
+          4,
+          1
+        ],
+        "terrain": 0,
+        "hash": "588db2d3936153072b013e93145af1f5a198ae1718ec855679d92177b794a48f",
+        "reverseExact": true,
+        "changedTileIds": 4
+      },
+      "exportEntries": [
+        "atlas.png",
+        "preview.png",
+        "tileset.json",
+        "map.json",
+        "source-atlas.png",
+        "tiled.tmj",
+        "project.godot",
+        "tileset-main.tscn",
+        "tileset-main.gd",
+        "terrain-editable.tres",
+        "terrain-editable.tscn"
+      ],
+      "semantics": "Authored rev4 generic foreground/background, not built-in named material or three-material gameplay."
+    }
+  },
+  "scene": {
+    "id": "23c0f928-d7f",
+    "hash": "aaa080a822e078cb5795bbdd7e1ee92784d94f77e8c6d9b69ac8adfb162f2ef4",
+    "size": [
+      512,
+      384
+    ],
+    "elapsedMs": 1214,
+    "toolCalls": [
+      {
+        "tool": "scene.stage.preview",
+        "version": 118,
+        "ms": 56
+      },
+      {
+        "tool": "scene.stage.save",
+        "version": 119,
+        "ms": 71
+      },
+      {
+        "tool": "scene.stage.preview",
+        "version": 119,
+        "ms": 28
+      },
+      {
+        "tool": "scene.stage.export",
+        "version": 119,
+        "ms": 104
+      },
+      {
+        "tool": "scene.stage.export",
+        "version": 119,
+        "ms": 186
+      },
+      {
+        "tool": "project.export_file",
+        "version": 119,
+        "ms": 163
+      }
+    ],
+    "props": [
+      [
+        "cattail-reeds",
+        116,
+        160
+      ],
+      [
+        "cattail-reeds",
+        147,
+        116
+      ],
+      [
+        "lily-leaves",
+        145,
+        157
+      ],
+      [
+        "lily-flower",
+        167,
+        181
+      ],
+      [
+        "lily-leaves",
+        180,
+        205
+      ],
+      [
+        "driftwood",
+        116,
+        213
+      ],
+      [
+        "shore-stones",
+        111,
+        241
+      ],
+      [
+        "lily-leaves",
+        255,
+        280
+      ],
+      [
+        "lily-flower",
+        279,
+        284
+      ],
+      [
+        "cattail-reeds",
+        307,
+        302
+      ],
+      [
+        "lily-flower",
+        359,
+        226
+      ],
+      [
+        "lily-leaves",
+        377,
+        246
+      ],
+      [
+        "cattail-reeds",
+        364,
+        169
+      ],
+      [
+        "shore-stones",
+        397,
+        209
+      ]
+    ],
+    "manualBlocked": 60,
+    "blockedSpawnRejected": true,
+    "game": {
+      "godot": {
+        "entries": 25,
+        "runtimeExecuted": false,
+        "manualWaterBlockedCells": 60
+      },
+      "phaser": {
+        "entries": 24,
+        "runtimeExecuted": false,
+        "manualWaterBlockedCells": 60
+      }
+    }
+  },
+  "portableExact": true,
+  "elapsedMs": 2446,
+  "callCounts": {
+    "workspace.inspect": 1,
+    "style.update": 1,
+    "style.get": 1,
+    "asset.create": 17,
+    "asset.update": 17,
+    "layer.update": 17,
+    "draw.pixel_runs": 38,
+    "layer.create": 21,
+    "render.preview": 17,
+    "editable_asset.export": 17,
+    "editable_asset.preview": 17,
+    "export.reusable_asset": 17,
+    "tileset.preview": 12,
+    "tileset.save": 2,
+    "tilemap.paint": 4,
+    "tileset.export": 2,
+    "scene.stage.preview": 2,
+    "scene.stage.save": 1,
+    "scene.stage.export": 2,
+    "project.export_file": 1
+  },
+  "runtimeExecuted": false
+}

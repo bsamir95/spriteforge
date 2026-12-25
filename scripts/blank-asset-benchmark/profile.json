@@ -1,0 +1,60 @@
+{
+  "name": "Blank Benchmark — Rustwater",
+  "primary": "Detailed pixel art",
+  "secondary": "Rustic fantasy",
+  "atmosphere": "Cozy rustic",
+  "perspective": "Three-quarter",
+  "lighting": "Upper left",
+  "shadow": "Lower right",
+  "shading": "Clustered",
+  "tileSize": 32,
+  "pixelScale": 1,
+  "worldScale": 32,
+  "palette": [
+    "#342a32",
+    "#503c42",
+    "#694936",
+    "#896047",
+    "#b47b52",
+    "#d9a36a",
+    "#eac58a",
+    "#51505b",
+    "#6b6870",
+    "#8a8580",
+    "#ada49a",
+    "#d1c5b0",
+    "#28483d",
+    "#3e6548",
+    "#58804d",
+    "#79a15a",
+    "#a9bc72",
+    "#633e49",
+    "#94534d",
+    "#bd7459",
+    "#de9b70",
+    "#31535a",
+    "#47777c",
+    "#70a2a0",
+    "#a4c7b8",
+    "#b18b52",
+    "#e0b969",
+    "#f1d79a"
+  ],
+  "locked": true,
+  "outline": 1,
+  "outlineColor": "#342a32",
+  "materials": {
+    "grass": [
+      "#28483D",
+      "#3E6548",
+      "#58804D",
+      "#79A15A"
+    ],
+    "soil": [
+      "#694936",
+      "#896047",
+      "#B47B52",
+      "#D9A36A"
+    ]
+  }
+}

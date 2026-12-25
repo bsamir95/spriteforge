@@ -1,0 +1,5541 @@
+{
+  "file": "sample/blank-asset-benchmark/environment/environment-motion.spriteforge",
+  "sourceSha256": "1e49827af43c7e5ce361903baf928f2eb0fff3ab0cc8fb9edf81f5aa06cff80d",
+  "sourceUnchanged": true,
+  "projectRevision": 1,
+  "python": {
+    "available": true,
+    "protocol": 1,
+    "backend": "opencv",
+    "python": "3.12.16",
+    "opencv": "5.1.0",
+    "numpy": "2.5.5",
+    "limits": {
+      "maxSide": 512,
+      "maxFrames": 8,
+      "maxPixels": 1048576,
+      "timeoutMs": 5000
+    }
+  },
+  "assetCount": 3,
+  "assets": [
+    {
+      "assetId": "8ab1c7a8-184",
+      "name": "Wind bent river reed",
+      "category": "Nature",
+      "width": 32,
+      "height": 32,
+      "frames": 8,
+      "pythonCoverage": 8,
+      "pythonSkipped": null,
+      "allNativeHashes": [
+        "8b38bf8904e7e244e43fc8fe44fddfb09c9da10dfe541eb190e1d94910a07efb",
+        "1fca1b3c5f888df16e4c3a2dea378c055f49845a62f1340214b6815f3726bf67",
+        "5f42841782e5d92fb2202326caf9b6f2c77cdab5b67da8218479dfa7da64b627",
+        "f459049db995f4d4947b0fb49f35303819c37fce32f1d7a65b2a7b8ebe099703",
+        "62a40560616b7499b9e797c6e72f42e6911049cacad87d3b30f4431beeee189f",
+        "4c46c2b994b0cae005cfc9280ec7c2da00ccac50d2d645da95fcd8a425ce10e3",
+        "001845a669bfc4a6445527c7f2f436e1f6e386a6a4b902b34be411a074c018ec",
+        "22b13ec7837b86bdc140a99eb17e63ad0a73d13af9db701cf7df3ece11a5fa0e"
+      ],
+      "python": [
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "analysis": {
+            "protocol": 1,
+            "backend": "opencv",
+            "width": 32,
+            "height": 32,
+            "threshold": 128,
+            "frames": [
+              {
+                "index": 0,
+                "rgbaSha256": "8b38bf8904e7e244e43fc8fe44fddfb09c9da10dfe541eb190e1d94910a07efb",
+                "visible": 299,
+                "opaque": 299,
+                "partialAlpha": 0,
+                "transparent": 725,
+                "silhouettePixels": 299,
+                "bounds": [
+                  3,
+                  1,
+                  26,
+                  29
+                ],
+                "centroid": [
+                  15.5084,
+                  17.2441
+                ],
+                "baselineY": 29,
+                "components8": 1,
+                "holes4": 1,
+                "perimeterEdges": 172,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      3,
+                      1,
+                      26,
+                      29
+                    ],
+                    "area": 299,
+                    "centroid": [
+                      15.5084,
+                      17.2441
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.430622,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#28483d",
+                    "pixels": 90
+                  },
+                  {
+                    "color": "#58804d",
+                    "pixels": 81
+                  },
+                  {
+                    "color": "#3e6548",
+                    "pixels": 63
+                  },
+                  {
+                    "color": "#79a15a",
+                    "pixels": 35
+                  },
+                  {
+                    "color": "#694936",
+                    "pixels": 26
+                  },
+                  {
+                    "color": "#896047",
+                    "pixels": 4
+                  }
+                ]
+              },
+              {
+                "index": 1,
+                "rgbaSha256": "1fca1b3c5f888df16e4c3a2dea378c055f49845a62f1340214b6815f3726bf67",
+                "visible": 297,
+                "opaque": 297,
+                "partialAlpha": 0,
+                "transparent": 727,
+                "silhouettePixels": 297,
+                "bounds": [
+                  2,
+                  1,
+                  27,
+                  29
+                ],
+                "centroid": [
+                  15.1582,
+                  17.2492
+                ],
+                "baselineY": 29,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 178,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      2,
+                      1,
+                      27,
+                      29
+                    ],
+                    "area": 297,
+                    "centroid": [
+                      15.1582,
+                      17.2492
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.356164,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#28483d",
+                    "pixels": 90
+                  },
+                  {
+                    "color": "#58804d",
+                    "pixels": 79
+                  },
+                  {
+                    "color": "#3e6548",
+                    "pixels": 63
+                  },
+                  {
+                    "color": "#79a15a",
+                    "pixels": 35
+                  },
+                  {
+                    "color": "#694936",
+                    "pixels": 26
+                  },
+                  {
+                    "color": "#896047",
+                    "pixels": 4
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "rgbaSha256": "5f42841782e5d92fb2202326caf9b6f2c77cdab5b67da8218479dfa7da64b627",
+                "visible": 296,
+                "opaque": 296,
+                "partialAlpha": 0,
+                "transparent": 728,
+                "silhouettePixels": 296,
+                "bounds": [
+                  2,
+                  1,
+                  27,
+                  29
+                ],
+                "centroid": [
+                  14.9392,
+                  17.2432
+                ],
+                "baselineY": 29,
+                "components8": 1,
+                "holes4": 1,
+                "perimeterEdges": 180,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      2,
+                      1,
+                      27,
+                      29
+                    ],
+                    "area": 296,
+                    "centroid": [
+                      14.9392,
+                      17.2432
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.357798,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#28483d",
+                    "pixels": 90
+                  },
+                  {
+                    "color": "#58804d",
+                    "pixels": 79
+                  },
+                  {
+                    "color": "#3e6548",
+                    "pixels": 62
+                  },
+                  {
+                    "color": "#79a15a",
+                    "pixels": 35
+                  },
+                  {
+                    "color": "#694936",
+                    "pixels": 26
+                  },
+                  {
+                    "color": "#896047",
+                    "pixels": 4
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "rgbaSha256": "f459049db995f4d4947b0fb49f35303819c37fce32f1d7a65b2a7b8ebe099703",
+                "visible": 297,
+                "opaque": 297,
+                "partialAlpha": 0,
+                "transparent": 727,
+                "silhouettePixels": 297,
+                "bounds": [
+                  3,
+                  1,
+                  27,
+                  29
+                ],
+                "centroid": [
+                  15.4444,
+                  17.2189
+                ],
+                "baselineY": 29,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 176,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      3,
+                      1,
+                      27,
+                      29
+                    ],
+                    "area": 297,
+                    "centroid": [
+                      15.4444,
+                      17.2189
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.434783,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#28483d",
+                    "pixels": 85
+                  },
+                  {
+                    "color": "#58804d",
+                    "pixels": 85
+                  },
+                  {
+                    "color": "#3e6548",
+                    "pixels": 63
+                  },
+                  {
+                    "color": "#79a15a",
+                    "pixels": 34
+                  },
+                  {
+                    "color": "#694936",
+                    "pixels": 26
+                  },
+                  {
+                    "color": "#896047",
+                    "pixels": 4
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "rgbaSha256": "62a40560616b7499b9e797c6e72f42e6911049cacad87d3b30f4431beeee189f",
+                "visible": 306,
+                "opaque": 306,
+                "partialAlpha": 0,
+                "transparent": 718,
+                "silhouettePixels": 306,
+                "bounds": [
+                  4,
+                  1,
+                  27,
+                  29
+                ],
+                "centroid": [
+                  16.2092,
+                  17.232
+                ],
+                "baselineY": 29,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 170,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      4,
+                      1,
+                      27,
+                      29
+                    ],
+                    "area": 306,
+                    "centroid": [
+                      16.2092,
+                      17.232
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.62766,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#28483d",
+                    "pixels": 90
+                  },
+                  {
+                    "color": "#58804d",
+                    "pixels": 89
+                  },
+                  {
+                    "color": "#3e6548",
+                    "pixels": 63
+                  },
+                  {
+                    "color": "#79a15a",
+                    "pixels": 34
+                  },
+                  {
+                    "color": "#694936",
+                    "pixels": 26
+                  },
+                  {
+                    "color": "#896047",
+                    "pixels": 4
+                  }
+                ]
+              },
+              {
+                "index": 5,
+                "rgbaSha256": "4c46c2b994b0cae005cfc9280ec7c2da00ccac50d2d645da95fcd8a425ce10e3",
+                "visible": 308,
+                "opaque": 308,
+                "partialAlpha": 0,
+                "transparent": 716,
+                "silhouettePixels": 308,
+                "bounds": [
+                  4,
+                  1,
+                  27,
+                  29
+                ],
+                "centroid": [
+                  16.4318,
+                  17.2338
+                ],
+                "baselineY": 29,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 166,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      4,
+                      1,
+                      27,
+                      29
+                    ],
+                    "area": 308,
+                    "centroid": [
+                      16.4318,
+                      17.2338
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.692308,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#28483d",
+                    "pixels": 90
+                  },
+                  {
+                    "color": "#58804d",
+                    "pixels": 89
+                  },
+                  {
+                    "color": "#3e6548",
+                    "pixels": 65
+                  },
+                  {
+                    "color": "#79a15a",
+                    "pixels": 34
+                  },
+                  {
+                    "color": "#694936",
+                    "pixels": 26
+                  },
+                  {
+                    "color": "#896047",
+                    "pixels": 4
+                  }
+                ]
+              },
+              {
+                "index": 6,
+                "rgbaSha256": "001845a669bfc4a6445527c7f2f436e1f6e386a6a4b902b34be411a074c018ec",
+                "visible": 302,
+                "opaque": 302,
+                "partialAlpha": 0,
+                "transparent": 722,
+                "silhouettePixels": 302,
+                "bounds": [
+                  3,
+                  1,
+                  27,
+                  29
+                ],
+                "centroid": [
+                  15.8808,
+                  17.2252
+                ],
+                "baselineY": 29,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 172,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      3,
+                      1,
+                      27,
+                      29
+                    ],
+                    "area": 302,
+                    "centroid": [
+                      15.8808,
+                      17.2252
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.597884,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#28483d",
+                    "pixels": 89
+                  },
+                  {
+                    "color": "#58804d",
+                    "pixels": 85
+                  },
+                  {
+                    "color": "#3e6548",
+                    "pixels": 63
+                  },
+                  {
+                    "color": "#79a15a",
+                    "pixels": 35
+                  },
+                  {
+                    "color": "#694936",
+                    "pixels": 26
+                  },
+                  {
+                    "color": "#896047",
+                    "pixels": 4
+                  }
+                ]
+              },
+              {
+                "index": 7,
+                "rgbaSha256": "22b13ec7837b86bdc140a99eb17e63ad0a73d13af9db701cf7df3ece11a5fa0e",
+                "visible": 300,
+                "opaque": 300,
+                "partialAlpha": 0,
+                "transparent": 724,
+                "silhouettePixels": 300,
+                "bounds": [
+                  3,
+                  1,
+                  27,
+                  29
+                ],
+                "centroid": [
+                  15.6567,
+                  17.2233
+                ],
+                "baselineY": 29,
+                "components8": 1,
+                "holes4": 1,
+                "perimeterEdges": 174,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      3,
+                      1,
+                      27,
+                      29
+                    ],
+                    "area": 300,
+                    "centroid": [
+                      15.6567,
+                      17.2233
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.470588,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#28483d",
+                    "pixels": 87
+                  },
+                  {
+                    "color": "#58804d",
+                    "pixels": 85
+                  },
+                  {
+                    "color": "#3e6548",
+                    "pixels": 63
+                  },
+                  {
+                    "color": "#79a15a",
+                    "pixels": 35
+                  },
+                  {
+                    "color": "#694936",
+                    "pixels": 26
+                  },
+                  {
+                    "color": "#896047",
+                    "pixels": 4
+                  }
+                ]
+              }
+            ],
+            "comparisons": [
+              {
+                "from": 0,
+                "to": 1,
+                "silhouetteIoU": 0.845201,
+                "changedSilhouettePixels": 50,
+                "centroidDelta": [
+                  -0.3502,
+                  0.0051
+                ],
+                "baselineDelta": 0
+              },
+              {
+                "from": 0,
+                "to": 2,
+                "silhouetteIoU": 0.755162,
+                "changedSilhouettePixels": 83,
+                "centroidDelta": [
+                  -0.5692,
+                  -0.0009
+                ],
+                "baselineDelta": 0
+              },
+              {
+                "from": 0,
+                "to": 3,
+                "silhouetteIoU": 0.845201,
+                "changedSilhouettePixels": 50,
+                "centroidDelta": [
+                  -0.064,
+                  -0.0252
+                ],
+                "baselineDelta": 0
+              },
+              {
+                "from": 0,
+                "to": 4,
+                "silhouetteIoU": 0.753623,
+                "changedSilhouettePixels": 85,
+                "centroidDelta": [
+                  0.7008,
+                  -0.0121
+                ],
+                "baselineDelta": 0
+              },
+              {
+                "from": 0,
+                "to": 5,
+                "silhouetteIoU": 0.676796,
+                "changedSilhouettePixels": 117,
+                "centroidDelta": [
+                  0.9234,
+                  -0.0103
+                ],
+                "baselineDelta": 0
+              },
+              {
+                "from": 0,
+                "to": 6,
+                "silhouetteIoU": 0.843558,
+                "changedSilhouettePixels": 51,
+                "centroidDelta": [
+                  0.3724,
+                  -0.0189
+                ],
+                "baselineDelta": 0
+              },
+              {
+                "from": 0,
+                "to": 7,
+                "silhouetteIoU": 0.944805,
+                "changedSilhouettePixels": 17,
+                "centroidDelta": [
+                  0.1483,
+                  -0.0208
+                ],
+                "baselineDelta": 0
+              }
+            ]
+          }
+        }
+      ],
+      "style": [
+        {
+          "schemaVersion": 1,
+          "status": "human-visual-review-required",
+          "detail": "rows",
+          "reviewedVersion": 1,
+          "profile": {
+            "id": "main",
+            "version": 2,
+            "sha256": "971a4fb846534bc4b987bed6c435870ca94f4393f02ab8486571dba31ac7c0d9",
+            "locked": true,
+            "paletteColors": 28,
+            "tileSize": 32,
+            "pixelScale": 1,
+            "worldScale": 32,
+            "perspective": "Three-quarter",
+            "lighting": "Upper left"
+          },
+          "policy": {
+            "requireLockedPalette": true,
+            "unlockedPalette": "advisory-only",
+            "physicalBounds": "explicit role-specific fully opaque visible bounds, not world dimensions",
+            "grid": "candidate is not proof of resolution intent",
+            "context": "declared only",
+            "hiddenLayers": "not-audited",
+            "contract": "raster/metadata only; no PNG or ZIP encoded; export compatibility not verified",
+            "artisticScore": null,
+            "reward": null
+          },
+          "summary": {
+            "assetCount": 1,
+            "frameCount": 8,
+            "nativePixels": 8192,
+            "technicalStatus": {
+              "match": 0,
+              "mismatch": 0,
+              "review-required": 8
+            },
+            "checks": {
+              "palette": {
+                "match": 8,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "alpha": {
+                "match": 8,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "grid": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 8,
+                "advisory": 0
+              },
+              "physicalBounds": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 8,
+                "advisory": 0
+              },
+              "pixelScale": {
+                "match": 8,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "tileSize": {
+                "match": 8,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "worldScale": {
+                "match": 8,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "perspective": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 8,
+                "advisory": 0
+              },
+              "lighting": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 8,
+                "advisory": 0
+              },
+              "assetContract": {
+                "match": 8,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              }
+            },
+            "paletteOutsideFrames": 0,
+            "paletteOutsidePixels": 0,
+            "partialAlphaFrames": 0,
+            "partialAlphaPixels": 0
+          },
+          "coverage": [
+            {
+              "assetId": "8ab1c7a8-184",
+              "frames": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "totalFrames": 8,
+              "coverage": "all"
+            }
+          ],
+          "examples": [
+            {
+              "assetId": "8ab1c7a8-184",
+              "frame": 0,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "8b38bf8904e7e244e43fc8fe44fddfb09c9da10dfe541eb190e1d94910a07efb",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            },
+            {
+              "assetId": "8ab1c7a8-184",
+              "frame": 1,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "1fca1b3c5f888df16e4c3a2dea378c055f49845a62f1340214b6815f3726bf67",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            },
+            {
+              "assetId": "8ab1c7a8-184",
+              "frame": 2,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "5f42841782e5d92fb2202326caf9b6f2c77cdab5b67da8218479dfa7da64b627",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            },
+            {
+              "assetId": "8ab1c7a8-184",
+              "frame": 3,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "f459049db995f4d4947b0fb49f35303819c37fce32f1d7a65b2a7b8ebe099703",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            },
+            {
+              "assetId": "8ab1c7a8-184",
+              "frame": 4,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "62a40560616b7499b9e797c6e72f42e6911049cacad87d3b30f4431beeee189f",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            },
+            {
+              "assetId": "8ab1c7a8-184",
+              "frame": 5,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "4c46c2b994b0cae005cfc9280ec7c2da00ccac50d2d645da95fcd8a425ce10e3",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            }
+          ],
+          "flaggedExampleCount": 6,
+          "flaggedFrameCount": 8,
+          "entries": [
+            {
+              "assetId": "8ab1c7a8-184",
+              "name": "Wind bent river reed",
+              "role": "Nature",
+              "frame": 0,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "8b38bf8904e7e244e43fc8fe44fddfb09c9da10dfe541eb190e1d94910a07efb",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 3,
+                  "y": 1,
+                  "w": 26,
+                  "h": 29
+                },
+                "visiblePixels": 299,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 725,
+                "opaqueBounds": {
+                  "x": 3,
+                  "y": 1,
+                  "w": 26,
+                  "h": 29
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 299,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 0.8125,
+                  "height": 0.9063
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "8b38bf8904e7e244e43fc8fe44fddfb09c9da10dfe541eb190e1d94910a07efb"
+                },
+                "bounds": {
+                  "x": 3,
+                  "y": 1,
+                  "w": 26,
+                  "h": 29
+                },
+                "pivot": [
+                  16,
+                  29
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "8ab1c7a8-184",
+              "name": "Wind bent river reed",
+              "role": "Nature",
+              "frame": 1,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "1fca1b3c5f888df16e4c3a2dea378c055f49845a62f1340214b6815f3726bf67",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 2,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "visiblePixels": 297,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 727,
+                "opaqueBounds": {
+                  "x": 2,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 297,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 0.8438,
+                  "height": 0.9063
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "1fca1b3c5f888df16e4c3a2dea378c055f49845a62f1340214b6815f3726bf67"
+                },
+                "bounds": {
+                  "x": 2,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "pivot": [
+                  16,
+                  29
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "8ab1c7a8-184",
+              "name": "Wind bent river reed",
+              "role": "Nature",
+              "frame": 2,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "5f42841782e5d92fb2202326caf9b6f2c77cdab5b67da8218479dfa7da64b627",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 2,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "visiblePixels": 296,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 728,
+                "opaqueBounds": {
+                  "x": 2,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 296,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 0.8438,
+                  "height": 0.9063
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "5f42841782e5d92fb2202326caf9b6f2c77cdab5b67da8218479dfa7da64b627"
+                },
+                "bounds": {
+                  "x": 2,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "pivot": [
+                  16,
+                  29
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "8ab1c7a8-184",
+              "name": "Wind bent river reed",
+              "role": "Nature",
+              "frame": 3,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "f459049db995f4d4947b0fb49f35303819c37fce32f1d7a65b2a7b8ebe099703",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 3,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "visiblePixels": 297,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 727,
+                "opaqueBounds": {
+                  "x": 3,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 297,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 0.8438,
+                  "height": 0.9063
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "f459049db995f4d4947b0fb49f35303819c37fce32f1d7a65b2a7b8ebe099703"
+                },
+                "bounds": {
+                  "x": 3,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "pivot": [
+                  16,
+                  29
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "8ab1c7a8-184",
+              "name": "Wind bent river reed",
+              "role": "Nature",
+              "frame": 4,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "62a40560616b7499b9e797c6e72f42e6911049cacad87d3b30f4431beeee189f",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 4,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "visiblePixels": 306,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 718,
+                "opaqueBounds": {
+                  "x": 4,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 306,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 0.8438,
+                  "height": 0.9063
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "62a40560616b7499b9e797c6e72f42e6911049cacad87d3b30f4431beeee189f"
+                },
+                "bounds": {
+                  "x": 4,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "pivot": [
+                  16,
+                  29
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "8ab1c7a8-184",
+              "name": "Wind bent river reed",
+              "role": "Nature",
+              "frame": 5,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "4c46c2b994b0cae005cfc9280ec7c2da00ccac50d2d645da95fcd8a425ce10e3",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 4,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "visiblePixels": 308,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 716,
+                "opaqueBounds": {
+                  "x": 4,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 308,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 0.8438,
+                  "height": 0.9063
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "4c46c2b994b0cae005cfc9280ec7c2da00ccac50d2d645da95fcd8a425ce10e3"
+                },
+                "bounds": {
+                  "x": 4,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "pivot": [
+                  16,
+                  29
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "8ab1c7a8-184",
+              "name": "Wind bent river reed",
+              "role": "Nature",
+              "frame": 6,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "001845a669bfc4a6445527c7f2f436e1f6e386a6a4b902b34be411a074c018ec",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 3,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "visiblePixels": 302,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 722,
+                "opaqueBounds": {
+                  "x": 3,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 302,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 0.8438,
+                  "height": 0.9063
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "001845a669bfc4a6445527c7f2f436e1f6e386a6a4b902b34be411a074c018ec"
+                },
+                "bounds": {
+                  "x": 3,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "pivot": [
+                  16,
+                  29
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "8ab1c7a8-184",
+              "name": "Wind bent river reed",
+              "role": "Nature",
+              "frame": 7,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "22b13ec7837b86bdc140a99eb17e63ad0a73d13af9db701cf7df3ece11a5fa0e",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 3,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "visiblePixels": 300,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 724,
+                "opaqueBounds": {
+                  "x": 3,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 300,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 0.8438,
+                  "height": 0.9063
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "22b13ec7837b86bdc140a99eb17e63ad0a73d13af9db701cf7df3ece11a5fa0e"
+                },
+                "bounds": {
+                  "x": 3,
+                  "y": 1,
+                  "w": 27,
+                  "h": 29
+                },
+                "pivot": [
+                  16,
+                  29
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "assetId": "7bb174e7-9ce",
+      "name": "Amber butterfly flutter",
+      "category": "Nature",
+      "width": 24,
+      "height": 24,
+      "frames": 6,
+      "pythonCoverage": 6,
+      "pythonSkipped": null,
+      "allNativeHashes": [
+        "ad2cda17b027e1bf4c763f769d794a7bbd81a19d5c960e2ca5b557c4d5f76565",
+        "7d252b2330c301a2f9b726571ce0e4662cec12334f73e59854c4f5a115752653",
+        "d273ab2c3706fcbb39c8079f10efe93c7c94ad1e2cee8220cb1f1a700d231dae",
+        "524543c0c0f65c1afa0a1f8c45e94ba261e32721b693322a68b62b1cb74f0895",
+        "1aa49d2a3e39e6bba4580369d0e25ae04c07884ed7e39134c6ef88dd9fc91e77",
+        "c58da89852497c3e8a6f8d6c38fbf12b6aa97961f9914c0b15e9bc488e9c8e14"
+      ],
+      "python": [
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "analysis": {
+            "protocol": 1,
+            "backend": "opencv",
+            "width": 24,
+            "height": 24,
+            "threshold": 128,
+            "frames": [
+              {
+                "index": 0,
+                "rgbaSha256": "ad2cda17b027e1bf4c763f769d794a7bbd81a19d5c960e2ca5b557c4d5f76565",
+                "visible": 202,
+                "opaque": 202,
+                "partialAlpha": 0,
+                "transparent": 374,
+                "silhouettePixels": 202,
+                "bounds": [
+                  3,
+                  5,
+                  19,
+                  15
+                ],
+                "centroid": [
+                  12.005,
+                  11.901
+                ],
+                "baselineY": 19,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 118,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      3,
+                      5,
+                      19,
+                      15
+                    ],
+                    "area": 202,
+                    "centroid": [
+                      12.005,
+                      11.901
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.711864,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#342a32",
+                    "pixels": 86
+                  },
+                  {
+                    "color": "#94534d",
+                    "pixels": 70
+                  },
+                  {
+                    "color": "#bd7459",
+                    "pixels": 22
+                  },
+                  {
+                    "color": "#de9b70",
+                    "pixels": 12
+                  },
+                  {
+                    "color": "#633e49",
+                    "pixels": 10
+                  },
+                  {
+                    "color": "#f1d79a",
+                    "pixels": 2
+                  }
+                ]
+              },
+              {
+                "index": 1,
+                "rgbaSha256": "7d252b2330c301a2f9b726571ce0e4662cec12334f73e59854c4f5a115752653",
+                "visible": 168,
+                "opaque": 168,
+                "partialAlpha": 0,
+                "transparent": 408,
+                "silhouettePixels": 168,
+                "bounds": [
+                  5,
+                  4,
+                  15,
+                  16
+                ],
+                "centroid": [
+                  12.006,
+                  11.1071
+                ],
+                "baselineY": 19,
+                "components8": 1,
+                "holes4": 2,
+                "perimeterEdges": 106,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      5,
+                      4,
+                      15,
+                      16
+                    ],
+                    "area": 168,
+                    "centroid": [
+                      12.006,
+                      11.1071
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.68,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#342a32",
+                    "pixels": 82
+                  },
+                  {
+                    "color": "#94534d",
+                    "pixels": 42
+                  },
+                  {
+                    "color": "#bd7459",
+                    "pixels": 20
+                  },
+                  {
+                    "color": "#de9b70",
+                    "pixels": 12
+                  },
+                  {
+                    "color": "#633e49",
+                    "pixels": 10
+                  },
+                  {
+                    "color": "#f1d79a",
+                    "pixels": 2
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "rgbaSha256": "d273ab2c3706fcbb39c8079f10efe93c7c94ad1e2cee8220cb1f1a700d231dae",
+                "visible": 109,
+                "opaque": 109,
+                "partialAlpha": 0,
+                "transparent": 467,
+                "silhouettePixels": 109,
+                "bounds": [
+                  8,
+                  3,
+                  9,
+                  17
+                ],
+                "centroid": [
+                  12,
+                  10.6422
+                ],
+                "baselineY": 19,
+                "components8": 1,
+                "holes4": 2,
+                "perimeterEdges": 76,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      8,
+                      3,
+                      9,
+                      17
+                    ],
+                    "area": 109,
+                    "centroid": [
+                      12,
+                      10.6422
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.626866,
+                "paletteColors": 5,
+                "dominantColors": [
+                  {
+                    "color": "#342a32",
+                    "pixels": 59
+                  },
+                  {
+                    "color": "#94534d",
+                    "pixels": 20
+                  },
+                  {
+                    "color": "#bd7459",
+                    "pixels": 17
+                  },
+                  {
+                    "color": "#de9b70",
+                    "pixels": 7
+                  },
+                  {
+                    "color": "#633e49",
+                    "pixels": 6
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "rgbaSha256": "524543c0c0f65c1afa0a1f8c45e94ba261e32721b693322a68b62b1cb74f0895",
+                "visible": 58,
+                "opaque": 58,
+                "partialAlpha": 0,
+                "transparent": 518,
+                "silhouettePixels": 58,
+                "bounds": [
+                  9,
+                  4,
+                  7,
+                  14
+                ],
+                "centroid": [
+                  11.9483,
+                  9.7931
+                ],
+                "baselineY": 17,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 46,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      9,
+                      4,
+                      7,
+                      14
+                    ],
+                    "area": 58,
+                    "centroid": [
+                      11.9483,
+                      9.7931
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.611111,
+                "paletteColors": 3,
+                "dominantColors": [
+                  {
+                    "color": "#342a32",
+                    "pixels": 51
+                  },
+                  {
+                    "color": "#633e49",
+                    "pixels": 6
+                  },
+                  {
+                    "color": "#94534d",
+                    "pixels": 1
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "rgbaSha256": "1aa49d2a3e39e6bba4580369d0e25ae04c07884ed7e39134c6ef88dd9fc91e77",
+                "visible": 103,
+                "opaque": 103,
+                "partialAlpha": 0,
+                "transparent": 473,
+                "silhouettePixels": 103,
+                "bounds": [
+                  8,
+                  4,
+                  9,
+                  16
+                ],
+                "centroid": [
+                  12,
+                  11.0485
+                ],
+                "baselineY": 19,
+                "components8": 1,
+                "holes4": 2,
+                "perimeterEdges": 72,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      8,
+                      4,
+                      9,
+                      16
+                    ],
+                    "area": 103,
+                    "centroid": [
+                      12,
+                      11.0485
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.634921,
+                "paletteColors": 5,
+                "dominantColors": [
+                  {
+                    "color": "#342a32",
+                    "pixels": 55
+                  },
+                  {
+                    "color": "#94534d",
+                    "pixels": 20
+                  },
+                  {
+                    "color": "#bd7459",
+                    "pixels": 15
+                  },
+                  {
+                    "color": "#de9b70",
+                    "pixels": 7
+                  },
+                  {
+                    "color": "#633e49",
+                    "pixels": 6
+                  }
+                ]
+              },
+              {
+                "index": 5,
+                "rgbaSha256": "c58da89852497c3e8a6f8d6c38fbf12b6aa97961f9914c0b15e9bc488e9c8e14",
+                "visible": 158,
+                "opaque": 158,
+                "partialAlpha": 0,
+                "transparent": 418,
+                "silhouettePixels": 158,
+                "bounds": [
+                  5,
+                  5,
+                  15,
+                  15
+                ],
+                "centroid": [
+                  12.0063,
+                  11.481
+                ],
+                "baselineY": 19,
+                "components8": 1,
+                "holes4": 2,
+                "perimeterEdges": 106,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      5,
+                      5,
+                      15,
+                      15
+                    ],
+                    "area": 158,
+                    "centroid": [
+                      12.0063,
+                      11.481
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.663158,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#342a32",
+                    "pixels": 80
+                  },
+                  {
+                    "color": "#94534d",
+                    "pixels": 42
+                  },
+                  {
+                    "color": "#bd7459",
+                    "pixels": 15
+                  },
+                  {
+                    "color": "#633e49",
+                    "pixels": 10
+                  },
+                  {
+                    "color": "#de9b70",
+                    "pixels": 9
+                  },
+                  {
+                    "color": "#f1d79a",
+                    "pixels": 2
+                  }
+                ]
+              }
+            ],
+            "comparisons": [
+              {
+                "from": 0,
+                "to": 1,
+                "silhouetteIoU": 0.651786,
+                "changedSilhouettePixels": 78,
+                "centroidDelta": [
+                  0.001,
+                  -0.7939
+                ],
+                "baselineDelta": 0
+              },
+              {
+                "from": 0,
+                "to": 2,
+                "silhouetteIoU": 0.301255,
+                "changedSilhouettePixels": 167,
+                "centroidDelta": [
+                  -0.005,
+                  -1.2588
+                ],
+                "baselineDelta": 0
+              },
+              {
+                "from": 0,
+                "to": 3,
+                "silhouetteIoU": 0.198157,
+                "changedSilhouettePixels": 174,
+                "centroidDelta": [
+                  -0.0567,
+                  -2.1079
+                ],
+                "baselineDelta": -2
+              },
+              {
+                "from": 0,
+                "to": 4,
+                "silhouetteIoU": 0.309013,
+                "changedSilhouettePixels": 161,
+                "centroidDelta": [
+                  -0.005,
+                  -0.8525
+                ],
+                "baselineDelta": 0
+              },
+              {
+                "from": 0,
+                "to": 5,
+                "silhouetteIoU": 0.666667,
+                "changedSilhouettePixels": 72,
+                "centroidDelta": [
+                  0.0013,
+                  -0.42
+                ],
+                "baselineDelta": 0
+              }
+            ]
+          }
+        }
+      ],
+      "style": [
+        {
+          "schemaVersion": 1,
+          "status": "human-visual-review-required",
+          "detail": "rows",
+          "reviewedVersion": 1,
+          "profile": {
+            "id": "main",
+            "version": 2,
+            "sha256": "971a4fb846534bc4b987bed6c435870ca94f4393f02ab8486571dba31ac7c0d9",
+            "locked": true,
+            "paletteColors": 28,
+            "tileSize": 32,
+            "pixelScale": 1,
+            "worldScale": 32,
+            "perspective": "Three-quarter",
+            "lighting": "Upper left"
+          },
+          "policy": {
+            "requireLockedPalette": true,
+            "unlockedPalette": "advisory-only",
+            "physicalBounds": "explicit role-specific fully opaque visible bounds, not world dimensions",
+            "grid": "candidate is not proof of resolution intent",
+            "context": "declared only",
+            "hiddenLayers": "not-audited",
+            "contract": "raster/metadata only; no PNG or ZIP encoded; export compatibility not verified",
+            "artisticScore": null,
+            "reward": null
+          },
+          "summary": {
+            "assetCount": 1,
+            "frameCount": 6,
+            "nativePixels": 3456,
+            "technicalStatus": {
+              "match": 0,
+              "mismatch": 0,
+              "review-required": 6
+            },
+            "checks": {
+              "palette": {
+                "match": 6,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "alpha": {
+                "match": 6,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "grid": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 6,
+                "advisory": 0
+              },
+              "physicalBounds": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 6,
+                "advisory": 0
+              },
+              "pixelScale": {
+                "match": 6,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "tileSize": {
+                "match": 6,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "worldScale": {
+                "match": 6,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "perspective": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 6,
+                "advisory": 0
+              },
+              "lighting": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 6,
+                "advisory": 0
+              },
+              "assetContract": {
+                "match": 6,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              }
+            },
+            "paletteOutsideFrames": 0,
+            "paletteOutsidePixels": 0,
+            "partialAlphaFrames": 0,
+            "partialAlphaPixels": 0
+          },
+          "coverage": [
+            {
+              "assetId": "7bb174e7-9ce",
+              "frames": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "totalFrames": 6,
+              "coverage": "all"
+            }
+          ],
+          "examples": [
+            {
+              "assetId": "7bb174e7-9ce",
+              "frame": 0,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "ad2cda17b027e1bf4c763f769d794a7bbd81a19d5c960e2ca5b557c4d5f76565",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            },
+            {
+              "assetId": "7bb174e7-9ce",
+              "frame": 1,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "7d252b2330c301a2f9b726571ce0e4662cec12334f73e59854c4f5a115752653",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            },
+            {
+              "assetId": "7bb174e7-9ce",
+              "frame": 2,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "d273ab2c3706fcbb39c8079f10efe93c7c94ad1e2cee8220cb1f1a700d231dae",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            },
+            {
+              "assetId": "7bb174e7-9ce",
+              "frame": 3,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "524543c0c0f65c1afa0a1f8c45e94ba261e32721b693322a68b62b1cb74f0895",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            },
+            {
+              "assetId": "7bb174e7-9ce",
+              "frame": 4,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "1aa49d2a3e39e6bba4580369d0e25ae04c07884ed7e39134c6ef88dd9fc91e77",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            },
+            {
+              "assetId": "7bb174e7-9ce",
+              "frame": 5,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "c58da89852497c3e8a6f8d6c38fbf12b6aa97961f9914c0b15e9bc488e9c8e14",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            }
+          ],
+          "flaggedExampleCount": 6,
+          "flaggedFrameCount": 6,
+          "entries": [
+            {
+              "assetId": "7bb174e7-9ce",
+              "name": "Amber butterfly flutter",
+              "role": "Nature",
+              "frame": 0,
+              "frameCount": 6,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "ad2cda17b027e1bf4c763f769d794a7bbd81a19d5c960e2ca5b557c4d5f76565",
+              "native": {
+                "width": 24,
+                "height": 24,
+                "bounds": {
+                  "x": 3,
+                  "y": 5,
+                  "w": 19,
+                  "h": 15
+                },
+                "visiblePixels": 202,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 374,
+                "opaqueBounds": {
+                  "x": 3,
+                  "y": 5,
+                  "w": 19,
+                  "h": 15
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 202,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 0.5938,
+                  "height": 0.4688
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "ad2cda17b027e1bf4c763f769d794a7bbd81a19d5c960e2ca5b557c4d5f76565"
+                },
+                "bounds": {
+                  "x": 3,
+                  "y": 5,
+                  "w": 19,
+                  "h": 15
+                },
+                "pivot": [
+                  12,
+                  16.799999999999997
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "7bb174e7-9ce",
+              "name": "Amber butterfly flutter",
+              "role": "Nature",
+              "frame": 1,
+              "frameCount": 6,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "7d252b2330c301a2f9b726571ce0e4662cec12334f73e59854c4f5a115752653",
+              "native": {
+                "width": 24,
+                "height": 24,
+                "bounds": {
+                  "x": 5,
+                  "y": 4,
+                  "w": 15,
+                  "h": 16
+                },
+                "visiblePixels": 168,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 408,
+                "opaqueBounds": {
+                  "x": 5,
+                  "y": 4,
+                  "w": 15,
+                  "h": 16
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 168,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 0.4688,
+                  "height": 0.5
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "7d252b2330c301a2f9b726571ce0e4662cec12334f73e59854c4f5a115752653"
+                },
+                "bounds": {
+                  "x": 5,
+                  "y": 4,
+                  "w": 15,
+                  "h": 16
+                },
+                "pivot": [
+                  12,
+                  16.799999999999997
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "7bb174e7-9ce",
+              "name": "Amber butterfly flutter",
+              "role": "Nature",
+              "frame": 2,
+              "frameCount": 6,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "d273ab2c3706fcbb39c8079f10efe93c7c94ad1e2cee8220cb1f1a700d231dae",
+              "native": {
+                "width": 24,
+                "height": 24,
+                "bounds": {
+                  "x": 8,
+                  "y": 3,
+                  "w": 9,
+                  "h": 17
+                },
+                "visiblePixels": 109,
+                "partialAlphaPixels": 0,
+                "visibleColors": 5,
+                "transparentPixels": 467,
+                "opaqueBounds": {
+                  "x": 8,
+                  "y": 3,
+                  "w": 9,
+                  "h": 17
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 109,
+                "outsidePixels": 0,
+                "insideColors": 5,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 0.2813,
+                  "height": 0.5313
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "d273ab2c3706fcbb39c8079f10efe93c7c94ad1e2cee8220cb1f1a700d231dae"
+                },
+                "bounds": {
+                  "x": 8,
+                  "y": 3,
+                  "w": 9,
+                  "h": 17
+                },
+                "pivot": [
+                  12,
+                  16.799999999999997
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "7bb174e7-9ce",
+              "name": "Amber butterfly flutter",
+              "role": "Nature",
+              "frame": 3,
+              "frameCount": 6,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "524543c0c0f65c1afa0a1f8c45e94ba261e32721b693322a68b62b1cb74f0895",
+              "native": {
+                "width": 24,
+                "height": 24,
+                "bounds": {
+                  "x": 9,
+                  "y": 4,
+                  "w": 7,
+                  "h": 14
+                },
+                "visiblePixels": 58,
+                "partialAlphaPixels": 0,
+                "visibleColors": 3,
+                "transparentPixels": 518,
+                "opaqueBounds": {
+                  "x": 9,
+                  "y": 4,
+                  "w": 7,
+                  "h": 14
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 58,
+                "outsidePixels": 0,
+                "insideColors": 3,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 0.2188,
+                  "height": 0.4375
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "524543c0c0f65c1afa0a1f8c45e94ba261e32721b693322a68b62b1cb74f0895"
+                },
+                "bounds": {
+                  "x": 9,
+                  "y": 4,
+                  "w": 7,
+                  "h": 14
+                },
+                "pivot": [
+                  12,
+                  16.799999999999997
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "7bb174e7-9ce",
+              "name": "Amber butterfly flutter",
+              "role": "Nature",
+              "frame": 4,
+              "frameCount": 6,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "1aa49d2a3e39e6bba4580369d0e25ae04c07884ed7e39134c6ef88dd9fc91e77",
+              "native": {
+                "width": 24,
+                "height": 24,
+                "bounds": {
+                  "x": 8,
+                  "y": 4,
+                  "w": 9,
+                  "h": 16
+                },
+                "visiblePixels": 103,
+                "partialAlphaPixels": 0,
+                "visibleColors": 5,
+                "transparentPixels": 473,
+                "opaqueBounds": {
+                  "x": 8,
+                  "y": 4,
+                  "w": 9,
+                  "h": 16
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 103,
+                "outsidePixels": 0,
+                "insideColors": 5,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 0.2813,
+                  "height": 0.5
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "1aa49d2a3e39e6bba4580369d0e25ae04c07884ed7e39134c6ef88dd9fc91e77"
+                },
+                "bounds": {
+                  "x": 8,
+                  "y": 4,
+                  "w": 9,
+                  "h": 16
+                },
+                "pivot": [
+                  12,
+                  16.799999999999997
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "7bb174e7-9ce",
+              "name": "Amber butterfly flutter",
+              "role": "Nature",
+              "frame": 5,
+              "frameCount": 6,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "c58da89852497c3e8a6f8d6c38fbf12b6aa97961f9914c0b15e9bc488e9c8e14",
+              "native": {
+                "width": 24,
+                "height": 24,
+                "bounds": {
+                  "x": 5,
+                  "y": 5,
+                  "w": 15,
+                  "h": 15
+                },
+                "visiblePixels": 158,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 418,
+                "opaqueBounds": {
+                  "x": 5,
+                  "y": 5,
+                  "w": 15,
+                  "h": 15
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 158,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 0.4688,
+                  "height": 0.4688
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "c58da89852497c3e8a6f8d6c38fbf12b6aa97961f9914c0b15e9bc488e9c8e14"
+                },
+                "bounds": {
+                  "x": 5,
+                  "y": 5,
+                  "w": 15,
+                  "h": 15
+                },
+                "pivot": [
+                  12,
+                  16.799999999999997
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "assetId": "cf926be2-617",
+      "name": "Shoreline wash transition",
+      "category": "Terrain",
+      "width": 32,
+      "height": 32,
+      "frames": 8,
+      "pythonCoverage": 8,
+      "pythonSkipped": null,
+      "allNativeHashes": [
+        "32527895e56a4389c98302629478ac30fca74b0213c000d972dc9b82235d5cea",
+        "80a00a636e279620e2b16faa0b8630e011a400d4f554fa9340e02fb12f12c5b2",
+        "fd6d8f58cc4ac44bb3a95c65d47c2ae04899e682ab8051088ff622fde04fda9b",
+        "8748ad8789cb2e6b013215c8f1afc07e2fa95f4dbef7f0199bdb71d67004b77a",
+        "bafba1072091683b4a454a3f483c2a5e22002de4ad8a73a3b2e4c64af4117663",
+        "afe79805b95a8c3360605fb9a5fb92dbd440c5606009d34f54d44ed67da59ae0",
+        "ea5083cf631531314341bf88b23ed9777a087a54e10736a8efd65225f71ced8e",
+        "37920b376fc424a2b333f5b01bd988dfee254e3434cbe2e3caca307e0526c234"
+      ],
+      "python": [
+        {
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "analysis": {
+            "protocol": 1,
+            "backend": "opencv",
+            "width": 32,
+            "height": 32,
+            "threshold": 128,
+            "frames": [
+              {
+                "index": 0,
+                "rgbaSha256": "32527895e56a4389c98302629478ac30fca74b0213c000d972dc9b82235d5cea",
+                "visible": 1024,
+                "opaque": 1024,
+                "partialAlpha": 0,
+                "transparent": 0,
+                "silhouettePixels": 1024,
+                "bounds": [
+                  0,
+                  0,
+                  32,
+                  32
+                ],
+                "centroid": [
+                  15.5,
+                  15.5
+                ],
+                "baselineY": 31,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 128,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      0,
+                      0,
+                      32,
+                      32
+                    ],
+                    "area": 1024,
+                    "centroid": [
+                      15.5,
+                      15.5
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 1,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#eac58a",
+                    "pixels": 262
+                  },
+                  {
+                    "color": "#31535a",
+                    "pixels": 243
+                  },
+                  {
+                    "color": "#47777c",
+                    "pixels": 238
+                  },
+                  {
+                    "color": "#d9a36a",
+                    "pixels": 171
+                  },
+                  {
+                    "color": "#70a2a0",
+                    "pixels": 78
+                  },
+                  {
+                    "color": "#a4c7b8",
+                    "pixels": 32
+                  }
+                ]
+              },
+              {
+                "index": 1,
+                "rgbaSha256": "80a00a636e279620e2b16faa0b8630e011a400d4f554fa9340e02fb12f12c5b2",
+                "visible": 1024,
+                "opaque": 1024,
+                "partialAlpha": 0,
+                "transparent": 0,
+                "silhouettePixels": 1024,
+                "bounds": [
+                  0,
+                  0,
+                  32,
+                  32
+                ],
+                "centroid": [
+                  15.5,
+                  15.5
+                ],
+                "baselineY": 31,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 128,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      0,
+                      0,
+                      32,
+                      32
+                    ],
+                    "area": 1024,
+                    "centroid": [
+                      15.5,
+                      15.5
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 1,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#47777c",
+                    "pixels": 270
+                  },
+                  {
+                    "color": "#eac58a",
+                    "pixels": 262
+                  },
+                  {
+                    "color": "#31535a",
+                    "pixels": 243
+                  },
+                  {
+                    "color": "#d9a36a",
+                    "pixels": 139
+                  },
+                  {
+                    "color": "#70a2a0",
+                    "pixels": 67
+                  },
+                  {
+                    "color": "#a4c7b8",
+                    "pixels": 43
+                  }
+                ]
+              },
+              {
+                "index": 2,
+                "rgbaSha256": "fd6d8f58cc4ac44bb3a95c65d47c2ae04899e682ab8051088ff622fde04fda9b",
+                "visible": 1024,
+                "opaque": 1024,
+                "partialAlpha": 0,
+                "transparent": 0,
+                "silhouettePixels": 1024,
+                "bounds": [
+                  0,
+                  0,
+                  32,
+                  32
+                ],
+                "centroid": [
+                  15.5,
+                  15.5
+                ],
+                "baselineY": 31,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 128,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      0,
+                      0,
+                      32,
+                      32
+                    ],
+                    "area": 1024,
+                    "centroid": [
+                      15.5,
+                      15.5
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 1,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#47777c",
+                    "pixels": 334
+                  },
+                  {
+                    "color": "#eac58a",
+                    "pixels": 262
+                  },
+                  {
+                    "color": "#31535a",
+                    "pixels": 243
+                  },
+                  {
+                    "color": "#d9a36a",
+                    "pixels": 75
+                  },
+                  {
+                    "color": "#70a2a0",
+                    "pixels": 67
+                  },
+                  {
+                    "color": "#a4c7b8",
+                    "pixels": 43
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "rgbaSha256": "8748ad8789cb2e6b013215c8f1afc07e2fa95f4dbef7f0199bdb71d67004b77a",
+                "visible": 1024,
+                "opaque": 1024,
+                "partialAlpha": 0,
+                "transparent": 0,
+                "silhouettePixels": 1024,
+                "bounds": [
+                  0,
+                  0,
+                  32,
+                  32
+                ],
+                "centroid": [
+                  15.5,
+                  15.5
+                ],
+                "baselineY": 31,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 128,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      0,
+                      0,
+                      32,
+                      32
+                    ],
+                    "area": 1024,
+                    "centroid": [
+                      15.5,
+                      15.5
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 1,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#47777c",
+                    "pixels": 366
+                  },
+                  {
+                    "color": "#eac58a",
+                    "pixels": 262
+                  },
+                  {
+                    "color": "#31535a",
+                    "pixels": 243
+                  },
+                  {
+                    "color": "#70a2a0",
+                    "pixels": 67
+                  },
+                  {
+                    "color": "#a4c7b8",
+                    "pixels": 43
+                  },
+                  {
+                    "color": "#d9a36a",
+                    "pixels": 43
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "rgbaSha256": "bafba1072091683b4a454a3f483c2a5e22002de4ad8a73a3b2e4c64af4117663",
+                "visible": 1024,
+                "opaque": 1024,
+                "partialAlpha": 0,
+                "transparent": 0,
+                "silhouettePixels": 1024,
+                "bounds": [
+                  0,
+                  0,
+                  32,
+                  32
+                ],
+                "centroid": [
+                  15.5,
+                  15.5
+                ],
+                "baselineY": 31,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 128,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      0,
+                      0,
+                      32,
+                      32
+                    ],
+                    "area": 1024,
+                    "centroid": [
+                      15.5,
+                      15.5
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 1,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#47777c",
+                    "pixels": 324
+                  },
+                  {
+                    "color": "#eac58a",
+                    "pixels": 262
+                  },
+                  {
+                    "color": "#31535a",
+                    "pixels": 243
+                  },
+                  {
+                    "color": "#d9a36a",
+                    "pixels": 85
+                  },
+                  {
+                    "color": "#70a2a0",
+                    "pixels": 67
+                  },
+                  {
+                    "color": "#a4c7b8",
+                    "pixels": 43
+                  }
+                ]
+              },
+              {
+                "index": 5,
+                "rgbaSha256": "afe79805b95a8c3360605fb9a5fb92dbd440c5606009d34f54d44ed67da59ae0",
+                "visible": 1024,
+                "opaque": 1024,
+                "partialAlpha": 0,
+                "transparent": 0,
+                "silhouettePixels": 1024,
+                "bounds": [
+                  0,
+                  0,
+                  32,
+                  32
+                ],
+                "centroid": [
+                  15.5,
+                  15.5
+                ],
+                "baselineY": 31,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 128,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      0,
+                      0,
+                      32,
+                      32
+                    ],
+                    "area": 1024,
+                    "centroid": [
+                      15.5,
+                      15.5
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 1,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#47777c",
+                    "pixels": 265
+                  },
+                  {
+                    "color": "#eac58a",
+                    "pixels": 262
+                  },
+                  {
+                    "color": "#31535a",
+                    "pixels": 243
+                  },
+                  {
+                    "color": "#d9a36a",
+                    "pixels": 144
+                  },
+                  {
+                    "color": "#70a2a0",
+                    "pixels": 78
+                  },
+                  {
+                    "color": "#a4c7b8",
+                    "pixels": 32
+                  }
+                ]
+              },
+              {
+                "index": 6,
+                "rgbaSha256": "ea5083cf631531314341bf88b23ed9777a087a54e10736a8efd65225f71ced8e",
+                "visible": 1024,
+                "opaque": 1024,
+                "partialAlpha": 0,
+                "transparent": 0,
+                "silhouettePixels": 1024,
+                "bounds": [
+                  0,
+                  0,
+                  32,
+                  32
+                ],
+                "centroid": [
+                  15.5,
+                  15.5
+                ],
+                "baselineY": 31,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 128,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      0,
+                      0,
+                      32,
+                      32
+                    ],
+                    "area": 1024,
+                    "centroid": [
+                      15.5,
+                      15.5
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 1,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#eac58a",
+                    "pixels": 262
+                  },
+                  {
+                    "color": "#31535a",
+                    "pixels": 243
+                  },
+                  {
+                    "color": "#47777c",
+                    "pixels": 206
+                  },
+                  {
+                    "color": "#d9a36a",
+                    "pixels": 203
+                  },
+                  {
+                    "color": "#70a2a0",
+                    "pixels": 78
+                  },
+                  {
+                    "color": "#a4c7b8",
+                    "pixels": 32
+                  }
+                ]
+              },
+              {
+                "index": 7,
+                "rgbaSha256": "37920b376fc424a2b333f5b01bd988dfee254e3434cbe2e3caca307e0526c234",
+                "visible": 1024,
+                "opaque": 1024,
+                "partialAlpha": 0,
+                "transparent": 0,
+                "silhouettePixels": 1024,
+                "bounds": [
+                  0,
+                  0,
+                  32,
+                  32
+                ],
+                "centroid": [
+                  15.5,
+                  15.5
+                ],
+                "baselineY": 31,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 128,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      0,
+                      0,
+                      32,
+                      32
+                    ],
+                    "area": 1024,
+                    "centroid": [
+                      15.5,
+                      15.5
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 1,
+                "paletteColors": 6,
+                "dominantColors": [
+                  {
+                    "color": "#eac58a",
+                    "pixels": 262
+                  },
+                  {
+                    "color": "#31535a",
+                    "pixels": 243
+                  },
+                  {
+                    "color": "#47777c",
+                    "pixels": 211
+                  },
+                  {
+                    "color": "#d9a36a",
+                    "pixels": 198
+                  },
+                  {
+                    "color": "#70a2a0",
+                    "pixels": 78
+                  },
+                  {
+                    "color": "#a4c7b8",
+                    "pixels": 32
+                  }
+                ]
+              }
+            ],
+            "comparisons": [
+              {
+                "from": 0,
+                "to": 1,
+                "silhouetteIoU": 1,
+                "changedSilhouettePixels": 0,
+                "centroidDelta": [
+                  0,
+                  0
+                ],
+                "baselineDelta": 0
+              },
+              {
+                "from": 0,
+                "to": 2,
+                "silhouetteIoU": 1,
+                "changedSilhouettePixels": 0,
+                "centroidDelta": [
+                  0,
+                  0
+                ],
+                "baselineDelta": 0
+              },
+              {
+                "from": 0,
+                "to": 3,
+                "silhouetteIoU": 1,
+                "changedSilhouettePixels": 0,
+                "centroidDelta": [
+                  0,
+                  0
+                ],
+                "baselineDelta": 0
+              },
+              {
+                "from": 0,
+                "to": 4,
+                "silhouetteIoU": 1,
+                "changedSilhouettePixels": 0,
+                "centroidDelta": [
+                  0,
+                  0
+                ],
+                "baselineDelta": 0
+              },
+              {
+                "from": 0,
+                "to": 5,
+                "silhouetteIoU": 1,
+                "changedSilhouettePixels": 0,
+                "centroidDelta": [
+                  0,
+                  0
+                ],
+                "baselineDelta": 0
+              },
+              {
+                "from": 0,
+                "to": 6,
+                "silhouetteIoU": 1,
+                "changedSilhouettePixels": 0,
+                "centroidDelta": [
+                  0,
+                  0
+                ],
+                "baselineDelta": 0
+              },
+              {
+                "from": 0,
+                "to": 7,
+                "silhouetteIoU": 1,
+                "changedSilhouettePixels": 0,
+                "centroidDelta": [
+                  0,
+                  0
+                ],
+                "baselineDelta": 0
+              }
+            ]
+          }
+        }
+      ],
+      "style": [
+        {
+          "schemaVersion": 1,
+          "status": "human-visual-review-required",
+          "detail": "rows",
+          "reviewedVersion": 1,
+          "profile": {
+            "id": "main",
+            "version": 2,
+            "sha256": "971a4fb846534bc4b987bed6c435870ca94f4393f02ab8486571dba31ac7c0d9",
+            "locked": true,
+            "paletteColors": 28,
+            "tileSize": 32,
+            "pixelScale": 1,
+            "worldScale": 32,
+            "perspective": "Three-quarter",
+            "lighting": "Upper left"
+          },
+          "policy": {
+            "requireLockedPalette": true,
+            "unlockedPalette": "advisory-only",
+            "physicalBounds": "explicit role-specific fully opaque visible bounds, not world dimensions",
+            "grid": "candidate is not proof of resolution intent",
+            "context": "declared only",
+            "hiddenLayers": "not-audited",
+            "contract": "raster/metadata only; no PNG or ZIP encoded; export compatibility not verified",
+            "artisticScore": null,
+            "reward": null
+          },
+          "summary": {
+            "assetCount": 1,
+            "frameCount": 8,
+            "nativePixels": 8192,
+            "technicalStatus": {
+              "match": 0,
+              "mismatch": 0,
+              "review-required": 8
+            },
+            "checks": {
+              "palette": {
+                "match": 8,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "alpha": {
+                "match": 8,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "grid": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 8,
+                "advisory": 0
+              },
+              "physicalBounds": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 8,
+                "advisory": 0
+              },
+              "pixelScale": {
+                "match": 8,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "tileSize": {
+                "match": 8,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "worldScale": {
+                "match": 8,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "perspective": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 8,
+                "advisory": 0
+              },
+              "lighting": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 8,
+                "advisory": 0
+              },
+              "assetContract": {
+                "match": 8,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              }
+            },
+            "paletteOutsideFrames": 0,
+            "paletteOutsidePixels": 0,
+            "partialAlphaFrames": 0,
+            "partialAlphaPixels": 0
+          },
+          "coverage": [
+            {
+              "assetId": "cf926be2-617",
+              "frames": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "totalFrames": 8,
+              "coverage": "all"
+            }
+          ],
+          "examples": [
+            {
+              "assetId": "cf926be2-617",
+              "frame": 0,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "32527895e56a4389c98302629478ac30fca74b0213c000d972dc9b82235d5cea",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            },
+            {
+              "assetId": "cf926be2-617",
+              "frame": 1,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "80a00a636e279620e2b16faa0b8630e011a400d4f554fa9340e02fb12f12c5b2",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            },
+            {
+              "assetId": "cf926be2-617",
+              "frame": 2,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "fd6d8f58cc4ac44bb3a95c65d47c2ae04899e682ab8051088ff622fde04fda9b",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            },
+            {
+              "assetId": "cf926be2-617",
+              "frame": 3,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "8748ad8789cb2e6b013215c8f1afc07e2fa95f4dbef7f0199bdb71d67004b77a",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            },
+            {
+              "assetId": "cf926be2-617",
+              "frame": 4,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "bafba1072091683b4a454a3f483c2a5e22002de4ad8a73a3b2e4c64af4117663",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            },
+            {
+              "assetId": "cf926be2-617",
+              "frame": 5,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "afe79805b95a8c3360605fb9a5fb92dbd440c5606009d34f54d44ed67da59ae0",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            }
+          ],
+          "flaggedExampleCount": 6,
+          "flaggedFrameCount": 8,
+          "entries": [
+            {
+              "assetId": "cf926be2-617",
+              "name": "Shoreline wash transition",
+              "role": "Terrain",
+              "frame": 0,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "32527895e56a4389c98302629478ac30fca74b0213c000d972dc9b82235d5cea",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "visiblePixels": 1024,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 0,
+                "opaqueBounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 1024,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 1,
+                  "height": 1
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "32527895e56a4389c98302629478ac30fca74b0213c000d972dc9b82235d5cea"
+                },
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "pivot": [
+                  16,
+                  32
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "cf926be2-617",
+              "name": "Shoreline wash transition",
+              "role": "Terrain",
+              "frame": 1,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "80a00a636e279620e2b16faa0b8630e011a400d4f554fa9340e02fb12f12c5b2",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "visiblePixels": 1024,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 0,
+                "opaqueBounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 1024,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 1,
+                  "height": 1
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "80a00a636e279620e2b16faa0b8630e011a400d4f554fa9340e02fb12f12c5b2"
+                },
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "pivot": [
+                  16,
+                  32
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "cf926be2-617",
+              "name": "Shoreline wash transition",
+              "role": "Terrain",
+              "frame": 2,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "fd6d8f58cc4ac44bb3a95c65d47c2ae04899e682ab8051088ff622fde04fda9b",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "visiblePixels": 1024,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 0,
+                "opaqueBounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 1024,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 1,
+                  "height": 1
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "fd6d8f58cc4ac44bb3a95c65d47c2ae04899e682ab8051088ff622fde04fda9b"
+                },
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "pivot": [
+                  16,
+                  32
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "cf926be2-617",
+              "name": "Shoreline wash transition",
+              "role": "Terrain",
+              "frame": 3,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "8748ad8789cb2e6b013215c8f1afc07e2fa95f4dbef7f0199bdb71d67004b77a",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "visiblePixels": 1024,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 0,
+                "opaqueBounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 1024,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 1,
+                  "height": 1
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "8748ad8789cb2e6b013215c8f1afc07e2fa95f4dbef7f0199bdb71d67004b77a"
+                },
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "pivot": [
+                  16,
+                  32
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "cf926be2-617",
+              "name": "Shoreline wash transition",
+              "role": "Terrain",
+              "frame": 4,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "bafba1072091683b4a454a3f483c2a5e22002de4ad8a73a3b2e4c64af4117663",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "visiblePixels": 1024,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 0,
+                "opaqueBounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 1024,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 1,
+                  "height": 1
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "bafba1072091683b4a454a3f483c2a5e22002de4ad8a73a3b2e4c64af4117663"
+                },
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "pivot": [
+                  16,
+                  32
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "cf926be2-617",
+              "name": "Shoreline wash transition",
+              "role": "Terrain",
+              "frame": 5,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "afe79805b95a8c3360605fb9a5fb92dbd440c5606009d34f54d44ed67da59ae0",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "visiblePixels": 1024,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 0,
+                "opaqueBounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 1024,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 1,
+                  "height": 1
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "afe79805b95a8c3360605fb9a5fb92dbd440c5606009d34f54d44ed67da59ae0"
+                },
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "pivot": [
+                  16,
+                  32
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "cf926be2-617",
+              "name": "Shoreline wash transition",
+              "role": "Terrain",
+              "frame": 6,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "ea5083cf631531314341bf88b23ed9777a087a54e10736a8efd65225f71ced8e",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "visiblePixels": 1024,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 0,
+                "opaqueBounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 1024,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 1,
+                  "height": 1
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "ea5083cf631531314341bf88b23ed9777a087a54e10736a8efd65225f71ced8e"
+                },
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "pivot": [
+                  16,
+                  32
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            },
+            {
+              "assetId": "cf926be2-617",
+              "name": "Shoreline wash transition",
+              "role": "Terrain",
+              "frame": 7,
+              "frameCount": 8,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "37920b376fc424a2b333f5b01bd988dfee254e3434cbe2e3caca307e0526c234",
+              "native": {
+                "width": 32,
+                "height": 32,
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "visiblePixels": 1024,
+                "partialAlphaPixels": 0,
+                "visibleColors": 6,
+                "transparentPixels": 0,
+                "opaqueBounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 1024,
+                "outsidePixels": 0,
+                "insideColors": 6,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 1,
+                  "height": 1
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "37920b376fc424a2b333f5b01bd988dfee254e3434cbe2e3caca307e0526c234"
+                },
+                "bounds": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 32,
+                  "h": 32
+                },
+                "pivot": [
+                  16,
+                  32
+                ],
+                "collision": null,
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "97d9db1f-722",
+  "name": "Rustwater fence-straight",
+  "category": "Architecture",
+  "width": 42,
+  "height": 34,
+  "description": "",
+  "tags": [],
+  "favorite": false,
+  "projectId": "308a890e-912",
+  "styleId": "main",
+  "styleVersion": 2,
+  "pixelScale": 1,
+  "tileSize": 32,
+  "worldScale": 32,
+  "perspective": "Three-quarter",
+  "created": "2026-12-25T10:04:33.251Z",
+  "modified": "2026-12-25T10:04:33.251Z",
+  "version": 1,
+  "source": "Modular assembly",
+  "license": "Unspecified",
+  "provenance": "Reviewed native modular assembly d35a54806410a0b831ff0b0bc124999371bdd95c901e04c584128864730313da",
+  "references": [
+    "054ebe23-dc1",
+    "5e756e6d-6b6"
+  ],
+  "anchor": [
+    0.5,
+    0.8529411764705882
+  ],
+  "pivot": [
+    0.5,
+    0.8529411764705882
+  ],
+  "frames": [
+    {
+      "duration": 125,
+      "tag": "Idle",
+      "overrides": {}
+    }
+  ],
+  "layers": [
+    {
+      "name": "Native cedar fence post · Cedar post",
+      "id": "c0568f65-f00",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    },
+    {
+      "name": "Native cedar rail span · Two cedar rails",
+      "id": "21c67622-023",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    },
+    {
+      "name": "Native cedar fence post · Cedar post 2",
+      "id": "00ec1ff0-f66",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    }
+  ],
+  "collision": {
+    "x": 3,
+    "y": 23,
+    "width": 36,
+    "height": 7
+  },
+  "status": "Draft",
+  "approved": false,
+  "previewKey": "471bf5389577428838f44904",
+  "hasSelection": false
+}

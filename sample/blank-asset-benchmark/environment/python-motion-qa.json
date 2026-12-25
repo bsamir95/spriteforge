@@ -1,0 +1,321 @@
+{
+  "health": {
+    "available": true,
+    "protocol": 1,
+    "backend": "opencv",
+    "python": "3.12.16",
+    "opencv": "5.1.0",
+    "numpy": "2.5.5",
+    "limits": {
+      "maxSide": 512,
+      "maxFrames": 8,
+      "maxPixels": 1048576,
+      "timeoutMs": 5000
+    }
+  },
+  "projectVersionUnchanged": true,
+  "rows": [
+    {
+      "id": "wind-reed",
+      "sourceHashExact": true,
+      "sourceFrames": 8,
+      "partialAlphaPixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "boundary": {
+        "from": 7,
+        "to": 0,
+        "coveredPixels": 308,
+        "changedPixels": 38,
+        "changedFraction": 0.123377,
+        "interiorMedian": 0.331269,
+        "interiorMAD": 0.11522,
+        "reviewThreshold": 0.792149,
+        "outlierCandidate": false
+      },
+      "temporal": {
+        "maxArtifactPixels": 2,
+        "candidateCount": 1,
+        "truncated": false,
+        "frames": [
+          {
+            "index": 0,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 1,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 2,
+            "candidateCount": 1,
+            "examinedSmallChanges": 1,
+            "eligibleSmallChanges": 1,
+            "truncated": false,
+            "examples": [
+              {
+                "index": 2,
+                "kind": "transient-removal",
+                "pixels": 2,
+                "bounds": [
+                  16,
+                  17,
+                  1,
+                  2
+                ],
+                "coordinates": [
+                  [
+                    16,
+                    17
+                  ],
+                  [
+                    16,
+                    18
+                  ]
+                ],
+                "stableRingPixels": 10
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "candidateCount": 0,
+            "examinedSmallChanges": 3,
+            "eligibleSmallChanges": 3,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 4,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 5,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 6,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 7,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          }
+        ]
+      },
+      "scope": "review candidates only; intended native poses may legitimately differ",
+      "elapsedMs": null
+    },
+    {
+      "id": "butterfly",
+      "sourceHashExact": true,
+      "sourceFrames": 6,
+      "partialAlphaPixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "boundary": {
+        "from": 5,
+        "to": 0,
+        "coveredPixels": 216,
+        "changedPixels": 117,
+        "changedFraction": 0.541667,
+        "interiorMedian": 0.696133,
+        "interiorMAD": 0.008215,
+        "reviewThreshold": 0.870166,
+        "outlierCandidate": false
+      },
+      "temporal": {
+        "maxArtifactPixels": 2,
+        "candidateCount": 0,
+        "truncated": false,
+        "frames": [
+          {
+            "index": 0,
+            "candidateCount": 0,
+            "examinedSmallChanges": 4,
+            "eligibleSmallChanges": 4,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 1,
+            "candidateCount": 0,
+            "examinedSmallChanges": 2,
+            "eligibleSmallChanges": 2,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 2,
+            "candidateCount": 0,
+            "examinedSmallChanges": 2,
+            "eligibleSmallChanges": 2,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 3,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 4,
+            "candidateCount": 0,
+            "examinedSmallChanges": 2,
+            "eligibleSmallChanges": 2,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 5,
+            "candidateCount": 0,
+            "examinedSmallChanges": 4,
+            "eligibleSmallChanges": 4,
+            "truncated": false,
+            "examples": []
+          }
+        ]
+      },
+      "scope": "review candidates only; intended native poses may legitimately differ",
+      "elapsedMs": null
+    },
+    {
+      "id": "shoreline-wave",
+      "sourceHashExact": true,
+      "sourceFrames": 8,
+      "partialAlphaPixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "boundary": {
+        "from": 7,
+        "to": 0,
+        "coveredPixels": 1024,
+        "changedPixels": 89,
+        "changedFraction": 0.086914,
+        "interiorMedian": 0.116211,
+        "interiorMAD": 0.029297,
+        "reviewThreshold": 0.266211,
+        "outlierCandidate": false
+      },
+      "temporal": {
+        "maxArtifactPixels": 2,
+        "candidateCount": 0,
+        "truncated": false,
+        "frames": [
+          {
+            "index": 0,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 1,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 2,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 3,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 4,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 5,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 6,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          },
+          {
+            "index": 7,
+            "candidateCount": 0,
+            "examinedSmallChanges": 0,
+            "eligibleSmallChanges": 0,
+            "truncated": false,
+            "examples": []
+          }
+        ]
+      },
+      "scope": "review candidates only; intended native poses may legitimately differ",
+      "elapsedMs": null
+    }
+  ]
+}

@@ -1,0 +1,558 @@
+{
+  "scope": "Original blank native architecture benchmark, no imported art; constructor not used for unsupported battlement or glazed roof; walls/roof/fence manually authored; gate static, corner uses conservative rectangular collision not a full multi-rect collision mesh.",
+  "rows": [
+    {
+      "slug": "anvil-tongs",
+      "dimensions": [
+        48,
+        40
+      ],
+      "anchor": [
+        0.5,
+        0.775
+      ],
+      "pivot": [
+        0.5,
+        0.775
+      ],
+      "collision": {
+        "x": 8,
+        "y": 21,
+        "width": 29,
+        "height": 10
+      },
+      "layerCount": 4,
+      "colors": [
+        "#28483d",
+        "#342a32",
+        "#503c42",
+        "#51505b",
+        "#6b6870",
+        "#8a8580",
+        "#ada49a",
+        "#d1c5b0"
+      ],
+      "visiblePixels": 761,
+      "nativePngSha256": "6131572deaa9a50cbaab14414068c26788d3b46e3c3b26ed2a087e60ac730f93",
+      "editableBytes": 1441,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank native SDK",
+      "actualApiCalls": 44,
+      "wallMs": 80,
+      "nativeStrokeCount": 16,
+      "lastDrawingUndoRedoExact": true
+    },
+    {
+      "slug": "castle",
+      "dimensions": [
+        128,
+        120
+      ],
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "pivot": [
+        0.5,
+        0.9
+      ],
+      "collision": {
+        "x": 12,
+        "y": 75,
+        "width": 105,
+        "height": 33
+      },
+      "layerCount": 7,
+      "colors": [
+        "#28483d",
+        "#342a32",
+        "#3e6548",
+        "#503c42",
+        "#51505b",
+        "#633e49",
+        "#694936",
+        "#6b6870",
+        "#896047",
+        "#8a8580",
+        "#ada49a",
+        "#b18b52",
+        "#bd7459",
+        "#d1c5b0",
+        "#e0b969"
+      ],
+      "visiblePixels": 9851,
+      "nativePngSha256": "c15bee3a501811276e97491e954a37c9f6aa3a99d5cc1483b0bb03c09021b6ef",
+      "editableBytes": 5772,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank native SDK",
+      "actualApiCalls": 199,
+      "wallMs": 496,
+      "nativeStrokeCount": 165,
+      "lastDrawingUndoRedoExact": true
+    },
+    {
+      "slug": "greenhouse",
+      "dimensions": [
+        96,
+        84
+      ],
+      "anchor": [
+        0.5,
+        0.8809523809523809
+      ],
+      "pivot": [
+        0.5,
+        0.8809523809523809
+      ],
+      "collision": {
+        "x": 10,
+        "y": 51,
+        "width": 76,
+        "height": 21
+      },
+      "layerCount": 6,
+      "colors": [
+        "#28483d",
+        "#31535a",
+        "#342a32",
+        "#3e6548",
+        "#47777c",
+        "#503c42",
+        "#51505b",
+        "#694936",
+        "#6b6870",
+        "#70a2a0",
+        "#896047",
+        "#8a8580",
+        "#a4c7b8",
+        "#ada49a",
+        "#b18b52",
+        "#b47b52",
+        "#d1c5b0",
+        "#d9a36a"
+      ],
+      "visiblePixels": 5222,
+      "nativePngSha256": "65f4a74a297321fd63e5832c4907cbddd693f9ea871caebade51c2a891d16890",
+      "editableBytes": 3987,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank native SDK",
+      "actualApiCalls": 97,
+      "wallMs": 195,
+      "nativeStrokeCount": 65,
+      "lastDrawingUndoRedoExact": true
+    },
+    {
+      "slug": "fence-post",
+      "dimensions": [
+        12,
+        27
+      ],
+      "anchor": [
+        0.5,
+        0.8888888888888888
+      ],
+      "pivot": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": {
+        "x": 2,
+        "y": 19,
+        "width": 8,
+        "height": 5
+      },
+      "layerCount": 1,
+      "colors": [
+        "#342a32",
+        "#694936",
+        "#896047",
+        "#b47b52",
+        "#d9a36a"
+      ],
+      "visiblePixels": 189,
+      "nativePngSha256": "f4309e81de2121ea93643edc6a802a9dd482aa005039817b1159e6ea811c4bd8",
+      "editableBytes": 807,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank native SDK",
+      "actualApiCalls": 29,
+      "wallMs": 26,
+      "nativeStrokeCount": 5,
+      "registeredSocketKind": "cedar-post"
+    },
+    {
+      "slug": "fence-rail",
+      "dimensions": [
+        26,
+        27
+      ],
+      "anchor": [
+        0.5,
+        0.8888888888888888
+      ],
+      "pivot": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": {
+        "x": 0,
+        "y": 18,
+        "width": 26,
+        "height": 4
+      },
+      "layerCount": 1,
+      "colors": [
+        "#342a32",
+        "#694936",
+        "#896047",
+        "#b47b52",
+        "#d9a36a"
+      ],
+      "visiblePixels": 336,
+      "nativePngSha256": "d76f9ba14716a3f4cd91a80c1f9f850e145ebc78239055e4272c75ecc0af9b2d",
+      "editableBytes": 804,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank native SDK",
+      "actualApiCalls": 32,
+      "wallMs": 14,
+      "nativeStrokeCount": 8,
+      "registeredSocketKind": "fence-rail"
+    },
+    {
+      "slug": "fence-corner-rail",
+      "dimensions": [
+        22,
+        36
+      ],
+      "anchor": [
+        0.5,
+        0.9166666666666666
+      ],
+      "pivot": [
+        0.5,
+        0.9166666666666666
+      ],
+      "collision": {
+        "x": 0,
+        "y": 22,
+        "width": 22,
+        "height": 10
+      },
+      "layerCount": 1,
+      "colors": [
+        "#342a32",
+        "#694936",
+        "#896047",
+        "#b47b52"
+      ],
+      "visiblePixels": 330,
+      "nativePngSha256": "0e6d53f7226ef6f57e2030d3f9867a0a7f694f921f02e600d3bac7d639b5a7fe",
+      "editableBytes": 902,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank native SDK",
+      "actualApiCalls": 30,
+      "wallMs": 16,
+      "nativeStrokeCount": 6,
+      "registeredSocketKind": "fence-corner-rail"
+    },
+    {
+      "slug": "fence-gate-span",
+      "dimensions": [
+        26,
+        27
+      ],
+      "anchor": [
+        0.5,
+        0.8888888888888888
+      ],
+      "pivot": [
+        0.5,
+        0.8888888888888888
+      ],
+      "collision": {
+        "x": 0,
+        "y": 18,
+        "width": 26,
+        "height": 4
+      },
+      "layerCount": 1,
+      "colors": [
+        "#342a32",
+        "#503c42",
+        "#694936",
+        "#896047",
+        "#b18b52",
+        "#b47b52",
+        "#d9a36a"
+      ],
+      "visiblePixels": 390,
+      "nativePngSha256": "ddf61a7564039c176b2acdb7f27a33c4cdb9a3259d7a349b4c1f30f1f1755eda",
+      "editableBytes": 893,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank native SDK",
+      "actualApiCalls": 37,
+      "wallMs": 19,
+      "nativeStrokeCount": 13,
+      "registeredSocketKind": "fence-gate-span"
+    },
+    {
+      "slug": "fence-straight",
+      "dimensions": [
+        42,
+        34
+      ],
+      "anchor": [
+        0.5,
+        0.8529411764705882
+      ],
+      "pivot": [
+        0.5,
+        0.8529411764705882
+      ],
+      "collision": {
+        "x": 3,
+        "y": 23,
+        "width": 36,
+        "height": 7
+      },
+      "layerCount": 3,
+      "colors": [
+        "#342a32",
+        "#694936",
+        "#896047",
+        "#b47b52",
+        "#d9a36a"
+      ],
+      "visiblePixels": 638,
+      "nativePngSha256": "dde3dc6255f566e9956c2874a535870709ee197702bddfe0c2eaa3eb1a78dc9f",
+      "editableBytes": 1235,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank native SDK",
+      "actualApiCalls": 24,
+      "wallMs": 33,
+      "assembly": "registered compatible sockets",
+      "socketPlacements": [
+        {
+          "origin": [
+            2,
+            4
+          ],
+          "target": [
+            2,
+            4
+          ]
+        },
+        {
+          "origin": [
+            9,
+            4
+          ],
+          "target": [
+            9,
+            14
+          ]
+        },
+        {
+          "origin": [
+            31,
+            4
+          ],
+          "target": [
+            34,
+            14
+          ]
+        }
+      ],
+      "assemblyUndoExact": true
+    },
+    {
+      "slug": "fence-corner",
+      "dimensions": [
+        40,
+        43
+      ],
+      "anchor": [
+        0.5,
+        0.8837209302325582
+      ],
+      "pivot": [
+        0.5,
+        0.8837209302325582
+      ],
+      "collision": {
+        "x": 3,
+        "y": 32,
+        "width": 34,
+        "height": 6
+      },
+      "layerCount": 3,
+      "colors": [
+        "#342a32",
+        "#694936",
+        "#896047",
+        "#b47b52",
+        "#d9a36a"
+      ],
+      "visiblePixels": 616,
+      "nativePngSha256": "41bf4180c59822374b582892f061ada588828305f45977725cc3f3a7ff7ed7cd",
+      "editableBytes": 1331,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank native SDK",
+      "actualApiCalls": 24,
+      "wallMs": 18,
+      "assembly": "registered compatible sockets with receding native rail",
+      "socketPlacements": [
+        {
+          "origin": [
+            2,
+            13
+          ],
+          "target": [
+            2,
+            13
+          ]
+        },
+        {
+          "origin": [
+            9,
+            13
+          ],
+          "target": [
+            9,
+            23
+          ]
+        },
+        {
+          "origin": [
+            27,
+            4
+          ],
+          "target": [
+            30,
+            14
+          ]
+        }
+      ],
+      "assemblyUndoExact": true
+    },
+    {
+      "slug": "fence-gate",
+      "dimensions": [
+        42,
+        34
+      ],
+      "anchor": [
+        0.5,
+        0.8529411764705882
+      ],
+      "pivot": [
+        0.5,
+        0.8529411764705882
+      ],
+      "collision": {
+        "x": 3,
+        "y": 23,
+        "width": 36,
+        "height": 7
+      },
+      "layerCount": 3,
+      "colors": [
+        "#342a32",
+        "#503c42",
+        "#694936",
+        "#896047",
+        "#b18b52",
+        "#b47b52",
+        "#d9a36a"
+      ],
+      "visiblePixels": 678,
+      "nativePngSha256": "65353d7b090e5a522ab3a15385a0057d9cf33bcf33d234e6efe07084d5af4f49",
+      "editableBytes": 1301,
+      "exportExact": true,
+      "archiveReopenExact": true,
+      "undoExact": true,
+      "source": "blank native SDK",
+      "actualApiCalls": 24,
+      "wallMs": 26,
+      "assembly": "registered compatible sockets; closed gate, no gameplay open animation",
+      "socketPlacements": [
+        {
+          "origin": [
+            2,
+            4
+          ],
+          "target": [
+            2,
+            4
+          ]
+        },
+        {
+          "origin": [
+            9,
+            4
+          ],
+          "target": [
+            9,
+            14
+          ]
+        },
+        {
+          "origin": [
+            31,
+            4
+          ],
+          "target": [
+            34,
+            14
+          ]
+        }
+      ],
+      "assemblyUndoExact": true
+    }
+  ],
+  "totalApiCalls": 579,
+  "tools": {
+    "project.create": 1,
+    "workspace.inspect": 9,
+    "style.update": 1,
+    "asset.create": 7,
+    "render.preview": 123,
+    "asset.update": 7,
+    "layer.update": 7,
+    "draw.stroke": 278,
+    "layer.create": 14,
+    "history.undo": 20,
+    "history.redo": 7,
+    "asset.inspect": 37,
+    "editable_asset.export": 10,
+    "editable_asset.preview": 10,
+    "editable_asset.restore": 10,
+    "export.asset": 20,
+    "modular_component.register": 4,
+    "modular_assembly.preview": 6,
+    "modular_assembly.apply": 6,
+    "project.export_file": 1,
+    "project.import_file": 1
+  },
+  "elapsedMs": 1069,
+  "portableAllFramesExact": true,
+  "artisticScore": null,
+  "productionChanged": false
+}

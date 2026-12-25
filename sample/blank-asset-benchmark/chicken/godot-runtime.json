@@ -1,0 +1,107 @@
+{
+  "engine": "Godot",
+  "headless": true,
+  "clips": 12,
+  "frames": 36,
+  "allFramesVisited": true,
+  "loopPlaybackConfirmed": true,
+  "nonLoopPeckFinishes": true,
+  "results": [
+    {
+      "direction": "down",
+      "finished": false,
+      "loop": true,
+      "tag": "idle",
+      "visited": 2,
+      "wrapped": true
+    },
+    {
+      "direction": "down",
+      "finished": false,
+      "loop": true,
+      "tag": "walk",
+      "visited": 4,
+      "wrapped": true
+    },
+    {
+      "direction": "down",
+      "finished": true,
+      "loop": false,
+      "tag": "peck",
+      "visited": 3,
+      "wrapped": false
+    },
+    {
+      "direction": "up",
+      "finished": false,
+      "loop": true,
+      "tag": "idle",
+      "visited": 2,
+      "wrapped": true
+    },
+    {
+      "direction": "up",
+      "finished": false,
+      "loop": true,
+      "tag": "walk",
+      "visited": 4,
+      "wrapped": true
+    },
+    {
+      "direction": "up",
+      "finished": true,
+      "loop": false,
+      "tag": "peck",
+      "visited": 3,
+      "wrapped": false
+    },
+    {
+      "direction": "left",
+      "finished": false,
+      "loop": true,
+      "tag": "idle",
+      "visited": 2,
+      "wrapped": true
+    },
+    {
+      "direction": "left",
+      "finished": false,
+      "loop": true,
+      "tag": "walk",
+      "visited": 4,
+      "wrapped": true
+    },
+    {
+      "direction": "left",
+      "finished": true,
+      "loop": false,
+      "tag": "peck",
+      "visited": 3,
+      "wrapped": false
+    },
+    {
+      "direction": "right",
+      "finished": false,
+      "loop": true,
+      "tag": "idle",
+      "visited": 2,
+      "wrapped": true
+    },
+    {
+      "direction": "right",
+      "finished": false,
+      "loop": true,
+      "tag": "walk",
+      "visited": 4,
+      "wrapped": true
+    },
+    {
+      "direction": "right",
+      "finished": true,
+      "loop": false,
+      "tag": "peck",
+      "visited": 3,
+      "wrapped": false
+    }
+  ]
+}

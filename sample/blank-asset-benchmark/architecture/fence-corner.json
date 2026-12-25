@@ -1,0 +1,110 @@
+{
+  "id": "83a8024a-1a9",
+  "name": "Rustwater fence-corner",
+  "category": "Architecture",
+  "width": 74,
+  "height": 58,
+  "description": "",
+  "tags": [],
+  "favorite": false,
+  "projectId": "308a890e-912",
+  "styleId": "main",
+  "styleVersion": 2,
+  "pixelScale": 1,
+  "tileSize": 32,
+  "worldScale": 32,
+  "perspective": "Three-quarter",
+  "created": "2026-12-25T10:04:33.283Z",
+  "modified": "2026-12-25T10:04:33.283Z",
+  "version": 1,
+  "source": "Modular assembly",
+  "license": "Unspecified",
+  "provenance": "Reviewed native modular assembly 2132615daf0853592fcc487d7c6ecd0bd7c92aec91b55c81a806c0498331593b",
+  "references": [
+    "054ebe23-dc1",
+    "5e756e6d-6b6",
+    "e8cf9e75-8c8"
+  ],
+  "anchor": [
+    0.47297297297297297,
+    0.7413793103448276
+  ],
+  "pivot": [
+    0.47297297297297297,
+    0.7413793103448276
+  ],
+  "frames": [
+    {
+      "duration": 125,
+      "tag": "Idle",
+      "overrides": {}
+    }
+  ],
+  "layers": [
+    {
+      "name": "Native cedar fence post · Cedar post",
+      "id": "9c72b3d6-ba5",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    },
+    {
+      "name": "Native cedar rail span · Two cedar rails",
+      "id": "6dc816a7-460",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    },
+    {
+      "name": "Native cedar fence post · Cedar post 2",
+      "id": "913d66e0-b14",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    },
+    {
+      "name": "Native cedar corner return · Two receding cedar rails",
+      "id": "1761c6b0-e90",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    },
+    {
+      "name": "Native cedar fence post · Cedar post 3",
+      "id": "f4597f11-fbd",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    }
+  ],
+  "collision": {
+    "x": 3,
+    "y": 25,
+    "width": 68,
+    "height": 17
+  },
+  "status": "Draft",
+  "approved": false,
+  "previewKey": "e932dcdae691883b718b9be5",
+  "hasSelection": false
+}

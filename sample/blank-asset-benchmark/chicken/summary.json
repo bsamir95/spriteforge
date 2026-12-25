@@ -1,0 +1,575 @@
+{
+  "subject": "chicken",
+  "dimensions": [
+    24,
+    24
+  ],
+  "pixelScale": 1,
+  "tileSize": 32,
+  "worldScale": 32,
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "authoredAssets": 4,
+  "authoredFrames": 36,
+  "linkedCopyFrames": 36,
+  "clips": 12,
+  "clipFrames": {
+    "idle": 2,
+    "walk": 4,
+    "peck": 3
+  },
+  "attempts": 2,
+  "qaCorrectionsWithinAttempt2": [
+    "idle bob leg continuity",
+    "left peck floating highlight"
+  ],
+  "drawMs": 439,
+  "toolCallsTotal": 377,
+  "authoringCalls": 77,
+  "batchInnerSteps": 998,
+  "toolCounts": {
+    "style.update": {
+      "count": 1,
+      "ms": 5.959822000000145
+    },
+    "asset.create": {
+      "count": 4,
+      "ms": 4.432835000000068
+    },
+    "asset.update": {
+      "count": 4,
+      "ms": 6.243068999999878
+    },
+    "layer.update": {
+      "count": 4,
+      "ms": 4.33582999999976
+    },
+    "layer.create": {
+      "count": 12,
+      "ms": 9.177519999999959
+    },
+    "workflow.batch": {
+      "count": 52,
+      "ms": 404.4951090000004
+    },
+    "asset.inspect": {
+      "count": 16,
+      "ms": 8.062584000000925
+    },
+    "render.preview": {
+      "count": 252,
+      "ms": 155.42860900000005
+    },
+    "export.asset": {
+      "count": 24,
+      "ms": 96.72298799999953
+    },
+    "character.preview_direction_set": {
+      "count": 1,
+      "ms": 5.637908000000152
+    },
+    "character.create_direction_set": {
+      "count": 1,
+      "ms": 2.538487000000032
+    },
+    "character.export_direction_set": {
+      "count": 1,
+      "ms": 11.332574999999906
+    },
+    "export.engine": {
+      "count": 2,
+      "ms": 27.398547000000008
+    },
+    "project.export_file": {
+      "count": 1,
+      "ms": 30.220419999999876
+    },
+    "project.import_file": {
+      "count": 1,
+      "ms": 20.62866800000006
+    },
+    "quality.review_style_pack": {
+      "count": 1,
+      "ms": 60.269551999999976
+    }
+  },
+  "portableOriginalFramesExact": 36,
+  "portableLinkedFramesExact": 36,
+  "directionalSheetFramesExact": 36,
+  "engineAtlasPixelsExact": {
+    "Godot": 36,
+    "Phaser": 36
+  },
+  "enginePlayback": {
+    "Godot": {
+      "engine": "Godot",
+      "headless": true,
+      "clips": 12,
+      "frames": 36,
+      "allFramesVisited": true,
+      "loopPlaybackConfirmed": true,
+      "nonLoopPeckFinishes": true,
+      "results": [
+        {
+          "direction": "down",
+          "finished": false,
+          "loop": true,
+          "tag": "idle",
+          "visited": 2,
+          "wrapped": true
+        },
+        {
+          "direction": "down",
+          "finished": false,
+          "loop": true,
+          "tag": "walk",
+          "visited": 4,
+          "wrapped": true
+        },
+        {
+          "direction": "down",
+          "finished": true,
+          "loop": false,
+          "tag": "peck",
+          "visited": 3,
+          "wrapped": false
+        },
+        {
+          "direction": "up",
+          "finished": false,
+          "loop": true,
+          "tag": "idle",
+          "visited": 2,
+          "wrapped": true
+        },
+        {
+          "direction": "up",
+          "finished": false,
+          "loop": true,
+          "tag": "walk",
+          "visited": 4,
+          "wrapped": true
+        },
+        {
+          "direction": "up",
+          "finished": true,
+          "loop": false,
+          "tag": "peck",
+          "visited": 3,
+          "wrapped": false
+        },
+        {
+          "direction": "left",
+          "finished": false,
+          "loop": true,
+          "tag": "idle",
+          "visited": 2,
+          "wrapped": true
+        },
+        {
+          "direction": "left",
+          "finished": false,
+          "loop": true,
+          "tag": "walk",
+          "visited": 4,
+          "wrapped": true
+        },
+        {
+          "direction": "left",
+          "finished": true,
+          "loop": false,
+          "tag": "peck",
+          "visited": 3,
+          "wrapped": false
+        },
+        {
+          "direction": "right",
+          "finished": false,
+          "loop": true,
+          "tag": "idle",
+          "visited": 2,
+          "wrapped": true
+        },
+        {
+          "direction": "right",
+          "finished": false,
+          "loop": true,
+          "tag": "walk",
+          "visited": 4,
+          "wrapped": true
+        },
+        {
+          "direction": "right",
+          "finished": true,
+          "loop": false,
+          "tag": "peck",
+          "visited": 3,
+          "wrapped": false
+        }
+      ]
+    },
+    "Phaser": {
+      "engine": "Phaser",
+      "headless": true,
+      "clips": 12,
+      "frames": 36,
+      "allFramesVisited": true,
+      "loopPlaybackConfirmed": true,
+      "nonLoopPeckFinishes": true,
+      "results": [
+        {
+          "direction": "down",
+          "tag": "idle",
+          "visited": 2,
+          "expected": 2,
+          "loop": true,
+          "wrapped": true,
+          "complete": false
+        },
+        {
+          "direction": "down",
+          "tag": "walk",
+          "visited": 4,
+          "expected": 4,
+          "loop": true,
+          "wrapped": true,
+          "complete": false
+        },
+        {
+          "direction": "down",
+          "tag": "peck",
+          "visited": 3,
+          "expected": 3,
+          "loop": false,
+          "wrapped": false,
+          "complete": true
+        },
+        {
+          "direction": "up",
+          "tag": "idle",
+          "visited": 2,
+          "expected": 2,
+          "loop": true,
+          "wrapped": true,
+          "complete": false
+        },
+        {
+          "direction": "up",
+          "tag": "walk",
+          "visited": 4,
+          "expected": 4,
+          "loop": true,
+          "wrapped": true,
+          "complete": false
+        },
+        {
+          "direction": "up",
+          "tag": "peck",
+          "visited": 3,
+          "expected": 3,
+          "loop": false,
+          "wrapped": false,
+          "complete": true
+        },
+        {
+          "direction": "left",
+          "tag": "idle",
+          "visited": 2,
+          "expected": 2,
+          "loop": true,
+          "wrapped": true,
+          "complete": false
+        },
+        {
+          "direction": "left",
+          "tag": "walk",
+          "visited": 4,
+          "expected": 4,
+          "loop": true,
+          "wrapped": true,
+          "complete": false
+        },
+        {
+          "direction": "left",
+          "tag": "peck",
+          "visited": 3,
+          "expected": 3,
+          "loop": false,
+          "wrapped": false,
+          "complete": true
+        },
+        {
+          "direction": "right",
+          "tag": "idle",
+          "visited": 2,
+          "expected": 2,
+          "loop": true,
+          "wrapped": true,
+          "complete": false
+        },
+        {
+          "direction": "right",
+          "tag": "walk",
+          "visited": 4,
+          "expected": 4,
+          "loop": true,
+          "wrapped": true,
+          "complete": false
+        },
+        {
+          "direction": "right",
+          "tag": "peck",
+          "visited": 3,
+          "expected": 3,
+          "loop": false,
+          "wrapped": false,
+          "complete": true
+        }
+      ]
+    }
+  },
+  "nativeEvidence": {
+    "strictPalette": true,
+    "binaryAlpha": true,
+    "all36BodyConnected8Connected": true,
+    "all16WalkHaveContactAtY21": true,
+    "uniqueViewShapes": 4,
+    "apngFramesExact": 36,
+    "gifLossy": true
+  },
+  "artReview": {
+    "status": "prototype not premium",
+    "notes": [
+      "Second version cleaner contour/masses than first, readable comb and bill",
+      "Front/back at small scale still stylized; chicken gait a hand-authored local loop, not verified animal biomechanics",
+      "Peck seen from rear partly occluded by rump; no gameplay controller"
+    ]
+  },
+  "supported": [
+    "native SDK draw.stroke and workflow.batch",
+    "4-layer frame/cel editing and timeline.keyframe",
+    "generic asset-based direction set without humanoid template",
+    "directional PNG/JSON export",
+    "editable project portable full original and linked animation",
+    "Godot and Phaser actual local playback",
+    "APNG exact timing/pixels"
+  ],
+  "blocked": [
+    "editable_asset.export is standalone static-only, no animated archive; use project .spriteforge",
+    "GIF quantization changes minor visible RGB and rounds 145ms to 150ms; APNG preferred",
+    "Animal skeleton/IK and in-world animal movement not implemented or verified"
+  ],
+  "artisticScore": null,
+  "reward": null,
+  "outputs": [
+    {
+      "path": "sample/blank-asset-benchmark/chicken/all-frames-1x.png",
+      "bytes": 15019,
+      "sha256": "90f875853acf44cfcf99c2d805a6c0706c62f8620d667c14d62037802c9b2464"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/all-frames-4x.png",
+      "bytes": 191282,
+      "sha256": "781f96794baf6d21960760bbc4a17abd3133683932641c8744df3ffd7c281420"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/chicken.spriteforge",
+      "bytes": 1897361,
+      "sha256": "029b368580eb919af00ffd4e27023c4b7d9250c5992b236e3353744b399e2496"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/direction-set.zip",
+      "bytes": 6701,
+      "sha256": "fab3b1354d3fd1d873c40d1a29024126926029d0426bc59ef324a0fc183389f3"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/down-neutral.png",
+      "bytes": 516,
+      "sha256": "ac3438d78ee3ff071a8a20ab174e26c09b9c3e7e3170fc976ea549843e04c809"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/feet-1x.png",
+      "bytes": 1690,
+      "sha256": "61040adaa58046f7fdc23a86024ced85ae7347fa9151646818122b4b0e68596f"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/godot-runtime.json",
+      "bytes": 1963,
+      "sha256": "2efc167a9b7776d02a22726ae16ff9990688490f5cb10fdd256ce49ca4db99bb"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/godot.zip",
+      "bytes": 9972,
+      "sha256": "cc271f79d1740e1bb355950e43b97149c698eb846f7fba78413aae80b09c0836"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/idle-down.apng",
+      "bytes": 12113,
+      "sha256": "05775f69e540e51f87c38bf606726c0610aa6b76222dc352015d947062fde9db"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/idle-down.gif",
+      "bytes": 1735,
+      "sha256": "8dc656bb6a9f6161baea7c1380fbeb0c7eddd9e8ae369eefd6dd920c1bee3488"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/idle-left.apng",
+      "bytes": 12947,
+      "sha256": "3319dc42f44e67b62250a6613f08eaf72bdf8ac76a4eb597c452b351966c169d"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/idle-left.gif",
+      "bytes": 1845,
+      "sha256": "df3692133c07eda8ef0b9ab776fc4152073b58fd33ec6efa04d5ba5856748a75"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/idle-right.apng",
+      "bytes": 13013,
+      "sha256": "6ae8a7e90245580a3a531dbc8eb9c488931af30c0fc2fa8ef6d28314bfaeff05"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/idle-right.gif",
+      "bytes": 1850,
+      "sha256": "25c6cd35b241a29d23b31a94d01f52169ceff6053a18f9392202b1a07785e298"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/idle-up.apng",
+      "bytes": 11966,
+      "sha256": "3ff47bfec3c7ed53d1b0f863f6ca3707107ba66d2423181dd917412c62dec450"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/idle-up.gif",
+      "bytes": 1730,
+      "sha256": "78d69f45ea19897c76d228498882fc309071c5e715eb109fe18186ce51d0807a"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/left-neutral.png",
+      "bytes": 549,
+      "sha256": "b9e847ab622c7370762a230fd2f715a804aef58c3e0fce2b14e96be9b580fb72"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/neutral-1x.png",
+      "bytes": 1780,
+      "sha256": "52751c4db9ecad2defc468d01369e2462d4c51d3c1c9d93994eeb59e7b782b58"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/neutral-6x.png",
+      "bytes": 46764,
+      "sha256": "5daa94e81cdc4abe1b57df028b76cfa02b6bf2929676f3041320187fa77ed4b3"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/peck-down.apng",
+      "bytes": 17152,
+      "sha256": "7d4e6943356c01907abe0de4835f741ffccaf5e18decc435297c4bf3e4adb5f2"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/peck-down.gif",
+      "bytes": 2425,
+      "sha256": "568ec4f811a0818746b9d9cf7e59d504a9109bfb4f9269d5ee719c6f6a9e8aa1"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/peck-left.apng",
+      "bytes": 18549,
+      "sha256": "cfa66ae8ff36169723fecaa7652f6480a16f04fa701a151e4b13d2454920eaaa"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/peck-left.gif",
+      "bytes": 2607,
+      "sha256": "497e41a9752107c51b76de3b85b0a1a5cc62f5cc3a296e37b141e9242430b39f"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/peck-right.apng",
+      "bytes": 18646,
+      "sha256": "d9c8ff6e5521e1b6df52cc33e8fa63bc3c95ce9ecaac95a66b3c99b351f11f9f"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/peck-right.gif",
+      "bytes": 2604,
+      "sha256": "c92b96699d23fd2dcde156a9095b44d08aa370052823183162ee8333ff97cf30"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/peck-up.apng",
+      "bytes": 17031,
+      "sha256": "c4aca751d70c08e40244c76d63f9fbd126bcbd34aeb4ccaebe66f967d5ca76a5"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/peck-up.gif",
+      "bytes": 2445,
+      "sha256": "6be9e767a4f6800d73cbf3ffab9ec88f7ffc7bd4d455ed4016ce4a662bd9a584"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/phaser-runtime.json",
+      "bytes": 2216,
+      "sha256": "6f95cb4ef379cdca42610bab6e976e7e589e61a8ba848b39d3aeb4445d00f365"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/phaser.zip",
+      "bytes": 9742,
+      "sha256": "33b2fb53470552ddb2c17d463405a3838f14b8dc73bee7c9ec1fbbc0654b6107"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/proof.json",
+      "bytes": 29337,
+      "sha256": "97053943078ae2f2ee017e059566ad70eade46e3faa2804dcd408f53a778a399"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/python-qa.json",
+      "bytes": 11700,
+      "sha256": "eef51a9cb1d54c78139cf101e780aef4d3f8aeaf36e02977cfbb75e68a68662d"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/right-neutral.png",
+      "bytes": 552,
+      "sha256": "912c134aa022f41a436c41c8676775fac1dd28eb6630a42d9a8f5ad787755ea6"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/up-neutral.png",
+      "bytes": 511,
+      "sha256": "789148effbc0b0d0da94ca37bb27b3d418f9d40b69720475ee34dd5eb6dea041"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/walk-down.apng",
+      "bytes": 24439,
+      "sha256": "6e55e60fb23ceb42c48782ec4437d4bca4d71ac015694df6959c70653532f521"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/walk-down.gif",
+      "bytes": 3403,
+      "sha256": "f1ededa0bfe4de06d2f4fada6b859cdab82cc4a07c2d9c7682bd81ff52caad07"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/walk-left.apng",
+      "bytes": 26198,
+      "sha256": "665b630104a8185b38d3d9fb043f7609d3b81e2976b7c59c2896a275eab0cc23"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/walk-left.gif",
+      "bytes": 3622,
+      "sha256": "12751ee6f2b1930312dd838972bd6aca8f2273fb07c97ee45f46c713156d0567"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/walk-right.apng",
+      "bytes": 26201,
+      "sha256": "f374917b163b7e0577feec73a2045b337e7c4b3505e1b6cb6f4cb1a1aac99295"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/walk-right.gif",
+      "bytes": 3627,
+      "sha256": "64a0266c75527b64200711a805e95394a1383d4e16da02f7c352c6facfc3227b"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/walk-up.apng",
+      "bytes": 24144,
+      "sha256": "08a580167e90a85357409a1d84ac7b7ba34b7d20a9bbb2a103d2e9649edfbc70"
+    },
+    {
+      "path": "sample/blank-asset-benchmark/chicken/walk-up.gif",
+      "bytes": 3389,
+      "sha256": "5e6d24496f52371040630a4c7cd3d44fc64d7efeb455fb8cce5cc8d3d4d78122"
+    }
+  ]
+}

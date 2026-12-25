@@ -1,0 +1,87 @@
+{
+  "id": "a0aaca2b-3ad",
+  "name": "Native cedar gate with hinge",
+  "category": "Architecture",
+  "width": 26,
+  "height": 27,
+  "description": "",
+  "tags": [],
+  "favorite": false,
+  "projectId": "308a890e-912",
+  "styleId": "main",
+  "styleVersion": 2,
+  "pixelScale": 1,
+  "tileSize": 32,
+  "worldScale": 32,
+  "perspective": "Three-quarter",
+  "created": "2026-12-25T10:04:33.208Z",
+  "modified": "2026-12-25T10:04:33.223Z",
+  "version": 17,
+  "source": "Drawing",
+  "license": "Original",
+  "provenance": "",
+  "references": [],
+  "anchor": [
+    0.5,
+    0.8888888888888888
+  ],
+  "pivot": [
+    0.5,
+    0.8888888888888888
+  ],
+  "frames": [
+    {
+      "duration": 125,
+      "tag": "Idle",
+      "overrides": {}
+    }
+  ],
+  "layers": [
+    {
+      "name": "Braced gate and hinge",
+      "id": "2a7cfb9d-b68",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    }
+  ],
+  "status": "Draft",
+  "approved": false,
+  "collision": {
+    "x": 0,
+    "y": 18,
+    "width": 26,
+    "height": 4
+  },
+  "modularComponent": {
+    "kind": "fence-gate-span",
+    "sockets": [
+      {
+        "name": "end",
+        "point": [
+          25,
+          10
+        ],
+        "accepts": [
+          "cedar-post"
+        ]
+      },
+      {
+        "name": "start",
+        "point": [
+          0,
+          10
+        ],
+        "accepts": [
+          "cedar-post"
+        ]
+      }
+    ]
+  },
+  "previewKey": "2264d01152d2ef05986bf63d",
+  "hasSelection": false
+}

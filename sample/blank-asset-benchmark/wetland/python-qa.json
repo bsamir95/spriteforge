@@ -1,0 +1,233 @@
+{
+  "assets": {
+    "lily-leaves": {
+      "width": 28,
+      "height": 20,
+      "opaquePixels": 221,
+      "colors": 6,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "lily-flower": {
+      "width": 28,
+      "height": 23,
+      "opaquePixels": 253,
+      "colors": 12,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "cattail-reeds": {
+      "width": 30,
+      "height": 36,
+      "opaquePixels": 428,
+      "colors": 9,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "driftwood": {
+      "width": 36,
+      "height": 23,
+      "opaquePixels": 391,
+      "colors": 10,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "shore-stones": {
+      "width": 26,
+      "height": 18,
+      "opaquePixels": 214,
+      "colors": 8,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "water-a": {
+      "width": 32,
+      "height": 32,
+      "opaquePixels": 1024,
+      "colors": 3,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "water-b": {
+      "width": 32,
+      "height": 32,
+      "opaquePixels": 1024,
+      "colors": 3,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "water-c": {
+      "width": 32,
+      "height": 32,
+      "opaquePixels": 1024,
+      "colors": 2,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "mud-a": {
+      "width": 32,
+      "height": 32,
+      "opaquePixels": 1024,
+      "colors": 5,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "mud-b": {
+      "width": 32,
+      "height": 32,
+      "opaquePixels": 1024,
+      "colors": 3,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "mud-c": {
+      "width": 32,
+      "height": 32,
+      "opaquePixels": 1024,
+      "colors": 5,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "snow-a": {
+      "width": 32,
+      "height": 32,
+      "opaquePixels": 1024,
+      "colors": 3,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "snow-b": {
+      "width": 32,
+      "height": 32,
+      "opaquePixels": 1024,
+      "colors": 3,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "snow-c": {
+      "width": 32,
+      "height": 32,
+      "opaquePixels": 1024,
+      "colors": 3,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "grass-a": {
+      "width": 32,
+      "height": 32,
+      "opaquePixels": 1024,
+      "colors": 3,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "grass-b": {
+      "width": 32,
+      "height": 32,
+      "opaquePixels": 1024,
+      "colors": 3,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    },
+    "grass-c": {
+      "width": 32,
+      "height": 32,
+      "opaquePixels": 1024,
+      "colors": 3,
+      "partialAlpha": 0,
+      "outsidePalettePixels": 0
+    }
+  },
+  "tileFamilies": {
+    "water": {
+      "allEdgesExact": true,
+      "pairwiseDifferentPixels": [
+        26,
+        24,
+        18
+      ],
+      "nonDominantPixels": [
+        16,
+        10,
+        8
+      ]
+    },
+    "mud": {
+      "allEdgesExact": true,
+      "pairwiseDifferentPixels": [
+        43,
+        47,
+        38
+      ],
+      "nonDominantPixels": [
+        26,
+        17,
+        21
+      ]
+    },
+    "snow": {
+      "allEdgesExact": true,
+      "pairwiseDifferentPixels": [
+        100,
+        70,
+        72
+      ],
+      "nonDominantPixels": [
+        51,
+        53,
+        19
+      ]
+    },
+    "grass": {
+      "allEdgesExact": true,
+      "pairwiseDifferentPixels": [
+        41,
+        32,
+        27
+      ],
+      "nonDominantPixels": [
+        23,
+        18,
+        9
+      ]
+    }
+  },
+  "maps": {
+    "wetland": {
+      "paletteColors": 8,
+      "outsidePalettePixels": 0,
+      "size": [
+        512,
+        384
+      ]
+    },
+    "snow-grass": {
+      "paletteColors": 6,
+      "outsidePalettePixels": 0,
+      "size": [
+        384,
+        320
+      ]
+    }
+  },
+  "scene": {
+    "size": [
+      512,
+      384
+    ],
+    "waterRGB": {
+      "waterRGBPixels": 67454,
+      "darkRipplePixels": 739,
+      "baseWaterPixels": 66353,
+      "highlightPixels": 362,
+      "highlightShare": 0.00537
+    }
+  },
+  "scope": "Read-only native PNG inspection; no artistic rating, no training.",
+  "firstAttemptSceneWaterRGB": {
+    "waterRGBPixels": 80941,
+    "darkRipplePixels": 1568,
+    "baseWaterPixels": 78414,
+    "highlightPixels": 959,
+    "highlightShare": 0.01185
+  }
+}

@@ -1,0 +1,454 @@
+{
+  "profile": "Blank Benchmark — Rustwater",
+  "scope": "3 fresh native SDK-based environment loops, no runtime physics/brush integration",
+  "assetCount": 3,
+  "projectSha256": "1e49827af43c7e5ce361903baf928f2eb0fff3ab0cc8fb9edf81f5aa06cff80d",
+  "reports": [
+    {
+      "id": "wind-reed",
+      "name": "Wind bent river reed",
+      "scope": "local reed sway, fixed base; not physical wind or canopy mesh",
+      "dimensions": [
+        32,
+        32
+      ],
+      "frameCount": 8,
+      "frameHashes": [
+        "8b38bf8904e7e244e43fc8fe44fddfb09c9da10dfe541eb190e1d94910a07efb",
+        "1fca1b3c5f888df16e4c3a2dea378c055f49845a62f1340214b6815f3726bf67",
+        "5f42841782e5d92fb2202326caf9b6f2c77cdab5b67da8218479dfa7da64b627",
+        "f459049db995f4d4947b0fb49f35303819c37fce32f1d7a65b2a7b8ebe099703",
+        "62a40560616b7499b9e797c6e72f42e6911049cacad87d3b30f4431beeee189f",
+        "4c46c2b994b0cae005cfc9280ec7c2da00ccac50d2d645da95fcd8a425ce10e3",
+        "001845a669bfc4a6445527c7f2f436e1f6e386a6a4b902b34be411a074c018ec",
+        "22b13ec7837b86bdc140a99eb17e63ad0a73d13af9db701cf7df3ece11a5fa0e"
+      ],
+      "uniqueFrames": 8,
+      "frameDurationMs": [
+        150,
+        120,
+        90,
+        120,
+        140,
+        110,
+        140,
+        150
+      ],
+      "totalLoopMs": 1020,
+      "loop": true,
+      "colors": [
+        "#28483d",
+        "#3e6548",
+        "#58804d",
+        "#694936",
+        "#79a15a",
+        "#896047"
+      ],
+      "offPalette": 0,
+      "partialAlphaPixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rootStable": {
+        "bottomRows": 4,
+        "differences": 0
+      },
+      "seams": null,
+      "transitions": [
+        {
+          "changed": 107,
+          "covered": 323,
+          "fraction": 0.3313
+        },
+        {
+          "changed": 67,
+          "covered": 313,
+          "fraction": 0.2141
+        },
+        {
+          "changed": 144,
+          "covered": 330,
+          "fraction": 0.4364
+        },
+        {
+          "changed": 181,
+          "covered": 352,
+          "fraction": 0.5142
+        },
+        {
+          "changed": 70,
+          "covered": 324,
+          "fraction": 0.216
+        },
+        {
+          "changed": 155,
+          "covered": 340,
+          "fraction": 0.4559
+        },
+        {
+          "changed": 70,
+          "covered": 318,
+          "fraction": 0.2201
+        },
+        {
+          "changed": 38,
+          "covered": 308,
+          "fraction": 0.1234
+        }
+      ],
+      "source": "blank canvas, hand-authored native SDK draw strokes",
+      "sdkCalls": 54,
+      "atomicDrawingSteps": 120,
+      "toolCounts": {
+        "asset.create": 1,
+        "layer.update": 1,
+        "layer.create": 1,
+        "asset.update": 1,
+        "workflow.batch": 8,
+        "timeline.frame": 15,
+        "timeline.clip": 1,
+        "asset.inspect": 2,
+        "render.preview": 16,
+        "export.asset": 5,
+        "editable_asset.export": 1,
+        "project.export_file": 1,
+        "project.import_file": 1
+      },
+      "elapsedMs": 331,
+      "editableArchive": {
+        "file": "editable-project.spriteforge",
+        "sha256": "d6cbf27c937c2205053c79270cd70b56755735d132d4265a40b8bb5a9be130fd",
+        "bytes": 52992,
+        "reopenedAllFramesExact": true,
+        "editableSingleAssetUnsupported": "Editable archive requires a standalone static raster asset up to 256 px per side and 24 layers; animation, cels, rigs, vector and linked assets are unsupported"
+      },
+      "exports": {
+        "gif": {
+          "file": "native.gif",
+          "sha256": "af37053004b57bbdbcdffb5122d959b7c5df2d25aeb80e62c72960295463876f",
+          "bytes": 2166
+        },
+        "apng": {
+          "file": "native.apng",
+          "sha256": "eac2d484dada6a5ae475c8d1aaf3888f8e8ed657682f4fae4a9a60ff925b13f3",
+          "bytes": 6221
+        },
+        "frames": {
+          "file": "frames.zip",
+          "sha256": "4e4ea86062558ee3b07c57e32b4464bc0ca3bdf27bd9a2b0af3818f44b875fa9",
+          "bytes": 6250
+        },
+        "sheet": {
+          "file": "sheet.zip",
+          "sha256": "72c81cb97aee8539bd5e6bdf3d52e844f5e1f69994552aacde3b815e6f530524",
+          "bytes": 2889
+        }
+      },
+      "preview": "board-1x.png",
+      "animatedPreview": "preview-4x.gif",
+      "assetId": "8ab1c7a8-184",
+      "artisticScore": null,
+      "reward": null
+    },
+    {
+      "id": "butterfly",
+      "name": "Amber butterfly flutter",
+      "scope": "original flutter loop; no flight path or particle emitter",
+      "dimensions": [
+        24,
+        24
+      ],
+      "frameCount": 6,
+      "frameHashes": [
+        "ad2cda17b027e1bf4c763f769d794a7bbd81a19d5c960e2ca5b557c4d5f76565",
+        "7d252b2330c301a2f9b726571ce0e4662cec12334f73e59854c4f5a115752653",
+        "d273ab2c3706fcbb39c8079f10efe93c7c94ad1e2cee8220cb1f1a700d231dae",
+        "524543c0c0f65c1afa0a1f8c45e94ba261e32721b693322a68b62b1cb74f0895",
+        "1aa49d2a3e39e6bba4580369d0e25ae04c07884ed7e39134c6ef88dd9fc91e77",
+        "c58da89852497c3e8a6f8d6c38fbf12b6aa97961f9914c0b15e9bc488e9c8e14"
+      ],
+      "uniqueFrames": 6,
+      "frameDurationMs": [
+        95,
+        90,
+        75,
+        75,
+        90,
+        95
+      ],
+      "totalLoopMs": 520,
+      "loop": true,
+      "colors": [
+        "#342a32",
+        "#633e49",
+        "#94534d",
+        "#bd7459",
+        "#de9b70",
+        "#f1d79a"
+      ],
+      "offPalette": 0,
+      "partialAlphaPixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rootStable": null,
+      "seams": null,
+      "transitions": [
+        {
+          "changed": 127,
+          "covered": 224,
+          "fraction": 0.567
+        },
+        {
+          "changed": 136,
+          "covered": 193,
+          "fraction": 0.7047
+        },
+        {
+          "changed": 81,
+          "covered": 115,
+          "fraction": 0.7043
+        },
+        {
+          "changed": 75,
+          "covered": 109,
+          "fraction": 0.6881
+        },
+        {
+          "changed": 126,
+          "covered": 181,
+          "fraction": 0.6961
+        },
+        {
+          "changed": 117,
+          "covered": 216,
+          "fraction": 0.5417
+        }
+      ],
+      "source": "blank canvas, hand-authored native SDK draw strokes",
+      "sdkCalls": 45,
+      "atomicDrawingSteps": 59,
+      "toolCounts": {
+        "asset.create": 1,
+        "layer.update": 1,
+        "layer.create": 1,
+        "asset.update": 1,
+        "workflow.batch": 7,
+        "timeline.frame": 11,
+        "timeline.clip": 1,
+        "asset.inspect": 2,
+        "render.preview": 12,
+        "export.asset": 5,
+        "editable_asset.export": 1,
+        "project.export_file": 1,
+        "project.import_file": 1
+      },
+      "elapsedMs": 239,
+      "editableArchive": {
+        "file": "editable-project.spriteforge",
+        "sha256": "bc96c956f9f50f26cc864c47bfcbf46d29208c79b27cef84532206a995eae01b",
+        "bytes": 79950,
+        "reopenedAllFramesExact": true,
+        "editableSingleAssetUnsupported": "Editable archive requires a standalone static raster asset up to 256 px per side and 24 layers; animation, cels, rigs, vector and linked assets are unsupported"
+      },
+      "exports": {
+        "gif": {
+          "file": "native.gif",
+          "sha256": "caa7c73542fda0ecc984a879b7f9ba1acaef484656eb3fde9af9645464bbe25e",
+          "bytes": 1052
+        },
+        "apng": {
+          "file": "native.apng",
+          "sha256": "cf72aab02e285bcb0447d7161c57090981f012eb748f375850b0e7cf72f8f5a4",
+          "bytes": 2402
+        },
+        "frames": {
+          "file": "frames.zip",
+          "sha256": "c38cbbb292d4c20da559aca746ddf1e9797941853513cb9029cdf9c772fa16aa",
+          "bytes": 3310
+        },
+        "sheet": {
+          "file": "sheet.zip",
+          "sha256": "aec11d45408448e99081fcf0e20421bc64af94305ca8bb459e89717c1b587cbe",
+          "bytes": 1708
+        }
+      },
+      "preview": "board-1x.png",
+      "animatedPreview": "preview-4x.gif",
+      "assetId": "7bb174e7-9ce",
+      "artisticScore": null,
+      "reward": null
+    },
+    {
+      "id": "shoreline-wave",
+      "name": "Shoreline wash transition",
+      "scope": "horizontal animated 32px transition tile; sand above/deep water below, not general brush/autotile/collision",
+      "dimensions": [
+        32,
+        32
+      ],
+      "frameCount": 8,
+      "frameHashes": [
+        "32527895e56a4389c98302629478ac30fca74b0213c000d972dc9b82235d5cea",
+        "80a00a636e279620e2b16faa0b8630e011a400d4f554fa9340e02fb12f12c5b2",
+        "fd6d8f58cc4ac44bb3a95c65d47c2ae04899e682ab8051088ff622fde04fda9b",
+        "8748ad8789cb2e6b013215c8f1afc07e2fa95f4dbef7f0199bdb71d67004b77a",
+        "bafba1072091683b4a454a3f483c2a5e22002de4ad8a73a3b2e4c64af4117663",
+        "afe79805b95a8c3360605fb9a5fb92dbd440c5606009d34f54d44ed67da59ae0",
+        "ea5083cf631531314341bf88b23ed9777a087a54e10736a8efd65225f71ced8e",
+        "37920b376fc424a2b333f5b01bd988dfee254e3434cbe2e3caca307e0526c234"
+      ],
+      "uniqueFrames": 8,
+      "frameDurationMs": [
+        155,
+        130,
+        110,
+        105,
+        130,
+        145,
+        165,
+        160
+      ],
+      "totalLoopMs": 1100,
+      "loop": true,
+      "colors": [
+        "#31535a",
+        "#47777c",
+        "#70a2a0",
+        "#a4c7b8",
+        "#d9a36a",
+        "#eac58a"
+      ],
+      "offPalette": 0,
+      "partialAlphaPixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rootStable": null,
+      "seams": {
+        "horizontalEdgeDifferences": 0,
+        "dryTopDifferences": 0,
+        "deepBottomDifferences": 0,
+        "checkedPositions": 768,
+        "verticalSelfRepeat": false
+      },
+      "transitions": [
+        {
+          "changed": 105,
+          "covered": 1024,
+          "fraction": 0.1025
+        },
+        {
+          "changed": 162,
+          "covered": 1024,
+          "fraction": 0.1582
+        },
+        {
+          "changed": 118,
+          "covered": 1024,
+          "fraction": 0.1152
+        },
+        {
+          "changed": 119,
+          "covered": 1024,
+          "fraction": 0.1162
+        },
+        {
+          "changed": 149,
+          "covered": 1024,
+          "fraction": 0.1455
+        },
+        {
+          "changed": 166,
+          "covered": 1024,
+          "fraction": 0.1621
+        },
+        {
+          "changed": 23,
+          "covered": 1024,
+          "fraction": 0.0225
+        },
+        {
+          "changed": 89,
+          "covered": 1024,
+          "fraction": 0.0869
+        }
+      ],
+      "source": "blank canvas, hand-authored native SDK draw strokes",
+      "sdkCalls": 55,
+      "atomicDrawingSteps": 69,
+      "toolCounts": {
+        "asset.create": 1,
+        "layer.update": 1,
+        "layer.create": 1,
+        "asset.update": 1,
+        "workflow.batch": 9,
+        "timeline.frame": 15,
+        "timeline.clip": 1,
+        "asset.inspect": 2,
+        "render.preview": 16,
+        "export.asset": 5,
+        "editable_asset.export": 1,
+        "project.export_file": 1,
+        "project.import_file": 1
+      },
+      "elapsedMs": 292,
+      "editableArchive": {
+        "file": "editable-project.spriteforge",
+        "sha256": "1e49827af43c7e5ce361903baf928f2eb0fff3ab0cc8fb9edf81f5aa06cff80d",
+        "bytes": 131843,
+        "reopenedAllFramesExact": true,
+        "editableSingleAssetUnsupported": "Editable archive requires a standalone static raster asset up to 256 px per side and 24 layers; animation, cels, rigs, vector and linked assets are unsupported"
+      },
+      "exports": {
+        "gif": {
+          "file": "native.gif",
+          "sha256": "898d4f1bd953e764759e8b8bea8b0ed158fbe0687157ff06b56cb08a8f8969d1",
+          "bytes": 1726
+        },
+        "apng": {
+          "file": "native.apng",
+          "sha256": "39632b86b4c7e913f618627273eaeb8f607a00a8306e6558e9b40a0533bfba14",
+          "bytes": 16487
+        },
+        "frames": {
+          "file": "frames.zip",
+          "sha256": "653b34ddb4f5953c2b2bd46166c30502ed76cbf55aa6083900a79ebea07ab98e",
+          "bytes": 5252
+        },
+        "sheet": {
+          "file": "sheet.zip",
+          "sha256": "f9fc1b761fd75cc0854fe44c9d0732574ce3df6fad89558778182d38b140295d",
+          "bytes": 2260
+        }
+      },
+      "preview": "board-1x.png",
+      "animatedPreview": "preview-4x.gif",
+      "assetId": "cf926be2-617",
+      "artisticScore": null,
+      "reward": null
+    }
+  ],
+  "limitations": [
+    "Editable single-asset archive is static-only; portable editable project preserves animated layers/cels.",
+    "Existing world-water-motion animates interior water only; this authored shoreline is a horizontal animated transition tile, not wired into terrain brushes.",
+    "Wind and butterfly animation requires authored pose shapes; no universal plant or creature motion generator tested.",
+    "Season structural variants allocated to botany group."
+  ]
+}

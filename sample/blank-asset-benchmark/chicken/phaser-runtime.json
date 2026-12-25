@@ -1,0 +1,119 @@
+{
+  "engine": "Phaser",
+  "headless": true,
+  "clips": 12,
+  "frames": 36,
+  "allFramesVisited": true,
+  "loopPlaybackConfirmed": true,
+  "nonLoopPeckFinishes": true,
+  "results": [
+    {
+      "direction": "down",
+      "tag": "idle",
+      "visited": 2,
+      "expected": 2,
+      "loop": true,
+      "wrapped": true,
+      "complete": false
+    },
+    {
+      "direction": "down",
+      "tag": "walk",
+      "visited": 4,
+      "expected": 4,
+      "loop": true,
+      "wrapped": true,
+      "complete": false
+    },
+    {
+      "direction": "down",
+      "tag": "peck",
+      "visited": 3,
+      "expected": 3,
+      "loop": false,
+      "wrapped": false,
+      "complete": true
+    },
+    {
+      "direction": "up",
+      "tag": "idle",
+      "visited": 2,
+      "expected": 2,
+      "loop": true,
+      "wrapped": true,
+      "complete": false
+    },
+    {
+      "direction": "up",
+      "tag": "walk",
+      "visited": 4,
+      "expected": 4,
+      "loop": true,
+      "wrapped": true,
+      "complete": false
+    },
+    {
+      "direction": "up",
+      "tag": "peck",
+      "visited": 3,
+      "expected": 3,
+      "loop": false,
+      "wrapped": false,
+      "complete": true
+    },
+    {
+      "direction": "left",
+      "tag": "idle",
+      "visited": 2,
+      "expected": 2,
+      "loop": true,
+      "wrapped": true,
+      "complete": false
+    },
+    {
+      "direction": "left",
+      "tag": "walk",
+      "visited": 4,
+      "expected": 4,
+      "loop": true,
+      "wrapped": true,
+      "complete": false
+    },
+    {
+      "direction": "left",
+      "tag": "peck",
+      "visited": 3,
+      "expected": 3,
+      "loop": false,
+      "wrapped": false,
+      "complete": true
+    },
+    {
+      "direction": "right",
+      "tag": "idle",
+      "visited": 2,
+      "expected": 2,
+      "loop": true,
+      "wrapped": true,
+      "complete": false
+    },
+    {
+      "direction": "right",
+      "tag": "walk",
+      "visited": 4,
+      "expected": 4,
+      "loop": true,
+      "wrapped": true,
+      "complete": false
+    },
+    {
+      "direction": "right",
+      "tag": "peck",
+      "visited": 3,
+      "expected": 3,
+      "loop": false,
+      "wrapped": false,
+      "complete": true
+    }
+  ]
+}

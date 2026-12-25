@@ -1,0 +1,87 @@
+{
+  "id": "da374437-627",
+  "name": "Rustwater fence-gate",
+  "category": "Architecture",
+  "width": 42,
+  "height": 34,
+  "description": "",
+  "tags": [],
+  "favorite": false,
+  "projectId": "308a890e-912",
+  "styleId": "main",
+  "styleVersion": 2,
+  "pixelScale": 1,
+  "tileSize": 32,
+  "worldScale": 32,
+  "perspective": "Three-quarter",
+  "created": "2026-12-25T10:04:33.323Z",
+  "modified": "2026-12-25T10:04:33.323Z",
+  "version": 1,
+  "source": "Modular assembly",
+  "license": "Unspecified",
+  "provenance": "Reviewed native modular assembly e7a5c42c97d90ebdb60fb304802aff9680c4beaecefd51e038e1b726dba7499d",
+  "references": [
+    "054ebe23-dc1",
+    "a0aaca2b-3ad"
+  ],
+  "anchor": [
+    0.5,
+    0.8529411764705882
+  ],
+  "pivot": [
+    0.5,
+    0.8529411764705882
+  ],
+  "frames": [
+    {
+      "duration": 125,
+      "tag": "Idle",
+      "overrides": {}
+    }
+  ],
+  "layers": [
+    {
+      "name": "Native cedar fence post · Cedar post",
+      "id": "108f3c99-edd",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    },
+    {
+      "name": "Native cedar gate with hinge · Braced gate and hinge",
+      "id": "b3bcd0c2-2bd",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    },
+    {
+      "name": "Native cedar fence post · Cedar post 2",
+      "id": "a1766a81-c0c",
+      "visible": true,
+      "locked": false,
+      "opacity": 1,
+      "blend": "normal",
+      "x": 0,
+      "y": 0,
+      "hasMask": false
+    }
+  ],
+  "collision": {
+    "x": 3,
+    "y": 23,
+    "width": 36,
+    "height": 7
+  },
+  "status": "Draft",
+  "approved": false,
+  "previewKey": "5bb993b5cd5a713585566845",
+  "hasSelection": false
+}

@@ -1,0 +1,2593 @@
+{
+  "target": "gazelle",
+  "originalBlankNative": true,
+  "canvas": [
+    48,
+    48
+  ],
+  "directionOrder": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "framesPerDirection": 10,
+  "idleFrames": 2,
+  "walkFrames": 8,
+  "uniqueWalkFrames": 8,
+  "durationMs": {
+    "idle": [
+      550,
+      190
+    ],
+    "walk": 110
+  },
+  "layers": 5,
+  "layerNames": [
+    "Ground contact shadow",
+    "Far pair · hand-authored cels",
+    "Torso & coat · native pixels",
+    "Near pair · hand-authored cels",
+    "Neck, head, horns & tail · native cels"
+  ],
+  "facingHashes": [
+    "63b875ec20b84f87bd9a35acf04a879ff8a40917b9609c0d9ddebddc50a4a0fc",
+    "ebc89755c84615d45343f6bedef214b957a3238226d1c3b5d5f8786b0f1130b6",
+    "2e3451c6c316160a60e67b2dd86c54bf5f34b51d3085d83d08671811aa5a48b1",
+    "571f48faeee10ee304dca1bd916ca9cf16b1bf04544d917857fd0efc2cb40f27"
+  ],
+  "leftRightExactMirror": false,
+  "strokeOperations": 1604,
+  "tools": {
+    "project.create": 1,
+    "style.update": 1,
+    "asset.create": 5,
+    "layer.update": 4,
+    "layer.create": 16,
+    "asset.update": 4,
+    "workflow.batch": 128,
+    "timeline.frame": 76,
+    "timeline.clip": 8,
+    "render.preview": 120,
+    "export.asset": 8,
+    "character.create_direction_set": 1,
+    "character.export_direction_set": 1,
+    "asset.inspect": 9,
+    "project.export_file": 1,
+    "project.import_file": 1,
+    "skeleton.add_bone": 13,
+    "skeleton.add_chain": 4,
+    "skeleton.target": 4
+  },
+  "callCount": 405,
+  "elapsedMs": 1984,
+  "sharedStyleLocked": true,
+  "palette": [
+    "#342a32",
+    "#503c42",
+    "#694936",
+    "#896047",
+    "#b47b52",
+    "#d9a36a",
+    "#eac58a",
+    "#51505b",
+    "#6b6870",
+    "#8a8580",
+    "#ada49a",
+    "#d1c5b0",
+    "#28483d",
+    "#3e6548",
+    "#58804d",
+    "#79a15a",
+    "#a9bc72",
+    "#633e49",
+    "#94534d",
+    "#bd7459",
+    "#de9b70",
+    "#31535a",
+    "#47777c",
+    "#70a2a0",
+    "#a4c7b8",
+    "#b18b52",
+    "#e0b969",
+    "#f1d79a"
+  ],
+  "linkedExport": true,
+  "portableExactAllFrames": true,
+  "renderedPngFiles": 40,
+  "actualRuntimeExecuted": false,
+  "artScope": "Manual layered 4-direction sprite cels. Side views redraw through symmetric authored geometry with world-left highlights, not raster flips. Forward/back views independently drawn. Ground shadow fixed, visible hooves share 1px baseline per projected pair. Contact plan is authored in-place; ground-lock at engine speed was not calibrated.",
+  "rigProbe": {
+    "customBones": 13,
+    "customChains": 4,
+    "allFourTargetsAccepted": true,
+    "artBoundToRig": false,
+    "gap": "Generic static skeleton and chain authoring accepts four leg chains. No automatic quadruped gait preset/retarget path; existing character templates are humanoid. Actual art deliberately uses manually authored frame cels, not fake FK/IK animation."
+  },
+  "referencePrinciples": [
+    "https://nationalzoo.si.edu/animals/news/how-do-you-weigh-gazelle",
+    "https://www.slynyrd.com/blog/2020/1/23/pixelblog-25-motion-cycles",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7805771/"
+  ],
+  "gait": {
+    "down": [
+      {
+        "frame": 0,
+        "phase": null,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              17,
+              36
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              31,
+              36
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              19,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              29,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          }
+        },
+        "contactCount": 4
+      },
+      {
+        "frame": 1,
+        "phase": null,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              17,
+              36
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              31,
+              36
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              19,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              29,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          }
+        },
+        "contactCount": 4
+      },
+      {
+        "frame": 2,
+        "phase": 0,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              18,
+              36
+            ],
+            "phase": 0,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              31,
+              36
+            ],
+            "phase": 4,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              19,
+              38
+            ],
+            "phase": 6,
+            "contact": false
+          },
+          "nearRight": {
+            "foot": [
+              29,
+              40
+            ],
+            "phase": 2,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 3,
+        "phase": 1,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              18,
+              36
+            ],
+            "phase": 1,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              30,
+              36
+            ],
+            "phase": 5,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              20,
+              38
+            ],
+            "phase": 7,
+            "contact": false
+          },
+          "nearRight": {
+            "foot": [
+              29,
+              40
+            ],
+            "phase": 3,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 4,
+        "phase": 2,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              17,
+              36
+            ],
+            "phase": 2,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              31,
+              34
+            ],
+            "phase": 6,
+            "contact": false
+          },
+          "nearLeft": {
+            "foot": [
+              20,
+              40
+            ],
+            "phase": 0,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              29,
+              40
+            ],
+            "phase": 4,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 5,
+        "phase": 3,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              17,
+              36
+            ],
+            "phase": 3,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              32,
+              34
+            ],
+            "phase": 7,
+            "contact": false
+          },
+          "nearLeft": {
+            "foot": [
+              20,
+              40
+            ],
+            "phase": 1,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              28,
+              40
+            ],
+            "phase": 5,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 6,
+        "phase": 4,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              17,
+              36
+            ],
+            "phase": 4,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              32,
+              36
+            ],
+            "phase": 0,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              19,
+              40
+            ],
+            "phase": 2,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              29,
+              38
+            ],
+            "phase": 6,
+            "contact": false
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 7,
+        "phase": 5,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              16,
+              36
+            ],
+            "phase": 5,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              32,
+              36
+            ],
+            "phase": 1,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              19,
+              40
+            ],
+            "phase": 3,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              30,
+              38
+            ],
+            "phase": 7,
+            "contact": false
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 8,
+        "phase": 6,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              17,
+              34
+            ],
+            "phase": 6,
+            "contact": false
+          },
+          "farRight": {
+            "foot": [
+              31,
+              36
+            ],
+            "phase": 2,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              19,
+              40
+            ],
+            "phase": 4,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              30,
+              40
+            ],
+            "phase": 0,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 9,
+        "phase": 7,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              18,
+              34
+            ],
+            "phase": 7,
+            "contact": false
+          },
+          "farRight": {
+            "foot": [
+              31,
+              36
+            ],
+            "phase": 3,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              18,
+              40
+            ],
+            "phase": 5,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              30,
+              40
+            ],
+            "phase": 1,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      }
+    ],
+    "left": [
+      {
+        "frame": 0,
+        "phase": null,
+        "legs": {
+          "farHind": {
+            "foot": [
+              32,
+              37
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              17,
+              37
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              35,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              18,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          }
+        },
+        "contactCount": 4
+      },
+      {
+        "frame": 1,
+        "phase": null,
+        "legs": {
+          "farHind": {
+            "foot": [
+              32,
+              37
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              17,
+              37
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              35,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              18,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          }
+        },
+        "contactCount": 4
+      },
+      {
+        "frame": 2,
+        "phase": 0,
+        "legs": {
+          "farHind": {
+            "foot": [
+              33,
+              37
+            ],
+            "phase": 4,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              16,
+              37
+            ],
+            "phase": 2,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              32,
+              40
+            ],
+            "phase": 0,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              19,
+              38
+            ],
+            "phase": 6,
+            "contact": false
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 3,
+        "phase": 1,
+        "legs": {
+          "farHind": {
+            "foot": [
+              35,
+              37
+            ],
+            "phase": 5,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              17,
+              37
+            ],
+            "phase": 3,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              33,
+              40
+            ],
+            "phase": 1,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              16,
+              38
+            ],
+            "phase": 7,
+            "contact": false
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 4,
+        "phase": 2,
+        "legs": {
+          "farHind": {
+            "foot": [
+              33,
+              35
+            ],
+            "phase": 6,
+            "contact": false
+          },
+          "farFore": {
+            "foot": [
+              18,
+              37
+            ],
+            "phase": 4,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              34,
+              40
+            ],
+            "phase": 2,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              15,
+              40
+            ],
+            "phase": 0,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 5,
+        "phase": 3,
+        "legs": {
+          "farHind": {
+            "foot": [
+              30,
+              35
+            ],
+            "phase": 7,
+            "contact": false
+          },
+          "farFore": {
+            "foot": [
+              20,
+              37
+            ],
+            "phase": 5,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              35,
+              40
+            ],
+            "phase": 3,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              16,
+              40
+            ],
+            "phase": 1,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 6,
+        "phase": 4,
+        "legs": {
+          "farHind": {
+            "foot": [
+              29,
+              37
+            ],
+            "phase": 0,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              18,
+              35
+            ],
+            "phase": 6,
+            "contact": false
+          },
+          "nearHind": {
+            "foot": [
+              36,
+              40
+            ],
+            "phase": 4,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              17,
+              40
+            ],
+            "phase": 2,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 7,
+        "phase": 5,
+        "legs": {
+          "farHind": {
+            "foot": [
+              30,
+              37
+            ],
+            "phase": 1,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              15,
+              35
+            ],
+            "phase": 7,
+            "contact": false
+          },
+          "nearHind": {
+            "foot": [
+              38,
+              40
+            ],
+            "phase": 5,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              18,
+              40
+            ],
+            "phase": 3,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 8,
+        "phase": 6,
+        "legs": {
+          "farHind": {
+            "foot": [
+              31,
+              37
+            ],
+            "phase": 2,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              14,
+              37
+            ],
+            "phase": 0,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              36,
+              38
+            ],
+            "phase": 6,
+            "contact": false
+          },
+          "nearFore": {
+            "foot": [
+              19,
+              40
+            ],
+            "phase": 4,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 9,
+        "phase": 7,
+        "legs": {
+          "farHind": {
+            "foot": [
+              32,
+              37
+            ],
+            "phase": 3,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              15,
+              37
+            ],
+            "phase": 1,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              33,
+              38
+            ],
+            "phase": 7,
+            "contact": false
+          },
+          "nearFore": {
+            "foot": [
+              21,
+              40
+            ],
+            "phase": 5,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      }
+    ],
+    "right": [
+      {
+        "frame": 0,
+        "phase": null,
+        "legs": {
+          "farHind": {
+            "foot": [
+              15,
+              37
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              30,
+              37
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              12,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              29,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          }
+        },
+        "contactCount": 4
+      },
+      {
+        "frame": 1,
+        "phase": null,
+        "legs": {
+          "farHind": {
+            "foot": [
+              15,
+              37
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              30,
+              37
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              12,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              29,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          }
+        },
+        "contactCount": 4
+      },
+      {
+        "frame": 2,
+        "phase": 0,
+        "legs": {
+          "farHind": {
+            "foot": [
+              14,
+              37
+            ],
+            "phase": 4,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              31,
+              37
+            ],
+            "phase": 2,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              15,
+              40
+            ],
+            "phase": 0,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              28,
+              38
+            ],
+            "phase": 6,
+            "contact": false
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 3,
+        "phase": 1,
+        "legs": {
+          "farHind": {
+            "foot": [
+              12,
+              37
+            ],
+            "phase": 5,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              30,
+              37
+            ],
+            "phase": 3,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              14,
+              40
+            ],
+            "phase": 1,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              31,
+              38
+            ],
+            "phase": 7,
+            "contact": false
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 4,
+        "phase": 2,
+        "legs": {
+          "farHind": {
+            "foot": [
+              14,
+              35
+            ],
+            "phase": 6,
+            "contact": false
+          },
+          "farFore": {
+            "foot": [
+              29,
+              37
+            ],
+            "phase": 4,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              13,
+              40
+            ],
+            "phase": 2,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              32,
+              40
+            ],
+            "phase": 0,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 5,
+        "phase": 3,
+        "legs": {
+          "farHind": {
+            "foot": [
+              17,
+              35
+            ],
+            "phase": 7,
+            "contact": false
+          },
+          "farFore": {
+            "foot": [
+              27,
+              37
+            ],
+            "phase": 5,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              12,
+              40
+            ],
+            "phase": 3,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              31,
+              40
+            ],
+            "phase": 1,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 6,
+        "phase": 4,
+        "legs": {
+          "farHind": {
+            "foot": [
+              18,
+              37
+            ],
+            "phase": 0,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              29,
+              35
+            ],
+            "phase": 6,
+            "contact": false
+          },
+          "nearHind": {
+            "foot": [
+              11,
+              40
+            ],
+            "phase": 4,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              30,
+              40
+            ],
+            "phase": 2,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 7,
+        "phase": 5,
+        "legs": {
+          "farHind": {
+            "foot": [
+              17,
+              37
+            ],
+            "phase": 1,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              32,
+              35
+            ],
+            "phase": 7,
+            "contact": false
+          },
+          "nearHind": {
+            "foot": [
+              9,
+              40
+            ],
+            "phase": 5,
+            "contact": true
+          },
+          "nearFore": {
+            "foot": [
+              29,
+              40
+            ],
+            "phase": 3,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 8,
+        "phase": 6,
+        "legs": {
+          "farHind": {
+            "foot": [
+              16,
+              37
+            ],
+            "phase": 2,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              33,
+              37
+            ],
+            "phase": 0,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              11,
+              38
+            ],
+            "phase": 6,
+            "contact": false
+          },
+          "nearFore": {
+            "foot": [
+              28,
+              40
+            ],
+            "phase": 4,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 9,
+        "phase": 7,
+        "legs": {
+          "farHind": {
+            "foot": [
+              15,
+              37
+            ],
+            "phase": 3,
+            "contact": true
+          },
+          "farFore": {
+            "foot": [
+              32,
+              37
+            ],
+            "phase": 1,
+            "contact": true
+          },
+          "nearHind": {
+            "foot": [
+              14,
+              38
+            ],
+            "phase": 7,
+            "contact": false
+          },
+          "nearFore": {
+            "foot": [
+              26,
+              40
+            ],
+            "phase": 5,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      }
+    ],
+    "up": [
+      {
+        "frame": 0,
+        "phase": null,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              17,
+              36
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              31,
+              36
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              19,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              29,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          }
+        },
+        "contactCount": 4
+      },
+      {
+        "frame": 1,
+        "phase": null,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              17,
+              36
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              31,
+              36
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              19,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              29,
+              40
+            ],
+            "phase": null,
+            "contact": true
+          }
+        },
+        "contactCount": 4
+      },
+      {
+        "frame": 2,
+        "phase": 0,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              17,
+              34
+            ],
+            "phase": 6,
+            "contact": false
+          },
+          "farRight": {
+            "foot": [
+              31,
+              36
+            ],
+            "phase": 2,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              20,
+              40
+            ],
+            "phase": 0,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              29,
+              40
+            ],
+            "phase": 4,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 3,
+        "phase": 1,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              18,
+              34
+            ],
+            "phase": 7,
+            "contact": false
+          },
+          "farRight": {
+            "foot": [
+              31,
+              36
+            ],
+            "phase": 3,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              20,
+              40
+            ],
+            "phase": 1,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              28,
+              40
+            ],
+            "phase": 5,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 4,
+        "phase": 2,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              18,
+              36
+            ],
+            "phase": 0,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              31,
+              36
+            ],
+            "phase": 4,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              19,
+              40
+            ],
+            "phase": 2,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              29,
+              38
+            ],
+            "phase": 6,
+            "contact": false
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 5,
+        "phase": 3,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              18,
+              36
+            ],
+            "phase": 1,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              30,
+              36
+            ],
+            "phase": 5,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              19,
+              40
+            ],
+            "phase": 3,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              30,
+              38
+            ],
+            "phase": 7,
+            "contact": false
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 6,
+        "phase": 4,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              17,
+              36
+            ],
+            "phase": 2,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              31,
+              34
+            ],
+            "phase": 6,
+            "contact": false
+          },
+          "nearLeft": {
+            "foot": [
+              19,
+              40
+            ],
+            "phase": 4,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              30,
+              40
+            ],
+            "phase": 0,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 7,
+        "phase": 5,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              17,
+              36
+            ],
+            "phase": 3,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              32,
+              34
+            ],
+            "phase": 7,
+            "contact": false
+          },
+          "nearLeft": {
+            "foot": [
+              18,
+              40
+            ],
+            "phase": 5,
+            "contact": true
+          },
+          "nearRight": {
+            "foot": [
+              30,
+              40
+            ],
+            "phase": 1,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 8,
+        "phase": 6,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              17,
+              36
+            ],
+            "phase": 4,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              32,
+              36
+            ],
+            "phase": 0,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              19,
+              38
+            ],
+            "phase": 6,
+            "contact": false
+          },
+          "nearRight": {
+            "foot": [
+              29,
+              40
+            ],
+            "phase": 2,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      },
+      {
+        "frame": 9,
+        "phase": 7,
+        "legs": {
+          "farLeft": {
+            "foot": [
+              16,
+              36
+            ],
+            "phase": 5,
+            "contact": true
+          },
+          "farRight": {
+            "foot": [
+              32,
+              36
+            ],
+            "phase": 1,
+            "contact": true
+          },
+          "nearLeft": {
+            "foot": [
+              20,
+              38
+            ],
+            "phase": 7,
+            "contact": false
+          },
+          "nearRight": {
+            "foot": [
+              29,
+              40
+            ],
+            "phase": 3,
+            "contact": true
+          }
+        },
+        "contactCount": 3
+      }
+    ]
+  },
+  "frameStats": {
+    "down": [
+      {
+        "opaque": 593,
+        "bounds": [
+          13,
+          3,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a",
+          "f1d79a"
+        ],
+        "rgba": "63b875ec20b84f87bd9a35acf04a879ff8a40917b9609c0d9ddebddc50a4a0fc"
+      },
+      {
+        "opaque": 593,
+        "bounds": [
+          13,
+          3,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a",
+          "f1d79a"
+        ],
+        "rgba": "e066d6226eee1d4546dabeceb78600370bc9160431fb34956dd2534f0a29b89a"
+      },
+      {
+        "opaque": 589,
+        "bounds": [
+          13,
+          3,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a",
+          "f1d79a"
+        ],
+        "rgba": "eca864158f137d70e8a6516584c1c3c1797503069b1639d7ac06681ab2ee00be"
+      },
+      {
+        "opaque": 587,
+        "bounds": [
+          13,
+          3,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a",
+          "f1d79a"
+        ],
+        "rgba": "15b01c6d95b98676a9668cdb34255a124d6491e6e98e20943ecb284fa74ab83d"
+      },
+      {
+        "opaque": 580,
+        "bounds": [
+          13,
+          4,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a",
+          "f1d79a"
+        ],
+        "rgba": "4bf7c5f25aa1d9d0ec9d00100dcce444203104498fadb667b11d473f9b21d28a"
+      },
+      {
+        "opaque": 584,
+        "bounds": [
+          13,
+          4,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a",
+          "f1d79a"
+        ],
+        "rgba": "7b7523abaf7fb004d3997076f860a8119f6fe163ca7bdb34b76c42444b9f004f"
+      },
+      {
+        "opaque": 597,
+        "bounds": [
+          13,
+          3,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a",
+          "f1d79a"
+        ],
+        "rgba": "c3a20e0fdbf3abfc47fd0f94b7b5ac70a29b14b869e8b35a19da67425dc4c6bb"
+      },
+      {
+        "opaque": 599,
+        "bounds": [
+          13,
+          3,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a",
+          "f1d79a"
+        ],
+        "rgba": "364fbfb678b64391a6f46b55714cef7f8a64149193e3ecb21551094a335dacd9"
+      },
+      {
+        "opaque": 602,
+        "bounds": [
+          13,
+          2,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a",
+          "f1d79a"
+        ],
+        "rgba": "aac7c449b9a26827b2b39514e155a3268713a704567564213ca71df0432b01a5"
+      },
+      {
+        "opaque": 598,
+        "bounds": [
+          13,
+          2,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a",
+          "f1d79a"
+        ],
+        "rgba": "75d1978101a965c649bfeb75531a39b4c15deb54a45db6228f1b82e4a2205c18"
+      }
+    ],
+    "left": [
+      {
+        "opaque": 742,
+        "bounds": [
+          5,
+          3,
+          43,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "ebc89755c84615d45343f6bedef214b957a3238226d1c3b5d5f8786b0f1130b6"
+      },
+      {
+        "opaque": 742,
+        "bounds": [
+          5,
+          3,
+          43,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "ea99df4e417e65d1d53abc3a8d3ceb98c5e9322d1c1ec8aeae5ec6fa58f3c289"
+      },
+      {
+        "opaque": 733,
+        "bounds": [
+          5,
+          3,
+          43,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "8a879161d9e1e46c32d215db793ee188bd4dcf2d0a803eab4a4d5ac88f60077a"
+      },
+      {
+        "opaque": 728,
+        "bounds": [
+          5,
+          3,
+          43,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "5326465f0236ca66b30e7c9eaf94b5d01da5b6d65df82a3787250e2543acaa24"
+      },
+      {
+        "opaque": 726,
+        "bounds": [
+          5,
+          4,
+          43,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "ae4b0937ed2212282bb17870eae0a5aa54432b07c63df69c4727c59bca0b9082"
+      },
+      {
+        "opaque": 743,
+        "bounds": [
+          5,
+          4,
+          43,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "3a8d6c59832d9d479ccbb782b462737f8e0afcfdf6fd6b6a9a4fc54203ab1d06"
+      },
+      {
+        "opaque": 747,
+        "bounds": [
+          5,
+          3,
+          43,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "281a2203d494e36d953aeb50fca91f009197842f7dfd941d4a89ffec88023ec3"
+      },
+      {
+        "opaque": 766,
+        "bounds": [
+          5,
+          3,
+          43,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "9791d71f4ee5b254257fc81e32f455e9a198e95b32bec9e23da27585103a5209"
+      },
+      {
+        "opaque": 763,
+        "bounds": [
+          5,
+          2,
+          43,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "8729c889e0d4970125cd67cd1b89357e7c51a2d4ec48551c29cc607aeab87b9b"
+      },
+      {
+        "opaque": 755,
+        "bounds": [
+          5,
+          2,
+          43,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "a978797a9ec6bcece338920ddec75d1bc49b7176d5c0c84cd79b458776f26d74"
+      }
+    ],
+    "right": [
+      {
+        "opaque": 731,
+        "bounds": [
+          4,
+          3,
+          42,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "2e3451c6c316160a60e67b2dd86c54bf5f34b51d3085d83d08671811aa5a48b1"
+      },
+      {
+        "opaque": 731,
+        "bounds": [
+          4,
+          3,
+          42,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "7b4b9ddfc13d16f6cc890b70a2e99f2842e07da8546407ebc34b25b1073f78fd"
+      },
+      {
+        "opaque": 730,
+        "bounds": [
+          4,
+          3,
+          42,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "5fcf00f350ac1c46123ec95b5c49ce2cd9e2a15726ed082caf69cbdfa23f32c8"
+      },
+      {
+        "opaque": 722,
+        "bounds": [
+          4,
+          3,
+          42,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "f42ec0583808d1552bd5d37ce87f26da57a46c424be232ed3d32e6bfcf81bc40"
+      },
+      {
+        "opaque": 718,
+        "bounds": [
+          4,
+          4,
+          42,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "4563adf62157b1bf20ca528adbee7de75b2b38026c37d0ca6061b92d74a6caed"
+      },
+      {
+        "opaque": 733,
+        "bounds": [
+          4,
+          4,
+          42,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "b9851845c08d9187513c82e575479cc6cfd024546763f05ce362957b073507a1"
+      },
+      {
+        "opaque": 733,
+        "bounds": [
+          4,
+          3,
+          42,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "46556d197d069ad177ad473a7ef1484e4d5a6d57053373c15af7258225a159a3"
+      },
+      {
+        "opaque": 747,
+        "bounds": [
+          4,
+          3,
+          42,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "b90fac8b16127d78029683c35b30601ba2b28222721051db606c09039858a78c"
+      },
+      {
+        "opaque": 756,
+        "bounds": [
+          4,
+          2,
+          42,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "b8440980ebd3b0c119cfb1a55fc2d9198b830b5d2d33c8cf3e725ebd26d1eb5c"
+      },
+      {
+        "opaque": 753,
+        "bounds": [
+          4,
+          2,
+          42,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "8a8580",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "e05d1c2e78659a2f8b1bad16cafbfb708ce364650d56318c19aaf5850b306983"
+      }
+    ],
+    "up": [
+      {
+        "opaque": 609,
+        "bounds": [
+          13,
+          3,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "571f48faeee10ee304dca1bd916ca9cf16b1bf04544d917857fd0efc2cb40f27"
+      },
+      {
+        "opaque": 609,
+        "bounds": [
+          13,
+          3,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "571f48faeee10ee304dca1bd916ca9cf16b1bf04544d917857fd0efc2cb40f27"
+      },
+      {
+        "opaque": 607,
+        "bounds": [
+          13,
+          3,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "dac722ec81a321160249a23d08f73e3c3fce3877db0b31aef1cefc3f76da4f97"
+      },
+      {
+        "opaque": 603,
+        "bounds": [
+          13,
+          3,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "97a40cc088d56636c60cd7197c2d60e09e68a9d1e26a3c9928a581a12fbd2fb8"
+      },
+      {
+        "opaque": 591,
+        "bounds": [
+          13,
+          4,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "e89bd0f04478e9733633b59259cc5fd25eff4057fab6b3472daf7814f66232c7"
+      },
+      {
+        "opaque": 588,
+        "bounds": [
+          13,
+          4,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "60006885ac1953350e4ac0102ee0bd21fc6f7341cf9857368f672e416fd2367e"
+      },
+      {
+        "opaque": 609,
+        "bounds": [
+          13,
+          3,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "d38ca6e4c5cf8ee68043150dfff073b42886ae57fd5ed6601484f42335947483"
+      },
+      {
+        "opaque": 613,
+        "bounds": [
+          13,
+          3,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "e52cb0f64d0e22d571bb2a0cce24277ce8592ff94413b81ad868047b8bc652e8"
+      },
+      {
+        "opaque": 625,
+        "bounds": [
+          13,
+          2,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "face1f5220e7a4b56c705a1815bf0664e0a2b3567e2cee8f9c911af2cea95111"
+      },
+      {
+        "opaque": 629,
+        "bounds": [
+          13,
+          2,
+          34,
+          42
+        ],
+        "colors": [
+          "28483d",
+          "342a32",
+          "3e6548",
+          "503c42",
+          "694936",
+          "6b6870",
+          "896047",
+          "b47b52",
+          "d9a36a",
+          "eac58a"
+        ],
+        "rgba": "982520322d7f341368a325f22cf4eaf534e2b096432aa71cfcfeeee02736d5ce"
+      }
+    ]
+  },
+  "artScore": null,
+  "reward": null
+}

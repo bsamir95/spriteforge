@@ -1,0 +1,2812 @@
+{
+  "file": "sample/blank-asset-benchmark/botany/botany.spriteforge",
+  "sourceSha256": "4ae52a3718274baed46f298d763fac2a35424671a08bb2f70c406c17ddabb9a3",
+  "sourceUnchanged": true,
+  "projectRevision": 1,
+  "python": {
+    "available": true,
+    "protocol": 1,
+    "backend": "opencv",
+    "python": "3.12.16",
+    "opencv": "5.1.0",
+    "numpy": "2.5.5",
+    "limits": {
+      "maxSide": 512,
+      "maxFrames": 8,
+      "maxPixels": 1048576,
+      "timeoutMs": 5000
+    }
+  },
+  "assetCount": 7,
+  "assets": [
+    {
+      "assetId": "cd98d974-f83",
+      "name": "River weeping willow",
+      "category": "Nature props",
+      "width": 80,
+      "height": 96,
+      "frames": 1,
+      "pythonCoverage": 1,
+      "pythonSkipped": null,
+      "allNativeHashes": [
+        "0324b93d2cba44668ef1ae7cfde634e0a44a2278892d6dcec3b1e570166e1b04"
+      ],
+      "python": [
+        {
+          "indices": [
+            0
+          ],
+          "analysis": {
+            "protocol": 1,
+            "backend": "opencv",
+            "width": 80,
+            "height": 96,
+            "threshold": 128,
+            "frames": [
+              {
+                "index": 0,
+                "rgbaSha256": "0324b93d2cba44668ef1ae7cfde634e0a44a2278892d6dcec3b1e570166e1b04",
+                "visible": 3625,
+                "opaque": 3625,
+                "partialAlpha": 0,
+                "transparent": 4055,
+                "silhouettePixels": 3625,
+                "bounds": [
+                  8,
+                  6,
+                  66,
+                  83
+                ],
+                "centroid": [
+                  39.9263,
+                  43.5959
+                ],
+                "baselineY": 88,
+                "components8": 1,
+                "holes4": 2,
+                "perimeterEdges": 544,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      8,
+                      6,
+                      66,
+                      83
+                    ],
+                    "area": 3625,
+                    "centroid": [
+                      39.9263,
+                      43.5959
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.823441,
+                "paletteColors": 11,
+                "dominantColors": [
+                  {
+                    "color": "#3e6548",
+                    "pixels": 1031
+                  },
+                  {
+                    "color": "#28483d",
+                    "pixels": 863
+                  },
+                  {
+                    "color": "#58804d",
+                    "pixels": 804
+                  },
+                  {
+                    "color": "#79a15a",
+                    "pixels": 337
+                  },
+                  {
+                    "color": "#342a32",
+                    "pixels": 233
+                  },
+                  {
+                    "color": "#694936",
+                    "pixels": 217
+                  },
+                  {
+                    "color": "#896047",
+                    "pixels": 75
+                  },
+                  {
+                    "color": "#b47b52",
+                    "pixels": 36
+                  },
+                  {
+                    "color": "#a9bc72",
+                    "pixels": 16
+                  },
+                  {
+                    "color": "#d9a36a",
+                    "pixels": 12
+                  },
+                  {
+                    "color": "#503c42",
+                    "pixels": 1
+                  }
+                ]
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ],
+      "style": [
+        {
+          "schemaVersion": 1,
+          "status": "human-visual-review-required",
+          "detail": "rows",
+          "reviewedVersion": 1,
+          "profile": {
+            "id": "main",
+            "version": 2,
+            "sha256": "971a4fb846534bc4b987bed6c435870ca94f4393f02ab8486571dba31ac7c0d9",
+            "locked": true,
+            "paletteColors": 28,
+            "tileSize": 32,
+            "pixelScale": 1,
+            "worldScale": 32,
+            "perspective": "Three-quarter",
+            "lighting": "Upper left"
+          },
+          "policy": {
+            "requireLockedPalette": true,
+            "unlockedPalette": "advisory-only",
+            "physicalBounds": "explicit role-specific fully opaque visible bounds, not world dimensions",
+            "grid": "candidate is not proof of resolution intent",
+            "context": "declared only",
+            "hiddenLayers": "not-audited",
+            "contract": "raster/metadata only; no PNG or ZIP encoded; export compatibility not verified",
+            "artisticScore": null,
+            "reward": null
+          },
+          "summary": {
+            "assetCount": 1,
+            "frameCount": 1,
+            "nativePixels": 7680,
+            "technicalStatus": {
+              "match": 0,
+              "mismatch": 0,
+              "review-required": 1
+            },
+            "checks": {
+              "palette": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "alpha": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "grid": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "physicalBounds": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "pixelScale": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "tileSize": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "worldScale": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "perspective": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "lighting": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "assetContract": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              }
+            },
+            "paletteOutsideFrames": 0,
+            "paletteOutsidePixels": 0,
+            "partialAlphaFrames": 0,
+            "partialAlphaPixels": 0
+          },
+          "coverage": [
+            {
+              "assetId": "cd98d974-f83",
+              "frames": [
+                0
+              ],
+              "totalFrames": 1,
+              "coverage": "all"
+            }
+          ],
+          "examples": [
+            {
+              "assetId": "cd98d974-f83",
+              "frame": 0,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "0324b93d2cba44668ef1ae7cfde634e0a44a2278892d6dcec3b1e570166e1b04",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            }
+          ],
+          "flaggedExampleCount": 1,
+          "flaggedFrameCount": 1,
+          "entries": [
+            {
+              "assetId": "cd98d974-f83",
+              "name": "River weeping willow",
+              "role": "Nature props",
+              "frame": 0,
+              "frameCount": 1,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "0324b93d2cba44668ef1ae7cfde634e0a44a2278892d6dcec3b1e570166e1b04",
+              "native": {
+                "width": 80,
+                "height": 96,
+                "bounds": {
+                  "x": 8,
+                  "y": 6,
+                  "w": 66,
+                  "h": 83
+                },
+                "visiblePixels": 3625,
+                "partialAlphaPixels": 0,
+                "visibleColors": 11,
+                "transparentPixels": 4055,
+                "opaqueBounds": {
+                  "x": 8,
+                  "y": 6,
+                  "w": 66,
+                  "h": 83
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 3625,
+                "outsidePixels": 0,
+                "insideColors": 11,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 2.0625,
+                  "height": 2.5938
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "0324b93d2cba44668ef1ae7cfde634e0a44a2278892d6dcec3b1e570166e1b04"
+                },
+                "bounds": {
+                  "x": 8,
+                  "y": 6,
+                  "w": 66,
+                  "h": 83
+                },
+                "pivot": [
+                  41,
+                  85
+                ],
+                "collision": {
+                  "x": 34,
+                  "y": 78,
+                  "width": 14,
+                  "height": 8
+                },
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "assetId": "86b50957-e35",
+      "name": "Silver birch",
+      "category": "Nature props",
+      "width": 48,
+      "height": 96,
+      "frames": 1,
+      "pythonCoverage": 1,
+      "pythonSkipped": null,
+      "allNativeHashes": [
+        "0f93e684343e458166ab6041fa92dc8aefd518cb1fb56a9c634c66f04fae52b7"
+      ],
+      "python": [
+        {
+          "indices": [
+            0
+          ],
+          "analysis": {
+            "protocol": 1,
+            "backend": "opencv",
+            "width": 48,
+            "height": 96,
+            "threshold": 128,
+            "frames": [
+              {
+                "index": 0,
+                "rgbaSha256": "0f93e684343e458166ab6041fa92dc8aefd518cb1fb56a9c634c66f04fae52b7",
+                "visible": 1801,
+                "opaque": 1801,
+                "partialAlpha": 0,
+                "transparent": 2807,
+                "silhouettePixels": 1801,
+                "bounds": [
+                  3,
+                  3,
+                  41,
+                  85
+                ],
+                "centroid": [
+                  23.6047,
+                  38.3654
+                ],
+                "baselineY": 87,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 342,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      3,
+                      3,
+                      41,
+                      85
+                    ],
+                    "area": 1801,
+                    "centroid": [
+                      23.6047,
+                      38.3654
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.832146,
+                "paletteColors": 11,
+                "dominantColors": [
+                  {
+                    "color": "#28483d",
+                    "pixels": 788
+                  },
+                  {
+                    "color": "#58804d",
+                    "pixels": 426
+                  },
+                  {
+                    "color": "#79a15a",
+                    "pixels": 165
+                  },
+                  {
+                    "color": "#51505b",
+                    "pixels": 129
+                  },
+                  {
+                    "color": "#d1c5b0",
+                    "pixels": 112
+                  },
+                  {
+                    "color": "#ada49a",
+                    "pixels": 84
+                  },
+                  {
+                    "color": "#3e6548",
+                    "pixels": 56
+                  },
+                  {
+                    "color": "#a9bc72",
+                    "pixels": 26
+                  },
+                  {
+                    "color": "#503c42",
+                    "pixels": 8
+                  },
+                  {
+                    "color": "#8a8580",
+                    "pixels": 4
+                  },
+                  {
+                    "color": "#6b6870",
+                    "pixels": 3
+                  }
+                ]
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ],
+      "style": [
+        {
+          "schemaVersion": 1,
+          "status": "human-visual-review-required",
+          "detail": "rows",
+          "reviewedVersion": 1,
+          "profile": {
+            "id": "main",
+            "version": 2,
+            "sha256": "971a4fb846534bc4b987bed6c435870ca94f4393f02ab8486571dba31ac7c0d9",
+            "locked": true,
+            "paletteColors": 28,
+            "tileSize": 32,
+            "pixelScale": 1,
+            "worldScale": 32,
+            "perspective": "Three-quarter",
+            "lighting": "Upper left"
+          },
+          "policy": {
+            "requireLockedPalette": true,
+            "unlockedPalette": "advisory-only",
+            "physicalBounds": "explicit role-specific fully opaque visible bounds, not world dimensions",
+            "grid": "candidate is not proof of resolution intent",
+            "context": "declared only",
+            "hiddenLayers": "not-audited",
+            "contract": "raster/metadata only; no PNG or ZIP encoded; export compatibility not verified",
+            "artisticScore": null,
+            "reward": null
+          },
+          "summary": {
+            "assetCount": 1,
+            "frameCount": 1,
+            "nativePixels": 4608,
+            "technicalStatus": {
+              "match": 0,
+              "mismatch": 0,
+              "review-required": 1
+            },
+            "checks": {
+              "palette": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "alpha": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "grid": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "physicalBounds": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "pixelScale": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "tileSize": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "worldScale": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "perspective": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "lighting": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "assetContract": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              }
+            },
+            "paletteOutsideFrames": 0,
+            "paletteOutsidePixels": 0,
+            "partialAlphaFrames": 0,
+            "partialAlphaPixels": 0
+          },
+          "coverage": [
+            {
+              "assetId": "86b50957-e35",
+              "frames": [
+                0
+              ],
+              "totalFrames": 1,
+              "coverage": "all"
+            }
+          ],
+          "examples": [
+            {
+              "assetId": "86b50957-e35",
+              "frame": 0,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "0f93e684343e458166ab6041fa92dc8aefd518cb1fb56a9c634c66f04fae52b7",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            }
+          ],
+          "flaggedExampleCount": 1,
+          "flaggedFrameCount": 1,
+          "entries": [
+            {
+              "assetId": "86b50957-e35",
+              "name": "Silver birch",
+              "role": "Nature props",
+              "frame": 0,
+              "frameCount": 1,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "0f93e684343e458166ab6041fa92dc8aefd518cb1fb56a9c634c66f04fae52b7",
+              "native": {
+                "width": 48,
+                "height": 96,
+                "bounds": {
+                  "x": 3,
+                  "y": 3,
+                  "w": 41,
+                  "h": 85
+                },
+                "visiblePixels": 1801,
+                "partialAlphaPixels": 0,
+                "visibleColors": 11,
+                "transparentPixels": 2807,
+                "opaqueBounds": {
+                  "x": 3,
+                  "y": 3,
+                  "w": 41,
+                  "h": 85
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 1801,
+                "outsidePixels": 0,
+                "insideColors": 11,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 1.2813,
+                  "height": 2.6563
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "0f93e684343e458166ab6041fa92dc8aefd518cb1fb56a9c634c66f04fae52b7"
+                },
+                "bounds": {
+                  "x": 3,
+                  "y": 3,
+                  "w": 41,
+                  "h": 85
+                },
+                "pivot": [
+                  24,
+                  85
+                ],
+                "collision": {
+                  "x": 20,
+                  "y": 79,
+                  "width": 8,
+                  "height": 7
+                },
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "assetId": "7c177d71-196",
+      "name": "Wind-split dead tree",
+      "category": "Nature props",
+      "width": 64,
+      "height": 80,
+      "frames": 1,
+      "pythonCoverage": 1,
+      "pythonSkipped": null,
+      "allNativeHashes": [
+        "53b7bb491dd6dee82d8b5f4678c07e729b14776323bef6e04beb070f744220c5"
+      ],
+      "python": [
+        {
+          "indices": [
+            0
+          ],
+          "analysis": {
+            "protocol": 1,
+            "backend": "opencv",
+            "width": 64,
+            "height": 80,
+            "threshold": 128,
+            "frames": [
+              {
+                "index": 0,
+                "rgbaSha256": "53b7bb491dd6dee82d8b5f4678c07e729b14776323bef6e04beb070f744220c5",
+                "visible": 1100,
+                "opaque": 1100,
+                "partialAlpha": 0,
+                "transparent": 4020,
+                "silhouettePixels": 1100,
+                "bounds": [
+                  7,
+                  8,
+                  51,
+                  66
+                ],
+                "centroid": [
+                  29.4636,
+                  41.3564
+                ],
+                "baselineY": 73,
+                "components8": 1,
+                "holes4": 1,
+                "perimeterEdges": 554,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      7,
+                      8,
+                      51,
+                      66
+                    ],
+                    "area": 1100,
+                    "centroid": [
+                      29.4636,
+                      41.3564
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.282051,
+                "paletteColors": 7,
+                "dominantColors": [
+                  {
+                    "color": "#342a32",
+                    "pixels": 454
+                  },
+                  {
+                    "color": "#694936",
+                    "pixels": 374
+                  },
+                  {
+                    "color": "#b47b52",
+                    "pixels": 98
+                  },
+                  {
+                    "color": "#896047",
+                    "pixels": 97
+                  },
+                  {
+                    "color": "#28483d",
+                    "pixels": 65
+                  },
+                  {
+                    "color": "#503c42",
+                    "pixels": 8
+                  },
+                  {
+                    "color": "#d9a36a",
+                    "pixels": 4
+                  }
+                ]
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ],
+      "style": [
+        {
+          "schemaVersion": 1,
+          "status": "human-visual-review-required",
+          "detail": "rows",
+          "reviewedVersion": 1,
+          "profile": {
+            "id": "main",
+            "version": 2,
+            "sha256": "971a4fb846534bc4b987bed6c435870ca94f4393f02ab8486571dba31ac7c0d9",
+            "locked": true,
+            "paletteColors": 28,
+            "tileSize": 32,
+            "pixelScale": 1,
+            "worldScale": 32,
+            "perspective": "Three-quarter",
+            "lighting": "Upper left"
+          },
+          "policy": {
+            "requireLockedPalette": true,
+            "unlockedPalette": "advisory-only",
+            "physicalBounds": "explicit role-specific fully opaque visible bounds, not world dimensions",
+            "grid": "candidate is not proof of resolution intent",
+            "context": "declared only",
+            "hiddenLayers": "not-audited",
+            "contract": "raster/metadata only; no PNG or ZIP encoded; export compatibility not verified",
+            "artisticScore": null,
+            "reward": null
+          },
+          "summary": {
+            "assetCount": 1,
+            "frameCount": 1,
+            "nativePixels": 5120,
+            "technicalStatus": {
+              "match": 0,
+              "mismatch": 0,
+              "review-required": 1
+            },
+            "checks": {
+              "palette": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "alpha": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "grid": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "physicalBounds": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "pixelScale": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "tileSize": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "worldScale": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "perspective": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "lighting": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "assetContract": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              }
+            },
+            "paletteOutsideFrames": 0,
+            "paletteOutsidePixels": 0,
+            "partialAlphaFrames": 0,
+            "partialAlphaPixels": 0
+          },
+          "coverage": [
+            {
+              "assetId": "7c177d71-196",
+              "frames": [
+                0
+              ],
+              "totalFrames": 1,
+              "coverage": "all"
+            }
+          ],
+          "examples": [
+            {
+              "assetId": "7c177d71-196",
+              "frame": 0,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "53b7bb491dd6dee82d8b5f4678c07e729b14776323bef6e04beb070f744220c5",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            }
+          ],
+          "flaggedExampleCount": 1,
+          "flaggedFrameCount": 1,
+          "entries": [
+            {
+              "assetId": "7c177d71-196",
+              "name": "Wind-split dead tree",
+              "role": "Nature props",
+              "frame": 0,
+              "frameCount": 1,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "53b7bb491dd6dee82d8b5f4678c07e729b14776323bef6e04beb070f744220c5",
+              "native": {
+                "width": 64,
+                "height": 80,
+                "bounds": {
+                  "x": 7,
+                  "y": 8,
+                  "w": 51,
+                  "h": 66
+                },
+                "visiblePixels": 1100,
+                "partialAlphaPixels": 0,
+                "visibleColors": 7,
+                "transparentPixels": 4020,
+                "opaqueBounds": {
+                  "x": 7,
+                  "y": 8,
+                  "w": 51,
+                  "h": 66
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 1100,
+                "outsidePixels": 0,
+                "insideColors": 7,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 1.5938,
+                  "height": 2.0625
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "53b7bb491dd6dee82d8b5f4678c07e729b14776323bef6e04beb070f744220c5"
+                },
+                "bounds": {
+                  "x": 7,
+                  "y": 8,
+                  "w": 51,
+                  "h": 66
+                },
+                "pivot": [
+                  22,
+                  70
+                ],
+                "collision": {
+                  "x": 16,
+                  "y": 63,
+                  "width": 12,
+                  "height": 8
+                },
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "assetId": "2fe2fd9d-c19",
+      "name": "Hollow orchard tree · spring blossom",
+      "category": "Nature props",
+      "width": 72,
+      "height": 88,
+      "frames": 1,
+      "pythonCoverage": 1,
+      "pythonSkipped": null,
+      "allNativeHashes": [
+        "879e77c42eb57f020941077fca75dec782ee5132a04f32b19f3712f6c454fc60"
+      ],
+      "python": [
+        {
+          "indices": [
+            0
+          ],
+          "analysis": {
+            "protocol": 1,
+            "backend": "opencv",
+            "width": 72,
+            "height": 88,
+            "threshold": 128,
+            "frames": [
+              {
+                "index": 0,
+                "rgbaSha256": "879e77c42eb57f020941077fca75dec782ee5132a04f32b19f3712f6c454fc60",
+                "visible": 1780,
+                "opaque": 1780,
+                "partialAlpha": 0,
+                "transparent": 4556,
+                "silhouettePixels": 1780,
+                "bounds": [
+                  5,
+                  7,
+                  63,
+                  75
+                ],
+                "centroid": [
+                  35.6607,
+                  36.7461
+                ],
+                "baselineY": 81,
+                "components8": 1,
+                "holes4": 12,
+                "perimeterEdges": 552,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      5,
+                      7,
+                      63,
+                      75
+                    ],
+                    "area": 1780,
+                    "centroid": [
+                      35.6607,
+                      36.7461
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.692015,
+                "paletteColors": 14,
+                "dominantColors": [
+                  {
+                    "color": "#342a32",
+                    "pixels": 361
+                  },
+                  {
+                    "color": "#694936",
+                    "pixels": 353
+                  },
+                  {
+                    "color": "#94534d",
+                    "pixels": 267
+                  },
+                  {
+                    "color": "#28483d",
+                    "pixels": 196
+                  },
+                  {
+                    "color": "#de9b70",
+                    "pixels": 186
+                  },
+                  {
+                    "color": "#896047",
+                    "pixels": 106
+                  },
+                  {
+                    "color": "#eac58a",
+                    "pixels": 88
+                  },
+                  {
+                    "color": "#f1d79a",
+                    "pixels": 78
+                  },
+                  {
+                    "color": "#3e6548",
+                    "pixels": 51
+                  },
+                  {
+                    "color": "#b47b52",
+                    "pixels": 51
+                  },
+                  {
+                    "color": "#58804d",
+                    "pixels": 17
+                  },
+                  {
+                    "color": "#b18b52",
+                    "pixels": 13
+                  },
+                  {
+                    "color": "#503c42",
+                    "pixels": 8
+                  },
+                  {
+                    "color": "#d9a36a",
+                    "pixels": 5
+                  }
+                ]
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ],
+      "style": [
+        {
+          "schemaVersion": 1,
+          "status": "human-visual-review-required",
+          "detail": "rows",
+          "reviewedVersion": 1,
+          "profile": {
+            "id": "main",
+            "version": 2,
+            "sha256": "971a4fb846534bc4b987bed6c435870ca94f4393f02ab8486571dba31ac7c0d9",
+            "locked": true,
+            "paletteColors": 28,
+            "tileSize": 32,
+            "pixelScale": 1,
+            "worldScale": 32,
+            "perspective": "Three-quarter",
+            "lighting": "Upper left"
+          },
+          "policy": {
+            "requireLockedPalette": true,
+            "unlockedPalette": "advisory-only",
+            "physicalBounds": "explicit role-specific fully opaque visible bounds, not world dimensions",
+            "grid": "candidate is not proof of resolution intent",
+            "context": "declared only",
+            "hiddenLayers": "not-audited",
+            "contract": "raster/metadata only; no PNG or ZIP encoded; export compatibility not verified",
+            "artisticScore": null,
+            "reward": null
+          },
+          "summary": {
+            "assetCount": 1,
+            "frameCount": 1,
+            "nativePixels": 6336,
+            "technicalStatus": {
+              "match": 0,
+              "mismatch": 0,
+              "review-required": 1
+            },
+            "checks": {
+              "palette": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "alpha": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "grid": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "physicalBounds": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "pixelScale": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "tileSize": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "worldScale": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "perspective": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "lighting": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "assetContract": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              }
+            },
+            "paletteOutsideFrames": 0,
+            "paletteOutsidePixels": 0,
+            "partialAlphaFrames": 0,
+            "partialAlphaPixels": 0
+          },
+          "coverage": [
+            {
+              "assetId": "2fe2fd9d-c19",
+              "frames": [
+                0
+              ],
+              "totalFrames": 1,
+              "coverage": "all"
+            }
+          ],
+          "examples": [
+            {
+              "assetId": "2fe2fd9d-c19",
+              "frame": 0,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "879e77c42eb57f020941077fca75dec782ee5132a04f32b19f3712f6c454fc60",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            }
+          ],
+          "flaggedExampleCount": 1,
+          "flaggedFrameCount": 1,
+          "entries": [
+            {
+              "assetId": "2fe2fd9d-c19",
+              "name": "Hollow orchard tree · spring blossom",
+              "role": "Nature props",
+              "frame": 0,
+              "frameCount": 1,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "879e77c42eb57f020941077fca75dec782ee5132a04f32b19f3712f6c454fc60",
+              "native": {
+                "width": 72,
+                "height": 88,
+                "bounds": {
+                  "x": 5,
+                  "y": 7,
+                  "w": 63,
+                  "h": 75
+                },
+                "visiblePixels": 1780,
+                "partialAlphaPixels": 0,
+                "visibleColors": 14,
+                "transparentPixels": 4556,
+                "opaqueBounds": {
+                  "x": 5,
+                  "y": 7,
+                  "w": 63,
+                  "h": 75
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 1780,
+                "outsidePixels": 0,
+                "insideColors": 14,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 1.9688,
+                  "height": 2.3438
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "879e77c42eb57f020941077fca75dec782ee5132a04f32b19f3712f6c454fc60"
+                },
+                "bounds": {
+                  "x": 5,
+                  "y": 7,
+                  "w": 63,
+                  "h": 75
+                },
+                "pivot": [
+                  35,
+                  77
+                ],
+                "collision": {
+                  "x": 28,
+                  "y": 69,
+                  "width": 14,
+                  "height": 9
+                },
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "assetId": "e7c5f7df-d03",
+      "name": "Hollow orchard tree · summer canopy",
+      "category": "Nature props",
+      "width": 72,
+      "height": 88,
+      "frames": 1,
+      "pythonCoverage": 1,
+      "pythonSkipped": null,
+      "allNativeHashes": [
+        "db20c9396a527ec1606724c3c138a87d16c344092af3256eaecd1632b989d449"
+      ],
+      "python": [
+        {
+          "indices": [
+            0
+          ],
+          "analysis": {
+            "protocol": 1,
+            "backend": "opencv",
+            "width": 72,
+            "height": 88,
+            "threshold": 128,
+            "frames": [
+              {
+                "index": 0,
+                "rgbaSha256": "db20c9396a527ec1606724c3c138a87d16c344092af3256eaecd1632b989d449",
+                "visible": 2892,
+                "opaque": 2892,
+                "partialAlpha": 0,
+                "transparent": 3444,
+                "silhouettePixels": 2892,
+                "bounds": [
+                  1,
+                  2,
+                  70,
+                  80
+                ],
+                "centroid": [
+                  35.6933,
+                  33.574
+                ],
+                "baselineY": 81,
+                "components8": 1,
+                "holes4": 0,
+                "perimeterEdges": 398,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      1,
+                      2,
+                      70,
+                      80
+                    ],
+                    "area": 2892,
+                    "centroid": [
+                      35.6933,
+                      33.574
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.853846,
+                "paletteColors": 11,
+                "dominantColors": [
+                  {
+                    "color": "#28483d",
+                    "pixels": 999
+                  },
+                  {
+                    "color": "#58804d",
+                    "pixels": 666
+                  },
+                  {
+                    "color": "#3e6548",
+                    "pixels": 444
+                  },
+                  {
+                    "color": "#79a15a",
+                    "pixels": 361
+                  },
+                  {
+                    "color": "#342a32",
+                    "pixels": 173
+                  },
+                  {
+                    "color": "#694936",
+                    "pixels": 127
+                  },
+                  {
+                    "color": "#b47b52",
+                    "pixels": 45
+                  },
+                  {
+                    "color": "#896047",
+                    "pixels": 37
+                  },
+                  {
+                    "color": "#a9bc72",
+                    "pixels": 27
+                  },
+                  {
+                    "color": "#503c42",
+                    "pixels": 8
+                  },
+                  {
+                    "color": "#d9a36a",
+                    "pixels": 5
+                  }
+                ]
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ],
+      "style": [
+        {
+          "schemaVersion": 1,
+          "status": "human-visual-review-required",
+          "detail": "rows",
+          "reviewedVersion": 1,
+          "profile": {
+            "id": "main",
+            "version": 2,
+            "sha256": "971a4fb846534bc4b987bed6c435870ca94f4393f02ab8486571dba31ac7c0d9",
+            "locked": true,
+            "paletteColors": 28,
+            "tileSize": 32,
+            "pixelScale": 1,
+            "worldScale": 32,
+            "perspective": "Three-quarter",
+            "lighting": "Upper left"
+          },
+          "policy": {
+            "requireLockedPalette": true,
+            "unlockedPalette": "advisory-only",
+            "physicalBounds": "explicit role-specific fully opaque visible bounds, not world dimensions",
+            "grid": "candidate is not proof of resolution intent",
+            "context": "declared only",
+            "hiddenLayers": "not-audited",
+            "contract": "raster/metadata only; no PNG or ZIP encoded; export compatibility not verified",
+            "artisticScore": null,
+            "reward": null
+          },
+          "summary": {
+            "assetCount": 1,
+            "frameCount": 1,
+            "nativePixels": 6336,
+            "technicalStatus": {
+              "match": 0,
+              "mismatch": 0,
+              "review-required": 1
+            },
+            "checks": {
+              "palette": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "alpha": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "grid": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "physicalBounds": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "pixelScale": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "tileSize": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "worldScale": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "perspective": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "lighting": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "assetContract": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              }
+            },
+            "paletteOutsideFrames": 0,
+            "paletteOutsidePixels": 0,
+            "partialAlphaFrames": 0,
+            "partialAlphaPixels": 0
+          },
+          "coverage": [
+            {
+              "assetId": "e7c5f7df-d03",
+              "frames": [
+                0
+              ],
+              "totalFrames": 1,
+              "coverage": "all"
+            }
+          ],
+          "examples": [
+            {
+              "assetId": "e7c5f7df-d03",
+              "frame": 0,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "db20c9396a527ec1606724c3c138a87d16c344092af3256eaecd1632b989d449",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            }
+          ],
+          "flaggedExampleCount": 1,
+          "flaggedFrameCount": 1,
+          "entries": [
+            {
+              "assetId": "e7c5f7df-d03",
+              "name": "Hollow orchard tree · summer canopy",
+              "role": "Nature props",
+              "frame": 0,
+              "frameCount": 1,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "db20c9396a527ec1606724c3c138a87d16c344092af3256eaecd1632b989d449",
+              "native": {
+                "width": 72,
+                "height": 88,
+                "bounds": {
+                  "x": 1,
+                  "y": 2,
+                  "w": 70,
+                  "h": 80
+                },
+                "visiblePixels": 2892,
+                "partialAlphaPixels": 0,
+                "visibleColors": 11,
+                "transparentPixels": 3444,
+                "opaqueBounds": {
+                  "x": 1,
+                  "y": 2,
+                  "w": 70,
+                  "h": 80
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 2892,
+                "outsidePixels": 0,
+                "insideColors": 11,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 2.1875,
+                  "height": 2.5
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "db20c9396a527ec1606724c3c138a87d16c344092af3256eaecd1632b989d449"
+                },
+                "bounds": {
+                  "x": 1,
+                  "y": 2,
+                  "w": 70,
+                  "h": 80
+                },
+                "pivot": [
+                  35,
+                  77
+                ],
+                "collision": {
+                  "x": 28,
+                  "y": 69,
+                  "width": 14,
+                  "height": 9
+                },
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "assetId": "5d5c669c-996",
+      "name": "Hollow orchard tree · autumn sparse",
+      "category": "Nature props",
+      "width": 72,
+      "height": 88,
+      "frames": 1,
+      "pythonCoverage": 1,
+      "pythonSkipped": null,
+      "allNativeHashes": [
+        "1646ef74398fa6dccbda97ff7b48d1dd0a4b94ae7ff65544aa8ad48de6e70ea5"
+      ],
+      "python": [
+        {
+          "indices": [
+            0
+          ],
+          "analysis": {
+            "protocol": 1,
+            "backend": "opencv",
+            "width": 72,
+            "height": 88,
+            "threshold": 128,
+            "frames": [
+              {
+                "index": 0,
+                "rgbaSha256": "1646ef74398fa6dccbda97ff7b48d1dd0a4b94ae7ff65544aa8ad48de6e70ea5",
+                "visible": 1878,
+                "opaque": 1878,
+                "partialAlpha": 0,
+                "transparent": 4458,
+                "silhouettePixels": 1878,
+                "bounds": [
+                  3,
+                  7,
+                  65,
+                  75
+                ],
+                "centroid": [
+                  34.3482,
+                  36.4846
+                ],
+                "baselineY": 81,
+                "components8": 1,
+                "holes4": 8,
+                "perimeterEdges": 562,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      3,
+                      7,
+                      65,
+                      75
+                    ],
+                    "area": 1878,
+                    "centroid": [
+                      34.3482,
+                      36.4846
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.603757,
+                "paletteColors": 11,
+                "dominantColors": [
+                  {
+                    "color": "#694936",
+                    "pixels": 530
+                  },
+                  {
+                    "color": "#633e49",
+                    "pixels": 374
+                  },
+                  {
+                    "color": "#342a32",
+                    "pixels": 340
+                  },
+                  {
+                    "color": "#b18b52",
+                    "pixels": 179
+                  },
+                  {
+                    "color": "#bd7459",
+                    "pixels": 154
+                  },
+                  {
+                    "color": "#896047",
+                    "pixels": 104
+                  },
+                  {
+                    "color": "#e0b969",
+                    "pixels": 64
+                  },
+                  {
+                    "color": "#28483d",
+                    "pixels": 63
+                  },
+                  {
+                    "color": "#b47b52",
+                    "pixels": 57
+                  },
+                  {
+                    "color": "#503c42",
+                    "pixels": 8
+                  },
+                  {
+                    "color": "#d9a36a",
+                    "pixels": 5
+                  }
+                ]
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ],
+      "style": [
+        {
+          "schemaVersion": 1,
+          "status": "human-visual-review-required",
+          "detail": "rows",
+          "reviewedVersion": 1,
+          "profile": {
+            "id": "main",
+            "version": 2,
+            "sha256": "971a4fb846534bc4b987bed6c435870ca94f4393f02ab8486571dba31ac7c0d9",
+            "locked": true,
+            "paletteColors": 28,
+            "tileSize": 32,
+            "pixelScale": 1,
+            "worldScale": 32,
+            "perspective": "Three-quarter",
+            "lighting": "Upper left"
+          },
+          "policy": {
+            "requireLockedPalette": true,
+            "unlockedPalette": "advisory-only",
+            "physicalBounds": "explicit role-specific fully opaque visible bounds, not world dimensions",
+            "grid": "candidate is not proof of resolution intent",
+            "context": "declared only",
+            "hiddenLayers": "not-audited",
+            "contract": "raster/metadata only; no PNG or ZIP encoded; export compatibility not verified",
+            "artisticScore": null,
+            "reward": null
+          },
+          "summary": {
+            "assetCount": 1,
+            "frameCount": 1,
+            "nativePixels": 6336,
+            "technicalStatus": {
+              "match": 0,
+              "mismatch": 0,
+              "review-required": 1
+            },
+            "checks": {
+              "palette": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "alpha": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "grid": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "physicalBounds": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "pixelScale": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "tileSize": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "worldScale": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "perspective": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "lighting": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "assetContract": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              }
+            },
+            "paletteOutsideFrames": 0,
+            "paletteOutsidePixels": 0,
+            "partialAlphaFrames": 0,
+            "partialAlphaPixels": 0
+          },
+          "coverage": [
+            {
+              "assetId": "5d5c669c-996",
+              "frames": [
+                0
+              ],
+              "totalFrames": 1,
+              "coverage": "all"
+            }
+          ],
+          "examples": [
+            {
+              "assetId": "5d5c669c-996",
+              "frame": 0,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "1646ef74398fa6dccbda97ff7b48d1dd0a4b94ae7ff65544aa8ad48de6e70ea5",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            }
+          ],
+          "flaggedExampleCount": 1,
+          "flaggedFrameCount": 1,
+          "entries": [
+            {
+              "assetId": "5d5c669c-996",
+              "name": "Hollow orchard tree · autumn sparse",
+              "role": "Nature props",
+              "frame": 0,
+              "frameCount": 1,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "1646ef74398fa6dccbda97ff7b48d1dd0a4b94ae7ff65544aa8ad48de6e70ea5",
+              "native": {
+                "width": 72,
+                "height": 88,
+                "bounds": {
+                  "x": 3,
+                  "y": 7,
+                  "w": 65,
+                  "h": 75
+                },
+                "visiblePixels": 1878,
+                "partialAlphaPixels": 0,
+                "visibleColors": 11,
+                "transparentPixels": 4458,
+                "opaqueBounds": {
+                  "x": 3,
+                  "y": 7,
+                  "w": 65,
+                  "h": 75
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 1878,
+                "outsidePixels": 0,
+                "insideColors": 11,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 2.0313,
+                  "height": 2.3438
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "1646ef74398fa6dccbda97ff7b48d1dd0a4b94ae7ff65544aa8ad48de6e70ea5"
+                },
+                "bounds": {
+                  "x": 3,
+                  "y": 7,
+                  "w": 65,
+                  "h": 75
+                },
+                "pivot": [
+                  35,
+                  77
+                ],
+                "collision": {
+                  "x": 28,
+                  "y": 69,
+                  "width": 14,
+                  "height": 9
+                },
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "assetId": "904ca054-36a",
+      "name": "Hollow orchard tree · winter snowfall",
+      "category": "Nature props",
+      "width": 72,
+      "height": 88,
+      "frames": 1,
+      "pythonCoverage": 1,
+      "pythonSkipped": null,
+      "allNativeHashes": [
+        "53e397c90a281eb13ea35b86355e7d39b1ca83184be3fc4afe76662cdd582b56"
+      ],
+      "python": [
+        {
+          "indices": [
+            0
+          ],
+          "analysis": {
+            "protocol": 1,
+            "backend": "opencv",
+            "width": 72,
+            "height": 88,
+            "threshold": 128,
+            "frames": [
+              {
+                "index": 0,
+                "rgbaSha256": "53e397c90a281eb13ea35b86355e7d39b1ca83184be3fc4afe76662cdd582b56",
+                "visible": 1332,
+                "opaque": 1332,
+                "partialAlpha": 0,
+                "transparent": 5004,
+                "silhouettePixels": 1332,
+                "bounds": [
+                  9,
+                  8,
+                  57,
+                  75
+                ],
+                "centroid": [
+                  36.5773,
+                  45.0105
+                ],
+                "baselineY": 82,
+                "components8": 1,
+                "holes4": 6,
+                "perimeterEdges": 604,
+                "largestComponents": [
+                  {
+                    "bounds": [
+                      9,
+                      8,
+                      57,
+                      75
+                    ],
+                    "area": 1332,
+                    "centroid": [
+                      36.5773,
+                      45.0105
+                    ]
+                  }
+                ],
+                "leftRightSymmetryIoU": 0.56338,
+                "paletteColors": 11,
+                "dominantColors": [
+                  {
+                    "color": "#342a32",
+                    "pixels": 468
+                  },
+                  {
+                    "color": "#694936",
+                    "pixels": 421
+                  },
+                  {
+                    "color": "#896047",
+                    "pixels": 136
+                  },
+                  {
+                    "color": "#47777c",
+                    "pixels": 98
+                  },
+                  {
+                    "color": "#28483d",
+                    "pixels": 57
+                  },
+                  {
+                    "color": "#b47b52",
+                    "pixels": 45
+                  },
+                  {
+                    "color": "#d1c5b0",
+                    "pixels": 38
+                  },
+                  {
+                    "color": "#70a2a0",
+                    "pixels": 37
+                  },
+                  {
+                    "color": "#a4c7b8",
+                    "pixels": 19
+                  },
+                  {
+                    "color": "#503c42",
+                    "pixels": 8
+                  },
+                  {
+                    "color": "#d9a36a",
+                    "pixels": 5
+                  }
+                ]
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ],
+      "style": [
+        {
+          "schemaVersion": 1,
+          "status": "human-visual-review-required",
+          "detail": "rows",
+          "reviewedVersion": 1,
+          "profile": {
+            "id": "main",
+            "version": 2,
+            "sha256": "971a4fb846534bc4b987bed6c435870ca94f4393f02ab8486571dba31ac7c0d9",
+            "locked": true,
+            "paletteColors": 28,
+            "tileSize": 32,
+            "pixelScale": 1,
+            "worldScale": 32,
+            "perspective": "Three-quarter",
+            "lighting": "Upper left"
+          },
+          "policy": {
+            "requireLockedPalette": true,
+            "unlockedPalette": "advisory-only",
+            "physicalBounds": "explicit role-specific fully opaque visible bounds, not world dimensions",
+            "grid": "candidate is not proof of resolution intent",
+            "context": "declared only",
+            "hiddenLayers": "not-audited",
+            "contract": "raster/metadata only; no PNG or ZIP encoded; export compatibility not verified",
+            "artisticScore": null,
+            "reward": null
+          },
+          "summary": {
+            "assetCount": 1,
+            "frameCount": 1,
+            "nativePixels": 6336,
+            "technicalStatus": {
+              "match": 0,
+              "mismatch": 0,
+              "review-required": 1
+            },
+            "checks": {
+              "palette": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "alpha": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "grid": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "physicalBounds": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "pixelScale": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "tileSize": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "worldScale": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              },
+              "perspective": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "lighting": {
+                "match": 0,
+                "mismatch": 0,
+                "unknown": 1,
+                "advisory": 0
+              },
+              "assetContract": {
+                "match": 1,
+                "mismatch": 0,
+                "unknown": 0,
+                "advisory": 0
+              }
+            },
+            "paletteOutsideFrames": 0,
+            "paletteOutsidePixels": 0,
+            "partialAlphaFrames": 0,
+            "partialAlphaPixels": 0
+          },
+          "coverage": [
+            {
+              "assetId": "904ca054-36a",
+              "frames": [
+                0
+              ],
+              "totalFrames": 1,
+              "coverage": "all"
+            }
+          ],
+          "examples": [
+            {
+              "assetId": "904ca054-36a",
+              "frame": 0,
+              "technicalStatus": "review-required",
+              "rgbaSha256": "53e397c90a281eb13ea35b86355e7d39b1ca83184be3fc4afe76662cdd582b56",
+              "issues": [],
+              "unknownChecks": [
+                "grid",
+                "physicalBounds",
+                "perspective",
+                "lighting"
+              ]
+            }
+          ],
+          "flaggedExampleCount": 1,
+          "flaggedFrameCount": 1,
+          "entries": [
+            {
+              "assetId": "904ca054-36a",
+              "name": "Hollow orchard tree · winter snowfall",
+              "role": "Nature props",
+              "frame": 0,
+              "frameCount": 1,
+              "technicalStatus": "review-required",
+              "checks": {
+                "palette": "match",
+                "alpha": "match",
+                "grid": "unknown",
+                "physicalBounds": "unknown",
+                "pixelScale": "match",
+                "tileSize": "match",
+                "worldScale": "match",
+                "perspective": "unknown",
+                "lighting": "unknown",
+                "assetContract": "match"
+              },
+              "rgbaSha256": "53e397c90a281eb13ea35b86355e7d39b1ca83184be3fc4afe76662cdd582b56",
+              "native": {
+                "width": 72,
+                "height": 88,
+                "bounds": {
+                  "x": 9,
+                  "y": 8,
+                  "w": 57,
+                  "h": 75
+                },
+                "visiblePixels": 1332,
+                "partialAlphaPixels": 0,
+                "visibleColors": 11,
+                "transparentPixels": 5004,
+                "opaqueBounds": {
+                  "x": 9,
+                  "y": 8,
+                  "w": 57,
+                  "h": 75
+                },
+                "scope": "visible-composite-frame-only"
+              },
+              "palette": {
+                "locked": true,
+                "paletteColors": 28,
+                "insidePixels": 1332,
+                "outsidePixels": 0,
+                "insideColors": 11,
+                "outsideColors": 0,
+                "membershipRatio": 1,
+                "distance": {
+                  "status": "measured",
+                  "method": "OKLab×100",
+                  "weight": "visible-pixels",
+                  "mean": 0,
+                  "p95": 0,
+                  "max": 0
+                },
+                "status": "match"
+              },
+              "alpha": {
+                "status": "match",
+                "partialPixels": 0,
+                "requireBinaryAlpha": false
+              },
+              "declaredScale": {
+                "pixelScale": {
+                  "recorded": 1,
+                  "target": 1,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "tileSize": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                },
+                "worldScale": {
+                  "recorded": 32,
+                  "target": 32,
+                  "status": "match",
+                  "evidence": "metadata-only"
+                }
+              },
+              "visibleBounds": {
+                "status": "unknown",
+                "actual": {
+                  "width": 1.7813,
+                  "height": 2.3438
+                },
+                "limits": null,
+                "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+                "physicalSize": "not-verified"
+              },
+              "grid": {
+                "status": "unknown",
+                "expectedStep": 1,
+                "declaredContract": null,
+                "diagnosis": {
+                  "status": "abstain",
+                  "reason": "no-exact-grid",
+                  "candidates": []
+                },
+                "evidence": "exact-block-pattern-only",
+                "warning": null
+              },
+              "declarations": {
+                "perspective": {
+                  "source": null,
+                  "target": "Three-quarter",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                },
+                "lighting": {
+                  "source": null,
+                  "target": "Upper left",
+                  "status": "unknown",
+                  "evidence": "not-observed"
+                }
+              },
+              "contract": {
+                "status": "raster-metadata-validated",
+                "sha256": {
+                  "rgba": "53e397c90a281eb13ea35b86355e7d39b1ca83184be3fc4afe76662cdd582b56"
+                },
+                "bounds": {
+                  "x": 9,
+                  "y": 8,
+                  "w": 57,
+                  "h": 75
+                },
+                "pivot": [
+                  35,
+                  77
+                ],
+                "collision": {
+                  "x": 28,
+                  "y": 69,
+                  "width": 14,
+                  "height": 9
+                },
+                "paletteTruncated": false
+              },
+              "artReview": "required",
+              "artisticScore": null,
+              "reward": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
