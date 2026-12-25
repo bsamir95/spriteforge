@@ -1,0 +1,25 @@
+{
+  "matrixRows": 377,
+  "suiteCounters": {
+    "tests": 1003,
+    "suites": 0,
+    "pass": 1003,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 1763904.800105
+  },
+  "traceEvents": 30522,
+  "traceSha256": "c5619388efb3a7e079fe9e69fd284bd265145c031413d0db9bd44b58fcc3b620",
+  "suiteLogSha256": "5b166d79b04d96a1de4b0c54f863e7ff49c79474856643267159455a28b558ce",
+  "observedTestSuccess": 352,
+  "observedTestError": 219,
+  "observedAnySuccess": 375,
+  "staticTestMention": 356,
+  "noObservedSuccess": [
+    "autotile.validate_tileset",
+    "building_constructor.placement"
+  ],
+  "traceNotes": "Call/execute events overlap; counts are not assertion totals. Exact source mentions are not execution. Smoke does not demonstrate semantic correctness."
+}
