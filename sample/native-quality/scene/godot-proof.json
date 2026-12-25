@@ -1,0 +1,31 @@
+{
+  "before": {
+    "blockers": 17,
+    "move": [
+      14.9997711181641,
+      0.0
+    ],
+    "moveFrames": 90,
+    "propCollision": true,
+    "props": 12,
+    "walkProjectionY": 0.5,
+    "walkSpeed": 10.0
+  },
+  "after": {
+    "blockers": 17,
+    "move": [
+      14.9997711181641,
+      0.0
+    ],
+    "moveFrames": 90,
+    "propCollision": true,
+    "props": 12,
+    "walkProjectionY": 0.5,
+    "walkSpeed": 10.0
+  },
+  "sameMovementAndCollision": true,
+  "engine": "Godot 4.8",
+  "legacyVerifierFailureBoth": "Could not walk on open ground from spawn.",
+  "cause": "Fixed 10-tick movement verification requires >11px; authored walkSpeed=10px/s, so requirement cannot be met. Separate speed-aware probe ran actual unmodified exported scene runtime.",
+  "scope": "Real movement and one prop collision, not full gameplay acceptance; legacy verifier unchanged."
+}

@@ -1,0 +1,61 @@
+{
+  "source": "sample/scene-editable-closure-pro/evidence/field-selected.spriteforge",
+  "sourceSha256": "6084db2822753a81910c0da1bac10afa4cf2853dda644ea1931aaef77db738a7",
+  "beforeHash": "aec6d733c3a0b39a4e3e17e173ef44d49f572d84e8654b95f4df0289cc022e60",
+  "afterHash": "8d4ca4e79f2a09bcfb8936f978a1b7efac647be1a989bb8bcb6801a3cc48045a",
+  "placements": [
+    {
+      "name": "tree",
+      "archive": "old-oak.sfasset.zip",
+      "oldId": "73efa1a1-22c",
+      "x": 46,
+      "y": 235,
+      "width": 64,
+      "height": 80,
+      "anchor": [
+        32,
+        70
+      ],
+      "newId": "b1b9d8b0-af0",
+      "candidateSha256": "c9c99968fea5b8a4ba35869e3afddede16ec3e005c2b48f2dec2055c24b271fe",
+      "pngSha256": "091836ccff2ac870f22245b3e4395bd94035263bb811eed7f6831170462f4c3c",
+      "originalPngSha256": "bc1d546023aaeef0f4cea4f154aaaafb37d461edb3ca1bc5fb3ea28fdda17c43",
+      "layers": 5,
+      "changedPixels": 1587
+    },
+    {
+      "name": "rock",
+      "oldId": "0ea42091-ebe",
+      "x": 352,
+      "y": 286,
+      "width": 40,
+      "height": 32,
+      "anchor": [
+        20,
+        25
+      ],
+      "newId": "9782a0b6-8fc",
+      "candidateSha256": "6f620bc8483ac63de0e5381d914ff816a0e1423f926a417c3d97fd648b96db48",
+      "pngSha256": "d29357fa0cb083acb846e5d7fcd2faca48b626514ced6bc44e027c673ec9a587",
+      "originalPngSha256": "2eb3ba9adf42482f7b3f097d2773c374a63442830e4524ac5cdd0327c7b43609",
+      "layers": 6,
+      "changedPixels": 572
+    }
+  ],
+  "changedPixels": 2159,
+  "unchangedTerrainPlayerAndCollision": true,
+  "sourceUnchanged": true,
+  "portableExact": true,
+  "engineExport": {
+    "godot": {
+      "sha256": "9c2afafa4c7ff73706f35dfed9884cb61b485e63abc08f4ed879410450f2e730",
+      "bytes": 312517,
+      "runtimeExecuted": false
+    },
+    "phaser": {
+      "sha256": "29642aecb4129f1c047a467f60a3013f75eec068650317dc0e3e257ca1677d4a",
+      "bytes": 639312,
+      "runtimeExecuted": false
+    }
+  }
+}

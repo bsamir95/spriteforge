@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "researchOnly": true,
+  "automaticDeployment": false,
+  "automaticLabeling": false,
+  "sourceManifest": {
+    "path": "sample/native-quality/quality/manifest.json",
+    "sha256": "62dc82339f62cfd6c5023ef39580bc9ffba83bcc561277955c097456a17ac57c"
+  },
+  "sourceLedger": {
+    "path": "sample/native-quality/quality/ledger.json",
+    "sha256": "d8b608e18d216a462ba6511c9c96018e1a77b35c22b4fa3681bb01b87bf1bb4e"
+  },
+  "materialManifest": {
+    "path": "sample/material-learning-quality-pro/manifest.json",
+    "sha256": "99af03153eff1efa29e12e147055c834fc74904d261e6a427b0da38525df5fb9"
+  },
+  "records": [
+    {
+      "id": "reward-icon-idylwild-iron_ingot",
+      "kind": "reviewed-reference",
+      "category": "item-icon",
+      "reviewedAnnotation": {
+        "sourceId": "idylwild-iron_ingot",
+        "materials": [
+          "metal"
+        ],
+        "outOfScopePixels": 0,
+        "knownMaterialMask": {
+          "path": "sample/material-learning-quality-pro/review-masks/idylwild-iron_ingot.png",
+          "sha256": "3190990744c5e5ba0329f9a1542e44c6bb8516a33b48785cca70993c1b35a524"
+        },
+        "author": "Idylwild",
+        "licensePage": "https://opengameart.org/content/idylwilds-inventory"
+      },
+      "familyId": "idylwild-ingot",
+      "groupId": "idylwild",
+      "rewardUnits": 88,
+      "review": {
+        "kind": "independent-reviewer",
+        "reviewerId": "independent-icon-reviewer",
+        "evidence": {
+          "path": "sample/quality-learning-pro/icons/reward-icon-idylwild-iron_ingot.json",
+          "sha256": "64b2da653734c1df7fba2a588feaec051a88832aaa7bf84405e992830a71696b"
+        }
+      },
+      "source": {
+        "path": "sample/material-learning-quality-pro/originals/idylwild-inventory.zip",
+        "sha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+        "license": "CC0-1.0",
+        "rightsEvidence": {
+          "path": "sample/quality-learning-pro/icons/rights.json",
+          "sha256": "34529dae3a1cb2a6db38e4154aa1dd8c31c9ceba1031cad15f857bbb5383ed39"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/material-learning-quality-pro/examples/idylwild-iron_ingot.png",
+          "width": 32,
+          "height": 32,
+          "pngSha256": "c193f0d314fb3d1db096b37d5488bf400441c34de9ff3e9a3448919383771b45",
+          "rgbaSha256": "3e9fa14890b50ca2f30e4d783c675569dd53cb94ee1610532fc6e1408bb6687a"
+        }
+      ],
+      "usage": "Research reference only; never instantiate third-party art as original SpriteForge output."
+    },
+    {
+      "id": "reward-icon-idylwild-log",
+      "kind": "reviewed-reference",
+      "category": "item-icon",
+      "reviewedAnnotation": {
+        "sourceId": "idylwild-log",
+        "materials": [
+          "wood"
+        ],
+        "outOfScopePixels": 0,
+        "knownMaterialMask": {
+          "path": "sample/material-learning-quality-pro/review-masks/idylwild-log.png",
+          "sha256": "da1db9248dc3e68599b12e4c57fb6c0a27f70f7915ace67b4c629482f85a9c01"
+        },
+        "author": "Idylwild",
+        "licensePage": "https://opengameart.org/content/idylwilds-inventory"
+      },
+      "familyId": "idylwild-log",
+      "groupId": "idylwild",
+      "rewardUnits": 88,
+      "review": {
+        "kind": "independent-reviewer",
+        "reviewerId": "independent-icon-reviewer",
+        "evidence": {
+          "path": "sample/quality-learning-pro/icons/reward-icon-idylwild-log.json",
+          "sha256": "957ff87219e4b434b7935558b4d6cb4e5d34297aac09015707d5f610e5ac62af"
+        }
+      },
+      "source": {
+        "path": "sample/material-learning-quality-pro/originals/idylwild-inventory.zip",
+        "sha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+        "license": "CC0-1.0",
+        "rightsEvidence": {
+          "path": "sample/quality-learning-pro/icons/rights.json",
+          "sha256": "34529dae3a1cb2a6db38e4154aa1dd8c31c9ceba1031cad15f857bbb5383ed39"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/material-learning-quality-pro/examples/idylwild-log.png",
+          "width": 32,
+          "height": 32,
+          "pngSha256": "af4a1ae6a4c6cc51a174a0853261b77fbcb83cd9198f99658d9324b172025f37",
+          "rgbaSha256": "03e11cf6ef6a77fa948403a9234babee58b6d056e3a466c3b3a5da046d371214"
+        }
+      ],
+      "usage": "Research reference only; never instantiate third-party art as original SpriteForge output."
+    },
+    {
+      "id": "reward-icon-idylwild-mushroom",
+      "kind": "reviewed-reference",
+      "category": "item-icon",
+      "reviewedAnnotation": {
+        "sourceId": "idylwild-mushroom",
+        "materials": [],
+        "outOfScopePixels": 282,
+        "knownMaterialMask": {
+          "path": "sample/material-learning-quality-pro/review-masks/idylwild-mushroom.png",
+          "sha256": "174d9579b08ca5ce740ef3030ce207e6dd9edc2682f89268229344cb47280c6a"
+        },
+        "author": "Idylwild",
+        "licensePage": "https://opengameart.org/content/idylwilds-inventory"
+      },
+      "familyId": "idylwild-fungus",
+      "groupId": "idylwild",
+      "rewardUnits": 88,
+      "review": {
+        "kind": "independent-reviewer",
+        "reviewerId": "independent-icon-reviewer",
+        "evidence": {
+          "path": "sample/quality-learning-pro/icons/reward-icon-idylwild-mushroom.json",
+          "sha256": "0db740cfb9f40e44f4dac0efc240f906c9efaf5069a3f8f204d3457be1b259df"
+        }
+      },
+      "source": {
+        "path": "sample/material-learning-quality-pro/originals/idylwild-inventory.zip",
+        "sha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+        "license": "CC0-1.0",
+        "rightsEvidence": {
+          "path": "sample/quality-learning-pro/icons/rights.json",
+          "sha256": "34529dae3a1cb2a6db38e4154aa1dd8c31c9ceba1031cad15f857bbb5383ed39"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/material-learning-quality-pro/examples/idylwild-mushroom.png",
+          "width": 32,
+          "height": 32,
+          "pngSha256": "eb04c73f003d53c259394712a70ef00d61c6368daf04f63a74b7376560827dd8",
+          "rgbaSha256": "8c5b044dcfbf94df53874268a2ba5fb4c1e5edb5bd540af5d6b6a5209987e167"
+        }
+      ],
+      "usage": "Research reference only; never instantiate third-party art as original SpriteForge output."
+    },
+    {
+      "id": "reward-icon-idylwild-apple",
+      "kind": "reviewed-reference",
+      "category": "item-icon",
+      "reviewedAnnotation": {
+        "sourceId": "idylwild-apple",
+        "materials": [],
+        "outOfScopePixels": 271,
+        "knownMaterialMask": {
+          "path": "sample/material-learning-quality-pro/review-masks/idylwild-apple.png",
+          "sha256": "87cc7d30606fa2118e79c3f51037d0a2b228b81d771f2cbbbbd60315befb3291"
+        },
+        "author": "Idylwild",
+        "licensePage": "https://opengameart.org/content/idylwilds-inventory"
+      },
+      "familyId": "idylwild-food",
+      "groupId": "idylwild",
+      "rewardUnits": 85,
+      "review": {
+        "kind": "independent-reviewer",
+        "reviewerId": "independent-icon-reviewer",
+        "evidence": {
+          "path": "sample/quality-learning-pro/icons/reward-icon-idylwild-apple.json",
+          "sha256": "92a65e680ad96cb567d027c48ab01bcd115e33d2f90a9b730be844ca18240466"
+        }
+      },
+      "source": {
+        "path": "sample/material-learning-quality-pro/originals/idylwild-inventory.zip",
+        "sha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+        "license": "CC0-1.0",
+        "rightsEvidence": {
+          "path": "sample/quality-learning-pro/icons/rights.json",
+          "sha256": "34529dae3a1cb2a6db38e4154aa1dd8c31c9ceba1031cad15f857bbb5383ed39"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/material-learning-quality-pro/examples/idylwild-apple.png",
+          "width": 32,
+          "height": 32,
+          "pngSha256": "2f1fd46f49fc20ea1bf7ab42a846305990d3a0936d8883d135ff4bec774f6b11",
+          "rgbaSha256": "db060fcccdf3877eaedacdae5d6171c642917993d9394682ddaf20cffc867af7"
+        }
+      ],
+      "usage": "Research reference only; never instantiate third-party art as original SpriteForge output."
+    },
+    {
+      "id": "reward-icon-idylwild-cloth_robe",
+      "kind": "reviewed-reference",
+      "category": "item-icon",
+      "reviewedAnnotation": {
+        "sourceId": "idylwild-cloth_robe",
+        "materials": [
+          "cloth"
+        ],
+        "outOfScopePixels": 0,
+        "knownMaterialMask": {
+          "path": "sample/material-learning-quality-pro/review-masks/idylwild-cloth_robe.png",
+          "sha256": "41afce132aaf092aa7b9e656d6a920bf8b1bf17f84196ea54ec81a1521c4a7a4"
+        },
+        "author": "Idylwild",
+        "licensePage": "https://opengameart.org/content/idylwilds-inventory"
+      },
+      "familyId": "idylwild-robe",
+      "groupId": "idylwild",
+      "rewardUnits": 85,
+      "review": {
+        "kind": "independent-reviewer",
+        "reviewerId": "independent-icon-reviewer",
+        "evidence": {
+          "path": "sample/quality-learning-pro/icons/reward-icon-idylwild-cloth_robe.json",
+          "sha256": "487b42c355f3acef19482acda4e9dbce12096b52fcd19d5de623aa715972a3d7"
+        }
+      },
+      "source": {
+        "path": "sample/material-learning-quality-pro/originals/idylwild-armory.zip",
+        "sha256": "738c7559fa82f23c4cd3de8b98f4431c2a16db8a33e869c04cd3013b6ec7d2db",
+        "license": "CC0-1.0",
+        "rightsEvidence": {
+          "path": "sample/quality-learning-pro/icons/rights.json",
+          "sha256": "34529dae3a1cb2a6db38e4154aa1dd8c31c9ceba1031cad15f857bbb5383ed39"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/material-learning-quality-pro/examples/idylwild-cloth_robe.png",
+          "width": 32,
+          "height": 32,
+          "pngSha256": "3605c82da0ffe43e80c0ea5a19bd3e243630869911ac425fb950677bbc220071",
+          "rgbaSha256": "0873cbcac62fbdcc7dce98f3292086f4d221b1d8054549e3b13bb793ea07dc77"
+        }
+      ],
+      "usage": "Research reference only; never instantiate third-party art as original SpriteForge output."
+    },
+    {
+      "id": "reward-icon-idylwild-platemail_helmet",
+      "kind": "reviewed-reference",
+      "category": "item-icon",
+      "reviewedAnnotation": {
+        "sourceId": "idylwild-platemail_helmet",
+        "materials": [
+          "metal"
+        ],
+        "outOfScopePixels": 0,
+        "knownMaterialMask": {
+          "path": "sample/material-learning-quality-pro/review-masks/idylwild-platemail_helmet.png",
+          "sha256": "a735871b7a61eff4381e8ef578e908d216a579f4c200368a52028c45def6bd1c"
+        },
+        "author": "Idylwild",
+        "licensePage": "https://opengameart.org/content/idylwilds-inventory"
+      },
+      "familyId": "idylwild-plate-helmet",
+      "groupId": "idylwild",
+      "rewardUnits": 85,
+      "review": {
+        "kind": "independent-reviewer",
+        "reviewerId": "independent-icon-reviewer",
+        "evidence": {
+          "path": "sample/quality-learning-pro/icons/reward-icon-idylwild-platemail_helmet.json",
+          "sha256": "3da0bfc7d717c75ce4e46bf1669a79123a716abf89dd15ef2970385dea74b6a4"
+        }
+      },
+      "source": {
+        "path": "sample/material-learning-quality-pro/originals/idylwild-armory.zip",
+        "sha256": "738c7559fa82f23c4cd3de8b98f4431c2a16db8a33e869c04cd3013b6ec7d2db",
+        "license": "CC0-1.0",
+        "rightsEvidence": {
+          "path": "sample/quality-learning-pro/icons/rights.json",
+          "sha256": "34529dae3a1cb2a6db38e4154aa1dd8c31c9ceba1031cad15f857bbb5383ed39"
+        }
+      },
+      "artifacts": [
+        {
+          "path": "sample/material-learning-quality-pro/examples/idylwild-platemail_helmet.png",
+          "width": 32,
+          "height": 32,
+          "pngSha256": "db79a4dd5ce07d73b7d0e092c074c3006e0151ac65e76ae4f388302e84bb7785",
+          "rgbaSha256": "33af1351a90c9c420eee73b3fb3dc7c1cee28663bf06627de63eff5c92b54678"
+        }
+      ],
+      "usage": "Research reference only; never instantiate third-party art as original SpriteForge output."
+    }
+  ],
+  "guidedRecipe": {
+    "kind": "validated-guided-research-recipe",
+    "strategy": {
+      "clicks": 6,
+      "radius": null,
+      "id": "click-6-open"
+    },
+    "objective": "known-label precision/coverage; simulated user seeds",
+    "report": {
+      "path": "sample/quality-learning-pro/guided/reward-sweep.json",
+      "sha256": "5bd51eec53ba229e9604116b0722594dfa2354b149594773ee6f4843574d6009"
+    },
+    "scope": "Requires user-supplied seeds and local preview; does not identify materials automatically; no auto apply."
+  },
+  "categoryCounts": {
+    "character": 0,
+    "animation": 0,
+    "terrain": 0,
+    "vegetation": 0,
+    "prop": 0,
+    "item-icon": 6,
+    "building": 0,
+    "ui": 0,
+    "effect": 0
+  }
+}

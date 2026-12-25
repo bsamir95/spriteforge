@@ -33,3 +33,11 @@ Mövcud qıvrım çay/su animasiyası, əvvəlki yol və körpü davranışı qo
 ## 5. Yüksək nümunələr və öyrənmə
 
 Yalnız reviewer ≥8.5 və texniki gate keçən nümunələri reward ledger-inə əlavə et. Aşağıları originaldan silmə, təlimdən çıxar. Dataset gələndə provenance, native ölçü, material/komponent maskaları, author/style/family split; yeni holdout model seçimindən əvvəl dondurulsun. Model fail olduqda production default dəyişmə. Ümumi modelə sadəcə çox şəkil verib uğur iddia etmə. Yeni assetlər və təlim tamamlanmadan bu mərhələni yekun sayma.
+
+## 2. Bitki və daş pilotu — nəticə
+
+- `Meadow old oak` 64×80, 5 editable layer, orijinal palitra/anchor/collision. Native SDK stroke recipe və PNG, archive, project, visibility/Undo, 1×/4× exact replay. 2/2 test. Əvvəlki 7,8 → 8,1/10 (müstəqil subyektiv AI review); iri tac səthləri və tünd qatlar hələ premium deyil.
+- `Meadow split granite` 40×32, 6 editable layer, 42 native stroke, qırıq faset və yan fraqment. 3/3 test, həqiqi replay/restore. Əvvəlki 7,2 → 7,5/10; 1× daşı qatlara ayıran faset hələ kifayət deyil.
+- Mövcud tam 384×320 field scene-dən ayrıca copy: əvvəlki tree/rock iki yerləşmədən biri dəyişdi. 2159 pixel (1,757%) fərq yalnız 2 native sərhəddə, 0 kənar dəyişmə. Mənbə, player, terrain, collision, digər prop eyni, portable reopen exact. 1/1 scene replay testi. Səhnə ümumi 7,5→7,5; yalnız iki prop düzəlişi ümumi bədii problemi həll etmir.
+- **Əvvəlki Godot self-verifier problemi**: 10 tick-də >11px tələb edir, bu scene walkSpeed 10px/s olduğundan həm əvvəlki, həm yeni export eyni səhvə düşdü. Production runtime dəyişdirilmədi. Eyni export-larda source-only ayrıca real speed-aware physics probe: Godot 4.8 90 tick-də 14.9998px, 12 prop, 17 blocker, həqiqi prop collision; hər iki eyni. Phaser 4 real Chromium: 120 cell, 12 placement, sağ düymə ilə 7px hərəkət, terrain/collision/field state eyni, 0 browser error. Bu ayrıca məhdud runtime proof-dur; tam engine acceptance deyil.
+- `sample/native-quality/quality/ledger.json`: 59 namizəd = 6 mükafat, 44 reject, 9 quarantine, yeni ağac/qaya reward=0. Mənbələr silinmədi, reference index əvvəlki 6 xarici ikonla məhdud qaldı. 1/1 real ledger rebuild testi. Növbəti mərhələ üçün building+prop müstəqil native iş axınları; yeni təlim datası istifadəçidən gələndə ayrıca lisenziya və split ilə qəbul ediləcək.

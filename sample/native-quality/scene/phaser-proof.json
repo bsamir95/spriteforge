@@ -1,0 +1,27 @@
+{
+  "engine": "Phaser 4.0.0",
+  "before": {
+    "motion": {
+      "dx": 7.000000000000199,
+      "dy": 0,
+      "clip": "idle",
+      "facing": "right"
+    },
+    "props": 12,
+    "totalCells": 120
+  },
+  "after": {
+    "motion": {
+      "dx": 7.000000000000199,
+      "dy": 0,
+      "clip": "idle",
+      "facing": "right"
+    },
+    "props": 12,
+    "totalCells": 120
+  },
+  "sameTerrainCollisionAndProps": true,
+  "realBrowser": true,
+  "errors": 0,
+  "scope": "Actual exported scene startup + right-key movement parity; not comprehensive gameplay."
+}
