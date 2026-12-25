@@ -8,6 +8,10 @@ Spriteforge lokal 2D resurs studiyasıdır. Brauzerdə resurs yaradın, qatları
 
 Bazar səhnəsi Spriteforge-dan ixrac edilib. Zəng proqramın kətanında çəkilib; başqa dekorlar orijinal nümunə qrafikası kimi redaktora gətirilib.
 
+![Qarlı ağaclar, taxta ev, odunluq, əyri cığırlar, baca tüstüsü və qış personajı](images/native/winter-hearth.png)
+
+**Winter Hearth — 0.6 praktiki pilotu:** SpriteForge-un mövcud native alətləri ilə çəkilən orijinal, redaktə olunan qatlar və qış xəritəsi. 12 tüstü kadrı və dörd istiqamətli personaj real Godot/Phaser oynatmasında yoxlanıb. [Sınaq, mənbə iş axını və bədii sərhədlər](WINTER-HEARTH-PILOT-06.az.md). Premium keyfiyyət və universal generator iddiası deyil.
+
 ## Quraşdırma
 
 Node.js 24 və ya yeni versiya tələb olunur. Layihənin qovluğunda işlədin.

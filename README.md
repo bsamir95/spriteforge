@@ -8,6 +8,10 @@
 
 **Caspian Fish Market** is a Spriteforge Scene Editor export at 2× nearest-neighbor scale. The bell was drawn point by point on a blank Spriteforge canvas. The other market props are original sample artwork brought into the editor; the terrain, placements, and export are assembled in Spriteforge. None of the gallery uses the bundled AI starter art.
 
+![Winter Hearth: original snowy pines, wood lodge and shed, curved tracks, chimney smoke and a winter traveler](docs/images/native/winter-hearth.png)
+
+**Winter Hearth — 0.6 practical pilot.** Original native layered sprites and animated chimney smoke were authored using SpriteForge tools and assembled in an editable 512×384 scene. The 12-frame smoke loop and four-direction winter traveler were tested in actual Godot and Phaser playback. [Evidence, source workflow and artistic limits (AZ)](docs/WINTER-HEARTH-PILOT-06.az.md). This is a verified practical pilot, not an assertion of premium artwork or universal generation.
+
 ## Procedural Asset Generator
 
 ![Six 32 px Spriteforge inventory items in a shared 3/4 view](docs/images/native/field-kit.png)
