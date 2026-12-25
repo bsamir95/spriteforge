@@ -98,3 +98,9 @@ node sample/mcp-final-06-audit/aggregate-trace.mjs \\
 ```
 
 Bu suite lokal düzəlişdən əvvəlki bazanın tam izidir; düzəlişin iki yeni regressiya sınağı ayrıca keçib. Son birləşdirilmiş 0.6 namizədin suite nəticəsini release rəhbəri ayrıca verməlidir. Auditorun faktiki nəticələri məhz bu sənəddəki hədlərlə məhdudlaşır.
+
+## RC rəhbərinin iki müsbət asılılıq sınağı
+
+Yuxarıdakı iz matrisində pozitiv dəlili olmayan son iki ID 0.6.0-rc.1 kodunda ayrıca faktiki compact lean MCP stdio çağırışı ilə yoxlanıldı. Yerli yaddaş layihəsində əvvəl 32px Blob47 atlas quruldu, sonra `autotile.validate_tileset` həmin asset-i yoxladı: **Passed, 47 maska / 256 kombinasiya / 338 uyğun cüt / 0 tikiş, layihə versiyası dəyişmədi**. İkinci sınaqda real native iki otaqlı tikili preview və fingerprint ilə apply edildi, `building_constructor.placement` onun [71,79] pivotunu və altı canon collision düzbucaqlısını piksel-dəqiq qaytardı, təkrar çağırış eyni, versiya dəyişmədi. `sample/mcp-final-06-audit/dependent-positive.mjs` və JSON sübutu.
+
+Beləliklə bazanın tam iz, sxem/validation smoke, lokal Python və bu iki real RC ssenarisi birlikdə **377/377 alətdə ən az bir uğurlu lokal çağırış** müşahidəsini təsdiqləyir. Bu 377 alətin hər bir mümkün parametr kombinasiyası, hər transportda semantik nəticəsi və hər UI düyməsinin müstəqil acceptance testi deyil. Xüsusi Vision provider yalnız loopback fixture-də, canlı açarla deyil. Baza matrisi dəyişdirilməyib; əlavə RC dəlili ilə birləşdirilmiş `tool-matrix-rc.json` saxlanılıb.
