@@ -1,0 +1,1249 @@
+{
+  "source": "sample/scene-editable-closure-pro/evidence/field-selected.spriteforge",
+  "sourceSha256": "6084db2822753a81910c0da1bac10afa4cf2853dda644ea1931aaef77db738a7",
+  "sceneSha256": "aec6d733c3a0b39a4e3e17e173ef44d49f572d84e8654b95f4df0289cc022e60",
+  "projectProfile": {
+    "name": "Willow Market study",
+    "locked": false,
+    "palette": [
+      "#342A32",
+      "#503C42",
+      "#694936",
+      "#896047",
+      "#B47B52",
+      "#D9A36A",
+      "#EAC58A",
+      "#51505B",
+      "#6B6870",
+      "#8A8580",
+      "#ADA49A",
+      "#D1C5B0",
+      "#28483D",
+      "#3E6548",
+      "#58804D",
+      "#79A15A",
+      "#A9BC72",
+      "#633E49",
+      "#94534D",
+      "#BD7459",
+      "#DE9B70",
+      "#31535A",
+      "#47777C",
+      "#70A2A0",
+      "#A4C7B8",
+      "#B18B52",
+      "#E0B969",
+      "#F1D79A"
+    ]
+  },
+  "existingSources": [
+    {
+      "name": "quiet-meadow-a",
+      "archiveSha256": "bf880bb10ff20ce9025c681b3c5bd95c45cf0976058b79b89f8a28b91a58d9ca",
+      "renderSha256": "9424b2c9da74cc5393c0f13db806490329c4da1cb79af820d67530cc19eddf19",
+      "layers": 3,
+      "visiblePalette": {
+        "paletteColors": 28,
+        "insidePixels": 0,
+        "outsidePixels": 1024,
+        "insideColors": 0,
+        "outsideColors": 5,
+        "membershipRatio": 0,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 3.0786,
+          "p95": 4.4536,
+          "max": 4.4536
+        }
+      }
+    },
+    {
+      "name": "quiet-meadow-b",
+      "archiveSha256": "591be5971fabf5facf3ddf77214b7cb964d43aedf3c5784531b0f09838caa086",
+      "renderSha256": "4cfaef6d7e65e348ae9236b48d9b48d511c4a2bac1f29865b4572c7b7bea6bf9",
+      "layers": 3,
+      "visiblePalette": {
+        "paletteColors": 28,
+        "insidePixels": 0,
+        "outsidePixels": 1024,
+        "insideColors": 0,
+        "outsideColors": 5,
+        "membershipRatio": 0,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 3.0827,
+          "p95": 4.4536,
+          "max": 4.4536
+        }
+      }
+    },
+    {
+      "name": "quiet-meadow-c",
+      "archiveSha256": "ac794491521fecc1e7a5e2097e8daf19d8bac8aa2eac1500e5e27494014e8aa7",
+      "renderSha256": "803f42c0245d44c16c54920756e6e0a0c5f3a7c62327325216f830bbfa700c42",
+      "layers": 5,
+      "visiblePalette": {
+        "paletteColors": 28,
+        "insidePixels": 0,
+        "outsidePixels": 1024,
+        "insideColors": 0,
+        "outsideColors": 5,
+        "membershipRatio": 0,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 3.0451,
+          "p95": 3.0152,
+          "max": 4.4536
+        }
+      }
+    },
+    {
+      "name": "quiet-track-a",
+      "archiveSha256": "6d65dc358cce2fc7c77849ee714bb5ae7d060c11a47b6965b43dff3dd7335b12",
+      "renderSha256": "ec42a64161d36ba17b95c8551bda69a4d18686ce84255b29204f0fbf4b582544",
+      "layers": 4,
+      "visiblePalette": {
+        "paletteColors": 28,
+        "insidePixels": 0,
+        "outsidePixels": 1024,
+        "insideColors": 0,
+        "outsideColors": 8,
+        "membershipRatio": 0,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 3.5427,
+          "p95": 4.0408,
+          "max": 5.2676
+        }
+      }
+    },
+    {
+      "name": "quiet-track-b",
+      "archiveSha256": "cdc3b2f2ac45b1a6fdb7977f2b723b2fdd13aabdca33b9a31366673150d45744",
+      "renderSha256": "ace9e9561646b8096f420ba20eb9b13111b64ed23e9577eff93f6e5a7f8d45be",
+      "layers": 6,
+      "visiblePalette": {
+        "paletteColors": 28,
+        "insidePixels": 0,
+        "outsidePixels": 1024,
+        "insideColors": 0,
+        "outsideColors": 8,
+        "membershipRatio": 0,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 3.5142,
+          "p95": 3.7065,
+          "max": 5.2676
+        }
+      }
+    },
+    {
+      "name": "quiet-track-c",
+      "archiveSha256": "ee7f1c3da8132633b028182f05d8ee2a423553408228555bcf8f2568e5ee36cd",
+      "renderSha256": "e8c4f4efb8579427182a5bb61a079a56b6f75940822aac62acd12355f91fbf08",
+      "layers": 6,
+      "visiblePalette": {
+        "paletteColors": 28,
+        "insidePixels": 0,
+        "outsidePixels": 1024,
+        "insideColors": 0,
+        "outsideColors": 7,
+        "membershipRatio": 0,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 3.495,
+          "p95": 3.7065,
+          "max": 5.2676
+        }
+      }
+    }
+  ],
+  "grid": [
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "001111111100",
+    "011111111110",
+    "111111111111",
+    "000011001110",
+    "000011000110",
+    "000000000110",
+    "000000000110"
+  ],
+  "old": {
+    "hash": "115e2a502575a70a80b26e57face6d3ee06b4efa8bdb55584946a10783063fcb",
+    "mapPalette": {
+      "paletteColors": 28,
+      "insidePixels": 86900,
+      "outsidePixels": 35980,
+      "insideColors": 4,
+      "outsideColors": 40,
+      "membershipRatio": 0.7072,
+      "distance": {
+        "status": "measured",
+        "method": "OKLab×100",
+        "weight": "visible-pixels",
+        "mean": 0.8122,
+        "p95": 2.567,
+        "max": 5.8598
+      }
+    },
+    "atlasPalette": {
+      "paletteColors": 28,
+      "insidePixels": 17765,
+      "outsidePixels": 47771,
+      "insideColors": 4,
+      "outsideColors": 45,
+      "membershipRatio": 0.2711,
+      "distance": {
+        "status": "measured",
+        "method": "OKLab×100",
+        "weight": "visible-pixels",
+        "mean": 2.0146,
+        "p95": 4.7767,
+        "max": 5.8598
+      }
+    },
+    "pureGrass": {
+      "pureCells": 41,
+      "distinctUsed": 5,
+      "used": {
+        "48": 12,
+        "49": 10,
+        "50": 4,
+        "51": 4,
+        "52": 11
+      },
+      "nonDominantPct": 3.44,
+      "highContrastPct": 3.44,
+      "lags": {
+        "1": {
+          "pairs": 55,
+          "identicalPct": 36.36,
+          "near3Pct": 36.36
+        },
+        "2": {
+          "pairs": 32,
+          "identicalPct": 21.88,
+          "near3Pct": 21.88
+        },
+        "4": {
+          "pairs": 26,
+          "identicalPct": 26.92,
+          "near3Pct": 26.92
+        },
+        "8": {
+          "pairs": 4,
+          "identicalPct": 25,
+          "near3Pct": 25
+        }
+      }
+    },
+    "pureSoil": {
+      "pureCells": 7,
+      "distinctUsed": 3,
+      "used": {
+        "53": 3,
+        "54": 3,
+        "55": 1
+      },
+      "nonDominantPct": 9.22,
+      "highContrastPct": 6.86,
+      "lags": {
+        "1": {
+          "pairs": 5,
+          "identicalPct": 20,
+          "near3Pct": 20
+        },
+        "2": {
+          "pairs": 4,
+          "identicalPct": 25,
+          "near3Pct": 25
+        },
+        "4": {
+          "pairs": 2,
+          "identicalPct": 0,
+          "near3Pct": 0
+        },
+        "8": {
+          "pairs": 0,
+          "identicalPct": null,
+          "near3Pct": null
+        }
+      }
+    },
+    "validation": {
+      "status": "Passed",
+      "combinations": 256,
+      "unique": 47,
+      "empty": [],
+      "pairsChecked": 338,
+      "seams": 0,
+      "examples": [],
+      "errors": [],
+      "variants": {
+        "pairsChecked": 412,
+        "seams": 0,
+        "distinctSoil": 5,
+        "distinctGrass": 5,
+        "distinctTransitions": {
+          "24": 3,
+          "31": 3,
+          "38": 3,
+          "42": 3
+        }
+      }
+    },
+    "recipe": {
+      "version": 1,
+      "rendererRevision": 7,
+      "tileSize": 32,
+      "foreground": "soil",
+      "background": "grass",
+      "system": "blob47",
+      "edgeStyle": "rounded",
+      "seed": 73,
+      "extend": false,
+      "preset": "project",
+      "profile": {
+        "palette": [
+          "#342a32",
+          "#503c42",
+          "#694936",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#eac58a",
+          "#51505b",
+          "#6b6870",
+          "#8a8580",
+          "#ada49a",
+          "#d1c5b0",
+          "#28483d",
+          "#3e6548",
+          "#58804d",
+          "#79a15a",
+          "#a9bc72",
+          "#633e49",
+          "#94534d",
+          "#bd7459",
+          "#de9b70",
+          "#31535a",
+          "#47777c",
+          "#70a2a0",
+          "#a4c7b8",
+          "#b18b52",
+          "#e0b969",
+          "#f1d79a"
+        ],
+        "locked": false,
+        "materials": {
+          "grass": [
+            "#28483d",
+            "#3e6548",
+            "#58804d",
+            "#79a15a"
+          ]
+        }
+      }
+    },
+    "authored": null
+  },
+  "candidates": {
+    "neighbor": {
+      "hash": "75b406b063c0201f659b6f1b624aa7fe468998d525107142e4b3d6da47cde9dc",
+      "mapPalette": {
+        "paletteColors": 28,
+        "insidePixels": 0,
+        "outsidePixels": 122880,
+        "insideColors": 0,
+        "outsideColors": 13,
+        "membershipRatio": 0,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 3.2061,
+          "p95": 4.3824,
+          "max": 5.2676
+        }
+      },
+      "atlasPalette": {
+        "paletteColors": 28,
+        "insidePixels": 0,
+        "outsidePixels": 56320,
+        "insideColors": 0,
+        "outsideColors": 13,
+        "membershipRatio": 0,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 3.4187,
+          "p95": 4.3824,
+          "max": 5.2676
+        }
+      },
+      "pureGrass": {
+        "pureCells": 41,
+        "distinctUsed": 3,
+        "used": {
+          "48": 14,
+          "49": 12,
+          "50": 15
+        },
+        "nonDominantPct": 10.38,
+        "highContrastPct": 0.42,
+        "lags": {
+          "1": {
+            "pairs": 55,
+            "identicalPct": 16.36,
+            "near3Pct": 16.36
+          },
+          "2": {
+            "pairs": 32,
+            "identicalPct": 28.13,
+            "near3Pct": 28.13
+          },
+          "4": {
+            "pairs": 26,
+            "identicalPct": 50,
+            "near3Pct": 50
+          },
+          "8": {
+            "pairs": 4,
+            "identicalPct": 0,
+            "near3Pct": 0
+          }
+        }
+      },
+      "pureSoil": {
+        "pureCells": 7,
+        "distinctUsed": 3,
+        "used": {
+          "46": 3,
+          "54": 2,
+          "55": 2
+        },
+        "nonDominantPct": 10.06,
+        "highContrastPct": 2.48,
+        "lags": {
+          "1": {
+            "pairs": 5,
+            "identicalPct": 20,
+            "near3Pct": 20
+          },
+          "2": {
+            "pairs": 4,
+            "identicalPct": 0,
+            "near3Pct": 0
+          },
+          "4": {
+            "pairs": 2,
+            "identicalPct": 0,
+            "near3Pct": 0
+          },
+          "8": {
+            "pairs": 0,
+            "identicalPct": null,
+            "near3Pct": null
+          }
+        }
+      },
+      "validation": {
+        "status": "Passed",
+        "combinations": 256,
+        "unique": 47,
+        "empty": [],
+        "pairsChecked": 420,
+        "seams": 0,
+        "examples": [],
+        "errors": [],
+        "foregroundSeams": 0,
+        "backgroundSeams": 0,
+        "repeatSeams": 0,
+        "backgroundExamples": [],
+        "repeatExamples": [],
+        "palette": [
+          "#506f4f",
+          "#647f57",
+          "#68845a",
+          "#6e895d",
+          "#7c9765",
+          "#7d7c6b",
+          "#94775c",
+          "#9a9180",
+          "#9d8163",
+          "#a68a6b",
+          "#af9272",
+          "#b1a18b",
+          "#b69a78"
+        ]
+      },
+      "recipe": {
+        "version": 1,
+        "rendererRevision": 4,
+        "tileSize": 32,
+        "foreground": "stone",
+        "background": "grass",
+        "system": "blob47",
+        "edgeStyle": "rounded",
+        "seed": 0,
+        "extend": false,
+        "preset": "project",
+        "profile": {
+          "palette": [
+            "#342a32",
+            "#503c42",
+            "#694936",
+            "#896047",
+            "#b47b52",
+            "#d9a36a",
+            "#eac58a",
+            "#51505b",
+            "#6b6870",
+            "#8a8580",
+            "#ada49a",
+            "#d1c5b0",
+            "#28483d",
+            "#3e6548",
+            "#58804d",
+            "#79a15a",
+            "#a9bc72",
+            "#633e49",
+            "#94534d",
+            "#bd7459",
+            "#de9b70",
+            "#31535a",
+            "#47777c",
+            "#70a2a0",
+            "#a4c7b8",
+            "#b18b52",
+            "#e0b969",
+            "#f1d79a"
+          ],
+          "locked": false,
+          "materials": {
+            "grass": [
+              "#28483d",
+              "#3e6548",
+              "#58804d",
+              "#79a15a"
+            ]
+          }
+        }
+      },
+      "authored": {
+        "image": "source-atlas.png",
+        "assignments": [
+          {
+            "mask": 0,
+            "tileId": 0
+          },
+          {
+            "mask": 1,
+            "tileId": 1
+          },
+          {
+            "mask": 2,
+            "tileId": 2
+          },
+          {
+            "mask": 3,
+            "tileId": 3
+          },
+          {
+            "mask": 4,
+            "tileId": 4
+          },
+          {
+            "mask": 5,
+            "tileId": 5
+          },
+          {
+            "mask": 6,
+            "tileId": 6
+          },
+          {
+            "mask": 7,
+            "tileId": 7
+          },
+          {
+            "mask": 8,
+            "tileId": 8
+          },
+          {
+            "mask": 9,
+            "tileId": 9
+          },
+          {
+            "mask": 10,
+            "tileId": 10
+          },
+          {
+            "mask": 11,
+            "tileId": 11
+          },
+          {
+            "mask": 12,
+            "tileId": 12
+          },
+          {
+            "mask": 13,
+            "tileId": 13
+          },
+          {
+            "mask": 14,
+            "tileId": 14
+          },
+          {
+            "mask": 15,
+            "tileId": 15
+          },
+          {
+            "mask": 19,
+            "tileId": 16
+          },
+          {
+            "mask": 23,
+            "tileId": 17
+          },
+          {
+            "mask": 27,
+            "tileId": 18
+          },
+          {
+            "mask": 31,
+            "tileId": 19
+          },
+          {
+            "mask": 38,
+            "tileId": 20
+          },
+          {
+            "mask": 39,
+            "tileId": 21
+          },
+          {
+            "mask": 46,
+            "tileId": 22
+          },
+          {
+            "mask": 47,
+            "tileId": 23
+          },
+          {
+            "mask": 55,
+            "tileId": 24
+          },
+          {
+            "mask": 63,
+            "tileId": 25
+          },
+          {
+            "mask": 76,
+            "tileId": 26
+          },
+          {
+            "mask": 77,
+            "tileId": 27
+          },
+          {
+            "mask": 78,
+            "tileId": 28
+          },
+          {
+            "mask": 79,
+            "tileId": 29
+          },
+          {
+            "mask": 95,
+            "tileId": 30
+          },
+          {
+            "mask": 110,
+            "tileId": 31
+          },
+          {
+            "mask": 111,
+            "tileId": 32
+          },
+          {
+            "mask": 127,
+            "tileId": 33
+          },
+          {
+            "mask": 137,
+            "tileId": 34
+          },
+          {
+            "mask": 139,
+            "tileId": 35
+          },
+          {
+            "mask": 141,
+            "tileId": 36
+          },
+          {
+            "mask": 143,
+            "tileId": 37
+          },
+          {
+            "mask": 155,
+            "tileId": 38
+          },
+          {
+            "mask": 159,
+            "tileId": 39
+          },
+          {
+            "mask": 175,
+            "tileId": 40
+          },
+          {
+            "mask": 191,
+            "tileId": 41
+          },
+          {
+            "mask": 205,
+            "tileId": 42
+          },
+          {
+            "mask": 207,
+            "tileId": 43
+          },
+          {
+            "mask": 223,
+            "tileId": 44
+          },
+          {
+            "mask": 239,
+            "tileId": 45
+          },
+          {
+            "mask": 255,
+            "tileId": 46
+          }
+        ],
+        "backgroundTileId": 48,
+        "variants": [
+          {
+            "mask": null,
+            "tileId": 51
+          },
+          {
+            "mask": null,
+            "tileId": 52
+          },
+          {
+            "mask": 55,
+            "tileId": 53
+          },
+          {
+            "mask": 110,
+            "tileId": 54
+          },
+          {
+            "mask": 155,
+            "tileId": 55
+          },
+          {
+            "mask": 255,
+            "tileId": 49
+          },
+          {
+            "mask": 255,
+            "tileId": 50
+          }
+        ],
+        "distribution": "neighbor",
+        "boundary": {
+          "mode": "organic",
+          "strength": 2,
+          "seed": 97,
+          "foregroundGuideColors": [
+            "#7d7c6b",
+            "#9a9180",
+            "#b1a18b"
+          ],
+          "backgroundGuideColors": [
+            "#506f4f",
+            "#7c9765"
+          ],
+          "contact": {
+            "side": "foreground",
+            "color": "#94775c"
+          }
+        },
+        "sha256": {
+          "png": "d9afaf4260359a686fadf06c68b142f4fae531ecd3ee0b03e438e9b37586f59a",
+          "rgba": "c63b8e7cf41b620823831a91bf462e640ed8faf068779c9870d6bccbf2b6a3d2"
+        }
+      }
+    },
+    "weighted": {
+      "hash": "43d7b8cb47161903cf8c0f8de08c597ff0345ae7a0e6b2ba3e8751ef1a2edad0",
+      "mapPalette": {
+        "paletteColors": 28,
+        "insidePixels": 0,
+        "outsidePixels": 122880,
+        "insideColors": 0,
+        "outsideColors": 13,
+        "membershipRatio": 0,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 3.2032,
+          "p95": 4.3824,
+          "max": 5.2676
+        }
+      },
+      "atlasPalette": {
+        "paletteColors": 28,
+        "insidePixels": 0,
+        "outsidePixels": 56320,
+        "insideColors": 0,
+        "outsideColors": 13,
+        "membershipRatio": 0,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 3.4187,
+          "p95": 4.3824,
+          "max": 5.2676
+        }
+      },
+      "pureGrass": {
+        "pureCells": 41,
+        "distinctUsed": 3,
+        "used": {
+          "48": 5,
+          "49": 15,
+          "50": 21
+        },
+        "nonDominantPct": 9.35,
+        "highContrastPct": 0.33,
+        "lags": {
+          "1": {
+            "pairs": 55,
+            "identicalPct": 16.36,
+            "near3Pct": 16.36
+          },
+          "2": {
+            "pairs": 32,
+            "identicalPct": 53.13,
+            "near3Pct": 53.13
+          },
+          "4": {
+            "pairs": 26,
+            "identicalPct": 38.46,
+            "near3Pct": 38.46
+          },
+          "8": {
+            "pairs": 4,
+            "identicalPct": 75,
+            "near3Pct": 75
+          }
+        }
+      },
+      "pureSoil": {
+        "pureCells": 7,
+        "distinctUsed": 3,
+        "used": {
+          "46": 1,
+          "54": 3,
+          "55": 3
+        },
+        "nonDominantPct": 7.81,
+        "highContrastPct": 1.87,
+        "lags": {
+          "1": {
+            "pairs": 5,
+            "identicalPct": 0,
+            "near3Pct": 0
+          },
+          "2": {
+            "pairs": 4,
+            "identicalPct": 50,
+            "near3Pct": 50
+          },
+          "4": {
+            "pairs": 2,
+            "identicalPct": 0,
+            "near3Pct": 0
+          },
+          "8": {
+            "pairs": 0,
+            "identicalPct": null,
+            "near3Pct": null
+          }
+        }
+      },
+      "validation": {
+        "status": "Passed",
+        "combinations": 256,
+        "unique": 47,
+        "empty": [],
+        "pairsChecked": 420,
+        "seams": 0,
+        "examples": [],
+        "errors": [],
+        "foregroundSeams": 0,
+        "backgroundSeams": 0,
+        "repeatSeams": 0,
+        "backgroundExamples": [],
+        "repeatExamples": [],
+        "palette": [
+          "#506f4f",
+          "#647f57",
+          "#68845a",
+          "#6e895d",
+          "#7c9765",
+          "#7d7c6b",
+          "#94775c",
+          "#9a9180",
+          "#9d8163",
+          "#a68a6b",
+          "#af9272",
+          "#b1a18b",
+          "#b69a78"
+        ]
+      },
+      "recipe": {
+        "version": 1,
+        "rendererRevision": 4,
+        "tileSize": 32,
+        "foreground": "stone",
+        "background": "grass",
+        "system": "blob47",
+        "edgeStyle": "rounded",
+        "seed": 0,
+        "extend": false,
+        "preset": "project",
+        "profile": {
+          "palette": [
+            "#342a32",
+            "#503c42",
+            "#694936",
+            "#896047",
+            "#b47b52",
+            "#d9a36a",
+            "#eac58a",
+            "#51505b",
+            "#6b6870",
+            "#8a8580",
+            "#ada49a",
+            "#d1c5b0",
+            "#28483d",
+            "#3e6548",
+            "#58804d",
+            "#79a15a",
+            "#a9bc72",
+            "#633e49",
+            "#94534d",
+            "#bd7459",
+            "#de9b70",
+            "#31535a",
+            "#47777c",
+            "#70a2a0",
+            "#a4c7b8",
+            "#b18b52",
+            "#e0b969",
+            "#f1d79a"
+          ],
+          "locked": false,
+          "materials": {
+            "grass": [
+              "#28483d",
+              "#3e6548",
+              "#58804d",
+              "#79a15a"
+            ]
+          }
+        }
+      },
+      "authored": {
+        "image": "source-atlas.png",
+        "assignments": [
+          {
+            "mask": 0,
+            "tileId": 0
+          },
+          {
+            "mask": 1,
+            "tileId": 1
+          },
+          {
+            "mask": 2,
+            "tileId": 2
+          },
+          {
+            "mask": 3,
+            "tileId": 3
+          },
+          {
+            "mask": 4,
+            "tileId": 4
+          },
+          {
+            "mask": 5,
+            "tileId": 5
+          },
+          {
+            "mask": 6,
+            "tileId": 6
+          },
+          {
+            "mask": 7,
+            "tileId": 7
+          },
+          {
+            "mask": 8,
+            "tileId": 8
+          },
+          {
+            "mask": 9,
+            "tileId": 9
+          },
+          {
+            "mask": 10,
+            "tileId": 10
+          },
+          {
+            "mask": 11,
+            "tileId": 11
+          },
+          {
+            "mask": 12,
+            "tileId": 12
+          },
+          {
+            "mask": 13,
+            "tileId": 13
+          },
+          {
+            "mask": 14,
+            "tileId": 14
+          },
+          {
+            "mask": 15,
+            "tileId": 15
+          },
+          {
+            "mask": 19,
+            "tileId": 16
+          },
+          {
+            "mask": 23,
+            "tileId": 17
+          },
+          {
+            "mask": 27,
+            "tileId": 18
+          },
+          {
+            "mask": 31,
+            "tileId": 19
+          },
+          {
+            "mask": 38,
+            "tileId": 20
+          },
+          {
+            "mask": 39,
+            "tileId": 21
+          },
+          {
+            "mask": 46,
+            "tileId": 22
+          },
+          {
+            "mask": 47,
+            "tileId": 23
+          },
+          {
+            "mask": 55,
+            "tileId": 24
+          },
+          {
+            "mask": 63,
+            "tileId": 25
+          },
+          {
+            "mask": 76,
+            "tileId": 26
+          },
+          {
+            "mask": 77,
+            "tileId": 27
+          },
+          {
+            "mask": 78,
+            "tileId": 28
+          },
+          {
+            "mask": 79,
+            "tileId": 29
+          },
+          {
+            "mask": 95,
+            "tileId": 30
+          },
+          {
+            "mask": 110,
+            "tileId": 31
+          },
+          {
+            "mask": 111,
+            "tileId": 32
+          },
+          {
+            "mask": 127,
+            "tileId": 33
+          },
+          {
+            "mask": 137,
+            "tileId": 34
+          },
+          {
+            "mask": 139,
+            "tileId": 35
+          },
+          {
+            "mask": 141,
+            "tileId": 36
+          },
+          {
+            "mask": 143,
+            "tileId": 37
+          },
+          {
+            "mask": 155,
+            "tileId": 38
+          },
+          {
+            "mask": 159,
+            "tileId": 39
+          },
+          {
+            "mask": 175,
+            "tileId": 40
+          },
+          {
+            "mask": 191,
+            "tileId": 41
+          },
+          {
+            "mask": 205,
+            "tileId": 42
+          },
+          {
+            "mask": 207,
+            "tileId": 43
+          },
+          {
+            "mask": 223,
+            "tileId": 44
+          },
+          {
+            "mask": 239,
+            "tileId": 45
+          },
+          {
+            "mask": 255,
+            "tileId": 46
+          }
+        ],
+        "backgroundTileId": 48,
+        "variants": [
+          {
+            "mask": null,
+            "tileId": 51
+          },
+          {
+            "mask": null,
+            "tileId": 52
+          },
+          {
+            "mask": 55,
+            "tileId": 53
+          },
+          {
+            "mask": 110,
+            "tileId": 54
+          },
+          {
+            "mask": 155,
+            "tileId": 55
+          },
+          {
+            "mask": 255,
+            "tileId": 49
+          },
+          {
+            "mask": 255,
+            "tileId": 50
+          }
+        ],
+        "distribution": "quiet",
+        "variantWeights": {
+          "foreground": [
+            1,
+            3,
+            3
+          ],
+          "background": [
+            1,
+            3,
+            3
+          ]
+        },
+        "boundary": {
+          "mode": "organic",
+          "strength": 2,
+          "seed": 97,
+          "foregroundGuideColors": [
+            "#7d7c6b",
+            "#9a9180",
+            "#b1a18b"
+          ],
+          "backgroundGuideColors": [
+            "#506f4f",
+            "#7c9765"
+          ],
+          "contact": {
+            "side": "foreground",
+            "color": "#94775c"
+          }
+        },
+        "sha256": {
+          "png": "d9afaf4260359a686fadf06c68b142f4fae531ecd3ee0b03e438e9b37586f59a",
+          "rgba": "c63b8e7cf41b620823831a91bf462e640ed8faf068779c9870d6bccbf2b6a3d2"
+        }
+      }
+    }
+  },
+  "sameGridAndMaskLookup": true,
+  "seedReplayExact": true,
+  "sourceSceneUnchanged": true,
+  "sourceTerrainUnchanged": true,
+  "sourceStyleUnchanged": true,
+  "sourceArtReusedUnmodified": true,
+  "migrationAccepted": false,
+  "engineRuntimeExecuted": false,
+  "reason": "Existing Pilot10 quiet material belongs to another palette. Authored rev4 is generic foreground/background (recipe stone/grass) and not new soil gameplay semantics. Read-only terrain comparison; no field or scene substitution."
+}

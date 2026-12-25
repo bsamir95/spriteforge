@@ -357,3 +357,8 @@ Style DNA 24ec9f3 üzərində ayrıca source-only pilot. Mövcud approximate gri
 
 ### 2026-12-25 — scoped terrain palette research (opt-in, rejected art gate)
 Style DNA rev9 palette limit probleminin ayrıca read-only pilotu: canonical28 + əvvəlcədən seçilmiş 12 material swatch (old muted soil + field + boundary), iki seed73/509 eyni source grid. Rev9 unlocked 93/88 rəng, strict locked 8/8, scoped 15/16, 100% **expanded palette**, canonical-only map 59,26/60,37%; 256→47 masks, 338+412 pair, 0 seams, 5/5 base &4×3 keçid, exact preview/export/repeat ZIP və source unchanged. Root replay map/atlas/ZIP byte-exact hər seed. Müstəqil vizual: orange flatten düzəldi, yeni patch/grass ritmi təkrarlı, rev7 üstün; heç bir avtomatik qəbul, dəyişiklik, reward və yeni runtime iddiası yoxdur. Səbəb növbəti mərhələ üçün sahə səviyyəli tekstura variasiyasıdır, tək palitra deyil. Bax sample/style-terrain-palette-pilot/README.az.md.
+
+Detail-preservation sonrası real Python+Chromium full regression: 899 test / 898 pass / 0 fail / 1 optional skip. Mərhələ commit 6c942c4, scoped terrain palette d64dce2 və doc ed231a3.
+
+### 2026-12-25 — quiet terrain reuse audit
+Əvvəlki Pilot10-un altı editable native 32px tile-ı real SDK restore, eyni Willow grid, iki mövcud distribution variantı, 256→47 mask, 420 seam pair/0, replay exact, source scene/profile untouched. 0% current canonical palette, pure grass contrast 3,44%→0,42/0,33% amma 64px duplicate 21,88%→28,13/53,13%; rev7 vizual üstün, yeni generator təkrarlanmadı, transfer rejected. Generic authored rev4 metadata stone/grass, soil gameplay/collision iddia edilmir. Bax sample/style-terrain-reuse-pilot/README.az.md.
