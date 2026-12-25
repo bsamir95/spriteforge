@@ -1,0 +1,71 @@
+{
+  "sourceId": "d4b969d8-c34",
+  "sourceHash": "64876ba43050f45c26f98911624f2429f60707624d6d631dbeea9608d4a00e44",
+  "authoredDonorHash": "b518d611899bac702f8b5c47041772693cfc461591fd6bcffa6971a825935bf8",
+  "assetId": "25c6b6c0-7a9",
+  "priorFramesExact": 85,
+  "newFrames": 10,
+  "totalUniqueFrames": 95,
+  "totalClips": 16,
+  "engineOccurrences": 97,
+  "existingClipTags": [
+    "idle",
+    "walk",
+    "run",
+    "floor-pickup",
+    "floor-putdown",
+    "carry-idle",
+    "carry-walk",
+    "dig",
+    "water",
+    "fish-cast",
+    "fish-wait",
+    "fish-reel",
+    "chop"
+  ],
+  "newClips": [
+    {
+      "tag": "attack",
+      "direction": "right",
+      "loop": false,
+      "order": [
+        85,
+        86,
+        86,
+        87
+      ]
+    },
+    {
+      "tag": "jump",
+      "direction": "right",
+      "loop": false,
+      "order": [
+        88,
+        89,
+        90,
+        90,
+        91
+      ]
+    },
+    {
+      "tag": "death",
+      "direction": "right",
+      "loop": false,
+      "order": [
+        92,
+        93,
+        94
+      ]
+    }
+  ],
+  "authoringTools": [
+    "timeline.frame",
+    "skeleton.pose",
+    "timeline.clip"
+  ],
+  "authoringCalls": 66,
+  "sourceExact": true,
+  "portableReopenExact": true,
+  "engineExportsExact": true,
+  "scope": "Side-right existing editable master plus 3 new clips using the explicit pose data manually authored in the browser. No procedural generator. The one modified donor torso pixel was deliberately not transplanted; target art/layer style is preserved. This is a manual pose-transfer diagnostic, not all-direction/premium motion acceptance."
+}

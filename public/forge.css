@@ -385,3 +385,20 @@ dialog.forge {
     display: none;
   }
 }
+
+/* Explicit rig editing never intercepts the normal drawing tools. */
+#board.rig-editing { cursor: move !important; }
+.rig-edit-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  border: 1px solid var(--border);
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.rig-edit-controls label { display: flex; align-items: center; gap: 6px; }
+.rig-edit-controls select { width: auto; max-width: min(160px, 40vw); }
+.rig-edit-controls .rig-edit-hint { flex: 1 1 180px; color: var(--muted); }
+.rig-edit-controls button:disabled { opacity: .4; cursor: not-allowed; }

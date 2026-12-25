@@ -74,6 +74,10 @@ Build an editable pixel-art character, give it a set of game actions, and export
 4. Open **Animation** to scrub, play, or edit a clip. For a first hand-drawn loop, duplicate a frame, redraw the second pose, and set the tag and duration in **Frame settings**. Use the same tag across views for directional export. **Animation preview board** plays the views together.
 5. Keep a **.spriteforge** copy for further editing. In **Export**, choose a directional sheet or an engine profile for delivery.
 
+### Manual rig and reusable motion packs
+
+In **Animation → Canvas rig edit**, select a joint on the canvas or in the bone list; drag a joint to adjust its FK offset, or use the precise pose/IK dialog. One completed drag creates one undoable edit. **Rig → Reuse skeleton** supports explicit artwork-layer mapping and clip selection. **Rig → Append motion pack** previews and appends missing authored clips to a compatible neutral, already-rigged character; it retains the destination art and existing clips and warns when source raster cels or equipment details are not copied. It is not automatic image-to-video or arbitrary rig retargeting. [Manual authoring, real human/animal runtime evidence and package workflow (AZ)](docs/MANUAL-ANIMATION-WORKFLOW-PRO.az.md).
+
 ### Animation gallery
 
 | Mining | Guard | Dodge | Carry |

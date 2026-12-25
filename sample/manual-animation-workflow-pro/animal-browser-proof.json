@@ -1,0 +1,79 @@
+{
+  "sourceUnchanged": true,
+  "result": [
+    {
+      "width": 1440,
+      "locale": "en",
+      "all19BonesSelectable": true,
+      "customKneeUiEdit": true,
+      "other8FramesUnchanged": true,
+      "undoExact": true,
+      "customHoofChainUi": true,
+      "contactLocks": [
+        {
+          "chainId": "near-fore-contact",
+          "target": [
+            29,
+            40
+          ],
+          "actual": [
+            29,
+            40
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "near-fore-contact",
+          "target": [
+            29,
+            40
+          ],
+          "actual": [
+            29,
+            40.00000000000001
+          ],
+          "error": 7.105427357601002e-15
+        }
+      ],
+      "runUnchangedAfterContactLock": true,
+      "noPageErrors": true
+    },
+    {
+      "width": 390,
+      "locale": "az",
+      "all19BonesSelectable": true,
+      "customKneeUiEdit": true,
+      "other8FramesUnchanged": true,
+      "undoExact": true,
+      "customHoofChainUi": true,
+      "contactLocks": [
+        {
+          "chainId": "near-fore-contact",
+          "target": [
+            29,
+            40
+          ],
+          "actual": [
+            29,
+            40
+          ],
+          "error": 0
+        },
+        {
+          "chainId": "near-fore-contact",
+          "target": [
+            29,
+            40
+          ],
+          "actual": [
+            29,
+            40.00000000000001
+          ],
+          "error": 7.105427357601002e-15
+        }
+      ],
+      "runUnchangedAfterContactLock": true,
+      "noPageErrors": true
+    }
+  ]
+}

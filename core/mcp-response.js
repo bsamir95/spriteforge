@@ -51,6 +51,12 @@ export function leanMcpResponse(response) {
     if(result.clip)summary.clip=pick(result.clip,['tag','direction','offset','total','loop'])
     summary.moreEvidence='Exact bone, layer, contact and frame measurements are in structuredContent'
   }
+  if((response.tool==='timeline.preview_motion_pack'||response.tool==='timeline.apply_motion_pack')&&Array.isArray(result.rows)){
+    Object.assign(summary,pick(result,['reviewedVersion','reviewToken','frameCount','maxContactError','donorArtworkTransferred','targetCelLinksDetached']))
+    summary.motionPack=result.rows.map(r=>({tag:r.tag,frames:r.frames.length,occurrences:r.destinationOrder.length,
+      distinctRenders:r.distinctRenders,rasterDependent:r.rasterDependent,warnings:r.warnings,omittedChannels:r.omittedChannels}))
+    summary.note=result.note
+  }
   if(response.tool==='quality.review_style_pack'){
     Object.assign(summary,pick(result,['status','detail','reviewedVersion','summary','flaggedFrameCount','entriesOmitted','detailHint']))
     summary.coverage={assetCount:result.coverage?.length??0,allAssets:result.coverage?.filter(row=>row.coverage==='all').length??0,sampledAssets:result.coverage?.filter(row=>row.coverage==='sampled').length??0}

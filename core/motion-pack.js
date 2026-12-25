@@ -1,0 +1,167 @@
+// Copy authored skeletal motion onto a neutral target drawing without copying
+// the donor's pixels, rig attachments or other action-dependent metadata.
+import { asset, edit, frameIndex, id, label, register, z } from './registry.js'
+import { bitmap, blit, bounds, check, png } from './raster.js'
+import { clipOrder, clipSettings } from './clips.js'
+import { validateClips } from './clip-edit.js'
+import { rigSignature } from './clip-motion.js'
+import { skeletonContacts } from './skeleton.js'
+import { digest, editable, findAsset } from './store.js'
+
+const shape = {
+  sourceAssetId: id,
+  tags: z.array(label).min(1).max(16),
+  targetFrame: frameIndex.default(0),
+}
+const example = { assetId:'target', sourceAssetId:'motion-source', tags:['walk','run'], targetFrame:0 }
+const token = z.string().regex(/^[a-f0-9]{64}$/)
+const directions = new Set(['up','down','left','right','down-left','down-right','up-left','up-right'])
+const has = value => Object.keys(value ?? {}).length > 0
+const view = a => Object.entries(a.directionSet?.members ?? {}).find(([,id])=>id===a.id)?.[0] ??
+  (directions.has(a.generator?.facing) ? a.generator.facing : undefined)
+function facing(a, tag) {
+  const label = clipSettings(a,tag)?.direction
+  const authored = directions.has(label) ? label : undefined
+  const linked = view(a)
+  check(!(authored && linked && authored !== linked), 'Clip direction disagrees with the asset facing')
+  return authored ?? linked ?? 'none'
+}
+function neutral(frame) {
+  return !has(frame.ikTargets) && Object.values(frame.bonePose ?? {}).every(
+    p=>[p.x,p.y,p.degrees].every(v=>v===undefined || v===0))
+}
+function omitted(frames) {
+  const names=new Set()
+  for(const f of frames) {
+    for(const o of Object.values(f.overrides ?? {})) {
+      if(o.pixels!==undefined) names.add('donor-cel-pixels')
+      if(o.celLink!==undefined) names.add('donor-cel-link')
+      if(Object.keys(o).some(k=>k!=='pixels'&&k!=='celLink')) names.add('donor-layer-placement')
+    }
+    if(has(f.layerOrder)) names.add('donor-layer-order')
+    if(has(f.rigAngles)) names.add('donor-legacy-rig-angles')
+    if(f.gameplay!==undefined) names.add('donor-gameplay')
+    if(f.sfx!==undefined) names.add('donor-sfx')
+    if(Object.keys(f).some(k=>!['duration','tag','event','overrides','layerOrder','rigAngles','bonePose','ikTargets','gameplay','sfx'].includes(k))) names.add('donor-other-frame-metadata')
+  }
+  return [...names].sort()
+}
+
+function prepare(ctx, target, o) {
+  editable(target)
+  const source=findAsset(ctx.p,o.sourceAssetId), base=target.frames[o.targetFrame]
+  check(source.id!==target.id,'Choose a different authored motion source')
+  check(source.skeleton && target.skeleton && target.skeleton.bindings.length &&
+    rigSignature(source)===rigSignature(target),
+    'Motion pack requires matching bone geometry, facing and canvas, with bound target artwork')
+  check(base && neutral(base),'Choose a neutral target drawing with no active bone displacement, rotation or IK targets')
+  check(!target.styleFamily,'Duplicate the linked Style Family view before adding animated clips')
+  check(new Set(o.tags).size===o.tags.length,'Choose each motion tag only once')
+  check(o.tags.every(tag=>!target.frames.some(f=>f.tag===tag)&&!clipSettings(target,tag)),
+    'Choose new clip tags only; motion pack never overwrites existing clips')
+  const targetFacing=facing(target,base.tag), specs=[]
+  let total=0
+  for(const tag of o.tags) {
+    const sourceOrder=clipOrder(source,tag), settings=clipSettings(source,tag)
+    check(sourceOrder.length>0 && sourceOrder.every(i=>source.frames[i]?.tag===tag),'No authored clip: '+tag)
+    check(facing(source,tag)===targetFacing,'Motion pack requires matching declared facing: '+tag)
+    // First occurrence order, including an intentionally reordered/held clip.
+    const unique=[...new Set(sourceOrder)]
+    check(unique.length===source.frames.filter(f=>f.tag===tag).length,'Authored order omits clip frames: '+tag)
+    const originals=unique.map(i=>source.frames[i])
+    check(originals.some(f=>has(f.bonePose)||has(f.ikTargets)),'The source clip has no skeletal motion: '+tag)
+    const omittedChannels=omitted(originals)
+    const rasterDependent=omittedChannels.some(n=>['donor-cel-pixels','donor-cel-link','donor-layer-placement','donor-layer-order','donor-legacy-rig-angles'].includes(n))
+    specs.push({tag,direction:settings?.direction??'none',loop:settings?.loop??true, sourceOrder,unique,omittedChannels,rasterDependent})
+    total+=unique.length
+  }
+  check(target.frames.length+total<=240,'Motion pack would exceed 240 unique timeline frames')
+  const columns=Math.min(5,Math.max(...specs.map(s=>s.sourceOrder.length)))
+  const w=target.width*columns,h=target.height*specs.length
+  check(w<=4096&&h<=4096&&w*h<=4194304,'Motion pack comparison exceeds the preview pixel budget')
+  check(target.width*target.height*Math.max(1,target.layers.length)*(total+1)<=16777216,
+    'Motion pack render exceeds the layer-work budget; choose fewer clips')
+  const baseOverrides=structuredClone(base.overrides)
+  // The same hash is safe to share, but a celLink is live editing state:
+  // cloning it would make new frame painting unexpectedly change existing
+  // drawings. Like timeline.cel copy, preserve pixels but detach link IDs.
+  let targetCelLinksDetached=0
+  for(const over of Object.values(baseOverrides)) if(over.celLink!==undefined){
+    delete over.celLink;targetCelLinksDetached++
+  }
+  const oldFrames=target.frames, frames=oldFrames.slice(), clips=target.clips?.slice()??[]
+  const rows=specs.map(spec=>{
+    const mapped=new Map()
+    for(const sourceIndex of spec.unique) {
+      const f=source.frames[sourceIndex]
+      const n={tag:spec.tag,duration:f.duration,overrides:structuredClone(baseOverrides)}
+      if(base.layerOrder!==undefined)n.layerOrder=structuredClone(base.layerOrder)
+      if(base.rigAngles!==undefined)n.rigAngles=structuredClone(base.rigAngles)
+      if(f.event!==undefined)n.event=f.event
+      if(f.bonePose!==undefined)n.bonePose=structuredClone(f.bonePose)
+      if(f.ikTargets!==undefined)n.ikTargets=structuredClone(f.ikTargets)
+      mapped.set(sourceIndex,frames.length)
+      frames.push(n)
+    }
+    const destinationOrder=spec.sourceOrder.map(i=>mapped.get(i))
+    clips.push({tag:spec.tag,direction:spec.direction,loop:spec.loop,order:destinationOrder})
+    const shownCount=Math.min(columns,spec.sourceOrder.length)
+    const shown=Array.from({length:shownCount},(_,column)=>{
+      const pos=shownCount===1?0:Math.round(column*(spec.sourceOrder.length-1)/(shownCount-1))
+      return {index:destinationOrder[pos],sourceIndex:spec.sourceOrder[pos],column}
+    })
+    return {...spec,destinationOrder,mapped,shown}
+  })
+  const proposed={...target,frames,clips}
+  validateClips(proposed)
+  check(bounds(ctx.store.render(target,o.targetFrame)),'The selected target drawing is empty')
+  const strip=bitmap(w,h)
+  for(const [rowIndex,row] of rows.entries()) {
+    const renders=new Map()
+    row.frames=[];row.edgeFrames=[];row.blankFrames=[];row.maxContactError=0
+    for(const [sourceIndex,index] of row.mapped) {
+      const f=frames[index], image=ctx.store.render(proposed,index), b=bounds(image)
+      renders.set(index,image)
+      if(!b)row.blankFrames.push(index)
+      else if(b.x===0||b.y===0||b.x+b.w===image.w||b.y+b.h===image.h)row.edgeFrames.push(index)
+      row.maxContactError=Math.max(row.maxContactError,...skeletonContacts(target.skeleton,f).map(c=>c.error))
+      row.frames.push({index,sourceIndex,duration:f.duration,...(f.event!==undefined?{event:f.event}:{}),rgbaSha256:digest(image.data)})
+    }
+    row.distinctRenders=new Set(row.frames.map(f=>f.rgbaSha256)).size
+    row.staticRender=row.distinctRenders===1
+    row.warnings=[
+      ...(row.rasterDependent?['raster-dependent-donor']:[]),
+      ...(row.staticRender&&row.sourceOrder.length>1?['single-distinct-raster']:[]),
+      ...(row.edgeFrames.length?['canvas-edge-contact']:[]),
+      ...(row.blankFrames.length?['blank-frame']:[]),
+      ...(row.maxContactError>.01?['unreachable-ik-target']:[]),
+    ]
+    for(const {index,column} of row.shown)blit(strip,renders.get(index),column*target.width,rowIndex*target.height)
+    delete row.mapped;delete row.unique
+  }
+  const reviewToken=digest(JSON.stringify({projectId:ctx.p.id,version:ctx.row.version,assetId:target.id,
+    sourceAssetId:source.id,targetFrame:o.targetFrame,tags:o.tags,rows}))
+  const metadata={columns,rows,frameCount:total,reviewedVersion:ctx.row.version,reviewToken,
+    maxContactError:Math.max(0,...rows.map(r=>r.maxContactError)),donorArtworkTransferred:false,targetCelLinksDetached,
+    note:'Only authored donor skeletal keys, clip order, timing and frame events are transferred. Target local drawing is reused; appended frame cels are independent of old linked cels. No donor artwork, props, contact gameplay or audio is synthesized.'}
+  return {frames,clips,metadata,strip}
+}
+register('timeline.preview_motion_pack',
+  'Preview adding selected named authored skeletal clips as new editable frames on a compatible neutral target drawing; preserve donor timing, event and playback order but never donor artwork or action props. Reports omitted donor channels and destination pixel evidence; no project writes.',
+  {...asset,...shape},example,
+  (ctx,o)=>{
+    const {metadata,strip}=prepare(ctx,findAsset(ctx.p,o.assetId),o)
+    return {...metadata,mimeType:'image/png',fileName:'motion-pack-preview.png',data:png(strip).toString('base64')}
+  },'read')
+edit('timeline.apply_motion_pack',
+  'Atomically append the reviewed compatible authored motion pack, copying only skeletal keys, clip timing, frame events and playback order. Existing target artwork, clips and source are untouched. Requires exact preview token and project version.',
+  {...shape,reviewToken:token},{...example,reviewToken:'0'.repeat(64),expectedVersion:1},
+  (ctx,o,target)=>{
+    check(o.expectedVersion!==undefined,'Preview the motion pack and include its reviewed project version')
+    const {frames,clips,metadata}=prepare(ctx,target,o)
+    check(o.reviewToken===metadata.reviewToken,'Motion pack preview changed; review the current selection first','CONFLICT')
+    check(metadata.maxContactError<=.01,'The proposed motion contains an unreachable IK target')
+    check(metadata.rows.every(r=>!r.blankFrames.length),'The proposed pack has blank frames; review target drawing and pose before applying')
+    target.frames=frames;target.clips=clips
+    return metadata
+  })

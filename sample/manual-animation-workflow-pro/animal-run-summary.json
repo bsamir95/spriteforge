@@ -1,0 +1,392 @@
+{
+  "scope": "Manual editable side-view FK run exercise; diagnostic only, no premium artistic, gait physics or ground-contact guarantee",
+  "noGenerator": true,
+  "sourceSha256": "30e3282095a43db81b973125b6fad74e72f1009c7c2530ac78adfa7e19170135",
+  "sourceUnchanged": true,
+  "restExact": true,
+  "portableReopenExact": true,
+  "assetId": "53eac938-01d",
+  "boneCount": 19,
+  "layerCount": 14,
+  "bindingCount": 13,
+  "originalAssetsUnchanged": 8,
+  "originalFramesUnchanged": 80,
+  "frames": [
+    {
+      "index": 1,
+      "phase": "front-reach",
+      "duration": 72,
+      "event": "reach",
+      "rgbaSha256": "c6f5013ee9c2feab6700cfa417975b0263d3fb4f6c2d511b26ed5920952f7d73",
+      "bounds": {
+        "x": 4,
+        "y": 1,
+        "w": 39,
+        "h": 39
+      },
+      "bodyComponents": [
+        603
+      ],
+      "visiblePixels": 603,
+      "maxBoneLengthError": 3.552713678800501e-15,
+      "hooves": {
+        "far-hind-hoof": [
+          12.101059415434094,
+          35.434713546196555
+        ],
+        "near-hind-hoof": [
+          7.6989407997575166,
+          38.73863627557786
+        ],
+        "far-fore-hoof": [
+          36.87118099962559,
+          33.59189090316677
+        ],
+        "near-fore-hoof": [
+          34.647275694124474,
+          37.975678427708104
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "phase": "front-load",
+      "duration": 72,
+      "event": "front_contact",
+      "rgbaSha256": "5c178ac27140382e5943803fb6a24530aa75903bf5aea53be167b9397b7b041d",
+      "bounds": {
+        "x": 4,
+        "y": 2,
+        "w": 40,
+        "h": 40
+      },
+      "bodyComponents": [
+        601
+      ],
+      "visiblePixels": 601,
+      "maxBoneLengthError": 3.552713678800501e-15,
+      "hooves": {
+        "far-hind-hoof": [
+          15.69048081634557,
+          37.56207720835415
+        ],
+        "near-hind-hoof": [
+          13.913228456915826,
+          41.138963192501606
+        ],
+        "far-fore-hoof": [
+          33.60771680302894,
+          35.76265035856508
+        ],
+        "near-fore-hoof": [
+          30.462017823171358,
+          39.91049252634494
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "phase": "fold",
+      "duration": 65,
+      "event": null,
+      "rgbaSha256": "0c6c4863581665d506c211de1f61c22c0306d1c07d9192ea2b2e43a8dea5a08a",
+      "bounds": {
+        "x": 4,
+        "y": 1,
+        "w": 40,
+        "h": 38
+      },
+      "bodyComponents": [
+        552
+      ],
+      "visiblePixels": 552,
+      "maxBoneLengthError": 3.552713678800501e-15,
+      "hooves": {
+        "far-hind-hoof": [
+          20.596919385087205,
+          35.14337145971061
+        ],
+        "near-hind-hoof": [
+          19.873746553798334,
+          37.864771806305605
+        ],
+        "far-fore-hoof": [
+          23.993775530438292,
+          32.643240690667476
+        ],
+        "near-fore-hoof": [
+          20.682078883172426,
+          35.871352417251224
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "phase": "gather",
+      "duration": 68,
+      "event": null,
+      "rgbaSha256": "9ad74c01cbd8fb88b6088823d588b4484e9573cae0323e3184923f2b1c9cc4de",
+      "bounds": {
+        "x": 4,
+        "y": 1,
+        "w": 40,
+        "h": 37
+      },
+      "bodyComponents": [
+        525
+      ],
+      "visiblePixels": 525,
+      "maxBoneLengthError": 5.329070518200751e-15,
+      "hooves": {
+        "far-hind-hoof": [
+          18.784832575373972,
+          33.61181407260962
+        ],
+        "near-hind-hoof": [
+          20.229523594432443,
+          36.85487043997355
+        ],
+        "far-fore-hoof": [
+          21.72416087712553,
+          30.783353186863753
+        ],
+        "near-fore-hoof": [
+          16.461934707003937,
+          32.46551479897377
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "phase": "hind-reach",
+      "duration": 69,
+      "event": null,
+      "rgbaSha256": "71ced38f81fa958bd295c819bcc6c1b89aa7c124f832c4eae48a29e4d47b3dd8",
+      "bounds": {
+        "x": 4,
+        "y": 1,
+        "w": 40,
+        "h": 37
+      },
+      "bodyComponents": [
+        549
+      ],
+      "visiblePixels": 549,
+      "maxBoneLengthError": 4.440892098500626e-15,
+      "hooves": {
+        "far-hind-hoof": [
+          14.877335622064596,
+          33.31027472897107
+        ],
+        "near-hind-hoof": [
+          13.99891775265149,
+          37.4460429108059
+        ],
+        "far-fore-hoof": [
+          24.786587560004033,
+          32.94353847089876
+        ],
+        "near-fore-hoof": [
+          19.52082319783686,
+          35.7994791288373
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "phase": "hind-load",
+      "duration": 72,
+      "event": "hind_contact",
+      "rgbaSha256": "541ff732a20f86b2ce4ebf6b702fdf54b3645721b987f82a52c685d452e8b302",
+      "bounds": {
+        "x": 4,
+        "y": 2,
+        "w": 38,
+        "h": 39
+      },
+      "bodyComponents": [
+        570
+      ],
+      "visiblePixels": 570,
+      "maxBoneLengthError": 3.552713678800501e-15,
+      "hooves": {
+        "far-hind-hoof": [
+          15.664208216692138,
+          35.59193465671497
+        ],
+        "near-hind-hoof": [
+          12.341012367174123,
+          39.810467306871665
+        ],
+        "far-fore-hoof": [
+          27.951105206270704,
+          35.378630277129965
+        ],
+        "near-fore-hoof": [
+          26.51047194163433,
+          39.21791347385917
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "phase": "push-off",
+      "duration": 68,
+      "event": null,
+      "rgbaSha256": "68e9b4c1c18a912de2c4c9cd8a65eec38cd415128fa2eb3399ac2915823fd1e7",
+      "bounds": {
+        "x": 4,
+        "y": 1,
+        "w": 39,
+        "h": 39
+      },
+      "bodyComponents": [
+        583
+      ],
+      "visiblePixels": 583,
+      "maxBoneLengthError": 2.6645352591003757e-15,
+      "hooves": {
+        "far-hind-hoof": [
+          9.04301765156159,
+          32.817908350772875
+        ],
+        "near-hind-hoof": [
+          4.612407249886758,
+          36.38852834501646
+        ],
+        "far-fore-hoof": [
+          34.485915946668314,
+          34.40191730197567
+        ],
+        "near-fore-hoof": [
+          32.118675362266394,
+          38.672214011007085
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "phase": "extended",
+      "duration": 70,
+      "event": "flight",
+      "rgbaSha256": "6efb6311e769a8e93bb0f4e059fe1a04cfe4f3a5e843b1e2cbea60fc740a0af8",
+      "bounds": {
+        "x": 2,
+        "y": 1,
+        "w": 41,
+        "h": 36
+      },
+      "bodyComponents": [
+        589
+      ],
+      "visiblePixels": 589,
+      "maxBoneLengthError": 2.6645352591003757e-15,
+      "hooves": {
+        "far-hind-hoof": [
+          7.339730111751633,
+          32.56324139268723
+        ],
+        "near-hind-hoof": [
+          2.676170192928211,
+          35.65052704567045
+        ],
+        "far-fore-hoof": [
+          39.50867045466554,
+          31.508670454665545
+        ],
+        "near-fore-hoof": [
+          38.43980586574756,
+          35.65718942185457
+        ]
+      }
+    }
+  ],
+  "engines": {
+    "godot": {
+      "sha256": "97b4e3829597567fe17d2659807c93b4f9dacb500387b7ee75b87f88c7762f31",
+      "atlasExact": true,
+      "clipCount": 2,
+      "frameOccurrences": 9,
+      "actualRuntimeProof": {
+        "allActualPlayback": true,
+        "allAtlasVisibleRGBA": true,
+        "clipCount": 2,
+        "eventCallbacksExact": true,
+        "fixedFps": 120,
+        "frameCount": 9,
+        "sourceIndicesExact": true,
+        "timingExact": true
+      }
+    },
+    "phaser": {
+      "sha256": "6edd3dda29ca49427765e32f641395d3bd04c809e259be9f98b2f96f83ec761b",
+      "atlasExact": true,
+      "clipCount": 2,
+      "frameOccurrences": 9,
+      "actualRuntimeProof": {
+        "clipCount": 2,
+        "frameCount": 9,
+        "fullActualPlayback": true,
+        "textureRectsExact": true,
+        "frameDurationExact": true,
+        "eventCallbacksExact": true,
+        "sourceIndicesExact": true,
+        "zipSha256": "6edd3dda29ca49427765e32f641395d3bd04c809e259be9f98b2f96f83ec761b"
+      }
+    }
+  },
+  "python": {
+    "candidateCount": 0,
+    "frameCandidates": [
+      {
+        "index": 1,
+        "candidateCount": 0,
+        "measuredParts": 13,
+        "connectionsWithCandidates": 0
+      },
+      {
+        "index": 2,
+        "candidateCount": 0,
+        "measuredParts": 13,
+        "connectionsWithCandidates": 0
+      },
+      {
+        "index": 3,
+        "candidateCount": 0,
+        "measuredParts": 13,
+        "connectionsWithCandidates": 0
+      },
+      {
+        "index": 4,
+        "candidateCount": 0,
+        "measuredParts": 13,
+        "connectionsWithCandidates": 0
+      },
+      {
+        "index": 5,
+        "candidateCount": 0,
+        "measuredParts": 13,
+        "connectionsWithCandidates": 0
+      },
+      {
+        "index": 6,
+        "candidateCount": 0,
+        "measuredParts": 13,
+        "connectionsWithCandidates": 0
+      },
+      {
+        "index": 7,
+        "candidateCount": 0,
+        "measuredParts": 13,
+        "connectionsWithCandidates": 0
+      },
+      {
+        "index": 8,
+        "candidateCount": 0,
+        "measuredParts": 13,
+        "connectionsWithCandidates": 0
+      }
+    ]
+  },
+  "rawProof": "output/manual-animation-animal/final/gazelle-run-proof.json"
+}

@@ -1,0 +1,657 @@
+{
+  "scope": "compatible native side-view skeletal keys only; donor artwork/props and raster-dependent actions are not reproduced",
+  "archiveSha256": "64876ba43050f45c26f98911624f2429f60707624d6d631dbeea9608d4a00e44",
+  "sourceAssetId": "d4b969d8-c34",
+  "targetBaseFrames": 1,
+  "targetFrames": 41,
+  "donorUnchanged": true,
+  "oldDrawingUnchanged": true,
+  "previewReadOnly": true,
+  "oneCommit": true,
+  "exactPreviewAndEnginePixels": true,
+  "packageFrames": 40,
+  "maxContactError": 5.0242958677880805e-15,
+  "rows": [
+    {
+      "tag": "run",
+      "direction": "right",
+      "loop": true,
+      "sourceOrder": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "omittedChannels": [
+        "donor-cel-pixels",
+        "donor-layer-order",
+        "donor-layer-placement"
+      ],
+      "rasterDependent": true,
+      "destinationOrder": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "shown": [
+        {
+          "index": 1,
+          "sourceIndex": 13,
+          "column": 0
+        },
+        {
+          "index": 3,
+          "sourceIndex": 15,
+          "column": 1
+        },
+        {
+          "index": 5,
+          "sourceIndex": 17,
+          "column": 2
+        },
+        {
+          "index": 6,
+          "sourceIndex": 18,
+          "column": 3
+        },
+        {
+          "index": 8,
+          "sourceIndex": 20,
+          "column": 4
+        }
+      ],
+      "frames": [
+        {
+          "index": 1,
+          "sourceIndex": 13,
+          "duration": 65,
+          "event": "run_contact_left",
+          "rgbaSha256": "982f55bee58f315df5279f8d7be60b2867c06d17ada1f3400ab303e0260ca992"
+        },
+        {
+          "index": 2,
+          "sourceIndex": 14,
+          "duration": 65,
+          "event": "",
+          "rgbaSha256": "a563e059dafd3c7c7ab631d9c7b2755ecb899b527d01473dc07feeb03b600d9a"
+        },
+        {
+          "index": 3,
+          "sourceIndex": 15,
+          "duration": 65,
+          "event": "",
+          "rgbaSha256": "c2c1de90dfc9b8810d1308051772e22815ae03bf4a2876942d8ef9af26f142de"
+        },
+        {
+          "index": 4,
+          "sourceIndex": 16,
+          "duration": 65,
+          "event": "",
+          "rgbaSha256": "a6547a691f2189c2c63858f3595502e9a316fb74a56a43b46f3a91b8b3ffd8fe"
+        },
+        {
+          "index": 5,
+          "sourceIndex": 17,
+          "duration": 65,
+          "event": "run_contact_right",
+          "rgbaSha256": "06bc522cb99767a50e2179ed4eabcbf14488c15291de6aca4eb5207eb22601d6"
+        },
+        {
+          "index": 6,
+          "sourceIndex": 18,
+          "duration": 65,
+          "event": "",
+          "rgbaSha256": "39a676aa5959633244eac09feb86ed0026684c2308e9ed91cd7ce2080dc121fd"
+        },
+        {
+          "index": 7,
+          "sourceIndex": 19,
+          "duration": 65,
+          "event": "",
+          "rgbaSha256": "7ea9caef4fea042d0681f44b3d8e8fffe9015055170866400a496008a077e5c6"
+        },
+        {
+          "index": 8,
+          "sourceIndex": 20,
+          "duration": 65,
+          "event": "",
+          "rgbaSha256": "1e2e73dcdf208abc3107404da04aadab7c18b64af356c4cfa01d30a8a0f0f6a4"
+        }
+      ],
+      "edgeFrames": [],
+      "blankFrames": [],
+      "maxContactError": 0,
+      "distinctRenders": 8,
+      "staticRender": false,
+      "warnings": [
+        "raster-dependent-donor"
+      ]
+    },
+    {
+      "tag": "floor-pickup",
+      "direction": "right",
+      "loop": false,
+      "sourceOrder": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "omittedChannels": [
+        "donor-cel-pixels",
+        "donor-layer-order",
+        "donor-layer-placement"
+      ],
+      "rasterDependent": true,
+      "destinationOrder": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "shown": [
+        {
+          "index": 9,
+          "sourceIndex": 21,
+          "column": 0
+        },
+        {
+          "index": 11,
+          "sourceIndex": 23,
+          "column": 1
+        },
+        {
+          "index": 12,
+          "sourceIndex": 24,
+          "column": 2
+        },
+        {
+          "index": 14,
+          "sourceIndex": 26,
+          "column": 3
+        },
+        {
+          "index": 15,
+          "sourceIndex": 27,
+          "column": 4
+        }
+      ],
+      "frames": [
+        {
+          "index": 9,
+          "sourceIndex": 21,
+          "duration": 200,
+          "rgbaSha256": "56263e1df2692050b3224c4087e28b44e54ae33b1a0ebe90763f94392a63b7c5"
+        },
+        {
+          "index": 10,
+          "sourceIndex": 22,
+          "duration": 120,
+          "rgbaSha256": "0748462b4399ad458bb50b6499e9af401893f406ccb9920964592713c5f3fbc3"
+        },
+        {
+          "index": 11,
+          "sourceIndex": 23,
+          "duration": 120,
+          "rgbaSha256": "8028c77b79016d8524e14f7b5660ae81b5bfdb40a1eab4fc3b819460bd17ef0d"
+        },
+        {
+          "index": 12,
+          "sourceIndex": 24,
+          "duration": 160,
+          "event": "crate_grasp",
+          "rgbaSha256": "0b384b3555497ec3e05a1f40922e013911dc410d5812f4cba5fa2d718a3f6507"
+        },
+        {
+          "index": 13,
+          "sourceIndex": 25,
+          "duration": 140,
+          "event": "crate_lifted",
+          "rgbaSha256": "989cbf18077a50be3cbb18cb1f93b01af37d3bd4170da3aec3f425f7af40cc02"
+        },
+        {
+          "index": 14,
+          "sourceIndex": 26,
+          "duration": 120,
+          "rgbaSha256": "9b87bcaa5b7b94adc243d71a80fee1a356da31557328e1f1fd5e6cd81c04f017"
+        },
+        {
+          "index": 15,
+          "sourceIndex": 27,
+          "duration": 250,
+          "rgbaSha256": "be7dfec8405e92b82fe5b38166f956b611f51ff3ff647075324100c8a5fa9d1f"
+        }
+      ],
+      "edgeFrames": [],
+      "blankFrames": [],
+      "maxContactError": 5.0242958677880805e-15,
+      "distinctRenders": 7,
+      "staticRender": false,
+      "warnings": [
+        "raster-dependent-donor"
+      ]
+    },
+    {
+      "tag": "fish-cast",
+      "direction": "right",
+      "loop": false,
+      "sourceOrder": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "omittedChannels": [
+        "donor-cel-pixels",
+        "donor-layer-order",
+        "donor-layer-placement"
+      ],
+      "rasterDependent": true,
+      "destinationOrder": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "shown": [
+        {
+          "index": 16,
+          "sourceIndex": 60,
+          "column": 0
+        },
+        {
+          "index": 18,
+          "sourceIndex": 62,
+          "column": 1
+        },
+        {
+          "index": 19,
+          "sourceIndex": 63,
+          "column": 2
+        },
+        {
+          "index": 21,
+          "sourceIndex": 65,
+          "column": 3
+        },
+        {
+          "index": 22,
+          "sourceIndex": 66,
+          "column": 4
+        }
+      ],
+      "frames": [
+        {
+          "index": 16,
+          "sourceIndex": 60,
+          "duration": 180,
+          "rgbaSha256": "647b631b179583b2435df2e79184759c85587e142d5d8584987dd60c779d24d9"
+        },
+        {
+          "index": 17,
+          "sourceIndex": 61,
+          "duration": 130,
+          "rgbaSha256": "882eb3441f4ffd5a124bdf73742f94a71c2d26f4f56e17655d246296321d46ef"
+        },
+        {
+          "index": 18,
+          "sourceIndex": 62,
+          "duration": 135,
+          "rgbaSha256": "81a1f7db4d48a115426d9b84ea75c510330ea2f027eb214327dec4e467a3dedb"
+        },
+        {
+          "index": 19,
+          "sourceIndex": 63,
+          "duration": 100,
+          "event": "fishing_cast",
+          "rgbaSha256": "5d7b73f0be089be362edae4bde84802affe989f53cd49d65b10c712abd913ed1"
+        },
+        {
+          "index": 20,
+          "sourceIndex": 64,
+          "duration": 120,
+          "rgbaSha256": "30f1e627355732319301e08b453467af2730b703b74e1c80c8bdd4ccda6b93ca"
+        },
+        {
+          "index": 21,
+          "sourceIndex": 65,
+          "duration": 210,
+          "rgbaSha256": "4ea1439b0a94d172fded3017b95349e77a89ca5aaf7bbbab936f79e9b1b9df9d"
+        },
+        {
+          "index": 22,
+          "sourceIndex": 66,
+          "duration": 500,
+          "rgbaSha256": "4ea1439b0a94d172fded3017b95349e77a89ca5aaf7bbbab936f79e9b1b9df9d"
+        }
+      ],
+      "edgeFrames": [],
+      "blankFrames": [],
+      "maxContactError": 1.7763568394002505e-15,
+      "distinctRenders": 6,
+      "staticRender": false,
+      "warnings": [
+        "raster-dependent-donor"
+      ]
+    },
+    {
+      "tag": "fish-wait",
+      "direction": "right",
+      "loop": true,
+      "sourceOrder": [
+        67,
+        68,
+        69,
+        70
+      ],
+      "omittedChannels": [
+        "donor-cel-pixels",
+        "donor-layer-order",
+        "donor-layer-placement"
+      ],
+      "rasterDependent": true,
+      "destinationOrder": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "shown": [
+        {
+          "index": 23,
+          "sourceIndex": 67,
+          "column": 0
+        },
+        {
+          "index": 24,
+          "sourceIndex": 68,
+          "column": 1
+        },
+        {
+          "index": 25,
+          "sourceIndex": 69,
+          "column": 2
+        },
+        {
+          "index": 26,
+          "sourceIndex": 70,
+          "column": 3
+        }
+      ],
+      "frames": [
+        {
+          "index": 23,
+          "sourceIndex": 67,
+          "duration": 300,
+          "rgbaSha256": "4ea1439b0a94d172fded3017b95349e77a89ca5aaf7bbbab936f79e9b1b9df9d"
+        },
+        {
+          "index": 24,
+          "sourceIndex": 68,
+          "duration": 220,
+          "rgbaSha256": "4ea1439b0a94d172fded3017b95349e77a89ca5aaf7bbbab936f79e9b1b9df9d"
+        },
+        {
+          "index": 25,
+          "sourceIndex": 69,
+          "duration": 260,
+          "rgbaSha256": "4ea1439b0a94d172fded3017b95349e77a89ca5aaf7bbbab936f79e9b1b9df9d"
+        },
+        {
+          "index": 26,
+          "sourceIndex": 70,
+          "duration": 220,
+          "rgbaSha256": "4ea1439b0a94d172fded3017b95349e77a89ca5aaf7bbbab936f79e9b1b9df9d"
+        }
+      ],
+      "edgeFrames": [],
+      "blankFrames": [],
+      "maxContactError": 0,
+      "distinctRenders": 1,
+      "staticRender": true,
+      "warnings": [
+        "raster-dependent-donor",
+        "single-distinct-raster"
+      ]
+    },
+    {
+      "tag": "fish-reel",
+      "direction": "right",
+      "loop": false,
+      "sourceOrder": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "omittedChannels": [
+        "donor-cel-pixels",
+        "donor-layer-order",
+        "donor-layer-placement"
+      ],
+      "rasterDependent": true,
+      "destinationOrder": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "shown": [
+        {
+          "index": 27,
+          "sourceIndex": 71,
+          "column": 0
+        },
+        {
+          "index": 28,
+          "sourceIndex": 72,
+          "column": 1
+        },
+        {
+          "index": 30,
+          "sourceIndex": 74,
+          "column": 2
+        },
+        {
+          "index": 31,
+          "sourceIndex": 75,
+          "column": 3
+        },
+        {
+          "index": 32,
+          "sourceIndex": 76,
+          "column": 4
+        }
+      ],
+      "frames": [
+        {
+          "index": 27,
+          "sourceIndex": 71,
+          "duration": 140,
+          "rgbaSha256": "4ea1439b0a94d172fded3017b95349e77a89ca5aaf7bbbab936f79e9b1b9df9d"
+        },
+        {
+          "index": 28,
+          "sourceIndex": 72,
+          "duration": 120,
+          "rgbaSha256": "674205c8bda3e64c6be6cf8721e4b529f75dd44be05b9affaeb419ae3fda836c"
+        },
+        {
+          "index": 29,
+          "sourceIndex": 73,
+          "duration": 140,
+          "event": "fishing_reel",
+          "rgbaSha256": "c21a5d801a6ebda8ee57c07f69878e9ba2235b7376bb1bc64a68807bfd1ffc87"
+        },
+        {
+          "index": 30,
+          "sourceIndex": 74,
+          "duration": 135,
+          "rgbaSha256": "674205c8bda3e64c6be6cf8721e4b529f75dd44be05b9affaeb419ae3fda836c"
+        },
+        {
+          "index": 31,
+          "sourceIndex": 75,
+          "duration": 170,
+          "rgbaSha256": "882eb3441f4ffd5a124bdf73742f94a71c2d26f4f56e17655d246296321d46ef"
+        },
+        {
+          "index": 32,
+          "sourceIndex": 76,
+          "duration": 210,
+          "rgbaSha256": "647b631b179583b2435df2e79184759c85587e142d5d8584987dd60c779d24d9"
+        }
+      ],
+      "edgeFrames": [],
+      "blankFrames": [],
+      "maxContactError": 1.7763568394002505e-15,
+      "distinctRenders": 5,
+      "staticRender": false,
+      "warnings": [
+        "raster-dependent-donor"
+      ]
+    },
+    {
+      "tag": "chop",
+      "direction": "right",
+      "loop": false,
+      "sourceOrder": [
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "omittedChannels": [
+        "donor-cel-pixels",
+        "donor-layer-order",
+        "donor-layer-placement"
+      ],
+      "rasterDependent": true,
+      "destinationOrder": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "shown": [
+        {
+          "index": 33,
+          "sourceIndex": 77,
+          "column": 0
+        },
+        {
+          "index": 35,
+          "sourceIndex": 79,
+          "column": 1
+        },
+        {
+          "index": 37,
+          "sourceIndex": 81,
+          "column": 2
+        },
+        {
+          "index": 38,
+          "sourceIndex": 82,
+          "column": 3
+        },
+        {
+          "index": 40,
+          "sourceIndex": 84,
+          "column": 4
+        }
+      ],
+      "frames": [
+        {
+          "index": 33,
+          "sourceIndex": 77,
+          "duration": 170,
+          "rgbaSha256": "7b80b5024c16697cd0c31de5ce22f03a790c85fa0279b56b2e65838d3b1be371"
+        },
+        {
+          "index": 34,
+          "sourceIndex": 78,
+          "duration": 120,
+          "rgbaSha256": "ced28f2e76ddafc36a879412aabb8bf28ded6eebae92d6eb10bf528d1d9b98b7"
+        },
+        {
+          "index": 35,
+          "sourceIndex": 79,
+          "duration": 170,
+          "rgbaSha256": "58167d49869f52b31b05a5b141ddcc628d7f0ac224fc3e10a485a25003d3b49e"
+        },
+        {
+          "index": 36,
+          "sourceIndex": 80,
+          "duration": 75,
+          "rgbaSha256": "45df8d3191fe6f98ae6c506bf57708a63532841592ffe1d53333da65e86dc1d6"
+        },
+        {
+          "index": 37,
+          "sourceIndex": 81,
+          "duration": 170,
+          "event": "chop_wood",
+          "rgbaSha256": "9599a179340ea86960ffb10a95eb1b337e274008c3fd591fa468d0b046868bab"
+        },
+        {
+          "index": 38,
+          "sourceIndex": 82,
+          "duration": 100,
+          "rgbaSha256": "0bbd3e3843d29f15b565a878e03eee346d532090db14931d05fd6eb885749e63"
+        },
+        {
+          "index": 39,
+          "sourceIndex": 83,
+          "duration": 140,
+          "rgbaSha256": "16c4b3b0fe4e68a049b3ccf7e562e8a7ddf9fb8cbb0d1819b27740aa293514ae"
+        },
+        {
+          "index": 40,
+          "sourceIndex": 84,
+          "duration": 180,
+          "rgbaSha256": "7b80b5024c16697cd0c31de5ce22f03a790c85fa0279b56b2e65838d3b1be371"
+        }
+      ],
+      "edgeFrames": [],
+      "blankFrames": [],
+      "maxContactError": 3.972054645195637e-15,
+      "distinctRenders": 7,
+      "staticRender": false,
+      "warnings": [
+        "raster-dependent-donor"
+      ]
+    }
+  ]
+}

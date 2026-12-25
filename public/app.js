@@ -73,6 +73,7 @@ export const s = {
   pixelPerfect: false,
   selectMode: 'rectangle',
   tracks: true,
+  rigEdit: false,
   fg: '#f7c453',
   bg: '#221e32',
   grid: preferences.grid,
@@ -145,6 +146,9 @@ async function applyChange(tool, args, open, msg) {
 }
 export function select(id) {
   stop()
+  if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+  s.rigEdit = false
+  s.rigSelection = null
   s.clip = ''
   s.solo = false
   s.id = id
@@ -180,6 +184,9 @@ export async function switchProject(id) {
   }
   remember('project', id)
   s.renderStyle = null
+  if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+  s.rigEdit = false
+  s.rigSelection = null
   s.projectId = id
   s.tabs = []
   s.id = null
@@ -335,7 +342,7 @@ function options() {
     $('#pct').textContent = (s.opacity = +e.target.value) + '%'
   }
   $('#canvas').style.imageRendering = asset().renderer && asset().renderer !== 'pixel' ? 'auto' : 'pixelated'
-  $('#board').style.cursor =
+  $('#board').style.cursor = rigEditing(asset()) ? 'move' :
     { hand: 'grab', move: 'move', zoom: 'zoom-in', picker: 'copy' }[s.tool] || 'crosshair'
   mirrorGuides.render()
 }
@@ -437,6 +444,7 @@ function dock() {
           `<option value="${rate}"${rate === s.playbackRate ? ' selected' : ''}>${rate}×</option>`).join('')}</select>
       </label>
       ${!a.approved || a.skeleton ? B('rigMenu', 'bone', 'Rig tools', 'outline', 'Rig') : ''}
+      ${canEditCanvasRig(a) ? `<button type="button" data-do="rigEdit" aria-pressed="${s.rigEdit}" class="${s.rigEdit ? 'active' : ''}">${I('move')}${esc(t('Canvas rig edit'))}</button>` : ''}
       <button type="button" data-do="frameSelectionMode" aria-pressed="${s.frameSelectionMode}">${esc(t('Select frames'))}</button>
       ${s.frameSelection.size ? B('editSelected', 'layers', 'Edit selected frames', 'soft', 'Edit selected frames') +
         B('clearFrameSelection', 'x', 'Clear frame selection') : ''}
@@ -447,6 +455,25 @@ function dock() {
       return `<button data-do="frame:${i}" aria-label="${esc(t('Frame {number}', { number: i + 1 }))}" aria-pressed="${marked}" aria-current="${s.frame === i ? 'step' : 'false'}" class="${s.frame === i ? 'active ' : ''}${marked ? 'frame-marked' : ''}"><img loading="lazy" src="${preview(a.id, i)}" alt=""><span>${i + 1}</span></button>`
     }).join('')}${B('dupFrame', 'plus', 'Duplicate frame')}</div>`
     $('#playbackRate').onchange = ({ target }) => updatePlaybackRate(Number(target.value))
+    if (rigEditing(a)) {
+      const controls = document.createElement('div')
+      controls.className = 'rig-edit-controls'
+      controls.innerHTML = `<label>${esc(t('Selected bone'))}
+        <select id="rigBone" aria-label="${esc(t('Selected bone'))}" ${playing ? 'disabled' : ''}>
+          <option value="">${esc(t('Select a visible joint'))}</option>
+          ${a.skeleton.bones.map(b => `<option value="${esc(b.id)}">${esc(b.id)}</option>`).join('')}
+        </select></label>
+        ${B('rigBonePose', 'bone', 'Edit selected bone pose', 'outline', 'Edit selected bone pose')}
+        ${a.skeleton.chains.length ? B('ikTarget', 'crosshair', 'Edit IK target', 'outline', 'Edit IK target') : ''}
+        <span class="rig-edit-hint" role="status"></span>`
+      $('#dock .timeline-selection-controls').after(controls)
+      $('#rigBone').onchange = ({ target }) => {
+        s.rigSelection = target.value ? { assetId: a.id, boneId: target.value } : null
+        refreshRigControls(a)
+        renderSkeletonOverlay(a)
+      }
+      refreshRigControls(a)
+    }
     $('#dock [data-do="time"]').insertAdjacentHTML(
       'afterend', B('frameSfx', 'volume-2', 'Frame sound', a.frames[s.frame].sfx ? 'active' : ''),
     )
@@ -582,6 +609,66 @@ function renderOnion(a, solo = s.solo ? s.layer : '') {
   drawOnion(container, onionNeighbors(sequence, position, previous, next),
     opacity, (frame) => preview(a.id, frame, solo))
 }
+function canEditCanvasRig(a) {
+  return Boolean(a?.skeleton && !a.approved && !a.styleFamily)
+}
+function rigEditing(a = asset()) {
+  return s.mode === 'animation' && s.rigEdit && canEditCanvasRig(a)
+}
+function selectedRigBone(a) {
+  const id = s.rigSelection?.assetId === a.id ? s.rigSelection.boneId : null
+  return a.skeleton?.bones.some(b => b.id === id) ? id : null
+}
+function activeRigTargets(a, index = s.frame) {
+  return Object.keys(a.frames[index]?.ikTargets ?? {}).length > 0
+}
+function refreshRigControls(a) {
+  if (!rigEditing(a)) return
+  const select = $('#rigBone'), edit = $('[data-do="rigBonePose"]'), hint = $('.rig-edit-hint')
+  const id = selectedRigBone(a)
+  if (select) { select.value = id ?? ''; select.disabled = Boolean(playing) }
+  if (edit) edit.disabled = !id || Boolean(playing)
+  if (hint) hint.textContent = t(activeRigTargets(a)
+    ? 'Joint translation is disabled while IK targets are active. Use Edit IK target.'
+    : 'Drag a joint to translate its local offset. Artwork updates on release.')
+}
+function renderSkeletonOverlay(a, proposed) {
+  const bones = $('#skeleton-overlay')
+  const editing = rigEditing(a)
+  $('#board').classList.toggle('rig-editing', editing)
+  bones.hidden = !((s.skeletonOverlay || editing) && s.mode === 'animation' && a?.skeleton)
+  if (bones.hidden) return
+  bones.width = a.width * 4
+  bones.height = a.height * 4
+  const ctx = bones.getContext('2d')
+  ctx.scale(4, 4)
+  ctx.lineWidth = 0.35
+  ctx.strokeStyle = proposed ? '#8ed7f8' : '#fde58a'
+  ctx.fillStyle = '#d4fbff'
+  const joints = proposed ?? solveSkeleton(a.skeleton, a.frames[s.frame])
+  for (const bone of a.skeleton.bones) {
+    const { x, y } = joints.get(bone.id)
+    const parent = joints.get(bone.parentId)
+    if (parent) {
+      ctx.beginPath()
+      ctx.moveTo(parent.x + 0.5, parent.y + 0.5)
+      ctx.lineTo(x + 0.5, y + 0.5)
+      ctx.stroke()
+    }
+    ctx.fillRect(x + 0.2, y + 0.2, 0.6, 0.6)
+  }
+  const chosen = editing && selectedRigBone(a)
+  if (chosen) {
+    const {x,y} = joints.get(chosen)
+    ctx.strokeStyle = '#ff835e'
+    ctx.lineWidth = 0.35
+    ctx.beginPath()
+    ctx.arc(x + .5, y + .5, .85, 0, Math.PI * 2)
+    ctx.stroke()
+    ctx.fillStyle = '#ff835e'
+    ctx.fillRect(x + .27, y + .27, .46, .46)
+  }
+}
 function renderImage() {
   const a = asset()
   if (!a) return
@@ -593,29 +680,8 @@ function renderImage() {
   ov.width = a.width
   ov.height = a.height
   if (a.hasSelection) showImage(preview(s.id, 0, '', { selection: true }), ov, 0.22)
-  const bones = $('#skeleton-overlay')
-  bones.hidden = !(s.skeletonOverlay && s.mode === 'animation' && a.skeleton)
-  if (!bones.hidden) {
-    bones.width = a.width * 4
-    bones.height = a.height * 4
-    const ctx = bones.getContext('2d')
-    ctx.scale(4, 4)
-    ctx.lineWidth = 0.35
-    ctx.strokeStyle = '#fde58a'
-    ctx.fillStyle = '#d4fbff'
-    const joints = solveSkeleton(a.skeleton, a.frames[s.frame])
-    for (const bone of a.skeleton.bones) {
-      const { x, y } = joints.get(bone.id)
-      const parent = joints.get(bone.parentId)
-      if (parent) {
-        ctx.beginPath()
-        ctx.moveTo(parent.x + 0.5, parent.y + 0.5)
-        ctx.lineTo(x + 0.5, y + 0.5)
-        ctx.stroke()
-      }
-      ctx.fillRect(x + 0.2, y + 0.2, 0.6, 0.6)
-    }
-  }
+  renderSkeletonOverlay(a)
+  refreshRigControls(a)
   renderOnion(a, solo)
 }
 
@@ -625,6 +691,7 @@ function stop() {
   playbackTimer = null
 }
 export function setFrame(i, refresh = true, position = null) {
+  if (drag?.tool === 'rig-joint') cancelCanvasDrag()
   let a = asset()
   s.frame = (i + a.frames.length) % a.frames.length
   s.clipPosition = position
@@ -692,6 +759,7 @@ function chooseFrame(index, event, focus = false) {
   if (focus) $(`[data-do="frame:${index}"]`)?.focus({ preventScroll: true })
 }
 function play() {
+  if (drag?.tool === 'rig-joint') cancelCanvasDrag()
   if (playing) {
     stop()
     setFrame(s.frame, true, s.clipPosition)
@@ -763,6 +831,8 @@ export async function action(cmd, el, event) {
   switch (key) {
     case 'studio':
     case 'animation':
+      if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+      s.rigEdit = false
       s.mode = key
       s.frameSelection.clear()
       s.frameAnchor = null
@@ -862,6 +932,8 @@ export async function action(cmd, el, event) {
       await change('style.update', { patch: { palette: [...p.style.palette, s.fg] } })
       break
     case 'paintTiles':
+      if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+      if (s.rigEdit) { s.rigEdit = false; dock(); renderImage() }
       s.paintTiles = !s.paintTiles
       if (s.paintTiles) {
         s.tool = 'pencil'
@@ -873,6 +945,8 @@ export async function action(cmd, el, event) {
       icons()
       break
     case 'tool':
+      if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+      if (s.rigEdit) { s.rigEdit = false; dock(); renderImage() }
       s.paintTiles = false
       s.tool = v
       if(v==='eraser'||(v==='gradient'&&s.inkMode==='shade-ramp'))s.inkMode='normal'
@@ -967,6 +1041,19 @@ export async function action(cmd, el, event) {
       }
       break
     }
+    case 'rigEdit':
+      if (s.mode !== 'animation' || !canEditCanvasRig(a)) return
+      if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+      s.rigEdit = !s.rigEdit
+      if (s.rigEdit) s.skeletonOverlay = true
+      dock()
+      options()
+      renderImage()
+      icons()
+      break
+    case 'rigBonePose':
+      if (rigEditing(a) && selectedRigBone(a)) return panelAction('bonePose', '', el)
+      break
     case 'tracks':
     case 'fold':
     case 'solo':
@@ -974,6 +1061,11 @@ export async function action(cmd, el, event) {
     case 'onion':
     case 'skeletonOverlay':
       s[key] = !s[key]
+      if (key === 'skeletonOverlay' && !s[key]) {
+        if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+        s.rigEdit = false
+        options()
+      }
       dock()
       renderImage()
       icons()
@@ -1205,16 +1297,75 @@ function setMirrorAxis(axis, value) {
 }
 const mirrorGuides = bindMirrorGuides({ board, container: $('#mirror-guides'),
   describe: describeMirrorAxis, setValue: setMirrorAxis, t })
+// Rig selection uses continuous canvas coordinates, not paint/tile snapping.
+// FK drag is an authored local translation, not inferred rotation or IK.
+function beginRigJoint(e, a) {
+  if (e.button !== 0) return
+  const cv = $('#canvas')
+  if (!cv.dataset.url || cv.dataset.ready !== cv.dataset.url) return
+  e.preventDefault()
+  const rect = board.getBoundingClientRect(), joints = solveSkeleton(a.skeleton, a.frames[s.frame])
+  const hit = a.skeleton.bones.map(b => {
+    const point = joints.get(b.id)
+    const distance = Math.hypot(e.clientX - rect.left - (point.x + .5) * rect.width / a.width,
+      e.clientY - rect.top - (point.y + .5) * rect.height / a.height)
+    return { b, point, distance }
+  }).filter(({point,distance}) => point.x + .5 >= 0 && point.x + .5 <= a.width &&
+    point.y + .5 >= 0 && point.y + .5 <= a.height && distance <= 12)
+    .sort((x,y) => x.distance - y.distance || Number(y.b.id === selectedRigBone(a)) - Number(x.b.id === selectedRigBone(a)))[0]
+  if (!hit) {
+    s.rigSelection = null
+    refreshRigControls(a)
+    renderSkeletonOverlay(a)
+    return
+  }
+  s.rigSelection = { assetId: a.id, boneId: hit.b.id }
+  refreshRigControls(a)
+  renderSkeletonOverlay(a)
+  ws.setPointerCapture(e.pointerId)
+  const parent = joints.get(hit.b.parentId)
+  const pose = a.frames[s.frame].bonePose?.[hit.b.id] ?? {}
+  drag = {
+    tool: 'rig-joint', pointerId: e.pointerId, projectId: s.projectId, assetId: a.id,
+    version: s.version, frameIndex: s.frame, boneId: hit.b.id, rectWidth: rect.width, rectHeight: rect.height, rectLeft: rect.left, rectTop: rect.top,
+    startX: e.clientX, startY: e.clientY, point: hit.point, parentAngle: parent?.angle ?? 0,
+    pose: { x: pose.x ?? 0, y: pose.y ?? 0, degrees: pose.degrees ?? 0 },
+    blocked: activeRigTargets(a)
+  }
+}
+function sameRigDrag(d, a = asset()) {
+  return rigEditing(a) && !playing && s.projectId === d.projectId && a.id === d.assetId &&
+    s.version === d.version && s.frame === d.frameIndex && selectedRigBone(a) === d.boneId &&
+    activeRigTargets(a) === d.blocked &&
+    Math.abs(board.getBoundingClientRect().width - d.rectWidth) < 0.1 &&
+    Math.abs(board.getBoundingClientRect().height - d.rectHeight) < 0.1 &&
+    Math.abs(board.getBoundingClientRect().left - d.rectLeft) < 0.1 &&
+    Math.abs(board.getBoundingClientRect().top - d.rectTop) < 0.1
+}
+function rigDragPose(d, e, a) {
+  if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) < 4) return null
+  const clamp = (v, max) => Math.max(0, Math.min(max, v))
+  const x = clamp(d.point.x + (e.clientX - d.startX) * a.width / d.rectWidth, a.width - 1) - d.point.x
+  const y = clamp(d.point.y + (e.clientY - d.startY) * a.height / d.rectHeight, a.height - 1) - d.point.y
+  const c = Math.cos(d.parentAngle), n = Math.sin(d.parentAngle)
+  const round = v => Math.round(v * 1000) / 1000
+  const pose = { x: round(d.pose.x + x*c + y*n), y: round(d.pose.y - x*n + y*c), degrees: d.pose.degrees }
+  if (Math.abs(pose.x) > 4096 || Math.abs(pose.y) > 4096 ||
+      (pose.x === d.pose.x && pose.y === d.pose.y)) return null
+  return pose
+}
 ws.onwheel = (e) => {
   if (asset() && !e.target.closest('#rail')) {
     e.preventDefault()
-    zoom(-e.deltaY)
+    if (drag?.tool !== 'rig-joint') zoom(-e.deltaY)
   }
 }
 ws.onpointerdown = (e) => {
   if (!asset() || e.target.closest('button,#rail,#view') || playing || drag || mirrorGuides.dragging) return
   let tool = e.button === 1 || s.space ? 'hand' : s.tool
   if (!e.target.closest('#board') && tool !== 'hand') return
+  if (tool === 'hand') e.preventDefault()
+  if (rigEditing() && tool !== 'hand') return beginRigJoint(e, asset())
   let [x, y] = pos(e,tool==='select'&&selectionLasso(s.selectMode))
   if (tool === 'zoom') return zoom(e.shiftKey ? -1 : 1)
   const cv = $('#canvas')
@@ -1256,6 +1407,16 @@ ws.onpointermove = (e) => {
   let [x, y] = pos(e,selectionLasso(drag?.selectMode)&&drag?.tool==='select')
   $('#coords').textContent = e.target.closest('#board') ? `X ${x}   Y ${y}` : ''
   if (!drag || drag.pointerId!==e.pointerId) return
+  if (drag.tool === 'rig-joint') {
+    if (!sameRigDrag(drag)) return cancelCanvasDrag()
+    if (drag.blocked) return
+    const a = asset(), pose = rigDragPose(drag, e, a)
+    const frame = a.frames[s.frame]
+    renderSkeletonOverlay(a, pose
+      ? solveSkeleton(a.skeleton, { ...frame, bonePose: { ...frame.bonePose, [drag.boneId]: pose } })
+      : undefined)
+    return
+  }
   if (drag.tool === 'hand') {
     s.dx = drag.dx + e.clientX - drag.x
     s.dy = drag.dy + e.clientY - drag.y
@@ -1360,10 +1521,31 @@ ws.onpointercancel = e => {
   if(drag?.pointerId===e.pointerId) cancelCanvasDrag()
 }
 ws.onlostpointercapture = e => {
-  if(drag?.pointerId===e.pointerId&&drag.tool==='select'&&selectionLasso(drag.selectMode)) cancelCanvasDrag()
+  if(drag?.pointerId===e.pointerId&&(drag.tool==='rig-joint'||(drag.tool==='select'&&selectionLasso(drag.selectMode)))) cancelCanvasDrag()
 }
 ws.onpointerup = e => {
   if (!drag || drag.pointerId!==e.pointerId) return
+  if (drag.tool === 'rig-joint') {
+    const d = drag, a = asset()
+    drag = null
+    if (ws.hasPointerCapture(e.pointerId)) ws.releasePointerCapture(e.pointerId)
+    if (!sameRigDrag(d, a)) {
+      renderImage()
+      return toast('Rig edit cancelled because the project or frame changed.')
+    }
+    renderSkeletonOverlay(a)
+    if (d.blocked) {
+      if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) >= 4)
+        toast('Joint translation is disabled while IK targets are active. Use Edit IK target.')
+      return
+    }
+    const pose = rigDragPose(d, e, a)
+    if (!pose) return
+    // The captured version is intentional: never write a stale drag, even if
+    // another operation is queued before this one.
+    return run(change('skeleton.pose', { assetId: d.assetId, index: d.frameIndex,
+      boneId: d.boneId, ...pose, expectedVersion: d.version }))
+  }
   let { tool, points, color, right, previewUrl, layerId, selectMode } = drag
   drag = null
   if (tool === 'hand') return
@@ -1459,10 +1641,11 @@ ws.onpointerup = e => {
 document.onkeydown = (e) => {
   if (e.isComposing || e.altKey || $('dialog').open || e.target.closest('input,select,textarea,[contenteditable=true]')) return
   let k = e.key.toLowerCase()
-  if(k==='escape'&&drag?.tool==='select'&&selectionLasso(drag.selectMode)){
+  if(k==='escape'&&(drag?.tool==='rig-joint'||(drag?.tool==='select'&&selectionLasso(drag.selectMode)))){
     e.preventDefault()
     return cancelCanvasDrag()
   }
+  if(k==='escape'&&rigEditing()) { e.preventDefault(); return run(action('rigEdit')) }
   const timelineFrame = e.target.closest('.frames [data-do^="frame:"]')
   if (timelineFrame && (k === 'arrowleft' || k === 'arrowright') && asset()) {
     e.preventDefault()

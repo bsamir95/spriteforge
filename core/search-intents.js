@@ -11,6 +11,11 @@ const intents = [
     tools:['quality.review_style_pack','reference_style.fit','quality.review_prop_kit'],
   },
   {
+    aliases:['animation pack','motion pack','animation motion pack','append motion pack',
+      'animasiya paketi','skelet animasiya paketi','animasiya paketini əlavə et'],
+    tools:['timeline.preview_motion_pack','timeline.apply_motion_pack','skeleton.reuse','export.asset','export.engine'],
+  },
+  {
     aliases:['animation walk','walk animation','walking animation','create walk animation','create walking animation',
       'yerimə animasiyası','gəzinti animasiyası','yerimə animasiyası yarat','personajın yerimə animasiyası'],
     tools:['timeline.preview_clip_motion','character.preview_direction_set','quality.audit_animation','character.create_direction_set','timeline.apply_clip_motion','timeline.clip','generator.create_character'],

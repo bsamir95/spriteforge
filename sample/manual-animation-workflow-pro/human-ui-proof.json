@@ -1,0 +1,183 @@
+{
+  "sourceHash": "5e05ebcd3c52503c0c6b950ba831b5de5759dd38f833f46e74adbe543a1f3fd6",
+  "assetId": "6f748b25-ba4",
+  "sourceId": "8e38f427-fe4",
+  "sourceUnchanged": true,
+  "manualAuthoring": true,
+  "bones": 16,
+  "layers": 16,
+  "frames": 11,
+  "clips": [
+    {
+      "tag": "Manual attack",
+      "order": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "loop": false,
+      "ms": [
+        120,
+        90,
+        90,
+        160
+      ],
+      "events": [
+        "anticipate",
+        "impact",
+        "impact",
+        "recover"
+      ]
+    },
+    {
+      "tag": "Manual jump",
+      "order": [
+        4,
+        5,
+        6,
+        6,
+        7
+      ],
+      "loop": false,
+      "ms": [
+        100,
+        90,
+        160,
+        160,
+        120
+      ],
+      "events": [
+        "crouch",
+        "takeoff",
+        "airborne",
+        "airborne",
+        "land"
+      ]
+    },
+    {
+      "tag": "Manual death",
+      "order": [
+        8,
+        9,
+        10
+      ],
+      "loop": false,
+      "ms": [
+        120,
+        140,
+        600
+      ],
+      "events": [
+        "stagger",
+        "fall",
+        "down"
+      ]
+    }
+  ],
+  "frameHashes": [
+    "6d694ac36230f1921421d067c305aa8264f23dc8bb2189a94ffd756c2c7a6c50",
+    "1732ff888fb15aeb9fe40b954521118e3cbfee4652ee99b9e2183bc88a296f2d",
+    "c60e288a3b3ec0cf0cd2a25fa47467596250f1454d19c247b7d806f0206e1c64",
+    "99bad5e850e2172e4d7cb4afa2bc4e113f222c46e4c0b0d9562fd840978fdcf0",
+    "3d232e1ac668c374ea7c548c7225d5e7cc5e6d9d9981de61baee6e5870432d5a",
+    "c98e9588e2eb457cfe2d8ecb8cb69101de555e791e1ece27aae5c177a145c320",
+    "eec11f56a52e75d1910cfb97468e5c449302007e8b2c03a589fc6631b4becb68",
+    "176120e24187a46c965c7d4ee5e611454ddc5c7e2433a4424071f494ceeb0f4a",
+    "b3fb5e9bcae1677edb8f2ce389de1c536f1780eb38177b6bd5c9ecc0263fb2eb",
+    "485a4328d65511378041f765bf23016c89734a54acdc99e45a3a2670a0766b81",
+    "359712390bdb5bc9ed19b7e55c2ef88fd8675707138f601b9a03e4336988ad74"
+  ],
+  "changedCelPixels": 1,
+  "manualPoseOperations": 33,
+  "actions": [
+    "Duplicate frame 1",
+    "Duplicate frame 2",
+    "Duplicate frame 3",
+    "Duplicate frame 4",
+    "Duplicate frame 5",
+    "Duplicate frame 6",
+    "Duplicate frame 7",
+    "Duplicate frame 8",
+    "Duplicate frame 9",
+    "Duplicate frame 10",
+    "Set tag/duration/event 2 Manual attack",
+    "Set tag/duration/event 3 Manual attack",
+    "Set tag/duration/event 4 Manual attack",
+    "Set tag/duration/event 5 Manual jump",
+    "Set tag/duration/event 6 Manual jump",
+    "Set tag/duration/event 7 Manual jump",
+    "Set tag/duration/event 8 Manual jump",
+    "Set tag/duration/event 9 Manual death",
+    "Set tag/duration/event 10 Manual death",
+    "Set tag/duration/event 11 Manual death",
+    "Adjust near-upper-arm in frame 2",
+    "Adjust near-forearm in frame 2",
+    "Adjust hips in frame 2",
+    "Adjust head in frame 2",
+    "Adjust near-upper-arm in frame 3",
+    "Adjust near-forearm in frame 3",
+    "Adjust hips in frame 3",
+    "Adjust torso in frame 3",
+    "Adjust near-upper-arm in frame 4",
+    "Adjust near-forearm in frame 4",
+    "Adjust hips in frame 5",
+    "Adjust near-thigh in frame 5",
+    "Adjust near-shin in frame 5",
+    "Adjust far-thigh in frame 5",
+    "Adjust far-shin in frame 5",
+    "Adjust root in frame 6",
+    "Adjust near-upper-arm in frame 6",
+    "Adjust root in frame 7",
+    "Adjust near-thigh in frame 7",
+    "Adjust near-shin in frame 7",
+    "Adjust far-thigh in frame 7",
+    "Adjust far-shin in frame 7",
+    "Adjust near-upper-arm in frame 7",
+    "Adjust near-forearm in frame 7",
+    "Adjust hips in frame 8",
+    "Adjust near-thigh in frame 8",
+    "Adjust near-shin in frame 8",
+    "Adjust root in frame 9",
+    "Adjust near-upper-arm in frame 9",
+    "Adjust root in frame 10",
+    "Adjust near-upper-arm in frame 10",
+    "Adjust root in frame 11",
+    "Adjust near-upper-arm in frame 11",
+    "Set one-shot clip order 1,2,2,3",
+    "Set one-shot clip order 4,5,6,6,7",
+    "Set one-shot clip order 8,9,10",
+    "Draw native pixel on attack cel, Undo, Redo"
+  ],
+  "actualAttackHoldOrder": [
+    1,
+    2,
+    2,
+    3
+  ],
+  "oneShotStops": true,
+  "attackSheetFiles": [
+    "sheet.png",
+    "sheet.json"
+  ],
+  "engineExportExact": true,
+  "editableRestoreExact": true,
+  "errors": [],
+  "mutationToolNames": [
+    "workspace.inspect",
+    "project.import_file",
+    "asset.inspect",
+    "render.preview",
+    "asset.duplicate",
+    "timeline.frame",
+    "skeleton.pose",
+    "timeline.clip",
+    "draw.stroke",
+    "history.undo",
+    "history.redo",
+    "export.asset",
+    "export.engine",
+    "project.export_file"
+  ],
+  "limitation": "Numeric modal bone authoring; one direction; editable diagnostic not premium artwork, no generator, attack is unarmed."
+}

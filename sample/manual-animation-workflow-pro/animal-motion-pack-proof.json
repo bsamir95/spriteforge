@@ -1,0 +1,116 @@
+{
+  "scope": "Compatible declared quadruped rig motion transfer. Same geometry and facing only; no arbitrary animal recognition, no donor artwork or animation generation.",
+  "sourceUnchanged": true,
+  "donorArtworkTransferred": false,
+  "targetNeutralPreserved": true,
+  "previewExact": true,
+  "portableReopenExact": true,
+  "assetId": "9a3a4a1c-9cd",
+  "donorId": "53eac938-01d",
+  "bodyPlan": "19-bone quadruped",
+  "targetArtDiffPixels": 260,
+  "frames": [
+    {
+      "index": 1,
+      "donorIndex": 1,
+      "rgbaSha256": "56ecfa128ffdf06a1d0b46ca4d0ed7a288163a60b1418f12b0e2968b42d4d323",
+      "differentDonorRgbPixels": 263,
+      "sameAlpha": true,
+      "duration": 72,
+      "event": "reach"
+    },
+    {
+      "index": 2,
+      "donorIndex": 2,
+      "rgbaSha256": "776bac29d71d4504469b1e010046af0ebe312b8b0025843e31ecab0a8aafcf23",
+      "differentDonorRgbPixels": 267,
+      "sameAlpha": true,
+      "duration": 72,
+      "event": "front_contact"
+    },
+    {
+      "index": 3,
+      "donorIndex": 3,
+      "rgbaSha256": "3d2992c58e28809d6db8c1eb2fc1ef7819d3aa4ca58b76486b2b298315180a95",
+      "differentDonorRgbPixels": 253,
+      "sameAlpha": true,
+      "duration": 65,
+      "event": null
+    },
+    {
+      "index": 4,
+      "donorIndex": 4,
+      "rgbaSha256": "854afa6a2000f92998244c4bf23b04bc5244a60edb2a581d21764a7b99dc49d0",
+      "differentDonorRgbPixels": 235,
+      "sameAlpha": true,
+      "duration": 68,
+      "event": null
+    },
+    {
+      "index": 5,
+      "donorIndex": 5,
+      "rgbaSha256": "09fd74f21e51debdec02ccd3d1e815ba9f54128563a4db1fd55b2ee23fc9b0ad",
+      "differentDonorRgbPixels": 247,
+      "sameAlpha": true,
+      "duration": 69,
+      "event": null
+    },
+    {
+      "index": 6,
+      "donorIndex": 6,
+      "rgbaSha256": "02c54826dce6c8820cac19521179d73a7048ec8b0c7d811a05b1847dbc20f688",
+      "differentDonorRgbPixels": 256,
+      "sameAlpha": true,
+      "duration": 72,
+      "event": "hind_contact"
+    },
+    {
+      "index": 7,
+      "donorIndex": 7,
+      "rgbaSha256": "fad1ec48205134d2a3c925425a922822b0a300e5fcb5ffad8a31367e8673dd73",
+      "differentDonorRgbPixels": 256,
+      "sameAlpha": true,
+      "duration": 68,
+      "event": null
+    },
+    {
+      "index": 8,
+      "donorIndex": 8,
+      "rgbaSha256": "d5f0062e06cbe4cd895b7c27054d6929cc1175e40ebcc0ebf144b8294a82411e",
+      "differentDonorRgbPixels": 261,
+      "sameAlpha": true,
+      "duration": 70,
+      "event": "flight"
+    }
+  ],
+  "engines": {
+    "godot": {
+      "atlasExact": true,
+      "sha256": "c8d327e87ffd0cc4b1ea643b173ecb1e075a9d61afc2a14f43d9ad0adc3142e0",
+      "actualRuntimeProof": {
+        "allActualPlayback": true,
+        "allAtlasVisibleRGBA": true,
+        "clipCount": 2,
+        "eventCallbacksExact": true,
+        "fixedFps": 120,
+        "frameCount": 9,
+        "sourceIndicesExact": true,
+        "timingExact": true
+      }
+    },
+    "phaser": {
+      "atlasExact": true,
+      "sha256": "c87271da7fda58d792fe96debac6a3c7d62775ae72c4ade72a944e8f97979195",
+      "actualRuntimeProof": {
+        "clipCount": 2,
+        "frameCount": 9,
+        "fullActualPlayback": true,
+        "textureRectsExact": true,
+        "frameDurationExact": true,
+        "eventCallbacksExact": true,
+        "sourceIndicesExact": true,
+        "zipSha256": "c87271da7fda58d792fe96debac6a3c7d62775ae72c4ade72a944e8f97979195"
+      }
+    }
+  }
+}

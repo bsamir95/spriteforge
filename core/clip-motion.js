@@ -9,7 +9,7 @@ const sample = { assetId: 'orc', sourceAssetId: 'farmer', tag: 'walk' }
 
 // A deliberately conservative compatibility check: this is pose transfer on
 // the same rig, not a solver for arbitrary bone lengths or opposite facings.
-const rigSignature = a => JSON.stringify([
+export const rigSignature = a => JSON.stringify([
   a.width, a.height, !!a.skeleton.mirrorX,
   a.skeleton.bones.map(bone => [bone.id, bone.parentId, bone.offset, bone.rotationLimits?.min, bone.rotationLimits?.max])
     .sort(([a], [b]) => a.localeCompare(b)),

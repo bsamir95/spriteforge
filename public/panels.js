@@ -129,6 +129,7 @@ function preferredBone(a, l) {
   const bones = a.skeleton?.bones ?? []
   const bound = a.skeleton?.bindings.find(b => b.layerId === l?.id)?.boneId
   const remembered = s.rigSelection?.assetId === a.id ? s.rigSelection.boneId : null
+  if(s.rigEdit && bones.some(b=>b.id===remembered))return remembered
   return bound ?? (bones.some(b => b.id === remembered) ? remembered : bones[0]?.id)
 }
 function restPoint(a, id) {
@@ -159,6 +160,7 @@ function rigEntries(a, l, p) {
         ['poseLibrary', 'library', 'Pose library'],
         ['boneLimits', 'bone', 'Bone rotation limits'],
         ...(a.skeleton.chains.some(({ id }) => id.endsWith('foot')) ? [['lockFoot', 'crosshair', 'Lock a planted foot']] : []),
+        ...(a.skeleton.chains.some(({ id }) => !id.endsWith('foot')) ? [['lockContact', 'crosshair', 'Lock IK contact']] : []),
         ['boneRest', 'bone', 'Edit rest offset'],
         ...(!a.generator ? [['renameBone', 'pencil', 'Rename bone'], ...(a.skeleton.chains.length ? [['renameChain', 'pencil', 'Rename IK chain']] : [])] : []),
         ...(l ? [['bindBone', 'link', 'Bind layer to bone']] : []),
@@ -166,6 +168,7 @@ function rigEntries(a, l, p) {
           ? [['layerMesh', 'grid-3x3', 'Layer mesh']] : []),
         ...(validIkTriples(a.skeleton).length ? [['addIkChain', 'crosshair', 'Add IK chain']] : []),
         ['bonePose', 'bone', 'Edit bone pose'],
+        ['motionPack','package-open','Append motion pack'],
         ...(clipOrder(a, a.frames[s.frame].tag).length >= 2 && motionSources(p.assets, a, a.frames[s.frame].tag).length
           ? [['clipMotion', 'copy', 'Copy skeletal motion']] : []),
         ...(a.frames.length > 2 ? [['boneCurve', 'activity', 'Bone curve editor']] : []),
@@ -850,6 +853,111 @@ function clipMotionDialog(a, candidates, tag, apply) {
 const motionSources = (assets, a, tag) => assets.filter(other => other.id !== a.id &&
   other.skeleton && other.width === a.width && other.height === a.height &&
   !!other.skeleton.mirrorX === !!a.skeleton.mirrorX && clipOrder(other, tag).length >= 2 && clipOrder(a, tag).length >= 2)
+
+const rigGeometry = a => JSON.stringify([a.width,a.height,!!a.skeleton?.mirrorX,
+  (a.skeleton?.bones??[]).map(b=>[b.id,b.parentId,b.offset,b.rotationLimits?.min,b.rotationLimits?.max]).sort(([x],[y])=>x.localeCompare(y)),
+  (a.skeleton?.chains??[]).map(c=>[c.id,c.upperId,c.lowerId,c.endId,c.bend]).sort(([x],[y])=>x.localeCompare(y)),
+])
+const motionPackTags=(source,target)=>[...new Set(source.frames.map(f=>f.tag).filter(Boolean))].filter(tag=>
+  !target.frames.some(f=>f.tag===tag)&&clipOrder(source,tag).some(i=>Object.keys(source.frames[i].bonePose??{}).length||Object.keys(source.frames[i].ikTargets??{}).length))
+const motionPackSources=(assets,a)=>a.skeleton?assets.filter(other=>other.id!==a.id&&other.skeleton&&rigGeometry(other)===rigGeometry(a)&&motionPackTags(other,a).length):[]
+function motionPackDialog(a,candidates,apply){
+  let reviewed,generation=0
+  const neutral=a.frames.flatMap((f,i)=>Object.values(f.bonePose??{}).every(p=>!(p.x||p.y||p.degrees))&&!Object.keys(f.ikTargets??{}).length?[[String(i),t('Frame {number}',{number:i+1})+' · '+animationLabel(f.tag)]]:[])
+  if(!neutral.length)return dialog('Append motion pack','package-open',info('Choose or create a neutral frame without active IK targets first.'),null)
+  dialog('Append motion pack','package-open',
+    info('Append selected skeletal clips to your own layered character. Existing clips and artwork stay unchanged.')+
+    opts('sourceAssetId','Motion source',candidates.map(x=>[x.id,x.name]),candidates[0].id,label=>label)+
+    opts('targetFrame','Neutral artwork frame',neutral,String(neutral.some(([i])=>Number(i)===s.frame)?s.frame:Number(neutral[0][0])),label=>label)+
+    '<div data-pack-tags></div>'+
+    info('Source cel drawings, equipment and other per-frame effects are not copied. Review the actual target preview before adding the motion.')+
+    '<button type="button" class="outline" data-pack-preview>'+esc(t('Preview'))+'</button>'+
+    '<div data-pack-output role="status"></div>','Append selected clips',async f=>{
+      const current=packArgs()
+      if(!reviewed||JSON.stringify(current)!==reviewed.key||asset()?.id!==a.id||s.projectId!==projectId)return false
+      const r=await apply('timeline.apply_motion_pack',{...current,expectedVersion:reviewed.version,reviewToken:reviewed.token})
+      const first=r.rows?.[0]?.destinationOrder?.[0]
+      if(Number.isInteger(first))setFrame(first)
+    },true)
+  const projectId=s.projectId,form=$('dialog form'),output=form.querySelector('[data-pack-output]'),submit=form.querySelector('.primary'),previewButton=form.querySelector('[data-pack-preview]'),err=form.querySelector('#err'),packTags=form.querySelector('[data-pack-tags]')
+  const source=()=>candidates.find(x=>x.id===form.elements.sourceAssetId.value)
+  const packArgs=()=>({sourceAssetId:source().id,targetFrame:Number(form.elements.targetFrame.value),tags:[...packTags.querySelectorAll('input:checked')].map(el=>el.value)})
+  const reset=()=>{generation++;reviewed=undefined;submit.disabled=true;output.replaceChildren();err.textContent='';previewButton.disabled=!packTags.querySelector('input:checked')}
+  const updateTags=()=>{
+    packTags.innerHTML='<h3>'+esc(t('Available missing clips'))+'</h3>'+motionPackTags(source(),a).map(tag=>
+      '<label class="toggle"><input type="checkbox" value="'+esc(tag)+'">'+esc(animationLabel(tag))+' · '+clipOrder(source(),tag).length+' '+esc(t('frames'))+'</label>').join('')
+    reset()
+  }
+  form.elements.sourceAssetId.onchange=updateTags
+  form.elements.targetFrame.onchange=reset
+  packTags.addEventListener('change',reset)
+  updateTags()
+  previewButton.onclick=async ()=>{
+    reset()
+    const serial=generation,args=packArgs()
+    if(!args.tags.length)return
+    previewButton.disabled=true
+    try{
+      const {result}=await api('timeline.preview_motion_pack',{assetId:a.id,...args},false)
+      if(!form.isConnected||serial!==generation)return
+      const summary=document.createElement('p');summary.textContent=t('Clips in preview')+': '+result.rows.length+' · '+t('Frames')+': '+result.frameCount;output.append(summary)
+      if(result.targetCelLinksDetached){const note=document.createElement('p');note.textContent=t('New clip cel links are detached to preserve existing frames.');output.append(note)}
+      const img=document.createElement('img');img.className='preview';img.alt=t('Motion pack preview on destination artwork');img.style.cssText='width:100%;height:auto;image-rendering:pixelated';img.src='data:image/png;base64,'+result.data;output.append(img)
+      for(const row of result.rows){
+        const item=document.createElement('div');item.className='item';item.textContent=animationLabel(row.tag)+' · '+row.destinationOrder.length+' '+t('frames')+' · '+row.distinctRenders+' '+t('Distinct native drawings')+(row.rasterDependent?' · '+t('Pose only: source raster details omitted'):'')
+        if(row.distinctRenders<=1)item.textContent+=' · '+t('No visible pose change in this preview')
+        if(row.blankFrames?.length||row.edgeFrames?.length)item.textContent+=' · '+t('Review blank or edge-touching frames')
+        output.append(item)
+      }
+      if(result.maxContactError>.01){err.textContent=t('The source motion contains an unreachable IK contact');return}
+      await img.decode()
+      if(!form.isConnected||serial!==generation)return
+      summary.scrollIntoView({block:'start'})
+      reviewed={key:JSON.stringify(args),version:result.reviewedVersion,token:result.reviewToken}
+      submit.disabled=false
+    }catch(e){if(form.isConnected&&serial===generation)err.textContent=errorText(e)}
+    finally{if(form.isConnected&&serial===generation)previewButton.disabled=false}
+  }
+}
+
+function reuseRigDialog(a,templates,apply){
+  dialog('Reuse skeleton','copy',
+    opts('templateId','Rig template',templates.map(x=>[x.id,x.name]),templates[0].id,label=>label)+
+    field('name','Asset name',(a.name+' rig').slice(0,96),'text','required maxlength="96"')+
+    info('Creates a separate asset with your artwork and the selected template poses. No donor pixels are imported.')+
+    '<div data-rig-mapping></div><div data-rig-tags></div>'+
+    info('A single flat image cannot articulate independently. Separate body parts into editable layers before binding them.')+
+    '<p class="muted" data-rig-coverage aria-live="polite"></p>',
+    'Create',async f=>{
+      const donor=templates.find(x=>x.id===f.templateId)
+      const layerMap=Object.fromEntries(a.layers.flatMap((l,i)=>f['rigLayer'+i]?[[l.id,f['rigLayer'+i]]]:[]))
+      const tags=[...form.querySelectorAll('[data-rig-tags] input:checked')].map(x=>x.value)
+      if(!tags.length){form.querySelector('#err').textContent=t('Select at least one motion clip.');return false}
+      if(new Set(Object.values(layerMap)).size!==Object.values(layerMap).length){form.querySelector('#err').textContent=t('Choose one artwork layer for each template slot');return false}
+      const matches=a.layers.some(l=>donor.layers.filter(x=>x.name===l.name).length===1&&a.layers.filter(x=>x.name===l.name).length===1&&donor.skeleton.bindings.some(b=>donor.layers.find(x=>x.id===b.layerId)?.name===l.name))
+      if(!Object.keys(layerMap).length&&!matches){form.querySelector('#err').textContent=t('Bind at least one artwork layer to a template bone.');return false}
+      await apply('skeleton.reuse',{templateId:donor.id,name:f.name,layerMap,tags},true)
+    },true)
+  const form=$('dialog form'),mapping=form.querySelector('[data-rig-mapping]'),tagsPanel=form.querySelector('[data-rig-tags]'),coverage=form.querySelector('[data-rig-coverage]')
+  function rebuild(){
+    const donor=templates.find(x=>x.id===form.elements.templateId.value)
+    const bound=donor.layers.filter(l=>donor.skeleton.bindings.some(b=>b.layerId===l.id))
+    const count=(arr,name)=>arr.filter(l=>l.name===name).length
+    mapping.innerHTML='<h3>'+esc(t('Bind your artwork layers'))+'</h3>'+a.layers.map((l,i)=>{
+      const exact=bound.find(x=>x.name===l.name&&count(donor.layers,l.name)===1&&count(a.layers,l.name)===1)
+      return opts('rigLayer'+i,l.name,[['','Automatic name match / unbound'],...bound.map(x=>[x.id,x.name+' · '+donor.skeleton.bindings.find(b=>b.layerId===x.id).boneId])],exact?.id??'',(label,value)=>value?label:t(label))
+    }).join('')
+    const tags=[...new Set(donor.frames.map(f=>f.tag).filter(Boolean))]
+    tagsPanel.innerHTML='<h3>'+esc(t('Motion clips to reuse'))+'</h3>'+tags.map(tag=>'<label class="toggle"><input type="checkbox" value="'+esc(tag)+'" checked>'+esc(animationLabel(tag))+' · '+clipOrder(donor,tag).length+' '+esc(t('frames'))+'</label>').join('')
+    const refresh=()=>{
+      const selected=[...mapping.querySelectorAll('select')].map(x=>x.value).filter(Boolean)
+      const automatic=a.layers.filter((l,i)=>!form.elements['rigLayer'+i].value&&bound.some(x=>x.name===l.name&&count(donor.layers,l.name)===1&&count(a.layers,l.name)===1)).length
+      coverage.textContent=t('Explicitly selected bindings')+': '+new Set(selected).size+'/'+bound.length+(automatic?' · '+t('Automatic name matches')+': '+automatic:'')
+    }
+    mapping.onchange=refresh;refresh()
+  }
+  form.elements.templateId.onchange=rebuild;rebuild()
+}
 
 function referenceImportDialog() {
   const projectId = s.projectId
@@ -2417,6 +2525,11 @@ export async function panelAction(key, v, el) {
       refresh()
       return
     }
+    case 'motionPack': {
+      const candidates=motionPackSources(p.assets,a)
+      if(candidates.length)return motionPackDialog(a,candidates,apply)
+      return dialog('Append motion pack','package-open',info('No compatible source with missing clips in this project. Open an editable action pack or create a compatible rig first.'),null)
+    }
     case 'clipMotion': {
       const tag = a.frames[s.frame].tag
       const candidates = motionSources(p.assets, a, tag)
@@ -2755,9 +2868,11 @@ export async function panelAction(key, v, el) {
       fillLimits()
       return
     }
+    case 'lockContact':
     case 'lockFoot': {
-      const chains = a.skeleton.chains.filter(({ id }) => id.endsWith('foot'))
-      return dialog('Lock a planted foot', 'crosshair',
+      const chains = a.skeleton.chains.filter(({ id }) => key==='lockFoot'?id.endsWith('foot'):!id.endsWith('foot'))
+      if(!chains.length)return
+      return dialog(key==='lockFoot'?'Lock a planted foot':'Lock IK contact', 'crosshair',
         opts('chainId', 'IK chain', chains.map(({ id }) => [id, id])) +
         split(num('start', 'First frame', s.frame + 1, 1, a.frames.length), num('end', 'Last frame', s.frame + 1, 1, a.frames.length)) +
         split(num('vx', 'World speed X · px/s', 0, -4096, 4096), num('vy', 'World speed Y · px/s', 0, -4096, 4096)) +
@@ -2914,17 +3029,9 @@ export async function panelAction(key, v, el) {
       return
     }
     case 'reuseSkeleton': {
-      const templates = p.assets
-        .filter((candidate) => candidate.skeleton && candidate.id !== a.id && candidate.width === a.width && candidate.height === a.height)
-        .map(({ id, name }) => [id, name])
-      return dialog(
-        'Reuse skeleton', 'copy',
-        opts('templateId', 'Rig template', templates) +
-          field('name', 'Asset name', a.name + ' rig', 'text', 'required maxlength="96"') +
-          info('Creates a separate asset with this artwork and the template poses. Layers with matching names are bound automatically.'),
-        'Create',
-        (values) => apply('skeleton.reuse', values, true),
-      )
+      const templates=p.assets.filter(candidate=>candidate.skeleton&&candidate.id!==a.id&&candidate.width===a.width&&candidate.height===a.height)
+      if(templates.length)return reuseRigDialog(a,templates,apply)
+      return
     }
     case 'bonePose': {
       const index = s.frame
