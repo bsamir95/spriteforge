@@ -1,0 +1,2047 @@
+{
+  "sourceSha256": "6084db2822753a81910c0da1bac10afa4cf2853dda644ea1931aaef77db738a7",
+  "sceneSha256": "aec6d733c3a0b39a4e3e17e173ef44d49f572d84e8654b95f4df0289cc022e60",
+  "originalStyleLock": false,
+  "originalSoilRamp": [
+    "#694936",
+    "#896047",
+    "#B47B52",
+    "#D9A36A"
+  ],
+  "experimentSoilRamp": [
+    "#63503f",
+    "#81694e",
+    "#947956",
+    "#a88a61"
+  ],
+  "canonical": [
+    "#342a32",
+    "#503c42",
+    "#694936",
+    "#896047",
+    "#b47b52",
+    "#d9a36a",
+    "#eac58a",
+    "#51505b",
+    "#6b6870",
+    "#8a8580",
+    "#ada49a",
+    "#d1c5b0",
+    "#28483d",
+    "#3e6548",
+    "#58804d",
+    "#79a15a",
+    "#a9bc72",
+    "#633e49",
+    "#94534d",
+    "#bd7459",
+    "#de9b70",
+    "#31535a",
+    "#47777c",
+    "#70a2a0",
+    "#a4c7b8",
+    "#b18b52",
+    "#e0b969",
+    "#f1d79a"
+  ],
+  "approved": [
+    "#342a32",
+    "#503c42",
+    "#694936",
+    "#896047",
+    "#b47b52",
+    "#d9a36a",
+    "#eac58a",
+    "#51505b",
+    "#6b6870",
+    "#8a8580",
+    "#ada49a",
+    "#d1c5b0",
+    "#28483d",
+    "#3e6548",
+    "#58804d",
+    "#79a15a",
+    "#a9bc72",
+    "#633e49",
+    "#94534d",
+    "#bd7459",
+    "#de9b70",
+    "#31535a",
+    "#47777c",
+    "#70a2a0",
+    "#a4c7b8",
+    "#b18b52",
+    "#e0b969",
+    "#f1d79a",
+    "#63503f",
+    "#81694e",
+    "#947956",
+    "#a88a61",
+    "#7b644b",
+    "#886f51",
+    "#3a5f46",
+    "#486f4a",
+    "#74684d",
+    "#6a684c",
+    "#56664a",
+    "#466549"
+  ],
+  "swatches": [
+    {
+      "color": "#63503f",
+      "role": "soil shadow",
+      "basis": "rev7 fallback",
+      "OKLab": {
+        "L": 0.44589,
+        "chroma": 0.03677
+      }
+    },
+    {
+      "color": "#81694e",
+      "role": "soil base",
+      "basis": "rev7 fallback",
+      "OKLab": {
+        "L": 0.53717,
+        "chroma": 0.05002
+      }
+    },
+    {
+      "color": "#947956",
+      "role": "soil lit",
+      "basis": "rev7 fallback",
+      "OKLab": {
+        "L": 0.59307,
+        "chroma": 0.05976
+      }
+    },
+    {
+      "color": "#a88a61",
+      "role": "soil highlight",
+      "basis": "rev7 fallback",
+      "OKLab": {
+        "L": 0.65137,
+        "chroma": 0.06709
+      }
+    },
+    {
+      "color": "#7b644b",
+      "role": "soil dark field",
+      "basis": "existing rev9 field lerp dark-to-base 80%",
+      "OKLab": {
+        "L": 0.51923,
+        "chroma": 0.04742
+      }
+    },
+    {
+      "color": "#886f51",
+      "role": "soil lit field",
+      "basis": "existing rev9 field lerp base-to-lit 38%",
+      "OKLab": {
+        "L": 0.55815,
+        "chroma": 0.05361
+      }
+    },
+    {
+      "color": "#3a5f46",
+      "role": "grass dark field",
+      "basis": "existing rev9 field lerp dark-to-base 80%",
+      "OKLab": {
+        "L": 0.44983,
+        "chroma": 0.05923
+      }
+    },
+    {
+      "color": "#486f4a",
+      "role": "grass lit field",
+      "basis": "existing rev9 field lerp base-to-lit 38%",
+      "OKLab": {
+        "L": 0.50194,
+        "chroma": 0.07291
+      }
+    },
+    {
+      "color": "#74684d",
+      "role": "grass-soil boundary bridge 0.2",
+      "basis": "seed-independent base-to-base blend for transition snap",
+      "OKLab": {
+        "L": 0.52125,
+        "chroma": 0.0427
+      }
+    },
+    {
+      "color": "#6a684c",
+      "role": "grass-soil boundary bridge 0.35",
+      "basis": "seed-independent base-to-base blend for transition snap",
+      "OKLab": {
+        "L": 0.51134,
+        "chroma": 0.04188
+      }
+    },
+    {
+      "color": "#56664a",
+      "role": "grass-soil boundary bridge 0.64",
+      "basis": "seed-independent base-to-base blend for transition snap",
+      "OKLab": {
+        "L": 0.4887,
+        "chroma": 0.04746
+      }
+    },
+    {
+      "color": "#466549",
+      "role": "grass-soil boundary bridge 0.88",
+      "basis": "seed-independent base-to-base blend for transition snap",
+      "OKLab": {
+        "L": 0.47417,
+        "chroma": 0.0576
+      }
+    }
+  ],
+  "baselineSeed": 73,
+  "independentSeed": 509,
+  "sourceProjectAndExistingMapUnchanged": true,
+  "automaticArtScore": false,
+  "rewardUnits": 0,
+  "productionChanged": false,
+  "results": [
+    {
+      "seed": 73,
+      "grid": [
+        "000000000000",
+        "000000000000",
+        "000000000000",
+        "001111111100",
+        "011111111110",
+        "111111111111",
+        "000011001110",
+        "000011000110",
+        "000000000110",
+        "000000000110"
+      ],
+      "recipe": {
+        "version": 1,
+        "rendererRevision": 9,
+        "tileSize": 32,
+        "foreground": "soil",
+        "background": "grass",
+        "system": "blob47",
+        "edgeStyle": "rounded",
+        "seed": 73,
+        "extend": false,
+        "preset": "project",
+        "profile": {
+          "palette": [
+            "#342a32",
+            "#503c42",
+            "#694936",
+            "#896047",
+            "#b47b52",
+            "#d9a36a",
+            "#eac58a",
+            "#51505b",
+            "#6b6870",
+            "#8a8580",
+            "#ada49a",
+            "#d1c5b0",
+            "#28483d",
+            "#3e6548",
+            "#58804d",
+            "#79a15a",
+            "#a9bc72",
+            "#633e49",
+            "#94534d",
+            "#bd7459",
+            "#de9b70",
+            "#31535a",
+            "#47777c",
+            "#70a2a0",
+            "#a4c7b8",
+            "#b18b52",
+            "#e0b969",
+            "#f1d79a",
+            "#63503f",
+            "#81694e",
+            "#947956",
+            "#a88a61",
+            "#7b644b",
+            "#886f51",
+            "#3a5f46",
+            "#486f4a",
+            "#74684d",
+            "#6a684c",
+            "#56664a",
+            "#466549"
+          ],
+          "locked": true,
+          "materials": {
+            "grass": [
+              "#28483d",
+              "#3e6548",
+              "#58804d",
+              "#79a15a"
+            ],
+            "soil": [
+              "#63503f",
+              "#81694e",
+              "#947956",
+              "#a88a61"
+            ]
+          }
+        }
+      },
+      "rev7": {
+        "validation": {
+          "status": "Passed",
+          "combinations": 256,
+          "unique": 47,
+          "empty": [],
+          "pairsChecked": 338,
+          "seams": 0,
+          "examples": [],
+          "errors": [],
+          "variants": {
+            "pairsChecked": 412,
+            "seams": 0,
+            "distinctSoil": 5,
+            "distinctGrass": 5,
+            "distinctTransitions": {
+              "24": 3,
+              "31": 3,
+              "38": 3,
+              "42": 3
+            }
+          }
+        },
+        "map": {
+          "size": [
+            384,
+            320
+          ],
+          "sha256": "115e2a502575a70a80b26e57face6d3ee06b4efa8bdb55584946a10783063fcb",
+          "visiblePixels": 122880,
+          "distinctColors": 44,
+          "mostUsed": [
+            [
+              "#3e6548",
+              83925
+            ],
+            [
+              "#81694e",
+              30205
+            ],
+            [
+              "#58804d",
+              1572
+            ],
+            [
+              "#28483d",
+              1311
+            ],
+            [
+              "#947956",
+              1118
+            ],
+            [
+              "#6a684c",
+              816
+            ],
+            [
+              "#70593f",
+              762
+            ],
+            [
+              "#63503f",
+              692
+            ],
+            [
+              "#4b6649",
+              676
+            ],
+            [
+              "#8b7250",
+              448
+            ],
+            [
+              "#53664a",
+              349
+            ],
+            [
+              "#466549",
+              302
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 4,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 86900,
+            "outsidePixels": 35980,
+            "insideColors": 4,
+            "outsideColors": 40,
+            "membershipRatio": 0.7072,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0.8122,
+              "p95": 2.567,
+              "max": 5.8598
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 120297,
+            "outsidePixels": 2583,
+            "insideColors": 10,
+            "outsideColors": 34,
+            "membershipRatio": 0.979,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0.0383,
+              "p95": 0,
+              "max": 3.7697
+            }
+          }
+        },
+        "atlas": {
+          "size": [
+            256,
+            288
+          ],
+          "sha256": "1ba50661730be1f34d648263e28c71e34b482db0f1abe7abff50f6c461bed325",
+          "visiblePixels": 65536,
+          "distinctColors": 49,
+          "mostUsed": [
+            [
+              "#81694e",
+              39167
+            ],
+            [
+              "#3e6548",
+              17406
+            ],
+            [
+              "#947956",
+              1318
+            ],
+            [
+              "#6a684c",
+              1315
+            ],
+            [
+              "#70593f",
+              1243
+            ],
+            [
+              "#4b6649",
+              1185
+            ],
+            [
+              "#63503f",
+              818
+            ],
+            [
+              "#466549",
+              690
+            ],
+            [
+              "#53664a",
+              649
+            ],
+            [
+              "#56664a",
+              559
+            ],
+            [
+              "#8b7250",
+              234
+            ],
+            [
+              "#58804d",
+              178
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 8,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 17765,
+            "outsidePixels": 47771,
+            "insideColors": 4,
+            "outsideColors": 45,
+            "membershipRatio": 0.2711,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 2.0146,
+              "p95": 4.7767,
+              "max": 5.8598
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 61632,
+            "outsidePixels": 3904,
+            "insideColors": 10,
+            "outsideColors": 39,
+            "membershipRatio": 0.9404,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0.1115,
+              "p95": 0.4226,
+              "max": 3.7697
+            }
+          }
+        }
+      },
+      "rev9": {
+        "validation": {
+          "status": "Failed",
+          "combinations": 256,
+          "unique": 47,
+          "empty": [],
+          "pairsChecked": 338,
+          "seams": 0,
+          "examples": [],
+          "errors": [
+            "Atlas exceeds the pilot palette"
+          ],
+          "variants": {
+            "pairsChecked": 412,
+            "seams": 0,
+            "distinctSoil": 5,
+            "distinctGrass": 5,
+            "distinctTransitions": {
+              "24": 3,
+              "31": 3,
+              "38": 3,
+              "42": 3
+            }
+          }
+        },
+        "map": {
+          "size": [
+            384,
+            320
+          ],
+          "sha256": "bf1c4c1d4c4e8b7ad3f4ebaae05bb94379346d81f7e8384417403b1e6c0ded54",
+          "visiblePixels": 122880,
+          "distinctColors": 88,
+          "mostUsed": [
+            [
+              "#3e6548",
+              67637
+            ],
+            [
+              "#896047",
+              25003
+            ],
+            [
+              "#486f4a",
+              8895
+            ],
+            [
+              "#3a5f46",
+              5275
+            ],
+            [
+              "#996a4b",
+              4170
+            ],
+            [
+              "#28483d",
+              2562
+            ],
+            [
+              "#835b44",
+              2449
+            ],
+            [
+              "#58804d",
+              2340
+            ],
+            [
+              "#b47b52",
+              832
+            ],
+            [
+              "#694936",
+              771
+            ],
+            [
+              "#6f6247",
+              502
+            ],
+            [
+              "#4d6448",
+              421
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 8,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 99336,
+            "outsidePixels": 23544,
+            "insideColors": 7,
+            "outsideColors": 81,
+            "membershipRatio": 0.8084,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0.5864,
+              "p95": 3.4782,
+              "max": 6.367
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 113506,
+            "outsidePixels": 9374,
+            "insideColors": 9,
+            "outsideColors": 79,
+            "membershipRatio": 0.9237,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0.1668,
+              "p95": 1.8177,
+              "max": 4.5563
+            }
+          }
+        },
+        "atlas": {
+          "size": [
+            256,
+            288
+          ],
+          "sha256": "e93e69764a9b3f8f6c1d4a497eb598f9365158eec0ad5db1122b6b885219f6c6",
+          "visiblePixels": 65536,
+          "distinctColors": 93,
+          "mostUsed": [
+            [
+              "#896047",
+              31226
+            ],
+            [
+              "#3e6548",
+              15904
+            ],
+            [
+              "#996a4b",
+              6022
+            ],
+            [
+              "#835b44",
+              3622
+            ],
+            [
+              "#b47b52",
+              988
+            ],
+            [
+              "#6f6247",
+              943
+            ],
+            [
+              "#694936",
+              922
+            ],
+            [
+              "#4d6448",
+              844
+            ],
+            [
+              "#486f4a",
+              757
+            ],
+            [
+              "#3a5f46",
+              570
+            ],
+            [
+              "#566348",
+              494
+            ],
+            [
+              "#476448",
+              444
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 9,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 49574,
+            "outsidePixels": 15962,
+            "insideColors": 7,
+            "outsideColors": 86,
+            "membershipRatio": 0.7564,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0.7734,
+              "p95": 4.1147,
+              "max": 6.367
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 50901,
+            "outsidePixels": 14635,
+            "insideColors": 9,
+            "outsideColors": 84,
+            "membershipRatio": 0.7767,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0.468,
+              "p95": 2.9826,
+              "max": 4.5563
+            }
+          }
+        }
+      },
+      "strict": {
+        "validation": {
+          "status": "Passed",
+          "combinations": 256,
+          "unique": 47,
+          "empty": [],
+          "pairsChecked": 338,
+          "seams": 0,
+          "examples": [],
+          "errors": [],
+          "variants": {
+            "pairsChecked": 412,
+            "seams": 0,
+            "distinctSoil": 5,
+            "distinctGrass": 5,
+            "distinctTransitions": {
+              "24": 3,
+              "31": 3,
+              "38": 3,
+              "42": 3
+            }
+          }
+        },
+        "map": {
+          "size": [
+            384,
+            320
+          ],
+          "sha256": "20ec6e02e7e8f2166e05e90c458f7a2a4f61ce6b62389a84c0e2d861e95215a4",
+          "visiblePixels": 122880,
+          "distinctColors": 8,
+          "mostUsed": [
+            [
+              "#3e6548",
+              83507
+            ],
+            [
+              "#896047",
+              32512
+            ],
+            [
+              "#28483d",
+              2596
+            ],
+            [
+              "#58804d",
+              2411
+            ],
+            [
+              "#b47b52",
+              832
+            ],
+            [
+              "#694936",
+              811
+            ],
+            [
+              "#79a15a",
+              191
+            ],
+            [
+              "#503c42",
+              20
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 4,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 122880,
+            "outsidePixels": 0,
+            "insideColors": 8,
+            "outsideColors": 0,
+            "membershipRatio": 1,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0,
+              "p95": 0,
+              "max": 0
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 122880,
+            "outsidePixels": 0,
+            "insideColors": 8,
+            "outsideColors": 0,
+            "membershipRatio": 1,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0,
+              "p95": 0,
+              "max": 0
+            }
+          }
+        },
+        "atlas": {
+          "size": [
+            256,
+            288
+          ],
+          "sha256": "35a61f23bfce09cdf81c51f8505d3b80aa0b771afff1085045a8fa6bf194fddd",
+          "visiblePixels": 65536,
+          "distinctColors": 8,
+          "mostUsed": [
+            [
+              "#896047",
+              42364
+            ],
+            [
+              "#3e6548",
+              20503
+            ],
+            [
+              "#b47b52",
+              988
+            ],
+            [
+              "#694936",
+              972
+            ],
+            [
+              "#58804d",
+              344
+            ],
+            [
+              "#28483d",
+              331
+            ],
+            [
+              "#503c42",
+              19
+            ],
+            [
+              "#79a15a",
+              15
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 4,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 65536,
+            "outsidePixels": 0,
+            "insideColors": 8,
+            "outsideColors": 0,
+            "membershipRatio": 1,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0,
+              "p95": 0,
+              "max": 0
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 65536,
+            "outsidePixels": 0,
+            "insideColors": 8,
+            "outsideColors": 0,
+            "membershipRatio": 1,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0,
+              "p95": 0,
+              "max": 0
+            }
+          }
+        }
+      },
+      "candidate": {
+        "validation": {
+          "status": "Passed",
+          "combinations": 256,
+          "unique": 47,
+          "empty": [],
+          "pairsChecked": 338,
+          "seams": 0,
+          "examples": [],
+          "errors": [],
+          "variants": {
+            "pairsChecked": 412,
+            "seams": 0,
+            "distinctSoil": 5,
+            "distinctGrass": 5,
+            "distinctTransitions": {
+              "24": 3,
+              "31": 3,
+              "38": 3,
+              "42": 3
+            }
+          }
+        },
+        "map": {
+          "size": [
+            384,
+            320
+          ],
+          "sha256": "95891d04d1f3c3e8668500c12db0f22a511f7e1eb6e09d092bd37b963bbeff59",
+          "visiblePixels": 122880,
+          "distinctColors": 15,
+          "mostUsed": [
+            [
+              "#3e6548",
+              67656
+            ],
+            [
+              "#81694e",
+              25003
+            ],
+            [
+              "#486f4a",
+              8944
+            ],
+            [
+              "#3a5f46",
+              5311
+            ],
+            [
+              "#886f51",
+              4173
+            ],
+            [
+              "#28483d",
+              2578
+            ],
+            [
+              "#7b644b",
+              2449
+            ],
+            [
+              "#58804d",
+              2391
+            ],
+            [
+              "#6a684c",
+              880
+            ],
+            [
+              "#947956",
+              832
+            ],
+            [
+              "#56664a",
+              816
+            ],
+            [
+              "#466549",
+              815
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 8,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 72816,
+            "outsidePixels": 50064,
+            "insideColors": 4,
+            "outsideColors": 11,
+            "membershipRatio": 0.5926,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 1.1644,
+              "p95": 3.4782,
+              "max": 5.4649
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 122880,
+            "outsidePixels": 0,
+            "insideColors": 15,
+            "outsideColors": 0,
+            "membershipRatio": 1,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0,
+              "p95": 0,
+              "max": 0
+            }
+          }
+        },
+        "atlas": {
+          "size": [
+            256,
+            288
+          ],
+          "sha256": "5b245fc1fe26d5569f303c05649ef6dc877938985dfec260bd899829f49c39dc",
+          "visiblePixels": 65536,
+          "distinctColors": 15,
+          "mostUsed": [
+            [
+              "#81694e",
+              31226
+            ],
+            [
+              "#3e6548",
+              15961
+            ],
+            [
+              "#886f51",
+              6023
+            ],
+            [
+              "#7b644b",
+              3622
+            ],
+            [
+              "#466549",
+              1690
+            ],
+            [
+              "#6a684c",
+              1478
+            ],
+            [
+              "#56664a",
+              1442
+            ],
+            [
+              "#947956",
+              988
+            ],
+            [
+              "#63503f",
+              927
+            ],
+            [
+              "#486f4a",
+              846
+            ],
+            [
+              "#3a5f46",
+              613
+            ],
+            [
+              "#58804d",
+              313
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 10,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 16595,
+            "outsidePixels": 48941,
+            "insideColors": 4,
+            "outsideColors": 11,
+            "membershipRatio": 0.2532,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 2.1223,
+              "p95": 3.9491,
+              "max": 5.4649
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 65536,
+            "outsidePixels": 0,
+            "insideColors": 15,
+            "outsideColors": 0,
+            "membershipRatio": 1,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0,
+              "p95": 0,
+              "max": 0
+            }
+          }
+        }
+      },
+      "distancesFromRev7": {
+        "strict": {
+          "changedPixels": 43520,
+          "visiblePixels": 122880,
+          "meanOKLab100": 1.59664,
+          "maxOKLab100": 29.96585
+        },
+        "candidate": {
+          "changedPixels": 32782,
+          "visiblePixels": 122880,
+          "meanOKLab100": 1.31073,
+          "maxOKLab100": 29.96585
+        }
+      },
+      "export": {
+        "sha256": "92392ac76a40873a9573d2bed3cb3606e63fc3b35fc94a5edc70492f02e75d9c",
+        "entries": [
+          "atlas.png",
+          "map.json",
+          "preview.png",
+          "project.godot",
+          "terrain-editable.tres",
+          "terrain-editable.tscn",
+          "tiled.tmj",
+          "tileset-main.gd",
+          "tileset-main.tscn",
+          "tileset.json"
+        ],
+        "previewAtlasAndMapExact": true,
+        "replayExact": true
+      },
+      "sameLookupAndCells": true
+    },
+    {
+      "seed": 509,
+      "grid": [
+        "000000000000",
+        "000000000000",
+        "000000000000",
+        "001111111100",
+        "011111111110",
+        "111111111111",
+        "000011001110",
+        "000011000110",
+        "000000000110",
+        "000000000110"
+      ],
+      "recipe": {
+        "version": 1,
+        "rendererRevision": 9,
+        "tileSize": 32,
+        "foreground": "soil",
+        "background": "grass",
+        "system": "blob47",
+        "edgeStyle": "rounded",
+        "seed": 509,
+        "extend": false,
+        "preset": "project",
+        "profile": {
+          "palette": [
+            "#342a32",
+            "#503c42",
+            "#694936",
+            "#896047",
+            "#b47b52",
+            "#d9a36a",
+            "#eac58a",
+            "#51505b",
+            "#6b6870",
+            "#8a8580",
+            "#ada49a",
+            "#d1c5b0",
+            "#28483d",
+            "#3e6548",
+            "#58804d",
+            "#79a15a",
+            "#a9bc72",
+            "#633e49",
+            "#94534d",
+            "#bd7459",
+            "#de9b70",
+            "#31535a",
+            "#47777c",
+            "#70a2a0",
+            "#a4c7b8",
+            "#b18b52",
+            "#e0b969",
+            "#f1d79a",
+            "#63503f",
+            "#81694e",
+            "#947956",
+            "#a88a61",
+            "#7b644b",
+            "#886f51",
+            "#3a5f46",
+            "#486f4a",
+            "#74684d",
+            "#6a684c",
+            "#56664a",
+            "#466549"
+          ],
+          "locked": true,
+          "materials": {
+            "grass": [
+              "#28483d",
+              "#3e6548",
+              "#58804d",
+              "#79a15a"
+            ],
+            "soil": [
+              "#63503f",
+              "#81694e",
+              "#947956",
+              "#a88a61"
+            ]
+          }
+        }
+      },
+      "rev7": {
+        "validation": {
+          "status": "Passed",
+          "combinations": 256,
+          "unique": 47,
+          "empty": [],
+          "pairsChecked": 338,
+          "seams": 0,
+          "examples": [],
+          "errors": [],
+          "variants": {
+            "pairsChecked": 412,
+            "seams": 0,
+            "distinctSoil": 5,
+            "distinctGrass": 5,
+            "distinctTransitions": {
+              "24": 3,
+              "31": 3,
+              "38": 3,
+              "42": 3
+            }
+          }
+        },
+        "map": {
+          "size": [
+            384,
+            320
+          ],
+          "sha256": "c55363f91850b3c2b559b8160f3b86060ee4300935acb22bffec8a42dd6a671c",
+          "visiblePixels": 122880,
+          "distinctColors": 38,
+          "mostUsed": [
+            [
+              "#3e6548",
+              83628
+            ],
+            [
+              "#81694e",
+              30441
+            ],
+            [
+              "#58804d",
+              1638
+            ],
+            [
+              "#28483d",
+              1473
+            ],
+            [
+              "#947956",
+              1013
+            ],
+            [
+              "#6a684c",
+              923
+            ],
+            [
+              "#4b6649",
+              762
+            ],
+            [
+              "#70593f",
+              649
+            ],
+            [
+              "#63503f",
+              640
+            ],
+            [
+              "#8b7250",
+              445
+            ],
+            [
+              "#53664a",
+              341
+            ],
+            [
+              "#466549",
+              252
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 4,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 86821,
+            "outsidePixels": 36059,
+            "insideColors": 4,
+            "outsideColors": 34,
+            "membershipRatio": 0.7066,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0.8105,
+              "p95": 2.567,
+              "max": 5.5521
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 120282,
+            "outsidePixels": 2598,
+            "insideColors": 10,
+            "outsideColors": 28,
+            "membershipRatio": 0.9789,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0.0347,
+              "p95": 0,
+              "max": 3.7697
+            }
+          }
+        },
+        "atlas": {
+          "size": [
+            256,
+            288
+          ],
+          "sha256": "b00bb428fb87f658b49c80d289fafebc03c6ac1efd9974810ea2d9911e7011e9",
+          "visiblePixels": 65536,
+          "distinctColors": 42,
+          "mostUsed": [
+            [
+              "#81694e",
+              39266
+            ],
+            [
+              "#3e6548",
+              17152
+            ],
+            [
+              "#6a684c",
+              1687
+            ],
+            [
+              "#4b6649",
+              1353
+            ],
+            [
+              "#947956",
+              1188
+            ],
+            [
+              "#70593f",
+              1136
+            ],
+            [
+              "#63503f",
+              780
+            ],
+            [
+              "#53664a",
+              650
+            ],
+            [
+              "#466549",
+              547
+            ],
+            [
+              "#56664a",
+              514
+            ],
+            [
+              "#58804d",
+              218
+            ],
+            [
+              "#8b7250",
+              203
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 7,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 17572,
+            "outsidePixels": 47964,
+            "insideColors": 4,
+            "outsideColors": 38,
+            "membershipRatio": 0.2681,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 2.0239,
+              "p95": 4.7767,
+              "max": 5.5521
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 61554,
+            "outsidePixels": 3982,
+            "insideColors": 10,
+            "outsideColors": 32,
+            "membershipRatio": 0.9392,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0.1036,
+              "p95": 0.6335,
+              "max": 3.7697
+            }
+          }
+        }
+      },
+      "rev9": {
+        "validation": {
+          "status": "Failed",
+          "combinations": 256,
+          "unique": 47,
+          "empty": [],
+          "pairsChecked": 338,
+          "seams": 0,
+          "examples": [],
+          "errors": [
+            "Atlas exceeds the pilot palette"
+          ],
+          "variants": {
+            "pairsChecked": 412,
+            "seams": 0,
+            "distinctSoil": 5,
+            "distinctGrass": 5,
+            "distinctTransitions": {
+              "24": 3,
+              "31": 3,
+              "38": 3,
+              "42": 3
+            }
+          }
+        },
+        "map": {
+          "size": [
+            384,
+            320
+          ],
+          "sha256": "033d1d4fe1d2d35a62fd6f6442d00126f5d474c2907f036cf9214ba0db668add",
+          "visiblePixels": 122880,
+          "distinctColors": 82,
+          "mostUsed": [
+            [
+              "#3e6548",
+              69050
+            ],
+            [
+              "#896047",
+              28343
+            ],
+            [
+              "#486f4a",
+              6399
+            ],
+            [
+              "#3a5f46",
+              6332
+            ],
+            [
+              "#996a4b",
+              2921
+            ],
+            [
+              "#28483d",
+              2509
+            ],
+            [
+              "#58804d",
+              2265
+            ],
+            [
+              "#6f6247",
+              703
+            ],
+            [
+              "#b47b52",
+              688
+            ],
+            [
+              "#694936",
+              675
+            ],
+            [
+              "#4d6448",
+              573
+            ],
+            [
+              "#835b44",
+              561
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 7,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 103796,
+            "outsidePixels": 19084,
+            "insideColors": 7,
+            "outsideColors": 75,
+            "membershipRatio": 0.8447,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0.4672,
+              "p95": 3.4782,
+              "max": 6.367
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 116527,
+            "outsidePixels": 6353,
+            "insideColors": 9,
+            "outsideColors": 73,
+            "membershipRatio": 0.9483,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0.1108,
+              "p95": 0.8262,
+              "max": 5.763
+            }
+          }
+        },
+        "atlas": {
+          "size": [
+            256,
+            288
+          ],
+          "sha256": "9fa912f651766057f1822bc0e6186207bc5dafcb276d43949ae400479539d925",
+          "visiblePixels": 65536,
+          "distinctColors": 88,
+          "mostUsed": [
+            [
+              "#896047",
+              36585
+            ],
+            [
+              "#3e6548",
+              15906
+            ],
+            [
+              "#996a4b",
+              4113
+            ],
+            [
+              "#6f6247",
+              1389
+            ],
+            [
+              "#4d6448",
+              1116
+            ],
+            [
+              "#694936",
+              836
+            ],
+            [
+              "#b47b52",
+              793
+            ],
+            [
+              "#486f4a",
+              733
+            ],
+            [
+              "#566348",
+              461
+            ],
+            [
+              "#3a5f46",
+              458
+            ],
+            [
+              "#476448",
+              339
+            ],
+            [
+              "#596348",
+              330
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 8,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 54595,
+            "outsidePixels": 10941,
+            "insideColors": 7,
+            "outsideColors": 81,
+            "membershipRatio": 0.8331,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0.5854,
+              "p95": 4.1147,
+              "max": 6.367
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 55786,
+            "outsidePixels": 9750,
+            "insideColors": 9,
+            "outsideColors": 79,
+            "membershipRatio": 0.8512,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0.302,
+              "p95": 2.9826,
+              "max": 5.763
+            }
+          }
+        }
+      },
+      "strict": {
+        "validation": {
+          "status": "Passed",
+          "combinations": 256,
+          "unique": 47,
+          "empty": [],
+          "pairsChecked": 338,
+          "seams": 0,
+          "examples": [],
+          "errors": [],
+          "variants": {
+            "pairsChecked": 412,
+            "seams": 0,
+            "distinctSoil": 5,
+            "distinctGrass": 5,
+            "distinctTransitions": {
+              "24": 3,
+              "31": 3,
+              "38": 3,
+              "42": 3
+            }
+          }
+        },
+        "map": {
+          "size": [
+            384,
+            320
+          ],
+          "sha256": "1a9318006dd7761da65f90583a8b222ae108529b450efec05dbd9181ea94ed78",
+          "visiblePixels": 122880,
+          "distinctColors": 8,
+          "mostUsed": [
+            [
+              "#3e6548",
+              83437
+            ],
+            [
+              "#896047",
+              32822
+            ],
+            [
+              "#28483d",
+              2549
+            ],
+            [
+              "#58804d",
+              2350
+            ],
+            [
+              "#694936",
+              717
+            ],
+            [
+              "#b47b52",
+              690
+            ],
+            [
+              "#79a15a",
+              274
+            ],
+            [
+              "#503c42",
+              41
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 4,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 122880,
+            "outsidePixels": 0,
+            "insideColors": 8,
+            "outsideColors": 0,
+            "membershipRatio": 1,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0,
+              "p95": 0,
+              "max": 0
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 122880,
+            "outsidePixels": 0,
+            "insideColors": 8,
+            "outsideColors": 0,
+            "membershipRatio": 1,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0,
+              "p95": 0,
+              "max": 0
+            }
+          }
+        },
+        "atlas": {
+          "size": [
+            256,
+            288
+          ],
+          "sha256": "91138883b19c80569059f60679b595bdf0fcf42e147fcee313165827d3b27067",
+          "visiblePixels": 65536,
+          "distinctColors": 8,
+          "mostUsed": [
+            [
+              "#896047",
+              42740
+            ],
+            [
+              "#3e6548",
+              20314
+            ],
+            [
+              "#694936",
+              893
+            ],
+            [
+              "#b47b52",
+              796
+            ],
+            [
+              "#58804d",
+              414
+            ],
+            [
+              "#28483d",
+              259
+            ],
+            [
+              "#503c42",
+              89
+            ],
+            [
+              "#79a15a",
+              31
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 4,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 65536,
+            "outsidePixels": 0,
+            "insideColors": 8,
+            "outsideColors": 0,
+            "membershipRatio": 1,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0,
+              "p95": 0,
+              "max": 0
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 65536,
+            "outsidePixels": 0,
+            "insideColors": 8,
+            "outsideColors": 0,
+            "membershipRatio": 1,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0,
+              "p95": 0,
+              "max": 0
+            }
+          }
+        }
+      },
+      "candidate": {
+        "validation": {
+          "status": "Passed",
+          "combinations": 256,
+          "unique": 47,
+          "empty": [],
+          "pairsChecked": 338,
+          "seams": 0,
+          "examples": [],
+          "errors": [],
+          "variants": {
+            "pairsChecked": 412,
+            "seams": 0,
+            "distinctSoil": 5,
+            "distinctGrass": 5,
+            "distinctTransitions": {
+              "24": 3,
+              "31": 3,
+              "38": 3,
+              "42": 3
+            }
+          }
+        },
+        "map": {
+          "size": [
+            384,
+            320
+          ],
+          "sha256": "c7064113aa9f9d70fc51d709a9eb83c1e0db7bfdd2406151e4cec34d8196f8a9",
+          "visiblePixels": 122880,
+          "distinctColors": 16,
+          "mostUsed": [
+            [
+              "#3e6548",
+              69058
+            ],
+            [
+              "#81694e",
+              28343
+            ],
+            [
+              "#486f4a",
+              6468
+            ],
+            [
+              "#3a5f46",
+              6383
+            ],
+            [
+              "#886f51",
+              2923
+            ],
+            [
+              "#28483d",
+              2536
+            ],
+            [
+              "#58804d",
+              2315
+            ],
+            [
+              "#6a684c",
+              962
+            ],
+            [
+              "#466549",
+              935
+            ],
+            [
+              "#56664a",
+              693
+            ],
+            [
+              "#947956",
+              688
+            ],
+            [
+              "#63503f",
+              687
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 7,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 74185,
+            "outsidePixels": 48695,
+            "insideColors": 5,
+            "outsideColors": 11,
+            "membershipRatio": 0.6037,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 1.0961,
+              "p95": 3.4782,
+              "max": 5.4649
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 122880,
+            "outsidePixels": 0,
+            "insideColors": 16,
+            "outsideColors": 0,
+            "membershipRatio": 1,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0,
+              "p95": 0,
+              "max": 0
+            }
+          }
+        },
+        "atlas": {
+          "size": [
+            256,
+            288
+          ],
+          "sha256": "62c3039bb4c51a141ec26fabe32073c332fadcf28298c2e9f8d8abc10845e5aa",
+          "visiblePixels": 65536,
+          "distinctColors": 16,
+          "mostUsed": [
+            [
+              "#81694e",
+              36585
+            ],
+            [
+              "#3e6548",
+              15935
+            ],
+            [
+              "#886f51",
+              4116
+            ],
+            [
+              "#466549",
+              1800
+            ],
+            [
+              "#6a684c",
+              1771
+            ],
+            [
+              "#56664a",
+              1369
+            ],
+            [
+              "#63503f",
+              856
+            ],
+            [
+              "#486f4a",
+              836
+            ],
+            [
+              "#947956",
+              793
+            ],
+            [
+              "#3a5f46",
+              547
+            ],
+            [
+              "#58804d",
+              345
+            ],
+            [
+              "#28483d",
+              249
+            ]
+          ],
+          "effectiveColorsAtLeastOnePercent": 9,
+          "canonicalMembership": {
+            "paletteColors": 28,
+            "insidePixels": 16563,
+            "outsidePixels": 48973,
+            "insideColors": 5,
+            "outsideColors": 11,
+            "membershipRatio": 0.2527,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 2.0879,
+              "p95": 3.9491,
+              "max": 5.4649
+            }
+          },
+          "experimentMembership": {
+            "paletteColors": 40,
+            "insidePixels": 65536,
+            "outsidePixels": 0,
+            "insideColors": 16,
+            "outsideColors": 0,
+            "membershipRatio": 1,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0,
+              "p95": 0,
+              "max": 0
+            }
+          }
+        }
+      },
+      "distancesFromRev7": {
+        "strict": {
+          "changedPixels": 43733,
+          "visiblePixels": 122880,
+          "meanOKLab100": 1.59592,
+          "maxOKLab100": 29.96585
+        },
+        "candidate": {
+          "changedPixels": 28077,
+          "visiblePixels": 122880,
+          "meanOKLab100": 1.19672,
+          "maxOKLab100": 29.96585
+        }
+      },
+      "export": {
+        "sha256": "f1ab6902bf0f9fb2b5c3045dcc212e7c70be44e1359e1e107803a1fb80f02084",
+        "entries": [
+          "atlas.png",
+          "map.json",
+          "preview.png",
+          "project.godot",
+          "terrain-editable.tres",
+          "terrain-editable.tscn",
+          "tiled.tmj",
+          "tileset-main.gd",
+          "tileset-main.tscn",
+          "tileset.json"
+        ],
+        "previewAtlasAndMapExact": true,
+        "replayExact": true
+      },
+      "sameLookupAndCells": true
+    }
+  ]
+}
