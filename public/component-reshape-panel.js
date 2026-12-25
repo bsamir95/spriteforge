@@ -95,7 +95,7 @@ export function openComponentReshape({asset,layer,api,change,sameProject,separat
   const centered=()=>anchor.value==='center'
   const mirror=coordinate=>{
     const [start,size]=axisBounds()
-    return Number.isInteger(start)&&size>1 ? 2*start+size-1-coordinate : null
+    return Number.isInteger(start)&&(size>1||centered()&&size===1) ? 2*start+size-1-coordinate : null
   }
   const positionMarker=(line,coordinate)=>{
     const percent=((coordinate+.5)/dimensions()*100)+'%'
@@ -113,14 +113,18 @@ export function openComponentReshape({asset,layer,api,change,sameProject,separat
   const amountLabel=label('Pixels to insert',amount)
   const configureAxis=()=>{
     const [start,size]=axisBounds()
-    seam.min=size>1?start:0
-    seam.max=size>1?start+(centered()?Math.floor((size-2)/2):size-2):dimensions()-1
-    if(size>1)seam.value=start+Math.floor((size-2)/(centered()?4:2))
+    const singleCenter=centered()&&size===1&&Number.isInteger(start)
+    seam.min=size>1||singleCenter?start:0
+    seam.max=singleCenter?start:size>1?start+(centered()?Math.floor((size-2)/2):size-2):dimensions()-1
+    if(singleCenter)seam.value=start
+    else if(size>1)seam.value=start+Math.floor((size-2)/(centered()?4:2))
     else if(!seam.validity.valid)seam.value=''
     const amountKey=centered()?'Pixels to insert per side':'Pixels to insert'
     amountLabel.firstChild.textContent=t(amountKey)
     amount.setAttribute('aria-label',t(amountKey))
-    axisNote.textContent=t(separate
+    axisNote.textContent=t(singleCenter
+      ? 'The single center seam stays fixed; repeat it on both sides.'
+      : separate
       ? 'Click the selected part to place the seam, or enter its coordinate. The other seam mirrors it.'
       : centered()
       ? 'The middle stays fixed. Choose the first seam; the other seam mirrors it. The amount applies to each side.'
@@ -154,7 +158,7 @@ export function openComponentReshape({asset,layer,api,change,sameProject,separat
       const [first,second]=result.metrics.seams
       if(!guide.hidden){
         positionMarker(marker,first);marker.hidden=false
-        positionMarker(oppositeMarker,second);oppositeMarker.hidden=false
+        positionMarker(oppositeMarker,second);oppositeMarker.hidden=first===second
       }
     }
     for(const [data,key] of [[result.before,'Before reshape'],[result.after,'After reshape']]){
@@ -182,7 +186,7 @@ export function openComponentReshape({asset,layer,api,change,sameProject,separat
     status.textContent=t('Component: {w1}×{h1} → {w2}×{h2} px. Added: {added}; moved: {moved}.',{
       w1:before.w,h1:before.h,w2:after.w,h2:after.h,added,moved,
     })
-    if(seams)status.append(' '+t('Mirrored seams: {first} and {second}.',{first:seams[0],second:seams[1]}))
+    if(seams)status.append(' '+t(seams[0]===seams[1]?'Single center seam: {first}.':'Mirrored seams: {first} and {second}.',{first:seams[0],second:seams[1]}))
     if(separate&&result.metrics.protectedPixels)status.append(' '+t('{protected} protected pixels remain unchanged.',{protected:result.metrics.protectedPixels}))
     showDifference(result)
     approved={...args,fingerprint:result.fingerprint,expectedVersion:version}

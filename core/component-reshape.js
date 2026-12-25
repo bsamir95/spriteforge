@@ -28,8 +28,12 @@ export function planReshapePixels({raw,selection,protectedMask,others,overlapErr
   }
   check(max>=0,'No component pixels are selected on this layer')
   const centered=o.anchor==='center', mirrored=min+max-o.seam
+  // A genuinely one-pixel-wide selection has one center seam, not two.
+  // Repeat it symmetrically without moving its original texels. The existing
+  // distinct-seam rules stay unchanged for every wider component.
+  const singleCenter=centered&&min===max&&o.seam===min
   if(centered){
-    check(o.seam>=min&&o.seam<mirrored&&mirrored<=max&&occupied[o.seam]&&occupied[mirrored],
+    check(singleCenter||o.seam>=min&&o.seam<mirrored&&mirrored<=max&&occupied[o.seam]&&occupied[mirrored],
       'Place the first seam on the leading half so both mirrored seams cross the selected component')
     check(occupied.subarray(o.seam,mirrored+1).every(Boolean),
       'The centered reshape seams cannot span an empty band')
@@ -56,8 +60,9 @@ export function planReshapePixels({raw,selection,protectedMask,others,overlapErr
       const cut=cutSide(v)
       if(cut){
         check(!others.data[at+3],'The reshape seam overlaps another layer')
-        for(let n=1;n<=o.amount;n++){
-          write(i,v,cut*n);addedPixels++
+        const directions=singleCenter?[-1,1]:[cut]
+        for(const direction of directions)for(let n=1;n<=o.amount;n++){
+          write(i,v,direction*n);addedPixels++
         }
       }
     }

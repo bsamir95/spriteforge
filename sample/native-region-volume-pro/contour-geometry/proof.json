@@ -1,0 +1,62 @@
+{
+  "source": "sample/blank-asset-benchmark/botany/dead.sfasset.zip",
+  "sourceSha256": "e14a50a788dd090da4a914dbe4008cdbbdda2460640ecc09eb14bb5b7460173a",
+  "beforeSha256": "ab213b6537ac8c39bc92826423e10a8f4482a5d500e6854de788d270a4d20e46",
+  "afterSha256": "5e8ce3f95b3c0120bc0ce0654535633bbe9940f18e456a947a573374a85c66be",
+  "width": 64,
+  "height": 80,
+  "selected": {
+    "x": 46,
+    "y": 13,
+    "w": 1,
+    "h": 3
+  },
+  "metrics": {
+    "addedPixels": 6,
+    "movedPixels": 0,
+    "beforeBounds": {
+      "x": 46,
+      "y": 13,
+      "w": 1,
+      "h": 3
+    },
+    "afterBounds": {
+      "x": 45,
+      "y": 13,
+      "w": 3,
+      "h": 3
+    },
+    "seams": [
+      46,
+      46
+    ],
+    "changedPixels": 6
+  },
+  "changes": [
+    [
+      45,
+      13
+    ],
+    [
+      47,
+      13
+    ],
+    [
+      45,
+      14
+    ],
+    [
+      47,
+      14
+    ],
+    [
+      45,
+      15
+    ],
+    [
+      47,
+      15
+    ]
+  ],
+  "scope": "Explicitly selected local stripe thickening, not independent artistic improvement or semantic inference"
+}
