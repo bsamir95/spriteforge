@@ -54,6 +54,14 @@ function declaration(source,target){
  return {source:source??null,target,status:source===undefined?'unknown':equalLabel(source,target)?'match':'mismatch',
   evidence:source===undefined?'not-observed':'user-declared'}
 }
+export function referenceStyleDeclarations(sourcePerspective,sourceLighting,style){
+ return {perspective:declaration(sourcePerspective,style.perspective),lighting:declaration(sourceLighting,style.lighting)}
+}
+export function recordedStyleScale(a,style){
+ return {pixelScale:a.pixelScale,tileSize:a.tileSize,worldScale:a.worldScale,perspective:a.perspective,evidence:'metadata-only',
+  pixelScaleStatus:a.pixelScale===style.pixelScale?'match':'mismatch',tileSizeStatus:a.tileSize===style.tileSize?'match':'mismatch',
+  worldScaleStatus:a.worldScale===style.worldScale?'match':'mismatch'}
+}
 function nativeImage(store,a,frame=0){
  check(a.width<=2048&&a.height<=2048&&a.width*a.height<=4194304,
   'Choose a native asset at most 2048×2048 (4 megapixels)')
@@ -67,10 +75,8 @@ function fit(c,o){
  const image=nativeImage(store,a),b=bounds(image)
  const {palette:membership,...native}=measureReferencePalette(image,style.palette)
  const project={tileSize:style.tileSize,pixelScale:style.pixelScale,worldScale:style.worldScale,perspective:style.perspective,lighting:style.lighting}
- const recorded={pixelScale:a.pixelScale,tileSize:a.tileSize,worldScale:a.worldScale,perspective:a.perspective,evidence:'metadata-only',
-  pixelScaleStatus:a.pixelScale===style.pixelScale?'match':'mismatch',tileSizeStatus:a.tileSize===style.tileSize?'match':'mismatch',
-  worldScaleStatus:a.worldScale===style.worldScale?'match':'mismatch'}
- const declarations={perspective:declaration(o.sourcePerspective,project.perspective),lighting:declaration(o.sourceLighting,project.lighting)}
+ const recorded=recordedStyleScale(a,style)
+ const declarations=referenceStyleDeclarations(o.sourcePerspective,o.sourceLighting,style)
  const scale={boundsInTileCells:b?{width:round(b.w/project.tileSize),height:round(b.h/project.tileSize)}:null}
  check(o.referenceFrame===undefined||o.referenceAssetId,'Choose a comparison asset before specifying its frame')
  if(o.referenceAssetId){

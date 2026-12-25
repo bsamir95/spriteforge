@@ -7,6 +7,10 @@ const normalize = value => value.toLowerCase().normalize('NFKD')
 
 const intents = [
   {
+    aliases:['style pack audit','style dna audit','audit style pack','audit asset style consistency','üslub paketi auditi','assetlərin üslub uyğunluğunu yoxla'],
+    tools:['quality.review_style_pack','reference_style.fit','quality.review_prop_kit'],
+  },
+  {
     aliases:['animation walk','walk animation','walking animation','create walk animation','create walking animation',
       'yerimə animasiyası','gəzinti animasiyası','yerimə animasiyası yarat','personajın yerimə animasiyası'],
     tools:['timeline.preview_clip_motion','character.preview_direction_set','quality.audit_animation','character.create_direction_set','timeline.apply_clip_motion','timeline.clip','generator.create_character'],

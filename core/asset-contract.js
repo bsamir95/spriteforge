@@ -82,7 +82,7 @@ export function describeAssetContract(a, image, bytes, style, frame) {
     alpha: { transparent, partial, opaque: width * height - transparent - partial },
     pixelGrid: grid ? { ...grid, aligned: aligned(image, grid) } : null,
     palette: { colors: paletteColors, truncated: tooManyColors, locked: style.locked, outsidePalettePixels },
-    sha256: { png: digest(bytes), rgba: pixelHash },
+    sha256: { ...(bytes===null?{}:{png:digest(bytes)}), rgba: pixelHash },
     ...(a.kitEdit ? { kitEdit: a.kitEdit } : {}),
     ...(a.buildingConstruction ? { buildingConstruction: validateBuildingConstruction(a.buildingConstruction),
       buildingConstructionPixelsMatch: a.buildingConstruction.originalPixelSha256===pixelHash &&
@@ -90,6 +90,12 @@ export function describeAssetContract(a, image, bytes, style, frame) {
         a.buildingConstruction.originalPivot.every((n,i)=>Math.abs(n-normalized[i]*[width,height][i])<1e-9) } : {}),
     ...(a.importedContract ? { originalProvenance: a.importedContract.originalProvenance ?? { source: a.importedContract.source, sha256: a.importedContract.sha256 } } : {}),
   }
+}
+
+// Raster-only validation for read-only QA. Existing exports always supply the PNG
+// bytes and retain their original metadata shape and hash ordering.
+export function describeAssetRasterContract(a,image,style,frame){
+  return describeAssetContract(a,image,null,style,frame)
 }
 
 register(

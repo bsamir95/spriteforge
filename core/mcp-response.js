@@ -42,6 +42,12 @@ export function leanMcpResponse(response) {
   const summary = pick(result, ['assetId', 'assetIds', 'atlasId', 'count', 'name', 'preview',
     'fileName', 'mimeType', 'committed', 'ephemeralIds', 'reviewToken', 'reviewScope', 'unreviewedOutputs',
     'total', 'next', 'directionSet'])
+  if(response.tool==='quality.review_style_pack'){
+    Object.assign(summary,pick(result,['status','detail','reviewedVersion','summary','flaggedFrameCount','entriesOmitted','detailHint']))
+    summary.coverage={assetCount:result.coverage?.length??0,allAssets:result.coverage?.filter(row=>row.coverage==='all').length??0,sampledAssets:result.coverage?.filter(row=>row.coverage==='sampled').length??0}
+    summary.examples=(result.examples??[]).slice(0,2)
+    summary.moreEvidence='Exact coverage and requested rows are in structuredContent'
+  }
   if (Array.isArray(result.assets)) summary.assetCount = result.assets.length
   if (response.tool==='project.export_file'&&isObject(result.selection))
     summary.selection=pick(result.selection,['selectedCount','retainedCount','omittedCount','rawBytes','portableBytes','omittedPropBrushPresetCount','omittedMaterialBrushPresetCount'])

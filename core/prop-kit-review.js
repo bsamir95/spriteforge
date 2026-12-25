@@ -18,6 +18,17 @@ function shapeSimilarity(a,b,mirror=false){
  return {iou:union?round(shared/union):null,changedPositions:union-shared,exact:union>0&&union===shared}
 }
 
+// Common fully-opaque bounds policy; translucent shadows are not physical silhouette.
+function opaqueBoundsAccumulator(w,h){
+ let left=w,top=h,right=-1,bottom=-1
+ return {add(x,y){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)},
+  finish(){return right<0?null:{x:left,y:top,w:right-left+1,h:bottom-top+1}}}
+}
+export function measureOpaqueBounds(image){
+ const b=opaqueBoundsAccumulator(image.w,image.h)
+ for(let y=0;y<image.h;y++)for(let x=0;x<image.w;x++)if(image.data[(y*image.w+x)*4+3]===255)b.add(x,y)
+ return b.finish()
+}
 register('quality.review_prop_kit',
  'Read-only review of 1–12 static prop sprites against the current project palette, pixel scale, tile size, world scale and perspective. Reports opaque artwork bounds in tile units (excludes translucent shadows), optional caller-defined proportion ranges, exact off-palette counts and anchor/collision metadata. Optional shapeReference compares fully opaque silhouettes aligned on rounded native pivots, including horizontal reflection, without re-scaling. Does not infer real world dimensions or artistic quality; visual review required.',
  {items:z.array(item).min(1).max(12)},
@@ -33,7 +44,8 @@ register('quality.review_prop_kit',
   for(const x of o.items)if(x.shapeReference)check(x.shapeReference!==x.assetId&&assets.some(a=>a.id===x.shapeReference),'shapeReference must be a different listed prop')
   for(let index=0;index<assets.length;index++){
    const a=assets[index],rule=o.items[index],r=store.render(a,0)
-   let left=r.w,top=r.h,right=-1,bottom=-1,opaque=0,partial=0
+   let opaque=0,partial=0
+   const bbox=opaqueBoundsAccumulator(r.w,r.h)
    const colors=new Map(),off=new Map(),issues=[]
    const mask=compareIds.has(a.id)?new Set():null
    const pivot=[Math.round(a.pivot[0]*a.width),Math.round(a.pivot[1]*a.height)]
@@ -43,14 +55,14 @@ register('quality.review_prop_kit',
     if(!alpha)continue
     if(alpha!==255){partial++;continue}
     if(mask)mask.add(key(x-pivot[0],y-pivot[1]))
-    opaque++;left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)
+    opaque++;bbox.add(x,y)
     const c=r.data[at]*65536+r.data[at+1]*256+r.data[at+2]
     colors.set(c,(colors.get(c)||0)+1)
     if(!pal.has(c))off.set(c,(off.get(c)||0)+1)
    }
    const metadata={pixelScale:a.pixelScale,tileSize:a.tileSize,worldScale:a.worldScale,perspective:a.perspective}
    for(const k of Object.keys(expected))if(metadata[k]!==expected[k])issues.push(k+' differs from project')
-   const box=opaque?{x:left,y:top,width:right-left+1,height:bottom-top+1}:null
+   const measured=bbox.finish(),box=measured?{x:measured.x,y:measured.y,width:measured.w,height:measured.h}:null
    const tiles=box?{width:round(box.width/expected.tileSize),height:round(box.height/expected.tileSize)}:null
    if(!box)issues.push('No fully opaque artwork')
    else{

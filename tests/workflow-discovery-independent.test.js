@@ -233,7 +233,9 @@ const rigTopologyAdditions=[
  {name:'skeleton.rename_bone',input:'540cb5d91247d33f3ebc2179bc87f4a98be14b2e955c6417d80459c255620390',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'write',annotations:'5947feb082ab1b2f594e76e29cb52d6cf668a6608c6f782e3ad9d71849f76853'},
  {name:'skeleton.rename_chain',input:'f67ae4aa2e9c3a71e4a2bee68790493954d5822a1c9010cdf0968640c4e60e45',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'write',annotations:'5947feb082ab1b2f594e76e29cb52d6cf668a6608c6f782e3ad9d71849f76853'},
 ]
-const fullExpected=frozen.full.flatMap(x=>x.name==='skeleton.add_chain'?[x,...rigTopologyAdditions]:[x])
+// One reviewed read-only direct pack audit, not in compact startup.
+const stylePackAddition={name:'quality.review_style_pack',input:'21023ec1cc1201f290060128e582f97c2c2173ade8b839892aa6b0dbda71e8a5',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'read',annotations:'eec6c1312a45135f2386e1db198a871a2188c31cd326bb86a4997a85cca52737'}
+const fullExpected=[...frozen.full.flatMap(x=>x.name==='skeleton.add_chain'?[x,...rigTopologyAdditions]:[x]),stylePackAddition]
 const size=x=>Buffer.byteLength(JSON.stringify(x))
 async function conn(flags,env){
  const c=new Client({name:'workflow-contract-qa',version:'1'})
@@ -249,7 +251,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
@@ -260,7 +262,8 @@ test('legacy exact, filter, keyword, pagination and no-match responses stay unch
    const out=e.call('system.search',args)
    assert.ok(out.ok,JSON.stringify(out.error))
    const expected=structuredClone(result)
-   if(args.query===''||args.query==='character'&&args.effect==='write')expected.total+=2
+   if(args.query==='')expected.total+=3
+   else if(args.query==='character'&&args.effect==='write')expected.total+=2
    assert.deepEqual(out.result,expected,JSON.stringify(args))
   }
   for(const x of ['reference_style.adapt_preview','render.preview']){
@@ -270,6 +273,7 @@ test('legacy exact, filter, keyword, pagination and no-match responses stay unch
  }finally{e.store.db.close()}
 })
 const intents=[
+ ['style pack audit',['quality.review_style_pack','reference_style.fit','quality.review_prop_kit']],
  ['animation walk',['timeline.preview_clip_motion','character.preview_direction_set','quality.audit_animation']],
  ['repair shape',['reference_repair.preview','reference_repair.apply','component_reshape.preview']],
  ['material match',['reference_style.adapt_preview','reference_style.fit','reference_style.adapt_apply']],
