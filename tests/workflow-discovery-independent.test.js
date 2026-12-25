@@ -167,8 +167,39 @@ const worldGraphAdditions={
  'scene.stage.save':'23a8c57daf6262768abf5a8e189a1e648f99ef6ec501a028db244b2e37e4cb3e',
  'scene.stage.export':'2272b2b4c1c9d4eafe35535929c0d3ddcda0b4996b4b47ad8d4a4679f82a2913',
 }
+// Reviewed constructor additions: four roof literals, optional room
+// materials, and optional architecture appearance fields. Both complete
+// revised descriptors and every original field remain pinned. No discovery
+// wording or ranking changes are needed for the new opt-ins.
+const buildingArchitectureAdditions={
+ 'building_constructor.preview':'63968fbd7d4e53f523d8c6d6165ba0b400cf6bc2834ddb02d08b9969ac4eec46',
+ 'building_constructor.apply':'597d78ab6806bdf2dc8c61693bdcb2c14bceb849fde74fd8734505bbaf262a0d',
+}
+const buildingSchemaGrowth=2*1104
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(buildingArchitectureAdditions,x.name)){
+  assert.equal(hash(schema),buildingArchitectureAdditions[x.name],x.name+' reviewed architecture and character-clearance opt-ins')
+  const recipe=schema.properties.recipe.properties,room=recipe.plan.properties.rooms.items,appearance=recipe.appearance
+  const enumType=(...values)=>({type:'string',enum:values}),roofCover=enumType('clay-tiles','slate','thatch','wood-shake')
+  const oldRoof=['gable-x','gable-y','hip','shed','flat']
+  assert.deepEqual(room.properties.roof,enumType(...oldRoof,'gambrel-x','gambrel-y','barrel-x','barrel-y'))
+  room.properties.roof.enum=oldRoof
+  const remove=(parent,fields)=>{
+   for(const [key,expected] of Object.entries(fields)){
+    assert.deepEqual(parent.properties[key],expected,key)
+    assert.ok(!parent.required?.includes(key),key+' must remain optional')
+    delete parent.properties[key]
+   }
+  }
+  remove(room,{roofCover,facade:enumType('timber','plaster','stone')})
+  const coord={type:'integer',minimum:0,maximum:7},dimension={type:'integer',minimum:3,maximum:64}
+  remove(appearance,{roofCover,windowStyle:enumType('pointed','oval','shutters','slot','none'),doorStyle:enumType('double','pointed','round'),
+   ornament:enumType('stone-band','timber-brace'),gableDetail:enumType('louver','oculus'),chimney:{type:'string',const:'none'},
+   entrance:{type:'object',properties:{x:coord,y:coord,side:enumType('s','e')},required:['x','y','side'],additionalProperties:false},
+   doorClearance:{type:'object',properties:{width:dimension,height:dimension,margin:{default:1,type:'integer',minimum:0,maximum:4}},required:['width','height'],additionalProperties:false}})
+  assert.equal(Buffer.byteLength(JSON.stringify(x.inputSchema))-Buffer.byteLength(JSON.stringify(schema)),1104,'Constructor schema growth is exact')
+ }
  // The two stale discovery examples are corrected without changing any
  // accepted inputs. Check the exact reviewed descriptors, then reconstruct
  // their historical examples before comparing to the untouched oracle.
@@ -477,7 +508,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
