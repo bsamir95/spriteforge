@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "policy": "Independent CC0 native source train-only candidate, not trained or promoted; exact ZIP member, unknown transparent masks, visually reviewed local regions.",
+  "labels": [
+    "wood",
+    "stone",
+    "vegetation",
+    "cloth",
+    "metal",
+    "ceramic",
+    "out-of-scope"
+  ],
+  "domains": {
+    "0x72": {
+      "author": "0x72 / Robert",
+      "split": "train",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "pages": [
+        "https://0x72.itch.io/16x16-dungeon-tileset"
+      ]
+    }
+  },
+  "files": {
+    "0x72_16x16DungeonTileset.v5.zip": {
+      "source": "0x72",
+      "path": "sample/material-candidate-intake-dec25/originals/0x72_16x16DungeonTileset.v5.zip",
+      "downloadUrl": "https://0x72.itch.io/16x16-dungeon-tileset",
+      "sha256": "4749333cf50b35c025d889bc9ae63e61b101c5f1d226ce742bdc6106a01cf984",
+      "retrieval": "Exact original listed ZIP downloaded through official free download UI; no transient signed URL retained."
+    }
+  },
+  "examples": [
+    {
+      "file": "0x72_16x16DungeonTileset.v5.zip",
+      "member": "0x72_16x16DungeonTileset.v5/items/column_wall.png",
+      "cropXYWH": null,
+      "id": "0x72-column-wall",
+      "family": "0x72/column-wall",
+      "annotations": [
+        {
+          "material": "stone",
+          "regions": null,
+          "method": "manual-rectangle-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Carved column face only, not background/outline or shaft base.",
+      "excludeRgb": [],
+      "authorDomain": "0x72",
+      "split": "train",
+      "sourceMemberSha256": "578dcae520605e718ba7e5add9035bc4ac6e89a9b8e54f56c6a59b48eef9ce71",
+      "image": "sample/material-candidate-intake-dec25/examples/0x72-column-wall.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/0x72-column-wall-native-labels.png",
+      "pngSha256": "37f73c62fca8b3f74201d261bee94fe2cd5e8f50c1a1ddb627c2143b401fb5f9",
+      "rgbaSha256": "245a0f235bcf087eb5c641e5f6e49a0dbdd6bfa871093269a42fb2e49ce9ae7a",
+      "maskSha256": "48656f38a02fb7500f49d1349d7cebb0e0650d7e17cf3a107ff2845d7c765ae6",
+      "labelsSha256": "2e6e4438092491997f77896e2f359b645af221c081e3f474e8b9116c58277679",
+      "counts": {
+        "wood": 0,
+        "stone": 162,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 508,
+      "width": 16,
+      "height": 48
+    },
+    {
+      "file": "0x72_16x16DungeonTileset.v5.zip",
+      "member": "0x72_16x16DungeonTileset.v5/items/wall_gargoyle_blue_1.png",
+      "cropXYWH": null,
+      "id": "0x72-gargoyle-carving",
+      "family": "0x72/gargoyle-carving",
+      "annotations": [
+        {
+          "material": "stone",
+          "regions": null,
+          "method": "manual-rectangle-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Central carved architectural gargoyle stone body; water and dark holes excluded.",
+      "excludeRgb": [],
+      "authorDomain": "0x72",
+      "split": "train",
+      "sourceMemberSha256": "b623dd2bbb4a0694dabd533455e7b13f5e1bc62891b44b204153eaa0b54da51b",
+      "image": "sample/material-candidate-intake-dec25/examples/0x72-gargoyle-carving.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/0x72-gargoyle-carving-native-labels.png",
+      "pngSha256": "4282934ed83e0ff6f80ccc4a3b874ad305b907d1bd8d5423cf9e1255f26741af",
+      "rgbaSha256": "e6625095d57f1ba81601446ff6ce179b0ae0662bf0268fdd03fe8811548ed43c",
+      "maskSha256": "b5ccd1f503e3cb01d11aa1a28e64e951478711b40b9adfdac6ac3f5d2ad40aea",
+      "labelsSha256": "e6b8a141da3a252b7868af6a515d7f916c0baf4424bbc319ecb1eaa9871929dd",
+      "counts": {
+        "wood": 0,
+        "stone": 80,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 176,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "0x72_16x16DungeonTileset.v5.zip",
+      "member": "0x72_16x16DungeonTileset.v5/items/wall_flag_red.png",
+      "cropXYWH": null,
+      "id": "0x72-flag-red",
+      "family": "0x72/flag-red",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": null,
+          "method": "manual-rectangle-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Hanging red flag cloth only; rod and masonry not labeled.",
+      "excludeRgb": [],
+      "authorDomain": "0x72",
+      "split": "train",
+      "sourceMemberSha256": "4b7e7d0c83b995fe6182ef79bb37506c8c3db3338e0af503a3d24f55ddad8393",
+      "image": "sample/material-candidate-intake-dec25/examples/0x72-flag-red.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/0x72-flag-red-native-labels.png",
+      "pngSha256": "e0241bebfffc26f17658044d8ddde997dcab43c6b313e6554e2215c217c8c708",
+      "rgbaSha256": "cf6484ce9274480f8bc5a05a11d759306b7cdf3a4bccd06060d78dea0e1ede8e",
+      "maskSha256": "723ec4cbafaafa93bed8ed20cd3d2e46e826e77349cd3f35818122ed66b2a99b",
+      "labelsSha256": "531de0f47a6286cbc0550b044610b90c102404ed92a82c7a49731180d890087f",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 63,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 193,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "0x72_16x16DungeonTileset.v5.zip",
+      "member": "0x72_16x16DungeonTileset.v5/items/wall_gratings.png",
+      "cropXYWH": null,
+      "id": "0x72-wall-gratings",
+      "family": "0x72/wall-gratings",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "manual-rectangle-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Metal grating bars and frame, not surrounding masonry or dark gaps.",
+      "excludeRgb": [],
+      "authorDomain": "0x72",
+      "split": "train",
+      "sourceMemberSha256": "34d71e25f4a34c0e9a16e5080dc99a439fdbb2fc9ca87b362d50706c15831e52",
+      "image": "sample/material-candidate-intake-dec25/examples/0x72-wall-gratings.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/0x72-wall-gratings-native-labels.png",
+      "pngSha256": "dc79b30294ae7437fa95a50f01ee3e08c1a57abdb7276c7452babc8598625659",
+      "rgbaSha256": "195810705885edd28878e35ebbc7d1be1d8531dd0bc21dfc12c4a15c4d159f15",
+      "maskSha256": "806501fcc36b113f782f177579a9152dd54863abf4487dbb2122dc3fa870a532",
+      "labelsSha256": "eb1469c4acf67b59d62d2dee45e2159c0140d71ad5319e9d55bd579c2c54c8cd",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 47,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 209,
+      "width": 16,
+      "height": 16
+    }
+  ]
+}

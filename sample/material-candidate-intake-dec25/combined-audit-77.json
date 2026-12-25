@@ -1,0 +1,419 @@
+{
+  "scope": "Curator-side corpus coverage + exact byte/label verification; no training, no model promotion, no legal verification of claimed license beyond manifest checks; no near-duplicate classifier",
+  "policy": {
+    "minimumLabeledPixelsPerAuthorMaterial": 64,
+    "minimumAuthors": {
+      "train": 3,
+      "validation": 2,
+      "test": 2
+    },
+    "minimumIndependentFamilies": {
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    "maximumTrainAuthorShare": 0.75
+  },
+  "integrityVerified": true,
+  "sourceArchives": 14,
+  "examples": 77,
+  "authorDomains": 10,
+  "reviewedPixels": 24341,
+  "unassessedOpaquePixels": 11151,
+  "opaquePixels": 35492,
+  "partialAlphaPixels": 622,
+  "bySplitMaterial": {
+    "train": {
+      "wood": {
+        "reviewedPixels": 1051,
+        "authors": 2,
+        "eligibleAuthors": 2,
+        "eligibleFamilies": 5,
+        "dominantAuthorShare": 0.674596,
+        "byAuthor": {
+          "idylwild": {
+            "pixels": 709,
+            "images": 3,
+            "families": 3
+          },
+          "zwonky": {
+            "pixels": 342,
+            "images": 4,
+            "families": 2
+          }
+        }
+      },
+      "stone": {
+        "reviewedPixels": 242,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 2,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "0x72 / robert": {
+            "pixels": 242,
+            "images": 2,
+            "families": 2
+          }
+        }
+      },
+      "vegetation": {
+        "reviewedPixels": 383,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 3,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "idylwild": {
+            "pixels": 383,
+            "images": 3,
+            "families": 3
+          }
+        }
+      },
+      "cloth": {
+        "reviewedPixels": 2841,
+        "authors": 3,
+        "eligibleAuthors": 2,
+        "eligibleFamilies": 8,
+        "dominantAuthorShare": 0.945442,
+        "byAuthor": {
+          "0x72 / robert": {
+            "pixels": 63,
+            "images": 1,
+            "families": 1
+          },
+          "crumpaloo": {
+            "pixels": 92,
+            "images": 1,
+            "families": 1
+          },
+          "idylwild": {
+            "pixels": 2686,
+            "images": 8,
+            "families": 7
+          }
+        }
+      },
+      "metal": {
+        "reviewedPixels": 2677,
+        "authors": 5,
+        "eligibleAuthors": 2,
+        "eligibleFamilies": 9,
+        "dominantAuthorShare": 0.895032,
+        "byAuthor": {
+          "0x72 / robert": {
+            "pixels": 47,
+            "images": 1,
+            "families": 1
+          },
+          "crumpaloo": {
+            "pixels": 150,
+            "images": 2,
+            "families": 2
+          },
+          "idylwild": {
+            "pixels": 2396,
+            "images": 8,
+            "families": 7
+          },
+          "newc42": {
+            "pixels": 34,
+            "images": 2,
+            "families": 2
+          },
+          "zwonky": {
+            "pixels": 50,
+            "images": 1,
+            "families": 1
+          }
+        }
+      },
+      "ceramic": {
+        "reviewedPixels": 464,
+        "authors": 2,
+        "eligibleAuthors": 2,
+        "eligibleFamilies": 3,
+        "dominantAuthorShare": 0.775862,
+        "byAuthor": {
+          "idylwild": {
+            "pixels": 360,
+            "images": 1,
+            "families": 1
+          },
+          "zwonky": {
+            "pixels": 104,
+            "images": 3,
+            "families": 2
+          }
+        }
+      },
+      "out-of-scope": {
+        "reviewedPixels": 2349,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 6,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "idylwild": {
+            "pixels": 2349,
+            "images": 8,
+            "families": 6
+          }
+        }
+      }
+    },
+    "validation": {
+      "wood": {
+        "reviewedPixels": 157,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 2,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "wareya": {
+            "pixels": 157,
+            "images": 2,
+            "families": 2
+          }
+        }
+      },
+      "stone": {
+        "reviewedPixels": 59,
+        "authors": 1,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "wareya": {
+            "pixels": 59,
+            "images": 1,
+            "families": 1
+          }
+        }
+      },
+      "vegetation": {
+        "reviewedPixels": 16,
+        "authors": 1,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "wareya": {
+            "pixels": 16,
+            "images": 1,
+            "families": 1
+          }
+        }
+      },
+      "cloth": {
+        "reviewedPixels": 251,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 2,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "wareya": {
+            "pixels": 251,
+            "images": 2,
+            "families": 2
+          }
+        }
+      },
+      "metal": {
+        "reviewedPixels": 74,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 1,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "wareya": {
+            "pixels": 74,
+            "images": 1,
+            "families": 1
+          }
+        }
+      },
+      "ceramic": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      },
+      "out-of-scope": {
+        "reviewedPixels": 117,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 1,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "wareya": {
+            "pixels": 117,
+            "images": 1,
+            "families": 1
+          }
+        }
+      }
+    },
+    "test": {
+      "wood": {
+        "reviewedPixels": 468,
+        "authors": 2,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 2,
+        "dominantAuthorShare": 0.888889,
+        "byAuthor": {
+          "nettysvit": {
+            "pixels": 52,
+            "images": 2,
+            "families": 2
+          },
+          "pixelandbeans": {
+            "pixels": 416,
+            "images": 2,
+            "families": 2
+          }
+        }
+      },
+      "stone": {
+        "reviewedPixels": 392,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 2,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "nettysvit": {
+            "pixels": 392,
+            "images": 2,
+            "families": 2
+          }
+        }
+      },
+      "vegetation": {
+        "reviewedPixels": 278,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 1,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "nettysvit": {
+            "pixels": 278,
+            "images": 1,
+            "families": 1
+          }
+        }
+      },
+      "cloth": {
+        "reviewedPixels": 4174,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 2,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "pixelandbeans": {
+            "pixels": 4174,
+            "images": 2,
+            "families": 2
+          }
+        }
+      },
+      "metal": {
+        "reviewedPixels": 192,
+        "authors": 2,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 3,
+        "dominantAuthorShare": 0.692708,
+        "byAuthor": {
+          "pixelandbeans": {
+            "pixels": 59,
+            "images": 1,
+            "families": 1
+          },
+          "stealthix": {
+            "pixels": 133,
+            "images": 3,
+            "families": 3
+          }
+        }
+      },
+      "ceramic": {
+        "reviewedPixels": 7925,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 7,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "clodo": {
+            "pixels": 7925,
+            "images": 7,
+            "families": 7
+          }
+        }
+      },
+      "out-of-scope": {
+        "reviewedPixels": 231,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 2,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "stealthix": {
+            "pixels": 231,
+            "images": 2,
+            "families": 2
+          }
+        }
+      }
+    }
+  },
+  "exactDuplicateCandidates": [],
+  "admissionReady": false,
+  "blockers": [
+    "train/wood: 2 eligible authors < 3",
+    "train/wood: 5 independent families < 6",
+    "train/stone: 1 eligible authors < 3",
+    "train/stone: 2 independent families < 6",
+    "train/stone: dominant author share 100.0% > 75%",
+    "train/vegetation: 1 eligible authors < 3",
+    "train/vegetation: 3 independent families < 6",
+    "train/vegetation: dominant author share 100.0% > 75%",
+    "train/cloth: 2 eligible authors < 3",
+    "train/cloth: dominant author share 94.5% > 75%",
+    "train/metal: 2 eligible authors < 3",
+    "train/metal: dominant author share 89.5% > 75%",
+    "train/ceramic: 2 eligible authors < 3",
+    "train/ceramic: 3 independent families < 6",
+    "train/ceramic: dominant author share 77.6% > 75%",
+    "train/out-of-scope: 1 eligible authors < 3",
+    "train/out-of-scope: dominant author share 100.0% > 75%",
+    "validation/wood: 1 eligible authors < 2",
+    "validation/stone: 0 eligible authors < 2",
+    "validation/stone: 0 independent families < 2",
+    "validation/vegetation: 0 eligible authors < 2",
+    "validation/vegetation: 0 independent families < 2",
+    "validation/cloth: 1 eligible authors < 2",
+    "validation/metal: 1 eligible authors < 2",
+    "validation/metal: 1 independent families < 2",
+    "validation/ceramic: 0 eligible authors < 2",
+    "validation/ceramic: 0 independent families < 2",
+    "validation/out-of-scope: 1 eligible authors < 2",
+    "validation/out-of-scope: 1 independent families < 2",
+    "test/wood: 1 eligible authors < 2",
+    "test/stone: 1 eligible authors < 2",
+    "test/vegetation: 1 eligible authors < 2",
+    "test/vegetation: 1 independent families < 2",
+    "test/cloth: 1 eligible authors < 2",
+    "test/metal: 1 eligible authors < 2",
+    "test/ceramic: 1 eligible authors < 2",
+    "test/out-of-scope: 1 eligible authors < 2"
+  ],
+  "notes": [
+    "Admission floors are provisional; passing is not generalization or training quality proof.",
+    "Keep fresh held-out details with the independent dataset curator; never tune on exposed test examples.",
+    "Review near duplicates, artist attribution, source terms, labels and rights independently. Exact transformed hashes are not a semantic duplicate detector.",
+    "No source or runtime state modified."
+  ],
+  "manifestSha256": "2631eb01be80ef071a0467d88ebd7920972b3ef4f0c57942590f5a57a3325d88"
+}

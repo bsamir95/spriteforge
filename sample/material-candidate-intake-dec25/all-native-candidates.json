@@ -1,0 +1,425 @@
+{
+  "version": 1,
+  "policy": "Unpromoted CC0 train-only candidates. No fresh validation/test. Wonki excluded. No model training.",
+  "labels": [
+    "wood",
+    "stone",
+    "vegetation",
+    "cloth",
+    "metal",
+    "ceramic",
+    "out-of-scope"
+  ],
+  "domains": {
+    "crumpaloo": {
+      "author": "Crumpaloo",
+      "split": "train",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "pages": [
+        "https://crumpaloo.itch.io/gagw"
+      ]
+    },
+    "newc42": {
+      "author": "Newc42",
+      "split": "train",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "pages": [
+        "https://newc-42.itch.io/medieval-fantasy-16-x-16-pixel-art-items"
+      ]
+    },
+    "0x72": {
+      "author": "0x72 / Robert",
+      "split": "train",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "pages": [
+        "https://0x72.itch.io/16x16-dungeon-tileset"
+      ]
+    }
+  },
+  "files": {
+    "crumpaloo-RPG-V1.0.png": {
+      "source": "crumpaloo",
+      "path": "sample/material-candidate-intake-dec25/originals/crumpaloo-RPG-V1.0.png",
+      "downloadUrl": "https://crumpaloo.itch.io/gagw",
+      "sha256": "ef4f65f3971fa32dcb0c77ce53917e5da986e998ec8474f33b2dbbbf0eff6a51",
+      "retrieval": "Exact original listed PNG downloaded through official free download UI; no transient signed URL retained."
+    },
+    "newc42-items.png": {
+      "source": "newc42",
+      "path": "sample/material-candidate-intake-dec25/originals/newc42-items.png",
+      "downloadUrl": "https://newc-42.itch.io/medieval-fantasy-16-x-16-pixel-art-items",
+      "sha256": "269011c5cb34402db964c1e58ea3088e15cac9520b9973a9ee26762ce424c509",
+      "retrieval": "Exact original listed PNG downloaded through official free download UI; no transient signed URL retained."
+    },
+    "0x72_16x16DungeonTileset.v5.zip": {
+      "source": "0x72",
+      "path": "sample/material-candidate-intake-dec25/originals/0x72_16x16DungeonTileset.v5.zip",
+      "downloadUrl": "https://0x72.itch.io/16x16-dungeon-tileset",
+      "sha256": "4749333cf50b35c025d889bc9ae63e61b101c5f1d226ce742bdc6106a01cf984",
+      "retrieval": "Exact original listed ZIP downloaded through official free download UI; no transient signed URL retained."
+    }
+  },
+  "examples": [
+    {
+      "file": "crumpaloo-RPG-V1.0.png",
+      "member": null,
+      "cropXYWH": [
+        226,
+        51,
+        17,
+        17
+      ],
+      "id": "crumpaloo-wizard-hat",
+      "family": "crumpaloo/wizard-hat",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": null,
+          "method": "manual-polygon-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Purple pointed wizard hat cloth body; white trim and black outline remain unknown.",
+      "excludeRgb": [],
+      "authorDomain": "crumpaloo",
+      "split": "train",
+      "sourceMemberSha256": "ef4f65f3971fa32dcb0c77ce53917e5da986e998ec8474f33b2dbbbf0eff6a51",
+      "image": "sample/material-candidate-intake-dec25/examples/crumpaloo-wizard-hat.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/crumpaloo-wizard-hat-native-labels.png",
+      "pngSha256": "784430d780be5f4134dc76052875c5934c1d105c8f974adb7b82385c95d4bb80",
+      "rgbaSha256": "2c1cb38a08b92801664467ad1d4742e1af3a698ea56778b525f4cb9340d6128b",
+      "maskSha256": "20606bdc11ea9b11b2c468a05b888c22ed3d273517e576b885728d09c05f86ad",
+      "labelsSha256": "237117a4ae69087f16c5a2526f63e37dd93d82f50251eb0d3344e1d76a88bc30",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 92,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 59,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "file": "crumpaloo-RPG-V1.0.png",
+      "member": null,
+      "cropXYWH": [
+        105,
+        103,
+        17,
+        17
+      ],
+      "id": "crumpaloo-metal-ingot",
+      "family": "crumpaloo/metal-ingot",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "manual-polygon-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Rectangular metal inventory bar, opaque central faces only.",
+      "excludeRgb": [],
+      "authorDomain": "crumpaloo",
+      "split": "train",
+      "sourceMemberSha256": "ef4f65f3971fa32dcb0c77ce53917e5da986e998ec8474f33b2dbbbf0eff6a51",
+      "image": "sample/material-candidate-intake-dec25/examples/crumpaloo-metal-ingot.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/crumpaloo-metal-ingot-native-labels.png",
+      "pngSha256": "f228dba966a6d250167eafab565dfcb3ff9bf3be5f4d7a4edec83f193858853d",
+      "rgbaSha256": "b95cce0c3166b5adcf91ce16342672a7edbbc8fe46166552afd487ea2e29d594",
+      "maskSha256": "53386580efe18a0611829b1477a17f40d7e260136f546f5e16bdf09d6ed108ef",
+      "labelsSha256": "31dc666ba831dba12da90c93ca7a9f2d54289e0e7ef46014dffe8b1c5c02892c",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 72,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 38,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "file": "crumpaloo-RPG-V1.0.png",
+      "member": null,
+      "cropXYWH": [
+        192,
+        0,
+        17,
+        17
+      ],
+      "id": "crumpaloo-helmet-shell",
+      "family": "crumpaloo/helmet-shell",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "manual-polygon-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Hard knight helmet shell; black outline and dark face aperture unknown.",
+      "excludeRgb": [],
+      "authorDomain": "crumpaloo",
+      "split": "train",
+      "sourceMemberSha256": "ef4f65f3971fa32dcb0c77ce53917e5da986e998ec8474f33b2dbbbf0eff6a51",
+      "image": "sample/material-candidate-intake-dec25/examples/crumpaloo-helmet-shell.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/crumpaloo-helmet-shell-native-labels.png",
+      "pngSha256": "0c9010a0a9243f48a45a5cfd28ff11f069bb5093b1bdce0556ebab679818eaab",
+      "rgbaSha256": "1a570d7f5d1a33ae5c426ba5a63968b0f7e6b7bccff679ee07d32ecab00e1d18",
+      "maskSha256": "e3f2f8f938b2b53ab0ffb2f001c5e0e7f9895dc561dfd4131f5fcebcd6489fc1",
+      "labelsSha256": "43b319caeb5bb501edefd2a5d035b1d38f5bb9b4d077dcf593bf3d1b056cb122",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 78,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 54,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "file": "newc42-items.png",
+      "member": null,
+      "cropXYWH": [
+        16,
+        0,
+        16,
+        16
+      ],
+      "id": "newc42-short-sword-blade",
+      "family": "newc42/short-sword-blade",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "manual-polygon-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Only visible blade, not guard or grip/hilt.",
+      "excludeRgb": [],
+      "authorDomain": "newc42",
+      "split": "train",
+      "sourceMemberSha256": "269011c5cb34402db964c1e58ea3088e15cac9520b9973a9ee26762ce424c509",
+      "image": "sample/material-candidate-intake-dec25/examples/newc42-short-sword-blade.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/newc42-short-sword-blade-native-labels.png",
+      "pngSha256": "c661f326ff9b9a20651a41a5f4d1c7750141e34ee9f05e191de65f02865a9f15",
+      "rgbaSha256": "6659a8ecdcfbffae18026d7fc71a55476757793c9b367a7aec035a68a5d9582c",
+      "maskSha256": "4935813e4c4f66fbde442e89ebeb35faef80b2fea352179a156695fe673e89e5",
+      "labelsSha256": "eb36c515f8eae7ab560d627ba4b58cb16c5c923326ec6fead2028f1f5577cff6",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 11,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 42,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "newc42-items.png",
+      "member": null,
+      "cropXYWH": [
+        128,
+        0,
+        16,
+        16
+      ],
+      "id": "newc42-axe-blade",
+      "family": "newc42/axe-blade",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "manual-polygon-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Left cutting head only; handle and other overlapping shape unknown.",
+      "excludeRgb": [],
+      "authorDomain": "newc42",
+      "split": "train",
+      "sourceMemberSha256": "269011c5cb34402db964c1e58ea3088e15cac9520b9973a9ee26762ce424c509",
+      "image": "sample/material-candidate-intake-dec25/examples/newc42-axe-blade.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/newc42-axe-blade-native-labels.png",
+      "pngSha256": "17601a35bafb547c7c119398a785fff585284ffad640efd59c0f497abcaf47cd",
+      "rgbaSha256": "d7a59273dd989fe013efe5aba2c7507353cc90784f3b5068b200351c7596e111",
+      "maskSha256": "2eb4db15e1f5e1602f05e9208a35aa3c612ffd496e09421a8ba6a577c9b64010",
+      "labelsSha256": "2f2614fc7621d4ed59919b122ee42b6b0df9c68cd24e477537445a73843fc956",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 23,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 73,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "0x72_16x16DungeonTileset.v5.zip",
+      "member": "0x72_16x16DungeonTileset.v5/items/column_wall.png",
+      "cropXYWH": null,
+      "id": "0x72-column-wall",
+      "family": "0x72/column-wall",
+      "annotations": [
+        {
+          "material": "stone",
+          "regions": null,
+          "method": "manual-rectangle-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Carved column face only, not background/outline or shaft base.",
+      "excludeRgb": [],
+      "authorDomain": "0x72",
+      "split": "train",
+      "sourceMemberSha256": "578dcae520605e718ba7e5add9035bc4ac6e89a9b8e54f56c6a59b48eef9ce71",
+      "image": "sample/material-candidate-intake-dec25/examples/0x72-column-wall.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/0x72-column-wall-native-labels.png",
+      "pngSha256": "37f73c62fca8b3f74201d261bee94fe2cd5e8f50c1a1ddb627c2143b401fb5f9",
+      "rgbaSha256": "245a0f235bcf087eb5c641e5f6e49a0dbdd6bfa871093269a42fb2e49ce9ae7a",
+      "maskSha256": "48656f38a02fb7500f49d1349d7cebb0e0650d7e17cf3a107ff2845d7c765ae6",
+      "labelsSha256": "2e6e4438092491997f77896e2f359b645af221c081e3f474e8b9116c58277679",
+      "counts": {
+        "wood": 0,
+        "stone": 162,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 508,
+      "width": 16,
+      "height": 48
+    },
+    {
+      "file": "0x72_16x16DungeonTileset.v5.zip",
+      "member": "0x72_16x16DungeonTileset.v5/items/wall_gargoyle_blue_1.png",
+      "cropXYWH": null,
+      "id": "0x72-gargoyle-carving",
+      "family": "0x72/gargoyle-carving",
+      "annotations": [
+        {
+          "material": "stone",
+          "regions": null,
+          "method": "manual-rectangle-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Central carved architectural gargoyle stone body; water and dark holes excluded.",
+      "excludeRgb": [],
+      "authorDomain": "0x72",
+      "split": "train",
+      "sourceMemberSha256": "b623dd2bbb4a0694dabd533455e7b13f5e1bc62891b44b204153eaa0b54da51b",
+      "image": "sample/material-candidate-intake-dec25/examples/0x72-gargoyle-carving.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/0x72-gargoyle-carving-native-labels.png",
+      "pngSha256": "4282934ed83e0ff6f80ccc4a3b874ad305b907d1bd8d5423cf9e1255f26741af",
+      "rgbaSha256": "e6625095d57f1ba81601446ff6ce179b0ae0662bf0268fdd03fe8811548ed43c",
+      "maskSha256": "b5ccd1f503e3cb01d11aa1a28e64e951478711b40b9adfdac6ac3f5d2ad40aea",
+      "labelsSha256": "e6b8a141da3a252b7868af6a515d7f916c0baf4424bbc319ecb1eaa9871929dd",
+      "counts": {
+        "wood": 0,
+        "stone": 80,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 176,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "0x72_16x16DungeonTileset.v5.zip",
+      "member": "0x72_16x16DungeonTileset.v5/items/wall_flag_red.png",
+      "cropXYWH": null,
+      "id": "0x72-flag-red",
+      "family": "0x72/flag-red",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": null,
+          "method": "manual-rectangle-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Hanging red flag cloth only; rod and masonry not labeled.",
+      "excludeRgb": [],
+      "authorDomain": "0x72",
+      "split": "train",
+      "sourceMemberSha256": "4b7e7d0c83b995fe6182ef79bb37506c8c3db3338e0af503a3d24f55ddad8393",
+      "image": "sample/material-candidate-intake-dec25/examples/0x72-flag-red.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/0x72-flag-red-native-labels.png",
+      "pngSha256": "e0241bebfffc26f17658044d8ddde997dcab43c6b313e6554e2215c217c8c708",
+      "rgbaSha256": "cf6484ce9274480f8bc5a05a11d759306b7cdf3a4bccd06060d78dea0e1ede8e",
+      "maskSha256": "723ec4cbafaafa93bed8ed20cd3d2e46e826e77349cd3f35818122ed66b2a99b",
+      "labelsSha256": "531de0f47a6286cbc0550b044610b90c102404ed92a82c7a49731180d890087f",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 63,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 193,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "0x72_16x16DungeonTileset.v5.zip",
+      "member": "0x72_16x16DungeonTileset.v5/items/wall_gratings.png",
+      "cropXYWH": null,
+      "id": "0x72-wall-gratings",
+      "family": "0x72/wall-gratings",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "manual-rectangle-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Metal grating bars and frame, not surrounding masonry or dark gaps.",
+      "excludeRgb": [],
+      "authorDomain": "0x72",
+      "split": "train",
+      "sourceMemberSha256": "34d71e25f4a34c0e9a16e5080dc99a439fdbb2fc9ca87b362d50706c15831e52",
+      "image": "sample/material-candidate-intake-dec25/examples/0x72-wall-gratings.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/0x72-wall-gratings-native-labels.png",
+      "pngSha256": "dc79b30294ae7437fa95a50f01ee3e08c1a57abdb7276c7452babc8598625659",
+      "rgbaSha256": "195810705885edd28878e35ebbc7d1be1d8531dd0bc21dfc12c4a15c4d159f15",
+      "maskSha256": "806501fcc36b113f782f177579a9152dd54863abf4487dbb2122dc3fa870a532",
+      "labelsSha256": "eb1469c4acf67b59d62d2dee45e2159c0140d71ad5319e9d55bd579c2c54c8cd",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 47,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 209,
+      "width": 16,
+      "height": 16
+    }
+  ]
+}

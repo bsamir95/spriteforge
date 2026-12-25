@@ -16,3 +16,9 @@ Təkrar: repository kökündə
     python -B scripts/material-learning/coverage-preflight.py --manifest sample/material-candidate-intake-dec25/native-manifest.json --out output/data-coverage/intake-audit.json --require-ready
 
 3 coverage fail gözlənilir, integrity pass. Yeni balanslı independent müəllif materialı və təzə validation/test data olmadan fit/production qoyulmur.
+
+## Əlavə sınaq: 0x72
+
+Dördüncü müstəqil müəllif [Robert / 0x72](https://0x72.itch.io/16x16-dungeon-tileset), müəllif səhifəsi CC0 və dəyişiklik/paylaşma/kommersiya istifadəsini açıq bildirir. Orijinal ZIP hash 4749333cf50b35c025d889bc9ae63e61b101c5f1d226ce742bdc6106a01cf984. 4 native source member dəqiq: daş column 162, carved gargoyle 80, cloth flag 63, metal grating 47; 1086 unassessed opaque. Heç bir resample və partial-alpha label yoxdur. Su və qarışıq hörgü hissəsi naməlum saxlanıb. Öz mənbə və maskalar ayrıca, `0x72-review.png` actual native board.
+
+Yekun strict intake: **9 real şəkil, 3 müəllif, 628 reviewed pixels** (242 stone, 155 cloth, 231 metal) və 1352 unassessed opaque. 4 Wonki rock hələ diagnostic-only. Tarixi + yeni coverage audit **77 şəkil / 14 mənbə / 10 müəllif / 24 341 reviewed, 11 151 unassessed opaque**. Train stone 0→1 eligible müəllif; cloth və metal 1→2; metal dominant share 97.96%→89.50%, cloth 100%→94.54%. 37 admission blocker (daş kateqoriyasının single-author dominance warning-i indi ayrıca yaranır); bu sayın artması rəsm keyfiyyəti azalması demək deyil, ölçən qaydanın daha çox qüsuru aşkar etməsidir. Yeni validation/test yoxdur. `all-native-candidates.json` snapshot, `intake-audit-9.json` və `combined-audit-77.json` integrity pass/gate fail. Model fit edilməyib.
