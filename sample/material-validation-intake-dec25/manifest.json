@@ -1,0 +1,576 @@
+{
+  "version": 1,
+  "policy": "New author-only validation intake, separate from exposed historical test. No fit. Curator review; not artist-quality score.",
+  "labels": [
+    "wood",
+    "stone",
+    "vegetation",
+    "cloth",
+    "metal",
+    "ceramic",
+    "out-of-scope"
+  ],
+  "domains": {
+    "pixel-boy-sparklin": {
+      "author": "Pixel-boy / Sparklin Labs",
+      "split": "validation",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "pages": [
+        "https://github.com/sparklinlabs/superpowers-asset-packs",
+        "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/ninja-adventure/README.md",
+        "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/LICENSE.txt"
+      ]
+    }
+  },
+  "files": {
+    "pixel-boy-ninja-adventure_background-elements_tileset.png": {
+      "source": "pixel-boy-sparklin",
+      "path": "sample/material-validation-intake-dec25/originals/ninja-adventure_background-elements_tileset.png",
+      "downloadUrl": "https://raw.githubusercontent.com/sparklinlabs/superpowers-asset-packs/e8674a03ab4456802f71f848c4df79eccca23f7a/ninja-adventure/background-elements/tileset.png",
+      "sha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "retrieval": "Author repository pinned immutable commit; original image only; no audio or archive fetched."
+    },
+    "pixel-boy-jar.png": {
+      "source": "pixel-boy-sparklin",
+      "path": "sample/material-validation-intake-dec25/originals/jar.png",
+      "downloadUrl": "https://raw.githubusercontent.com/sparklinlabs/superpowers-asset-packs/e8674a03ab4456802f71f848c4df79eccca23f7a/ninja-adventure/items/jar.png",
+      "sha256": "78205a288d125962e989893496a65eb410c9f3a67b1980f847220b82946dbe09",
+      "retrieval": "Author repository pinned immutable commit; original image only; no audio or archive fetched."
+    },
+    "pixel-boy-gold-key.png": {
+      "source": "pixel-boy-sparklin",
+      "path": "sample/material-validation-intake-dec25/originals/gold-key.png",
+      "downloadUrl": "https://raw.githubusercontent.com/sparklinlabs/superpowers-asset-packs/e8674a03ab4456802f71f848c4df79eccca23f7a/ninja-adventure/items/gold-key.png",
+      "sha256": "598322c461a4854ad965733580a8359afae279068531300dc2745dc424695668",
+      "retrieval": "Author repository pinned immutable commit; original image only; no audio or archive fetched."
+    },
+    "pixel-boy-gold-cup.png": {
+      "source": "pixel-boy-sparklin",
+      "path": "sample/material-validation-intake-dec25/originals/gold-cup.png",
+      "downloadUrl": "https://raw.githubusercontent.com/sparklinlabs/superpowers-asset-packs/e8674a03ab4456802f71f848c4df79eccca23f7a/ninja-adventure/items/gold-cup.png",
+      "sha256": "c7f882dfb297f5f02dc522846b69e60e40b976ab9ba609d07ef67317e4763555",
+      "retrieval": "Author repository pinned immutable commit; original image only; no audio or archive fetched."
+    }
+  },
+  "examples": [
+    {
+      "id": "pixel-boy-rock-stack",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        193,
+        163,
+        31,
+        29
+      ],
+      "family": "pixel-boy-sparklin/rock-stack",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-rock-stack.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-rock-stack.png",
+      "pngSha256": "62d0dfde0c95334e5a9236d2365a94bbcaf0c840f8898051571fa47acdbcbe26",
+      "rgbaSha256": "ad3b204621800f1f7c9f64f71a371dce9e19cd1dd46cf7a0ff431e97e0de47ba",
+      "maskSha256": "2aa51206d09bca6f2021a6779da784c87d037fc0f44b005eea06f2eeaf787fff",
+      "labelsSha256": "4bf86acb5af87c584b0e46eb06623d4ac4710018b54d8da70c34f38772036b05",
+      "counts": {
+        "wood": 0,
+        "stone": 617,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 68,
+      "width": 31,
+      "height": 29,
+      "reviewNote": "Rock visible top and uneven vertical faces; outline unknown.",
+      "annotations": [
+        {
+          "material": "stone",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              189,
+              121,
+              89
+            ],
+            [
+              125,
+              62,
+              36
+            ],
+            [
+              210,
+              179,
+              125
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-masonry-wall",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        306,
+        63,
+        44,
+        30
+      ],
+      "family": "pixel-boy-sparklin/masonry-wall",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-masonry-wall.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-masonry-wall.png",
+      "pngSha256": "db560b2c88664693a4273d2cfbabd6d57eb4ea25e8bfd71728a14c16a634001d",
+      "rgbaSha256": "f353af9d90baf0766c71e2adb0351869b5b2b77457ecf53fee42655bbec86431",
+      "maskSha256": "3f09fc4d17d69b29b289a6ea0ed0a0995cf0e99a7e88fe6be01af1cfa89f24e4",
+      "labelsSha256": "4f33d4ec2fec9e7c94caddf4d974aec34fff975fd502cdd8ba7f590de030a992",
+      "counts": {
+        "wood": 0,
+        "stone": 745,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 198,
+      "width": 44,
+      "height": 30,
+      "reviewNote": "Masonry face and capped blocks; outline/red edge unknown; adjacent individual wall variants grouped.",
+      "annotations": [
+        {
+          "material": "stone",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              189,
+              121,
+              89
+            ],
+            [
+              255,
+              216,
+              150
+            ],
+            [
+              210,
+              179,
+              125
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-blue-shirt",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        127,
+        70,
+        14,
+        18
+      ],
+      "family": "pixel-boy-sparklin/hanging-shirt",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-blue-shirt.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-blue-shirt.png",
+      "pngSha256": "913f0c3bf115f2bcf1bdfe5f189a36e63397127345f7d0139b4e0901d92b911a",
+      "rgbaSha256": "04e4d8bcac8ea22e223f40c06907cdb79d6aa1d271214b97279f88b9a92d9fef",
+      "maskSha256": "a114e4b342a846aa7018f899f073fe6cb12bc7d01f554f4d50aefbfcad61fb33",
+      "labelsSha256": "40c1db4c183ec372ad8c3eac6afa72268b23d8dfbbb4f3f0c18db7d7abaa943c",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 85,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 92,
+      "width": 14,
+      "height": 18,
+      "reviewNote": "Blue dyed textile only; white upper edging and line support unknown.",
+      "annotations": [
+        {
+          "material": "cloth",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              67,
+              177,
+              222
+            ],
+            [
+              37,
+              110,
+              184
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-red-shirt",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        143,
+        70,
+        18,
+        18
+      ],
+      "family": "pixel-boy-sparklin/hanging-shirt",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-red-shirt.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-red-shirt.png",
+      "pngSha256": "3c88c98f178b36022abdda1a1bc3da625302d412fc68c60d0514f7127b23c149",
+      "rgbaSha256": "34343e0e50c6f755d29d31b364324fdf393f12645b35d18824c5d7a0ec108382",
+      "maskSha256": "73c15a21b77f70bb4ec09076fc65f7d7845306998f3731a2b6c173f821f02363",
+      "labelsSha256": "3898f947cb6b707050efad2e10f79a5d2b441edf61780b3814a310c70abfcebb",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 100,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 97,
+      "width": 18,
+      "height": 18,
+      "reviewNote": "Red textile body; white support/outline excluded; same shirt-line family.",
+      "annotations": [
+        {
+          "material": "cloth",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              219,
+              48,
+              36
+            ],
+            [
+              245,
+              95,
+              42
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-terracotta-pot",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        128,
+        290,
+        16,
+        13
+      ],
+      "family": "pixel-boy-sparklin/terracotta-pot",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-terracotta-pot.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-terracotta-pot.png",
+      "pngSha256": "16bc3b62ed1a886715aff932153bf1e25f5a372cfecbda45f9a7df6e98f50df3",
+      "rgbaSha256": "915c110f3d38d75c0aba8a95d1bb5646b04fe666765801fada165cc90bd7a782",
+      "maskSha256": "355072d7435c793fc73d677f2d185561280b89d1e6206588b816f2674ece0212",
+      "labelsSha256": "6412e5bd26babba741e8ffaf23126eaa7236f252c69bde6680239b6c2af925bd",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 146,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 56,
+      "width": 16,
+      "height": 13,
+      "reviewNote": "Unambiguous orange clay vessel walls and lip; void/outline unknown.",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              193,
+              73,
+              43
+            ],
+            [
+              203,
+              121,
+              76
+            ],
+            [
+              98,
+              38,
+              23
+            ],
+            [
+              74,
+              41,
+              35
+            ],
+            [
+              217,
+              155,
+              109
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-snow-terracotta-pot",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        160,
+        321,
+        16,
+        13
+      ],
+      "family": "pixel-boy-sparklin/terracotta-pot",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-snow-terracotta-pot.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-snow-terracotta-pot.png",
+      "pngSha256": "699a488b1954d30b2c6aae03b2408a91a2f7fb3ed4adff4b8ee60a217d35493e",
+      "rgbaSha256": "11a1abf4478cc56b74c75be0908a5d1fc0f16905658ba6f6394e425ac8f5e3e3",
+      "maskSha256": "66d6ff1594813264dc18247179f54ae0a545863cb86672400464705082c76251",
+      "labelsSha256": "ffbbd9b33edab0404be8df91ab2869294622e7f9c478379046e7b629cb33cb60",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 99,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 71,
+      "width": 16,
+      "height": 13,
+      "reviewNote": "Pot material only, snow and adjacent border unknown; grouped with similar pot.",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              193,
+              73,
+              43
+            ],
+            [
+              203,
+              121,
+              76
+            ],
+            [
+              98,
+              38,
+              23
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-intact-jar",
+      "file": "pixel-boy-jar.png",
+      "member": null,
+      "cropXYWH": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "family": "pixel-boy-sparklin/intact-jar",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "78205a288d125962e989893496a65eb410c9f3a67b1980f847220b82946dbe09",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-intact-jar.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-intact-jar.png",
+      "pngSha256": "922a78e6bba00af0976cab6239901a03dd883971a8569aa635800e86de3d6574",
+      "rgbaSha256": "6dcdd90409b78a1b1308dd0f7d33d3641457b3946e94f22217f6e2cb64bfb6db",
+      "maskSha256": "a11b21f56b9d73e873c95c6491449411cb99994437ccdf1e800f09882751833e",
+      "labelsSha256": "39f3e6798c165cdbb27869691cb93f3fb053f35ad75d4567acc66be327754f63",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 92,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 32,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Intact earthenware vessel first frame, broken-frame shards not separate families.",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              192,
+              58,
+              36
+            ],
+            [
+              233,
+              125,
+              55
+            ],
+            [
+              104,
+              31,
+              20
+            ],
+            [
+              250,
+              182,
+              100
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-gold-key",
+      "file": "pixel-boy-gold-key.png",
+      "member": null,
+      "cropXYWH": null,
+      "family": "pixel-boy-sparklin/key",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "598322c461a4854ad965733580a8359afae279068531300dc2745dc424695668",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-gold-key.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-gold-key.png",
+      "pngSha256": "7d1e2dd9a8c551824edd6efd1584daa4003a4d3447b9b5e32395de3ce0e8c6c2",
+      "rgbaSha256": "da5ad7c59fa0f5903bfb15ad677c8f5470fa1854d770b19c8530f2c5c2b0bc53",
+      "maskSha256": "6d9cef29a2ac1bdc115e7e107c3ef3a3ce4ec5e8f6fd6e6860c32291e9baa561",
+      "labelsSha256": "f56350c96e3dfb8accbe722312ec865d7e545a531df45d5f704fccfd7b5e0eaf",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 42,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 30,
+      "width": 12,
+      "height": 8,
+      "reviewNote": "Key metal body and bright specular highlight; dark outline unknown.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              230,
+              119,
+              50
+            ],
+            [
+              255,
+              173,
+              85
+            ],
+            [
+              196,
+              64,
+              36
+            ],
+            [
+              227,
+              241,
+              245
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-gold-cup",
+      "file": "pixel-boy-gold-cup.png",
+      "member": null,
+      "cropXYWH": null,
+      "family": "pixel-boy-sparklin/goblet",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "c7f882dfb297f5f02dc522846b69e60e40b976ab9ba609d07ef67317e4763555",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-gold-cup.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-gold-cup.png",
+      "pngSha256": "c92d5b67cbc85277701987f7ec93c9d980af78f9ebd1acf4798b013c0410463a",
+      "rgbaSha256": "1f14c6b8d4fe99b463f53966576fd10466f17d08791515f48811b47cf757e675",
+      "maskSha256": "c3ec4260819be986d57a9e706d0dd960735831a8b9249bc13b0f6c00b0054bbb",
+      "labelsSha256": "f665a883fc22c90c7ea98aa6550dc8dfcf74ae8eb9050469a938c8e1c266a96c",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 44,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 31,
+      "width": 9,
+      "height": 11,
+      "reviewNote": "Gold metal cup body and highlight; transparent background/outline excluded.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              255,
+              173,
+              85
+            ],
+            [
+              227,
+              241,
+              245
+            ],
+            [
+              230,
+              119,
+              50
+            ],
+            [
+              180,
+              67,
+              79
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

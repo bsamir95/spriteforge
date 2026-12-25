@@ -1,0 +1,424 @@
+{
+  "version": 1,
+  "policy": "New independent author test candidate, not previously fit or scored by a model. Curator-visible only; not a sealed acceptance test. Historical test remains exposed. No deployment.",
+  "labels": [
+    "wood",
+    "stone",
+    "vegetation",
+    "cloth",
+    "metal",
+    "ceramic",
+    "out-of-scope"
+  ],
+  "domains": {
+    "alexs-assets": {
+      "author": "Alex's Assets",
+      "split": "test",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "pages": [
+        "https://alexs-assets.itch.io/16x16-rpg-item-pack"
+      ]
+    }
+  },
+  "files": {
+    "alex-rpg-item-pack.zip": {
+      "source": "alexs-assets",
+      "path": "sample/material-test-intake-dec25/originals/alex-rpg-item-pack.zip",
+      "downloadUrl": "https://alexs-assets.itch.io/16x16-rpg-item-pack",
+      "sha256": "eefc21c596a29221d0d8568a74ce5156374f47e8dd5f0c531bc56960cd9fb3a9",
+      "retrieval": "Official free ZIP via public download control upload 1198878; no payment, no audio; no transient signed URL retained."
+    }
+  },
+  "examples": [
+    {
+      "id": "alexs-assets-steel-shield",
+      "file": "alex-rpg-item-pack.zip",
+      "member": "16x16 RPG Item Pack/Item__25.png",
+      "cropXYWH": null,
+      "family": "alexs-assets/shield",
+      "authorDomain": "alexs-assets",
+      "split": "test",
+      "sourceMemberSha256": "f6d16b02e25fcf3c5130d8666a424d4303a1804993013fc80e1c38105ca0345e",
+      "image": "sample/material-test-intake-dec25/examples/alexs-assets-steel-shield.png",
+      "reviewMask": "sample/material-test-intake-dec25/masks/alexs-assets-steel-shield.png",
+      "pngSha256": "35941a14651dafdf0034842ca2787948b4fa2a4f47b99e0646ae3d4e66c10731",
+      "rgbaSha256": "bb776c27f0083495947771f81e98d0ae267335f3e323ed0d5b893794190c95f6",
+      "maskSha256": "7bad0bc882eaae710c04df3f20e90dd8020753c46947cf0855b1ae7ac0ca2271",
+      "labelsSha256": "2a2302406858d62d8fca91140f2d36eb5dee9325cde1efdb1d0d67a4a440cc07",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 148,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 44,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Metal shield face, bevel and glints, not black outline.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "reviewed local exact RGB body",
+          "colors": [
+            [
+              203,
+              219,
+              252
+            ],
+            [
+              155,
+              173,
+              183
+            ],
+            [
+              132,
+              126,
+              135
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alexs-assets-steel-helmet",
+      "file": "alex-rpg-item-pack.zip",
+      "member": "16x16 RPG Item Pack/Item__44.png",
+      "cropXYWH": null,
+      "family": "alexs-assets/helmet",
+      "authorDomain": "alexs-assets",
+      "split": "test",
+      "sourceMemberSha256": "f95d8837b3cc2fc9683322d009340913bab0f8ad48be8c044cbd7fea564c6329",
+      "image": "sample/material-test-intake-dec25/examples/alexs-assets-steel-helmet.png",
+      "reviewMask": "sample/material-test-intake-dec25/masks/alexs-assets-steel-helmet.png",
+      "pngSha256": "2785fba73a48c8cf941ac259fb8a96072197bfd8eefd0992a54705f77b5220d9",
+      "rgbaSha256": "29a0e2fb6808ac20527f6fb9ae944029da5e26f282cdf19179a640f6c74a10ba",
+      "maskSha256": "feab268008d6bdd6de10cee68f6cb9e63f12f117ec026c60d89770e7aab051f7",
+      "labelsSha256": "6629ae6c2a2157008a28b9c85ac79446569f13f2d5986ae052770ef4b7fcf3a8",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 116,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 76,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Helmet shell and distinct metal shading; black eye opening and outer contour unknown.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "reviewed local exact RGB body",
+          "colors": [
+            [
+              155,
+              173,
+              183
+            ],
+            [
+              132,
+              126,
+              135
+            ],
+            [
+              89,
+              86,
+              82
+            ],
+            [
+              105,
+              106,
+              106
+            ],
+            [
+              203,
+              219,
+              252
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alexs-assets-steel-boot",
+      "file": "alex-rpg-item-pack.zip",
+      "member": "16x16 RPG Item Pack/Item__49.png",
+      "cropXYWH": null,
+      "family": "alexs-assets/armored-boot",
+      "authorDomain": "alexs-assets",
+      "split": "test",
+      "sourceMemberSha256": "e6e5444b46bf8a3f08ad0aa6afb6e08ed393ca131adc3e96680ab689d5028efb",
+      "image": "sample/material-test-intake-dec25/examples/alexs-assets-steel-boot.png",
+      "reviewMask": "sample/material-test-intake-dec25/masks/alexs-assets-steel-boot.png",
+      "pngSha256": "bfd8db10aaf4bb9939e286be9900a4a295851f1e89f4dddaa2d17c80c89d8a43",
+      "rgbaSha256": "c048a396a4235c3f14b05d903d3acbbfaa9eeb582f954bdf5b1a1f31aa9e5c93",
+      "maskSha256": "1bdcdef6650e5ed899b3f5d5652931c66de138b17b9329fec7bd375cdc208328",
+      "labelsSha256": "7b134f70db06bd8a3522114e111f5bfa57ae01408bba69cc3fbe9e42909e4b26",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 97,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 46,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Steel armor plates on boot; darkest sole/detail ambiguous.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "reviewed local exact RGB body",
+          "colors": [
+            [
+              155,
+              173,
+              183
+            ],
+            [
+              203,
+              219,
+              252
+            ],
+            [
+              132,
+              126,
+              135
+            ],
+            [
+              89,
+              86,
+              82
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alexs-assets-steel-cuirass",
+      "file": "alex-rpg-item-pack.zip",
+      "member": "16x16 RPG Item Pack/Item__57.png",
+      "cropXYWH": null,
+      "family": "alexs-assets/cuirass",
+      "authorDomain": "alexs-assets",
+      "split": "test",
+      "sourceMemberSha256": "f42e2cc783f50513ec17d6eba29fdf0ee71a4aa7acc8024a135017b1385255e0",
+      "image": "sample/material-test-intake-dec25/examples/alexs-assets-steel-cuirass.png",
+      "reviewMask": "sample/material-test-intake-dec25/masks/alexs-assets-steel-cuirass.png",
+      "pngSha256": "d96cf0a63265c70ecaf361f4cdeabac9c0930529a0aa5fe53b174064faa8e356",
+      "rgbaSha256": "812bf22e025d72dbac01c86ca3bec8c1281ef73eb3aad8f1e0b88663256f775b",
+      "maskSha256": "dc6b5d773032c6c8c8590724c18a4a6b463c2dfcad078fcea8ead881b543241c",
+      "labelsSha256": "7e8121004590798a67d2c9247c8dc2591d18b29fd97d4344811d1a5631a83f3f",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 78,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 50,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Plate armor breastplate and shoulder plates; black boundary unknown.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "reviewed local exact RGB body",
+          "colors": [
+            [
+              155,
+              173,
+              183
+            ],
+            [
+              203,
+              219,
+              252
+            ],
+            [
+              105,
+              106,
+              106
+            ],
+            [
+              132,
+              126,
+              135
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alexs-assets-steel-key",
+      "file": "alex-rpg-item-pack.zip",
+      "member": "16x16 RPG Item Pack/Item__69.png",
+      "cropXYWH": null,
+      "family": "alexs-assets/key",
+      "authorDomain": "alexs-assets",
+      "split": "test",
+      "sourceMemberSha256": "817ab3cd5fa0b2d5f2ff65b61d1ff89afb5de874557f635ef2085b1a53d97e3d",
+      "image": "sample/material-test-intake-dec25/examples/alexs-assets-steel-key.png",
+      "reviewMask": "sample/material-test-intake-dec25/masks/alexs-assets-steel-key.png",
+      "pngSha256": "3fbfd018b2216b2a3b9d7ab950493e18d12722a539710fd965955b2b68cc75b8",
+      "rgbaSha256": "570f7a4235e79f6f36aaa69ab594c562ff7a892d91f5cbf46b5fb3831e8a97f1",
+      "maskSha256": "3dc7fd29dc2eae9d9af33c778514862401707f1ffd7b44d1bd2752bd7733cef1",
+      "labelsSha256": "2bda222cb6f50e3a13f84723c0f1721f80b197dbd0e471b407697e58e9db3acb",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 53,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 42,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Metal key body; hole and contour unknown.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "reviewed local exact RGB body",
+          "colors": [
+            [
+              155,
+              173,
+              183
+            ],
+            [
+              203,
+              219,
+              252
+            ],
+            [
+              132,
+              126,
+              135
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alexs-assets-blue-scroll-ribbon",
+      "file": "alex-rpg-item-pack.zip",
+      "member": "16x16 RPG Item Pack/Item__36.png",
+      "cropXYWH": null,
+      "family": "alexs-assets/scroll-ribbon",
+      "authorDomain": "alexs-assets",
+      "split": "test",
+      "sourceMemberSha256": "9ecab92168be183e9614794b2459323c1439a944a030645a34951a8421db5b65",
+      "image": "sample/material-test-intake-dec25/examples/alexs-assets-blue-scroll-ribbon.png",
+      "reviewMask": "sample/material-test-intake-dec25/masks/alexs-assets-blue-scroll-ribbon.png",
+      "pngSha256": "0c681512ca547a276d1fca52ac2ed258480509e787d21f064901657d095c2296",
+      "rgbaSha256": "aeeb52cf3ded0e45a6e8f23bc8b1dda1646cb450513bf33410e173594081e411",
+      "maskSha256": "003e9e297ffba2f5c6ee51cc92cc139c28c4bc86b8a22f1d37ca421e62b9eb3a",
+      "labelsSha256": "7702c4da3fc8496e6f590ba0ca482ee7ad8d04b836dfe1297b017bf61202c1f6",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 24,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 114,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Ribbon tying parchment only; paper, outline and ends are unassessed.",
+      "annotations": [
+        {
+          "material": "cloth",
+          "method": "reviewed local exact RGB body",
+          "colors": [
+            [
+              99,
+              155,
+              255
+            ],
+            [
+              91,
+              110,
+              225
+            ],
+            [
+              63,
+              63,
+              116
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alexs-assets-red-scroll-ribbon",
+      "file": "alex-rpg-item-pack.zip",
+      "member": "16x16 RPG Item Pack/Item__37.png",
+      "cropXYWH": null,
+      "family": "alexs-assets/scroll-ribbon",
+      "authorDomain": "alexs-assets",
+      "split": "test",
+      "sourceMemberSha256": "d65839434a96a800e386fbed8ec3e62cdbfe810b4a9a663a81bfd8b2cb3eb9e7",
+      "image": "sample/material-test-intake-dec25/examples/alexs-assets-red-scroll-ribbon.png",
+      "reviewMask": "sample/material-test-intake-dec25/masks/alexs-assets-red-scroll-ribbon.png",
+      "pngSha256": "493c0685e0f147b8cd8dc0e5176313ba7be092bffc8902e23de08532ce862603",
+      "rgbaSha256": "be8ea0dff6402cb2e6f4a6641935c87fb1a758dfbef598ce74792f5782188c3b",
+      "maskSha256": "003e9e297ffba2f5c6ee51cc92cc139c28c4bc86b8a22f1d37ca421e62b9eb3a",
+      "labelsSha256": "7702c4da3fc8496e6f590ba0ca482ee7ad8d04b836dfe1297b017bf61202c1f6",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 24,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 114,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Ribbon tying parchment only; same family and shape variant as blue ribbon.",
+      "annotations": [
+        {
+          "material": "cloth",
+          "method": "reviewed local exact RGB body",
+          "colors": [
+            [
+              217,
+              87,
+              99
+            ],
+            [
+              172,
+              50,
+              50
+            ],
+            [
+              118,
+              66,
+              138
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

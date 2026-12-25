@@ -1,0 +1,275 @@
+{
+  "scope": "Curator-side corpus coverage + exact byte/label verification; no training, no model promotion, no legal verification of claimed license beyond manifest checks; no near-duplicate classifier",
+  "policy": {
+    "minimumLabeledPixelsPerAuthorMaterial": 64,
+    "minimumAuthors": {
+      "train": 3,
+      "validation": 2,
+      "test": 2
+    },
+    "minimumIndependentFamilies": {
+      "train": 6,
+      "validation": 2,
+      "test": 2
+    },
+    "maximumTrainAuthorShare": 0.75
+  },
+  "integrityVerified": true,
+  "sourceArchives": 4,
+  "examples": 9,
+  "authorDomains": 1,
+  "reviewedPixels": 1970,
+  "unassessedOpaquePixels": 675,
+  "opaquePixels": 2645,
+  "partialAlphaPixels": 0,
+  "bySplitMaterial": {
+    "train": {
+      "wood": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      },
+      "stone": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      },
+      "vegetation": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      },
+      "cloth": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      },
+      "metal": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      },
+      "ceramic": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      },
+      "out-of-scope": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      }
+    },
+    "validation": {
+      "wood": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      },
+      "stone": {
+        "reviewedPixels": 1362,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 2,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "pixel-boy / sparklin labs": {
+            "pixels": 1362,
+            "images": 2,
+            "families": 2
+          }
+        }
+      },
+      "vegetation": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      },
+      "cloth": {
+        "reviewedPixels": 185,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 1,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "pixel-boy / sparklin labs": {
+            "pixels": 185,
+            "images": 2,
+            "families": 1
+          }
+        }
+      },
+      "metal": {
+        "reviewedPixels": 86,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 2,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "pixel-boy / sparklin labs": {
+            "pixels": 86,
+            "images": 2,
+            "families": 2
+          }
+        }
+      },
+      "ceramic": {
+        "reviewedPixels": 337,
+        "authors": 1,
+        "eligibleAuthors": 1,
+        "eligibleFamilies": 2,
+        "dominantAuthorShare": 1.0,
+        "byAuthor": {
+          "pixel-boy / sparklin labs": {
+            "pixels": 337,
+            "images": 3,
+            "families": 2
+          }
+        }
+      },
+      "out-of-scope": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      }
+    },
+    "test": {
+      "wood": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      },
+      "stone": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      },
+      "vegetation": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      },
+      "cloth": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      },
+      "metal": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      },
+      "ceramic": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      },
+      "out-of-scope": {
+        "reviewedPixels": 0,
+        "authors": 0,
+        "eligibleAuthors": 0,
+        "eligibleFamilies": 0,
+        "dominantAuthorShare": 0,
+        "byAuthor": {}
+      }
+    }
+  },
+  "exactDuplicateCandidates": [],
+  "admissionReady": false,
+  "blockers": [
+    "train/wood: 0 eligible authors < 3",
+    "train/wood: 0 independent families < 6",
+    "train/stone: 0 eligible authors < 3",
+    "train/stone: 0 independent families < 6",
+    "train/vegetation: 0 eligible authors < 3",
+    "train/vegetation: 0 independent families < 6",
+    "train/cloth: 0 eligible authors < 3",
+    "train/cloth: 0 independent families < 6",
+    "train/metal: 0 eligible authors < 3",
+    "train/metal: 0 independent families < 6",
+    "train/ceramic: 0 eligible authors < 3",
+    "train/ceramic: 0 independent families < 6",
+    "train/out-of-scope: 0 eligible authors < 3",
+    "train/out-of-scope: 0 independent families < 6",
+    "validation/wood: 0 eligible authors < 2",
+    "validation/wood: 0 independent families < 2",
+    "validation/stone: 1 eligible authors < 2",
+    "validation/vegetation: 0 eligible authors < 2",
+    "validation/vegetation: 0 independent families < 2",
+    "validation/cloth: 1 eligible authors < 2",
+    "validation/cloth: 1 independent families < 2",
+    "validation/metal: 1 eligible authors < 2",
+    "validation/ceramic: 1 eligible authors < 2",
+    "validation/out-of-scope: 0 eligible authors < 2",
+    "validation/out-of-scope: 0 independent families < 2",
+    "test/wood: 0 eligible authors < 2",
+    "test/wood: 0 independent families < 2",
+    "test/stone: 0 eligible authors < 2",
+    "test/stone: 0 independent families < 2",
+    "test/vegetation: 0 eligible authors < 2",
+    "test/vegetation: 0 independent families < 2",
+    "test/cloth: 0 eligible authors < 2",
+    "test/cloth: 0 independent families < 2",
+    "test/metal: 0 eligible authors < 2",
+    "test/metal: 0 independent families < 2",
+    "test/ceramic: 0 eligible authors < 2",
+    "test/ceramic: 0 independent families < 2",
+    "test/out-of-scope: 0 eligible authors < 2",
+    "test/out-of-scope: 0 independent families < 2"
+  ],
+  "notes": [
+    "Admission floors are provisional; passing is not generalization or training quality proof.",
+    "Keep fresh held-out details with the independent dataset curator; never tune on exposed test examples.",
+    "Review near duplicates, artist attribution, source terms, labels and rights independently. Exact transformed hashes are not a semantic duplicate detector.",
+    "No source or runtime state modified."
+  ],
+  "manifestSha256": "9b819c8cbf0086ded16c337c56d4c3ba5f395fd1d998e5ece75a49e65d862b11"
+}

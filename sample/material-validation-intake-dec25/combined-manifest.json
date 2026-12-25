@@ -1,0 +1,4024 @@
+{
+  "version": 1,
+  "policy": "Coverage audit of exposed historical corpus + train intake + new validation author. Historical test not fresh. No model fit.",
+  "labels": [
+    "wood",
+    "stone",
+    "vegetation",
+    "cloth",
+    "metal",
+    "ceramic",
+    "out-of-scope"
+  ],
+  "domains": {
+    "idylwild": {
+      "author": "Idylwild",
+      "split": "train",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "pages": [
+        "https://opengameart.org/content/idylwilds-inventory",
+        "https://opengameart.org/content/idylwilds-armory"
+      ]
+    },
+    "zwonky": {
+      "author": "zwonky",
+      "split": "train",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "pages": [
+        "https://opengameart.org/content/various-containers"
+      ]
+    },
+    "wareya": {
+      "author": "wareya",
+      "split": "validation",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "pages": [
+        "https://opengameart.org/content/versatile-255-tile-pixel-art-pack"
+      ]
+    },
+    "clodo": {
+      "author": "Clodo",
+      "split": "test",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "pages": [
+        "https://opengameart.org/content/free-ceramic-jars"
+      ]
+    },
+    "netty": {
+      "author": "NettySvit",
+      "split": "test",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "pages": [
+        "https://opengameart.org/content/mushroom-village-tileset"
+      ]
+    },
+    "stealthix": {
+      "author": "stealthix",
+      "split": "test",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "pages": [
+        "https://opengameart.org/content/16x16-rpg-icon-pack"
+      ]
+    },
+    "pixelandbeans": {
+      "author": "Pixelandbeans",
+      "split": "test",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "pages": [
+        "https://opengameart.org/content/cottage-core-bedroom-furniture-set"
+      ]
+    },
+    "crumpaloo": {
+      "author": "Crumpaloo",
+      "split": "train",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "pages": [
+        "https://crumpaloo.itch.io/gagw"
+      ]
+    },
+    "newc42": {
+      "author": "Newc42",
+      "split": "train",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "pages": [
+        "https://newc-42.itch.io/medieval-fantasy-16-x-16-pixel-art-items"
+      ]
+    },
+    "0x72": {
+      "author": "0x72 / Robert",
+      "split": "train",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "pages": [
+        "https://0x72.itch.io/16x16-dungeon-tileset"
+      ]
+    },
+    "pixel-boy-sparklin": {
+      "author": "Pixel-boy / Sparklin Labs",
+      "split": "validation",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "pages": [
+        "https://github.com/sparklinlabs/superpowers-asset-packs",
+        "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/ninja-adventure/README.md",
+        "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/LICENSE.txt"
+      ]
+    }
+  },
+  "files": {
+    "idylwild-inventory.zip": {
+      "source": "idylwild",
+      "path": "sample/material-learning-quality-pro/originals/idylwild-inventory.zip",
+      "downloadUrl": "https://opengameart.org/sites/default/files/idylwilds_inventory.zip",
+      "sha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de"
+    },
+    "idylwild-armory.zip": {
+      "source": "idylwild",
+      "path": "sample/material-learning-quality-pro/originals/idylwild-armory.zip",
+      "downloadUrl": "https://opengameart.org/sites/default/files/idylwilds_armory.zip",
+      "sha256": "738c7559fa82f23c4cd3de8b98f4431c2a16db8a33e869c04cd3013b6ec7d2db"
+    },
+    "zwonky-pottery.png": {
+      "source": "zwonky",
+      "path": "sample/material-learning-quality-pro/originals/zwonky-pottery.png",
+      "downloadUrl": "https://opengameart.org/sites/default/files/pottery.png",
+      "sha256": "43e2abb869a41a3358a6a8ee37f1480b52b6a1e33a09f749a0ece878cfba55bb"
+    },
+    "zwonky-cauldron.png": {
+      "source": "zwonky",
+      "path": "sample/material-learning-quality-pro/originals/zwonky-cauldron.png",
+      "downloadUrl": "https://opengameart.org/sites/default/files/cauldron_3.png",
+      "sha256": "c0b7e313b6d5a8ee64cd021da17f0271910996f7f73ac1799d13f1e4f794c394"
+    },
+    "zwonky-boxes.png": {
+      "source": "zwonky",
+      "path": "sample/material-learning-quality-pro/originals/zwonky-boxes.png",
+      "downloadUrl": "https://opengameart.org/sites/default/files/barrels-and-boxes_1.png",
+      "sha256": "ee02bbb83b6957b94992ad02e51a43a7745f73b005dcf8539690cea10584dd38"
+    },
+    "wareya-tiles.png": {
+      "source": "wareya",
+      "path": "sample/material-learning-quality-pro/originals/wareya-tiles.png",
+      "downloadUrl": "https://opengameart.org/sites/default/files/ufeff_tiles_v2.png",
+      "sha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6"
+    },
+    "clodo-brown.png": {
+      "source": "clodo",
+      "path": "sample/material-learning-quality-pro/originals/clodo-brown.png",
+      "downloadUrl": "https://opengameart.org/sites/default/files/pint_brown.png",
+      "sha256": "81dd4e9e7b6adf2ee8e5fddbadf7c46382bb3d900d6eee96e7c2b45f4a4f2c99"
+    },
+    "clodo-blue.png": {
+      "source": "clodo",
+      "path": "sample/material-learning-quality-pro/originals/clodo-blue.png",
+      "downloadUrl": "https://opengameart.org/sites/default/files/pint_blue.png",
+      "sha256": "7151c6aec683d226c287140885e711f636316a318cc15cdc46fd7a8a88d72df1"
+    },
+    "netty-mushroomvillage.png": {
+      "source": "netty",
+      "path": "sample/material-learning-quality-pro/originals/netty-mushroomvillage.png",
+      "downloadUrl": "https://opengameart.org/sites/default/files/mushroomvillage_16px_all.png",
+      "sha256": "d61182a6d60e4a88ee205c56e3de66d1b40258666213cb0182204b5cb89ca3b7"
+    },
+    "stealthix-icons.png": {
+      "source": "stealthix",
+      "path": "sample/material-learning-quality-pro/originals/stealthix-icons.png",
+      "downloadUrl": "https://opengameart.org/sites/default/files/tileset_icons.png",
+      "sha256": "86001cffdfc1ab2e4f9f83e08a15fc85829fbe51ae2a9c8c8c802b3f37d97342"
+    },
+    "pixelandbeans-cottage.png": {
+      "source": "pixelandbeans",
+      "path": "sample/material-learning-quality-pro/originals/pixelandbeans-cottage.png",
+      "downloadUrl": "https://opengameart.org/sites/default/files/cottage_core.png",
+      "sha256": "32aa48e7d7b8e74093a9b5876c08de05413c4c081c81dfe599089d6322726107"
+    },
+    "crumpaloo-RPG-V1.0.png": {
+      "source": "crumpaloo",
+      "path": "sample/material-candidate-intake-dec25/originals/crumpaloo-RPG-V1.0.png",
+      "downloadUrl": "https://crumpaloo.itch.io/gagw",
+      "sha256": "ef4f65f3971fa32dcb0c77ce53917e5da986e998ec8474f33b2dbbbf0eff6a51",
+      "retrieval": "Exact original listed PNG downloaded through official free download UI; no transient signed URL retained."
+    },
+    "newc42-items.png": {
+      "source": "newc42",
+      "path": "sample/material-candidate-intake-dec25/originals/newc42-items.png",
+      "downloadUrl": "https://newc-42.itch.io/medieval-fantasy-16-x-16-pixel-art-items",
+      "sha256": "269011c5cb34402db964c1e58ea3088e15cac9520b9973a9ee26762ce424c509",
+      "retrieval": "Exact original listed PNG downloaded through official free download UI; no transient signed URL retained."
+    },
+    "0x72_16x16DungeonTileset.v5.zip": {
+      "source": "0x72",
+      "path": "sample/material-candidate-intake-dec25/originals/0x72_16x16DungeonTileset.v5.zip",
+      "downloadUrl": "https://0x72.itch.io/16x16-dungeon-tileset",
+      "sha256": "4749333cf50b35c025d889bc9ae63e61b101c5f1d226ce742bdc6106a01cf984",
+      "retrieval": "Exact original listed ZIP downloaded through official free download UI; no transient signed URL retained."
+    },
+    "pixel-boy-ninja-adventure_background-elements_tileset.png": {
+      "source": "pixel-boy-sparklin",
+      "path": "sample/material-validation-intake-dec25/originals/ninja-adventure_background-elements_tileset.png",
+      "downloadUrl": "https://raw.githubusercontent.com/sparklinlabs/superpowers-asset-packs/e8674a03ab4456802f71f848c4df79eccca23f7a/ninja-adventure/background-elements/tileset.png",
+      "sha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "retrieval": "Author repository pinned immutable commit; original image only; no audio or archive fetched."
+    },
+    "pixel-boy-jar.png": {
+      "source": "pixel-boy-sparklin",
+      "path": "sample/material-validation-intake-dec25/originals/jar.png",
+      "downloadUrl": "https://raw.githubusercontent.com/sparklinlabs/superpowers-asset-packs/e8674a03ab4456802f71f848c4df79eccca23f7a/ninja-adventure/items/jar.png",
+      "sha256": "78205a288d125962e989893496a65eb410c9f3a67b1980f847220b82946dbe09",
+      "retrieval": "Author repository pinned immutable commit; original image only; no audio or archive fetched."
+    },
+    "pixel-boy-gold-key.png": {
+      "source": "pixel-boy-sparklin",
+      "path": "sample/material-validation-intake-dec25/originals/gold-key.png",
+      "downloadUrl": "https://raw.githubusercontent.com/sparklinlabs/superpowers-asset-packs/e8674a03ab4456802f71f848c4df79eccca23f7a/ninja-adventure/items/gold-key.png",
+      "sha256": "598322c461a4854ad965733580a8359afae279068531300dc2745dc424695668",
+      "retrieval": "Author repository pinned immutable commit; original image only; no audio or archive fetched."
+    },
+    "pixel-boy-gold-cup.png": {
+      "source": "pixel-boy-sparklin",
+      "path": "sample/material-validation-intake-dec25/originals/gold-cup.png",
+      "downloadUrl": "https://raw.githubusercontent.com/sparklinlabs/superpowers-asset-packs/e8674a03ab4456802f71f848c4df79eccca23f7a/ninja-adventure/items/gold-cup.png",
+      "sha256": "c7f882dfb297f5f02dc522846b69e60e40b976ab9ba609d07ef67317e4763555",
+      "retrieval": "Author repository pinned immutable commit; original image only; no audio or archive fetched."
+    }
+  },
+  "examples": [
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "board.png",
+      "cropXYWH": null,
+      "id": "idylwild-board",
+      "family": "idylwild/wood-plank",
+      "annotations": [
+        {
+          "material": "wood",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "b923b25b2eac001cd06408a0b846316cde0e9d6b3b68ee2669f4ca372f8a74c9",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-board.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-board.png",
+      "pngSha256": "d58a17323645d4becd092414bf29831e22b60c0492af6f3f1e6605005f21b2c9",
+      "rgbaSha256": "6692070575626d76d03f7e5c618446bde2d5453a2c0eb31d54661e99865eb794",
+      "maskSha256": "8c7efac2e9964200edf13d5431730eef8a0f500e769165ec2801d424fb5f6f33",
+      "labelsSha256": "4bed98efeb6481e90ea1b6b105de5379c7038f86769ccb9566a7458670155fee",
+      "counts": {
+        "wood": 306,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 58,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "log.png",
+      "cropXYWH": null,
+      "id": "idylwild-log",
+      "family": "idylwild/log",
+      "annotations": [
+        {
+          "material": "wood",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded. Green sprouts excluded.",
+      "excludeRgb": [
+        "000000",
+        "1f3a02",
+        "6e953b"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "a7f270f29f05a39c15fff4c13a2338fbe5747f6911e94049bf480c97db941850",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-log.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-log.png",
+      "pngSha256": "af4a1ae6a4c6cc51a174a0853261b77fbcb83cd9198f99658d9324b172025f37",
+      "rgbaSha256": "03e11cf6ef6a77fa948403a9234babee58b6d056e3a466c3b3a5da046d371214",
+      "maskSha256": "da1db9248dc3e68599b12e4c57fb6c0a27f70f7915ace67b4c629482f85a9c01",
+      "labelsSha256": "0ad96681ecc949b63554a63fc77472bec975558816d45deb60871f8c68d496b3",
+      "counts": {
+        "wood": 317,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 83,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "stick.png",
+      "cropXYWH": null,
+      "id": "idylwild-stick",
+      "family": "idylwild/twig",
+      "annotations": [
+        {
+          "material": "wood",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "734116545bddb4d259313d58d08cf0641b294902dd9ccd3e5fef7716b74172b6",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-stick.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-stick.png",
+      "pngSha256": "e473ae642bfa2bd3c3171f2e60b5e5e27156dc1efbfd40ff0a68b4e38460b6e5",
+      "rgbaSha256": "f5704e5bb47fe75ab4151788cbfbc78c99ee2a61a253dfeb05eb78550363f6eb",
+      "maskSha256": "67f8aa30e1e6f2a7c7acf3a7b71e8526415a1085589eb2ee70973acb3d604930",
+      "labelsSha256": "dea841665d95e04d2335b1cc666131256e9864037eb84b143d461cda2dbc043c",
+      "counts": {
+        "wood": 86,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 72,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "grass.png",
+      "cropXYWH": null,
+      "id": "idylwild-grass",
+      "family": "idylwild/grass",
+      "annotations": [
+        {
+          "material": "vegetation",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "f1aea5a29d78bc6d1af5caf33467377dd7a74e9c8afcbdb5f08399e0eba75d31",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-grass.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-grass.png",
+      "pngSha256": "fb13e0c6a866352ff0d1feafc575e68e73d731fb7afb601f26d96cf55cb573f6",
+      "rgbaSha256": "33447b98ede25e7689628423ac8882450d6a316e24ccdd184d0de91f7c78cd9d",
+      "maskSha256": "7366404d5f3e82cc6fef51da775164076c238932121ef26b52033538a4fadc8c",
+      "labelsSha256": "a24eebb133f87925feda53e802e881d4291da799caf0a8a94a087a974f0facbf",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 114,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 76,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "herb.png",
+      "cropXYWH": null,
+      "id": "idylwild-herb",
+      "family": "idylwild/leafy-herb",
+      "annotations": [
+        {
+          "material": "vegetation",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "847140e8ed47fc7ee3253b4023b1db98cb8e14398e2e274f5f646d94a4ba12aa",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-herb.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-herb.png",
+      "pngSha256": "9b4656919f6a53ffe182246701e0297d30df963d54c98d855e1c0aa7cfc6ba1a",
+      "rgbaSha256": "e08ffd84f210877a8ffd7d986b1db576c421f14985848caf8df4de48c8ad5e41",
+      "maskSha256": "90a6925f92b2e5c51079e768005f90f8f4fc34c823324170fd743620d9c7b4c3",
+      "labelsSha256": "6239fc64cc0e7597a0bf8e02f70bec988bcbe02a05d4052c7a29c949e2aad623",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 88,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 296,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "wheat.png",
+      "cropXYWH": null,
+      "id": "idylwild-wheat",
+      "family": "idylwild/wheat",
+      "annotations": [
+        {
+          "material": "vegetation",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "f26a4439300b194edc88e67a40812e09c1e7260d9bbee727f2e955b796fec0a3",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-wheat.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-wheat.png",
+      "pngSha256": "b0b4dbbdfdcc459966966d577a689a211201cc91fcba28a59b850f3375236da6",
+      "rgbaSha256": "94c513df6554d03382f1fd14ade8cf2752751fd7c03d1c0f54be20e93abc898d",
+      "maskSha256": "d7936c99af589f73a7f1d59e0abacdc4c2eb6cdb48288331284cd4bb05277cac",
+      "labelsSha256": "c12a3ae7bf2093d84e64cda10ec4b1b8f56240b2ed45a1b25200243c4a8d1608",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 181,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 99,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "cloth.png",
+      "cropXYWH": null,
+      "id": "idylwild-cloth",
+      "family": "idylwild/folded-fabric",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "c6ca312d990d866b1f351167440f0f1ccee3b90cd7c7b9cb9d52a2ec3ddc8df2",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-cloth.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-cloth.png",
+      "pngSha256": "665f4c26d8e675a2f60a293b9741c136cd1f7f77dcac27035d1c913e23c31975",
+      "rgbaSha256": "f13496244bd0cfae122fc0253535569ef1fbab8448a1329681fe87dc48f97fb0",
+      "maskSha256": "f5b5d7d5101e196103706a40dde31bcdaa2e9e32af9bd0ec55923e5bcbcb6e03",
+      "labelsSha256": "3a343b8eceb7e5b2f7572f0a0b57ef1fc95bae0098997a6b4139759327367ba3",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 440,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 79,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "silk.png",
+      "cropXYWH": null,
+      "id": "idylwild-silk",
+      "family": "idylwild/folded-fabric",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "242619f2af5ad9d0908815c68c41adb7f79d6014d03cb7527f2127ebb8b49d90",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-silk.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-silk.png",
+      "pngSha256": "5d5049c02c5e32ce2438473768ffd84a4f0708509b9e8e1cb3e18d052812e3a3",
+      "rgbaSha256": "fb83698456403ac9effe5417f8ef97ee7364050bcd4b21decfd5e6a5fbc7fcd0",
+      "maskSha256": "99a489270c7f386410c9cc4dff4d61bfe4143024369082b825664d156996042f",
+      "labelsSha256": "111fdfc8280265dc9c4eea748a978d900dc34fe51ba2c89bace42ab3abace49d",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 346,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 63,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "chain.png",
+      "cropXYWH": null,
+      "id": "idylwild-chain",
+      "family": "idylwild/metal-chain",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "d7640680172973c5ee1d4b4faec6c39ff60688c9fa0432364a8b0e9176f7f6be",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-chain.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-chain.png",
+      "pngSha256": "2dd1812017e0af2a592e9bd1a954ef13c5a27c136020d915f3150334b5bf51c3",
+      "rgbaSha256": "1504d0f7cf72021c612b87186fe910a99845f2a72e6b624b0290e491adfd2207",
+      "maskSha256": "eb389fdb5975e9f407af63faf267fd587ce128abaaf89f660a544c1bfb48a307",
+      "labelsSha256": "c43b0e7fafebee050632ddefc9009b76c1347db6fb5c931bc87d878e09c205e7",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 307,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 211,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "iron_ingot.png",
+      "cropXYWH": null,
+      "id": "idylwild-iron_ingot",
+      "family": "idylwild/ingot",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "cc1a5b10fb064871a3d94d43af4691c000a1a54df323b27924bc4b8d72d5637d",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-iron_ingot.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-iron_ingot.png",
+      "pngSha256": "c193f0d314fb3d1db096b37d5488bf400441c34de9ff3e9a3448919383771b45",
+      "rgbaSha256": "3e9fa14890b50ca2f30e4d783c675569dd53cb94ee1610532fc6e1408bb6687a",
+      "maskSha256": "3190990744c5e5ba0329f9a1542e44c6bb8516a33b48785cca70993c1b35a524",
+      "labelsSha256": "0a24d8b2b23261a48dc4d628aad0325e4363405fe478e7d10a621cb922f9ea9d",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 318,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 55,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "copper_ingot.png",
+      "cropXYWH": null,
+      "id": "idylwild-copper_ingot",
+      "family": "idylwild/ingot",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "82e3efecf0873093af88381c1a5270a5ba7e8504be1f8dbe72147380ab6f0053",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-copper_ingot.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-copper_ingot.png",
+      "pngSha256": "7a9bcf5117ba244316511ba6042efc7488ddb4b501ae61112c660337e39a6fd3",
+      "rgbaSha256": "4680f7183c0eea111df3cedd63c6d0b9fb333ba3df4e21b9a18cb93d29815a55",
+      "maskSha256": "ce15571827fd0d0e1898317f43dfa9b7ab542325c8a19e43ce8820c284bac8bf",
+      "labelsSha256": "501b8eff5e3117ed8ce81e2badbc7511a73693b378bdb8bdff5671380147ca5b",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 261,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 52,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "gold_key.png",
+      "cropXYWH": null,
+      "id": "idylwild-gold_key",
+      "family": "idylwild/key",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "7e162d38db0cd4582d70342187de5f53780618213647751ce121efe0ecf7417f",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-gold_key.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-gold_key.png",
+      "pngSha256": "42e72d2ea655516dda1e039eb4e6ebe6727a79d53e0c123f03225788e9f492b2",
+      "rgbaSha256": "f4df9025994202653418f077e03bac910efafc13461856f34c3638f59a1b2f28",
+      "maskSha256": "79ffe314e793f08afe36754a3439505cb0333c65023ad203284af1cea7d9364a",
+      "labelsSha256": "a6bb2f5a4f0a1f153a9f015ce0ff4268e60e1b67fd6a7e0b8e92a9b8962aa6c0",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 105,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 97,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "urn.png",
+      "cropXYWH": null,
+      "id": "idylwild-urn",
+      "family": "idylwild/urn",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "cf98ed7c57351cd842353f70ee2211a42edd6f0e5bf57f44a3fe452a7f6e1b4d",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-urn.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-urn.png",
+      "pngSha256": "52de35dc74d6f57b034c4075cf1d6bc80eef4e532419b647daa294b291dba64c",
+      "rgbaSha256": "6a994d04189239ea7dd4369301250254e59ee4398ace6db0942595297077a8ee",
+      "maskSha256": "0ff977547318b94d9d8416e5edfa47daa06bcd81ed23b32718dc8b899866d73c",
+      "labelsSha256": "66337e86e1a5ed3010f3ae9f3b448bf1446f85d031e91b894c9e8de9bc4bce36",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 360,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 64,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "leather.png",
+      "cropXYWH": null,
+      "id": "idylwild-leather",
+      "family": "idylwild/leather",
+      "annotations": [
+        {
+          "material": "out-of-scope",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "5d70683bd10fe3155f7f630aa94b8864d806b8598170c7c5929c3a6e1684965a",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-leather.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-leather.png",
+      "pngSha256": "fd18f57bdc46e7552adfc34b0f823b1a82a533f078a00e63a91397d9e010bdf4",
+      "rgbaSha256": "8bb5c1e926e5ec09b79a66bf1b13cf7ee125b648dc4a07783c24694d79976caf",
+      "maskSha256": "08bd38b8f48637c26532ad3181049a244d3235ada0d587f8ddc8c722b5b6d18f",
+      "labelsSha256": "febe7e866bfa440dcf23d1a67706a25ddf84249abfd2a42d36f140bca023e3d4",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 326
+      },
+      "unassessedOpaque": 65,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "rawhide.png",
+      "cropXYWH": null,
+      "id": "idylwild-rawhide",
+      "family": "idylwild/leather",
+      "annotations": [
+        {
+          "material": "out-of-scope",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "957ebc247e2cc2a0c39b999318ea4c771cba2734b6130c293a5a8ccbc3189360",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-rawhide.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-rawhide.png",
+      "pngSha256": "81abc5d47b37064a442d600ce5d4b972f2e4c03ff3bb64602214cdf7954a2b9b",
+      "rgbaSha256": "9e28a0fa7283c96534c32d43c4ff24c3e5a4ce5c510f66e7e890a0e5d2aaa2c0",
+      "maskSha256": "6d2936ca1a9f23a2b635f193a40ac482bfc2653ffb46e90385281ad77e7295b4",
+      "labelsSha256": "3c389faceaa4c3635e7bf27dffc04a825dc0a31b6e970a184fd4308cd52e5f74",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 269
+      },
+      "unassessedOpaque": 65,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "bone.png",
+      "cropXYWH": null,
+      "id": "idylwild-bone",
+      "family": "idylwild/bone",
+      "annotations": [
+        {
+          "material": "out-of-scope",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "94c17d797dd281fcb16f960169a632a4cc247faa702e7549feca70e76b1f39fe",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-bone.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-bone.png",
+      "pngSha256": "3ae042301eb1d571cc2509829da276e6f690e5cfda7f00da939cc4919c8867ef",
+      "rgbaSha256": "a13a2a8701f0640c74ef556f53cce6735c748a326e39204d59295ef90c81856e",
+      "maskSha256": "eafd24c416c9be6c61c796b06b7021899be89dba2d6616c789b6c107ceff3d61",
+      "labelsSha256": "121635f1c49b27aa83c273a598fcfaa89a836ea0cefd3720e9967f54a6617689",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 123
+      },
+      "unassessedOpaque": 60,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "apple.png",
+      "cropXYWH": null,
+      "id": "idylwild-apple",
+      "family": "idylwild/food",
+      "annotations": [
+        {
+          "material": "out-of-scope",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "64931dd4a8d0fd35e8552f41197716e41ffb923f619b0589573b4fd881467af9",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-apple.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-apple.png",
+      "pngSha256": "2f1fd46f49fc20ea1bf7ab42a846305990d3a0936d8883d135ff4bec774f6b11",
+      "rgbaSha256": "db060fcccdf3877eaedacdae5d6171c642917993d9394682ddaf20cffc867af7",
+      "maskSha256": "87cc7d30606fa2118e79c3f51037d0a2b228b81d771f2cbbbbd60315befb3291",
+      "labelsSha256": "4b308e0ad17b7d0374c0aa7d760c58ebfc621c020c144cfcbfa1f4dca76ad68e",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 271
+      },
+      "unassessedOpaque": 64,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "bread.png",
+      "cropXYWH": null,
+      "id": "idylwild-bread",
+      "family": "idylwild/food",
+      "annotations": [
+        {
+          "material": "out-of-scope",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "1f700dc41ad793a464b8b7fd2c29a92c1782fce4c6789b149ac0adc9a317ad32",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-bread.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-bread.png",
+      "pngSha256": "81ea09bf46ea8f28b97aaf247e12e8d8e796dea6fbc5bb3517ca2eb8370bbf72",
+      "rgbaSha256": "e89d448303f561fd06ff50f6f8b9d83cf1b6ee87680dd961c2cc0ad9bfaa5eff",
+      "maskSha256": "b0bcdbe6c2f1ad3a90b15f4400c1932e397d5c61136d5ecd5e3da4dc7c315b85",
+      "labelsSha256": "cee9e1ef328012a4084ee3038fcb85f0f57dfb7a03becdc6ab675ef63f01c32f",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 412
+      },
+      "unassessedOpaque": 70,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-inventory.zip",
+      "member": "mushroom.png",
+      "cropXYWH": null,
+      "id": "idylwild-mushroom",
+      "family": "idylwild/fungus",
+      "annotations": [
+        {
+          "material": "out-of-scope",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author-named object; visually confirmed homogeneous material/body. Conservative opaque interior, outline excluded.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "99c85343fad67f5b67cd0efe97d376c7969aa7151233a476bf84cf6759a4ce37",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-mushroom.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-mushroom.png",
+      "pngSha256": "eb04c73f003d53c259394712a70ef00d61c6368daf04f63a74b7376560827dd8",
+      "rgbaSha256": "8c5b044dcfbf94df53874268a2ba5fb4c1e5edb5bd540af5d6b6a5209987e167",
+      "maskSha256": "174d9579b08ca5ce740ef3030ce207e6dd9edc2682f89268229344cb47280c6a",
+      "labelsSha256": "5ee040d29ddde06998f3f3c3c83d0c43b9af08acedeb82ac47c0a4854a057ffd",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 282
+      },
+      "unassessedOpaque": 70,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-armory.zip",
+      "member": "cloth_robe.png",
+      "cropXYWH": null,
+      "id": "idylwild-cloth_robe",
+      "family": "idylwild/robe",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": [
+            [
+              8,
+              18,
+              24,
+              30
+            ]
+          ],
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Armory author explicitly distinguishes cloth, metal chain/plate and leather sets. Visible opaque interior only. The belt/clasp and upper trim are withheld; only lower cloth skirt.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "3533468ad7d76f8c2a4364b396d40e348fc5406ef0d9e0ba44a913fe064cf511",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-cloth_robe.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-cloth_robe.png",
+      "pngSha256": "3605c82da0ffe43e80c0ea5a19bd3e243630869911ac425fb950677bbc220071",
+      "rgbaSha256": "0873cbcac62fbdcc7dce98f3292086f4d221b1d8054549e3b13bb793ea07dc77",
+      "maskSha256": "41afce132aaf092aa7b9e656d6a920bf8b1bf17f84196ea54ec81a1521c4a7a4",
+      "labelsSha256": "17a6ad6daf83a27fdc10816a519811104d1a71e3c504dfa7903806bd7d824485",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 179,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 410,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-armory.zip",
+      "member": "cloth_hood.png",
+      "cropXYWH": null,
+      "id": "idylwild-cloth_hood",
+      "family": "idylwild/hood",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Armory author explicitly distinguishes cloth, metal chain/plate and leather sets. Visible opaque interior only.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "4c4d013d233b5935fae018e9eb33a4139220435bbfad54d4ce44a233e83d9ea9",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-cloth_hood.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-cloth_hood.png",
+      "pngSha256": "88b5223ddd662d5ad973375e05d7c82dcff966a07784f2f187ec6c1bf5bc122e",
+      "rgbaSha256": "881a9b32004f0726f615925676c29541562667e7e0ccd29a59ab28cbb7fdb2e5",
+      "maskSha256": "7ed9c8eacee9fee453eafdb1a6d2d45394c5a9a502d780f0b12601bd6159e99f",
+      "labelsSha256": "0f0b505bb41812946278b4b23c290ce1d0b60211d47e017bfd56dce9469472c5",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 299,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 169,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-armory.zip",
+      "member": "cloth_pants.png",
+      "cropXYWH": null,
+      "id": "idylwild-cloth_pants",
+      "family": "idylwild/pants",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Armory author explicitly distinguishes cloth, metal chain/plate and leather sets. Visible opaque interior only.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "d7dfcf626f904f0df1bd49f679c79d10ae982dd0bc4f39b39190db6c4b5b1b31",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-cloth_pants.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-cloth_pants.png",
+      "pngSha256": "8142d427d6ee4419bf3481a4ac4bd1b2fcbea581d1a9c41660f151692dda322a",
+      "rgbaSha256": "8e8ae72fd1427ce75681c7707eb25fee8646a0aa25820082cf3198f8a4709b7c",
+      "maskSha256": "a9e23628735a43266e1dd2ae9735abc6437fd9ece327c5ba9eb2eb4c4cb7dbd4",
+      "labelsSha256": "32d75faf31b75ad3515a4aab9a126f67b231ba8f9ee8dacfa719baff626a448c",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 291,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 129,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-armory.zip",
+      "member": "cloth_gloves.png",
+      "cropXYWH": null,
+      "id": "idylwild-cloth_gloves",
+      "family": "idylwild/gloves",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Armory author explicitly distinguishes cloth, metal chain/plate and leather sets. Visible opaque interior only.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "34260fe343d6c803f748831547ce8bc7a37d3c5c6915786622b218cb2868162a",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-cloth_gloves.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-cloth_gloves.png",
+      "pngSha256": "ba08620b263ad6c7e95e3525dad45c8cfaca516e86c0ff23c2bc552581d32029",
+      "rgbaSha256": "071e37026896e1b83f7813d1b59c7789b2e6b34e228ccd6f31fc5b3b5d8588e7",
+      "maskSha256": "dd7a547923bbfcf331b5d42b1967fa5dc1390f95b80549ad2b058a220a6f889b",
+      "labelsSha256": "ffd5e510a01ea9bae73cec65cfdc32b68ee4ace0685878cf0397a11626c4ffb8",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 335,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 199,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-armory.zip",
+      "member": "cloak.png",
+      "cropXYWH": null,
+      "id": "idylwild-cloak",
+      "family": "idylwild/cloak",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Armory author explicitly distinguishes cloth, metal chain/plate and leather sets. Visible opaque interior only.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "97d8cf6d7e9844b9f3ec6ea3ce79e98d135fb16a5bb8fc83c468de70bc7d07d8",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-cloak.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-cloak.png",
+      "pngSha256": "3264105df66050fe454c68f48b90f07a4e80472d3872791d8f62e63ce5ee3dcc",
+      "rgbaSha256": "500a14b8ac2f767e96cc22c84b3b80303c63cca94f37ba2874edc5146be761e4",
+      "maskSha256": "b8a6a338b5df26e0b985a7ce0feb71903e370acf4aedd1c7262a7412cf9a7e9a",
+      "labelsSha256": "773b81f97b68b7cb1db98dcb766583f3a8c0b1c2c496cfae69086fe8417be233",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 410,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 84,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-armory.zip",
+      "member": "tattered_shirt.png",
+      "cropXYWH": null,
+      "id": "idylwild-tattered_shirt",
+      "family": "idylwild/shirt",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Armory author explicitly distinguishes cloth, metal chain/plate and leather sets. Visible opaque interior only.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "c19deb4d12bfa4eb2cdac943e674806713e894c0402c6bcb7198667a4357e62a",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-tattered_shirt.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-tattered_shirt.png",
+      "pngSha256": "c7e170d9e22e6f9552c41247c0046c02c2705a75c4df05bc11ebbe7f775fb964",
+      "rgbaSha256": "22f7e4c59e03a19c31f68dde08d061823744c6e830f73828e4e23dc810be5277",
+      "maskSha256": "7917ca9cac086659e32eb0be80c632f6be540ff59e1779601989140c6453e468",
+      "labelsSha256": "109b7dd9f9dc8ddf302b691a1f5a13f530e8b89e386656e0a27ad821cd8831b9",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 386,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 84,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-armory.zip",
+      "member": "chainmail_coif.png",
+      "cropXYWH": null,
+      "id": "idylwild-chainmail_coif",
+      "family": "idylwild/chainmail",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Armory author explicitly distinguishes cloth, metal chain/plate and leather sets. Visible opaque interior only.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "7494f2ae5ea4f8da6d89144f3fe2de58d9b908ed2cabd2eade8dcd38489b8c96",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-chainmail_coif.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-chainmail_coif.png",
+      "pngSha256": "bc5d4abc02eb4cafcf23e86e59d09ebcaa1e3198c9573895a6e31ff67c8ae798",
+      "rgbaSha256": "bbce235a4c6c0cdbdf5ca7e0bfbfd469a20d2dc9c56293ac1c55d8a6ec58c4ff",
+      "maskSha256": "632dc340eb26014c20adc675f072ff98eb16c1d4dc8b4db5825a408ad680ea11",
+      "labelsSha256": "91335a51856072c1a45b22f1544c8f03a0507b3ccb7cbd14ad25e033fe6fac11",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 396,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 150,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-armory.zip",
+      "member": "platemail_helmet.png",
+      "cropXYWH": null,
+      "id": "idylwild-platemail_helmet",
+      "family": "idylwild/plate-helmet",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Armory author explicitly distinguishes cloth, metal chain/plate and leather sets. Visible opaque interior only.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "e50537000f68daebf535556d09cf7f1022f2cc485fa761f55c83af7c16062167",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-platemail_helmet.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-platemail_helmet.png",
+      "pngSha256": "db79a4dd5ce07d73b7d0e092c074c3006e0151ac65e76ae4f388302e84bb7785",
+      "rgbaSha256": "33af1351a90c9c420eee73b3fb3dc7c1cee28663bf06627de63eff5c92b54678",
+      "maskSha256": "a735871b7a61eff4381e8ef578e908d216a579f4c200368a52028c45def6bd1c",
+      "labelsSha256": "6a8d78d7ff28a5b13ec9c2522df1118f8782cda0a8f9a1a6a62ce3363dd728ef",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 411,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 142,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-armory.zip",
+      "member": "platemail.png",
+      "cropXYWH": null,
+      "id": "idylwild-platemail",
+      "family": "idylwild/plate-armor",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Armory author explicitly distinguishes cloth, metal chain/plate and leather sets. Visible opaque interior only.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "964af68e9b7e061a30279baf10073099ebb2b95430e70a2fb508463fba0bd5aa",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-platemail.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-platemail.png",
+      "pngSha256": "5602ff680ecc70699c65b2dc52e8d726fdc8e9e29b0ee12321953968100b9e17",
+      "rgbaSha256": "d66aad81a4313225317148b539c161b94bb911dc45773a235dcfbfb2265908eb",
+      "maskSha256": "c1cb25df4b10574036b477e0825133be7253a4fb1ff82f404eded021b8e09adb",
+      "labelsSha256": "54f316995ff3d313488f6b14635faa1d6957ef81558c6641cda204057d9de76e",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 401,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 141,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-armory.zip",
+      "member": "copper_ring.png",
+      "cropXYWH": null,
+      "id": "idylwild-copper_ring",
+      "family": "idylwild/ring",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Armory author explicitly distinguishes cloth, metal chain/plate and leather sets. Visible opaque interior only.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "b5d4461ec24e5f8ba8b6c08dad5a425bd92d9370ae7f73ff5d36d221b9b45c0f",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-copper_ring.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-copper_ring.png",
+      "pngSha256": "4676c9c095f4b0e11bed963edbf423098d577c70738fb97af1099790d04061c0",
+      "rgbaSha256": "be1dc5d5c88e396fa609112f4154e5a00bd6ba4a916701d0afa6d2ca8a299333",
+      "maskSha256": "e0ea782a98e25c9a841da5b4e5cb39d95146fedade36f9fe333f43949dbfcc91",
+      "labelsSha256": "23492a7a06c2ed128c4e2ba080c93385c9f2c95febf72fa50c38bc4fd2ac36b7",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 197,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 85,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-armory.zip",
+      "member": "leather_gloves.png",
+      "cropXYWH": null,
+      "id": "idylwild-leather_gloves",
+      "family": "idylwild/leather-gloves",
+      "annotations": [
+        {
+          "material": "out-of-scope",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Armory author explicitly distinguishes cloth, metal chain/plate and leather sets. Visible opaque interior only.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "178e426e7a71bc18f9fc9f0f02aaa06727457d4e2085f47bf7dc63a0069fce8f",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-leather_gloves.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-leather_gloves.png",
+      "pngSha256": "e8a69264e2424159c196c348c8d383c6f1ec79e3c7ace3551baab9d0c0d39ccd",
+      "rgbaSha256": "dce9b279b347ce59b2d78cb336bc6e972f3dd35c8afce92fcbef45acf12152d3",
+      "maskSha256": "b59f921fee876b095b40ca8821fc00cc3484b679ed3f08307841dbac5e0c3728",
+      "labelsSha256": "47dedda8c0a3902ba33f51a6cb60b7c9eec0e3826fe8d6ce05da6ae2ec6de859",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 374
+      },
+      "unassessedOpaque": 131,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "idylwild-armory.zip",
+      "member": "leather_pants.png",
+      "cropXYWH": null,
+      "id": "idylwild-leather_pants",
+      "family": "idylwild/leather-pants",
+      "annotations": [
+        {
+          "material": "out-of-scope",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Armory author explicitly distinguishes cloth, metal chain/plate and leather sets. Visible opaque interior only.",
+      "excludeRgb": [
+        "000000"
+      ],
+      "authorDomain": "idylwild",
+      "split": "train",
+      "sourceMemberSha256": "820f5044073230c064b7cc9f6d8ac78ac13be5db4d3f6b1543774b196695e855",
+      "image": "sample/material-learning-quality-pro/examples/idylwild-leather_pants.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/idylwild-leather_pants.png",
+      "pngSha256": "c850dc5e2664e7420781acdf32c8aa3434950e34676e95a379ccb0efe2e3ad96",
+      "rgbaSha256": "06c444df4727be030f38159b00d0d97ae8897230fec8cb71cc0ebfbdc9dd3536",
+      "maskSha256": "399bf2277f71c58170bd9654e6ce46019f1fd90a9e9db66e8bca4853e1ed012d",
+      "labelsSha256": "b4aa865c6e9844958c9fef69d9d9fedc73a7ac00f5126f01fa3b26e3b1aeeb64",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 292
+      },
+      "unassessedOpaque": 117,
+      "width": 32,
+      "height": 32
+    },
+    {
+      "file": "zwonky-pottery.png",
+      "member": null,
+      "cropXYWH": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "id": "zwonky-pot-0",
+      "family": "zwonky/rounded-pot",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author labels pottery sheet; whole rounded vessel interior (colour variants same family). Opaque gray atlas background and black/common dark outline omitted.",
+      "backgroundRgb": [
+        "5a5268"
+      ],
+      "excludeRgb": [
+        "000000",
+        "110c07"
+      ],
+      "authorDomain": "zwonky",
+      "split": "train",
+      "sourceMemberSha256": "43e2abb869a41a3358a6a8ee37f1480b52b6a1e33a09f749a0ece878cfba55bb",
+      "image": "sample/material-learning-quality-pro/examples/zwonky-pot-0.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/zwonky-pot-0.png",
+      "pngSha256": "83dcc82907296ade21606916ebf2b5265dd439e4767b7861825a5bf8d39cc3be",
+      "rgbaSha256": "f12e9b32a36be7dbb4540044aae2a9c25c8294db3489491a62471c1f4ace8a4c",
+      "maskSha256": "c8f4cc018397676cec96372c5d2f8db80d0b454e2021e8cc612bd2e20aa60328",
+      "labelsSha256": "1ff15e9dac14801c5cdf216849d5a7b847fbe2a9fdc2eaf21fa81d192c4bf188",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 36,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 220,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "zwonky-pottery.png",
+      "member": null,
+      "cropXYWH": [
+        32,
+        0,
+        16,
+        16
+      ],
+      "id": "zwonky-pot-1",
+      "family": "zwonky/rounded-pot",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author labels pottery sheet; whole rounded vessel interior (colour variants same family). Opaque gray atlas background and black/common dark outline omitted.",
+      "backgroundRgb": [
+        "5a5268"
+      ],
+      "excludeRgb": [
+        "000000",
+        "110c07"
+      ],
+      "authorDomain": "zwonky",
+      "split": "train",
+      "sourceMemberSha256": "43e2abb869a41a3358a6a8ee37f1480b52b6a1e33a09f749a0ece878cfba55bb",
+      "image": "sample/material-learning-quality-pro/examples/zwonky-pot-1.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/zwonky-pot-1.png",
+      "pngSha256": "6cf1d374777aaaaca3200c03d61139a3c0ea44e5f579c42644d94d0a0df03fe9",
+      "rgbaSha256": "4425159928f85f327cb84f3f7ae0f8672a2707c001255150d6ed8d87ac9dc402",
+      "maskSha256": "c8f4cc018397676cec96372c5d2f8db80d0b454e2021e8cc612bd2e20aa60328",
+      "labelsSha256": "1ff15e9dac14801c5cdf216849d5a7b847fbe2a9fdc2eaf21fa81d192c4bf188",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 36,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 220,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "zwonky-pottery.png",
+      "member": null,
+      "cropXYWH": [
+        0,
+        32,
+        16,
+        16
+      ],
+      "id": "zwonky-teapot",
+      "family": "zwonky/teapot",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author names teapot; visible pottery body, outline left unknown. Opaque gray atlas background and black/common dark outline omitted.",
+      "backgroundRgb": [
+        "5a5268"
+      ],
+      "excludeRgb": [
+        "000000",
+        "110c07"
+      ],
+      "authorDomain": "zwonky",
+      "split": "train",
+      "sourceMemberSha256": "43e2abb869a41a3358a6a8ee37f1480b52b6a1e33a09f749a0ece878cfba55bb",
+      "image": "sample/material-learning-quality-pro/examples/zwonky-teapot.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/zwonky-teapot.png",
+      "pngSha256": "9d2c96d86f61647bc9d09384bdf3f9dc96379e544555c6503f9399ed73d915b5",
+      "rgbaSha256": "c49993b9c62d9e3c038f14812029c640b9845628b4c56d4bb36d7b187074a5d7",
+      "maskSha256": "c8559de18d95e2fe22a57f4403433e57756b5d5de90a297deafa1d3a7808e1dd",
+      "labelsSha256": "28d2d93d30700a6ac1caaae9b1778d44fe0bdc0014dd462000bb6a91f02fe5a7",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 32,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 224,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "zwonky-cauldron.png",
+      "member": null,
+      "cropXYWH": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "id": "zwonky-cauldron",
+      "family": "zwonky/cauldron",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author named cauldron; gray metal vessel interior, outline and tiny handles excluded. Opaque gray atlas background and black/common dark outline omitted.",
+      "backgroundRgb": [
+        "5a5268"
+      ],
+      "excludeRgb": [
+        "000000",
+        "110c07"
+      ],
+      "authorDomain": "zwonky",
+      "split": "train",
+      "sourceMemberSha256": "c0b7e313b6d5a8ee64cd021da17f0271910996f7f73ac1799d13f1e4f794c394",
+      "image": "sample/material-learning-quality-pro/examples/zwonky-cauldron.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/zwonky-cauldron.png",
+      "pngSha256": "494c72a161d833e72b745c762416a17dc1dd60cd375d176b3ce605aeb7ea5542",
+      "rgbaSha256": "0faf340fe4cf63f38327462e8340a3d5cc0c78c6d9ae0eee91d4727e7897d602",
+      "maskSha256": "8029d488b2a2ed624b9ad44b79e5118cf6f7da431ab6559d50c6bf95ac0fb82d",
+      "labelsSha256": "a64e17f24c1a597468111374b8e4bb78605de746f34f99ae438fa7449776a620",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 50,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 206,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "zwonky-boxes.png",
+      "member": null,
+      "cropXYWH": [
+        16,
+        0,
+        16,
+        16
+      ],
+      "id": "zwonky-crate-0",
+      "family": "zwonky/wood-crate",
+      "annotations": [
+        {
+          "material": "wood",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author named crates; visible plank interior; variants kept same family. Opaque gray atlas background and black/common dark outline omitted.",
+      "backgroundRgb": [
+        "5a5268"
+      ],
+      "excludeRgb": [
+        "000000",
+        "110c07"
+      ],
+      "authorDomain": "zwonky",
+      "split": "train",
+      "sourceMemberSha256": "ee02bbb83b6957b94992ad02e51a43a7745f73b005dcf8539690cea10584dd38",
+      "image": "sample/material-learning-quality-pro/examples/zwonky-crate-0.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/zwonky-crate-0.png",
+      "pngSha256": "d5454b9caaf988286b7712ce68356607bd4fcd3023a59ef8dd3827322f7e27f9",
+      "rgbaSha256": "40969ab08a395a41c00536bab15745d41686dfd3e21983d1b1ca1fa987132d68",
+      "maskSha256": "6b33cc0d2c164705ff3cfad812f47f7c81b95bc4e9ba8a7fa89afca232b6fc9a",
+      "labelsSha256": "025d22b9c5e95147773c499065484beb56135138961bc0c4e71bcd40a92fdd4a",
+      "counts": {
+        "wood": 136,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 120,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "zwonky-boxes.png",
+      "member": null,
+      "cropXYWH": [
+        32,
+        0,
+        16,
+        16
+      ],
+      "id": "zwonky-crate-1",
+      "family": "zwonky/wood-crate",
+      "annotations": [
+        {
+          "material": "wood",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author named crates; visible plank interior; variants kept same family. Opaque gray atlas background and black/common dark outline omitted.",
+      "backgroundRgb": [
+        "5a5268"
+      ],
+      "excludeRgb": [
+        "000000",
+        "110c07"
+      ],
+      "authorDomain": "zwonky",
+      "split": "train",
+      "sourceMemberSha256": "ee02bbb83b6957b94992ad02e51a43a7745f73b005dcf8539690cea10584dd38",
+      "image": "sample/material-learning-quality-pro/examples/zwonky-crate-1.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/zwonky-crate-1.png",
+      "pngSha256": "3e7cd308147564bf641fc3d829550f55afcd690fb3dd96d8087bc92a0abde381",
+      "rgbaSha256": "61dfe9af0e03c63460858de4053ad9edce3ccbc2307fd7fdb878ce813fa41b2c",
+      "maskSha256": "53595a8537f9a1512b1a6a71895b84c7ff0337f7e3b24b1e03273b55997348ce",
+      "labelsSha256": "64d06940dbb4f0a347fb9f305c61774332d5abda9f4085b201f5dbf8540323ac",
+      "counts": {
+        "wood": 41,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 215,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "zwonky-boxes.png",
+      "member": null,
+      "cropXYWH": [
+        48,
+        0,
+        16,
+        16
+      ],
+      "id": "zwonky-crate-2",
+      "family": "zwonky/wood-crate",
+      "annotations": [
+        {
+          "material": "wood",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author named crates; visible plank interior; variants kept same family. Opaque gray atlas background and black/common dark outline omitted.",
+      "backgroundRgb": [
+        "5a5268"
+      ],
+      "excludeRgb": [
+        "000000",
+        "110c07"
+      ],
+      "authorDomain": "zwonky",
+      "split": "train",
+      "sourceMemberSha256": "ee02bbb83b6957b94992ad02e51a43a7745f73b005dcf8539690cea10584dd38",
+      "image": "sample/material-learning-quality-pro/examples/zwonky-crate-2.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/zwonky-crate-2.png",
+      "pngSha256": "caea0c7a49a1f80648a722e79b7b0ea23ddab271f4e95585a658544aeb44b8aa",
+      "rgbaSha256": "acfb2abbfab02c3af5e30071ab4aad51de4b75ee8bc9e0dd4ce42bb33f3bc675",
+      "maskSha256": "bba07175c179247d0ac51a5a96b181533d33f3f0abcaf561dabe0d00ea131776",
+      "labelsSha256": "6ba55873e4760b05d0bca5427c00026c50edae3e387ae04eeff083e790d25379",
+      "counts": {
+        "wood": 138,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 118,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "zwonky-boxes.png",
+      "member": null,
+      "cropXYWH": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "id": "zwonky-barrel",
+      "family": "zwonky/barrel",
+      "annotations": [
+        {
+          "material": "wood",
+          "regions": [
+            [
+              4,
+              3,
+              11,
+              5
+            ],
+            [
+              4,
+              8,
+              11,
+              11
+            ],
+            [
+              5,
+              13,
+              11,
+              15
+            ]
+          ],
+          "method": "reviewed-rectangles",
+          "includeRgb": [
+            "a46422",
+            "493c2b"
+          ]
+        }
+      ],
+      "reviewNote": "Wooden stave regions reviewed in barrel, metal bands and common outline withheld. Opaque gray atlas background and black/common dark outline omitted.",
+      "backgroundRgb": [
+        "5a5268"
+      ],
+      "excludeRgb": [
+        "000000",
+        "110c07"
+      ],
+      "authorDomain": "zwonky",
+      "split": "train",
+      "sourceMemberSha256": "ee02bbb83b6957b94992ad02e51a43a7745f73b005dcf8539690cea10584dd38",
+      "image": "sample/material-learning-quality-pro/examples/zwonky-barrel.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/zwonky-barrel.png",
+      "pngSha256": "34fcb34b6d27d7531391d3f2936cb6016e18fd989210b4c01148ad84c4c20875",
+      "rgbaSha256": "8c89f9c4cf60441a05f7c35729daa2d504ff4ad472717ba7e3392d265d111005",
+      "maskSha256": "018196e6e674eeade4a334245a341a3388705af604ede4b2a76a61753472d647",
+      "labelsSha256": "89d88820e2efa21c8eab7dd0d60ccd546c2c32860b3075d5c35ee1d0de8cff0a",
+      "counts": {
+        "wood": 27,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 229,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        208,
+        0,
+        16,
+        16
+      ],
+      "id": "wareya-bed",
+      "family": "wareya/bed",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": [
+            [
+              0,
+              6,
+              12,
+              11
+            ]
+          ],
+          "method": "reviewed-rectangles"
+        }
+      ],
+      "reviewNote": "Visible textile blanket/pillow region; wooden frame and boundaries left unknown.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-bed.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-bed.png",
+      "pngSha256": "5d16cc800390fb68d04cc332ecd6ad0e4bc93640bf767fafb77f18a23f72d7bf",
+      "rgbaSha256": "65369a29064b5bf18a81fb9eef039f110608f2c2058a8b4e7644f8fac9ad7aad",
+      "maskSha256": "e2090977fd6b2bd430e1049b474cb6a7c6516e247279112bf33770eac8b7733f",
+      "labelsSha256": "09db13ca30b45d8c8a95dd26e41b73f9caffe7dfc94223460c26dd4317209e9c",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 55,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 128,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        32,
+        192,
+        16,
+        16
+      ],
+      "id": "wareya-carpet",
+      "family": "wareya/carpet",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author describes carpets; whole patterned textile interior.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-carpet.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-carpet.png",
+      "pngSha256": "061e808960230c6b09c16ea6cb8afff6b46789f1d5c16fd695800d5e85cbbfb1",
+      "rgbaSha256": "88632a2947ad2e04b85042fa764d53bd5e809f4b7729cbfc7da24a27f6fcc152",
+      "maskSha256": "228ce581122d2baf31f1af87a6f298928b17291a7a529e3f7e4d1754829762d9",
+      "labelsSha256": "a155dbe95c77f75d85491e9c40ec9b6e4e8d022089735c841ef13d53f12a83e5",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 196,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 60,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        160,
+        0,
+        16,
+        16
+      ],
+      "id": "wareya-armor",
+      "family": "wareya/armor",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Visually metallic plate cuirass, limb outlines excluded.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-armor.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-armor.png",
+      "pngSha256": "befdbc78ec933584a64e2e28788621dcc99e901b13c871301e73abe1203cfcfb",
+      "rgbaSha256": "e6385be4964f76a1dc7c7ae9d294c45e90f11b6045e36bd49c2da2b26d73cfd8",
+      "maskSha256": "3a13ea5db96cc849b5096b32956e721e207f84b7b7dfa5cb6cc6bb860fcf7116",
+      "labelsSha256": "5dcb53f3107a6f085a9c75420ced71da7d4388cac0111cb530eecd387b38e963",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 74,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 44,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        224,
+        48,
+        16,
+        16
+      ],
+      "id": "wareya-chest",
+      "family": "wareya/chest",
+      "annotations": [
+        {
+          "material": "wood",
+          "regions": [
+            [
+              3,
+              6,
+              13,
+              10
+            ]
+          ],
+          "method": "reviewed-rectangles"
+        }
+      ],
+      "reviewNote": "Chest plank panels only, clasp and outer edge omitted.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-chest.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-chest.png",
+      "pngSha256": "b977fe759bcf2940722637099fbc9d4d14d7e1c57d978a58aee6e054ba829019",
+      "rgbaSha256": "2af140f45014e8e47a24c89c962fafbdb167d6e7c4711f3aefd8414806da1346",
+      "maskSha256": "cd847ee1d1d6a5287c7d52369afacc1378689624d39e3efa20638481d4685009",
+      "labelsSha256": "cb6931a15dbc80ccca985dc7c2d844b4729107a7b7da7ca5ef48ce46bff1c424",
+      "counts": {
+        "wood": 40,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 114,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        208,
+        32,
+        16,
+        16
+      ],
+      "id": "wareya-door",
+      "family": "wareya/door",
+      "annotations": [
+        {
+          "material": "wood",
+          "regions": [
+            [
+              2,
+              1,
+              11,
+              14
+            ]
+          ],
+          "method": "reviewed-rectangles"
+        }
+      ],
+      "reviewNote": "Wooden paneled door, knob omitted.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-door.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-door.png",
+      "pngSha256": "3f9c6896447d8414e008590fa450c424802ab5c27c2055700321f0de56a0f91f",
+      "rgbaSha256": "8a9025006e12332465382ab1fa8f573c7ed18bd043fc2ccefc244751dd2c93ca",
+      "maskSha256": "b5d692e9d98449f9fc45ef6e83de95772d01becb867bbc9ab4fc21c8e70a15d6",
+      "labelsSha256": "532b429d7d9331cc42487923106457ba18e5ddb876f3fdc034b2692a34a43ed4",
+      "counts": {
+        "wood": 117,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 91,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        96,
+        192,
+        16,
+        16
+      ],
+      "id": "wareya-rock",
+      "family": "wareya/rock",
+      "annotations": [
+        {
+          "material": "stone",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Distinct stone boulder interior.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-rock.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-rock.png",
+      "pngSha256": "c3d253b88c6de2f385dc227a4ad8b21f898f198f7d124a44202a2dacceedf3d8",
+      "rgbaSha256": "9058b7ef5d77fa9ddac32095112ea1f55b7b2936a48593cbc42b25cd0582187b",
+      "maskSha256": "e57e7858101c13322c891ad59c2f714a9b8d5c6e7bce57feafef63af8688720b",
+      "labelsSha256": "25a9dcc000678821ed80eb7353aa43e08e564341c66c62696c0df565e6798f2e",
+      "counts": {
+        "wood": 0,
+        "stone": 59,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 27,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        224,
+        0,
+        16,
+        16
+      ],
+      "id": "wareya-leaves",
+      "family": "wareya/leaf",
+      "annotations": [
+        {
+          "material": "vegetation",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Green leaf clump interior.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-leaves.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-leaves.png",
+      "pngSha256": "b42f8a3c2f2bcc62c503650301de151905d9f2d5acdcc67b46f457542722b54a",
+      "rgbaSha256": "8e455e28e494f29ddffe2368a34cefef5993f7d6239fc98e9bfa92926f0f1fa5",
+      "maskSha256": "1fabd68cd2ce1e23ba5648f7ae2a2cfa9845ed6769c72f6b738531463d7e5ae0",
+      "labelsSha256": "5f5e89b227309dbd8e379c373db09538f0f2a833640bcd0912ec36f780eb7d05",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 16,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 36,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        64,
+        176,
+        16,
+        16
+      ],
+      "id": "wareya-water",
+      "family": "wareya/water",
+      "annotations": [
+        {
+          "material": "out-of-scope",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Blue water surface, outside six materials.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-water.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-water.png",
+      "pngSha256": "d113747611bf9c96effd9a6d49e0f454d9f5fa31613f3d9eb4120fcc3e15ce8a",
+      "rgbaSha256": "cf8b6a29f8133ea242e2472a29f11649eee45b321bf2804c2d3001a728f59317",
+      "maskSha256": "f950b3584757195e0c35e92f221f536b7c375eb860b11ef90a93361aeca41708",
+      "labelsSha256": "97b898f32e35f44eb3eb1b9fc8994f82f65534138f3847722ff4a25543f9baf9",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 117
+      },
+      "unassessedOpaque": 40,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "clodo-brown.png",
+      "member": null,
+      "cropXYWH": [
+        24,
+        26,
+        38,
+        37
+      ],
+      "id": "clodo-rounded-vase",
+      "family": "clodo/rounded-vase",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author explicitly labels ceramic jars; original isolated intact silhouette, no broken/webbed variant, opaque interior only.",
+      "authorDomain": "clodo",
+      "split": "test",
+      "sourceMemberSha256": "81dd4e9e7b6adf2ee8e5fddbadf7c46382bb3d900d6eee96e7c2b45f4a4f2c99",
+      "image": "sample/material-learning-quality-pro/examples/clodo-rounded-vase.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/clodo-rounded-vase.png",
+      "pngSha256": "bed16fb7e8511ad73aa24f7983bbd52650e602a70f74e8a94a8e8fb62554580a",
+      "rgbaSha256": "adff8b41fbd9b1fb5c63c7b6fd261cbcf9bcb5820fea4440f439c37462dcb8b7",
+      "maskSha256": "9a12d20842516b79583fa9b74fb052dd631e88835f94261fa070781326d28068",
+      "labelsSha256": "39b5debed686b1f07b151f19d71a9552216b471ca707084a32ef45c72df1c3cc",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 864,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 120,
+      "width": 38,
+      "height": 37
+    },
+    {
+      "file": "clodo-blue.png",
+      "member": null,
+      "cropXYWH": [
+        150,
+        12,
+        32,
+        51
+      ],
+      "id": "clodo-narrow-neck",
+      "family": "clodo/narrow-neck",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author explicitly labels ceramic jars; original isolated intact silhouette, no broken/webbed variant, opaque interior only.",
+      "authorDomain": "clodo",
+      "split": "test",
+      "sourceMemberSha256": "7151c6aec683d226c287140885e711f636316a318cc15cdc46fd7a8a88d72df1",
+      "image": "sample/material-learning-quality-pro/examples/clodo-narrow-neck.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/clodo-narrow-neck.png",
+      "pngSha256": "ce80230b4d2bd8ec26aa276536530f0af9343ada79e410d53257fc0f405e1d48",
+      "rgbaSha256": "d489e188caf9a375a62de32cf7c316f98e5f3a328df9c3b96caeb0f1b4f9ee53",
+      "maskSha256": "7be83eb8165364faf3051c08b488c2080ffad0a600a88d724630b7c3920496e8",
+      "labelsSha256": "d69d7ac69614dfb50f1aec748a9aa7ad7a014d988f1e8a5836623fd63c0ad2a9",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 956,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 128,
+      "width": 32,
+      "height": 51
+    },
+    {
+      "file": "clodo-brown.png",
+      "member": null,
+      "cropXYWH": [
+        410,
+        12,
+        46,
+        51
+      ],
+      "id": "clodo-flare-foot-vase",
+      "family": "clodo/flare-foot",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author explicitly labels ceramic jars; original isolated intact silhouette, no broken/webbed variant, opaque interior only.",
+      "authorDomain": "clodo",
+      "split": "test",
+      "sourceMemberSha256": "81dd4e9e7b6adf2ee8e5fddbadf7c46382bb3d900d6eee96e7c2b45f4a4f2c99",
+      "image": "sample/material-learning-quality-pro/examples/clodo-flare-foot-vase.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/clodo-flare-foot-vase.png",
+      "pngSha256": "b3f1ea72f56fe3f806acc421cbff54814fd70f3f0554affa16338891772d1637",
+      "rgbaSha256": "677dfeda640c5fe3339ef9ed4654bae92f6a3cc4b62b7849312d45959e9d83dd",
+      "maskSha256": "d5daaee0220102e01fb096873c8e1b229934225712d5b24a8fc103a1751d7443",
+      "labelsSha256": "92d984b69d62bf69220be187bf6a0690ce3069692ccbf9c7956f244a35429e49",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 1049,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 213,
+      "width": 46,
+      "height": 51
+    },
+    {
+      "file": "clodo-blue.png",
+      "member": null,
+      "cropXYWH": [
+        913,
+        209,
+        60,
+        46
+      ],
+      "id": "clodo-double-handle-jar",
+      "family": "clodo/double-handle",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author explicitly labels ceramic jars; original isolated intact silhouette, no broken/webbed variant, opaque interior only.",
+      "authorDomain": "clodo",
+      "split": "test",
+      "sourceMemberSha256": "7151c6aec683d226c287140885e711f636316a318cc15cdc46fd7a8a88d72df1",
+      "image": "sample/material-learning-quality-pro/examples/clodo-double-handle-jar.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/clodo-double-handle-jar.png",
+      "pngSha256": "7c0bfa385362957a99c58288ed1bc10086dd82dc18c62631716ed830353c6f8a",
+      "rgbaSha256": "abd5b156e430ae3385fee4c2a3010a412e247d42d03021dca77c278f9b3aac00",
+      "maskSha256": "cd04bb0a09739b64ab07bcecfca07af09f4a2824ee1a375bedbc3084bc93d692",
+      "labelsSha256": "237b6c753218e22f72a82fc9d235ba135a307bd147b9b366d888875240997169",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 1200,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 204,
+      "width": 60,
+      "height": 46
+    },
+    {
+      "file": "clodo-brown.png",
+      "member": null,
+      "cropXYWH": [
+        272,
+        409,
+        63,
+        38
+      ],
+      "id": "clodo-wide-amphora",
+      "family": "clodo/wide-amphora",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author explicitly labels ceramic jars; original isolated intact silhouette, no broken/webbed variant, opaque interior only.",
+      "authorDomain": "clodo",
+      "split": "test",
+      "sourceMemberSha256": "81dd4e9e7b6adf2ee8e5fddbadf7c46382bb3d900d6eee96e7c2b45f4a4f2c99",
+      "image": "sample/material-learning-quality-pro/examples/clodo-wide-amphora.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/clodo-wide-amphora.png",
+      "pngSha256": "7d84bf89662e0c926e3a44fb4bf6a4f4eab7a22619632b771066cefb98a3e656",
+      "rgbaSha256": "c1b72978e5e4d8a54d14b55e01612bcc0ec298af7c252d3c9f34e771b80a4c24",
+      "maskSha256": "cdea124fde57054a75e021c5b04a5ab614db23b7bd32defac137debacbe48a9d",
+      "labelsSha256": "be6ff6e4752b20d4a2e7d25867f5758b0d1fe1131e29a22856c2d353178e0fb6",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 1526,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 217,
+      "width": 63,
+      "height": 38
+    },
+    {
+      "file": "clodo-blue.png",
+      "member": null,
+      "cropXYWH": [
+        661,
+        438,
+        52,
+        9
+      ],
+      "id": "clodo-plate",
+      "family": "clodo/plate",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author explicitly labels ceramic jars; original isolated intact silhouette, no broken/webbed variant, opaque interior only.",
+      "authorDomain": "clodo",
+      "split": "test",
+      "sourceMemberSha256": "7151c6aec683d226c287140885e711f636316a318cc15cdc46fd7a8a88d72df1",
+      "image": "sample/material-learning-quality-pro/examples/clodo-plate.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/clodo-plate.png",
+      "pngSha256": "7c7ed4753774c8f7c043b26739b663fca65b4640894c3ec4f090220579084f05",
+      "rgbaSha256": "6a29757c7255772872b985ff96c935c726daf305316cad241690f8ef75d4ecf9",
+      "maskSha256": "e9cf86f45424b0a89b8ab509da16fd28521bfbe82d1999d358fcb35c577e57bc",
+      "labelsSha256": "5022d215848a3fbcb778448a48d61a14f3009c9e7b30290d062ce349368acc58",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 250,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 102,
+      "width": 52,
+      "height": 9
+    },
+    {
+      "file": "clodo-brown.png",
+      "member": null,
+      "cropXYWH": [
+        399,
+        593,
+        64,
+        46
+      ],
+      "id": "clodo-squat-pot",
+      "family": "clodo/squat-pot",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author explicitly labels ceramic jars; original isolated intact silhouette, no broken/webbed variant, opaque interior only.",
+      "authorDomain": "clodo",
+      "split": "test",
+      "sourceMemberSha256": "81dd4e9e7b6adf2ee8e5fddbadf7c46382bb3d900d6eee96e7c2b45f4a4f2c99",
+      "image": "sample/material-learning-quality-pro/examples/clodo-squat-pot.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/clodo-squat-pot.png",
+      "pngSha256": "e13ecefbe73d70ea06686e3927e2834226e119d61f852e657bcdceb301aebc62",
+      "rgbaSha256": "f217a2ff572c64131a7555f0eb80451f66240487a40a31060702449847dc7e61",
+      "maskSha256": "e79ca8a8d9673252a505d3d4505254ef8d7b48f3deb965281d79f94f2ca5893e",
+      "labelsSha256": "7d4e2ab63352684c98177a6a3bf203193d4658aef204f00980b50f8f51d2d80a",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 2080,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 172,
+      "width": 64,
+      "height": 46
+    },
+    {
+      "file": "netty-mushroomvillage.png",
+      "member": null,
+      "cropXYWH": [
+        128,
+        128,
+        16,
+        32
+      ],
+      "id": "netty-tree-small",
+      "family": "netty/tree",
+      "annotations": [
+        {
+          "material": "vegetation",
+          "regions": [
+            [
+              1,
+              1,
+              15,
+              24
+            ]
+          ],
+          "method": "reviewed-rectangles"
+        },
+        {
+          "material": "wood",
+          "regions": [
+            [
+              5,
+              27,
+              11,
+              31
+            ]
+          ],
+          "method": "reviewed-rectangles"
+        }
+      ],
+      "reviewNote": "Small tree crown and visible trunk surface only; fringe and shadow uncertain.",
+      "authorDomain": "netty",
+      "split": "test",
+      "sourceMemberSha256": "d61182a6d60e4a88ee205c56e3de66d1b40258666213cb0182204b5cb89ca3b7",
+      "image": "sample/material-learning-quality-pro/examples/netty-tree-small.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/netty-tree-small.png",
+      "pngSha256": "bcb4ad3756ad1cf1dd4177a3d59f4a64944c1c19d2227713fc1d5768967f3af4",
+      "rgbaSha256": "4366734bb8da4c00d1e652a57f91779d3e975824a3e3862a66eff65f6dd3aedd",
+      "maskSha256": "e6839a123f25060846bdf45e3c3eb406cc6438ce349af85e862b8db1d125a01c",
+      "labelsSha256": "0da6bbc9e950adfb348d5236dd696952aa3f41007cc726713fb12a4ae8d58366",
+      "counts": {
+        "wood": 12,
+        "stone": 0,
+        "vegetation": 278,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 88,
+      "width": 16,
+      "height": 32
+    },
+    {
+      "file": "netty-mushroomvillage.png",
+      "member": null,
+      "cropXYWH": [
+        16,
+        160,
+        16,
+        16
+      ],
+      "id": "netty-stone-path",
+      "family": "netty/stone-path",
+      "annotations": [
+        {
+          "material": "stone",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Visually stone paving tile interior.",
+      "authorDomain": "netty",
+      "split": "test",
+      "sourceMemberSha256": "d61182a6d60e4a88ee205c56e3de66d1b40258666213cb0182204b5cb89ca3b7",
+      "image": "sample/material-learning-quality-pro/examples/netty-stone-path.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/netty-stone-path.png",
+      "pngSha256": "16a012227e7a7b81ef6ab0d5dcd6f44cd135ae35e16edf69e270e0e6058ba7d0",
+      "rgbaSha256": "4bd3bf2f66c3bbc82b25dc9ced2e97a44bc07254bd20ed0b322263c8f84742b6",
+      "maskSha256": "718f208f57ea1d4b5140014e2333ec0714b2d5fe5dba990fb3772b6badcbe10c",
+      "labelsSha256": "7228434d280ca90f86b388fdaf55feb8ce32a51084eb5a9f128225964267c20e",
+      "counts": {
+        "wood": 0,
+        "stone": 196,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 60,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "netty-mushroomvillage.png",
+      "member": null,
+      "cropXYWH": [
+        160,
+        64,
+        16,
+        16
+      ],
+      "id": "netty-rock-wall",
+      "family": "netty/rock-wall",
+      "annotations": [
+        {
+          "material": "stone",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Visually separate rock wall tile interior.",
+      "authorDomain": "netty",
+      "split": "test",
+      "sourceMemberSha256": "d61182a6d60e4a88ee205c56e3de66d1b40258666213cb0182204b5cb89ca3b7",
+      "image": "sample/material-learning-quality-pro/examples/netty-rock-wall.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/netty-rock-wall.png",
+      "pngSha256": "2fd5bc5a2f2b50e5871d1164d28ec8c207ab1a92c9bafef45124196133cc7c02",
+      "rgbaSha256": "35a37946fc40d4fb2ad6ee06f6c1f4ec50f552a6e959a63255e60c6ff1f48bca",
+      "maskSha256": "718f208f57ea1d4b5140014e2333ec0714b2d5fe5dba990fb3772b6badcbe10c",
+      "labelsSha256": "7228434d280ca90f86b388fdaf55feb8ce32a51084eb5a9f128225964267c20e",
+      "counts": {
+        "wood": 0,
+        "stone": 196,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 60,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "netty-mushroomvillage.png",
+      "member": null,
+      "cropXYWH": [
+        160,
+        224,
+        16,
+        16
+      ],
+      "id": "netty-barrel",
+      "family": "netty/barrel",
+      "annotations": [
+        {
+          "material": "wood",
+          "regions": [
+            [
+              4,
+              2,
+              12,
+              5
+            ],
+            [
+              4,
+              8,
+              12,
+              11
+            ],
+            [
+              4,
+              12,
+              12,
+              14
+            ]
+          ],
+          "method": "reviewed-rectangles",
+          "includeRgb": [
+            "5e3a4c",
+            "48364d",
+            "685762",
+            "c69090"
+          ]
+        }
+      ],
+      "reviewNote": "Barrel wooden top and stave body, pale bands excluded where possible; ambiguous border not labeled. Pale bands/hardware and common outline excluded by visually checked swatches.",
+      "authorDomain": "netty",
+      "split": "test",
+      "sourceMemberSha256": "d61182a6d60e4a88ee205c56e3de66d1b40258666213cb0182204b5cb89ca3b7",
+      "image": "sample/material-learning-quality-pro/examples/netty-barrel.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/netty-barrel.png",
+      "pngSha256": "92098b2519b17501766c24666fa09e2a6b84369727b5d4c9fcfd2f70b1489fce",
+      "rgbaSha256": "95874dcee280f4c0041314102ec030640a3074878c67970b1bcfa0119db766d3",
+      "maskSha256": "db48eb8fee94410a43711133cfc44795448df4eb1f81fb5b1dabc55147ded891",
+      "labelsSha256": "79f7c2109639ed2b3027a0017a493cddadc98f8eadc38f895661ec9c431e7240",
+      "counts": {
+        "wood": 40,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 152,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "stealthix-icons.png",
+      "member": null,
+      "cropXYWH": [
+        32,
+        16,
+        16,
+        16
+      ],
+      "id": "stealthix-key",
+      "family": "stealthix/key",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "opaque-confirmed-thin-material"
+        }
+      ],
+      "reviewNote": "Visually silver key interior. The whole visibly silver, very thin key is labeled; transparent background stays unknown.",
+      "authorDomain": "stealthix",
+      "split": "test",
+      "sourceMemberSha256": "86001cffdfc1ab2e4f9f83e08a15fc85829fbe51ae2a9c8c8c802b3f37d97342",
+      "image": "sample/material-learning-quality-pro/examples/stealthix-key.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/stealthix-key.png",
+      "pngSha256": "0fc191b70b101c3a3c8368e8a43a226fb516b59d27bb115c3c3398a669e3eac1",
+      "rgbaSha256": "7474a3b639c009e20290a44589739de292f7c447998b2a09c23258e4679f0ffe",
+      "maskSha256": "0e2b72d10ba874f804ebf22f691e3e5c4c871ec401c76273ec35b14c22bb380d",
+      "labelsSha256": "ee196fb18b23b2796214ebe334e06bdcb971950b2aa1dff06477cd7ece8ba5cb",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 55,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 0,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "stealthix-icons.png",
+      "member": null,
+      "cropXYWH": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "id": "stealthix-ingot",
+      "family": "stealthix/ingot",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Visually metal ingot broad interior.",
+      "authorDomain": "stealthix",
+      "split": "test",
+      "sourceMemberSha256": "86001cffdfc1ab2e4f9f83e08a15fc85829fbe51ae2a9c8c8c802b3f37d97342",
+      "image": "sample/material-learning-quality-pro/examples/stealthix-ingot.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/stealthix-ingot.png",
+      "pngSha256": "c6fe82988e6f07ffa9ed2fdbc42e3b924db5a334f4d07cd978bfa0c6f44e766d",
+      "rgbaSha256": "93bffa85dc0bda221cfe9f86f0948f9a450d70037599d0dcc34f21514cf143ee",
+      "maskSha256": "7d3331db7cbe427ea0d5cd9cf5eef09c2abe77aa13636d2b1ae255668800404f",
+      "labelsSha256": "345e895e8f687523a57001cec7bce0cc7bc309c0fa2cfdc554c899bfa14fe70a",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 71,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 32,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "stealthix-icons.png",
+      "member": null,
+      "cropXYWH": [
+        16,
+        48,
+        16,
+        16
+      ],
+      "id": "stealthix-blade",
+      "family": "stealthix/blade",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": [
+            [
+              5,
+              1,
+              15,
+              10
+            ]
+          ],
+          "method": "reviewed-rectangles"
+        }
+      ],
+      "reviewNote": "Metal blade only; ambiguous grip omitted.",
+      "authorDomain": "stealthix",
+      "split": "test",
+      "sourceMemberSha256": "86001cffdfc1ab2e4f9f83e08a15fc85829fbe51ae2a9c8c8c802b3f37d97342",
+      "image": "sample/material-learning-quality-pro/examples/stealthix-blade.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/stealthix-blade.png",
+      "pngSha256": "e59fab1378a22c85c3db3e060b3388a18ca9d910cff3ed14c74dfdd3dbdd51f4",
+      "rgbaSha256": "9dd4373d4ba8bd3cc4bed5cbda44a5ba31afcced7e27d5d3d09271e41e6df4c0",
+      "maskSha256": "78d196e8f163ca620bf26c1c839ca41015b9f4615d07740b8e17c51a4108ca49",
+      "labelsSha256": "114a392778427b435fa2915e53f3c2af72e4d93dda4d5175b21351511c529f53",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 7,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 28,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "stealthix-icons.png",
+      "member": null,
+      "cropXYWH": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "id": "stealthix-potion",
+      "family": "stealthix/potion",
+      "annotations": [
+        {
+          "material": "out-of-scope",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Glass-like potion bottle outside material taxonomy, opaque interior only.",
+      "authorDomain": "stealthix",
+      "split": "test",
+      "sourceMemberSha256": "86001cffdfc1ab2e4f9f83e08a15fc85829fbe51ae2a9c8c8c802b3f37d97342",
+      "image": "sample/material-learning-quality-pro/examples/stealthix-potion.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/stealthix-potion.png",
+      "pngSha256": "b6670a562d0de319d72d297d5a5007268b8c219cede6a997fbb05c51681fddfe",
+      "rgbaSha256": "b1fbfc0d660ad2667d74d1df6f53089fc3694d84b5911412e8e74d896aa20c41",
+      "maskSha256": "78683e6fbdc78af506dcec9e67aea8e6f7302e446e2fdfae2dfbb34089ab23e2",
+      "labelsSha256": "13096811dd413a677cffd41973c3c7c5c6f0aeb4a88a953d3f233f98bf545ab6",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 89
+      },
+      "unassessedOpaque": 32,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "stealthix-icons.png",
+      "member": null,
+      "cropXYWH": [
+        16,
+        0,
+        16,
+        16
+      ],
+      "id": "stealthix-heart",
+      "family": "stealthix/symbol",
+      "annotations": [
+        {
+          "material": "out-of-scope",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Game UI heart symbol is out-of-scope.",
+      "authorDomain": "stealthix",
+      "split": "test",
+      "sourceMemberSha256": "86001cffdfc1ab2e4f9f83e08a15fc85829fbe51ae2a9c8c8c802b3f37d97342",
+      "image": "sample/material-learning-quality-pro/examples/stealthix-heart.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/stealthix-heart.png",
+      "pngSha256": "c353b5ebef9b77cb68008e817773f3c8ef28b6881b1df14e7c58a0a9adb493ab",
+      "rgbaSha256": "0e27ea9545a605cf9a8cd62293c48f2e36a385db49a1e2d8fcdf65bd928a59d1",
+      "maskSha256": "d04544150a8a89be5d5b302aa47e0c780bb9b11189131104f4b85ffbe993da27",
+      "labelsSha256": "50cc2440872f6fa415e2f1c2503735c050b603019d17292300f21b0eaea8316d",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 142
+      },
+      "unassessedOpaque": 42,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "pixelandbeans-cottage.png",
+      "member": null,
+      "cropXYWH": [
+        241,
+        4,
+        74,
+        59
+      ],
+      "id": "pixelandbeans-rug",
+      "family": "pixelandbeans/rug",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author names soft fabric rug; patterned textile interior only.",
+      "authorDomain": "pixelandbeans",
+      "split": "test",
+      "sourceMemberSha256": "32aa48e7d7b8e74093a9b5876c08de05413c4c081c81dfe599089d6322726107",
+      "image": "sample/material-learning-quality-pro/examples/pixelandbeans-rug.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/pixelandbeans-rug.png",
+      "pngSha256": "88e6eb48ae9c486776dbc478877482714adb0f9dbc4ea24f96093ef816995e17",
+      "rgbaSha256": "563e952eabba5a3da31f982427d649b3e0278c2a3f5b3ef1ec310c7e9834ba2c",
+      "maskSha256": "a0d0abf5bad47ddfb901c17f66618f5ebc9b98c7cb76a4cc201582a41983db7c",
+      "labelsSha256": "45eeffb57ea15fd304d2e397596a156bc1ca856117f5ed5be6688fc05ec2c7dc",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 3452,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 344,
+      "width": 74,
+      "height": 59
+    },
+    {
+      "file": "pixelandbeans-cottage.png",
+      "member": null,
+      "cropXYWH": [
+        158,
+        35,
+        19,
+        23
+      ],
+      "id": "pixelandbeans-stool",
+      "family": "pixelandbeans/stool",
+      "annotations": [
+        {
+          "material": "wood",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author explicitly names wooden stool, interior only.",
+      "authorDomain": "pixelandbeans",
+      "split": "test",
+      "sourceMemberSha256": "32aa48e7d7b8e74093a9b5876c08de05413c4c081c81dfe599089d6322726107",
+      "image": "sample/material-learning-quality-pro/examples/pixelandbeans-stool.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/pixelandbeans-stool.png",
+      "pngSha256": "c506752daa822a0ef9fcc5e6882b864fe02eb68c5a0a8be1a906f8bea1458eed",
+      "rgbaSha256": "23d7ba02ba3d818501c49b320b8ce19cea3693aa084ca52f68377481df5a8b84",
+      "maskSha256": "2dccfee939aa7dd5682b3198a69c922b1cc625bb9cc3a8d7a76a0fff79fd744c",
+      "labelsSha256": "4e29e662d494442c0ff8ea204e8dd4aaa104d53213d147d589cc182adaa21b98",
+      "counts": {
+        "wood": 156,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 110,
+      "width": 19,
+      "height": 23
+    },
+    {
+      "file": "pixelandbeans-cottage.png",
+      "member": null,
+      "cropXYWH": [
+        207,
+        18,
+        18,
+        12
+      ],
+      "id": "pixelandbeans-duck",
+      "family": "pixelandbeans/brass-duck",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author explicitly names brass duck, visible metal interior.",
+      "authorDomain": "pixelandbeans",
+      "split": "test",
+      "sourceMemberSha256": "32aa48e7d7b8e74093a9b5876c08de05413c4c081c81dfe599089d6322726107",
+      "image": "sample/material-learning-quality-pro/examples/pixelandbeans-duck.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/pixelandbeans-duck.png",
+      "pngSha256": "23f4a7c11fd333e35cf0fa917020b0e5dffe2ca852df7bf18ef26e35f785025e",
+      "rgbaSha256": "7bd5716f0c9bf1586265b9e0068e06de65cffbbe670851938b77ba6025d3876b",
+      "maskSha256": "f187c3dd6cde9897f3b74c2b5fb934208df010df01914ac39d77787fce89fa44",
+      "labelsSha256": "2d82266c83a6104ff84320653ee11e61b03fe79c535d0a5bdd9b5f56629bbcd6",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 59,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 37,
+      "width": 18,
+      "height": 12
+    },
+    {
+      "file": "pixelandbeans-cottage.png",
+      "member": null,
+      "cropXYWH": [
+        0,
+        5,
+        53,
+        58
+      ],
+      "id": "pixelandbeans-bed",
+      "family": "pixelandbeans/bed",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": [
+            [
+              8,
+              14,
+              46,
+              33
+            ]
+          ],
+          "method": "reviewed-rectangles"
+        }
+      ],
+      "reviewNote": "Pillows/blanket in visually reviewed center rectangle. Frame material uncertain, intentionally unlabelled.",
+      "authorDomain": "pixelandbeans",
+      "split": "test",
+      "sourceMemberSha256": "32aa48e7d7b8e74093a9b5876c08de05413c4c081c81dfe599089d6322726107",
+      "image": "sample/material-learning-quality-pro/examples/pixelandbeans-bed.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/pixelandbeans-bed.png",
+      "pngSha256": "94252fa5f04f4380f429adb99b14ef4dc84ea5a41422a4571bd1d40c92cbb05f",
+      "rgbaSha256": "395d2faf1d88fc084a864fd5fb7f85c464902b733d9870e181d6eb1967b04499",
+      "maskSha256": "8bc60f0caef5fec441f9d5a86b15a3d2193a2764f69dabbda2eaffef80364730",
+      "labelsSha256": "0ab788542874835ccfc726c18492587beb68c7f379f496f9a0170c13c3479e82",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 722,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 1530,
+      "width": 53,
+      "height": 58
+    },
+    {
+      "file": "pixelandbeans-cottage.png",
+      "member": null,
+      "cropXYWH": [
+        190,
+        31,
+        36,
+        30
+      ],
+      "id": "pixelandbeans-dresser",
+      "family": "pixelandbeans/dresser",
+      "annotations": [
+        {
+          "material": "wood",
+          "regions": [
+            [
+              4,
+              3,
+              32,
+              9
+            ],
+            [
+              4,
+              13,
+              15,
+              17
+            ],
+            [
+              20,
+              13,
+              32,
+              17
+            ]
+          ],
+          "method": "reviewed-rectangles"
+        }
+      ],
+      "reviewNote": "Painted drawer wood panels, handle hardware and surrounding shade withheld.",
+      "authorDomain": "pixelandbeans",
+      "split": "test",
+      "sourceMemberSha256": "32aa48e7d7b8e74093a9b5876c08de05413c4c081c81dfe599089d6322726107",
+      "image": "sample/material-learning-quality-pro/examples/pixelandbeans-dresser.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/pixelandbeans-dresser.png",
+      "pngSha256": "abdcf36d796c1b15e748c8017a1c43c298e4ca7b27c3f4d9ee999a2e4dff301f",
+      "rgbaSha256": "62cbbec9e38b4ca6d473d60033f598ac11fe5fbec6b5fe04c7ebf1c26c6c2c0e",
+      "maskSha256": "50c56e1c1e6af5c7dbe2fab7c1bcb8998e202aa5432c750d85deb4e604af77ce",
+      "labelsSha256": "a2acf6ac5cc1cecae4b6bff457dc059c27cc1e195d4cdbdd9a0ae8d3b8d3b334",
+      "counts": {
+        "wood": 260,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 496,
+      "width": 36,
+      "height": 30
+    },
+    {
+      "file": "crumpaloo-RPG-V1.0.png",
+      "member": null,
+      "cropXYWH": [
+        226,
+        51,
+        17,
+        17
+      ],
+      "id": "crumpaloo-wizard-hat",
+      "family": "crumpaloo/wizard-hat",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": null,
+          "method": "manual-polygon-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Purple pointed wizard hat cloth body; white trim and black outline remain unknown.",
+      "excludeRgb": [],
+      "authorDomain": "crumpaloo",
+      "split": "train",
+      "sourceMemberSha256": "ef4f65f3971fa32dcb0c77ce53917e5da986e998ec8474f33b2dbbbf0eff6a51",
+      "image": "sample/material-candidate-intake-dec25/examples/crumpaloo-wizard-hat.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/crumpaloo-wizard-hat-native-labels.png",
+      "pngSha256": "784430d780be5f4134dc76052875c5934c1d105c8f974adb7b82385c95d4bb80",
+      "rgbaSha256": "2c1cb38a08b92801664467ad1d4742e1af3a698ea56778b525f4cb9340d6128b",
+      "maskSha256": "20606bdc11ea9b11b2c468a05b888c22ed3d273517e576b885728d09c05f86ad",
+      "labelsSha256": "237117a4ae69087f16c5a2526f63e37dd93d82f50251eb0d3344e1d76a88bc30",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 92,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 59,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "file": "crumpaloo-RPG-V1.0.png",
+      "member": null,
+      "cropXYWH": [
+        105,
+        103,
+        17,
+        17
+      ],
+      "id": "crumpaloo-metal-ingot",
+      "family": "crumpaloo/metal-ingot",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "manual-polygon-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Rectangular metal inventory bar, opaque central faces only.",
+      "excludeRgb": [],
+      "authorDomain": "crumpaloo",
+      "split": "train",
+      "sourceMemberSha256": "ef4f65f3971fa32dcb0c77ce53917e5da986e998ec8474f33b2dbbbf0eff6a51",
+      "image": "sample/material-candidate-intake-dec25/examples/crumpaloo-metal-ingot.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/crumpaloo-metal-ingot-native-labels.png",
+      "pngSha256": "f228dba966a6d250167eafab565dfcb3ff9bf3be5f4d7a4edec83f193858853d",
+      "rgbaSha256": "b95cce0c3166b5adcf91ce16342672a7edbbc8fe46166552afd487ea2e29d594",
+      "maskSha256": "53386580efe18a0611829b1477a17f40d7e260136f546f5e16bdf09d6ed108ef",
+      "labelsSha256": "31dc666ba831dba12da90c93ca7a9f2d54289e0e7ef46014dffe8b1c5c02892c",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 72,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 38,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "file": "crumpaloo-RPG-V1.0.png",
+      "member": null,
+      "cropXYWH": [
+        192,
+        0,
+        17,
+        17
+      ],
+      "id": "crumpaloo-helmet-shell",
+      "family": "crumpaloo/helmet-shell",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "manual-polygon-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Hard knight helmet shell; black outline and dark face aperture unknown.",
+      "excludeRgb": [],
+      "authorDomain": "crumpaloo",
+      "split": "train",
+      "sourceMemberSha256": "ef4f65f3971fa32dcb0c77ce53917e5da986e998ec8474f33b2dbbbf0eff6a51",
+      "image": "sample/material-candidate-intake-dec25/examples/crumpaloo-helmet-shell.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/crumpaloo-helmet-shell-native-labels.png",
+      "pngSha256": "0c9010a0a9243f48a45a5cfd28ff11f069bb5093b1bdce0556ebab679818eaab",
+      "rgbaSha256": "1a570d7f5d1a33ae5c426ba5a63968b0f7e6b7bccff679ee07d32ecab00e1d18",
+      "maskSha256": "e3f2f8f938b2b53ab0ffb2f001c5e0e7f9895dc561dfd4131f5fcebcd6489fc1",
+      "labelsSha256": "43b319caeb5bb501edefd2a5d035b1d38f5bb9b4d077dcf593bf3d1b056cb122",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 78,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 54,
+      "width": 17,
+      "height": 17
+    },
+    {
+      "file": "newc42-items.png",
+      "member": null,
+      "cropXYWH": [
+        16,
+        0,
+        16,
+        16
+      ],
+      "id": "newc42-short-sword-blade",
+      "family": "newc42/short-sword-blade",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "manual-polygon-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Only visible blade, not guard or grip/hilt.",
+      "excludeRgb": [],
+      "authorDomain": "newc42",
+      "split": "train",
+      "sourceMemberSha256": "269011c5cb34402db964c1e58ea3088e15cac9520b9973a9ee26762ce424c509",
+      "image": "sample/material-candidate-intake-dec25/examples/newc42-short-sword-blade.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/newc42-short-sword-blade-native-labels.png",
+      "pngSha256": "c661f326ff9b9a20651a41a5f4d1c7750141e34ee9f05e191de65f02865a9f15",
+      "rgbaSha256": "6659a8ecdcfbffae18026d7fc71a55476757793c9b367a7aec035a68a5d9582c",
+      "maskSha256": "4935813e4c4f66fbde442e89ebeb35faef80b2fea352179a156695fe673e89e5",
+      "labelsSha256": "eb36c515f8eae7ab560d627ba4b58cb16c5c923326ec6fead2028f1f5577cff6",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 11,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 42,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "newc42-items.png",
+      "member": null,
+      "cropXYWH": [
+        128,
+        0,
+        16,
+        16
+      ],
+      "id": "newc42-axe-blade",
+      "family": "newc42/axe-blade",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "manual-polygon-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Left cutting head only; handle and other overlapping shape unknown.",
+      "excludeRgb": [],
+      "authorDomain": "newc42",
+      "split": "train",
+      "sourceMemberSha256": "269011c5cb34402db964c1e58ea3088e15cac9520b9973a9ee26762ce424c509",
+      "image": "sample/material-candidate-intake-dec25/examples/newc42-axe-blade.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/newc42-axe-blade-native-labels.png",
+      "pngSha256": "17601a35bafb547c7c119398a785fff585284ffad640efd59c0f497abcaf47cd",
+      "rgbaSha256": "d7a59273dd989fe013efe5aba2c7507353cc90784f3b5068b200351c7596e111",
+      "maskSha256": "2eb4db15e1f5e1602f05e9208a35aa3c612ffd496e09421a8ba6a577c9b64010",
+      "labelsSha256": "2f2614fc7621d4ed59919b122ee42b6b0df9c68cd24e477537445a73843fc956",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 23,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 73,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "0x72_16x16DungeonTileset.v5.zip",
+      "member": "0x72_16x16DungeonTileset.v5/items/column_wall.png",
+      "cropXYWH": null,
+      "id": "0x72-column-wall",
+      "family": "0x72/column-wall",
+      "annotations": [
+        {
+          "material": "stone",
+          "regions": null,
+          "method": "manual-rectangle-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Carved column face only, not background/outline or shaft base.",
+      "excludeRgb": [],
+      "authorDomain": "0x72",
+      "split": "train",
+      "sourceMemberSha256": "578dcae520605e718ba7e5add9035bc4ac6e89a9b8e54f56c6a59b48eef9ce71",
+      "image": "sample/material-candidate-intake-dec25/examples/0x72-column-wall.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/0x72-column-wall-native-labels.png",
+      "pngSha256": "37f73c62fca8b3f74201d261bee94fe2cd5e8f50c1a1ddb627c2143b401fb5f9",
+      "rgbaSha256": "245a0f235bcf087eb5c641e5f6e49a0dbdd6bfa871093269a42fb2e49ce9ae7a",
+      "maskSha256": "48656f38a02fb7500f49d1349d7cebb0e0650d7e17cf3a107ff2845d7c765ae6",
+      "labelsSha256": "2e6e4438092491997f77896e2f359b645af221c081e3f474e8b9116c58277679",
+      "counts": {
+        "wood": 0,
+        "stone": 162,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 508,
+      "width": 16,
+      "height": 48
+    },
+    {
+      "file": "0x72_16x16DungeonTileset.v5.zip",
+      "member": "0x72_16x16DungeonTileset.v5/items/wall_gargoyle_blue_1.png",
+      "cropXYWH": null,
+      "id": "0x72-gargoyle-carving",
+      "family": "0x72/gargoyle-carving",
+      "annotations": [
+        {
+          "material": "stone",
+          "regions": null,
+          "method": "manual-rectangle-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Central carved architectural gargoyle stone body; water and dark holes excluded.",
+      "excludeRgb": [],
+      "authorDomain": "0x72",
+      "split": "train",
+      "sourceMemberSha256": "b623dd2bbb4a0694dabd533455e7b13f5e1bc62891b44b204153eaa0b54da51b",
+      "image": "sample/material-candidate-intake-dec25/examples/0x72-gargoyle-carving.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/0x72-gargoyle-carving-native-labels.png",
+      "pngSha256": "4282934ed83e0ff6f80ccc4a3b874ad305b907d1bd8d5423cf9e1255f26741af",
+      "rgbaSha256": "e6625095d57f1ba81601446ff6ce179b0ae0662bf0268fdd03fe8811548ed43c",
+      "maskSha256": "b5ccd1f503e3cb01d11aa1a28e64e951478711b40b9adfdac6ac3f5d2ad40aea",
+      "labelsSha256": "e6b8a141da3a252b7868af6a515d7f916c0baf4424bbc319ecb1eaa9871929dd",
+      "counts": {
+        "wood": 0,
+        "stone": 80,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 176,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "0x72_16x16DungeonTileset.v5.zip",
+      "member": "0x72_16x16DungeonTileset.v5/items/wall_flag_red.png",
+      "cropXYWH": null,
+      "id": "0x72-flag-red",
+      "family": "0x72/flag-red",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": null,
+          "method": "manual-rectangle-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Hanging red flag cloth only; rod and masonry not labeled.",
+      "excludeRgb": [],
+      "authorDomain": "0x72",
+      "split": "train",
+      "sourceMemberSha256": "4b7e7d0c83b995fe6182ef79bb37506c8c3db3338e0af503a3d24f55ddad8393",
+      "image": "sample/material-candidate-intake-dec25/examples/0x72-flag-red.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/0x72-flag-red-native-labels.png",
+      "pngSha256": "e0241bebfffc26f17658044d8ddde997dcab43c6b313e6554e2215c217c8c708",
+      "rgbaSha256": "cf6484ce9274480f8bc5a05a11d759306b7cdf3a4bccd06060d78dea0e1ede8e",
+      "maskSha256": "723ec4cbafaafa93bed8ed20cd3d2e46e826e77349cd3f35818122ed66b2a99b",
+      "labelsSha256": "531de0f47a6286cbc0550b044610b90c102404ed92a82c7a49731180d890087f",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 63,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 193,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "0x72_16x16DungeonTileset.v5.zip",
+      "member": "0x72_16x16DungeonTileset.v5/items/wall_gratings.png",
+      "cropXYWH": null,
+      "id": "0x72-wall-gratings",
+      "family": "0x72/wall-gratings",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "manual-rectangle-plus-local-reviewed-colors"
+        }
+      ],
+      "reviewNote": "Metal grating bars and frame, not surrounding masonry or dark gaps.",
+      "excludeRgb": [],
+      "authorDomain": "0x72",
+      "split": "train",
+      "sourceMemberSha256": "34d71e25f4a34c0e9a16e5080dc99a439fdbb2fc9ca87b362d50706c15831e52",
+      "image": "sample/material-candidate-intake-dec25/examples/0x72-wall-gratings.png",
+      "reviewMask": "sample/material-candidate-intake-dec25/masks/0x72-wall-gratings-native-labels.png",
+      "pngSha256": "dc79b30294ae7437fa95a50f01ee3e08c1a57abdb7276c7452babc8598625659",
+      "rgbaSha256": "195810705885edd28878e35ebbc7d1be1d8531dd0bc21dfc12c4a15c4d159f15",
+      "maskSha256": "806501fcc36b113f782f177579a9152dd54863abf4487dbb2122dc3fa870a532",
+      "labelsSha256": "eb1469c4acf67b59d62d2dee45e2159c0140d71ad5319e9d55bd579c2c54c8cd",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 47,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 209,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "pixel-boy-rock-stack",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        193,
+        163,
+        31,
+        29
+      ],
+      "family": "pixel-boy-sparklin/rock-stack",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-rock-stack.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-rock-stack.png",
+      "pngSha256": "62d0dfde0c95334e5a9236d2365a94bbcaf0c840f8898051571fa47acdbcbe26",
+      "rgbaSha256": "ad3b204621800f1f7c9f64f71a371dce9e19cd1dd46cf7a0ff431e97e0de47ba",
+      "maskSha256": "2aa51206d09bca6f2021a6779da784c87d037fc0f44b005eea06f2eeaf787fff",
+      "labelsSha256": "4bf86acb5af87c584b0e46eb06623d4ac4710018b54d8da70c34f38772036b05",
+      "counts": {
+        "wood": 0,
+        "stone": 617,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 68,
+      "width": 31,
+      "height": 29,
+      "reviewNote": "Rock visible top and uneven vertical faces; outline unknown.",
+      "annotations": [
+        {
+          "material": "stone",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              189,
+              121,
+              89
+            ],
+            [
+              125,
+              62,
+              36
+            ],
+            [
+              210,
+              179,
+              125
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-masonry-wall",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        306,
+        63,
+        44,
+        30
+      ],
+      "family": "pixel-boy-sparklin/masonry-wall",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-masonry-wall.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-masonry-wall.png",
+      "pngSha256": "db560b2c88664693a4273d2cfbabd6d57eb4ea25e8bfd71728a14c16a634001d",
+      "rgbaSha256": "f353af9d90baf0766c71e2adb0351869b5b2b77457ecf53fee42655bbec86431",
+      "maskSha256": "3f09fc4d17d69b29b289a6ea0ed0a0995cf0e99a7e88fe6be01af1cfa89f24e4",
+      "labelsSha256": "4f33d4ec2fec9e7c94caddf4d974aec34fff975fd502cdd8ba7f590de030a992",
+      "counts": {
+        "wood": 0,
+        "stone": 745,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 198,
+      "width": 44,
+      "height": 30,
+      "reviewNote": "Masonry face and capped blocks; outline/red edge unknown; adjacent individual wall variants grouped.",
+      "annotations": [
+        {
+          "material": "stone",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              189,
+              121,
+              89
+            ],
+            [
+              255,
+              216,
+              150
+            ],
+            [
+              210,
+              179,
+              125
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-blue-shirt",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        127,
+        70,
+        14,
+        18
+      ],
+      "family": "pixel-boy-sparklin/hanging-shirt",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-blue-shirt.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-blue-shirt.png",
+      "pngSha256": "913f0c3bf115f2bcf1bdfe5f189a36e63397127345f7d0139b4e0901d92b911a",
+      "rgbaSha256": "04e4d8bcac8ea22e223f40c06907cdb79d6aa1d271214b97279f88b9a92d9fef",
+      "maskSha256": "a114e4b342a846aa7018f899f073fe6cb12bc7d01f554f4d50aefbfcad61fb33",
+      "labelsSha256": "40c1db4c183ec372ad8c3eac6afa72268b23d8dfbbb4f3f0c18db7d7abaa943c",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 85,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 92,
+      "width": 14,
+      "height": 18,
+      "reviewNote": "Blue dyed textile only; white upper edging and line support unknown.",
+      "annotations": [
+        {
+          "material": "cloth",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              67,
+              177,
+              222
+            ],
+            [
+              37,
+              110,
+              184
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-red-shirt",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        143,
+        70,
+        18,
+        18
+      ],
+      "family": "pixel-boy-sparklin/hanging-shirt",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-red-shirt.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-red-shirt.png",
+      "pngSha256": "3c88c98f178b36022abdda1a1bc3da625302d412fc68c60d0514f7127b23c149",
+      "rgbaSha256": "34343e0e50c6f755d29d31b364324fdf393f12645b35d18824c5d7a0ec108382",
+      "maskSha256": "73c15a21b77f70bb4ec09076fc65f7d7845306998f3731a2b6c173f821f02363",
+      "labelsSha256": "3898f947cb6b707050efad2e10f79a5d2b441edf61780b3814a310c70abfcebb",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 100,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 97,
+      "width": 18,
+      "height": 18,
+      "reviewNote": "Red textile body; white support/outline excluded; same shirt-line family.",
+      "annotations": [
+        {
+          "material": "cloth",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              219,
+              48,
+              36
+            ],
+            [
+              245,
+              95,
+              42
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-terracotta-pot",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        128,
+        290,
+        16,
+        13
+      ],
+      "family": "pixel-boy-sparklin/terracotta-pot",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-terracotta-pot.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-terracotta-pot.png",
+      "pngSha256": "16bc3b62ed1a886715aff932153bf1e25f5a372cfecbda45f9a7df6e98f50df3",
+      "rgbaSha256": "915c110f3d38d75c0aba8a95d1bb5646b04fe666765801fada165cc90bd7a782",
+      "maskSha256": "355072d7435c793fc73d677f2d185561280b89d1e6206588b816f2674ece0212",
+      "labelsSha256": "6412e5bd26babba741e8ffaf23126eaa7236f252c69bde6680239b6c2af925bd",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 146,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 56,
+      "width": 16,
+      "height": 13,
+      "reviewNote": "Unambiguous orange clay vessel walls and lip; void/outline unknown.",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              193,
+              73,
+              43
+            ],
+            [
+              203,
+              121,
+              76
+            ],
+            [
+              98,
+              38,
+              23
+            ],
+            [
+              74,
+              41,
+              35
+            ],
+            [
+              217,
+              155,
+              109
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-snow-terracotta-pot",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        160,
+        321,
+        16,
+        13
+      ],
+      "family": "pixel-boy-sparklin/terracotta-pot",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-snow-terracotta-pot.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-snow-terracotta-pot.png",
+      "pngSha256": "699a488b1954d30b2c6aae03b2408a91a2f7fb3ed4adff4b8ee60a217d35493e",
+      "rgbaSha256": "11a1abf4478cc56b74c75be0908a5d1fc0f16905658ba6f6394e425ac8f5e3e3",
+      "maskSha256": "66d6ff1594813264dc18247179f54ae0a545863cb86672400464705082c76251",
+      "labelsSha256": "ffbbd9b33edab0404be8df91ab2869294622e7f9c478379046e7b629cb33cb60",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 99,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 71,
+      "width": 16,
+      "height": 13,
+      "reviewNote": "Pot material only, snow and adjacent border unknown; grouped with similar pot.",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              193,
+              73,
+              43
+            ],
+            [
+              203,
+              121,
+              76
+            ],
+            [
+              98,
+              38,
+              23
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-intact-jar",
+      "file": "pixel-boy-jar.png",
+      "member": null,
+      "cropXYWH": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "family": "pixel-boy-sparklin/intact-jar",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "78205a288d125962e989893496a65eb410c9f3a67b1980f847220b82946dbe09",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-intact-jar.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-intact-jar.png",
+      "pngSha256": "922a78e6bba00af0976cab6239901a03dd883971a8569aa635800e86de3d6574",
+      "rgbaSha256": "6dcdd90409b78a1b1308dd0f7d33d3641457b3946e94f22217f6e2cb64bfb6db",
+      "maskSha256": "a11b21f56b9d73e873c95c6491449411cb99994437ccdf1e800f09882751833e",
+      "labelsSha256": "39f3e6798c165cdbb27869691cb93f3fb053f35ad75d4567acc66be327754f63",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 92,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 32,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Intact earthenware vessel first frame, broken-frame shards not separate families.",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              192,
+              58,
+              36
+            ],
+            [
+              233,
+              125,
+              55
+            ],
+            [
+              104,
+              31,
+              20
+            ],
+            [
+              250,
+              182,
+              100
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-gold-key",
+      "file": "pixel-boy-gold-key.png",
+      "member": null,
+      "cropXYWH": null,
+      "family": "pixel-boy-sparklin/key",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "598322c461a4854ad965733580a8359afae279068531300dc2745dc424695668",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-gold-key.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-gold-key.png",
+      "pngSha256": "7d1e2dd9a8c551824edd6efd1584daa4003a4d3447b9b5e32395de3ce0e8c6c2",
+      "rgbaSha256": "da5ad7c59fa0f5903bfb15ad677c8f5470fa1854d770b19c8530f2c5c2b0bc53",
+      "maskSha256": "6d9cef29a2ac1bdc115e7e107c3ef3a3ce4ec5e8f6fd6e6860c32291e9baa561",
+      "labelsSha256": "f56350c96e3dfb8accbe722312ec865d7e545a531df45d5f704fccfd7b5e0eaf",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 42,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 30,
+      "width": 12,
+      "height": 8,
+      "reviewNote": "Key metal body and bright specular highlight; dark outline unknown.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              230,
+              119,
+              50
+            ],
+            [
+              255,
+              173,
+              85
+            ],
+            [
+              196,
+              64,
+              36
+            ],
+            [
+              227,
+              241,
+              245
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-gold-cup",
+      "file": "pixel-boy-gold-cup.png",
+      "member": null,
+      "cropXYWH": null,
+      "family": "pixel-boy-sparklin/goblet",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "c7f882dfb297f5f02dc522846b69e60e40b976ab9ba609d07ef67317e4763555",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-gold-cup.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-gold-cup.png",
+      "pngSha256": "c92d5b67cbc85277701987f7ec93c9d980af78f9ebd1acf4798b013c0410463a",
+      "rgbaSha256": "1f14c6b8d4fe99b463f53966576fd10466f17d08791515f48811b47cf757e675",
+      "maskSha256": "c3ec4260819be986d57a9e706d0dd960735831a8b9249bc13b0f6c00b0054bbb",
+      "labelsSha256": "f665a883fc22c90c7ea98aa6550dc8dfcf74ae8eb9050469a938c8e1c266a96c",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 44,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 31,
+      "width": 9,
+      "height": 11,
+      "reviewNote": "Gold metal cup body and highlight; transparent background/outline excluded.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              255,
+              173,
+              85
+            ],
+            [
+              227,
+              241,
+              245
+            ],
+            [
+              230,
+              119,
+              50
+            ],
+            [
+              180,
+              67,
+              79
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
