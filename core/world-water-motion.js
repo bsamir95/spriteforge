@@ -1,7 +1,7 @@
 import {bitmap,blit,check,png,set} from './raster.js'
 import {waterfallFrame} from './elevation-waterfall.js'
 import {renderWorld} from './terrain-world.js'
-import {prepareWaterMotion,waterMotionFrame,WATER_FRAMES,WATER_FRAME_MS} from './waterway-motion.js'
+import {prepareWaterMotion,waterMotionFrame,waterRippleCandidates,WATER_FRAMES,WATER_FRAME_MS} from './waterway-motion.js'
 export {WATER_FRAMES,WATER_FRAME_MS}
 const white=[255,255,255,255],black=[0,0,0,255]
 
@@ -14,11 +14,18 @@ export function prepareWorldWaterMotion(recipe) {
  // Keeps all projected terrain, paths, bridge rails/contact and other authored overlays intact.
  const eligible=new Uint8Array(w*h),mask=bitmap(world.image.w,world.image.h)
  for(let i=0;i<mask.data.length;i+=4)mask.data.set(black,i)
- const candidates=new Set()
- for(const r of water.ripples) for(let i=0;i<7;i++) candidates.add(r.y*w+r.x+i)
- for(const n of candidates){
+ const canAnimate=n=>{
    const x=n%w,y=Math.floor(n/w),src=n*4,dst=((y+originY)*w+x)*4
-   if(!world.waterfall?.reserved[n]&&world.waterfall?.prepared.mask.data[dst]!==255&&water.eligible[n]&&world.image.data.readUInt32BE(dst)===water.image.data.readUInt32BE(src)){
+   return !world.waterfall?.reserved[n]&&world.waterfall?.prepared.mask.data[dst]!==255&&water.eligible[n]&&world.image.data.readUInt32BE(dst)===water.image.data.readUInt32BE(src)
+ }
+ // A short pulse must retain its entire trajectory in the composed world;
+ // do not create a clipped or fake pulse under another owner. Preserve the
+ // original wide-ripple candidate mask and partial filtering as-is.
+ water.ripples=water.ripples.filter(r=>r.kind!=='short-flow'||waterRippleCandidates(r,w).every(canAnimate))
+ const candidates=new Set(water.ripples.flatMap(r=>waterRippleCandidates(r,w)))
+ for(const n of candidates){
+   const x=n%w,y=Math.floor(n/w)
+   if(canAnimate(n)){
      eligible[n]=1;set(mask,x,y+originY,white)
    }
  }
