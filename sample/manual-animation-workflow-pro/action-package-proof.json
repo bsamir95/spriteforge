@@ -1,0 +1,150 @@
+[
+  {
+    "name": "human-front-supplement",
+    "scope": "existing plant and harvest only; editable front asset retained by dependency in the human-right portable project",
+    "clips": [
+      {
+        "tag": "harvest",
+        "direction": "down",
+        "occurrences": 7
+      },
+      {
+        "tag": "plant",
+        "direction": "down",
+        "occurrences": 7
+      }
+    ],
+    "nativeRGBAExact": true,
+    "portableExact": true
+  },
+  {
+    "name": "human-right",
+    "sourceSha256": "205edb929c01dab49e9b5c4d405fa9d227ac5ab423b7258295c42d34bcf65195",
+    "frames": 95,
+    "clips": [
+      {
+        "tag": "idle",
+        "loop": true,
+        "direction": "right",
+        "occurrences": 5
+      },
+      {
+        "tag": "walk",
+        "loop": true,
+        "direction": "right",
+        "occurrences": 8
+      },
+      {
+        "tag": "run",
+        "loop": true,
+        "direction": "right",
+        "occurrences": 8
+      },
+      {
+        "tag": "floor-pickup",
+        "loop": false,
+        "direction": "right",
+        "occurrences": 7
+      },
+      {
+        "tag": "floor-putdown",
+        "loop": false,
+        "direction": "right",
+        "occurrences": 5
+      },
+      {
+        "tag": "carry-idle",
+        "loop": true,
+        "direction": "right",
+        "occurrences": 4
+      },
+      {
+        "tag": "carry-walk",
+        "loop": true,
+        "direction": "right",
+        "occurrences": 8
+      },
+      {
+        "tag": "dig",
+        "loop": false,
+        "direction": "right",
+        "occurrences": 7
+      },
+      {
+        "tag": "water",
+        "loop": false,
+        "direction": "right",
+        "occurrences": 8
+      },
+      {
+        "tag": "fish-cast",
+        "loop": false,
+        "direction": "right",
+        "occurrences": 7
+      },
+      {
+        "tag": "fish-wait",
+        "loop": true,
+        "direction": "right",
+        "occurrences": 4
+      },
+      {
+        "tag": "fish-reel",
+        "loop": false,
+        "direction": "right",
+        "occurrences": 6
+      },
+      {
+        "tag": "chop",
+        "loop": false,
+        "direction": "right",
+        "occurrences": 8
+      },
+      {
+        "tag": "attack",
+        "loop": false,
+        "direction": "right",
+        "occurrences": 4
+      },
+      {
+        "tag": "jump",
+        "loop": false,
+        "direction": "right",
+        "occurrences": 5
+      },
+      {
+        "tag": "death",
+        "loop": false,
+        "direction": "right",
+        "occurrences": 3
+      }
+    ],
+    "occurrences": 97,
+    "nativeRGBAExact": true,
+    "portableExact": true,
+    "sourceUnchanged": true
+  },
+  {
+    "name": "gazelle-right",
+    "sourceSha256": "560bb4904cf2ba06371715bd58f6e1935e229f2e4c81378348be955c4c9306d5",
+    "frames": 9,
+    "clips": [
+      {
+        "tag": "Neutral",
+        "loop": false,
+        "direction": "right",
+        "occurrences": 1
+      },
+      {
+        "tag": "Run",
+        "loop": true,
+        "direction": "right",
+        "occurrences": 8
+      }
+    ],
+    "occurrences": 9,
+    "nativeRGBAExact": true,
+    "portableExact": true,
+    "sourceUnchanged": true
+  }
+]

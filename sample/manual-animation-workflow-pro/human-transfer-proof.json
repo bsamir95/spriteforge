@@ -1,0 +1,128 @@
+{
+  "scope": "pose-only transfer onto changed target native artwork; source cels and equipment not copied",
+  "donorId": "77ebc419-f80",
+  "assetId": "6ad6d7c6-9f0",
+  "donorUnchanged": true,
+  "targetBaseUnchanged": true,
+  "oldLayersExact": true,
+  "portableReopenExact": true,
+  "exportExact": true,
+  "frameCount": 42,
+  "rows": [
+    {
+      "tag": "run",
+      "uniqueFrames": 8,
+      "occurrences": 8,
+      "distinctRenders": 8,
+      "rasterDependent": true,
+      "warnings": [
+        "raster-dependent-donor"
+      ],
+      "omittedChannels": [
+        "donor-cel-pixels",
+        "donor-layer-order",
+        "donor-layer-placement"
+      ]
+    },
+    {
+      "tag": "jump",
+      "uniqueFrames": 4,
+      "occurrences": 5,
+      "distinctRenders": 4,
+      "rasterDependent": true,
+      "warnings": [
+        "raster-dependent-donor"
+      ],
+      "omittedChannels": [
+        "donor-layer-placement"
+      ]
+    },
+    {
+      "tag": "floor-pickup",
+      "uniqueFrames": 7,
+      "occurrences": 7,
+      "distinctRenders": 7,
+      "rasterDependent": true,
+      "warnings": [
+        "raster-dependent-donor"
+      ],
+      "omittedChannels": [
+        "donor-cel-pixels",
+        "donor-layer-order",
+        "donor-layer-placement"
+      ]
+    },
+    {
+      "tag": "fish-cast",
+      "uniqueFrames": 7,
+      "occurrences": 7,
+      "distinctRenders": 6,
+      "rasterDependent": true,
+      "warnings": [
+        "raster-dependent-donor"
+      ],
+      "omittedChannels": [
+        "donor-cel-pixels",
+        "donor-layer-order",
+        "donor-layer-placement"
+      ]
+    },
+    {
+      "tag": "fish-wait",
+      "uniqueFrames": 4,
+      "occurrences": 4,
+      "distinctRenders": 1,
+      "rasterDependent": true,
+      "warnings": [
+        "raster-dependent-donor",
+        "single-distinct-raster"
+      ],
+      "omittedChannels": [
+        "donor-cel-pixels",
+        "donor-layer-order",
+        "donor-layer-placement"
+      ]
+    },
+    {
+      "tag": "fish-reel",
+      "uniqueFrames": 6,
+      "occurrences": 6,
+      "distinctRenders": 5,
+      "rasterDependent": true,
+      "warnings": [
+        "raster-dependent-donor"
+      ],
+      "omittedChannels": [
+        "donor-cel-pixels",
+        "donor-layer-order",
+        "donor-layer-placement"
+      ]
+    },
+    {
+      "tag": "attack",
+      "uniqueFrames": 3,
+      "occurrences": 4,
+      "distinctRenders": 3,
+      "rasterDependent": true,
+      "warnings": [
+        "raster-dependent-donor"
+      ],
+      "omittedChannels": [
+        "donor-layer-placement"
+      ]
+    },
+    {
+      "tag": "death",
+      "uniqueFrames": 3,
+      "occurrences": 3,
+      "distinctRenders": 3,
+      "rasterDependent": true,
+      "warnings": [
+        "raster-dependent-donor"
+      ],
+      "omittedChannels": [
+        "donor-layer-placement"
+      ]
+    }
+  ]
+}

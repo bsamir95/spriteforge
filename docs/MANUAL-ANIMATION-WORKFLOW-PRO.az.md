@@ -33,3 +33,8 @@ Bu, yeni animasiya generatoru deyil. İstifadəçi öz sprite-ını, laylarını
 - Animal 4-way run, walk, idle variants and believable gait/hoof support, not merely FK technique.
 - Transfer across different bone geometries and body plans, explicit mapping and retarget preview with strict constraints; no blind retarget. Layer/cel-aware *explicit* transfer when user supplies equipment and contact art. No generator proliferation.
 - Human first-use test by real creator, not just scripted automation. Remote Windows/Linux/macOS CI only after user's push approval.
+
+## Yekun test və saxlanma
+- Yeni/əlaqəli core, rig, timeline, animation, Python QA, character variants, eksport və frozen tool discovery: **66/66 keçdi, 0 fail/skip/cancelled** (166240 ms). Əvvəlki 954/954 tam suite 6775407-də idi; yeni branch üçün tam əlavə suite remote/push öncəsi hələ run tələb edir. Bu mərhələnin yoxlanmış fokusunu tam suite kimi təqdim etmirik.
+- Yeni browser iş axınları EN1440/AZ390: Canvas rig, Append motion pack, explicit reuse, animal custom knee/hoof. Köhnə timeline workbench (real Shift/Ctrl selection, timing, playback, restore) və əvvəlki clip-motion copy real Chromium + Godot 8 frame pass. Clean npm install + actual Quick Start: 6 010 303 B packed, 10 024 867 B unpacked, 487 files (sınaq anındakı sənədlər). Python optional disabled/default və enabled smoke; no regress.
+- User editable action pack ZIP: 925762 B, human right 16/95/97, gazelle right 2/9/9, front harvest/plant ayrıca native PNG/JSON və APNG; bütün metadata/playback order/native atlas RGBA yoxlanıb. Source-only scripts/proof ZIP və .spriteforge faktiki nümunələri ayrıca qorunur.
