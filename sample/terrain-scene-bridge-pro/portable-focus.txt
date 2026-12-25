@@ -1,0 +1,17 @@
+✔ typed graph prevents deletion through implicit scene, atlas, style-master and direction membership links (1537.822821ms)
+✔ portable full/selected copies reject dangling and asymmetric direction data atomically; legacy database can repair in place (246.882723ms)
+✔ SDK CLI REST and compact MCP reject identical live dependency without changing a revision (2439.730283ms)
+✔ editable project opens in a separate database with animation, vector data and references intact (1357.753184ms)
+✔ character options change hair and equipment throughout animations (395.773958ms)
+✔ maximum 1024px native map project reopens and rejects noncanonical blob padding or wrong digest atomically (2538.588343ms)
+✔ selected editable scene closes implicit dependencies and global style, drops unrelated blobs/presets, and is read-only and deterministic (814.795782ms)
+✔ direction sets require distinct canonical reciprocal membership, with proven detached duplicate lineage (185.095445ms)
+✔ unknown selected schema, stale dependency IDs and duplicate/unknown roots fail closed; omitted asset extensions are ignored (138.154752ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6635.852792

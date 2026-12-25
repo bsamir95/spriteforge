@@ -251,7 +251,7 @@ bindLinkedSceneRenderer(prepareSceneStage)
 export { linkedScenesToRefresh, verifyLinkedSceneSnapshot, refreshLinkedScenePreview } from './scene-linked-refresh.js'
 const publicResult = p => ({ scene:p.scene,width:p.width,height:p.height,tileSize,...(p.scene.terrainCollision?{effectiveBlocked:p.effectiveBlocked}:{}),...(p.graph?{terrainMode:'projected-graph',graph:p.graph}:{}) })
 const example = {scene:{mapId:'existing-tileset-map',spawn:[1,1],blocked:[],props:[]}}
-register('scene.stage.preview','Preview a linked tilemap, static props, blocked cells, player start and optional library player without writing. Opt-in worldGraph previews a saved Terrain World graph with decorative props and connected spawn.',
+register('scene.stage.preview','Read-only preview: linked tilemap props, blocked cells and player, or saved Terrain World (worldGraph) with static decor and connected spawn.',
   fields,example,(ctx,o) => {
     const p=prepareSceneStage(ctx,o)
     return {...publicResult(p),data:png(p.preview).toString('base64'),mimeType:'image/png',fileName:'scene-preview.png'}
