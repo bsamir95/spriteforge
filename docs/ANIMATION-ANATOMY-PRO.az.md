@@ -46,3 +46,6 @@ Actual Chromium EN1440/AZ390: Idle doğru order, partial loop false, Run declare
 2. Native heyvanın real per-frame skelet binding-i, quşun ayaq və qanad fazaları, ceyranın dörd ayaq gait/hoof contact və front/back forması. Hər istiqaməti ayrıca actual 1× yoxlama.
 3. İnsan/elf, iri ork/div, cırtdan, fantaziya body-plan-lar üçün fərqli istinadlı skelet profilləri; tam avtomatik tanıma yalnız müstəqil benchmark ilə təsdiqlənərsə.
 4. Real yer təması, istiqamətlərarası həcm, 1× bədən/əl/ayaq vizual qəbul, animasiyaların bir səhnədə birləşməsi. Python-u artistin yerinə qoymamaq.
+
+## Yekun sabit reqressiya
+`SPRITEFORGE_TEST_PYTHON` real NumPy/OpenCV, Chromium env və Tileset route aktiv olmaqla bütün `tests/*.test.js`: **954/954 keçdi, 0 fail, 0 cancelled, 0 skip** (945622.56 ms). Əvvəlki 950 test + dörd yeni test. Repo funksional kodu bu run-dan əvvəl f2d236a-da tamamlandı; f79b02f yalnız əlavə sübut skripti və hesabatdır. Fokus, clean npm install, 2 lokal, həqiqi Phaser4 playback və bütün əvvəlki alətlər qorundu. Remote CI yalnız təsdiqlənmiş push-dan sonra yoxlanacaq; Windows/macOS bu branch-da ayrıca yoxlanmayıb.
