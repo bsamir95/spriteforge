@@ -1,0 +1,5 @@
+import {bitmap,png,resize,blit,set,bounds} from '../../core/raster.js';import {profiles,dirs,pose,palette} from './art.mjs';import {writeFileSync,mkdirSync} from 'node:fs';import {join}from'node:path';const out=process.argv[2]||'sample/night-character-variations/proof';mkdirSync(out,{recursive:true});const bg=[225,220,203,255];function background(b){for(let i=0;i<b.data.length;i+=4)b.data.set(bg,i);return b}export function render(p){const b=bitmap(32,32);for(const n of p.order.filter(n=>n!=='Work apron'))for(const[k,c]of p.maps[n])set(b,k%32,Math.floor(k/32),[...palette[c].slice(1).match(/../g).map(x=>parseInt(x,16)),255]);return b;}
+const neutral=background(bitmap(32*4,32*2)),walk=background(bitmap(32*8,32*8));for(const [pIndex,p]of profiles.entries())for(const[dIndex,d]of dirs.entries()){
+ const im=render(pose(p,d));blit(neutral,im,dIndex*32,pIndex*32);console.log(p.id,d,bounds(im));for(let i=0;i<8;i++)blit(walk,render(pose(p,d,i)),i*32,(pIndex*4+dIndex)*32);
+}
+for(const [n,b]of [['candidate-neutral',neutral],['candidate-walk',walk]])for(const scale of [1,3])writeFileSync(join(out,n+'-'+scale+'x.png'),png(resize(b,b.w*scale,b.h*scale)));

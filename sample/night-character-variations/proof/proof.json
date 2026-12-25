@@ -1,0 +1,4719 @@
+{
+  "scope": "2 independently native authored humanoid silhouettes with 17 reusable rigid raster parts and 17 bones/4 chain; four cardinal idle/walk each; separate FK-only gesture transfer with explicit local link basis. No donor pixels, no automatic anatomy inference, no premium claim.",
+  "groups": {
+    "stout": {
+      "down": "0ff1ea10-445",
+      "left": "49b80124-575",
+      "right": "eba2a922-cf0",
+      "up": "4e49faef-0b5"
+    },
+    "tall": {
+      "down": "908d4c90-de8",
+      "left": "d9a07439-586",
+      "right": "56c9db2e-176",
+      "up": "fa64e1f4-f96"
+    }
+  },
+  "ids": [
+    "0ff1ea10-445",
+    "49b80124-575",
+    "eba2a922-cf0",
+    "4e49faef-0b5",
+    "908d4c90-de8",
+    "d9a07439-586",
+    "56c9db2e-176",
+    "fa64e1f4-f96"
+  ],
+  "profiles": {
+    "stout": {
+      "profile": {
+        "id": "stout",
+        "name": "Stout craftsperson",
+        "canvas": [
+          32,
+          32
+        ],
+        "groundAnchor": [
+          16,
+          29
+        ],
+        "worldScale": 32,
+        "tileSize": 32,
+        "ms": 105,
+        "horizontalScreenSpeed": 9.523809523809524,
+        "verticalScreenSpeed": 9.523809523809524,
+        "declaredUpperLegWidth": 5,
+        "declaredShoulder": 6.5
+      },
+      "views": {
+        "down": {
+          "direction": "down",
+          "originalId": "b41b7e84-ebc",
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "layerCount": 17,
+          "bones": 17,
+          "chains": 4,
+          "frames": [
+            {
+              "index": 0,
+              "tag": "idle",
+              "phase": null,
+              "hash": "7a9f45cc68b8fc99c8839ca499ed4c4653b86ffc9659ee07c86ed8b26d90ddad",
+              "bounds": {
+                "x": 7,
+                "y": 5,
+                "w": 18,
+                "h": 25
+              },
+              "connected": [
+                290
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    29
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 1,
+              "tag": "walk",
+              "phase": "Contact A",
+              "hash": "37b904d21ab8b5b4dc882af65df8e83d2eb6455cfbd9086ec3399e760bdb2ad7",
+              "bounds": {
+                "x": 6,
+                "y": 5,
+                "w": 20,
+                "h": 25
+              },
+              "connected": [
+                292
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    27
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 2,
+              "tag": "walk",
+              "phase": "Down A",
+              "hash": "a5aa16e66d0c9e737479d984ee83b02cfd665812133b6684c51738ab46e5dac3",
+              "bounds": {
+                "x": 7,
+                "y": 5,
+                "w": 19,
+                "h": 24
+              },
+              "connected": [
+                278
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    27
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    28
+                  ]
+                }
+              }
+            },
+            {
+              "index": 3,
+              "tag": "walk",
+              "phase": "Passing A",
+              "hash": "1c3021e121b6d470afc689e017a381ed6600e1ff2dc751fd0a7cceda44227f30",
+              "bounds": {
+                "x": 7,
+                "y": 4,
+                "w": 18,
+                "h": 25
+              },
+              "connected": [
+                285
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    27
+                  ]
+                }
+              }
+            },
+            {
+              "index": 4,
+              "tag": "walk",
+              "phase": "Swing B",
+              "hash": "2979ad4518ab4a2d7e562308d406c4754c1d51be6490cbc4312427a2b184d4c6",
+              "bounds": {
+                "x": 6,
+                "y": 4,
+                "w": 20,
+                "h": 26
+              },
+              "connected": [
+                299
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    29
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    27
+                  ]
+                }
+              }
+            },
+            {
+              "index": 5,
+              "tag": "walk",
+              "phase": "Contact B",
+              "hash": "b9cc3f8fee9a847727ddd0905070069859dbb1166f6eed3964074eaea60b7476",
+              "bounds": {
+                "x": 6,
+                "y": 5,
+                "w": 20,
+                "h": 25
+              },
+              "connected": [
+                291
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    29
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    27
+                  ]
+                }
+              }
+            },
+            {
+              "index": 6,
+              "tag": "walk",
+              "phase": "Down B",
+              "hash": "6eb57fe6b2fbc7bfed5e56a10a40197b98a08911989eb9ab7ee1dfa4551f9b99",
+              "bounds": {
+                "x": 6,
+                "y": 5,
+                "w": 19,
+                "h": 24
+              },
+              "connected": [
+                277
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    27
+                  ]
+                }
+              }
+            },
+            {
+              "index": 7,
+              "tag": "walk",
+              "phase": "Passing B",
+              "hash": "e14fd59a37b968b7f4df820855337ccebd48f9d41e74446cfed7f563fc157837",
+              "bounds": {
+                "x": 7,
+                "y": 4,
+                "w": 18,
+                "h": 25
+              },
+              "connected": [
+                285
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    27
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    28
+                  ]
+                }
+              }
+            },
+            {
+              "index": 8,
+              "tag": "walk",
+              "phase": "Swing A",
+              "hash": "861f73d29f84e11facbce29ad380aaa86ba0f1e9f725418f5405e70e6e2cd0f2",
+              "bounds": {
+                "x": 6,
+                "y": 4,
+                "w": 20,
+                "h": 26
+              },
+              "connected": [
+                300
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    27
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    29
+                  ]
+                }
+              }
+            }
+          ],
+          "contacts": [
+            {
+              "index": 0,
+              "phase": 0,
+              "role": "near",
+              "nominal": [
+                20,
+                29
+              ],
+              "visible": [
+                19.5,
+                29
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 1,
+              "phase": 1,
+              "role": "near",
+              "nominal": [
+                20,
+                28
+              ],
+              "visible": [
+                19.5,
+                28
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 2,
+              "phase": 2,
+              "role": "near",
+              "nominal": [
+                20,
+                27
+              ],
+              "visible": [
+                19.5,
+                27
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 4,
+              "phase": 0,
+              "role": "far",
+              "nominal": [
+                11,
+                29
+              ],
+              "visible": [
+                10.5,
+                29
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 5,
+              "phase": 1,
+              "role": "far",
+              "nominal": [
+                11,
+                28
+              ],
+              "visible": [
+                10.5,
+                28
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 6,
+              "phase": 2,
+              "role": "far",
+              "nominal": [
+                11,
+                27
+              ],
+              "visible": [
+                10.5,
+                27
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            }
+          ],
+          "equippedHashes": [
+            "f3a790c070e24b80576b8b8e406e8aaec9a8d40bf33b83195930612163fdccf2",
+            "39aeb69a163a64e4c4f0826515d1c29d3a64262e8fcc241a3a3a5f48a4e0b8a9",
+            "d4cb4909808b378ab10bf0c107a9fc80b01b44e6f5253146610504bb8658b0bd",
+            "c03527eecb5db3055ca7c573aa467b2cc0ecaedeb046eb282e9a9a4d7e2836b0",
+            "9c2b61a2b54c0b8d898b23f7c6838edba9c77008aa1b1e645cb828b49e01397c",
+            "825302674eef249796b9a524dd79cba6947772bd552ec9b3da444fa9724ed2aa",
+            "817bfa79714a2d6b5b7a29a9c0e1084d7a595558809c42c98726c7de92e665ae",
+            "b0ee5de566d4f1c4c15ef26d62cb15e54eb98c0c9d0521370aed7fdec6473571",
+            "281ec5e5e11be489e0d569d724ac79490c003ab9c5cbd30203fa12b4c1ebb691"
+          ],
+          "id": "0ff1ea10-445"
+        },
+        "left": {
+          "direction": "left",
+          "originalId": "0e30c75f-3d6",
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "layerCount": 17,
+          "bones": 17,
+          "chains": 4,
+          "frames": [
+            {
+              "index": 0,
+              "tag": "idle",
+              "phase": null,
+              "hash": "5165fb2cb8a198431839a732976a20c9b7e056c853131c0128e8b6be5c39e0a9",
+              "bounds": {
+                "x": 10,
+                "y": 5,
+                "w": 12,
+                "h": 25
+              },
+              "connected": [
+                225
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 10,
+                  "soleCount": 3,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    16,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 1,
+              "tag": "walk",
+              "phase": "Contact A",
+              "hash": "d5e4d618ee6075aaef7ea9fd4e873230222218ccc587d84bb41b9f8387a8d4bf",
+              "bounds": {
+                "x": 10,
+                "y": 5,
+                "w": 13,
+                "h": 25
+              },
+              "connected": [
+                226
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 5,
+                  "soleCount": 1,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    12,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 2,
+              "tag": "walk",
+              "phase": "Down A",
+              "hash": "1c42f6c1520181f0b56e5c070f3b9cacaf5e978a0e56e558447d81252f60c943",
+              "bounds": {
+                "x": 10,
+                "y": 5,
+                "w": 12,
+                "h": 25
+              },
+              "connected": [
+                219
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 5,
+                  "soleCount": 3,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    13,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 3,
+              "tag": "walk",
+              "phase": "Passing A",
+              "hash": "8f75f6744e4d8b1b32a5ae20d51fe40e1d9709f6d8faf9c8262aefe7591fa295",
+              "bounds": {
+                "x": 10,
+                "y": 4,
+                "w": 12,
+                "h": 26
+              },
+              "connected": [
+                223
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 9,
+                  "soleCount": 4,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    14,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 4,
+              "tag": "walk",
+              "phase": "Swing B",
+              "hash": "f40e752477b97c18384365ec349d068b76863c36912634125a1564977c5aadee",
+              "bounds": {
+                "x": 10,
+                "y": 4,
+                "w": 12,
+                "h": 26
+              },
+              "connected": [
+                231
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 14,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    12,
+                    27
+                  ]
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    15,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 5,
+              "tag": "walk",
+              "phase": "Contact B",
+              "hash": "306ff78956d008be0a5c95842381cc3603fe7c06d3105f47c0d6d4599302f4c3",
+              "bounds": {
+                "x": 9,
+                "y": 5,
+                "w": 13,
+                "h": 24
+              },
+              "connected": [
+                223
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    11,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    16,
+                    28
+                  ]
+                }
+              }
+            },
+            {
+              "index": 6,
+              "tag": "walk",
+              "phase": "Down B",
+              "hash": "7e9d1af93500200b908a4a6770dc5aa0bf406ac44822778ae3f79402b8fe9e5a",
+              "bounds": {
+                "x": 10,
+                "y": 5,
+                "w": 12,
+                "h": 24
+              },
+              "connected": [
+                216
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 9,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    12,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    15,
+                    27
+                  ]
+                }
+              }
+            },
+            {
+              "index": 7,
+              "tag": "walk",
+              "phase": "Passing B",
+              "hash": "78d37169557a205fbdd538d2d96520b4585cca3e0920660e94b9b3c776456410",
+              "bounds": {
+                "x": 10,
+                "y": 4,
+                "w": 12,
+                "h": 25
+              },
+              "connected": [
+                219
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 3,
+                  "soleCount": 1,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    14,
+                    28
+                  ]
+                }
+              }
+            },
+            {
+              "index": 8,
+              "tag": "walk",
+              "phase": "Swing A",
+              "hash": "a5aed325136504e7d9d1935b08082355a883a4a4b1e832625e91a78a6552c251",
+              "bounds": {
+                "x": 10,
+                "y": 4,
+                "w": 12,
+                "h": 25
+              },
+              "connected": [
+                221
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 2,
+                  "soleCount": 1,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    13,
+                    28
+                  ]
+                }
+              }
+            }
+          ],
+          "contacts": [
+            {
+              "index": 0,
+              "phase": 0,
+              "role": "near",
+              "nominal": [
+                12,
+                29
+              ],
+              "visible": [
+                12,
+                29
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 1,
+              "phase": 1,
+              "role": "near",
+              "nominal": [
+                13,
+                29
+              ],
+              "visible": [
+                13,
+                29
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 2,
+              "phase": 2,
+              "role": "near",
+              "nominal": [
+                14,
+                29
+              ],
+              "visible": [
+                14,
+                29
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 4,
+              "phase": 0,
+              "role": "far",
+              "nominal": [
+                11,
+                28
+              ],
+              "visible": [
+                11,
+                28
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 5,
+              "phase": 1,
+              "role": "far",
+              "nominal": [
+                12,
+                28
+              ],
+              "visible": [
+                12,
+                28
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 6,
+              "phase": 2,
+              "role": "far",
+              "nominal": [
+                13,
+                28
+              ],
+              "visible": null,
+              "visibleSoleCount": 1,
+              "fullSoleCount": 5
+            }
+          ],
+          "equippedHashes": [
+            "0cfcf2e226758f64e5a54bd813d9d64501b3e49198853e46ee20ce35c9cddb71",
+            "5b3d72cf4ac11c382a87b7de6d8e96b2f49aff9dae13e367a764aaf942b13148",
+            "bebd46edd80fabfed846135855c26654ef9a9c8ece01cb3ccf153ed960b38ed4",
+            "dcac85912b5c0f34bbcabef70fb0c6d519b926ab2041c9956ed8e9442728accf",
+            "e3c24b4d857cdcd689882e8bfa793989d9b5d779cd2d989c4c56f0f29db895ad",
+            "7ab21240bbce4be4b6f72360df6a31133213429a6c4d679a02660c49fff5c93c",
+            "5b1599787456357b11e766cd7082c0b1a9e348188b2bf8b853f1eb62a4a2dcfb",
+            "6ef07255df10c470890ad73383660435e86a5539199e730700d983383225dddc",
+            "8ac74ff5aa5b6ff0fed1dafba4a0fa7bf084244fb9305f5efb9b70ecafba3e2c"
+          ],
+          "id": "49b80124-575"
+        },
+        "right": {
+          "direction": "right",
+          "originalId": "1e397e50-b03",
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "layerCount": 17,
+          "bones": 17,
+          "chains": 4,
+          "frames": [
+            {
+              "index": 0,
+              "tag": "idle",
+              "phase": null,
+              "hash": "d1a53b3b5a87d0407b84c01c9aef8545a9f6be7ba277a1e07e84f00c81940c0c",
+              "bounds": {
+                "x": 10,
+                "y": 5,
+                "w": 12,
+                "h": 25
+              },
+              "connected": [
+                225
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 10,
+                  "soleCount": 3,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    15,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 1,
+              "tag": "walk",
+              "phase": "Contact A",
+              "hash": "8beed095c7c84a2c5c1765ff442acdcf60466a8ae9fbd8162d1e0838b7e13c2f",
+              "bounds": {
+                "x": 9,
+                "y": 5,
+                "w": 13,
+                "h": 25
+              },
+              "connected": [
+                226
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 5,
+                  "soleCount": 1,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    19,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 2,
+              "tag": "walk",
+              "phase": "Down A",
+              "hash": "eaef681a8ef3d7dccec5d3c7b67d1be650970248f7d16cde1664fe1fd5d9512d",
+              "bounds": {
+                "x": 10,
+                "y": 5,
+                "w": 12,
+                "h": 25
+              },
+              "connected": [
+                219
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 5,
+                  "soleCount": 3,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    18,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 3,
+              "tag": "walk",
+              "phase": "Passing A",
+              "hash": "07157166ee948dcffd587b0109fc1770bceb5ac538f61a4506a613fd98729fcf",
+              "bounds": {
+                "x": 10,
+                "y": 4,
+                "w": 12,
+                "h": 26
+              },
+              "connected": [
+                223
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 9,
+                  "soleCount": 4,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    17,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 4,
+              "tag": "walk",
+              "phase": "Swing B",
+              "hash": "55ee1baf5c93a5eea8e02400aa933d5af84a6cfe7e29df93844fe4669ec1d47d",
+              "bounds": {
+                "x": 10,
+                "y": 4,
+                "w": 12,
+                "h": 26
+              },
+              "connected": [
+                231
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 14,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    19,
+                    27
+                  ]
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    16,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 5,
+              "tag": "walk",
+              "phase": "Contact B",
+              "hash": "1e7894bde327f4820f93c83398a848a99d444717e2f47a784b3a406395af1b1c",
+              "bounds": {
+                "x": 10,
+                "y": 5,
+                "w": 13,
+                "h": 24
+              },
+              "connected": [
+                223
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    20,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    15,
+                    28
+                  ]
+                }
+              }
+            },
+            {
+              "index": 6,
+              "tag": "walk",
+              "phase": "Down B",
+              "hash": "f4bed631eb8af6e11d978a6efcb79a36826e468ab3b31e8c906d99be0f866908",
+              "bounds": {
+                "x": 10,
+                "y": 5,
+                "w": 12,
+                "h": 24
+              },
+              "connected": [
+                216
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 9,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    19,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    16,
+                    27
+                  ]
+                }
+              }
+            },
+            {
+              "index": 7,
+              "tag": "walk",
+              "phase": "Passing B",
+              "hash": "78d7e91cd222af66a01402252812a958f1cd41e7f2259f486432e3e98618c029",
+              "bounds": {
+                "x": 10,
+                "y": 4,
+                "w": 12,
+                "h": 25
+              },
+              "connected": [
+                219
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 3,
+                  "soleCount": 1,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    17,
+                    28
+                  ]
+                }
+              }
+            },
+            {
+              "index": 8,
+              "tag": "walk",
+              "phase": "Swing A",
+              "hash": "0710bb74bfb52f66380f2ae1a23a2a7bdd1dc4329dbd2cbb49d932d062438a6d",
+              "bounds": {
+                "x": 10,
+                "y": 4,
+                "w": 12,
+                "h": 25
+              },
+              "connected": [
+                221
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 2,
+                  "soleCount": 1,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 15,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    18,
+                    28
+                  ]
+                }
+              }
+            }
+          ],
+          "contacts": [
+            {
+              "index": 0,
+              "phase": 0,
+              "role": "near",
+              "nominal": [
+                19,
+                29
+              ],
+              "visible": [
+                19,
+                29
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 1,
+              "phase": 1,
+              "role": "near",
+              "nominal": [
+                18,
+                29
+              ],
+              "visible": [
+                18,
+                29
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 2,
+              "phase": 2,
+              "role": "near",
+              "nominal": [
+                17,
+                29
+              ],
+              "visible": [
+                17,
+                29
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 4,
+              "phase": 0,
+              "role": "far",
+              "nominal": [
+                20,
+                28
+              ],
+              "visible": [
+                20,
+                28
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 5,
+              "phase": 1,
+              "role": "far",
+              "nominal": [
+                19,
+                28
+              ],
+              "visible": [
+                19,
+                28
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 6,
+              "phase": 2,
+              "role": "far",
+              "nominal": [
+                18,
+                28
+              ],
+              "visible": null,
+              "visibleSoleCount": 1,
+              "fullSoleCount": 5
+            }
+          ],
+          "equippedHashes": [
+            "4af517aff9eaf412c52ccaa50a50619233116f2b31e4567956c32cda2daf994b",
+            "8060f6919d0884bb7f177c54d7aa21074ddae34110c1bcc8b4c38189902a7d54",
+            "135ceceabee423b9e1cb1295d7fe4bf4be3acfa8ed7dfcd3f6b3f2419649c087",
+            "d168171951c8ac25308fc515b50973b6776271a4b9e07627bfcbded4f6e35242",
+            "8f278f45826450dbbbb520e3c1d403020fb4cf735b464d780883461ceff6b8f4",
+            "ae1282d2142d542e2b8d1e1809bb90876524e6883db223e3ad65703e44d8cc39",
+            "c8ebc40e397705e2b3081415197efa20e21aee8f7bad1fe93646d4b18a9e0d7b",
+            "0d6ec3b89f30e638a1bc99034593b70893e1553642edca6dd2556ba15ee2e0bd",
+            "fcc62cc1387321ca033b304e271d0795bb77a5a031189642d6b9025ef2438065"
+          ],
+          "id": "eba2a922-cf0"
+        },
+        "up": {
+          "direction": "up",
+          "originalId": "3c69235f-bdd",
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "layerCount": 17,
+          "bones": 17,
+          "chains": 4,
+          "frames": [
+            {
+              "index": 0,
+              "tag": "idle",
+              "phase": null,
+              "hash": "a77be29aba5f9f352174e3b45c3c7f8f2268def9ea193ab430c7d5ef6cbffa97",
+              "bounds": {
+                "x": 7,
+                "y": 5,
+                "w": 18,
+                "h": 25
+              },
+              "connected": [
+                290
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    29
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 1,
+              "tag": "walk",
+              "phase": "Contact A",
+              "hash": "9985d640bb1f9d0bb8b300d86e4d9371bf329da2823a2d65182504c7b2f767c0",
+              "bounds": {
+                "x": 6,
+                "y": 5,
+                "w": 20,
+                "h": 25
+              },
+              "connected": [
+                292
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    29
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    27
+                  ]
+                }
+              }
+            },
+            {
+              "index": 2,
+              "tag": "walk",
+              "phase": "Down A",
+              "hash": "0d068e2aeea60ce080001f279ad434525797135e7d1d7d33e16a31627a9e821d",
+              "bounds": {
+                "x": 6,
+                "y": 5,
+                "w": 19,
+                "h": 25
+              },
+              "connected": [
+                294
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    29
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    28
+                  ]
+                }
+              }
+            },
+            {
+              "index": 3,
+              "tag": "walk",
+              "phase": "Passing A",
+              "hash": "9d3016cbf980677f25734412ef86241e386be56e343ff0f9abff65637f4017ea",
+              "bounds": {
+                "x": 7,
+                "y": 4,
+                "w": 18,
+                "h": 26
+              },
+              "connected": [
+                294
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 4,
+              "tag": "walk",
+              "phase": "Swing B",
+              "hash": "a1211716cd76b3923c279254801c060537c56e2699af1593a65187b4fbc9ae06",
+              "bounds": {
+                "x": 6,
+                "y": 4,
+                "w": 20,
+                "h": 26
+              },
+              "connected": [
+                299
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    27
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 5,
+              "tag": "walk",
+              "phase": "Contact B",
+              "hash": "a073c7ab997f380518232a6b7acb7cc7def33126dfc948d76ecccd24134314d8",
+              "bounds": {
+                "x": 6,
+                "y": 5,
+                "w": 20,
+                "h": 25
+              },
+              "connected": [
+                291
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    27
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 6,
+              "tag": "walk",
+              "phase": "Down B",
+              "hash": "4ce025914ce8ea02712d4023a8010be74e14fbf74fe8c09c6a47c3c2c8485b44",
+              "bounds": {
+                "x": 7,
+                "y": 5,
+                "w": 19,
+                "h": 25
+              },
+              "connected": [
+                294
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 7,
+              "tag": "walk",
+              "phase": "Passing B",
+              "hash": "428496b4000786174f7d55a4e6de0c7da6f5f6b18f127a554421176206bb7ef1",
+              "bounds": {
+                "x": 7,
+                "y": 4,
+                "w": 18,
+                "h": 26
+              },
+              "connected": [
+                294
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    29
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    28
+                  ]
+                }
+              }
+            },
+            {
+              "index": 8,
+              "tag": "walk",
+              "phase": "Swing A",
+              "hash": "107998c836f1225551aa5eefd724d26d852755702d933f039862d8f9ea9e71a8",
+              "bounds": {
+                "x": 6,
+                "y": 4,
+                "w": 20,
+                "h": 26
+              },
+              "connected": [
+                300
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    19.5,
+                    29
+                  ]
+                },
+                "near": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    10.5,
+                    27
+                  ]
+                }
+              }
+            }
+          ],
+          "contacts": [
+            {
+              "index": 0,
+              "phase": 0,
+              "role": "near",
+              "nominal": [
+                11,
+                27
+              ],
+              "visible": [
+                10.5,
+                27
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 1,
+              "phase": 1,
+              "role": "near",
+              "nominal": [
+                11,
+                28
+              ],
+              "visible": [
+                10.5,
+                28
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 2,
+              "phase": 2,
+              "role": "near",
+              "nominal": [
+                11,
+                29
+              ],
+              "visible": [
+                10.5,
+                29
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 4,
+              "phase": 0,
+              "role": "far",
+              "nominal": [
+                20,
+                27
+              ],
+              "visible": [
+                19.5,
+                27
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 5,
+              "phase": 1,
+              "role": "far",
+              "nominal": [
+                20,
+                28
+              ],
+              "visible": [
+                19.5,
+                28
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 6,
+              "phase": 2,
+              "role": "far",
+              "nominal": [
+                20,
+                29
+              ],
+              "visible": [
+                19.5,
+                29
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            }
+          ],
+          "equippedHashes": [
+            "5d2778b81550150973a379a35bd3eff53efa3e897821b76d87b34efc6ef93d1e",
+            "910452f098cededf13a9dc6da8e177dc176bbed576f6a7090bc6d29e18b3fbe9",
+            "902ac400d00bf1277ea407e3ae4574cf92a767d489704c4db718905f648ec166",
+            "596d78b07cd372c63f95028f9d282d9b5e6653bcfee3a08201b8815c794d4143",
+            "30314e1dcf3df450ae803073c8534cc0949ab071d3a3ba946d932e5b95adeffa",
+            "1e4761530c7a9fbedc3fa36e4c7c6bc0115cefee545e5224ca14878d73b68921",
+            "112ae50f8c77f90530a6802ca65a2b41757394b06bc23e99a5ebcc5476056258",
+            "fd76fa17d118a8cac0c1c0564dd34c2964be42078eb29097fc87e3acd0ef17ad",
+            "4c195c6027729b2080e2f3a1a507bf0348a76a4bcb40ef28f1ec620462663d41"
+          ],
+          "id": "4e49faef-0b5"
+        }
+      }
+    },
+    "tall": {
+      "profile": {
+        "id": "tall",
+        "name": "Tall fieldhand",
+        "canvas": [
+          32,
+          32
+        ],
+        "groundAnchor": [
+          16,
+          29
+        ],
+        "worldScale": 32,
+        "tileSize": 32,
+        "ms": 100,
+        "horizontalScreenSpeed": 20,
+        "verticalScreenSpeed": 10,
+        "declaredUpperLegWidth": 4,
+        "declaredShoulder": 4.5
+      },
+      "views": {
+        "down": {
+          "direction": "down",
+          "originalId": "208017fa-b87",
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "layerCount": 17,
+          "bones": 17,
+          "chains": 4,
+          "frames": [
+            {
+              "index": 0,
+              "tag": "idle",
+              "phase": null,
+              "hash": "8cda01eaf7078f1db8d4c96ed2b95081cf930d07659f6d540181a37de56742fb",
+              "bounds": {
+                "x": 9,
+                "y": 2,
+                "w": 13,
+                "h": 28
+              },
+              "connected": [
+                247
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    29
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 1,
+              "tag": "walk",
+              "phase": "Contact A",
+              "hash": "a15e2e7afa3c9bd0958c5bc9211eb74d599e81ca764ad9223c9702f3f82fcd76",
+              "bounds": {
+                "x": 8,
+                "y": 2,
+                "w": 15,
+                "h": 28
+              },
+              "connected": [
+                248
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    26
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 2,
+              "tag": "walk",
+              "phase": "Down A",
+              "hash": "d4181f4b01a686e96699da4dd6d4072760761c1555b40c93272d349be06089f0",
+              "bounds": {
+                "x": 9,
+                "y": 2,
+                "w": 14,
+                "h": 27
+              },
+              "connected": [
+                240
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    27
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    28
+                  ]
+                }
+              }
+            },
+            {
+              "index": 3,
+              "tag": "walk",
+              "phase": "Passing A",
+              "hash": "51194c7d7177212f53bc1ebeef7ece41d3bf032d982e89b6487d7163866f51dc",
+              "bounds": {
+                "x": 9,
+                "y": 1,
+                "w": 13,
+                "h": 28
+              },
+              "connected": [
+                243
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    27
+                  ]
+                }
+              }
+            },
+            {
+              "index": 4,
+              "tag": "walk",
+              "phase": "Swing B",
+              "hash": "5bb9f37f6e3644d42acd7a7554d1c75d4a7b864ac94fdd8f5b02be6a8832c54a",
+              "bounds": {
+                "x": 8,
+                "y": 1,
+                "w": 15,
+                "h": 29
+              },
+              "connected": [
+                255
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    29
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    26
+                  ]
+                }
+              }
+            },
+            {
+              "index": 5,
+              "tag": "walk",
+              "phase": "Contact B",
+              "hash": "8eaccb93187e3d47872e143073ff7d5f182787546e43194f63b12fce37f4741f",
+              "bounds": {
+                "x": 8,
+                "y": 2,
+                "w": 15,
+                "h": 28
+              },
+              "connected": [
+                248
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    29
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    26
+                  ]
+                }
+              }
+            },
+            {
+              "index": 6,
+              "tag": "walk",
+              "phase": "Down B",
+              "hash": "4c699e7dffb663034ac6639d19540fbe907009cdaf191d2e0aa010d8d9509d38",
+              "bounds": {
+                "x": 8,
+                "y": 2,
+                "w": 14,
+                "h": 27
+              },
+              "connected": [
+                239
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    27
+                  ]
+                }
+              }
+            },
+            {
+              "index": 7,
+              "tag": "walk",
+              "phase": "Passing B",
+              "hash": "3b58973babcac3482598cde90d2c83936e341eec27eec33cca8974af90827767",
+              "bounds": {
+                "x": 9,
+                "y": 1,
+                "w": 13,
+                "h": 28
+              },
+              "connected": [
+                243
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    27
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    28
+                  ]
+                }
+              }
+            },
+            {
+              "index": 8,
+              "tag": "walk",
+              "phase": "Swing A",
+              "hash": "21bda700698c61d5274b485b92dacfcc46ab4ecac629bb0b8ab3d4c1bda2d065",
+              "bounds": {
+                "x": 8,
+                "y": 1,
+                "w": 15,
+                "h": 29
+              },
+              "connected": [
+                255
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    26
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    29
+                  ]
+                }
+              }
+            }
+          ],
+          "contacts": [
+            {
+              "index": 0,
+              "phase": 0,
+              "role": "near",
+              "nominal": [
+                19,
+                29
+              ],
+              "visible": [
+                18.5,
+                29
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 1,
+              "phase": 1,
+              "role": "near",
+              "nominal": [
+                19,
+                28
+              ],
+              "visible": [
+                18.5,
+                28
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 2,
+              "phase": 2,
+              "role": "near",
+              "nominal": [
+                19,
+                27
+              ],
+              "visible": [
+                18.5,
+                27
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 4,
+              "phase": 0,
+              "role": "far",
+              "nominal": [
+                12,
+                29
+              ],
+              "visible": [
+                11.5,
+                29
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 5,
+              "phase": 1,
+              "role": "far",
+              "nominal": [
+                12,
+                28
+              ],
+              "visible": [
+                11.5,
+                28
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 6,
+              "phase": 2,
+              "role": "far",
+              "nominal": [
+                12,
+                27
+              ],
+              "visible": [
+                11.5,
+                27
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            }
+          ],
+          "equippedHashes": [
+            "f8de5d41d6a433e891af109f75d0c17a9a897bb707d4280493afb5ca5c714bac",
+            "fe3dd83d8f07e8844206065ded04b16e6e20bca34cb621615b75fdbd10d41b27",
+            "58f3f8938ca7c295f0c5590191b2f8a9814faf2ba5ed8209f0ceec2387ca3069",
+            "d269716ae5a1fa994a1c020480f454bf6923f9c5f604f2e4cfbe35a4bcdbbe34",
+            "3d04d5c28224749b89337040347d2b751ef0df0004771ff6db06ddce90552fc3",
+            "43f1e1a58f5e935fe14f77ff881773f4af2b0dae07b92912d3c3092c4af06303",
+            "ea8345faa32b01e95b2b8cb0739f4c1ac836cc896a14cb3df61a14abae24e448",
+            "5fc5932ed3a9260edc7a6f07a9f2f5e77661133d427198e0dc108e19b94eb2db",
+            "b87ebff3442a57e2b7a2fad64a4306783fabc5b5d50bb5901b96456f5e1c7933"
+          ],
+          "id": "908d4c90-de8"
+        },
+        "left": {
+          "direction": "left",
+          "originalId": "770b676d-bd7",
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "layerCount": 17,
+          "bones": 17,
+          "chains": 4,
+          "frames": [
+            {
+              "index": 0,
+              "tag": "idle",
+              "phase": null,
+              "hash": "8033a6cee7628b3fc66e7ef0a7ea02f77396644e990b60b6314b8c53108026bc",
+              "bounds": {
+                "x": 11,
+                "y": 2,
+                "w": 10,
+                "h": 28
+              },
+              "connected": [
+                212
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 14,
+                  "soleCount": 3,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    16,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 1,
+              "tag": "walk",
+              "phase": "Contact A",
+              "hash": "0a8184c831e592f3574fd99e4b21ad2849920df880cf57f8618dca959bee32bc",
+              "bounds": {
+                "x": 9,
+                "y": 2,
+                "w": 14,
+                "h": 28
+              },
+              "connected": [
+                222
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 3,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    11,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 2,
+              "tag": "walk",
+              "phase": "Down A",
+              "hash": "d909acd700405bc173954d95e31beabaeaf735bc969097b00bc5e35853ca33e5",
+              "bounds": {
+                "x": 11,
+                "y": 2,
+                "w": 10,
+                "h": 28
+              },
+              "connected": [
+                201
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 6,
+                  "soleCount": 2,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    13,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 3,
+              "tag": "walk",
+              "phase": "Passing A",
+              "hash": "f9e65f5fdbc73a23dc55c0dcfaaf6ba4b797f0656cccf2ba5f707048240fffbf",
+              "bounds": {
+                "x": 11,
+                "y": 1,
+                "w": 10,
+                "h": 29
+              },
+              "connected": [
+                203
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    15,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 4,
+              "tag": "walk",
+              "phase": "Swing B",
+              "hash": "2deb72a32f6c0a40f130bcf4e45efeebbb3f6f5545e2cb9895e3fe102b07bb10",
+              "bounds": {
+                "x": 10,
+                "y": 1,
+                "w": 12,
+                "h": 29
+              },
+              "connected": [
+                223
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    12,
+                    27
+                  ]
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    17,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 5,
+              "tag": "walk",
+              "phase": "Contact B",
+              "hash": "edd660747f81b9ebc5dbcc3ec8db053e609a171b403330df3f92652d3e7c0613",
+              "bounds": {
+                "x": 8,
+                "y": 2,
+                "w": 16,
+                "h": 27
+              },
+              "connected": [
+                213
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    10,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    18,
+                    27
+                  ]
+                }
+              }
+            },
+            {
+              "index": 6,
+              "tag": "walk",
+              "phase": "Down B",
+              "hash": "dc67cc29f0f881c65d8f4fbf6c245395855f63458c5d6384e962dbc725948ac7",
+              "bounds": {
+                "x": 10,
+                "y": 2,
+                "w": 12,
+                "h": 27
+              },
+              "connected": [
+                201
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 16,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    12,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    16,
+                    26
+                  ]
+                }
+              }
+            },
+            {
+              "index": 7,
+              "tag": "walk",
+              "phase": "Passing B",
+              "hash": "d6b5b8907b9d7cab2ebeb27ef2f88853252eda93ba899231478a4718e2e6cbce",
+              "bounds": {
+                "x": 11,
+                "y": 1,
+                "w": 10,
+                "h": 28
+              },
+              "connected": [
+                201
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 6,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    14,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    15,
+                    27
+                  ]
+                }
+              }
+            },
+            {
+              "index": 8,
+              "tag": "walk",
+              "phase": "Swing A",
+              "hash": "92fc783fb72ca0d77a5a6042c0d54d0f696762ff81abd2590505569f4b5f5a40",
+              "bounds": {
+                "x": 11,
+                "y": 1,
+                "w": 10,
+                "h": 28
+              },
+              "connected": [
+                210
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 3,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    13,
+                    28
+                  ]
+                }
+              }
+            }
+          ],
+          "contacts": [
+            {
+              "index": 0,
+              "phase": 0,
+              "role": "near",
+              "nominal": [
+                11,
+                29
+              ],
+              "visible": [
+                11,
+                29
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 1,
+              "phase": 1,
+              "role": "near",
+              "nominal": [
+                13,
+                29
+              ],
+              "visible": [
+                13,
+                29
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 2,
+              "phase": 2,
+              "role": "near",
+              "nominal": [
+                15,
+                29
+              ],
+              "visible": [
+                15,
+                29
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 4,
+              "phase": 0,
+              "role": "far",
+              "nominal": [
+                10,
+                28
+              ],
+              "visible": [
+                10,
+                28
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 5,
+              "phase": 1,
+              "role": "far",
+              "nominal": [
+                12,
+                28
+              ],
+              "visible": [
+                12,
+                28
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 6,
+              "phase": 2,
+              "role": "far",
+              "nominal": [
+                14,
+                28
+              ],
+              "visible": [
+                14,
+                28
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            }
+          ],
+          "equippedHashes": [
+            "7dfecf77ab45b591f3fc594379a849bf5c1f6134141b95bd3719d8818e0cb170",
+            "c1898f38ba72f849cc82df20f620efa348aba18921bccbdf89b6e76137b5ba18",
+            "37ef19c6e14f16e7399ae03b1c66479d39c619026bfcf29300bc4da0ac8c493f",
+            "dcc12d4162f119ddcd8ed667abadeb95ad8a2b8ceb4178e5148744fac9d23d20",
+            "7dda4f9f5e3eac263d36373d42fcb5959a012c0775eea57c1ae7b133df827623",
+            "19563cde139abfc76ab5f97623722da98673be4a49eb8734959d8327ed973ef0",
+            "75f9dbe6e3965c58083edba010889739d3cfb8ea4f883bdd394bf8a89ada7497",
+            "bf94ff8f341fc69887f59139dae4ac29f56e9475d328e3fd5b813ed8c7a9f2c8",
+            "c235d99a5040cf2a6a45a977ef5e3906181f05ffd912323d5c340015f2b58d6f"
+          ],
+          "id": "d9a07439-586"
+        },
+        "right": {
+          "direction": "right",
+          "originalId": "640c1263-ed3",
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "layerCount": 17,
+          "bones": 17,
+          "chains": 4,
+          "frames": [
+            {
+              "index": 0,
+              "tag": "idle",
+              "phase": null,
+              "hash": "42a3314165629ca499fd04afb6c5e481ac9c99e80eb9ce89b84bd5bcfac00f61",
+              "bounds": {
+                "x": 11,
+                "y": 2,
+                "w": 10,
+                "h": 28
+              },
+              "connected": [
+                212
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 14,
+                  "soleCount": 3,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    15,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 1,
+              "tag": "walk",
+              "phase": "Contact A",
+              "hash": "17eb833bacfc57bf0d687398baed90543704cccd2170fd313ad1f2e80dd58af8",
+              "bounds": {
+                "x": 9,
+                "y": 2,
+                "w": 14,
+                "h": 28
+              },
+              "connected": [
+                222
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 3,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    20,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 2,
+              "tag": "walk",
+              "phase": "Down A",
+              "hash": "1c1bc94a6ba8c6857db73473693ce21083f448f756732bfc968d21ac72e9ffff",
+              "bounds": {
+                "x": 11,
+                "y": 2,
+                "w": 10,
+                "h": 28
+              },
+              "connected": [
+                201
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 6,
+                  "soleCount": 2,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    18,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 3,
+              "tag": "walk",
+              "phase": "Passing A",
+              "hash": "ae97198819a27568d75666750ca05bf8d5e45a4335db5c77f0bc12626a070fc2",
+              "bounds": {
+                "x": 11,
+                "y": 1,
+                "w": 10,
+                "h": 29
+              },
+              "connected": [
+                203
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 4,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    16,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 4,
+              "tag": "walk",
+              "phase": "Swing B",
+              "hash": "6d83a2c75bc0c5a7f23696cc2b69b92c7d2a9b6efbb194f8213e35e79b0b6199",
+              "bounds": {
+                "x": 10,
+                "y": 1,
+                "w": 12,
+                "h": 29
+              },
+              "connected": [
+                223
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    19,
+                    27
+                  ]
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    14,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 5,
+              "tag": "walk",
+              "phase": "Contact B",
+              "hash": "dd63ba7779cce66524d30e7f08c984fa5f04fb9034b1668bd2b70e520b29a309",
+              "bounds": {
+                "x": 8,
+                "y": 2,
+                "w": 16,
+                "h": 27
+              },
+              "connected": [
+                213
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    21,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    13,
+                    27
+                  ]
+                }
+              }
+            },
+            {
+              "index": 6,
+              "tag": "walk",
+              "phase": "Down B",
+              "hash": "de0aee52a9c15ebb6fdb874cafc6f3e587f9d4423561f52e97533f46d7682eb8",
+              "bounds": {
+                "x": 10,
+                "y": 2,
+                "w": 12,
+                "h": 27
+              },
+              "connected": [
+                201
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 16,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    19,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    15,
+                    26
+                  ]
+                }
+              }
+            },
+            {
+              "index": 7,
+              "tag": "walk",
+              "phase": "Passing B",
+              "hash": "492086336c2cb0e297dd4d91486e81458631026d9ef24da30865a26cac3ff0ed",
+              "bounds": {
+                "x": 11,
+                "y": 1,
+                "w": 10,
+                "h": 28
+              },
+              "connected": [
+                201
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 6,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    17,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    16,
+                    27
+                  ]
+                }
+              }
+            },
+            {
+              "index": 8,
+              "tag": "walk",
+              "phase": "Swing A",
+              "hash": "ab0ec56c08d6744593ed3809e01fef640bc168368c6d4a1aea2b9a0051f5b9c7",
+              "bounds": {
+                "x": 11,
+                "y": 1,
+                "w": 10,
+                "h": 28
+              },
+              "connected": [
+                210
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 12,
+                  "soleCount": 3,
+                  "fullSoleCount": 5,
+                  "visible": null
+                },
+                "near": {
+                  "visibleCount": 21,
+                  "soleCount": 5,
+                  "fullSoleCount": 5,
+                  "visible": [
+                    18,
+                    28
+                  ]
+                }
+              }
+            }
+          ],
+          "contacts": [
+            {
+              "index": 0,
+              "phase": 0,
+              "role": "near",
+              "nominal": [
+                20,
+                29
+              ],
+              "visible": [
+                20,
+                29
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 1,
+              "phase": 1,
+              "role": "near",
+              "nominal": [
+                18,
+                29
+              ],
+              "visible": [
+                18,
+                29
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 2,
+              "phase": 2,
+              "role": "near",
+              "nominal": [
+                16,
+                29
+              ],
+              "visible": [
+                16,
+                29
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 4,
+              "phase": 0,
+              "role": "far",
+              "nominal": [
+                21,
+                28
+              ],
+              "visible": [
+                21,
+                28
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 5,
+              "phase": 1,
+              "role": "far",
+              "nominal": [
+                19,
+                28
+              ],
+              "visible": [
+                19,
+                28
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            },
+            {
+              "index": 6,
+              "phase": 2,
+              "role": "far",
+              "nominal": [
+                17,
+                28
+              ],
+              "visible": [
+                17,
+                28
+              ],
+              "visibleSoleCount": 5,
+              "fullSoleCount": 5
+            }
+          ],
+          "equippedHashes": [
+            "743aa1f1b29ad90c6b9ebc4aff3f4adcecbe77c672cc2a4ddea6ad29db7579ba",
+            "977aa86ef1921e3e46723a1904dfcdc56058c54b1095eaf4538cb83437b53e72",
+            "1a9c30bd869ee68e64edab025d38e3754b889209d554141db3b6d8bac9e5992d",
+            "6962567eb19819cc52e90ab8680111446f56c1134d468341c6c766bd8989582d",
+            "32003ab513650ae8257b89bd9841b75b26e90e8a5d797b038f36392cf3e51331",
+            "fe5270198cd23faa63d221cc1291143e8f41d7bb54ead925055c597bbe1bf01c",
+            "9fdc20f327415efcbf27f62c5bac125c23244e0d046db1ed5ebd696fcdfd162f",
+            "e7ab8ce832167933779d84b4e521ae6707118cc71ea83ea7fa717eaf138f65dd",
+            "455947aa16eab7883ee4b0c445fb1ddd5d4ce72f6bc01c1f9235a68c556ef4de"
+          ],
+          "id": "56c9db2e-176"
+        },
+        "up": {
+          "direction": "up",
+          "originalId": "77caffcb-202",
+          "anchor": [
+            0.5,
+            0.90625
+          ],
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "layerCount": 17,
+          "bones": 17,
+          "chains": 4,
+          "frames": [
+            {
+              "index": 0,
+              "tag": "idle",
+              "phase": null,
+              "hash": "5a269cedce56104cd34603ef31e0c81e1bb6e5e6f0040b578cac17b749120a8c",
+              "bounds": {
+                "x": 9,
+                "y": 2,
+                "w": 13,
+                "h": 28
+              },
+              "connected": [
+                247
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    29
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 1,
+              "tag": "walk",
+              "phase": "Contact A",
+              "hash": "50d37c11d59a76c9e8c2bd944ccd7f3e6be14283c7b0b3bb72560f3553ea691c",
+              "bounds": {
+                "x": 8,
+                "y": 2,
+                "w": 15,
+                "h": 28
+              },
+              "connected": [
+                248
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    29
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    26
+                  ]
+                }
+              }
+            },
+            {
+              "index": 2,
+              "tag": "walk",
+              "phase": "Down A",
+              "hash": "798e0428b85fb9bea9b31c6e2ee0012108263b928533db410230c805c87e3962",
+              "bounds": {
+                "x": 8,
+                "y": 2,
+                "w": 14,
+                "h": 27
+              },
+              "connected": [
+                244
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    27
+                  ]
+                }
+              }
+            },
+            {
+              "index": 3,
+              "tag": "walk",
+              "phase": "Passing A",
+              "hash": "735f6adb4c404f89efb4660183af61a4df12215dcecf3fbf9035dab486cdff99",
+              "bounds": {
+                "x": 9,
+                "y": 1,
+                "w": 13,
+                "h": 28
+              },
+              "connected": [
+                243
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    27
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    28
+                  ]
+                }
+              }
+            },
+            {
+              "index": 4,
+              "tag": "walk",
+              "phase": "Swing B",
+              "hash": "b899b70613818fe93f53f7eea8a20d938875c8d9d1a1324532fe4b004738bbcb",
+              "bounds": {
+                "x": 8,
+                "y": 1,
+                "w": 15,
+                "h": 29
+              },
+              "connected": [
+                255
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    26
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 5,
+              "tag": "walk",
+              "phase": "Contact B",
+              "hash": "fbf2d49284dd78be6b6244940b7bad375b2fa4434f49e9f1c6e68c3785a1d62b",
+              "bounds": {
+                "x": 8,
+                "y": 2,
+                "w": 15,
+                "h": 28
+              },
+              "connected": [
+                248
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    26
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    29
+                  ]
+                }
+              }
+            },
+            {
+              "index": 6,
+              "tag": "walk",
+              "phase": "Down B",
+              "hash": "a4520c6a268f849a2fd4400ee776b3d23bf3067ad7ce9cdb6713a9226ed7b4c2",
+              "bounds": {
+                "x": 9,
+                "y": 2,
+                "w": 14,
+                "h": 27
+              },
+              "connected": [
+                245
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    27
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    28
+                  ]
+                }
+              }
+            },
+            {
+              "index": 7,
+              "tag": "walk",
+              "phase": "Passing B",
+              "hash": "b56c59def1bf24cae29f28c0a6e9f5e76a89feaa70c171914aa4d7b48043a1d2",
+              "bounds": {
+                "x": 9,
+                "y": 1,
+                "w": 13,
+                "h": 28
+              },
+              "connected": [
+                243
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    28
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    27
+                  ]
+                }
+              }
+            },
+            {
+              "index": 8,
+              "tag": "walk",
+              "phase": "Swing A",
+              "hash": "1e5f4e6bc8fc98b27556498ff89b83f62eaa781cc68979750ca5e94e2c5a2eac",
+              "bounds": {
+                "x": 8,
+                "y": 1,
+                "w": 15,
+                "h": 29
+              },
+              "connected": [
+                255
+              ],
+              "soles": {
+                "far": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    18.5,
+                    29
+                  ]
+                },
+                "near": {
+                  "visibleCount": 17,
+                  "soleCount": 4,
+                  "fullSoleCount": 4,
+                  "visible": [
+                    11.5,
+                    26
+                  ]
+                }
+              }
+            }
+          ],
+          "contacts": [
+            {
+              "index": 0,
+              "phase": 0,
+              "role": "near",
+              "nominal": [
+                12,
+                26
+              ],
+              "visible": [
+                11.5,
+                26
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 1,
+              "phase": 1,
+              "role": "near",
+              "nominal": [
+                12,
+                27
+              ],
+              "visible": [
+                11.5,
+                27
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 2,
+              "phase": 2,
+              "role": "near",
+              "nominal": [
+                12,
+                28
+              ],
+              "visible": [
+                11.5,
+                28
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 4,
+              "phase": 0,
+              "role": "far",
+              "nominal": [
+                19,
+                26
+              ],
+              "visible": [
+                18.5,
+                26
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 5,
+              "phase": 1,
+              "role": "far",
+              "nominal": [
+                19,
+                27
+              ],
+              "visible": [
+                18.5,
+                27
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            },
+            {
+              "index": 6,
+              "phase": 2,
+              "role": "far",
+              "nominal": [
+                19,
+                28
+              ],
+              "visible": [
+                18.5,
+                28
+              ],
+              "visibleSoleCount": 4,
+              "fullSoleCount": 4
+            }
+          ],
+          "equippedHashes": [
+            "bfa21226ee70d8247acb3bc46e305691d3c1f6fd8565c1b6d631f91c9299400d",
+            "537d11ad79e672ffc025acfdb33634521e9ff6d4a25368597654bc7dc89dd32e",
+            "cff021df0f6f312d88659c07dbd634b3a5f22cccaec5034be0b5e5949bb49a71",
+            "acd2b65b35c4dcd8b4df7b2dfc584715c035474b2ce57d3c8c6c596ce20b24de",
+            "97c72a7bc0fa8b0c69a8f4eaf10c90eb3f755a2f9ebe9ac3d934627085c308ac",
+            "e1aee237a344100ba68e24f66549fc09a25404f0987c6b2a77f64ea2b9ab3e61",
+            "8576212f976ec67c6ba352bde0069b8d60b8a5b64b93ab2238f3a2671a839e61",
+            "55fd5ff8042be51e2280b3a13edc615e246b2d41ab61dd15335ef66a9f93a0c4",
+            "8c1d3619792d6728fbbba1c605f7571d450cf8bff465648a32fa8039cf17a693"
+          ],
+          "id": "fa64e1f4-f96"
+        }
+      }
+    }
+  },
+  "transfers": [
+    {
+      "direction": "down",
+      "method": "link-basis-fk-v1",
+      "source": "0ff1ea10-445",
+      "target": "908d4c90-de8",
+      "strictRejected": true,
+      "distinctRenders": 4,
+      "sourceDistinct": 2,
+      "linkRotations": [
+        {
+          "sourceBoneId": "far-foot",
+          "targetBoneId": "far-foot",
+          "degrees": -8.130102354155978
+        },
+        {
+          "sourceBoneId": "far-upper-arm",
+          "targetBoneId": "far-upper-arm",
+          "degrees": 3.1798301198642345
+        },
+        {
+          "sourceBoneId": "near-shin",
+          "targetBoneId": "near-shin",
+          "degrees": 4.398705354995536
+        },
+        {
+          "sourceBoneId": "near-upper-arm",
+          "targetBoneId": "near-upper-arm",
+          "degrees": -4.573921259900863
+        }
+      ],
+      "frames": [
+        {
+          "index": 9,
+          "sourceIndex": 9,
+          "sha": "8cda01eaf7078f1db8d4c96ed2b95081cf930d07659f6d540181a37de56742fb",
+          "sourceSha": "7a9f45cc68b8fc99c8839ca499ed4c4653b86ffc9659ee07c86ed8b26d90ddad",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        },
+        {
+          "index": 10,
+          "sourceIndex": 10,
+          "sha": "cc3fc4ba6a37e0ec31275fd1d27e68356a183df8d8b6ef5a9126efd7db13624c",
+          "sourceSha": "7a9f45cc68b8fc99c8839ca499ed4c4653b86ffc9659ee07c86ed8b26d90ddad",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        },
+        {
+          "index": 11,
+          "sourceIndex": 11,
+          "sha": "3d8076a466e092d1775589351555d5d095a992f2a53c790a970067235ef77123",
+          "sourceSha": "cbba320a51082913e09a149c7ee3e92a7744ce5fc56d676688bbc3c2c4335567",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        },
+        {
+          "index": 12,
+          "sourceIndex": 12,
+          "sha": "9a1ab351c669aee3bbd2c3e39aeb8fd1d53ddc8f0d0f4c0e76d6b02fb82dfbad",
+          "sourceSha": "7a9f45cc68b8fc99c8839ca499ed4c4653b86ffc9659ee07c86ed8b26d90ddad",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        }
+      ],
+      "sourceAndOldFramesExact": true,
+      "previewHash": "fcc397d3efc871279807a2e48d1fd5420028f65cd29d104a1ae53847fa17687e",
+      "applied": 4
+    },
+    {
+      "direction": "left",
+      "method": "link-basis-fk-v1",
+      "source": "49b80124-575",
+      "target": "d9a07439-586",
+      "strictRejected": true,
+      "distinctRenders": 4,
+      "sourceDistinct": 4,
+      "linkRotations": [
+        {
+          "sourceBoneId": "far-foot",
+          "targetBoneId": "far-foot",
+          "degrees": 8.130102354155978
+        },
+        {
+          "sourceBoneId": "far-upper-arm",
+          "targetBoneId": "far-upper-arm",
+          "degrees": 11.309932474020215
+        },
+        {
+          "sourceBoneId": "near-foot",
+          "targetBoneId": "near-foot",
+          "degrees": 8.130102354155978
+        }
+      ],
+      "frames": [
+        {
+          "index": 9,
+          "sourceIndex": 9,
+          "sha": "8033a6cee7628b3fc66e7ef0a7ea02f77396644e990b60b6314b8c53108026bc",
+          "sourceSha": "5165fb2cb8a198431839a732976a20c9b7e056c853131c0128e8b6be5c39e0a9",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        },
+        {
+          "index": 10,
+          "sourceIndex": 10,
+          "sha": "8def869b30ecbc2bd7d2a660a1523023a00d8bf2dd500f8b46b3edaa4b86177e",
+          "sourceSha": "024f4186e7648262858c1f3535bbac7adccea7184effb3e0a80c2634dceca3b4",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        },
+        {
+          "index": 11,
+          "sourceIndex": 11,
+          "sha": "c1e161d4bec190f2668f725d40fb4a0c54332ca32761a24f6924234bb2a0a629",
+          "sourceSha": "f91a4895f99de3c399a506efcff4491eb797cd01e72b9f8c4dcb335feecf2898",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        },
+        {
+          "index": 12,
+          "sourceIndex": 12,
+          "sha": "47cdef0668c88a1c507b12adac0870b33844c361ee67ad0316690faf8cfb4d34",
+          "sourceSha": "84eab173e5f274514242f6085a7e2c2ea857cf80653228ba1f56257aec4ed300",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        }
+      ],
+      "sourceAndOldFramesExact": true,
+      "previewHash": "0b828a449a3253420de05ee2b55092b02bb7d463cdbb01c72412d61156f6b7dd",
+      "applied": 4
+    },
+    {
+      "direction": "right",
+      "method": "link-basis-fk-v1",
+      "source": "eba2a922-cf0",
+      "target": "56c9db2e-176",
+      "strictRejected": true,
+      "distinctRenders": 3,
+      "sourceDistinct": 2,
+      "linkRotations": [
+        {
+          "sourceBoneId": "far-foot",
+          "targetBoneId": "far-foot",
+          "degrees": -8.130102354155978
+        },
+        {
+          "sourceBoneId": "far-upper-arm",
+          "targetBoneId": "far-upper-arm",
+          "degrees": -11.309932474020215
+        },
+        {
+          "sourceBoneId": "hips",
+          "targetBoneId": "hips",
+          "degrees": 3.1221304621157087
+        },
+        {
+          "sourceBoneId": "near-foot",
+          "targetBoneId": "near-foot",
+          "degrees": -8.130102354155978
+        }
+      ],
+      "frames": [
+        {
+          "index": 9,
+          "sourceIndex": 9,
+          "sha": "42a3314165629ca499fd04afb6c5e481ac9c99e80eb9ce89b84bd5bcfac00f61",
+          "sourceSha": "d1a53b3b5a87d0407b84c01c9aef8545a9f6be7ba277a1e07e84f00c81940c0c",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        },
+        {
+          "index": 10,
+          "sourceIndex": 10,
+          "sha": "42a3314165629ca499fd04afb6c5e481ac9c99e80eb9ce89b84bd5bcfac00f61",
+          "sourceSha": "d1a53b3b5a87d0407b84c01c9aef8545a9f6be7ba277a1e07e84f00c81940c0c",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        },
+        {
+          "index": 11,
+          "sourceIndex": 11,
+          "sha": "68528adcbd356a0358aa6b248d827d3d649994baef9557f635b8099be7e04124",
+          "sourceSha": "8e231669f3461560c21183392a2e03b7ba29a133436d083cff3364573f4c5c5c",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        },
+        {
+          "index": 12,
+          "sourceIndex": 12,
+          "sha": "964dd54373714dae0547c592cde4fbd4fd8464a23c50c0a688293efe68d523af",
+          "sourceSha": "d1a53b3b5a87d0407b84c01c9aef8545a9f6be7ba277a1e07e84f00c81940c0c",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        }
+      ],
+      "sourceAndOldFramesExact": true,
+      "previewHash": "070273b22a8eb939b7a9db8f0bfd25a21cfcdcccddd9d438ef9dc74301f5d074",
+      "applied": 4
+    },
+    {
+      "direction": "up",
+      "method": "link-basis-fk-v1",
+      "source": "4e49faef-0b5",
+      "target": "fa64e1f4-f96",
+      "strictRejected": true,
+      "distinctRenders": 4,
+      "sourceDistinct": 2,
+      "linkRotations": [
+        {
+          "sourceBoneId": "far-shin",
+          "targetBoneId": "far-shin",
+          "degrees": 4.398705354995536
+        },
+        {
+          "sourceBoneId": "far-upper-arm",
+          "targetBoneId": "far-upper-arm",
+          "degrees": -4.573921259900863
+        },
+        {
+          "sourceBoneId": "near-foot",
+          "targetBoneId": "near-foot",
+          "degrees": -8.130102354155978
+        },
+        {
+          "sourceBoneId": "near-upper-arm",
+          "targetBoneId": "near-upper-arm",
+          "degrees": 3.1798301198642345
+        }
+      ],
+      "frames": [
+        {
+          "index": 9,
+          "sourceIndex": 9,
+          "sha": "5a269cedce56104cd34603ef31e0c81e1bb6e5e6f0040b578cac17b749120a8c",
+          "sourceSha": "a77be29aba5f9f352174e3b45c3c7f8f2268def9ea193ab430c7d5ef6cbffa97",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        },
+        {
+          "index": 10,
+          "sourceIndex": 10,
+          "sha": "badd4d839760bc9fa77e832553191c01495c0af8ec37f20acca68783ad1f0a8f",
+          "sourceSha": "a77be29aba5f9f352174e3b45c3c7f8f2268def9ea193ab430c7d5ef6cbffa97",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        },
+        {
+          "index": 11,
+          "sourceIndex": 11,
+          "sha": "9212b70570040a5592667e4ceb4bc6468a73e3736f82051f0795342f096a5c13",
+          "sourceSha": "19c7017b4d25ff4c456c98261dd7907f349bf985d84a536939541221a8c66c00",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        },
+        {
+          "index": 12,
+          "sourceIndex": 12,
+          "sha": "f2cce5d909c9ed77befe4767ca2da3b8728c3463391e60bfbd701b1104a9d539",
+          "sourceSha": "a77be29aba5f9f352174e3b45c3c7f8f2268def9ea193ab430c7d5ef6cbffa97",
+          "connectedComponents": 1,
+          "sourceConnectedComponents": 1
+        }
+      ],
+      "sourceAndOldFramesExact": true,
+      "previewHash": "77cab49a70d5475bf5e882bd6b55f93bcf7f0a2c1c2341d66e051bbe42b3b07c",
+      "applied": 4
+    }
+  ],
+  "portableExact": 104,
+  "sdkExact": 104,
+  "engineExports": {
+    "godot": {
+      "clips": 24,
+      "frames": 104,
+      "atlasRGBAExact": true
+    },
+    "phaser": {
+      "clips": 24,
+      "frames": 104,
+      "atlasRGBAExact": true
+    }
+  },
+  "drift": [
+    {
+      "profile": "stout",
+      "d": "down",
+      "role": "far",
+      "screenVelocity": [
+        0,
+        9.523809523809524
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": 0,
+      "status": "full-visible",
+      "samples": [
+        {
+          "index": 4,
+          "phase": 0,
+          "role": "far",
+          "nominal": [
+            11,
+            29
+          ],
+          "visible": [
+            10.5,
+            29
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 5,
+          "phase": 1,
+          "role": "far",
+          "nominal": [
+            11,
+            28
+          ],
+          "visible": [
+            10.5,
+            28
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 6,
+          "phase": 2,
+          "role": "far",
+          "nominal": [
+            11,
+            27
+          ],
+          "visible": [
+            10.5,
+            27
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        }
+      ]
+    },
+    {
+      "profile": "stout",
+      "d": "down",
+      "role": "near",
+      "screenVelocity": [
+        0,
+        9.523809523809524
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": 0,
+      "status": "full-visible",
+      "samples": [
+        {
+          "index": 0,
+          "phase": 0,
+          "role": "near",
+          "nominal": [
+            20,
+            29
+          ],
+          "visible": [
+            19.5,
+            29
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 1,
+          "phase": 1,
+          "role": "near",
+          "nominal": [
+            20,
+            28
+          ],
+          "visible": [
+            19.5,
+            28
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 2,
+          "phase": 2,
+          "role": "near",
+          "nominal": [
+            20,
+            27
+          ],
+          "visible": [
+            19.5,
+            27
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        }
+      ]
+    },
+    {
+      "profile": "stout",
+      "d": "left",
+      "role": "far",
+      "screenVelocity": [
+        -9.523809523809524,
+        0
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": null,
+      "status": "occluded-unknown",
+      "samples": [
+        {
+          "index": 4,
+          "phase": 0,
+          "role": "far",
+          "nominal": [
+            11,
+            28
+          ],
+          "visible": [
+            11,
+            28
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 5,
+          "phase": 1,
+          "role": "far",
+          "nominal": [
+            12,
+            28
+          ],
+          "visible": [
+            12,
+            28
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 6,
+          "phase": 2,
+          "role": "far",
+          "nominal": [
+            13,
+            28
+          ],
+          "visible": null,
+          "visibleSoleCount": 1,
+          "fullSoleCount": 5
+        }
+      ]
+    },
+    {
+      "profile": "stout",
+      "d": "left",
+      "role": "near",
+      "screenVelocity": [
+        -9.523809523809524,
+        0
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": 0,
+      "status": "full-visible",
+      "samples": [
+        {
+          "index": 0,
+          "phase": 0,
+          "role": "near",
+          "nominal": [
+            12,
+            29
+          ],
+          "visible": [
+            12,
+            29
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 1,
+          "phase": 1,
+          "role": "near",
+          "nominal": [
+            13,
+            29
+          ],
+          "visible": [
+            13,
+            29
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 2,
+          "phase": 2,
+          "role": "near",
+          "nominal": [
+            14,
+            29
+          ],
+          "visible": [
+            14,
+            29
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        }
+      ]
+    },
+    {
+      "profile": "stout",
+      "d": "right",
+      "role": "far",
+      "screenVelocity": [
+        9.523809523809524,
+        0
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": null,
+      "status": "occluded-unknown",
+      "samples": [
+        {
+          "index": 4,
+          "phase": 0,
+          "role": "far",
+          "nominal": [
+            20,
+            28
+          ],
+          "visible": [
+            20,
+            28
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 5,
+          "phase": 1,
+          "role": "far",
+          "nominal": [
+            19,
+            28
+          ],
+          "visible": [
+            19,
+            28
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 6,
+          "phase": 2,
+          "role": "far",
+          "nominal": [
+            18,
+            28
+          ],
+          "visible": null,
+          "visibleSoleCount": 1,
+          "fullSoleCount": 5
+        }
+      ]
+    },
+    {
+      "profile": "stout",
+      "d": "right",
+      "role": "near",
+      "screenVelocity": [
+        9.523809523809524,
+        0
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": 0,
+      "status": "full-visible",
+      "samples": [
+        {
+          "index": 0,
+          "phase": 0,
+          "role": "near",
+          "nominal": [
+            19,
+            29
+          ],
+          "visible": [
+            19,
+            29
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 1,
+          "phase": 1,
+          "role": "near",
+          "nominal": [
+            18,
+            29
+          ],
+          "visible": [
+            18,
+            29
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 2,
+          "phase": 2,
+          "role": "near",
+          "nominal": [
+            17,
+            29
+          ],
+          "visible": [
+            17,
+            29
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        }
+      ]
+    },
+    {
+      "profile": "stout",
+      "d": "up",
+      "role": "far",
+      "screenVelocity": [
+        0,
+        -9.523809523809524
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": 0,
+      "status": "full-visible",
+      "samples": [
+        {
+          "index": 4,
+          "phase": 0,
+          "role": "far",
+          "nominal": [
+            20,
+            27
+          ],
+          "visible": [
+            19.5,
+            27
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 5,
+          "phase": 1,
+          "role": "far",
+          "nominal": [
+            20,
+            28
+          ],
+          "visible": [
+            19.5,
+            28
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 6,
+          "phase": 2,
+          "role": "far",
+          "nominal": [
+            20,
+            29
+          ],
+          "visible": [
+            19.5,
+            29
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        }
+      ]
+    },
+    {
+      "profile": "stout",
+      "d": "up",
+      "role": "near",
+      "screenVelocity": [
+        0,
+        -9.523809523809524
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": 0,
+      "status": "full-visible",
+      "samples": [
+        {
+          "index": 0,
+          "phase": 0,
+          "role": "near",
+          "nominal": [
+            11,
+            27
+          ],
+          "visible": [
+            10.5,
+            27
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 1,
+          "phase": 1,
+          "role": "near",
+          "nominal": [
+            11,
+            28
+          ],
+          "visible": [
+            10.5,
+            28
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 2,
+          "phase": 2,
+          "role": "near",
+          "nominal": [
+            11,
+            29
+          ],
+          "visible": [
+            10.5,
+            29
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        }
+      ]
+    },
+    {
+      "profile": "tall",
+      "d": "down",
+      "role": "far",
+      "screenVelocity": [
+        0,
+        10
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": 0,
+      "status": "full-visible",
+      "samples": [
+        {
+          "index": 4,
+          "phase": 0,
+          "role": "far",
+          "nominal": [
+            12,
+            29
+          ],
+          "visible": [
+            11.5,
+            29
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 5,
+          "phase": 1,
+          "role": "far",
+          "nominal": [
+            12,
+            28
+          ],
+          "visible": [
+            11.5,
+            28
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 6,
+          "phase": 2,
+          "role": "far",
+          "nominal": [
+            12,
+            27
+          ],
+          "visible": [
+            11.5,
+            27
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        }
+      ]
+    },
+    {
+      "profile": "tall",
+      "d": "down",
+      "role": "near",
+      "screenVelocity": [
+        0,
+        10
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": 0,
+      "status": "full-visible",
+      "samples": [
+        {
+          "index": 0,
+          "phase": 0,
+          "role": "near",
+          "nominal": [
+            19,
+            29
+          ],
+          "visible": [
+            18.5,
+            29
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 1,
+          "phase": 1,
+          "role": "near",
+          "nominal": [
+            19,
+            28
+          ],
+          "visible": [
+            18.5,
+            28
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 2,
+          "phase": 2,
+          "role": "near",
+          "nominal": [
+            19,
+            27
+          ],
+          "visible": [
+            18.5,
+            27
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        }
+      ]
+    },
+    {
+      "profile": "tall",
+      "d": "left",
+      "role": "far",
+      "screenVelocity": [
+        -20,
+        0
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": 0,
+      "status": "full-visible",
+      "samples": [
+        {
+          "index": 4,
+          "phase": 0,
+          "role": "far",
+          "nominal": [
+            10,
+            28
+          ],
+          "visible": [
+            10,
+            28
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 5,
+          "phase": 1,
+          "role": "far",
+          "nominal": [
+            12,
+            28
+          ],
+          "visible": [
+            12,
+            28
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 6,
+          "phase": 2,
+          "role": "far",
+          "nominal": [
+            14,
+            28
+          ],
+          "visible": [
+            14,
+            28
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        }
+      ]
+    },
+    {
+      "profile": "tall",
+      "d": "left",
+      "role": "near",
+      "screenVelocity": [
+        -20,
+        0
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": 0,
+      "status": "full-visible",
+      "samples": [
+        {
+          "index": 0,
+          "phase": 0,
+          "role": "near",
+          "nominal": [
+            11,
+            29
+          ],
+          "visible": [
+            11,
+            29
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 1,
+          "phase": 1,
+          "role": "near",
+          "nominal": [
+            13,
+            29
+          ],
+          "visible": [
+            13,
+            29
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 2,
+          "phase": 2,
+          "role": "near",
+          "nominal": [
+            15,
+            29
+          ],
+          "visible": [
+            15,
+            29
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        }
+      ]
+    },
+    {
+      "profile": "tall",
+      "d": "right",
+      "role": "far",
+      "screenVelocity": [
+        20,
+        0
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": 0,
+      "status": "full-visible",
+      "samples": [
+        {
+          "index": 4,
+          "phase": 0,
+          "role": "far",
+          "nominal": [
+            21,
+            28
+          ],
+          "visible": [
+            21,
+            28
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 5,
+          "phase": 1,
+          "role": "far",
+          "nominal": [
+            19,
+            28
+          ],
+          "visible": [
+            19,
+            28
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 6,
+          "phase": 2,
+          "role": "far",
+          "nominal": [
+            17,
+            28
+          ],
+          "visible": [
+            17,
+            28
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        }
+      ]
+    },
+    {
+      "profile": "tall",
+      "d": "right",
+      "role": "near",
+      "screenVelocity": [
+        20,
+        0
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": 0,
+      "status": "full-visible",
+      "samples": [
+        {
+          "index": 0,
+          "phase": 0,
+          "role": "near",
+          "nominal": [
+            20,
+            29
+          ],
+          "visible": [
+            20,
+            29
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 1,
+          "phase": 1,
+          "role": "near",
+          "nominal": [
+            18,
+            29
+          ],
+          "visible": [
+            18,
+            29
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        },
+        {
+          "index": 2,
+          "phase": 2,
+          "role": "near",
+          "nominal": [
+            16,
+            29
+          ],
+          "visible": [
+            16,
+            29
+          ],
+          "visibleSoleCount": 5,
+          "fullSoleCount": 5
+        }
+      ]
+    },
+    {
+      "profile": "tall",
+      "d": "up",
+      "role": "far",
+      "screenVelocity": [
+        0,
+        -10
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": 0,
+      "status": "full-visible",
+      "samples": [
+        {
+          "index": 4,
+          "phase": 0,
+          "role": "far",
+          "nominal": [
+            19,
+            26
+          ],
+          "visible": [
+            18.5,
+            26
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 5,
+          "phase": 1,
+          "role": "far",
+          "nominal": [
+            19,
+            27
+          ],
+          "visible": [
+            18.5,
+            27
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 6,
+          "phase": 2,
+          "role": "far",
+          "nominal": [
+            19,
+            28
+          ],
+          "visible": [
+            18.5,
+            28
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        }
+      ]
+    },
+    {
+      "profile": "tall",
+      "d": "up",
+      "role": "near",
+      "screenVelocity": [
+        0,
+        -10
+      ],
+      "nominalDrift": 0,
+      "visibleSoleDrift": 0,
+      "status": "full-visible",
+      "samples": [
+        {
+          "index": 0,
+          "phase": 0,
+          "role": "near",
+          "nominal": [
+            12,
+            26
+          ],
+          "visible": [
+            11.5,
+            26
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 1,
+          "phase": 1,
+          "role": "near",
+          "nominal": [
+            12,
+            27
+          ],
+          "visible": [
+            11.5,
+            27
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        },
+        {
+          "index": 2,
+          "phase": 2,
+          "role": "near",
+          "nominal": [
+            12,
+            28
+          ],
+          "visible": [
+            11.5,
+            28
+          ],
+          "visibleSoleCount": 4,
+          "fullSoleCount": 4
+        }
+      ]
+    }
+  ],
+  "source36Exact": 36,
+  "source350": "historical branch untouched; 350 pack not re-imported in this replay",
+  "nativeAuthoredFrames": 72,
+  "totalFrames": 104,
+  "clips": 24
+}

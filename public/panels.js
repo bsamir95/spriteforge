@@ -936,7 +936,8 @@ function motionPackDialog(a,candidates,apply){
     if(needsMapping())args.retarget={
       boneMap:source().skeleton.bones.map((b,i)=>({sourceBoneId:b.id,targetBoneId:form.elements['packBone'+i].value})),
       chainMap:source().skeleton.chains.flatMap((c,i)=>form.elements['packChain'+i].value?[{sourceChainId:c.id,targetChainId:form.elements['packChain'+i].value}]:[]),
-      rootScale:Number(form.elements.packRootScale.value)
+      rootScale:Number(form.elements.packRootScale.value),
+      ...(form.elements.packLinkBasis?.checked?{restBasis:'link'}:{})
     }
     if(artOn())args.artwork={layerPairs:artPairs(),copyLayerOrder:!!form.elements.packArtOrder?.checked}
     if(form.elements.packStripEvents?.checked)args.eventPolicy='strip-affected'
@@ -958,7 +959,9 @@ function motionPackDialog(a,candidates,apply){
   }
   const reset=()=>{generation++;reviewed=undefined;submit.disabled=true;output.replaceChildren();err.textContent='';eventStatus.hidden=true;eventStatus.textContent='';previewButton.disabled=!packTags.querySelector('input:checked')}
   const updateTags=()=>{
-    mapping.innerHTML=needsMapping()?info('Different rest geometry: check the bone and IK mapping before preview. Only matching anatomy and rest directions are supported.')+
+    mapping.innerHTML=needsMapping()?info('Different rest geometry: check the bone and IK mapping before preview. By default only matching anatomy and rest directions are supported.')+
+      tick('packLinkBasis','Allow different rest-link directions (FK only)',false)+
+      info('FK link basis adapts local movement to new rest directions. It never transfers active IK contacts or donor pixels.')+
       '<details open><summary>'+esc(t('Bone mapping'))+'</summary>'+
       source().skeleton.bones.map((b,i)=>opts('packBone'+i,b.id,boneOptions(),a.skeleton.bones.some(x=>x.id===b.id)?b.id:'',x=>x)).join('')+
       '</details><details><summary>'+esc(t('IK chain mapping'))+'</summary>'+
@@ -989,7 +992,7 @@ function motionPackDialog(a,candidates,apply){
       if(!form.isConnected||serial!==generation)return
       const summary=document.createElement('p');summary.textContent=t('Clips in preview')+': '+result.rows.length+' · '+t('Frames')+': '+result.frameCount;output.append(summary)
       if(result.artwork){const note=document.createElement('p');note.textContent=t('Selected authored artwork included')+' · '+(args.artwork?.layerPairs.length??0)+' '+t('Layers');output.append(note)}
-      if(result.retarget){const note=document.createElement('p');note.textContent=t('Retargeted bone motion; check shape and contact on your own artwork.');output.append(note)}
+      if(result.retarget){const note=document.createElement('p');note.textContent=t(result.retarget.method==='link-basis-fk-v1'?'Retargeted local FK link basis; inspect the target silhouette.':'Retargeted bone motion; check shape and contact on your own artwork.');output.append(note)}
       if(result.targetCelLinksDetached){const note=document.createElement('p');note.textContent=t('New clip cel links are detached to preserve existing frames.');output.append(note)}
       const img=document.createElement('img');img.className='preview';img.alt=t('Motion pack preview on destination artwork');img.style.cssText='width:100%;height:auto;image-rendering:pixelated';img.src='data:image/png;base64,'+result.data;output.append(img)
       for(const row of result.rows){
