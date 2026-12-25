@@ -1,5 +1,6 @@
 import { radians, solveSkeleton } from './skeleton.js'
 import { check } from './raster.js'
+import { resolveBodyRoles } from './body-roles.js'
 
 export const profileLimbs = [
   { side: 'Far', hip: 17, shoulder: 19 },
@@ -58,25 +59,25 @@ function sharedGrip(point, a, b, radiusA, radiusB) {
   return candidates.sort((u, v) => Math.hypot(u[0] - point[0], u[1] - point[1]) - Math.hypot(v[0] - point[0], v[1] - point[1]))[0]
 }
 
-export function fitHumanoidArms(skeleton, pose, wrist, scale) {
+export function fitHumanoidArms(skeleton, pose, wrist, scale, roles = resolveBodyRoles(skeleton)) {
   const { ikTargets, bonePose } = pose
   const rest = solveSkeleton(skeleton, { bonePose, ikTargets: {} })
-  const arms = ['near', 'far'].map((side) => {
-    const shoulder = rest.get(side + '-upper-arm')
-    const reach = ['forearm', 'hand'].reduce((length, part) => length + Math.hypot(...skeleton.bones.find(({ id }) => id === `${side}-${part}`).offset), 0)
+  const arms = [roles.nearHand, roles.farHand].map((chain) => {
+    const shoulder = rest.get(chain.upperId)
+    const reach = [chain.lowerId, chain.endId].reduce((length, part) => length + Math.hypot(...skeleton.bones.find(({ id }) => id === part).offset), 0)
     return { center: [shoulder.x, shoulder.y], reach: reach - scale * 0.35 }
   })
   const [near, far] = arms
-  const target = ikTargets['near-hand'], support = ikTargets['far-hand']
-  if (Array.isArray(target) && support?.boneId === 'near-hand') {
+  const target = ikTargets[roles.nearHand.id], support = ikTargets[roles.farHand.id]
+  if (Array.isArray(target) && support?.boneId === roles.nearHand.endId) {
     const [x, y] = support.offset, angle = wrist * radians
     const delta = [x * Math.cos(angle) - y * Math.sin(angle), x * Math.sin(angle) + y * Math.cos(angle)]
     const otherCenter = far.center.map((value, index) => value - delta[index])
-    ikTargets['near-hand'] = sharedGrip(target, near.center, otherCenter, near.reach, far.reach)
+    ikTargets[roles.nearHand.id] = sharedGrip(target, near.center, otherCenter, near.reach, far.reach)
     return
   }
-  if (Array.isArray(target)) ikTargets['near-hand'] = project(target, near.center, near.reach)
-  if (Array.isArray(support)) ikTargets['far-hand'] = project(support, far.center, far.reach)
+  if (Array.isArray(target)) ikTargets[roles.nearHand.id] = project(target, near.center, near.reach)
+  if (Array.isArray(support)) ikTargets[roles.farHand.id] = project(support, far.center, far.reach)
 }
 
 export function humanoidFrame(skeleton, scale, tag, duration, targets, body, wrist, torso = 0, sway = 0, shortArms = false) {

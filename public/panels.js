@@ -37,6 +37,7 @@ import { t, optionLabel, animationLabel, formatDate, errorText, localeTag } from
 import { openPreferences, openGuide } from './guidance.js'
 import { clipFrameIndices, clipSettings, clipOrder } from './clips.js'
 import { solveSkeleton } from './skeleton.js'
+import { resolveBodyRoles, canDeclareBodyRoles } from './body-roles.js'
 import { openGameMetadataPanel } from './game-metadata-panel.js'
 import { openWorkspaceRecovery } from './workspace-recovery-panel.js'
 import { openMeshPanel } from './mesh-panel.js'
@@ -108,10 +109,7 @@ const skeletalMotions = ['rig-study', 'tool-study', 'farm-study', 'modular-study
 const skeletalDirections = ['right', 'left']
 const linkedDirectionSet = (a) => Boolean(a?.directionSet && Object.values(a.directionSet.members).includes(a.id))
 export function supportsNumericBody(a) {
-  const bones = new Set(a?.skeleton?.bones.map(({ id }) => id) ?? [])
-  const chains = new Set(a?.skeleton?.chains.map(({ id }) => id) ?? [])
-  return ['head', 'hips', 'near-hand', 'far-hand', 'near-foot', 'far-foot'].every(id => bones.has(id)) &&
-    ['near-hand', 'far-hand', 'near-foot', 'far-foot'].every(id => chains.has(id))
+  return !!resolveBodyRoles(a?.skeleton) || canDeclareBodyRoles(a?.skeleton)
 }
 function validIkTriples(rig) {
   if (!rig || rig.chains.length >= 64) return []
@@ -2850,13 +2848,21 @@ export async function panelAction(key, v, el) {
     case 'numericBody': {
       if (!supportsNumericBody(a)) return
       const decimal = (name, title) => field(name, title, 1, 'number', 'min="0.7" max="1.3" step="0.01" required')
+      const inferred = resolveBodyRoles(a.skeleton)
+      const bones = [['', 'Choose bone'], ...a.skeleton.bones.map(b => [b.id, b.id])]
+      const chains = [['', 'Choose IK chain'], ...a.skeleton.chains.map(c => [c.id, c.id + ' → ' + c.endId])]
+      const roles = {head: 'Head bone', hips: 'Hips bone', nearFoot: 'Near foot chain',
+        farFoot: 'Far foot chain', nearHand: 'Near hand chain', farHand: 'Far hand chain'}
+      const manual = inferred ? '' : info('Declare the actual humanoid roles; these are not inferred from the drawing.') +
+        Object.entries(roles).map(([key, label]) => opts(key, label, ['head','hips'].includes(key) ? bones : chains, '', (label, value) => value ? label : t(label))).join('')
       return dialog('Custom body proportions', 'person-standing',
         field('name', 'Asset name', groupName(a).slice(0, 70) + ' proportions', 'text', 'required maxlength="96"') +
         split(decimal('scaleX', 'Width ratio'), decimal('scaleY', 'Height ratio')) +
-        (linkedDirectionSet(a) ? tick('allDirections', 'Apply to all directions', true) : '') +
+        manual + (linkedDirectionSet(a) ? tick('allDirections', 'Apply to all directions', !!inferred) : '') +
         info('Creates a copy. Existing artwork, animation and the original rig stay in the project.'),
-        'Create variant', ({ allDirections, ...f }) => apply(allDirections
-          ? 'character.retarget_dimensions_set' : 'skeleton.retarget_dimensions', f, true))
+        'Create variant', ({ allDirections, name, scaleX, scaleY, ...f }) => apply(allDirections
+          ? 'character.retarget_dimensions_set' : 'skeleton.retarget_dimensions',
+          { name, scaleX, scaleY, ...(!inferred ? { roles: f } : {}) }, true))
     }
     case 'onionSettings':
       return dialog('Onion skin settings', 'layers',

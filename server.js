@@ -81,6 +81,7 @@ const files = {
   '/frame-sfx-panel.js': ['public/frame-sfx-panel.js', 'text/javascript'],
   '/clips.js': ['core/clips.js', 'text/javascript'],
   '/skeleton.js': ['core/skeleton.js', 'text/javascript'],
+  '/body-roles.js': ['core/body-roles.js', 'text/javascript'],
   '/panels.js': ['public/panels.js', 'text/javascript'],
   '/project-file-limits.js': ['core/project-file-limits.js','text/javascript'],
   '/game-metadata-panel.js': ['public/game-metadata-panel.js', 'text/javascript'],

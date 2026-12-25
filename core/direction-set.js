@@ -5,6 +5,7 @@ import { jsonFile, zip } from './pack.js'
 import { clipOrder, clipSettings } from './clips.js'
 import { frameGameMetadata, gameBoxSchema, resolvedSocketSchema, validateGameMetadata } from './game-metadata.js'
 import { validateClips } from './clip-edit.js'
+import { bodyRolesSchema } from './body-role-schema.js'
 import { decodeReusableZip, readPackage, reusableData, zipLimit } from './reusable-asset-import.js'
 
 export const characterDirections = ['down', 'left', 'right', 'up']
@@ -239,13 +240,13 @@ register(
 register(
   'character.retarget_dimensions_set',
   'Retarget all editable views to numeric humanoid proportions as one new, linked set.',
-  { ...asset, name: label, scaleX: z.number().min(.7).max(1.3), scaleY: z.number().min(.7).max(1.3) },
+  { ...asset, name: label, scaleX: z.number().min(.7).max(1.3), scaleY: z.number().min(.7).max(1.3), roles: bodyRolesSchema.optional() },
   { assetId: 'front', name: 'Wide farmer', scaleX: 1.08, scaleY: .94 },
   (context, o) => {
     const { assets, directions } = members(context.p, o.assetId)
     return linkDirectionSet(assets.map((a, index) => {
       const { assetId } = tools.get('skeleton.retarget_dimensions').run(context, {
-        assetId: a.id, name: directionName(o.name, directions[index]), scaleX: o.scaleX, scaleY: o.scaleY,
+        assetId: a.id, name: directionName(o.name, directions[index]), scaleX: o.scaleX, scaleY: o.scaleY, roles: o.roles,
       })
       return findAsset(context.p, assetId)
     }), directions)

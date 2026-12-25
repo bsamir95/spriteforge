@@ -2,6 +2,7 @@ import { check, get, inside, map } from './raster.js'
 import { radians, skeletonPixel, skeletonToWorld, solveSkeleton } from './skeleton.js'
 import { fitHumanoidArms } from './humanoid-rig.js'
 import { scaleGameMetadata } from './game-metadata.js'
+import { bodyChainRoles, resolveBodyRoles } from './body-roles.js'
 
 export const bodyProfiles = {
   standard: [1, 1],
@@ -9,11 +10,11 @@ export const bodyProfiles = {
   slender: [0.82, 0.98],
 }
 
-function fitBodyContacts(skeleton, frame, wrist, scale) {
+function fitBodyContacts(skeleton, frame, wrist, scale, roles) {
   const joints = solveSkeleton(skeleton, frame)
   const bones = new Map(skeleton.bones.map((bone) => [bone.id, bone]))
   let lowerHips = 0
-  for (const chain of skeleton.chains.filter(({ id }) => id.endsWith('-foot'))) {
+  for (const chain of [roles.nearFoot, roles.farFoot]) {
     const target = frame.ikTargets?.[chain.id]
     if (!Array.isArray(target)) continue
     const start = joints.get(chain.upperId)
@@ -26,19 +27,19 @@ function fitBodyContacts(skeleton, frame, wrist, scale) {
       lowerHips = Math.max(lowerHips, target[1] - start.y - Math.sqrt(reach * reach - dx * dx))
   }
   if (lowerHips > 1e-8) {
-    const hips = ((frame.bonePose ??= {}).hips ??= {})
+    const hips = ((frame.bonePose ??= {})[roles.hips] ??= {})
     hips.y = (hips.y ?? 0) + lowerHips
   }
-  if (Array.isArray(frame.ikTargets?.['near-hand']) && frame.ikTargets['far-hand']?.boneId === 'near-hand') {
-    fitHumanoidArms(skeleton, frame, wrist, scale)
+  if (Array.isArray(frame.ikTargets?.[roles.nearHand.id]) && frame.ikTargets[roles.farHand.id]?.boneId === roles.nearHand.endId) {
+    fitHumanoidArms(skeleton, frame, wrist, scale, roles)
     return
   }
   // For a free arm, shorten the requested reach to the new physical limb.
   // Bone-relative support-hand constraints retain their exact grip offsets.
-  for (const id of ['near-hand', 'far-hand']) {
+  for (const { id, endId } of [roles.nearHand, roles.farHand]) {
     const target = frame.ikTargets?.[id]
     if (!Array.isArray(target)) continue
-    const joint = solveSkeleton(skeleton, frame).get(id)
+    const joint = solveSkeleton(skeleton, frame).get(endId)
     if (Math.hypot(target[0] - joint.x, target[1] - joint.y) > 1e-8) frame.ikTargets[id] = [joint.x, joint.y]
   }
 }
@@ -74,24 +75,27 @@ function retainSparseCelEdits(cel, resized, base, inverse, forward, mirrorX) {
 
 // Keep the editing cell and ground anchor fixed while retargeting the rest
 // skeleton, source art, animation translations, IK targets and equipment pivots.
-export function retargetBody(asset, store, shape) {
+export function retargetBody(asset, store, shape, declaration) {
   const preset = typeof shape === 'string'
   const [sx, sy] = preset ? bodyProfiles[shape] : shape
   if ((preset && shape === 'standard') || (sx === 1 && sy === 1)) return asset
   check(asset.skeleton && !asset.rigs?.length && !asset.layers.some((layer) => layer.vector || layer.attachment),
     'Body retargeting requires raster artwork bound to the modular skeleton')
   const skeleton = asset.skeleton
+  const roles = resolveBodyRoles(skeleton, declaration)
+  check(roles, 'Numeric body proportions require a compatible humanoid rig; specify head, hips and four independent limb chains')
   const anchor = skeleton.bones.find(({ parentId }) => !parentId).offset
   const delta = ([x, y]) => [x * sx, y * sy]
   const point = ([x, y]) => [anchor[0] + (x - anchor[0]) * sx, anchor[1] + (y - anchor[1]) * sy]
-  const head = solveSkeleton(skeleton, {}).get('head')
+  const head = solveSkeleton(skeleton, {}).get(roles.head)
   const newHead = point([head.x, head.y])
   const headShift = skeletonPixel(newHead[0] - head.x, newHead[1] - head.y, skeleton.mirrorX)
-  const headBones = new Set(['head'])
+  const headBones = new Set([roles.head])
   for (const bone of skeleton.bones) if (headBones.has(bone.parentId)) headBones.add(bone.id)
   const headLayers = new Set(skeleton.bindings.filter(({ boneId }) => headBones.has(boneId)).map(({ layerId }) => layerId))
   const moveHead = ([x, y]) => [x + headShift[0], y + headShift[1]]
-  const angles = asset.frames.map((frame) => solveSkeleton(skeleton, frame))
+  const poses = [...asset.frames, ...(asset.poseLibrary ?? [])]
+  const angles = poses.map((frame) => solveSkeleton(skeleton, frame))
   const cache = new Map()
   const originalBase = new Map(asset.layers.map((layer) => [layer.id, layer.pixels]))
   const inverse = (x, y) => skeletonPixel(anchor[0] + (x - anchor[0]) / sx,
@@ -122,8 +126,8 @@ export function retargetBody(asset, store, shape) {
     if (!headBones.has(bone.parentId)) bone.offset = bone.parentId ? delta(bone.offset) : point(bone.offset)
   }
   for (const binding of skeleton.bindings) binding.pivot = headLayers.has(binding.layerId) ? moveHead(binding.pivot) : point(binding.pivot)
-  for (const [index, frame] of asset.frames.entries()) {
-    for (const [layerId, over] of Object.entries(frame.overrides)) {
+  for (const [index, frame] of poses.entries()) {
+    for (const [layerId, over] of Object.entries(frame.overrides ?? {})) {
       const isHead = headLayers.has(layerId)
       if (over.pixels) over.pixels = pixels(over.pixels, isHead, originalBase.get(layerId))
       if (!isHead) {
@@ -132,7 +136,7 @@ export function retargetBody(asset, store, shape) {
       }
     }
     for (const [id, pose] of Object.entries(frame.bonePose ?? {})) {
-      if (id !== 'head' && headBones.has(id)) continue
+      if (id !== roles.head && headBones.has(id)) continue
       if (pose.x !== undefined) pose.x *= sx
       if (pose.y !== undefined) pose.y *= sy
     }
@@ -141,13 +145,13 @@ export function retargetBody(asset, store, shape) {
         ...target, offset: headBones.has(target.boneId) ? target.offset : delta(target.offset),
       }
     }
-    fitBodyContacts(skeleton, frame, angles[index].get('near-hand').angle / radians, asset.height / 32)
+    fitBodyContacts(skeleton, frame, angles[index].get(roles.nearHand.endId).angle / radians, asset.height / 32, roles)
     // End effector angles are expressed locally. Recalculate them relative to
     // the retargeted parent chain to keep planted boots and prop grips level.
-    for (const id of ['near-foot', 'far-foot', 'near-hand', 'far-hand']) {
+    for (const {id, endId} of bodyChainRoles.map(role => roles[role])) {
       if (!frame.ikTargets?.[id] || frame.ikTargets[id].align) continue
-      const original = angles[index].get(id), current = solveSkeleton(skeleton, frame).get(id)
-      const pose = ((frame.bonePose ??= {})[id] ??= {})
+      const original = angles[index].get(endId), current = solveSkeleton(skeleton, frame).get(endId)
+      const pose = ((frame.bonePose ??= {})[endId] ??= {})
       pose.degrees = (pose.degrees ?? 0) + (original.angle - current.angle) / radians
     }
     const solved = solveSkeleton(skeleton, frame)

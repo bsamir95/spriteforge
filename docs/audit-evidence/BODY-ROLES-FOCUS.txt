@@ -1,0 +1,55 @@
+✔ a modular character swaps wardrobe parts and hair colors without changing its animations (21095.685289ms)
+✔ four modular facings share clips, short arms, appearance slots and stable tool contacts (27883.9073ms)
+✔ retargeted farmer keeps a skipped painted pixel and erasure while preserving the original walk (1368.37078ms)
+✔ pose library round trip, mirrored cross-rig apply and timing/pixel edit independence (1250.805811ms)
+✔ local FK/IK bounds retain authored keys and survive export; unreachable IK is reported (294.828281ms)
+✔ contact lock compensates variable frame durations and rejects partial unreachable changes (178.970931ms)
+✔ numeric humanoid proportions create a separate editable asset with fitted contacts (924.68354ms)
+✔ skeletal traveler keeps planted feet in world space and waters with the same rig (2325.172741ms)
+✔ tool study keeps both grips on the axe through chop and changes tools cleanly (1996.589884ms)
+✔ Orchard Keeper reuses the humanoid with independent braid and coat animation (1855.49751ms)
+✔ custom artwork can reuse a template and author a skeleton from its own layers (485.345297ms)
+✔ farming study hands off a basket without slipping or changing poses across clips (3170.053009ms)
+✔ plant and harvest hand off crop artwork on their game event frames (1384.98514ms)
+✔ side-facing farm rigs reflect artwork and keep the hoe grip on contact (6062.027908ms)
+✔ rear Orchard Keeper boots remain visible in every walk and run frame (2181.509815ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49933.863087
+✔ native four-view rig with renamed contact chains retargets identically to canonical names (8619.72572ms)
+✔ explicit custom anatomy scales editable rasters, poses and contacts; undeclared/invalid mappings fail atomically (592.482922ms)
+✔ real native right-side work clips with near-grip/near-plant contacts now scale without renaming (14450.36436ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24490.325932
+✔ e9f24c2 baseline plus reviewed optional fields: every prior registered ID, schema, annotation, effect and full/compact startup retained (7300.046031ms)
+✔ legacy exact, filter, keyword, pagination and no-match responses stay unchanged (699.050262ms)
+✔ curated workflow intent returns actual exact tools, filters and pages without unrelated fallback (196.655344ms)
+✔ agent intent discovery parity: actual SDK, CLI, REST, compact lean MCP; read-only project state (4297.230783ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13466.412314
+✔ explicit role body retarget has SDK, CLI, REST and compact lean MCP operation parity (4374.73602ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5350.51504
