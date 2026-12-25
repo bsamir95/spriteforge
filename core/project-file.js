@@ -378,7 +378,7 @@ register(
   {},
   ({ p, store }, {assetIds}) => {
     if(assetIds===undefined){
-      for(const a of Object.values(p.assets))if(a.sceneStage?.player?.field?.cultivation||a.sceneStage?.props?.some(prop=>prop.animation!==undefined))prepareSceneStage({p,store},{assetId:a.id})
+      for(const a of Object.values(p.assets))if(a.sceneStage?.terrainCollision!==undefined||a.sceneStage?.player?.field?.cultivation||a.sceneStage?.props?.some(prop=>prop.animation!==undefined))prepareSceneStage({p,store},{assetId:a.id})
       return exportProjectFile(p,store.db)
     }
     const {copy,selection}=selectProjectAssets(p,assetIds,store)
@@ -429,7 +429,7 @@ register(
     // Field scenes opt into a runtime state contract backed by exact raster and
     // animation contact geometry. Recheck imported blobs before the new
     // project is saved; legacy files avoid this additional rendering.
-    for(const a of Object.values(p.assets))if(a.sceneStage?.player?.field!==undefined||a.sceneStage?.props?.some(prop=>prop.animation!==undefined))
+    for(const a of Object.values(p.assets))if(a.sceneStage?.terrainCollision!==undefined||a.sceneStage?.player?.field!==undefined||a.sceneStage?.props?.some(prop=>prop.animation!==undefined))
       prepareSceneStage({p,store:c.store},{assetId:a.id})
     c.store.save(p, null, 'Import project file',{legacyMetadata:archive.version===1})
     c.p = p

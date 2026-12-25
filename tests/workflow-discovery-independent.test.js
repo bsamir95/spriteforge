@@ -149,8 +149,26 @@ const disconnectedReviewAdditions={
  'reference_segmentation.preview':'508dd9381b12a63892db93e0679c9598f1dc9d473c2c2f44664f1889bed6b4b1',
  'reference_segmentation.apply':'39544d34ef7ff12afe75d603cfcaf9c5dc94dd8d2ffa75dc316e45d34ecb9445',
 }
+// Reviewed additive terrain collision rule; verify this exact contract,
+ // then reconstruct the older schema before each immutable oracle check.
+const terrainCollisionAdditions={
+ 'scene.stage.preview':'c3bb4e7ab24b7ae8ef361ebef913affa3cce2c03de5ead3a0145605ee6cac2d4',
+ 'scene.stage.compare_styles':'af0e0964cb7f8019cc76f3fff3aa566393f676470dd9368d61741d179cb3c6f3',
+ 'scene.stage.save':'76977e83ef366955db4f79e12acc804ea72255b5098943a9daded3beb589d608',
+ 'scene.stage.export':'558144e77262a91ff7d7cb0ddeac0e12be4a9a6af197ff1614a607971a0027cc',
+ 'scene.prop_variants.preview':'b41707a1d8898c3a8bf6424bf3478a64519fa64767b6befd74cc688aa6d40107',
+ 'scene.prop_brush.preview':'f0510463407bfbb51836b5e8be51f8cc0055091f0ce314cffd8e78d716f414c2',
+ 'scene.prop_brush_preset.preview':'273ccf9c6444864e6f1e357acbe97cf826343cf9ab7c36c849516d00281d4652',
+}
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(terrainCollisionAdditions,x.name)){
+  assert.equal(hash(schema),terrainCollisionAdditions[x.name],x.name+' reviewed terrain collision opt-in')
+  const scene=schema.properties.scene,coord={type:'integer',minimum:0,maximum:31}
+  assert.deepEqual(scene.properties.terrainCollision,{type:'object',properties:{blockedClass:{type:'string',enum:['0','1']},passable:{maxItems:1024,type:'array',items:{type:'array',items:[coord,coord],additionalItems:false,minItems:2,maxItems:2}}},required:['blockedClass','passable'],additionalProperties:false})
+  assert.ok(!scene.required.includes('terrainCollision'))
+  delete scene.properties.terrainCollision
+ }
  // Reviewed selective pose copy/reset and frame-local attachment edits:
  // exactly one new literal and explicitly optional fields in each existing tool.
  if(x.name==='timeline.selection'){
@@ -393,7 +411,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

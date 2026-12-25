@@ -95,6 +95,6 @@ register('scene.prop_variants.preview',
     usage.push({familyId:f.id,placements:indices.length,members:f.members.map(m=>({assetId:m.assetId,count:assigned.filter(id=>id===m.assetId).length}))})
   }
   const final=prepareSceneStage(ctx,{scene:draft})
-  return {scene:final.scene,width,height,tileSize:32,beforeSameNeighborPairs,afterSameNeighborPairs,changes,
+  return {scene:final.scene,width,height,tileSize:32,...(final.scene.terrainCollision?{effectiveBlocked:final.effectiveBlocked}:{}),beforeSameNeighborPairs,afterSameNeighborPairs,changes,
     usage,ineligiblePlacements,eligibleCandidateCount,mimeType:'image/png',fileName:'scene-variants.png',data:png(final.preview).toString('base64')}
  },'read')
