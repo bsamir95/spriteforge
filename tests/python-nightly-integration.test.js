@@ -45,7 +45,11 @@ test('all four optional Python review modes agree across SDK, CLI, REST and comp
       assert.deepEqual((await sdk.call('python_analysis.review',args)).result,expected)
       const cli=spawnSync(process.execPath,['cli.js','python_analysis.review',JSON.stringify(args)],{env:process.env,encoding:'utf8',timeout:15000})
       assert.equal(cli.status,0,cli.stderr);assert.deepEqual(JSON.parse(cli.stdout).result,expected)
-      const rest=await fetch(server.url+'/api/call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool:'python_analysis.review',args})})
+      // The synchronous Python/CLI checks above can block this process past
+      // the server's idle keep-alive deadline under CI load. Exercise each REST
+      // request independently, not pooled socket reuse; do not retry POSTs.
+      const rest=await fetch(server.url+'/api/call',{method:'POST',headers:{'Content-Type':'application/json',connection:'close'},body:JSON.stringify({tool:'python_analysis.review',args})})
+      assert.equal(rest.headers.get('connection'),'close')
       assert.equal(rest.status,200);assert.deepEqual((await rest.json()).result,expected)
       const mcp=await client.callTool({name:'system.invoke',arguments:{tool:'python_analysis.review',args}})
       assert.deepEqual(mcp.structuredContent.result,expected)
