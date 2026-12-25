@@ -1977,7 +1977,7 @@ export async function panelAction(key, v, el) {
     case 'curvePath':
       return openCurvePath({dialog,esc,api,change,download,s,selectedAsset:a,preview})
     case 'terrainWorld':
-      return openTerrainWorld({ dialog, esc, api, change, download, s, selectedAsset: a })
+      return openTerrainWorld({ dialog, esc, api, change, download, s, selectedAsset: a,openScene:mapId=>panelAction('sceneEditor',mapId) })
     case 'tilesetCreator':
       return openTilesetCreator({ dialog, esc, api, change, download, s, selectedAsset: a,
         openScene: mapId => panelAction('sceneEditor', mapId) })

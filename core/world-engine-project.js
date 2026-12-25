@@ -84,7 +84,7 @@ export function worldEngineData({image,routing,metadata,recipe}) {
  })
  return {width:image.w,height:image.h,worldWidth,worldHeight,originY,tileSize,nodes,edges,crossings}
 }
-const godotScript=`extends Node2D
+const godotScript=(graphScene=false)=>`extends Node2D
 var data: Dictionary
 var routing: Image
 var actor := Polygon2D.new()
@@ -109,14 +109,19 @@ func _ready():
     bg.texture = ImageTexture.create_from_image(read_png("res://world.png"))
     bg.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
     add_child(bg)
-    actor.polygon = PackedVector2Array([Vector2(-3,-8),Vector2(3,-8),Vector2(4,-1),Vector2(0,0),Vector2(-4,-1)])
+${graphScene?`    var overlay := Sprite2D.new()
+    overlay.centered = false
+    overlay.texture = ImageTexture.create_from_image(read_png("res://scene-overlay.png"))
+    overlay.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+    add_child(overlay)
+`:''}    actor.polygon = PackedVector2Array([Vector2(-3,-8),Vector2(3,-8),Vector2(4,-1),Vector2(0,0),Vector2(-4,-1)])
     actor.color = Color("#ffe2a2")
     add_child(actor)
     hint.position=Vector2(4,4)
     hint.add_theme_color_override("font_color",Color("#ffe2a2"))
     add_child(hint)
-    if data.edges.size()>0:
-        current=int(data.edges[0][0])
+${graphScene?'    current=int(data.startNode)':`    if data.edges.size()>0:
+        current=int(data.edges[0][0])`}
     refresh()
     if "--verify" in OS.get_cmdline_user_args():
         verify()
@@ -245,7 +250,7 @@ func verify():
     print("WORLD_ENGINE_PASS ",JSON.stringify({"graphSteps":legal_steps,"blockedEdges":forbidden,"rampLinks":ramps,"bridgeSteps":bridge_steps,"blockedPixels":blocked_pixels,"connectedBridges":connected_bridges,"bridgeGraphSteps":bridge_graph_steps}))
     get_tree().quit()
 `
-function godotFiles(data) {
+function godotFiles(data,graphScene=false) {
  return {'project.godot': `config_version=5
 [application]
 config/name="SpriteForge Terrain Route Demo"
@@ -255,11 +260,11 @@ window/size/viewport_width=${data.width}
 window/size/viewport_height=${data.height}
 [rendering]
 renderer/rendering_method="gl_compatibility"
-`,'world.tscn':'[gd_scene load_steps=2 format=3]\n[ext_resource type="Script" path="res://world.gd" id="1"]\n[node name="Terrain" type="Node2D"]\nscript = ExtResource("1")\n','world.gd':godotScript}
+`,'world.tscn':'[gd_scene load_steps=2 format=3]\n[ext_resource type="Script" path="res://world.gd" id="1"]\n[node name="Terrain" type="Node2D"]\nscript = ExtResource("1")\n','world.gd':godotScript(graphScene)}
 }
-const phaserScript=`
+const phaserScript=(graphScene=false)=>`
 const data=await (await fetch('runtime.json')).json()
-let idx=data.edges[0]?.[0]??0, bridge=-1,step=0,direction=1,actor
+let idx=${graphScene?"data.startNode":"data.edges[0]?.[0]??0"}, bridge=-1,step=0,direction=1,actor
 const route=new Image();route.src='routing-mask.png';await route.decode()
 const canvas=document.createElement('canvas');canvas.width=route.width;canvas.height=route.height
 const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(route,0,0)
@@ -270,7 +275,7 @@ function refresh(){let p=bridge<0?data.nodes[idx].pixel:data.crossings[bridge].c
 function graphStep(b){if(!legal(idx,b))return false;idx=b;refresh();return true}
 function beginBridge(k){const r=data.crossings[k]?.connection;if(bridge>=0||!r||!r.nodes.includes(idx))return false;bridge=k;direction=r.nodes[0]===idx?1:-1;step=direction===1?0:r.points.length-1;refresh();return true}
 function bridgeStep(i){if(bridge<0)return false;const r=data.crossings[bridge].connection;if(Math.abs(i-step)!==1||i<0||i>=r.points.length||!clearPixel(r.points[i]))return false;step=i;if(i===0||i===r.points.length-1){idx=r.nodes[i===0?0:1];bridge=-1}refresh();return true}
-const scene={preload(){this.load.image('world','world.png')},create(){this.add.image(0,0,'world').setOrigin(0);actor=this.add.rectangle(0,0,7,9,0xffe2a2).setOrigin(.5,1);refresh();const keydown=e=>{if(e.code==='KeyB'&&data.crossings.length){for(let k=0;k<data.crossings.length;k++)if(beginBridge(k))return;return}
+const scene={preload(){this.load.image('world','world.png')${graphScene?";this.load.image('overlay','scene-overlay.png')":""}},create(){this.add.image(0,0,'world').setOrigin(0);${graphScene?"this.add.image(0,0,'overlay').setOrigin(0);":""}actor=this.add.rectangle(0,0,7,9,0xffe2a2).setOrigin(.5,1);refresh();const keydown=e=>{if(e.code==='KeyB'&&data.crossings.length){for(let k=0;k<data.crossings.length;k++)if(beginBridge(k))return;return}
 const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.code];if(!d)return;e.preventDefault();if(bridge>=0){bridgeStep(step+(d[0]||d[1])*direction);return}
 const a=data.nodes[idx],j=data.nodes.findIndex(b=>b.x===a.x+d[0]&&b.y===a.y+d[1]);if(j>=0)graphStep(j)};window.addEventListener('keydown',keydown);const removeKeys=()=>window.removeEventListener('keydown',keydown);this.events.once('shutdown',removeKeys);this.events.once('destroy',removeKeys);window.worldReady=true}}
 new Phaser.Game({type:Phaser.CANVAS,width:data.width,height:data.height,pixelArt:true,scene})
@@ -293,11 +298,22 @@ function tiledFile(data){
  for(let c of data.crossings){const points=c.connection?.points??c.points,a=points[0];lines.push({id:id++,name:c.connection?'connected bridge route':'bridge centerline (not connected)',x:a[0],y:a[1]+data.originY,polyline:points.map(p=>({x:p[0]-a[0],y:p[1]-a[1]}))})}
  return {type:'map',version:'1.10',tiledversion:'1.11.0',orientation:'orthogonal',renderorder:'right-down',tilewidth:32,tileheight:32,width:Math.ceil(data.width/32),height:Math.ceil(data.height/32),infinite:false,nextlayerid:3,nextobjectid:id,tilesets:[],layers:[{id:1,type:'imagelayer',name:'Projected raster (not editable tiles)',image:'world.png',opacity:1,visible:true,x:0,y:0},{id:2,type:'objectgroup',name:'Route metadata',objects:lines,opacity:1,visible:false,x:0,y:0}]}
 }
-export function worldEngineFiles(world,target='godot'){
+export function worldEngineFiles(world,target='godot',scene){
  const data=worldEngineData(world)
- const files={'world.png':png(world.image),'routing-mask.png':png(world.routing),'runtime.json':jsonFile(data)}
- if(target==='godot')return {...files,...godotFiles(data)}
- if(target==='phaser')return {...files,'index.html':'<!doctype html><meta charset="utf-8"><p>Arrow keys: graph steps. B: enter bridge route from connected graph anchor; right/down advances, up/left reverses.</p><script src="phaser.js"></script><script type="module" src="world.js"></script>','world.js':phaserScript,'phaser.js':readFileSync(require.resolve('phaser').replace(/phaser\.js$/, 'phaser.min.js')),'PHASER-LICENSE.md':readFileSync(require.resolve('phaser').replace(/dist\/phaser\.js$/, 'LICENSE.md'))}
+ // Optional graph scene is additive. Its original terrain and graph arrays
+ // are never edited; the separate native overlay and explicit connected
+ // spawn are validated before selecting the runtime template.
+ if(scene){
+   check(target==='godot'||target==='phaser','Graph scene runtime supports Godot and Phaser')
+   check(Number.isInteger(scene.startNode)&&data.edges.some(e=>e.includes(scene.startNode)),
+    'Graph scene spawn must belong to a connected route')
+   check(scene.overlay?.w===world.image.w&&scene.overlay?.h===world.image.h,'Graph scene overlay dimensions must match projected terrain')
+   data.startNode=scene.startNode
+ }
+ const files={'world.png':png(world.image),'routing-mask.png':png(world.routing),'runtime.json':jsonFile(data),
+   ...(scene?{'scene-overlay.png':png(scene.overlay)}:{})}
+ if(target==='godot')return {...files,...godotFiles(data,!!scene)}
+ if(target==='phaser')return {...files,'index.html':'<!doctype html><meta charset="utf-8"><p>Arrow keys: graph steps. B: enter bridge route from connected graph anchor; right/down advances, up/left reverses.</p><script src="phaser.js"></script><script type="module" src="world.js"></script>','world.js':phaserScript(!!scene),'phaser.js':readFileSync(require.resolve('phaser').replace(/phaser\.js$/, 'phaser.min.js')),'PHASER-LICENSE.md':readFileSync(require.resolve('phaser').replace(/dist\/phaser\.js$/, 'LICENSE.md'))}
  check(target==='tiled','Unknown world engine target')
  return {...files,'world.tmj':jsonFile(tiledFile(data))}
 }

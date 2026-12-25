@@ -21,7 +21,8 @@ import {variantOverridesSchema,normalizeVariantOverrides} from './tile-variant-o
 import { savedTerrainPathSchema } from './continuous-path-schema.js'
 import { validateSavedTerrainPath } from './continuous-path-materials.js'
 import { validateScenePathOverlay } from './scene-path-overlay.js'
-import { sceneSchema, prepareSceneStage } from './scene-stage.js'
+import { sceneSchema, sceneStageSchema, prepareSceneStage } from './scene-stage.js'
+import {validateGraphSceneBudget} from './scene-world-stage.js'
 import { nativeFieldDirections } from './scene-field.js'
 import { buildingConstructionSchema,validateBuildingConstruction } from './building-constructor-schema.js'
 import { modularComponentSchema,normalizeModularComponent } from './modular-component-schema.js'
@@ -142,7 +143,7 @@ function references(p) {
     if(a.buildingConstruction)validateBuildingConstruction(a.buildingConstruction)
     // Every saved scene uses the same strict supported scene contract, not
     // only those opting into native carry or field actions. No metadata rewrite.
-    if(a.sceneStage!==undefined)sceneSchema.parse(a.sceneStage)
+    if(a.sceneStage!==undefined)sceneStageSchema.parse(a.sceneStage)
     if(a.sceneStage?.player?.carry!==undefined){
       const scene=sceneSchema.parse(a.sceneStage),player=scene.player,carry=player.carry,prop=scene.props[carry.propIndex]
       check(player.directionMode==='eight'&&player.anchorMode==='authored'&&Number.isFinite(player.walkSpeed)&&Number.isFinite(player.walkProjectionY)&&carry.carrySpeed<=player.walkSpeed, 'Invalid saved native carry player configuration')
@@ -371,6 +372,11 @@ export function exportProjectFile(p, db, selection) {
     ...(selection?{selection:{...selection,rawBytes:total,portableBytes:data.length}}:{})}
 }
 
+function validateSceneReplay(ctx,a) {
+  const stage=prepareSceneStage(ctx,{assetId:a.id})
+  if(stage.graph)check(ctx.store.render(a).data.equals(stage.preview.data),
+    'Saved graph scene preview is stale or edited. Reopen and review the scene before export.')
+}
 register(
   'project.export_file',
   'Export the current editable project as a portable Spriteforge file.',
@@ -378,7 +384,8 @@ register(
   {},
   ({ p, store }, {assetIds}) => {
     if(assetIds===undefined){
-      for(const a of Object.values(p.assets))if(a.sceneStage?.terrainCollision!==undefined||a.sceneStage?.player?.field?.cultivation||a.sceneStage?.props?.some(prop=>prop.animation!==undefined))prepareSceneStage({p,store},{assetId:a.id})
+      validateGraphSceneBudget(p)
+      for(const a of Object.values(p.assets))if(a.sceneStage?.worldGraph!==undefined||a.sceneStage?.terrainCollision!==undefined||a.sceneStage?.player?.field?.cultivation||a.sceneStage?.props?.some(prop=>prop.animation!==undefined))validateSceneReplay({p,store},a)
       return exportProjectFile(p,store.db)
     }
     const {copy,selection}=selectProjectAssets(p,assetIds,store)
@@ -410,6 +417,7 @@ register(
     check(archive.blobs&&typeof archive.blobs==='object'&&!Array.isArray(archive.blobs),'Missing project blobs')
     if(v2)check(Object.keys(archive.blobs).length===required.size&&Object.keys(archive.blobs).every(key=>required.has(key)),'Unexpected or missing compressed project blob')
     const budget=v2?projectRawLimit:legacyProjectRawLimit
+    validateGraphSceneBudget(p)
     check([...required.values()].reduce((sum,length)=>sum+length,0)<=budget,'Project file exceeds decoded content budget. '+projectSizeHelp)
     let total=0
     for(const [key,length] of required){
@@ -429,8 +437,8 @@ register(
     // Field scenes opt into a runtime state contract backed by exact raster and
     // animation contact geometry. Recheck imported blobs before the new
     // project is saved; legacy files avoid this additional rendering.
-    for(const a of Object.values(p.assets))if(a.sceneStage?.terrainCollision!==undefined||a.sceneStage?.player?.field!==undefined||a.sceneStage?.props?.some(prop=>prop.animation!==undefined))
-      prepareSceneStage({p,store:c.store},{assetId:a.id})
+    for(const a of Object.values(p.assets))if(a.sceneStage?.worldGraph!==undefined||a.sceneStage?.terrainCollision!==undefined||a.sceneStage?.player?.field!==undefined||a.sceneStage?.props?.some(prop=>prop.animation!==undefined))
+      validateSceneReplay({p,store:c.store},a)
     c.store.save(p, null, 'Import project file',{legacyMetadata:archive.version===1})
     c.p = p
     return { id: p.id, name: p.name, ...(metadataWarning?{metadataWarning}:{}) }

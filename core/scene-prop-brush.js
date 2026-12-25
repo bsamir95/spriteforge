@@ -65,6 +65,7 @@ register('scene.prop_brush.preview',
     points:[[100,100],[140,110]],radius:24,requestedCount:4,minSpacing:24,allowedTerrain:['0']},
   (ctx,o)=>{
     const initial=prepareSceneStage(ctx,o),{scene,width,height,map}=initial
+    check(!initial.graph,'Graph scenes currently use manual decorative placement, not the tilemap prop brush')
     // Existing props (including animated decorators and phase) are cloned
     // verbatim; only validated static members can be appended.
     const avoid=o.avoidPathOverlay===true, pathHit=avoid&&initial.pathOverlay?pathContact(initial.pathOverlay.raster):null
