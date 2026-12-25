@@ -26,6 +26,9 @@ export function openApproxGrid({api,change,sameProject,getVersion,t=translate}){
  one.f.style.gridColumn='1 / -1'
  pictures.append(before.f,after.f,one.f);after.f.hidden=one.f.hidden=true
  const dimensions=el('p'),reason=el('p'),evidence=el('p'),metrics=el('p'),metricDetails=el('p'),palette=el('p')
+ const alternatives=Object.assign(el('input'),{type:'checkbox'}),alternativesLabel=el('label')
+ alternatives.setAttribute('aria-label',t('Review coarser lossy grid alternatives'));alternativesLabel.className='toggle'
+ alternativesLabel.append(alternatives,document.createTextNode(t('Review coarser lossy grid alternatives')))
  const ack=Object.assign(el('input'),{type:'checkbox'}),ackLabel=el('label')
  ack.setAttribute('aria-label',t('Acknowledge approximate pixel loss'));ackLabel.className='toggle';ackLabel.hidden=true
  ackLabel.append(ack,document.createTextNode(t('I reviewed the changed pixels and accept this lossy editable copy.')))
@@ -69,7 +72,7 @@ export function openApproxGrid({api,change,sameProject,getVersion,t=translate}){
   try{await fn()}catch(e){if(dialog.open){clearReview();status.textContent=errorText(e)}}
   finally{busy=false;body.inert=false;dialog.removeAttribute('aria-busy');sync()}
  }
- input.onchange=reset;name.oninput=sync;ack.onchange=sync;zoom.onchange=resize
+ input.onchange=reset;alternatives.onchange=reset;name.oninput=sync;ack.onchange=sync;zoom.onchange=resize
  const percent=v=>(Number(v)*100).toFixed(2)
  async function inspect(){
   reset()
@@ -79,14 +82,15 @@ export function openApproxGrid({api,change,sameProject,getVersion,t=translate}){
   const url=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reader.onabort=()=>reject(Error(t('Could not read the reference image')));reader.readAsDataURL(f)})
   if(!alive()||epoch!==token||input.files?.[0]!==f)return
   if(getVersion()!==versionAtStart)throw Error(t('Project changed; inspect the grid again.'))
-  const data=url.split(',')[1],{result:r,version}=await api('pixel_refinement.approx_grid_inspect',{data,expectedVersion:versionAtStart})
+  const data=url.split(',')[1],{result:r,version}=await api('pixel_refinement.approx_grid_inspect',{data,expectedVersion:versionAtStart,...(alternatives.checked?{includeExactAlternatives:true}:{})})
   if(!alive()||epoch!==token||input.files?.[0]!==f)return
   if(version!==versionAtStart||getVersion()!==version)throw Error(t('Project changed; inspect the grid again.'))
   inspection={...r,version};sourceData=data;original.src=url;pictures.hidden=false;resize()
   dimensions.textContent=t('Input: {width} × {height} px',{width:r.width,height:r.height})
-  status.textContent=t(r.status==='candidate'?'An approximate grid candidate was found. Select and review it.':r.status==='ambiguous'?'Several approximate lattices are possible. Select one manually.':'No reliable approximate grid was found. No image will be changed.')
+  status.textContent=t(r.reason==='exact-and-approximate-grid-scales'?'A loss-free grid also exists. The coarser option deliberately loses detail. Select and review it only if intended.':r.status==='candidate'?'An approximate grid candidate was found. Select and review it.':r.status==='ambiguous'?'Several approximate lattices are possible. Select one manually.':'No reliable approximate grid was found. No image will be changed.')
   reason.textContent=t(({'empty-image':'Image is entirely transparent.','insufficient-two-axis-evidence':'Not enough color transitions on both axes.','exact-grid-available':'An exact grid is available. Use Recover native pixel grid instead.','no-high-confidence-approximate-grid':'Evidence is too weak, conflicting, clipped or would lose too many pixels.','one-approximate-grid':'The supported lattice has measurable pixel loss.','multiple-approximate-grid-scales':'More than one lattice is supported; these are not equivalent native dimensions.'})[r.reason]??'')
   evidence.textContent=t('Strong transitions: X {x}, Y {y}.',{x:r.evidence?.xStrongTransitions??0,y:r.evidence?.yStrongTransitions??0})
+  if(r.exactGridScales?.length)evidence.append(' '+t('Loss-free grid scales: {scales}. Use Recover native pixel grid to preserve all source pixels.',{scales:r.exactGridScales.map(v=>v+'×').join(', ')}))
   if(!r.candidates?.length||r.status==='abstain')return
   choices.hidden=false;choices.append(el('legend','Select an explicit pixel grid'))
   for(const [i,c] of r.candidates.entries()){
@@ -106,7 +110,7 @@ export function openApproxGrid({api,change,sameProject,getVersion,t=translate}){
   clearReview()
   const token=epoch,candidate=selected,versionAtStart=inspection.version,data=sourceData
   if(getVersion()!==versionAtStart)throw Error(t('Project changed; inspect the grid again.'))
-  const req={data,candidate,expectedVersion:versionAtStart}
+  const req={data,candidate,expectedVersion:versionAtStart,...(alternatives.checked?{includeExactAlternatives:true}:{})}
   const {result:r,version}=await api('pixel_refinement.approx_grid_preview',req)
   if(!alive()||token!==epoch||selected!==candidate||sourceData!==data)return
   if(version!==versionAtStart||getVersion()!==version)throw Error(t('Project changed; inspect the grid again.'))
@@ -127,7 +131,7 @@ export function openApproxGrid({api,change,sameProject,getVersion,t=translate}){
   if(dialog.open)dialog.close()
  }
  const header=el('div');header.className='modular-header';header.append(el('h2','Review approximate pixel grid'),button('Close',()=>dialog.close()))
- body.append(field('Reference PNG or JPEG file',input),field('Asset name',name),scan,status,dimensions,reason,evidence,choices,
+ body.append(field('Reference PNG or JPEG file',input),field('Asset name',name),alternativesLabel,scan,status,dimensions,reason,evidence,choices,
   preview,field('Matched comparison zoom',zoom),pictures,metrics,metricDetails,palette,ackLabel,save)
  dialog.append(header,el('p','Approximate recovery chooses the existing majority color of each pixel block. It is lossy and never automatic. The original remains unchanged; inspect the predicted changes first.'),body)
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal();sync()

@@ -54,11 +54,23 @@ try{
    }
    if(recipe.excluded?.length){await d.getByLabel(await t('Mark mode'),{exact:true}).selectOption('exclude');for(const point of recipe.excluded)await coords(d,point.x,point.y)}
    assert.ok(await (await btn(d,'Save marked parts copy')).isDisabled())
+   const shared=d.getByLabel(await t('Keep shared colors unassigned'),{exact:true})
+   assert.equal(await shared.isChecked(),false)
+   if(recipe.sharedColorPolicy==='residual'){
+    await shared.check();assert.ok(await (await btn(d,'Preview marked separation')).isEnabled())
+   }
    const pr=pending('reference_segmentation.preview');await (await btn(d,'Preview marked separation')).click();const p=await done(pr)
    assert.equal(p.version,before.version);assert.equal(p.result.status,'ready',JSON.stringify(p.result.counts));assert.ok(p.result.parts.every(k=>k.pixels>k.seeds.length))
    assert.ok(p.result.counts.residualPixels>0);assert.equal(p.result.counts.sourcePixels,p.result.counts.assignedPixels+p.result.counts.residualPixels)
-   const expected=await api('reference_segmentation.preview',{assetId:a.id,layerId:a.layers[0].id,parts:recipe.parts,excluded:recipe.excluded??[],expectedVersion:before.version})
+   const expected=await api('reference_segmentation.preview',{assetId:a.id,layerId:a.layers[0].id,parts:recipe.parts,excluded:recipe.excluded??[],...(recipe.sharedColorPolicy?{sharedColorPolicy:recipe.sharedColorPolicy}:{}),expectedVersion:before.version})
    assert.equal(expected.result.data,p.result.data)
+   if(recipe.sharedColorPolicy==='residual'){
+    assert.equal(p.result.sharedColorPolicy,'residual')
+    assert.ok(p.result.counts.sharedColorPixels>0)
+    assert.ok((await d.locator('.segmentation-metrics').innerText()).includes(await t('Shared-color residual pixels')))
+    await shared.uncheck();assert.ok(await (await btn(d,'Save marked parts copy')).isDisabled());await shared.check()
+    const strict=pending('reference_segmentation.preview');await (await btn(d,'Preview marked separation')).click();assert.equal((await done(strict)).result.fingerprint,p.result.fingerprint)
+   }
    await d.getByAltText(await t('Marked part segmentation preview'),{exact:true}).waitFor();await d.locator('.refinement-pictures').scrollIntoViewIfNeeded();await page.screenshot({path:join(out,'actual-segmentation-'+width+'.png')})
    await writeFile(join(out,'actual-overlay-'+width+'.png'),Buffer.from(p.result.data,'base64'))
    assert.doesNotMatch(await d.locator('.segmentation-metrics').innerText(),/\{(?:count|total|editable)\}/)
@@ -89,7 +101,7 @@ try{
    assert.equal(accepted.result.status,'ready');assert.equal(accepted.result.counts.excludedPixels,5);assert.equal(accepted.result.counts.assignedPixels,50);assert.equal(accepted.version,flatBefore.version)
    await fd.getByAltText(await t('Marked part segmentation preview'),{exact:true}).scrollIntoViewIfNeeded();await page.screenshot({path:join(out,'flat-barrier-'+width+'.png')})
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[])
-   report.push({width,locale:az?'az':'en',source:path,parts:p.result.parts,counts:p.result.counts,manualSeeds:true,explicitColorRestriction:recipe.parts.some(p=>p.allowedColors),explicitBarrier:true,abstention:true,readOnlyPreview:true,exactComposite:true,sourceUnchanged:true,oneUndo:true,noOverflow:true})
+   report.push({width,locale:az?'az':'en',source:path,parts:p.result.parts,counts:p.result.counts,manualSeeds:true,explicitColorRestriction:recipe.parts.some(p=>p.allowedColors),sharedColorPolicy:recipe.sharedColorPolicy??'local',explicitBarrier:true,abstention:true,readOnlyPreview:true,exactComposite:true,sourceUnchanged:true,oneUndo:true,noOverflow:true})
   }finally{await page.close();await server.stop()}
  }
  await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log('PASS: actual native seeded separation, explicit barrier, ambiguity abstention and exact copy EN1440 + AZ390.')

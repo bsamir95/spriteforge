@@ -16,6 +16,9 @@ export function openReferenceSegmentation({asset,layer,api,change,sameTarget,get
   const A=figure(source,'Source layer for marking parts',true),B=figure(overlay,'Marked part segmentation preview'),C=figure(composite,'Original unmarked composite');pictures.append(A.figure,C.figure,B.figure);B.figure.hidden=true;C.figure.hidden=true
   const zoom=el('select');for(const z of [1,2,4,8])zoom.append(new Option(z+'×',String(z)));zoom.value=Math.max(asset.width,asset.height)<=96?'4':'1'
   const mode=el('select');mode.append(new Option(t('Mark a part seed'),'seed'),new Option(t('Mark exclusion / barrier'),'exclude'),new Option(t('Add allowed source color'),'color'));mode.value='seed'
+  const sharedPolicy=Object.assign(el('input'),{type:'checkbox'}),sharedLabel=el('label');sharedLabel.className='toggle';sharedPolicy.setAttribute('aria-label',t('Keep shared colors unassigned'));sharedLabel.append(sharedPolicy,document.createTextNode(t('Keep shared colors unassigned')))
+  const sharedHint=el('p','Requires chosen source colors for every part. Any RGB used by multiple parts remains unassigned, and cannot be used as a seed.')
+  sharedPolicy.onchange=()=>{invalidate();sync()}
   const activePart=el('select'),x=Object.assign(el('input'),{type:'number',min:0,max:asset.width-1,value:0,step:1,required:true}),y=Object.assign(el('input'),{type:'number',min:0,max:asset.height-1,value:0,step:1,required:true})
   const button=(key,fn)=>{const n=el('button',key);n.type='button';n.onclick=fn;return n}
   let busy=false,ready=false,initialVersion=null,review=null,parts=[{name:t('Part {number}',{number:1}),seeds:[],restrict:false,allowedText:''},{name:t('Part {number}',{number:2}),seeds:[],restrict:false,allowedText:''}],excluded=[],partIndex=0
@@ -35,7 +38,7 @@ export function openReferenceSegmentation({asset,layer,api,change,sameTarget,get
     marks.replaceChildren(frag);markInfo.textContent=t('{seeds} seed marks · {excluded} excluded pixels',{seeds:parts.reduce((n,p)=>n+p.seeds.length,0),excluded:excluded.length});sync()
   }
   function sync(){
-    preview.disabled=busy||!ready||parts.some(p=>!p.name.trim()||!p.seeds.length)
+    preview.disabled=busy||!ready||parts.some(p=>!p.name.trim()||!p.seeds.length)||(sharedPolicy.checked&&parts.some(p=>!p.restrict))
     apply.disabled=busy||!review
     add.disabled=busy||parts.length>=6;activePart.disabled=busy||mode.value==='exclude'
     mark.disabled=busy||!ready
@@ -109,7 +112,12 @@ export function openReferenceSegmentation({asset,layer,api,change,sameTarget,get
     verify();invalidate()
     const names=parts.map(p=>p.name.trim().normalize('NFC').toLowerCase());if(names.some(n=>!n||asset.layers.some(l=>l.name.normalize('NFC').toLowerCase()===n))||new Set(names).size!==names.length)throw Error(t('Part names must be unique and different from existing layer names'))
     for(const p of parts.filter(p=>p.restrict)){const allowed=parseColors(p);if(!allowed.length||allowed.length>32||new Set(allowed).size!==allowed.length||allowed.some(c=>!/^#[a-f0-9]{6}$/.test(c)))throw Error(t('Choose 1–32 unique six-digit source colors per restricted part.'));if(p.seeds.some(s=>!allowed.includes(rgbAt(s).rgb)))throw Error(t('Each seed must belong to its part’s allowed source colors.'))}
-    const args={assetId:asset.id,layerId:layer.id,parts:parts.map(p=>({name:p.name.trim(),seeds:p.seeds.map(s=>({...s})),...(p.restrict?{allowedColors:parseColors(p)}:{})})),excluded:excluded.map(p=>({...p})),expectedVersion:initialVersion}
+    if(sharedPolicy.checked){
+      const counts=new Map()
+      for(const p of parts)for(const color of parseColors(p))counts.set(color,(counts.get(color)??0)+1)
+      if(parts.some(p=>p.seeds.some(s=>(counts.get(rgbAt(s).rgb)??0)>1)))throw Error(t('Seed RGB is shared between declared parts; choose an unambiguous material swatch'))
+    }
+    const args={assetId:asset.id,layerId:layer.id,...(sharedPolicy.checked?{sharedColorPolicy:'residual'}:{}),parts:parts.map(p=>({name:p.name.trim(),seeds:p.seeds.map(s=>({...s})),...(p.restrict?{allowedColors:parseColors(p)}:{})})),excluded:excluded.map(p=>({...p})),expectedVersion:initialVersion}
     const {result:r,version}=await api('reference_segmentation.preview',args)
     if(!modal.open)return;verify()
     if(version!==initialVersion)throw Error(t('Source changed; reopen marked separation.'))
@@ -117,6 +125,10 @@ export function openReferenceSegmentation({asset,layer,api,change,sameTarget,get
     const c=r.counts
     for(const [key,label]of [['sourcePixels','Source pixels'],['assignedPixels','Assigned pixels'],['residualPixels','Remaining source pixels'],['ambiguousPixels','Ambiguous pixels'],['unseededPixels','Unseeded pixels'],['protectedPixels','Protected pixels'],['partialAlphaPixels','Partial alpha pixels'],['overlapPixels','Overlapping pixels'],['nonContributingPixels','Noncontributing pixels'],['excludedPixels','Excluded pixels'],['colorRestrictedPixels','Color-restricted residual pixels']]){
       const line=el('span');line.textContent=t(label)+': '+(c[key]??0);metrics.append(line)
+    }
+    if(r.sharedColorPolicy==='residual'){
+      const line=el('span');line.textContent=t('Shared-color residual pixels')+': '+c.sharedColorPixels;metrics.append(line)
+      if(r.sharedColors.length){const swatches=el('span');swatches.textContent=t('Unassigned shared colors')+': '+r.sharedColors.join(', ');metrics.append(swatches)}
     }
     r.parts.forEach((p,i)=>{const row=el('div'),chip=el('span');chip.className='segmentation-overlay-chip';chip.style.background=r.overlayColors[i];row.append(chip,document.createTextNode(p.name+' · '+t('{count} pixels',{count:p.pixels})));rows.append(row)})
     if(r.status==='ready'&&r.canApply){review={...args,expectedVersion:version,fingerprint:r.fingerprint,approved:true};status.textContent=t('Reviewed parts are ready. Unassigned pixels remain in the copied source layer.')}
@@ -127,7 +139,7 @@ export function openReferenceSegmentation({asset,layer,api,change,sameTarget,get
   const controls=el('div');controls.className='modular-fields';controls.append(field('Mark mode',mode),field('Active marked part',activePart),field('Native X coordinate',x),field('Native Y coordinate',y),mark,clearExcluded,field('Pixel comparison zoom',zoom))
   const actions=el('div');actions.className='modular-part-actions';actions.append(preview,apply)
   const header=el('div');header.className='modular-header';header.append(el('h2','Separate marked material parts'),button('Close',()=>modal.close()))
-  body.append(partsList,add,controls,markInfo,pictures,actions,status,metrics,rows)
+  body.append(partsList,add,sharedLabel,sharedHint,controls,markInfo,pictures,actions,status,metrics,rows)
   modal.append(header,el('p','Name two to six parts yourself. Mark up to six representative opaque pixels per part, then review competing color and connectivity evidence. Mark other pixels as exclusions or barriers. For exact material boundaries, restrict a part to manually chosen source colors. Uncertain or unapproved colors stay in the original layer of the copy. No automatic material names.'),body)
   modal.addEventListener('close',()=>modal.remove(),{once:true});document.body.append(modal);modal.showModal();resize();updateParts()
   void run(async()=>{if(!sameTarget())return;const v=getVersion(),{result:r,version}=await api('render.preview',{assetId:asset.id,layerId:layer.id,frame:0,expectedVersion:v});if(!modal.open||!sameTarget())return

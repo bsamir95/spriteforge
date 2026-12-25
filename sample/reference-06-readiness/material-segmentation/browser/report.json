@@ -1,0 +1,196 @@
+[
+  {
+    "width": 1440,
+    "locale": "en",
+    "source": "sample/blank-asset-benchmark/architecture/fence-gate.png",
+    "parts": [
+      {
+        "name": "Cedar",
+        "seeds": [
+          {
+            "x": 8,
+            "y": 10
+          },
+          {
+            "x": 18,
+            "y": 16
+          },
+          {
+            "x": 25,
+            "y": 15
+          },
+          {
+            "x": 37,
+            "y": 19
+          }
+        ],
+        "allowedColors": [
+          "#694936",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#eac58a",
+          "#342a32"
+        ],
+        "pixels": 508,
+        "bounds": {
+          "x": 5,
+          "y": 7,
+          "w": 36,
+          "h": 22
+        }
+      },
+      {
+        "name": "Hardware",
+        "seeds": [
+          {
+            "x": 11,
+            "y": 16
+          },
+          {
+            "x": 11,
+            "y": 22
+          },
+          {
+            "x": 31,
+            "y": 19
+          }
+        ],
+        "allowedColors": [
+          "#503c42",
+          "#b18b52",
+          "#342a32"
+        ],
+        "pixels": 16,
+        "bounds": {
+          "x": 11,
+          "y": 16,
+          "w": 22,
+          "h": 8
+        }
+      }
+    ],
+    "counts": {
+      "sourcePixels": 678,
+      "safePixels": 678,
+      "assignedPixels": 524,
+      "residualPixels": 154,
+      "protectedPixels": 0,
+      "overlapPixels": 0,
+      "partialAlphaPixels": 0,
+      "nonContributingPixels": 0,
+      "excludedPixels": 0,
+      "colorRestrictedPixels": 0,
+      "unseededPixels": 0,
+      "ambiguousPixels": 0,
+      "sharedColorPixels": 154
+    },
+    "manualSeeds": true,
+    "explicitColorRestriction": true,
+    "sharedColorPolicy": "residual",
+    "explicitBarrier": true,
+    "abstention": true,
+    "readOnlyPreview": true,
+    "exactComposite": true,
+    "sourceUnchanged": true,
+    "oneUndo": true,
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "locale": "az",
+    "source": "sample/blank-asset-benchmark/architecture/fence-gate.png",
+    "parts": [
+      {
+        "name": "Cedar",
+        "seeds": [
+          {
+            "x": 8,
+            "y": 10
+          },
+          {
+            "x": 18,
+            "y": 16
+          },
+          {
+            "x": 25,
+            "y": 15
+          },
+          {
+            "x": 37,
+            "y": 19
+          }
+        ],
+        "allowedColors": [
+          "#694936",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#eac58a",
+          "#342a32"
+        ],
+        "pixels": 508,
+        "bounds": {
+          "x": 5,
+          "y": 7,
+          "w": 36,
+          "h": 22
+        }
+      },
+      {
+        "name": "Hardware",
+        "seeds": [
+          {
+            "x": 11,
+            "y": 16
+          },
+          {
+            "x": 11,
+            "y": 22
+          },
+          {
+            "x": 31,
+            "y": 19
+          }
+        ],
+        "allowedColors": [
+          "#503c42",
+          "#b18b52",
+          "#342a32"
+        ],
+        "pixels": 16,
+        "bounds": {
+          "x": 11,
+          "y": 16,
+          "w": 22,
+          "h": 8
+        }
+      }
+    ],
+    "counts": {
+      "sourcePixels": 678,
+      "safePixels": 678,
+      "assignedPixels": 524,
+      "residualPixels": 154,
+      "protectedPixels": 0,
+      "overlapPixels": 0,
+      "partialAlphaPixels": 0,
+      "nonContributingPixels": 0,
+      "excludedPixels": 0,
+      "colorRestrictedPixels": 0,
+      "unseededPixels": 0,
+      "ambiguousPixels": 0,
+      "sharedColorPixels": 154
+    },
+    "manualSeeds": true,
+    "explicitColorRestriction": true,
+    "sharedColorPolicy": "residual",
+    "explicitBarrier": true,
+    "abstention": true,
+    "readOnlyPreview": true,
+    "exactComposite": true,
+    "sourceUnchanged": true,
+    "oneUndo": true,
+    "noOverflow": true
+  }
+]

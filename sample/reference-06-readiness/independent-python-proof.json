@@ -1,0 +1,88 @@
+{
+  "method": "Independent OpenCV BGRA read + NumPy per-pixel comparisons, no model or artwork generation",
+  "numpy": "2.5.5",
+  "opencv": "5.1.0",
+  "segmentation": [
+    {
+      "asset": "greenhouse",
+      "marker": {
+        "tp": 1737,
+        "fp": 1009,
+        "fn": 1486
+      },
+      "legacy": {
+        "tp": 1387,
+        "fp": 270,
+        "fn": 1836
+      },
+      "strict": {
+        "tp": 1174,
+        "fp": 0,
+        "fn": 2049
+      }
+    },
+    {
+      "asset": "fence-gate",
+      "marker": {
+        "tp": 300,
+        "fp": 189,
+        "fn": 224
+      },
+      "legacy": {
+        "tp": 524,
+        "fp": 113,
+        "fn": 0
+      },
+      "strict": {
+        "tp": 524,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    {
+      "asset": "driftwood",
+      "marker": {
+        "tp": 185,
+        "fp": 39,
+        "fn": 123
+      },
+      "legacy": {
+        "tp": 308,
+        "fp": 0,
+        "fn": 0
+      },
+      "strict": {
+        "tp": 308,
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  ],
+  "grid": [
+    {
+      "asset": "lily-flower",
+      "nativePixels": 420,
+      "differentPixels": 0
+    },
+    {
+      "asset": "cattail-reeds",
+      "nativePixels": 891,
+      "differentPixels": 0
+    },
+    {
+      "asset": "anvil-tongs",
+      "nativePixels": 1144,
+      "differentPixels": 0
+    },
+    {
+      "asset": "greenhouse",
+      "nativePixels": 6300,
+      "differentPixels": 0
+    }
+  ],
+  "relief": {
+    "legacyFalseChanges": 30,
+    "namedFalseChanges": 0,
+    "validSlopeChanges": 75
+  }
+}

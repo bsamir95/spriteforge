@@ -1,0 +1,2064 @@
+[
+  {
+    "phase": "before",
+    "width": 1440,
+    "locale": "en",
+    "blankMetrics": {
+      "actionCount": 31,
+      "stageCount": 0,
+      "rendered": {
+        "scrollHeight": 1066,
+        "clientHeight": 880,
+        "scrollWidth": 568,
+        "clientWidth": 568
+      },
+      "buttons": [
+        {
+          "label": "Prepare reference image",
+          "enabled": true
+        },
+        {
+          "label": "Recover native pixel grid",
+          "enabled": true
+        },
+        {
+          "label": "Review approximate pixel grid",
+          "enabled": true
+        },
+        {
+          "label": "Adaptive shared palette",
+          "enabled": false
+        },
+        {
+          "label": "Inspect pixel defects",
+          "enabled": true
+        },
+        {
+          "label": "Select on canvas",
+          "enabled": false
+        },
+        {
+          "label": "Freehand lasso",
+          "enabled": false
+        },
+        {
+          "label": "Keep selected colors",
+          "enabled": false
+        },
+        {
+          "label": "Suggest a sprite part",
+          "enabled": false
+        },
+        {
+          "label": "Suggest material areas",
+          "enabled": false
+        },
+        {
+          "label": "Suggest material layers",
+          "enabled": false
+        },
+        {
+          "label": "Separate several reviewed parts",
+          "enabled": false
+        },
+        {
+          "label": "Separate marked material parts",
+          "enabled": false
+        },
+        {
+          "label": "Separate captured selections",
+          "enabled": false
+        },
+        {
+          "label": "Vision proposal review",
+          "enabled": false
+        },
+        {
+          "label": "Separate component",
+          "enabled": false
+        },
+        {
+          "label": "Protected areas",
+          "enabled": false
+        },
+        {
+          "label": "Project one visible flat face",
+          "enabled": false
+        },
+        {
+          "label": "Rectify one visible flat face",
+          "enabled": false
+        },
+        {
+          "label": "Assemble three visible faces",
+          "enabled": false
+        },
+        {
+          "label": "Repair missing pixels from matching part",
+          "enabled": false
+        },
+        {
+          "label": "Separate and reshape",
+          "enabled": false
+        },
+        {
+          "label": "Reshape component",
+          "enabled": false
+        },
+        {
+          "label": "Material tones",
+          "enabled": false
+        },
+        {
+          "label": "Match several parts to project style",
+          "enabled": false
+        },
+        {
+          "label": "Adapt full material tones",
+          "enabled": false
+        },
+        {
+          "label": "Inspect project style fit",
+          "enabled": false
+        },
+        {
+          "label": "Detail contrast",
+          "enabled": false
+        },
+        {
+          "label": "Material finish",
+          "enabled": false
+        },
+        {
+          "label": "Export asset",
+          "enabled": false
+        },
+        {
+          "label": "Download editable project",
+          "enabled": false
+        }
+      ]
+    },
+    "unselectedMetrics": {
+      "actionCount": 31,
+      "stageCount": 0,
+      "rendered": {
+        "scrollHeight": 1066,
+        "clientHeight": 880,
+        "scrollWidth": 568,
+        "clientWidth": 568
+      },
+      "buttons": [
+        {
+          "label": "Prepare reference image",
+          "enabled": true
+        },
+        {
+          "label": "Recover native pixel grid",
+          "enabled": true
+        },
+        {
+          "label": "Review approximate pixel grid",
+          "enabled": true
+        },
+        {
+          "label": "Adaptive shared palette",
+          "enabled": true
+        },
+        {
+          "label": "Inspect pixel defects",
+          "enabled": true
+        },
+        {
+          "label": "Select on canvas",
+          "enabled": true
+        },
+        {
+          "label": "Freehand lasso",
+          "enabled": true
+        },
+        {
+          "label": "Keep selected colors",
+          "enabled": false
+        },
+        {
+          "label": "Suggest a sprite part",
+          "enabled": true
+        },
+        {
+          "label": "Suggest material areas",
+          "enabled": true
+        },
+        {
+          "label": "Suggest material layers",
+          "enabled": true
+        },
+        {
+          "label": "Separate several reviewed parts",
+          "enabled": true
+        },
+        {
+          "label": "Separate marked material parts",
+          "enabled": true
+        },
+        {
+          "label": "Separate captured selections",
+          "enabled": true
+        },
+        {
+          "label": "Vision proposal review",
+          "enabled": true
+        },
+        {
+          "label": "Separate component",
+          "enabled": false
+        },
+        {
+          "label": "Protected areas",
+          "enabled": true
+        },
+        {
+          "label": "Project one visible flat face",
+          "enabled": true
+        },
+        {
+          "label": "Rectify one visible flat face",
+          "enabled": true
+        },
+        {
+          "label": "Assemble three visible faces",
+          "enabled": true
+        },
+        {
+          "label": "Repair missing pixels from matching part",
+          "enabled": false
+        },
+        {
+          "label": "Separate and reshape",
+          "enabled": false
+        },
+        {
+          "label": "Reshape component",
+          "enabled": false
+        },
+        {
+          "label": "Material tones",
+          "enabled": false
+        },
+        {
+          "label": "Match several parts to project style",
+          "enabled": false
+        },
+        {
+          "label": "Adapt full material tones",
+          "enabled": true
+        },
+        {
+          "label": "Inspect project style fit",
+          "enabled": true
+        },
+        {
+          "label": "Detail contrast",
+          "enabled": false
+        },
+        {
+          "label": "Material finish",
+          "enabled": false
+        },
+        {
+          "label": "Export asset",
+          "enabled": true
+        },
+        {
+          "label": "Download editable project",
+          "enabled": true
+        }
+      ]
+    },
+    "selectedMetrics": {
+      "actionCount": 36,
+      "stageCount": 0,
+      "rendered": {
+        "scrollHeight": 1137,
+        "clientHeight": 880,
+        "scrollWidth": 568,
+        "clientWidth": 568
+      },
+      "buttons": [
+        {
+          "label": "Prepare reference image",
+          "enabled": true
+        },
+        {
+          "label": "Recover native pixel grid",
+          "enabled": true
+        },
+        {
+          "label": "Review approximate pixel grid",
+          "enabled": true
+        },
+        {
+          "label": "Adaptive shared palette",
+          "enabled": true
+        },
+        {
+          "label": "Inspect pixel defects",
+          "enabled": true
+        },
+        {
+          "label": "Select on canvas",
+          "enabled": true
+        },
+        {
+          "label": "Freehand lasso",
+          "enabled": true
+        },
+        {
+          "label": "Add with lasso",
+          "enabled": true
+        },
+        {
+          "label": "Subtract with lasso",
+          "enabled": true
+        },
+        {
+          "label": "Trim transparent from selection",
+          "enabled": true
+        },
+        {
+          "label": "Add rectangle to selection",
+          "enabled": true
+        },
+        {
+          "label": "Remove rectangle from selection",
+          "enabled": true
+        },
+        {
+          "label": "Keep selected colors",
+          "enabled": true
+        },
+        {
+          "label": "Suggest a sprite part",
+          "enabled": true
+        },
+        {
+          "label": "Suggest material areas",
+          "enabled": true
+        },
+        {
+          "label": "Suggest material layers",
+          "enabled": true
+        },
+        {
+          "label": "Separate several reviewed parts",
+          "enabled": true
+        },
+        {
+          "label": "Separate marked material parts",
+          "enabled": true
+        },
+        {
+          "label": "Separate captured selections",
+          "enabled": true
+        },
+        {
+          "label": "Vision proposal review",
+          "enabled": true
+        },
+        {
+          "label": "Separate component",
+          "enabled": true
+        },
+        {
+          "label": "Protected areas",
+          "enabled": true
+        },
+        {
+          "label": "Project one visible flat face",
+          "enabled": true
+        },
+        {
+          "label": "Rectify one visible flat face",
+          "enabled": true
+        },
+        {
+          "label": "Assemble three visible faces",
+          "enabled": true
+        },
+        {
+          "label": "Repair missing pixels from matching part",
+          "enabled": true
+        },
+        {
+          "label": "Separate and reshape",
+          "enabled": true
+        },
+        {
+          "label": "Reshape component",
+          "enabled": true
+        },
+        {
+          "label": "Material tones",
+          "enabled": true
+        },
+        {
+          "label": "Match several parts to project style",
+          "enabled": false
+        },
+        {
+          "label": "Adapt full material tones",
+          "enabled": true
+        },
+        {
+          "label": "Inspect project style fit",
+          "enabled": true
+        },
+        {
+          "label": "Detail contrast",
+          "enabled": true
+        },
+        {
+          "label": "Material finish",
+          "enabled": true
+        },
+        {
+          "label": "Export asset",
+          "enabled": true
+        },
+        {
+          "label": "Download editable project",
+          "enabled": true
+        }
+      ]
+    },
+    "navigationClicks": 4,
+    "operationClicks": 13,
+    "apiRequests": 14,
+    "requestBodyBytes": 2473,
+    "responseBodyBytes": 22706,
+    "rgbaHash": "582e17a04dd7c49cb64a3cc97fd24af4a3d2f9823c924ea23095826560157e90",
+    "pngHash": "e5447f1df27683c5509b765fc99f59967cabaa2d2e8d09fd8a5eb494542a63f6",
+    "aliasLabel": "Separate several reviewed parts",
+    "includesAuditReads": true,
+    "sourceUnchanged": true,
+    "oneUndo": true,
+    "editableCopy": true,
+    "exportExact": true
+  },
+  {
+    "phase": "after",
+    "width": 1440,
+    "locale": "en",
+    "blankMetrics": {
+      "actionCount": 3,
+      "stageCount": 5,
+      "rendered": {
+        "scrollHeight": 575,
+        "clientHeight": 575,
+        "scrollWidth": 568,
+        "clientWidth": 568
+      },
+      "buttons": [
+        {
+          "label": "Prepare reference image",
+          "enabled": true,
+          "key": "referenceImport"
+        },
+        {
+          "label": "Recover native pixel grid",
+          "enabled": true,
+          "key": "pixelRefinement"
+        },
+        {
+          "label": "Review approximate pixel grid",
+          "enabled": true,
+          "key": "approxGrid"
+        },
+        {
+          "label": "Adaptive shared palette",
+          "enabled": false,
+          "key": "adaptivePalette"
+        },
+        {
+          "label": "Select on canvas",
+          "enabled": false,
+          "key": "referenceSelect"
+        },
+        {
+          "label": "Freehand lasso",
+          "enabled": false,
+          "key": "referenceLasso"
+        },
+        {
+          "label": "Add with lasso",
+          "enabled": false,
+          "key": "referenceLassoAdd"
+        },
+        {
+          "label": "Subtract with lasso",
+          "enabled": false,
+          "key": "referenceLassoRemove"
+        },
+        {
+          "label": "Trim transparent from selection",
+          "enabled": false,
+          "key": "referenceTrimTransparent"
+        },
+        {
+          "label": "Add rectangle to selection",
+          "enabled": false,
+          "key": "referenceSelectAdd"
+        },
+        {
+          "label": "Remove rectangle from selection",
+          "enabled": false,
+          "key": "referenceSelectRemove"
+        },
+        {
+          "label": "Keep selected colors",
+          "enabled": false,
+          "key": "referenceKeepColors"
+        },
+        {
+          "label": "Suggest a sprite part",
+          "enabled": false,
+          "key": "referencePartSuggestions"
+        },
+        {
+          "label": "Suggest material areas",
+          "enabled": false,
+          "key": "materialRegions"
+        },
+        {
+          "label": "Suggest material layers",
+          "enabled": false,
+          "key": "referenceMaterial"
+        },
+        {
+          "label": "Separate marked material parts",
+          "enabled": false,
+          "key": "referenceSegmentation"
+        },
+        {
+          "label": "Separate captured selections",
+          "enabled": false,
+          "key": "referenceMultiCapture"
+        },
+        {
+          "label": "Vision proposal review",
+          "enabled": false,
+          "key": "referenceVision"
+        },
+        {
+          "label": "Separate component",
+          "enabled": false,
+          "key": "referenceComponent"
+        },
+        {
+          "label": "Protected areas",
+          "enabled": false,
+          "key": "protectedRegions"
+        },
+        {
+          "label": "Project one visible flat face",
+          "enabled": false,
+          "key": "referencePlane"
+        },
+        {
+          "label": "Rectify one visible flat face",
+          "enabled": false,
+          "key": "referenceRectify"
+        },
+        {
+          "label": "Assemble three visible faces",
+          "enabled": false,
+          "key": "referenceMultiface"
+        },
+        {
+          "label": "Repair missing pixels from matching part",
+          "enabled": false,
+          "key": "referenceRepair"
+        },
+        {
+          "label": "Separate and reshape",
+          "enabled": false,
+          "key": "referenceReshape"
+        },
+        {
+          "label": "Reshape component",
+          "enabled": false,
+          "key": "componentReshape"
+        },
+        {
+          "label": "Material tones",
+          "enabled": false,
+          "key": "materialRamp"
+        },
+        {
+          "label": "Match several parts to project style",
+          "enabled": false,
+          "key": "referenceStyleParts"
+        },
+        {
+          "label": "Adapt full material tones",
+          "enabled": false,
+          "key": "referenceStyleAdapt"
+        },
+        {
+          "label": "Detail contrast",
+          "enabled": false,
+          "key": "detailContrast"
+        },
+        {
+          "label": "Material finish",
+          "enabled": false,
+          "key": "materialFinish"
+        },
+        {
+          "label": "Inspect pixel defects",
+          "enabled": true,
+          "key": "pixelDiagnostics"
+        },
+        {
+          "label": "Inspect project style fit",
+          "enabled": false,
+          "key": "referenceStyleFit"
+        },
+        {
+          "label": "Export asset",
+          "enabled": false,
+          "key": "export"
+        },
+        {
+          "label": "Download editable project",
+          "enabled": false,
+          "key": "saveProjectFile"
+        }
+      ],
+      "allToolsCount": 35,
+      "keyboardStageAndSearch": true
+    },
+    "unselectedMetrics": {
+      "actionCount": 3,
+      "stageCount": 5,
+      "rendered": {
+        "scrollHeight": 525,
+        "clientHeight": 525,
+        "scrollWidth": 568,
+        "clientWidth": 568
+      },
+      "buttons": [
+        {
+          "label": "Prepare reference image",
+          "enabled": true,
+          "key": "referenceImport"
+        },
+        {
+          "label": "Recover native pixel grid",
+          "enabled": true,
+          "key": "pixelRefinement"
+        },
+        {
+          "label": "Review approximate pixel grid",
+          "enabled": true,
+          "key": "approxGrid"
+        },
+        {
+          "label": "Adaptive shared palette",
+          "enabled": true,
+          "key": "adaptivePalette"
+        },
+        {
+          "label": "Select on canvas",
+          "enabled": true,
+          "key": "referenceSelect"
+        },
+        {
+          "label": "Freehand lasso",
+          "enabled": true,
+          "key": "referenceLasso"
+        },
+        {
+          "label": "Add with lasso",
+          "enabled": false,
+          "key": "referenceLassoAdd"
+        },
+        {
+          "label": "Subtract with lasso",
+          "enabled": false,
+          "key": "referenceLassoRemove"
+        },
+        {
+          "label": "Trim transparent from selection",
+          "enabled": false,
+          "key": "referenceTrimTransparent"
+        },
+        {
+          "label": "Add rectangle to selection",
+          "enabled": false,
+          "key": "referenceSelectAdd"
+        },
+        {
+          "label": "Remove rectangle from selection",
+          "enabled": false,
+          "key": "referenceSelectRemove"
+        },
+        {
+          "label": "Keep selected colors",
+          "enabled": false,
+          "key": "referenceKeepColors"
+        },
+        {
+          "label": "Suggest a sprite part",
+          "enabled": true,
+          "key": "referencePartSuggestions"
+        },
+        {
+          "label": "Suggest material areas",
+          "enabled": true,
+          "key": "materialRegions"
+        },
+        {
+          "label": "Suggest material layers",
+          "enabled": true,
+          "key": "referenceMaterial"
+        },
+        {
+          "label": "Separate marked material parts",
+          "enabled": true,
+          "key": "referenceSegmentation"
+        },
+        {
+          "label": "Separate captured selections",
+          "enabled": true,
+          "key": "referenceMultiCapture"
+        },
+        {
+          "label": "Vision proposal review",
+          "enabled": true,
+          "key": "referenceVision"
+        },
+        {
+          "label": "Separate component",
+          "enabled": false,
+          "key": "referenceComponent"
+        },
+        {
+          "label": "Protected areas",
+          "enabled": true,
+          "key": "protectedRegions"
+        },
+        {
+          "label": "Project one visible flat face",
+          "enabled": true,
+          "key": "referencePlane"
+        },
+        {
+          "label": "Rectify one visible flat face",
+          "enabled": true,
+          "key": "referenceRectify"
+        },
+        {
+          "label": "Assemble three visible faces",
+          "enabled": true,
+          "key": "referenceMultiface"
+        },
+        {
+          "label": "Repair missing pixels from matching part",
+          "enabled": false,
+          "key": "referenceRepair"
+        },
+        {
+          "label": "Separate and reshape",
+          "enabled": false,
+          "key": "referenceReshape"
+        },
+        {
+          "label": "Reshape component",
+          "enabled": false,
+          "key": "componentReshape"
+        },
+        {
+          "label": "Material tones",
+          "enabled": false,
+          "key": "materialRamp"
+        },
+        {
+          "label": "Match several parts to project style",
+          "enabled": false,
+          "key": "referenceStyleParts"
+        },
+        {
+          "label": "Adapt full material tones",
+          "enabled": true,
+          "key": "referenceStyleAdapt"
+        },
+        {
+          "label": "Detail contrast",
+          "enabled": false,
+          "key": "detailContrast"
+        },
+        {
+          "label": "Material finish",
+          "enabled": false,
+          "key": "materialFinish"
+        },
+        {
+          "label": "Inspect pixel defects",
+          "enabled": true,
+          "key": "pixelDiagnostics"
+        },
+        {
+          "label": "Inspect project style fit",
+          "enabled": true,
+          "key": "referenceStyleFit"
+        },
+        {
+          "label": "Export asset",
+          "enabled": true,
+          "key": "export"
+        },
+        {
+          "label": "Download editable project",
+          "enabled": true,
+          "key": "saveProjectFile"
+        }
+      ],
+      "allToolsCount": 35,
+      "keyboardStageAndSearch": true
+    },
+    "selectedMetrics": {
+      "actionCount": 3,
+      "stageCount": 5,
+      "rendered": {
+        "scrollHeight": 525,
+        "clientHeight": 525,
+        "scrollWidth": 568,
+        "clientWidth": 568
+      },
+      "buttons": [
+        {
+          "label": "Prepare reference image",
+          "enabled": true,
+          "key": "referenceImport"
+        },
+        {
+          "label": "Recover native pixel grid",
+          "enabled": true,
+          "key": "pixelRefinement"
+        },
+        {
+          "label": "Review approximate pixel grid",
+          "enabled": true,
+          "key": "approxGrid"
+        },
+        {
+          "label": "Adaptive shared palette",
+          "enabled": true,
+          "key": "adaptivePalette"
+        },
+        {
+          "label": "Select on canvas",
+          "enabled": true,
+          "key": "referenceSelect"
+        },
+        {
+          "label": "Freehand lasso",
+          "enabled": true,
+          "key": "referenceLasso"
+        },
+        {
+          "label": "Add with lasso",
+          "enabled": true,
+          "key": "referenceLassoAdd"
+        },
+        {
+          "label": "Subtract with lasso",
+          "enabled": true,
+          "key": "referenceLassoRemove"
+        },
+        {
+          "label": "Trim transparent from selection",
+          "enabled": true,
+          "key": "referenceTrimTransparent"
+        },
+        {
+          "label": "Add rectangle to selection",
+          "enabled": true,
+          "key": "referenceSelectAdd"
+        },
+        {
+          "label": "Remove rectangle from selection",
+          "enabled": true,
+          "key": "referenceSelectRemove"
+        },
+        {
+          "label": "Keep selected colors",
+          "enabled": true,
+          "key": "referenceKeepColors"
+        },
+        {
+          "label": "Suggest a sprite part",
+          "enabled": true,
+          "key": "referencePartSuggestions"
+        },
+        {
+          "label": "Suggest material areas",
+          "enabled": true,
+          "key": "materialRegions"
+        },
+        {
+          "label": "Suggest material layers",
+          "enabled": true,
+          "key": "referenceMaterial"
+        },
+        {
+          "label": "Separate marked material parts",
+          "enabled": true,
+          "key": "referenceSegmentation"
+        },
+        {
+          "label": "Separate captured selections",
+          "enabled": true,
+          "key": "referenceMultiCapture"
+        },
+        {
+          "label": "Vision proposal review",
+          "enabled": true,
+          "key": "referenceVision"
+        },
+        {
+          "label": "Separate component",
+          "enabled": true,
+          "key": "referenceComponent"
+        },
+        {
+          "label": "Protected areas",
+          "enabled": true,
+          "key": "protectedRegions"
+        },
+        {
+          "label": "Project one visible flat face",
+          "enabled": true,
+          "key": "referencePlane"
+        },
+        {
+          "label": "Rectify one visible flat face",
+          "enabled": true,
+          "key": "referenceRectify"
+        },
+        {
+          "label": "Assemble three visible faces",
+          "enabled": true,
+          "key": "referenceMultiface"
+        },
+        {
+          "label": "Repair missing pixels from matching part",
+          "enabled": true,
+          "key": "referenceRepair"
+        },
+        {
+          "label": "Separate and reshape",
+          "enabled": true,
+          "key": "referenceReshape"
+        },
+        {
+          "label": "Reshape component",
+          "enabled": true,
+          "key": "componentReshape"
+        },
+        {
+          "label": "Material tones",
+          "enabled": true,
+          "key": "materialRamp"
+        },
+        {
+          "label": "Match several parts to project style",
+          "enabled": false,
+          "key": "referenceStyleParts"
+        },
+        {
+          "label": "Adapt full material tones",
+          "enabled": true,
+          "key": "referenceStyleAdapt"
+        },
+        {
+          "label": "Detail contrast",
+          "enabled": true,
+          "key": "detailContrast"
+        },
+        {
+          "label": "Material finish",
+          "enabled": true,
+          "key": "materialFinish"
+        },
+        {
+          "label": "Inspect pixel defects",
+          "enabled": true,
+          "key": "pixelDiagnostics"
+        },
+        {
+          "label": "Inspect project style fit",
+          "enabled": true,
+          "key": "referenceStyleFit"
+        },
+        {
+          "label": "Export asset",
+          "enabled": true,
+          "key": "export"
+        },
+        {
+          "label": "Download editable project",
+          "enabled": true,
+          "key": "saveProjectFile"
+        }
+      ],
+      "allToolsCount": 35,
+      "keyboardStageAndSearch": true
+    },
+    "navigationClicks": 4,
+    "operationClicks": 13,
+    "apiRequests": 14,
+    "requestBodyBytes": 2473,
+    "responseBodyBytes": 22706,
+    "rgbaHash": "582e17a04dd7c49cb64a3cc97fd24af4a3d2f9823c924ea23095826560157e90",
+    "pngHash": "e5447f1df27683c5509b765fc99f59967cabaa2d2e8d09fd8a5eb494542a63f6",
+    "aliasLabel": "Separate several reviewed parts",
+    "includesAuditReads": true,
+    "sourceUnchanged": true,
+    "oneUndo": true,
+    "editableCopy": true,
+    "exportExact": true
+  },
+  {
+    "phase": "before",
+    "width": 390,
+    "locale": "az",
+    "blankMetrics": {
+      "actionCount": 31,
+      "stageCount": 0,
+      "rendered": {
+        "scrollHeight": 1728,
+        "clientHeight": 707,
+        "scrollWidth": 356,
+        "clientWidth": 356
+      },
+      "buttons": [
+        {
+          "label": "Referans şəkli hazırla",
+          "enabled": true
+        },
+        {
+          "label": "Orijinal piksel torunu bərpa et",
+          "enabled": true
+        },
+        {
+          "label": "Təxmini piksel şəbəkəsini yoxla",
+          "enabled": true
+        },
+        {
+          "label": "Adaptiv ortaq palitra",
+          "enabled": false
+        },
+        {
+          "label": "Piksel qüsurlarını yoxla",
+          "enabled": true
+        },
+        {
+          "label": "Kətanda seç",
+          "enabled": false
+        },
+        {
+          "label": "Sərbəst kontur seçimi",
+          "enabled": false
+        },
+        {
+          "label": "Seçimdə rəngləri saxla",
+          "enabled": false
+        },
+        {
+          "label": "Sprayt hissəsini təklif et",
+          "enabled": false
+        },
+        {
+          "label": "Material sahələrini təklif et",
+          "enabled": false
+        },
+        {
+          "label": "Material qatları təklif et",
+          "enabled": false
+        },
+        {
+          "label": "Bir neçə yoxlanmış hissəni ayır",
+          "enabled": false
+        },
+        {
+          "label": "İşarələnmiş material hissələrini ayır",
+          "enabled": false
+        },
+        {
+          "label": "Saxlanmış seçimləri ayrı qatlara böl",
+          "enabled": false
+        },
+        {
+          "label": "Vizual model təklifinin yoxlanılması",
+          "enabled": false
+        },
+        {
+          "label": "Hissəni ayrıca qata ayır",
+          "enabled": false
+        },
+        {
+          "label": "Qorunan sahələr",
+          "enabled": false
+        },
+        {
+          "label": "Bir görünən düz səthi proyeksiya et",
+          "enabled": false
+        },
+        {
+          "label": "Bir görünən düz səthi düzbucaqlıya çevir",
+          "enabled": false
+        },
+        {
+          "label": "Üç görünən səthi birləşdir",
+          "enabled": false
+        },
+        {
+          "label": "İtkin pikselləri uyğun hissədən bərpa et",
+          "enabled": false
+        },
+        {
+          "label": "Ayır və formasını dəyiş",
+          "enabled": false
+        },
+        {
+          "label": "Hissənin formasını dəyiş",
+          "enabled": false
+        },
+        {
+          "label": "Material tonları",
+          "enabled": false
+        },
+        {
+          "label": "Bir neçə hissəni layihə üslubuna uyğunlaşdır",
+          "enabled": false
+        },
+        {
+          "label": "Tam material tonlarını uyğunlaşdır",
+          "enabled": false
+        },
+        {
+          "label": "Layihə üslubuna uyğunluğu yoxla",
+          "enabled": false
+        },
+        {
+          "label": "Detalın kontrastı",
+          "enabled": false
+        },
+        {
+          "label": "Materiala işıq ver",
+          "enabled": false
+        },
+        {
+          "label": "Resursu ixrac et",
+          "enabled": false
+        },
+        {
+          "label": "Redaktə olunan layihəni endir",
+          "enabled": false
+        }
+      ]
+    },
+    "unselectedMetrics": {
+      "actionCount": 31,
+      "stageCount": 0,
+      "rendered": {
+        "scrollHeight": 1728,
+        "clientHeight": 707,
+        "scrollWidth": 356,
+        "clientWidth": 356
+      },
+      "buttons": [
+        {
+          "label": "Referans şəkli hazırla",
+          "enabled": true
+        },
+        {
+          "label": "Orijinal piksel torunu bərpa et",
+          "enabled": true
+        },
+        {
+          "label": "Təxmini piksel şəbəkəsini yoxla",
+          "enabled": true
+        },
+        {
+          "label": "Adaptiv ortaq palitra",
+          "enabled": true
+        },
+        {
+          "label": "Piksel qüsurlarını yoxla",
+          "enabled": true
+        },
+        {
+          "label": "Kətanda seç",
+          "enabled": true
+        },
+        {
+          "label": "Sərbəst kontur seçimi",
+          "enabled": true
+        },
+        {
+          "label": "Seçimdə rəngləri saxla",
+          "enabled": false
+        },
+        {
+          "label": "Sprayt hissəsini təklif et",
+          "enabled": true
+        },
+        {
+          "label": "Material sahələrini təklif et",
+          "enabled": true
+        },
+        {
+          "label": "Material qatları təklif et",
+          "enabled": true
+        },
+        {
+          "label": "Bir neçə yoxlanmış hissəni ayır",
+          "enabled": true
+        },
+        {
+          "label": "İşarələnmiş material hissələrini ayır",
+          "enabled": true
+        },
+        {
+          "label": "Saxlanmış seçimləri ayrı qatlara böl",
+          "enabled": true
+        },
+        {
+          "label": "Vizual model təklifinin yoxlanılması",
+          "enabled": true
+        },
+        {
+          "label": "Hissəni ayrıca qata ayır",
+          "enabled": false
+        },
+        {
+          "label": "Qorunan sahələr",
+          "enabled": true
+        },
+        {
+          "label": "Bir görünən düz səthi proyeksiya et",
+          "enabled": true
+        },
+        {
+          "label": "Bir görünən düz səthi düzbucaqlıya çevir",
+          "enabled": true
+        },
+        {
+          "label": "Üç görünən səthi birləşdir",
+          "enabled": true
+        },
+        {
+          "label": "İtkin pikselləri uyğun hissədən bərpa et",
+          "enabled": false
+        },
+        {
+          "label": "Ayır və formasını dəyiş",
+          "enabled": false
+        },
+        {
+          "label": "Hissənin formasını dəyiş",
+          "enabled": false
+        },
+        {
+          "label": "Material tonları",
+          "enabled": false
+        },
+        {
+          "label": "Bir neçə hissəni layihə üslubuna uyğunlaşdır",
+          "enabled": false
+        },
+        {
+          "label": "Tam material tonlarını uyğunlaşdır",
+          "enabled": true
+        },
+        {
+          "label": "Layihə üslubuna uyğunluğu yoxla",
+          "enabled": true
+        },
+        {
+          "label": "Detalın kontrastı",
+          "enabled": false
+        },
+        {
+          "label": "Materiala işıq ver",
+          "enabled": false
+        },
+        {
+          "label": "Resursu ixrac et",
+          "enabled": true
+        },
+        {
+          "label": "Redaktə olunan layihəni endir",
+          "enabled": true
+        }
+      ]
+    },
+    "selectedMetrics": {
+      "actionCount": 36,
+      "stageCount": 0,
+      "rendered": {
+        "scrollHeight": 1953,
+        "clientHeight": 707,
+        "scrollWidth": 356,
+        "clientWidth": 356
+      },
+      "buttons": [
+        {
+          "label": "Referans şəkli hazırla",
+          "enabled": true
+        },
+        {
+          "label": "Orijinal piksel torunu bərpa et",
+          "enabled": true
+        },
+        {
+          "label": "Təxmini piksel şəbəkəsini yoxla",
+          "enabled": true
+        },
+        {
+          "label": "Adaptiv ortaq palitra",
+          "enabled": true
+        },
+        {
+          "label": "Piksel qüsurlarını yoxla",
+          "enabled": true
+        },
+        {
+          "label": "Kətanda seç",
+          "enabled": true
+        },
+        {
+          "label": "Sərbəst kontur seçimi",
+          "enabled": true
+        },
+        {
+          "label": "Konturla seçimə əlavə et",
+          "enabled": true
+        },
+        {
+          "label": "Konturla seçimdən çıxar",
+          "enabled": true
+        },
+        {
+          "label": "Şəffaf pikselləri seçimdən çıxar",
+          "enabled": true
+        },
+        {
+          "label": "Seçimə düzbucaqlı sahə əlavə et",
+          "enabled": true
+        },
+        {
+          "label": "Seçimdən düzbucaqlı sahəni çıxar",
+          "enabled": true
+        },
+        {
+          "label": "Seçimdə rəngləri saxla",
+          "enabled": true
+        },
+        {
+          "label": "Sprayt hissəsini təklif et",
+          "enabled": true
+        },
+        {
+          "label": "Material sahələrini təklif et",
+          "enabled": true
+        },
+        {
+          "label": "Material qatları təklif et",
+          "enabled": true
+        },
+        {
+          "label": "Bir neçə yoxlanmış hissəni ayır",
+          "enabled": true
+        },
+        {
+          "label": "İşarələnmiş material hissələrini ayır",
+          "enabled": true
+        },
+        {
+          "label": "Saxlanmış seçimləri ayrı qatlara böl",
+          "enabled": true
+        },
+        {
+          "label": "Vizual model təklifinin yoxlanılması",
+          "enabled": true
+        },
+        {
+          "label": "Hissəni ayrıca qata ayır",
+          "enabled": true
+        },
+        {
+          "label": "Qorunan sahələr",
+          "enabled": true
+        },
+        {
+          "label": "Bir görünən düz səthi proyeksiya et",
+          "enabled": true
+        },
+        {
+          "label": "Bir görünən düz səthi düzbucaqlıya çevir",
+          "enabled": true
+        },
+        {
+          "label": "Üç görünən səthi birləşdir",
+          "enabled": true
+        },
+        {
+          "label": "İtkin pikselləri uyğun hissədən bərpa et",
+          "enabled": true
+        },
+        {
+          "label": "Ayır və formasını dəyiş",
+          "enabled": true
+        },
+        {
+          "label": "Hissənin formasını dəyiş",
+          "enabled": true
+        },
+        {
+          "label": "Material tonları",
+          "enabled": true
+        },
+        {
+          "label": "Bir neçə hissəni layihə üslubuna uyğunlaşdır",
+          "enabled": false
+        },
+        {
+          "label": "Tam material tonlarını uyğunlaşdır",
+          "enabled": true
+        },
+        {
+          "label": "Layihə üslubuna uyğunluğu yoxla",
+          "enabled": true
+        },
+        {
+          "label": "Detalın kontrastı",
+          "enabled": true
+        },
+        {
+          "label": "Materiala işıq ver",
+          "enabled": true
+        },
+        {
+          "label": "Resursu ixrac et",
+          "enabled": true
+        },
+        {
+          "label": "Redaktə olunan layihəni endir",
+          "enabled": true
+        }
+      ]
+    },
+    "navigationClicks": 7,
+    "operationClicks": 13,
+    "apiRequests": 14,
+    "requestBodyBytes": 2481,
+    "responseBodyBytes": 22710,
+    "rgbaHash": "582e17a04dd7c49cb64a3cc97fd24af4a3d2f9823c924ea23095826560157e90",
+    "pngHash": "e5447f1df27683c5509b765fc99f59967cabaa2d2e8d09fd8a5eb494542a63f6",
+    "aliasLabel": "Bir neçə yoxlanmış hissəni ayır",
+    "includesAuditReads": true,
+    "sourceUnchanged": true,
+    "oneUndo": true,
+    "editableCopy": true,
+    "exportExact": true
+  },
+  {
+    "phase": "after",
+    "width": 390,
+    "locale": "az",
+    "blankMetrics": {
+      "actionCount": 3,
+      "stageCount": 5,
+      "rendered": {
+        "scrollHeight": 625,
+        "clientHeight": 625,
+        "scrollWidth": 356,
+        "clientWidth": 356
+      },
+      "buttons": [
+        {
+          "label": "Referans şəkli hazırla",
+          "enabled": true,
+          "key": "referenceImport"
+        },
+        {
+          "label": "Orijinal piksel torunu bərpa et",
+          "enabled": true,
+          "key": "pixelRefinement"
+        },
+        {
+          "label": "Təxmini piksel şəbəkəsini yoxla",
+          "enabled": true,
+          "key": "approxGrid"
+        },
+        {
+          "label": "Adaptiv ortaq palitra",
+          "enabled": false,
+          "key": "adaptivePalette"
+        },
+        {
+          "label": "Kətanda seç",
+          "enabled": false,
+          "key": "referenceSelect"
+        },
+        {
+          "label": "Sərbəst kontur seçimi",
+          "enabled": false,
+          "key": "referenceLasso"
+        },
+        {
+          "label": "Konturla seçimə əlavə et",
+          "enabled": false,
+          "key": "referenceLassoAdd"
+        },
+        {
+          "label": "Konturla seçimdən çıxar",
+          "enabled": false,
+          "key": "referenceLassoRemove"
+        },
+        {
+          "label": "Şəffaf pikselləri seçimdən çıxar",
+          "enabled": false,
+          "key": "referenceTrimTransparent"
+        },
+        {
+          "label": "Seçimə düzbucaqlı sahə əlavə et",
+          "enabled": false,
+          "key": "referenceSelectAdd"
+        },
+        {
+          "label": "Seçimdən düzbucaqlı sahəni çıxar",
+          "enabled": false,
+          "key": "referenceSelectRemove"
+        },
+        {
+          "label": "Seçimdə rəngləri saxla",
+          "enabled": false,
+          "key": "referenceKeepColors"
+        },
+        {
+          "label": "Sprayt hissəsini təklif et",
+          "enabled": false,
+          "key": "referencePartSuggestions"
+        },
+        {
+          "label": "Material sahələrini təklif et",
+          "enabled": false,
+          "key": "materialRegions"
+        },
+        {
+          "label": "Material qatları təklif et",
+          "enabled": false,
+          "key": "referenceMaterial"
+        },
+        {
+          "label": "İşarələnmiş material hissələrini ayır",
+          "enabled": false,
+          "key": "referenceSegmentation"
+        },
+        {
+          "label": "Saxlanmış seçimləri ayrı qatlara böl",
+          "enabled": false,
+          "key": "referenceMultiCapture"
+        },
+        {
+          "label": "Vizual model təklifinin yoxlanılması",
+          "enabled": false,
+          "key": "referenceVision"
+        },
+        {
+          "label": "Hissəni ayrıca qata ayır",
+          "enabled": false,
+          "key": "referenceComponent"
+        },
+        {
+          "label": "Qorunan sahələr",
+          "enabled": false,
+          "key": "protectedRegions"
+        },
+        {
+          "label": "Bir görünən düz səthi proyeksiya et",
+          "enabled": false,
+          "key": "referencePlane"
+        },
+        {
+          "label": "Bir görünən düz səthi düzbucaqlıya çevir",
+          "enabled": false,
+          "key": "referenceRectify"
+        },
+        {
+          "label": "Üç görünən səthi birləşdir",
+          "enabled": false,
+          "key": "referenceMultiface"
+        },
+        {
+          "label": "İtkin pikselləri uyğun hissədən bərpa et",
+          "enabled": false,
+          "key": "referenceRepair"
+        },
+        {
+          "label": "Ayır və formasını dəyiş",
+          "enabled": false,
+          "key": "referenceReshape"
+        },
+        {
+          "label": "Hissənin formasını dəyiş",
+          "enabled": false,
+          "key": "componentReshape"
+        },
+        {
+          "label": "Material tonları",
+          "enabled": false,
+          "key": "materialRamp"
+        },
+        {
+          "label": "Bir neçə hissəni layihə üslubuna uyğunlaşdır",
+          "enabled": false,
+          "key": "referenceStyleParts"
+        },
+        {
+          "label": "Tam material tonlarını uyğunlaşdır",
+          "enabled": false,
+          "key": "referenceStyleAdapt"
+        },
+        {
+          "label": "Detalın kontrastı",
+          "enabled": false,
+          "key": "detailContrast"
+        },
+        {
+          "label": "Materiala işıq ver",
+          "enabled": false,
+          "key": "materialFinish"
+        },
+        {
+          "label": "Piksel qüsurlarını yoxla",
+          "enabled": true,
+          "key": "pixelDiagnostics"
+        },
+        {
+          "label": "Layihə üslubuna uyğunluğu yoxla",
+          "enabled": false,
+          "key": "referenceStyleFit"
+        },
+        {
+          "label": "Resursu ixrac et",
+          "enabled": false,
+          "key": "export"
+        },
+        {
+          "label": "Redaktə olunan layihəni endir",
+          "enabled": false,
+          "key": "saveProjectFile"
+        }
+      ],
+      "allToolsCount": 35,
+      "keyboardStageAndSearch": true
+    },
+    "unselectedMetrics": {
+      "actionCount": 3,
+      "stageCount": 5,
+      "rendered": {
+        "scrollHeight": 575,
+        "clientHeight": 575,
+        "scrollWidth": 356,
+        "clientWidth": 356
+      },
+      "buttons": [
+        {
+          "label": "Referans şəkli hazırla",
+          "enabled": true,
+          "key": "referenceImport"
+        },
+        {
+          "label": "Orijinal piksel torunu bərpa et",
+          "enabled": true,
+          "key": "pixelRefinement"
+        },
+        {
+          "label": "Təxmini piksel şəbəkəsini yoxla",
+          "enabled": true,
+          "key": "approxGrid"
+        },
+        {
+          "label": "Adaptiv ortaq palitra",
+          "enabled": true,
+          "key": "adaptivePalette"
+        },
+        {
+          "label": "Kətanda seç",
+          "enabled": true,
+          "key": "referenceSelect"
+        },
+        {
+          "label": "Sərbəst kontur seçimi",
+          "enabled": true,
+          "key": "referenceLasso"
+        },
+        {
+          "label": "Konturla seçimə əlavə et",
+          "enabled": false,
+          "key": "referenceLassoAdd"
+        },
+        {
+          "label": "Konturla seçimdən çıxar",
+          "enabled": false,
+          "key": "referenceLassoRemove"
+        },
+        {
+          "label": "Şəffaf pikselləri seçimdən çıxar",
+          "enabled": false,
+          "key": "referenceTrimTransparent"
+        },
+        {
+          "label": "Seçimə düzbucaqlı sahə əlavə et",
+          "enabled": false,
+          "key": "referenceSelectAdd"
+        },
+        {
+          "label": "Seçimdən düzbucaqlı sahəni çıxar",
+          "enabled": false,
+          "key": "referenceSelectRemove"
+        },
+        {
+          "label": "Seçimdə rəngləri saxla",
+          "enabled": false,
+          "key": "referenceKeepColors"
+        },
+        {
+          "label": "Sprayt hissəsini təklif et",
+          "enabled": true,
+          "key": "referencePartSuggestions"
+        },
+        {
+          "label": "Material sahələrini təklif et",
+          "enabled": true,
+          "key": "materialRegions"
+        },
+        {
+          "label": "Material qatları təklif et",
+          "enabled": true,
+          "key": "referenceMaterial"
+        },
+        {
+          "label": "İşarələnmiş material hissələrini ayır",
+          "enabled": true,
+          "key": "referenceSegmentation"
+        },
+        {
+          "label": "Saxlanmış seçimləri ayrı qatlara böl",
+          "enabled": true,
+          "key": "referenceMultiCapture"
+        },
+        {
+          "label": "Vizual model təklifinin yoxlanılması",
+          "enabled": true,
+          "key": "referenceVision"
+        },
+        {
+          "label": "Hissəni ayrıca qata ayır",
+          "enabled": false,
+          "key": "referenceComponent"
+        },
+        {
+          "label": "Qorunan sahələr",
+          "enabled": true,
+          "key": "protectedRegions"
+        },
+        {
+          "label": "Bir görünən düz səthi proyeksiya et",
+          "enabled": true,
+          "key": "referencePlane"
+        },
+        {
+          "label": "Bir görünən düz səthi düzbucaqlıya çevir",
+          "enabled": true,
+          "key": "referenceRectify"
+        },
+        {
+          "label": "Üç görünən səthi birləşdir",
+          "enabled": true,
+          "key": "referenceMultiface"
+        },
+        {
+          "label": "İtkin pikselləri uyğun hissədən bərpa et",
+          "enabled": false,
+          "key": "referenceRepair"
+        },
+        {
+          "label": "Ayır və formasını dəyiş",
+          "enabled": false,
+          "key": "referenceReshape"
+        },
+        {
+          "label": "Hissənin formasını dəyiş",
+          "enabled": false,
+          "key": "componentReshape"
+        },
+        {
+          "label": "Material tonları",
+          "enabled": false,
+          "key": "materialRamp"
+        },
+        {
+          "label": "Bir neçə hissəni layihə üslubuna uyğunlaşdır",
+          "enabled": false,
+          "key": "referenceStyleParts"
+        },
+        {
+          "label": "Tam material tonlarını uyğunlaşdır",
+          "enabled": true,
+          "key": "referenceStyleAdapt"
+        },
+        {
+          "label": "Detalın kontrastı",
+          "enabled": false,
+          "key": "detailContrast"
+        },
+        {
+          "label": "Materiala işıq ver",
+          "enabled": false,
+          "key": "materialFinish"
+        },
+        {
+          "label": "Piksel qüsurlarını yoxla",
+          "enabled": true,
+          "key": "pixelDiagnostics"
+        },
+        {
+          "label": "Layihə üslubuna uyğunluğu yoxla",
+          "enabled": true,
+          "key": "referenceStyleFit"
+        },
+        {
+          "label": "Resursu ixrac et",
+          "enabled": true,
+          "key": "export"
+        },
+        {
+          "label": "Redaktə olunan layihəni endir",
+          "enabled": true,
+          "key": "saveProjectFile"
+        }
+      ],
+      "allToolsCount": 35,
+      "keyboardStageAndSearch": true
+    },
+    "selectedMetrics": {
+      "actionCount": 3,
+      "stageCount": 5,
+      "rendered": {
+        "scrollHeight": 575,
+        "clientHeight": 575,
+        "scrollWidth": 356,
+        "clientWidth": 356
+      },
+      "buttons": [
+        {
+          "label": "Referans şəkli hazırla",
+          "enabled": true,
+          "key": "referenceImport"
+        },
+        {
+          "label": "Orijinal piksel torunu bərpa et",
+          "enabled": true,
+          "key": "pixelRefinement"
+        },
+        {
+          "label": "Təxmini piksel şəbəkəsini yoxla",
+          "enabled": true,
+          "key": "approxGrid"
+        },
+        {
+          "label": "Adaptiv ortaq palitra",
+          "enabled": true,
+          "key": "adaptivePalette"
+        },
+        {
+          "label": "Kətanda seç",
+          "enabled": true,
+          "key": "referenceSelect"
+        },
+        {
+          "label": "Sərbəst kontur seçimi",
+          "enabled": true,
+          "key": "referenceLasso"
+        },
+        {
+          "label": "Konturla seçimə əlavə et",
+          "enabled": true,
+          "key": "referenceLassoAdd"
+        },
+        {
+          "label": "Konturla seçimdən çıxar",
+          "enabled": true,
+          "key": "referenceLassoRemove"
+        },
+        {
+          "label": "Şəffaf pikselləri seçimdən çıxar",
+          "enabled": true,
+          "key": "referenceTrimTransparent"
+        },
+        {
+          "label": "Seçimə düzbucaqlı sahə əlavə et",
+          "enabled": true,
+          "key": "referenceSelectAdd"
+        },
+        {
+          "label": "Seçimdən düzbucaqlı sahəni çıxar",
+          "enabled": true,
+          "key": "referenceSelectRemove"
+        },
+        {
+          "label": "Seçimdə rəngləri saxla",
+          "enabled": true,
+          "key": "referenceKeepColors"
+        },
+        {
+          "label": "Sprayt hissəsini təklif et",
+          "enabled": true,
+          "key": "referencePartSuggestions"
+        },
+        {
+          "label": "Material sahələrini təklif et",
+          "enabled": true,
+          "key": "materialRegions"
+        },
+        {
+          "label": "Material qatları təklif et",
+          "enabled": true,
+          "key": "referenceMaterial"
+        },
+        {
+          "label": "İşarələnmiş material hissələrini ayır",
+          "enabled": true,
+          "key": "referenceSegmentation"
+        },
+        {
+          "label": "Saxlanmış seçimləri ayrı qatlara böl",
+          "enabled": true,
+          "key": "referenceMultiCapture"
+        },
+        {
+          "label": "Vizual model təklifinin yoxlanılması",
+          "enabled": true,
+          "key": "referenceVision"
+        },
+        {
+          "label": "Hissəni ayrıca qata ayır",
+          "enabled": true,
+          "key": "referenceComponent"
+        },
+        {
+          "label": "Qorunan sahələr",
+          "enabled": true,
+          "key": "protectedRegions"
+        },
+        {
+          "label": "Bir görünən düz səthi proyeksiya et",
+          "enabled": true,
+          "key": "referencePlane"
+        },
+        {
+          "label": "Bir görünən düz səthi düzbucaqlıya çevir",
+          "enabled": true,
+          "key": "referenceRectify"
+        },
+        {
+          "label": "Üç görünən səthi birləşdir",
+          "enabled": true,
+          "key": "referenceMultiface"
+        },
+        {
+          "label": "İtkin pikselləri uyğun hissədən bərpa et",
+          "enabled": true,
+          "key": "referenceRepair"
+        },
+        {
+          "label": "Ayır və formasını dəyiş",
+          "enabled": true,
+          "key": "referenceReshape"
+        },
+        {
+          "label": "Hissənin formasını dəyiş",
+          "enabled": true,
+          "key": "componentReshape"
+        },
+        {
+          "label": "Material tonları",
+          "enabled": true,
+          "key": "materialRamp"
+        },
+        {
+          "label": "Bir neçə hissəni layihə üslubuna uyğunlaşdır",
+          "enabled": false,
+          "key": "referenceStyleParts"
+        },
+        {
+          "label": "Tam material tonlarını uyğunlaşdır",
+          "enabled": true,
+          "key": "referenceStyleAdapt"
+        },
+        {
+          "label": "Detalın kontrastı",
+          "enabled": true,
+          "key": "detailContrast"
+        },
+        {
+          "label": "Materiala işıq ver",
+          "enabled": true,
+          "key": "materialFinish"
+        },
+        {
+          "label": "Piksel qüsurlarını yoxla",
+          "enabled": true,
+          "key": "pixelDiagnostics"
+        },
+        {
+          "label": "Layihə üslubuna uyğunluğu yoxla",
+          "enabled": true,
+          "key": "referenceStyleFit"
+        },
+        {
+          "label": "Resursu ixrac et",
+          "enabled": true,
+          "key": "export"
+        },
+        {
+          "label": "Redaktə olunan layihəni endir",
+          "enabled": true,
+          "key": "saveProjectFile"
+        }
+      ],
+      "allToolsCount": 35,
+      "keyboardStageAndSearch": true
+    },
+    "navigationClicks": 7,
+    "operationClicks": 13,
+    "apiRequests": 14,
+    "requestBodyBytes": 2481,
+    "responseBodyBytes": 22710,
+    "rgbaHash": "582e17a04dd7c49cb64a3cc97fd24af4a3d2f9823c924ea23095826560157e90",
+    "pngHash": "e5447f1df27683c5509b765fc99f59967cabaa2d2e8d09fd8a5eb494542a63f6",
+    "aliasLabel": "Bir neçə yoxlanmış hissəni ayır",
+    "includesAuditReads": true,
+    "sourceUnchanged": true,
+    "oneUndo": true,
+    "editableCopy": true,
+    "exportExact": true
+  }
+]

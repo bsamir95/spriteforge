@@ -1,0 +1,229 @@
+{
+  "scope": "Four original assets not previously used for this grid pilot; controlled nearest-neighbor 4× with one injected 2×2 opaque color block per asset, not natural AI raster or learned reconstruction.",
+  "rows": [
+    {
+      "asset": "lily-flower",
+      "source": "sample/blank-asset-benchmark/wetland/lily-flower.sfasset.zip",
+      "native": [
+        21,
+        20
+      ],
+      "crop": {
+        "x": 3,
+        "y": 2,
+        "width": 21,
+        "height": 20
+      },
+      "controlledCorruption": {
+        "point": [
+          8,
+          2
+        ],
+        "from": [
+          222,
+          155,
+          112,
+          255
+        ],
+        "to": [
+          148,
+          83,
+          77,
+          255
+        ],
+        "sourcePixelsChanged": 4
+      },
+      "defaultReason": "exact-grid-available",
+      "reviewReason": "exact-and-approximate-grid-scales",
+      "exactScales": [
+        2
+      ],
+      "reviewScale": 4,
+      "loss": {
+        "changedPixels": 4,
+        "alphaChangedPixels": 0,
+        "visibilityChangedPixels": 0,
+        "visibleUnionPixels": 4048,
+        "changedVisibleFraction": 0.000988,
+        "alphaChangedVisibleFraction": 0,
+        "rgbaAbsoluteDelta": 724,
+        "alphaAbsoluteDelta": 0,
+        "maxChannelDelta": 74,
+        "nonUniformBlocks": 1,
+        "totalBlocks": 420,
+        "canonicalReconstructionExact": false
+      },
+      "groundTruthRgbaSha256": "4549590113f878011b7e644635180f53c8eae31118c1531b6cad4cfb849bee34",
+      "recoveredRgbaSha256": "4549590113f878011b7e644635180f53c8eae31118c1531b6cad4cfb849bee34",
+      "exactGroundTruthRecovery": true
+    },
+    {
+      "asset": "cattail-reeds",
+      "source": "sample/blank-asset-benchmark/wetland/cattail-reeds.sfasset.zip",
+      "native": [
+        27,
+        33
+      ],
+      "crop": {
+        "x": 1,
+        "y": 1,
+        "width": 27,
+        "height": 33
+      },
+      "controlledCorruption": {
+        "point": [
+          7,
+          2
+        ],
+        "from": [
+          105,
+          73,
+          54,
+          255
+        ],
+        "to": [
+          137,
+          96,
+          71,
+          255
+        ],
+        "sourcePixelsChanged": 4
+      },
+      "defaultReason": "exact-grid-available",
+      "reviewReason": "exact-and-approximate-grid-scales",
+      "exactScales": [
+        2
+      ],
+      "reviewScale": 4,
+      "loss": {
+        "changedPixels": 4,
+        "alphaChangedPixels": 0,
+        "visibilityChangedPixels": 0,
+        "visibleUnionPixels": 6848,
+        "changedVisibleFraction": 0.000584,
+        "alphaChangedVisibleFraction": 0,
+        "rgbaAbsoluteDelta": 288,
+        "alphaAbsoluteDelta": 0,
+        "maxChannelDelta": 32,
+        "nonUniformBlocks": 1,
+        "totalBlocks": 891,
+        "canonicalReconstructionExact": false
+      },
+      "groundTruthRgbaSha256": "59d0ebd328b43ceb02ff7e695688a5867095c8e6fd0ff9b0398561634718dd5d",
+      "recoveredRgbaSha256": "59d0ebd328b43ceb02ff7e695688a5867095c8e6fd0ff9b0398561634718dd5d",
+      "exactGroundTruthRecovery": true
+    },
+    {
+      "asset": "anvil-tongs",
+      "source": "sample/blank-asset-benchmark/architecture/anvil-tongs.sfasset.zip",
+      "native": [
+        44,
+        26
+      ],
+      "crop": {
+        "x": 4,
+        "y": 10,
+        "width": 44,
+        "height": 26
+      },
+      "controlledCorruption": {
+        "point": [
+          8,
+          2
+        ],
+        "from": [
+          52,
+          42,
+          50,
+          255
+        ],
+        "to": [
+          209,
+          197,
+          176,
+          255
+        ],
+        "sourcePixelsChanged": 4
+      },
+      "defaultReason": "exact-grid-available",
+      "reviewReason": "exact-and-approximate-grid-scales",
+      "exactScales": [
+        2
+      ],
+      "reviewScale": 4,
+      "loss": {
+        "changedPixels": 4,
+        "alphaChangedPixels": 0,
+        "visibilityChangedPixels": 0,
+        "visibleUnionPixels": 13104,
+        "changedVisibleFraction": 0.000305,
+        "alphaChangedVisibleFraction": 0,
+        "rgbaAbsoluteDelta": 1752,
+        "alphaAbsoluteDelta": 0,
+        "maxChannelDelta": 157,
+        "nonUniformBlocks": 1,
+        "totalBlocks": 1144,
+        "canonicalReconstructionExact": false
+      },
+      "groundTruthRgbaSha256": "3ddbe775c1716250dae3df12118cbf6be1cb7140ec12f7f4bdfa780d7ad6fafc",
+      "recoveredRgbaSha256": "3ddbe775c1716250dae3df12118cbf6be1cb7140ec12f7f4bdfa780d7ad6fafc",
+      "exactGroundTruthRecovery": true
+    },
+    {
+      "asset": "greenhouse",
+      "source": "sample/blank-asset-benchmark/architecture/greenhouse.sfasset.zip",
+      "native": [
+        90,
+        70
+      ],
+      "crop": {
+        "x": 5,
+        "y": 10,
+        "width": 90,
+        "height": 70
+      },
+      "controlledCorruption": {
+        "point": [
+          20,
+          2
+        ],
+        "from": [
+          52,
+          42,
+          50,
+          255
+        ],
+        "to": [
+          105,
+          73,
+          54,
+          255
+        ],
+        "sourcePixelsChanged": 4
+      },
+      "defaultReason": "exact-grid-available",
+      "reviewReason": "exact-and-approximate-grid-scales",
+      "exactScales": [
+        2
+      ],
+      "reviewScale": 4,
+      "loss": {
+        "changedPixels": 4,
+        "alphaChangedPixels": 0,
+        "visibilityChangedPixels": 0,
+        "visibleUnionPixels": 83552,
+        "changedVisibleFraction": 0.000048,
+        "alphaChangedVisibleFraction": 0,
+        "rgbaAbsoluteDelta": 352,
+        "alphaAbsoluteDelta": 0,
+        "maxChannelDelta": 53,
+        "nonUniformBlocks": 1,
+        "totalBlocks": 6300,
+        "canonicalReconstructionExact": false
+      },
+      "groundTruthRgbaSha256": "dc3bae123300b3789316fa238c08fe4ed5095bafa44639e3535853d98b4bc488",
+      "recoveredRgbaSha256": "dc3bae123300b3789316fa238c08fe4ed5095bafa44639e3535853d98b4bc488",
+      "exactGroundTruthRecovery": true
+    }
+  ]
+}

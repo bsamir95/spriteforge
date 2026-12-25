@@ -10,6 +10,7 @@ import { supportsDetailContrast } from './detail-contrast-panel.js'
 import { supportsComponentReshape } from './component-reshape-panel.js'
 import { supportsReferenceComponent } from './reference-component-panel.js'
 import { supportsPartSuggestions } from './part-suggestions-panel.js'
+import {supportsMaterialBrushStudio} from './material-brush-studio.js'
 
 // One canonical route inventory supplies landing suggestions, stages and search.
 // Keep operation eligibility here and leave each actual panel/approval unchanged.
@@ -98,6 +99,10 @@ export function openReferenceStudio({asset,layer,assets,go,t=translate}) {
     content.replaceChildren(back())
     const heading=text('h3',t(s.label));heading.tabIndex=-1;content.append(heading,description(s.detail))
     row(content,s.routes)
+    if(s.key==='edit'&&supportsMaterialBrushStudio(asset,layer)){
+      content.append(description('For saved material masks, native stamps and authored height relief, use Material brush studio.'))
+      const shortcut=button('Material brush studio',()=>open('materialBrushStudio'));shortcut.dataset.referenceShortcut='materialBrushStudio';content.append(shortcut)
+    }
     if(s.routes.some(r=>!r.enabled))content.append(description('Unavailable tools need a compatible sprite, layer or selection.'))
     heading.focus()
   }

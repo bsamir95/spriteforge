@@ -21,8 +21,8 @@ const candidate=z.strictObject({scale:int(2,16),phaseX:int(0,15),phaseY:int(0,15
  nativeWidth:int(1,1024).optional(),nativeHeight:int(1,1024).optional(),transparentPadding:padding.optional(),
  alignment:z.strictObject({x:axis,y:axis}).optional(),loss:loss.optional(),
  confidence:z.strictObject({score:fraction,kind:z.literal('heuristic-not-probability')}).optional(),
- harmonicScales:z.array(int(2,16)).max(14).optional()})
-const input={data},reviewed={...input,candidate}
+ harmonicScales:z.array(int(2,16)).max(14).optional(),exactAlternativeScales:z.array(int(2,16)).max(14).optional()})
+const input={data,includeExactAlternatives:z.boolean().optional()},reviewed={...input,candidate}
 const example={data:'<base64 PNG or JPEG>'}
 const previewExample={...example,candidate:{scale:4,phaseX:1,phaseY:2,crop:{x:1,y:2,width:40,height:32}},expectedVersion:1}
 function read(o){
@@ -40,7 +40,7 @@ function same(actual,requested){
 }
 function review(c,o){
  check(o.expectedVersion!==undefined,'Pin the current project version before reviewing approximate grid recovery')
- const src=read(o),recovered=unzoomApproximatePixelGrid(src.image,o.candidate),actual=recovered.candidate
+ const src=read(o),recovered=unzoomApproximatePixelGrid(src.image,o.candidate,{includeExactAlternatives:o.includeExactAlternatives}),actual=recovered.candidate
  check(same(actual,o.candidate),'Reviewed lattice or diagnostic metrics no longer match the approximate pixel grid','CONFLICT')
  const image=recovered.image
  const allowed=new Set(c.p.style.palette.map(s=>s.toLowerCase()))
@@ -55,10 +55,10 @@ function review(c,o){
  return {image,metrics,fingerprint}
 }
 register('pixel_refinement.approx_grid_inspect',
- 'Read-only approximate decoded RGBA grid diagnosis. Reports high-support candidate lattices, harmonic ambiguity, heuristic confidence and predicted canonical RGBA/alpha loss. Abstains on insufficient, conflicting or excessive-loss evidence; exact grids use grid_inspect. Not semantic recognition.',
+ 'Read-only approximate decoded RGBA grid diagnosis. Reports high-support candidate lattices, harmonic ambiguity, heuristic confidence and predicted canonical RGBA/alpha loss. Abstains on insufficient, conflicting or excessive-loss evidence; exact grids use grid_inspect by default. Explicit includeExactAlternatives can reveal coarser lossy harmonic candidates alongside loss-free scales. Not semantic recognition.',
  input,example,(_c,o)=>{
  const {image,inputFormat,inputOrientation,sourceSha256}=read(o)
- return {...detectApproximatePixelGrid(image),inputFormat,inputOrientation,sourceSha256}
+ return {...detectApproximatePixelGrid(image,{includeExactAlternatives:o.includeExactAlternatives}),inputFormat,inputOrientation,sourceSha256}
 },'read')
 register('pixel_refinement.approx_grid_preview',
  'Preview lossy majority-block recovery for an explicitly chosen lattice and version. Reports canonical RGBA and alpha/visibility changes. Does not mutate the project, interpolate, or snap to the project palette.',

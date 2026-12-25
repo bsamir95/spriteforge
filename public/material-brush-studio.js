@@ -88,7 +88,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
    const r=await api('material_masks.list',{assetId:asset.id});verify();masks=r.result.masks??[]
    savedSelect.replaceChildren(new Option(t('Choose saved material mask'),''),...masks.map(m=>new Option(m.name+' · '+m.pixels+' px',m.id)))
    if(selectedId&&masks.some(m=>m.id===selectedId))savedSelect.value=selectedId
-   activateMask.disabled=!savedSelect.value;removeMask.disabled=!savedSelect.value;syncRefinementControls()
+   activateMask.disabled=!savedSelect.value;removeMask.disabled=!savedSelect.value;syncRefinementControls();refreshPlaneMasks()
  }
  const saveMask=button('Save reviewed mask',()=>safe(async()=>{
    if(!maskReview)return;verify();if(!maskName.value.trim())throw Error(t('Enter a material mask name.'))
@@ -338,6 +338,34 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  const guidePlaneHelp=el('p','Optional authored plane labels: use distinct opaque grayscale values 1–255 for different surfaces, and exactly the same transparent pixels as the height guide. The tool samples only within one labeled plane; it does not infer geometry.');guidePlaneHelp.className='muted';guidePlaneHelp.id='material-relief-plane-help'
  guidePlaneLayer.setAttribute('aria-describedby',guidePlaneHelp.id)
  const guidePlaneOptions=el('div');guidePlaneOptions.hidden=true;guidePlaneOptions.append(field('Plane label layer (optional)',guidePlaneLayer),guidePlaneHelp)
+ const useNamedPlanes=Object.assign(el('input'),{type:'checkbox'})
+ const namedPlaneHelp=el('p','Choose 2–8 saved material masks on this sprite. Masks must not overlap; every opaque height-guide pixel must belong to exactly one chosen mask.');namedPlaneHelp.id='material-named-plane-help';namedPlaneHelp.className='muted'
+ useNamedPlanes.setAttribute('aria-describedby',namedPlaneHelp.id)
+ const namedPlaneList=el('fieldset'),namedPlaneLegend=el('legend','Choose named plane masks');namedPlaneList.append(namedPlaneLegend);namedPlaneList.className='modular-layers';namedPlaneList.setAttribute('aria-describedby',namedPlaneHelp.id)
+ const namedPlaneChoices=el('div');namedPlaneChoices.append(namedPlaneHelp,namedPlaneList);namedPlaneChoices.hidden=true
+ const namedPlaneOptions=el('div');namedPlaneOptions.hidden=true;namedPlaneOptions.append(toggle('Use saved material masks as planes',useNamedPlanes),namedPlaneChoices)
+ let hasPlaneLayer=false
+ const namedPlaneIds=()=>[...namedPlaneList.querySelectorAll('input:checked')].map(n=>n.value).sort()
+ function syncPlaneControls(){
+   const enabled=masks.length>=2
+   namedPlaneOptions.hidden=!enabled
+   if(!enabled)useNamedPlanes.checked=false
+   namedPlaneChoices.hidden=!useNamedPlanes.checked
+   guidePlaneOptions.hidden=!hasPlaneLayer||useNamedPlanes.checked
+   const count=namedPlaneIds().length
+   for(const box of namedPlaneList.querySelectorAll('input'))box.disabled=!box.checked&&count>=8
+   invalidateRelief();updateReliefControls()
+ }
+ function refreshPlaneMasks(){
+   const chosen=new Set(namedPlaneIds())
+   namedPlaneList.replaceChildren(namedPlaneLegend,...masks.map(m=>{
+     const box=Object.assign(el('input'),{type:'checkbox',value:m.id,checked:chosen.has(m.id)})
+     box.setAttribute('aria-label',m.name);box.addEventListener('change',syncPlaneControls)
+     return toggle(m.name+' · '+m.pixels+' px',box)
+   }))
+   syncPlaneControls()
+ }
+ useNamedPlanes.onchange=syncPlaneControls
  const reliefBase=txt(''),reliefRamp=txt(''),rampMode=select([['manual','Manual relief ramp'],['project','Project material ramp']],'manual')
  const authoredRamps=Object.entries(style?.materials??{}).filter(([,colors])=>Array.isArray(colors)&&colors.length===4&&colors.every(rgb))
  const reliefMaterial=select([['','Choose a project material'],...authoredRamps.map(([k])=>[k,k])],'')
@@ -349,7 +377,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  const rampField=field('Relief ramp colors (darkest to lightest)',reliefRamp),materialField=field('Project material',reliefMaterial),lightField=field('Light direction',reliefLight),rampSwatches=el('div');rampSwatches.className='ink-ramp-swatches'
  function invalidateRelief(){reliefReview=null;reliefApply.disabled=true;reliefPictures.replaceChildren()}
  function updateReliefControls(){
-   reliefPreview.disabled=!activeSelection||!guideAsset.value||!guideLayer.value
+   reliefPreview.disabled=!activeSelection||!guideAsset.value||!guideLayer.value||(useNamedPlanes.checked&&namedPlaneIds().length<2)
    reliefInfo.textContent=t(!activeSelection?'Activate a material selection first.':!guideOptions().length?'Create a grayscale guide with exactly the target canvas dimensions. A separate hidden layer on the same asset can be used.':!guideAsset.value?'Choose an explicit grayscale height guide.':'Canvas selection is active. Review relief before applying.')
  }
  function updateRampFields(){
@@ -367,7 +395,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
    const oldPlane=keep?guidePlaneLayer.value:'',planeLayers=(a?.layers.filter(v=>guideEligible(a,v)&&v.id!==guideLayer.value)??[])
    guidePlaneLayer.replaceChildren(new Option(t('No plane labels'),''),...planeLayers.map(v=>new Option(v.name,v.id)))
    if(planeLayers.some(v=>v.id===oldPlane))guidePlaneLayer.value=oldPlane
-   guidePlaneOptions.hidden=!planeLayers.length
+   hasPlaneLayer=planeLayers.length>0;syncPlaneControls()
    guideView.outer.hidden=!a||!guideLayer.value
    if(a&&guideLayer.value){const r=await api('render.preview',{assetId:a.id,layerId:guideLayer.value});verify();if(dialog.open)guideView.set(r.result.data,a.width,a.height,Number(guideZoom.z.value))}
    invalidateRelief();updateReliefControls()
@@ -381,7 +409,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
    if(!baseColors.length||baseColors.length>8||baseColors.some(c=>!rgb(c)))throw Error(t('Choose 1–8 exact relief base colors.'))
    if(rampMode.value==='manual'&&(ramp.length<3||ramp.length>8||ramp.some(c=>!rgb(c))))throw Error(t('Choose 3–8 ordered relief ramp colors.'))
    if(rampMode.value==='project'&&!reliefMaterial.value)throw Error(t('Choose a project material'))
-   const args={assetId:asset.id,layerId:layer.id,guideAssetId:guideAsset.value,guideLayerId:guideLayer.value,...(guidePlaneLayer.value&&!guidePlaneOptions.hidden?{guidePlaneLayerId:guidePlaneLayer.value}:{}),baseColors,
+   const args={assetId:asset.id,layerId:layer.id,guideAssetId:guideAsset.value,guideLayerId:guideLayer.value,...(useNamedPlanes.checked?{guidePlaneMaskIds:namedPlaneIds()}:guidePlaneLayer.value&&!guidePlaneOptions.hidden?{guidePlaneLayerId:guidePlaneLayer.value}:{}),baseColors,
      ...(rampMode.value==='manual'?{ramp}:{projectMaterial:reliefMaterial.value}),lightSource:lightSource.value,...(lightSource.value==='manual'?{light:reliefLight.value}:{}),
      depth:depth.valueAsNumber,radius:radius.valueAsNumber,maxSteps:maxSteps.valueAsNumber,threshold:threshold.valueAsNumber}
    const r=await api('material_relief.preview',{...args,expectedVersion:version});verify();if(!dialog.open)return
@@ -402,7 +430,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  for(const node of [rampMode,reliefMaterial,lightSource,reliefLight])node.addEventListener('change',updateRampFields)
  reliefRamp.addEventListener('input',updateRampFields)
  const reliefActions=el('div');reliefActions.className='modular-part-actions';reliefActions.append(reliefPreview,reliefApply)
- reliefStep.append(el('h3','Directional material relief'),reliefInfo,el('p','Paint a grayscale height guide at the exact same canvas size. Dark pixels are low, light pixels high; transparent guide pixels are excluded. Use a separate asset or hide a same-asset guide layer. No shape or texture is inferred.'),field('Height guide asset',guideAsset),field('Height guide layer',guideLayer),guideZoom.field,guideView.outer,guidePlaneOptions,
+ reliefStep.append(el('h3','Directional material relief'),reliefInfo,el('p','Paint a grayscale height guide at the exact same canvas size. Dark pixels are low, light pixels high; transparent guide pixels are excluded. Use a separate asset or hide a same-asset guide layer. No shape or texture is inferred.'),field('Height guide asset',guideAsset),field('Height guide layer',guideLayer),guideZoom.field,guideView.outer,namedPlaneOptions,guidePlaneOptions,
    field('Exact relief base colors',reliefBase),field('Relief ramp source',rampMode),rampField,materialField,rampSwatches,field('Relief light source',lightSource),lightField,
    group(field('Relief depth',depth),field('Height sampling radius (px)',radius),field('Maximum ramp steps',maxSteps),field('Slope threshold (%)',threshold)),reliefActions,reliefPictures)
  const tabMask=button('1. Material mask',()=>showStep('mask')),tabBrush=button('2. Material stamp',()=>showStep('brush')),tabRelief=button('3. Material relief',()=>showStep('relief'))

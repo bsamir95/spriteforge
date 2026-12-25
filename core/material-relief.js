@@ -6,11 +6,12 @@ import { orderedLayers } from './layer-placement.js'
 import { materialRasterTarget } from './material-samples.js'
 import { protectedRasterMask } from './protected-regions.js'
 import { materials } from './content.js'
+import { validateMaterialMask } from './material-mask-validation.js'
 
 const lights={'top-left':[-1,-1],top:[0,-1],'top-right':[1,-1],left:[-1,0],right:[1,0],
   'bottom-left':[-1,1],bottom:[0,1],'bottom-right':[1,1]}
 const rampSchema=z.array(rgb).min(3).max(8)
-const shape={...asset,layerId:id,guideAssetId:id,guideLayerId:id,guidePlaneLayerId:id.optional(),baseColors:z.array(rgb).min(1).max(8),
+const shape={...asset,layerId:id,guideAssetId:id,guideLayerId:id,guidePlaneLayerId:id.optional(),guidePlaneMaskIds:z.array(id).min(2).max(8).optional(),baseColors:z.array(rgb).min(1).max(8),
   ramp:rampSchema.optional(),projectMaterial:z.enum(Object.keys(materials)).optional(),
   lightSource:z.enum(['manual','project']).default('manual'),light:z.enum(Object.keys(lights)).optional(),
   depth:int(1,8).default(4),radius:int(1,3).default(1),maxSteps:int(1,3).default(1),
@@ -55,6 +56,38 @@ function resolveLight(style,o){
   check(Object.hasOwn(lights,light),'Unsupported project light direction for relief; choose a canonical manual direction')
   return light
 }
+// Named masks are fixed author-reviewed canvas coordinates. They are not
+// current semantic ownership, physical normals or hidden surface inference.
+// A mask may be wider than the sparse height guide, but every authored height
+// sample requires exactly one membership. Overlap is rejected even outside
+// height support so ambiguous saved regions cannot silently become a plane.
+export function planeMembershipFromMasks(guide,masks){
+  const {w,h,data}=guide
+  check(Number.isInteger(w)&&Number.isInteger(h)&&w>0&&h>0&&data.length===w*h*4,
+    'Height guide dimensions are invalid')
+  check(masks.length>=2&&masks.length<=8&&new Set(masks.map(m=>m.id)).size===masks.length,
+    'Choose 2–8 distinct named material masks as planes')
+  const ordered=[...masks].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)
+  const membership=new Uint8Array(w*h),labels=new Uint8Array(w*h),used=new Uint32Array(ordered.length)
+  for(const [j,m] of ordered.entries()){
+    const b=m.image
+    check(b.w===w&&b.h===h&&b.data.length===data.length,'Plane material masks must match the height guide canvas')
+    validateMaterialMask(b.data)
+    for(let i=0;i<membership.length;i++)if(b.data[i*4+3]){
+      check(!membership[i],'Named plane material masks overlap; explicitly separate their regions')
+      membership[i]=j+1
+    }
+  }
+  for(let i=0;i<labels.length;i++){
+    const alpha=data[i*4+3]
+    check(alpha===0||alpha===255,'Height guide must be fully opaque grayscale or transparent')
+    if(!alpha)continue
+    check(membership[i]>0,'Opaque height guide pixel has no named plane material mask')
+    labels[i]=membership[i];used[labels[i]-1]++
+  }
+  check(used.every(n=>n>0),'Every named plane material mask must contain an opaque height sample')
+  return {labels,count:ordered.length,ids:ordered.map(m=>m.id)}
+}
 function sourceGuide({p,store},o,a,layer){
   const source=findAsset(p,o.guideAssetId),l=findLayer(source,o.guideLayerId)
   check(source.id!==a.id||l.id!==layer.id,'Height guide cannot be the target raster layer')
@@ -81,6 +114,7 @@ function sourceGuide({p,store},o,a,layer){
   // IDs; their numeric magnitude has no geometric meaning. Exact matching
   // alpha coverage ensures unknown pixels cannot silently become geometry.
   let planes=null
+  check(!(o.guidePlaneLayerId&&o.guidePlaneMaskIds),'Choose either a grayscale plane guide layer or named material masks, not both')
   if(o.guidePlaneLayerId){
     const pl=findLayer(source,o.guidePlaneLayerId)
     check(pl.id!==l.id&&(source.id!==a.id||pl.id!==layer.id),'Plane guide must be distinct from the height and target raster layers')
@@ -99,6 +133,17 @@ function sourceGuide({p,store},o,a,layer){
       }
     }
     planes={layer:pl,image:planeImage,labels,count:ids.size}
+  }else if(o.guidePlaneMaskIds){
+    const entries=o.guidePlaneMaskIds.map(id=>{
+      const m=a.materialMasks?.find(x=>x.id===id)
+      check(m,'Named plane material mask not found on the target asset','NOT_FOUND')
+      return {...m,image:store.pixels(a,m.mask)}
+    })
+    const result=planeMembershipFromMasks(im,entries)
+    // Bind the complete saved masks (including pixels outside the sparse
+    // height support) via immutable raster hashes, not only derived labels.
+    const stamps=result.ids.map(id=>{const m=entries.find(x=>x.id===id);return [m.id,m.name,m.mask]})
+    planes={...result,stamps}
   }
   return {source,l,im,opaque,planes}
 }
@@ -204,18 +249,21 @@ function analyze(c,o){
     lightenedPixels,darkenedPixels,changedBounds:bounds(mask),
     ...(guide.planes?{planeCount:guide.planes.count,planeBoundaryPixels}:{})}
   const recipe={assetId:a.id,layerId:layer.id,guideAssetId:guide.source.id,guideLayerId:guide.l.id,
-    ...(guide.planes?{guidePlaneLayerId:guide.planes.layer.id}:{}),baseColors:bases,...(o.projectMaterial?{projectMaterial:o.projectMaterial}:{ramp}),
+    ...(guide.planes?.layer?{guidePlaneLayerId:guide.planes.layer.id}:{}),
+    ...(guide.planes?.ids?{guidePlaneMaskIds:guide.planes.ids}:{}),baseColors:bases,...(o.projectMaterial?{projectMaterial:o.projectMaterial}:{ramp}),
     lightSource:o.lightSource,...(o.lightSource==='manual'?{light}:{}),
     depth:o.depth,radius:o.radius,maxSteps:o.maxSteps,threshold:o.threshold}
-  const fingerprint=createHash('sha256').update(JSON.stringify([recipe,ramp,light,p.style.locked,p.style.palette,
+  const fingerprintData=createHash('sha256').update(JSON.stringify([recipe,ramp,light,p.style.locked,p.style.palette,
     layer.pixels,guide.l.pixels,a.selection,a.protectedRegions,metrics]))
     .update(raw.data).update(guide.im.data)
-    .update(guide.planes?.image.data??Buffer.alloc(0)).update(before.data).update(after.data).digest('hex')
+    .update(guide.planes?.image?.data??Buffer.alloc(0))
+  if(guide.planes?.ids)fingerprintData.update('named-plane-masks-v1').update(JSON.stringify(guide.planes.stamps)).update(guide.planes.labels)
+  const fingerprint=fingerprintData.update(before.data).update(after.data).digest('hex')
   return {a,layer,before,after,mask,replacement,recipe,metrics,ramp,light,fingerprint}
 }
 
 register('material_relief.preview',
-  'Preview directional native pixel relief using an explicitly authored same-size grayscale height guide and ordered material ramp. Central differences with valid opposed samples, Lambertian normal at fixed 45° light, quantized signed ramp shifts; flat height unchanged. Current selected opaque exact base colors only, optional same-asset guidePlaneLayerId uses opaque nonzero grayscale IDs with exact height-guide alpha support; derivative samples never cross labelled plane boundaries. No guide resizing, noise/material recognition. Protected, covered and unrelated pixels untouched. Never writes.',
+  'Preview directional native pixel relief using an explicitly authored same-size grayscale height guide and ordered material ramp. Central differences with valid opposed samples, Lambertian normal at fixed 45° light, quantized signed ramp shifts; flat height unchanged. Current selected opaque exact base colors only, optional guidePlaneLayerId uses opaque nonzero grayscale IDs with exact height-guide alpha support, or guidePlaneMaskIds uses 2–8 distinct nonoverlapping named target material masks covering every opaque height sample. Derivative samples never cross labelled plane boundaries. No guide resizing, noise/material recognition. Protected, covered and unrelated pixels untouched. Never writes.',
   shape,example,(c,o)=>{
     const {before,after,mask,recipe,metrics,ramp,light,fingerprint}=analyze(c,o)
     return {mimeType:'image/png',before:png64(before),after:png64(after),changedMask:png64(mask),

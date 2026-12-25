@@ -5,6 +5,8 @@ import { editable,findAsset,uid } from './store.js'
 import { materialRasterTarget } from './material-samples.js'
 import { protectedRasterMask } from './protected-regions.js'
 import { orderedLayers } from './layer-placement.js'
+import { validateMaterialMask } from './material-mask-validation.js'
+export { validateMaterialMask } from './material-mask-validation.js'
 
 const name=z.string().trim().min(1).max(64)
 const hash=z.string().regex(/^[a-f0-9]{64}$/)
@@ -22,16 +24,7 @@ function target(p,assetId){
   'Named material masks require a standalone static raster asset at most 256 pixels per side')
   return a
 }
-export function validateMaterialMask(bytes){
-  let count=0
-  for(let i=0;i<bytes.length;i+=4){
-    const v=bytes.readUInt32BE(i)
-    check(v===0||v===0xffffffff,'Invalid named material mask')
-    if(v)count++
-  }
-  check(count>0,'Empty named material mask')
-  return count
-}
+
 function listMasks(store,a){
   return (a.materialMasks??[]).map(r=>{
     const b=store.pixels(a,r.mask)

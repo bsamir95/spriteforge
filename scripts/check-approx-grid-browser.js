@@ -5,6 +5,8 @@ import {join,resolve} from 'node:path'
 import {chromium} from 'playwright'
 import {bitmap,set,color,decode,png} from '../core/raster.js'
 import {testServer} from './test-server.js'
+import {studio} from '../sdk.js'
+import {fixtures,harmonicFixture} from './reference-06-readiness/harmonic-grid-fixtures.js'
 
 const out=resolve(process.argv[2]??'output/approx-grid-browser');await mkdir(out,{recursive:true})
 const lines=['..aa.....','.abca....','aabbca...','a.scca..d','aaabbc.dd','.abbddddd','...dd.d..']
@@ -18,6 +20,9 @@ set(scaled,2*k+2,3*k+3,[74,108,121,127]);set(scaled,2*k+2,2*k+3,[115,78,51,255])
 const imageFile={name:'corrupted-nearest-neighbor.png',mimeType:'image/png',buffer:png(scaled)}
 const flat=bitmap(32,32);flat.data.fill(255)
 const flatFile={name:'flat-no-grid.png',mimeType:'image/png',buffer:png(flat)}
+const fixtureApp=studio({database:':memory:'})
+const harmonic=await harmonicFixture(fixtureApp,fixtures[0]);fixtureApp.close()
+const harmonicFile={name:'controlled-harmonic-corruption.png',mimeType:'image/png',buffer:Buffer.from(harmonic.data,'base64')}
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM||process.env.SPRITEFORGE_CHROMIUM||undefined,args:['--no-sandbox']})
 const report=[]
 try{
@@ -95,8 +100,33 @@ try{
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
    const overflow=await stale.evaluate(el=>el.scrollWidth<=el.clientWidth+2)
    assert.ok(overflow);assert.deepEqual(errors,[])
+   await stale.getByRole('button',{name:await t('Close'),exact:true}).click()
+   const mixed=await open(),mixedFile=mixed.getByLabel(await t('Reference PNG or JPEG file'),{exact:true})
+   const mixedOption=mixed.getByRole('checkbox',{name:await t('Review coarser lossy grid alternatives'),exact:true})
+   const mixedScan=mixed.getByRole('button',{name:await t('Inspect approximate grid'),exact:true})
+   const mixedPreview=mixed.getByRole('button',{name:await t('Preview approximate grid'),exact:true})
+   const mixedSave=mixed.getByRole('button',{name:await t('Save approximate editable copy'),exact:true})
+   const mixedAck=mixed.getByRole('checkbox',{name:await t('Acknowledge approximate pixel loss'),exact:true})
+   async function mixedInspect(){const wait=pending('pixel_refinement.approx_grid_inspect');await mixedScan.click();return done(wait)}
+   await mixedFile.setInputFiles(harmonicFile);assert.equal(await mixedOption.isChecked(),false)
+   const exactFirst=await mixedInspect();assert.equal(exactFirst.result.reason,'exact-grid-available')
+   assert.equal(await mixed.getByRole('radio').count(),0)
+   await mixedOption.check();const alternate=await mixedInspect()
+   assert.equal(alternate.result.status,'ambiguous');assert.deepEqual(alternate.result.exactGridScales,[2])
+   await mixed.getByText(await t('A loss-free grid also exists. The coarser option deliberately loses detail. Select and review it only if intended.'),{exact:true}).waitFor()
+   await mixed.getByRole('radio').first().check()
+   const mp=pending('pixel_refinement.approx_grid_preview');await mixedPreview.click();const mr=await done(mp)
+   assert.deepEqual(decode(Buffer.from(mr.result.data,'base64')),harmonic.native)
+   await mixedAck.check();assert.ok(await mixedSave.isEnabled())
+   await page.screenshot({path:join(out,'harmonic-review-'+width+'.png')})
+   await mixedOption.uncheck();assert.ok(await mixedSave.isDisabled())
+   await mixedOption.check();await mixedInspect();await mixed.getByRole('radio').first().check()
+   const mp2=pending('pixel_refinement.approx_grid_preview');await mixedPreview.click();await done(mp2);await mixedAck.check()
+   const ms=pending('pixel_refinement.approx_grid_create_copy');await mixedSave.click();const copied=await done(ms)
+   assert.equal((await api('render.preview',{assetId:copied.result.assetId})).result.data,mr.result.data)
+   await mixed.waitFor({state:'hidden'})
    report.push({width,locale:az?'az':'en',ambiguousExplicit:true,readOnlyPreview:true,lossCounts:true,matchedSizes:sizes,
-    acknowledgeRequired:true,selectionAndSourceInvalidated:true,oneUndo:true,abstain:true,staleVersionRejected:true,noOverflow:true})
+    acknowledgeRequired:true,selectionAndSourceInvalidated:true,oneUndo:true,abstain:true,staleVersionRejected:true,noOverflow:true,harmonicOptIn:true,harmonicExactWarning:true,harmonicCopyExact:true})
   }finally{await page.close();await server.stop()}
  }
  await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n')

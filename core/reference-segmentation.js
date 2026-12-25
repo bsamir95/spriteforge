@@ -6,7 +6,7 @@ import {asset,id,int,label,register,tools,z,rgb} from './registry.js'
 
 const point=z.strictObject({x:int(0,255),y:int(0,255)})
 const shape={...asset,layerId:id,parts:z.array(z.strictObject({name:label,seeds:z.array(point).min(1).max(6),allowedColors:z.array(rgb).min(1).max(32).optional()})).min(2).max(6),
- excluded:z.array(point).max(256).default([]),includeContactSheet:z.boolean().default(false)}
+ excluded:z.array(point).max(256).default([]),sharedColorPolicy:z.enum(['local','residual']).default('local'),includeContactSheet:z.boolean().default(false)}
 const example={assetId:'reference',layerId:'artwork',expectedVersion:1,parts:[{name:'Handle',seeds:[{x:4,y:7}]},{name:'Panel',seeds:[{x:12,y:7}]}]}
 const colors=['#f15b64','#30d4c4','#e9c34a','#727ffc','#d382f5','#7ad66e']
 const encode=im=>png(im).toString('base64')
@@ -38,13 +38,29 @@ function plan(c,o){
   check(set.size===list.length,'Part allowed colors must be distinct')
   return set
  })
+ // Optional high-precision swatch policy: a color explicitly declared for
+ // multiple labels cannot identify a unique material. Never let it bridge
+ // a geodesic path from a known part into the shared/unknown boundary.
+ const strictShared=o.sharedColorPolicy==='residual',sharedColors=new Set()
+ if(strictShared){
+  check(allowedColors.every(Boolean),'Shared-color residual policy requires explicitly reviewed colors for every part')
+  const seen=new Set()
+  for(const set of allowedColors)for(const rgb of set){
+   if(seen.has(rgb))sharedColors.add(rgb)
+   seen.add(rgb)
+  }
+ }
  const claimed=new Set(),seeds=o.parts.map(({seeds},k)=>seeds.map(p=>{
   const i=index(p);check(!claimed.has(i),'Seed points must be unique across all parts')
-  check(!excluded.has(i),'A seed cannot be an excluded point');validatePixel(source,i*4);check(!allowedColors[k]||allowedColors[k].has(raw.data.readUInt32BE(i*4)>>>8),'Seed RGB is outside its part color restriction');claimed.add(i);return i
+  check(!excluded.has(i),'A seed cannot be an excluded point');validatePixel(source,i*4)
+  const rgb=raw.data.readUInt32BE(i*4)>>>8
+  check(!allowedColors[k]||allowedColors[k].has(rgb),'Seed RGB is outside its part color restriction')
+  check(!sharedColors.has(rgb),'Seed RGB is shared between declared parts; choose an unambiguous material swatch')
+  claimed.add(i);return i
  }))
  const eligible=new Uint8Array(w*h)
  const counts={sourcePixels:0,safePixels:0,assignedPixels:0,residualPixels:0,protectedPixels:0,overlapPixels:0,
-  partialAlphaPixels:0,nonContributingPixels:0,excludedPixels:0,colorRestrictedPixels:0,unseededPixels:0,ambiguousPixels:0}
+  partialAlphaPixels:0,nonContributingPixels:0,excludedPixels:0,colorRestrictedPixels:0,unseededPixels:0,ambiguousPixels:0,...(strictShared?{sharedColorPixels:0}:{})}
  for(let i=0;i<w*h;i++){
   const at=i*4,alpha=raw.data[at+3]
   if(!alpha)continue
@@ -57,6 +73,7 @@ function plan(c,o){
   }
   counts.safePixels++
   if(excluded.has(i)){counts.excludedPixels++;continue}
+  if(strictShared&&sharedColors.has(raw.data.readUInt32BE(at)>>>8)){counts.sharedColorPixels++;continue}
   eligible[i]=1
  }
  const owner=seededSegmentation({w,h,data:raw.data,eligible,seeds,allowedColors}),remainder={...raw,data:Buffer.from(raw.data)}
@@ -73,7 +90,7 @@ function plan(c,o){
  }
  for(const g of groups)g.meta.bounds=bounds(g.mask)
  counts.residualPixels=counts.sourcePixels-counts.assignedPixels
- check(counts.safePixels===counts.assignedPixels+counts.excludedPixels+counts.colorRestrictedPixels+counts.unseededPixels+counts.ambiguousPixels,'Seeded segmentation pixel accounting mismatch')
+ check(counts.safePixels===counts.assignedPixels+counts.excludedPixels+counts.colorRestrictedPixels+counts.unseededPixels+counts.ambiguousPixels+(counts.sharedColorPixels??0),'Seeded segmentation pixel accounting mismatch')
  // Do not offer saving only explicit seeds in a wholly ambiguous flat field.
  const weakParts=groups.filter(g=>g.meta.pixels<=g.meta.seeds.length).map(g=>g.meta.name)
  const reason=counts.assignedPixels===claimed.size&&counts.ambiguousPixels>0?'insufficient-boundary-evidence':
@@ -82,17 +99,17 @@ function plan(c,o){
   parts:groups.map(g=>({name:g.meta.name,mask:encode(g.mask),sourceFingerprint}))}
  const inner=reason?null:tools.get('reference_component.multi_preview').run(c,args)
  const metadata={status:reason?'abstain':'ready',canApply:!reason,...(reason?{reason}:{}),...(weakParts.length?{weakParts}:{}),parts:groups.map(g=>g.meta),
-  counts,overlayColors:colors.slice(0,groups.length),sourceFingerprint,reviewedVersion:c.row.version}
+  counts,...(strictShared?{sharedColorPolicy:'residual',sharedColors:[...sharedColors].sort((a,b)=>a-b).map(n=>'#'+n.toString(16).padStart(6,'0'))}:{}),overlayColors:colors.slice(0,groups.length),sourceFingerprint,reviewedVersion:c.row.version}
  const fingerprint=hash(JSON.stringify(['seeded-segmentation-v1',o.parts,o.excluded,metadata,groups.map(g=>hash(g.mask.data)),inner?.fingerprint]))
  return {metadata,fingerprint,args,inner,overlay,groups,remainder,source}
 }
-register('reference_segmentation.preview','Conservative local segmentation using explicitly named positive seeds and optional excluded pixels and exact per-part RGB swatches. Competing 4-neighbor appearance/spatial distance; shared flat colors, unreliable boundaries, protected/nonopaque/overlapping pixels and disconnected unseeded artwork remain residual. No semantic recognition or writes.',shape,example,(c,o)=>{
+register('reference_segmentation.preview','Conservative local segmentation using explicitly named positive seeds and optional excluded pixels and exact per-part RGB swatches. Competing 4-neighbor appearance/spatial distance; shared flat colors, unreliable boundaries, protected/nonopaque/overlapping pixels and disconnected unseeded artwork remain residual. Optional sharedColorPolicy: residual requires reviewed swatches for every part, leaves all multiply-declared RGBs as unassigned and disallows shared-color seeds. No semantic recognition or writes.',shape,example,(c,o)=>{
  const p=plan(c,o)
  const contact=o.includeContactSheet?(p.inner?{contactSheet:p.inner.data,layout:p.inner.layout}:
  sheet(p.source,p.groups,c.store.render(p.source.a,0,undefined,new Map([[p.source.layer.id,p.remainder]])))):{}
  return {mimeType:'image/png',fileName:'reference-segmentation.png',data:encode(p.overlay),...contact,...p.metadata,fingerprint:p.fingerprint}
 },'read')
-register('reference_segmentation.apply','After explicit review, save the exact accepted seeded masks as separate editable layers on a duplicate, preserving original composite and residual. One Undo. Requires current version, matching fingerprint and approved:true. No external provider.',{...shape,fingerprint:z.string().regex(/^[a-f0-9]{64}$/),approved:z.literal(true)},{...example,approved:true},(c,o)=>{
+register('reference_segmentation.apply','After explicit review, save the exact accepted seeded masks as separate editable layers on a duplicate, preserving original composite and residual. One Undo. Requires current version, matching fingerprint, the same reviewed shared-color policy and approved:true. No external provider.',{...shape,fingerprint:z.string().regex(/^[a-f0-9]{64}$/),approved:z.literal(true)},{...example,approved:true},(c,o)=>{
  const p=plan(c,o)
  check(p.metadata.canApply,'No safe seeded segmentation to apply')
  check(p.fingerprint===o.fingerprint,'Seeded segmentation changed; preview again','CONFLICT')

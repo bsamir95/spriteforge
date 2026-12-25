@@ -1,6 +1,7 @@
 // Conservative lossy recovery of a nearly-nearest-neighbor square lattice.
 // Evidence scores are heuristics, not probabilities or semantic recognition.
 import {bitmap,check} from './raster.js'
+import {detectNativePixelGrid} from './pixel-grid-refinement.js'
 
 const MAX_SIDE=2048, MAX_PIXELS=4_194_304
 const MIN_ALIGN=.91, MIN_LOCAL_ALIGN=.85, MIN_SCORE=.85, MAX_LOSS=.08, MAX_ALPHA_LOSS=.03
@@ -121,12 +122,12 @@ function reconstruct(pixels,w,c,render=false){
   canonicalReconstructionExact:changedPixels===0}
  return {image:output,loss}
 }
-function diagnose(image){
+function diagnose(image,{includeExactAlternatives=false}={}){
  const r=inspect(image),base={width:image.w,height:image.h,evidence:r.evidence,candidates:[]}
  if(!r.content)return {...r,result:{...base,status:'abstain',reason:'empty-image'}}
  if(r.evidence.visibleColorsAtLeast<2||r.xs.strongTotal<6||r.ys.strongTotal<6)
   return {...r,result:{...base,status:'abstain',reason:'insufficient-two-axis-evidence'}}
- const candidates=[]
+ const candidates=[],exact=includeExactAlternatives?detectNativePixelGrid(image).candidates:[]
  for(let k=2;k<=16;k++){
   const x=aligned(r.xs,k),y=aligned(r.ys,k)
   if(!x||!y)continue
@@ -136,23 +137,38 @@ function diagnose(image){
   if(!recovered)continue
   const loss=recovered.loss
   // Exact matches belong to the existing exact-grid workflow, never an approximate repair.
-  if(loss.canonicalReconstructionExact)return {...r,result:{...base,status:'abstain',reason:'exact-grid-available'}}
+  if(loss.canonicalReconstructionExact){
+   if(!includeExactAlternatives)return {...r,result:{...base,status:'abstain',reason:'exact-grid-available'}}
+   continue
+  }
   const score=Math.min(x.weightedAlignment,y.weightedAlignment,x.regionalMinAlignment,y.regionalMinAlignment)*(1-loss.changedVisibleFraction)
   if(score<MIN_SCORE)continue
   candidates.push({...c,loss,confidence:{score:round(score),kind:'heuristic-not-probability'}})
+ }
+ // Explicit opt-in can review a coarser majority recovery even when a
+ // finer exact lattice exists (e.g. corruption aligned to 2×2 subcells).
+ // Never hide the loss-free alternative, infer intent, or permit a competing
+ // non-harmonic lattice to bypass the exact-first policy.
+ if(exact.length){
+  const exactGridScales=exact.map(c=>c.scale).sort((a,b)=>b-a)
+  const compatible=candidates.filter(c=>exact.every(e=>c.scale>e.scale&&c.scale%e.scale===0&&
+   mod(c.phaseX-e.phaseX,e.scale)===0&&mod(c.phaseY-e.phaseY,e.scale)===0))
+  candidates.splice(0,candidates.length,...compatible)
+  if(!candidates.length)return {...r,result:{...base,exactGridScales,status:'abstain',reason:'exact-grid-available'}}
+  for(const c of candidates)c.exactAlternativeScales=exactGridScales
  }
  candidates.sort((a,b)=>b.scale-a.scale)
  for(const c of candidates)c.harmonicScales=candidates.filter(other=>other!==c&&
   (other.scale%c.scale===0||c.scale%other.scale===0)&&
   mod(other.phaseX-c.phaseX,Math.min(other.scale,c.scale))===0&&mod(other.phaseY-c.phaseY,Math.min(other.scale,c.scale))===0).map(v=>v.scale)
- return {...r,result:{...base,candidates,status:candidates.length===0?'abstain':candidates.length===1?'candidate':'ambiguous',
-  reason:candidates.length===0?'no-high-confidence-approximate-grid':candidates.length===1?'one-approximate-grid':'multiple-approximate-grid-scales'}}
+ return {...r,result:{...base,candidates,...(exact.length?{exactGridScales:exact.map(c=>c.scale).sort((a,b)=>b-a)}:{}),status:candidates.length===0?'abstain':exact.length?'ambiguous':candidates.length===1?'candidate':'ambiguous',
+  reason:exact.length?'exact-and-approximate-grid-scales':candidates.length===0?'no-high-confidence-approximate-grid':candidates.length===1?'one-approximate-grid':'multiple-approximate-grid-scales'}}
 }
-export function detectApproximatePixelGrid(image){return diagnose(image).result}
-export function unzoomApproximatePixelGrid(image,chosen){
+export function detectApproximatePixelGrid(image,options){return diagnose(image,options).result}
+export function unzoomApproximatePixelGrid(image,chosen,options){
  check(chosen&&Number.isInteger(chosen.scale)&&Number.isInteger(chosen.phaseX)&&Number.isInteger(chosen.phaseY)&&chosen.crop&&
  ['x','y','width','height'].every(k=>Number.isInteger(chosen.crop[k])),'Choose a reviewed approximate grid scale, phases and crop')
- const {pixels,result}=diagnose(image)
+ const {pixels,result}=diagnose(image,options)
  const candidate=result.candidates.find(c=>c.scale===chosen.scale&&c.phaseX===chosen.phaseX&&c.phaseY===chosen.phaseY&&
  ['x','y','width','height'].every(k=>c.crop[k]===chosen.crop[k]))
  check(candidate,'Chosen approximate pixel grid is no longer a supported candidate')

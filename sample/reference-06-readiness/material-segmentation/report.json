@@ -1,0 +1,575 @@
+{
+  "scope": "Three original authored archive holdouts; independent role and layer truth before flatten. Not semantic recognition from arbitrary image.",
+  "sharedColorPolicy": "residual",
+  "results": [
+    {
+      "slug": "greenhouse",
+      "sourceSha256": "65f4a74a297321fd63e5832c4907cbddd693f9ea871caebade51c2a891d16890",
+      "authoredArchiveSha256": "84df2cd6c7aa2c8bda322b173b557d95d87fed8536da7a640ada667c768649e0",
+      "truthPixels": [
+        2130,
+        1093
+      ],
+      "markers": [
+        {
+          "name": "Glass",
+          "seeds": [
+            {
+              "x": 30,
+              "y": 15
+            },
+            {
+              "x": 12,
+              "y": 45
+            },
+            {
+              "x": 40,
+              "y": 42
+            },
+            {
+              "x": 79,
+              "y": 45
+            },
+            {
+              "x": 42,
+              "y": 55
+            },
+            {
+              "x": 50,
+              "y": 16
+            }
+          ],
+          "allowedColors": [
+            "#31535a",
+            "#47777c",
+            "#70a2a0",
+            "#a4c7b8",
+            "#342a32"
+          ]
+        },
+        {
+          "name": "Timber",
+          "seeds": [
+            {
+              "x": 10,
+              "y": 45
+            },
+            {
+              "x": 28,
+              "y": 12
+            },
+            {
+              "x": 26,
+              "y": 45
+            },
+            {
+              "x": 43,
+              "y": 43
+            },
+            {
+              "x": 77,
+              "y": 43
+            },
+            {
+              "x": 38,
+              "y": 54
+            }
+          ],
+          "allowedColors": [
+            "#694936",
+            "#896047",
+            "#b47b52",
+            "#d9a36a",
+            "#eac58a",
+            "#342a32"
+          ]
+        }
+      ],
+      "markerOnly": {
+        "status": "ready",
+        "canApply": true,
+        "reason": null,
+        "counts": {
+          "sourcePixels": 5222,
+          "safePixels": 5222,
+          "assignedPixels": 2746,
+          "residualPixels": 2476,
+          "protectedPixels": 0,
+          "overlapPixels": 0,
+          "partialAlphaPixels": 0,
+          "nonContributingPixels": 0,
+          "excludedPixels": 0,
+          "colorRestrictedPixels": 0,
+          "unseededPixels": 0,
+          "ambiguousPixels": 2476
+        },
+        "parts": [
+          {
+            "tp": 1466,
+            "fp": 785,
+            "fn": 664,
+            "precision": 0.6512661039537984,
+            "recall": 0.6882629107981221,
+            "crossMaterialFp": 462,
+            "sharedOrResidualFp": 323
+          },
+          {
+            "tp": 271,
+            "fp": 224,
+            "fn": 822,
+            "precision": 0.5474747474747474,
+            "recall": 0.24794144556267156,
+            "crossMaterialFp": 189,
+            "sharedOrResidualFp": 35
+          }
+        ]
+      },
+      "reviewedSwatchesLegacy": {
+        "status": "ready",
+        "canApply": true,
+        "reason": null,
+        "counts": {
+          "sourcePixels": 5222,
+          "safePixels": 5222,
+          "assignedPixels": 1657,
+          "residualPixels": 3565,
+          "protectedPixels": 0,
+          "overlapPixels": 0,
+          "partialAlphaPixels": 0,
+          "nonContributingPixels": 0,
+          "excludedPixels": 0,
+          "colorRestrictedPixels": 1630,
+          "unseededPixels": 1614,
+          "ambiguousPixels": 321
+        },
+        "parts": [
+          {
+            "tp": 927,
+            "fp": 170,
+            "fn": 1203,
+            "precision": 0.845031905195989,
+            "recall": 0.4352112676056338,
+            "crossMaterialFp": 0,
+            "sharedOrResidualFp": 170
+          },
+          {
+            "tp": 460,
+            "fp": 100,
+            "fn": 633,
+            "precision": 0.8214285714285714,
+            "recall": 0.42086001829826164,
+            "crossMaterialFp": 0,
+            "sharedOrResidualFp": 100
+          }
+        ]
+      },
+      "sharedColorResidual": {
+        "status": "ready",
+        "canApply": true,
+        "reason": null,
+        "counts": {
+          "sourcePixels": 5222,
+          "safePixels": 5222,
+          "assignedPixels": 1174,
+          "residualPixels": 4048,
+          "protectedPixels": 0,
+          "overlapPixels": 0,
+          "partialAlphaPixels": 0,
+          "nonContributingPixels": 0,
+          "excludedPixels": 0,
+          "colorRestrictedPixels": 1630,
+          "unseededPixels": 2049,
+          "ambiguousPixels": 0,
+          "sharedColorPixels": 369
+        },
+        "parts": [
+          {
+            "tp": 719,
+            "fp": 0,
+            "fn": 1411,
+            "precision": 1,
+            "recall": 0.33755868544600937,
+            "crossMaterialFp": 0,
+            "sharedOrResidualFp": 0
+          },
+          {
+            "tp": 455,
+            "fp": 0,
+            "fn": 638,
+            "precision": 1,
+            "recall": 0.4162854528819762,
+            "crossMaterialFp": 0,
+            "sharedOrResidualFp": 0
+          }
+        ]
+      },
+      "exactSourceAndDuplicate": true,
+      "undoExact": true
+    },
+    {
+      "slug": "fence-gate",
+      "sourceSha256": "65353d7b090e5a522ab3a15385a0057d9cf33bcf33d234e6efe07084d5af4f49",
+      "authoredArchiveSha256": "64ffb97ef6e57fcdc01468d3ebdda137aab7e2eeaa565abdbbc90c4ba404b853",
+      "truthPixels": [
+        508,
+        16
+      ],
+      "markers": [
+        {
+          "name": "Cedar",
+          "seeds": [
+            {
+              "x": 8,
+              "y": 10
+            },
+            {
+              "x": 18,
+              "y": 16
+            },
+            {
+              "x": 25,
+              "y": 15
+            },
+            {
+              "x": 37,
+              "y": 19
+            }
+          ],
+          "allowedColors": [
+            "#694936",
+            "#896047",
+            "#b47b52",
+            "#d9a36a",
+            "#eac58a",
+            "#342a32"
+          ]
+        },
+        {
+          "name": "Hardware",
+          "seeds": [
+            {
+              "x": 11,
+              "y": 16
+            },
+            {
+              "x": 11,
+              "y": 22
+            },
+            {
+              "x": 31,
+              "y": 19
+            }
+          ],
+          "allowedColors": [
+            "#503c42",
+            "#b18b52",
+            "#342a32"
+          ]
+        }
+      ],
+      "markerOnly": {
+        "status": "ready",
+        "canApply": true,
+        "reason": null,
+        "counts": {
+          "sourcePixels": 678,
+          "safePixels": 678,
+          "assignedPixels": 489,
+          "residualPixels": 189,
+          "protectedPixels": 0,
+          "overlapPixels": 0,
+          "partialAlphaPixels": 0,
+          "nonContributingPixels": 0,
+          "excludedPixels": 0,
+          "colorRestrictedPixels": 0,
+          "unseededPixels": 0,
+          "ambiguousPixels": 189
+        },
+        "parts": [
+          {
+            "tp": 284,
+            "fp": 36,
+            "fn": 224,
+            "precision": 0.8875,
+            "recall": 0.5590551181102362,
+            "crossMaterialFp": 0,
+            "sharedOrResidualFp": 36
+          },
+          {
+            "tp": 16,
+            "fp": 153,
+            "fn": 0,
+            "precision": 0.09467455621301775,
+            "recall": 1,
+            "crossMaterialFp": 153,
+            "sharedOrResidualFp": 0
+          }
+        ]
+      },
+      "reviewedSwatchesLegacy": {
+        "status": "ready",
+        "canApply": true,
+        "reason": null,
+        "counts": {
+          "sourcePixels": 678,
+          "safePixels": 678,
+          "assignedPixels": 637,
+          "residualPixels": 41,
+          "protectedPixels": 0,
+          "overlapPixels": 0,
+          "partialAlphaPixels": 0,
+          "nonContributingPixels": 0,
+          "excludedPixels": 0,
+          "colorRestrictedPixels": 0,
+          "unseededPixels": 0,
+          "ambiguousPixels": 41
+        },
+        "parts": [
+          {
+            "tp": 508,
+            "fp": 113,
+            "fn": 0,
+            "precision": 0.8180354267310789,
+            "recall": 1,
+            "crossMaterialFp": 0,
+            "sharedOrResidualFp": 113
+          },
+          {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1,
+            "crossMaterialFp": 0,
+            "sharedOrResidualFp": 0
+          }
+        ]
+      },
+      "sharedColorResidual": {
+        "status": "ready",
+        "canApply": true,
+        "reason": null,
+        "counts": {
+          "sourcePixels": 678,
+          "safePixels": 678,
+          "assignedPixels": 524,
+          "residualPixels": 154,
+          "protectedPixels": 0,
+          "overlapPixels": 0,
+          "partialAlphaPixels": 0,
+          "nonContributingPixels": 0,
+          "excludedPixels": 0,
+          "colorRestrictedPixels": 0,
+          "unseededPixels": 0,
+          "ambiguousPixels": 0,
+          "sharedColorPixels": 154
+        },
+        "parts": [
+          {
+            "tp": 508,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1,
+            "crossMaterialFp": 0,
+            "sharedOrResidualFp": 0
+          },
+          {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1,
+            "crossMaterialFp": 0,
+            "sharedOrResidualFp": 0
+          }
+        ]
+      },
+      "exactSourceAndDuplicate": true,
+      "undoExact": true
+    },
+    {
+      "slug": "driftwood",
+      "sourceSha256": "d2bfd30b6586cfd40efa03b7f61e2bdbe918f6c0b6ea02c53b80f64079a72184",
+      "authoredArchiveSha256": "1872fd12bd2f62a0ff0701f00ccc358c8ba5f11fe9b6c9694e37c046f86c3c6e",
+      "truthPixels": [
+        291,
+        17
+      ],
+      "markers": [
+        {
+          "name": "Timber",
+          "seeds": [
+            {
+              "x": 8,
+              "y": 11
+            },
+            {
+              "x": 24,
+              "y": 9
+            },
+            {
+              "x": 5,
+              "y": 3
+            },
+            {
+              "x": 6,
+              "y": 15
+            }
+          ],
+          "allowedColors": [
+            "#694936",
+            "#896047",
+            "#b47b52",
+            "#d9a36a",
+            "#eac58a"
+          ]
+        },
+        {
+          "name": "Moss",
+          "seeds": [
+            {
+              "x": 16,
+              "y": 14
+            },
+            {
+              "x": 19,
+              "y": 13
+            },
+            {
+              "x": 15,
+              "y": 13
+            }
+          ],
+          "allowedColors": [
+            "#28483d",
+            "#3e6548",
+            "#58804d"
+          ]
+        }
+      ],
+      "markerOnly": {
+        "status": "ready",
+        "canApply": true,
+        "reason": null,
+        "counts": {
+          "sourcePixels": 391,
+          "safePixels": 391,
+          "assignedPixels": 224,
+          "residualPixels": 167,
+          "protectedPixels": 0,
+          "overlapPixels": 0,
+          "partialAlphaPixels": 0,
+          "nonContributingPixels": 0,
+          "excludedPixels": 0,
+          "colorRestrictedPixels": 0,
+          "unseededPixels": 0,
+          "ambiguousPixels": 167
+        },
+        "parts": [
+          {
+            "tp": 168,
+            "fp": 1,
+            "fn": 123,
+            "precision": 0.9940828402366864,
+            "recall": 0.5773195876288659,
+            "crossMaterialFp": 0,
+            "sharedOrResidualFp": 1
+          },
+          {
+            "tp": 17,
+            "fp": 38,
+            "fn": 0,
+            "precision": 0.3090909090909091,
+            "recall": 1,
+            "crossMaterialFp": 38,
+            "sharedOrResidualFp": 0
+          }
+        ]
+      },
+      "reviewedSwatchesLegacy": {
+        "status": "ready",
+        "canApply": true,
+        "reason": null,
+        "counts": {
+          "sourcePixels": 391,
+          "safePixels": 391,
+          "assignedPixels": 308,
+          "residualPixels": 83,
+          "protectedPixels": 0,
+          "overlapPixels": 0,
+          "partialAlphaPixels": 0,
+          "nonContributingPixels": 0,
+          "excludedPixels": 0,
+          "colorRestrictedPixels": 83,
+          "unseededPixels": 0,
+          "ambiguousPixels": 0
+        },
+        "parts": [
+          {
+            "tp": 291,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1,
+            "crossMaterialFp": 0,
+            "sharedOrResidualFp": 0
+          },
+          {
+            "tp": 17,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1,
+            "crossMaterialFp": 0,
+            "sharedOrResidualFp": 0
+          }
+        ]
+      },
+      "sharedColorResidual": {
+        "status": "ready",
+        "canApply": true,
+        "reason": null,
+        "counts": {
+          "sourcePixels": 391,
+          "safePixels": 391,
+          "assignedPixels": 308,
+          "residualPixels": 83,
+          "protectedPixels": 0,
+          "overlapPixels": 0,
+          "partialAlphaPixels": 0,
+          "nonContributingPixels": 0,
+          "excludedPixels": 0,
+          "colorRestrictedPixels": 83,
+          "unseededPixels": 0,
+          "ambiguousPixels": 0,
+          "sharedColorPixels": 0
+        },
+        "parts": [
+          {
+            "tp": 291,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1,
+            "crossMaterialFp": 0,
+            "sharedOrResidualFp": 0
+          },
+          {
+            "tp": 17,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1,
+            "recall": 1,
+            "crossMaterialFp": 0,
+            "sharedOrResidualFp": 0
+          }
+        ]
+      },
+      "exactSourceAndDuplicate": true,
+      "undoExact": true
+    }
+  ],
+  "productionChanged": false,
+  "automaticArtScore": false
+}

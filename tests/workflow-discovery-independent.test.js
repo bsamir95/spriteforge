@@ -131,8 +131,33 @@ const nativeRegionAdditions={
  'scene.prop_brush.preview':['eca83f198b5bca3804ede1534e0a68035f608c56277364c430ec4765605d84d7','animation'],
  'scene.prop_brush_preset.preview':['3802959f34de7d88a8fbcdc00bdd64b356cd33a22581e5b752295e117aae8a99','animation'],
 }
+// Reviewed 0.6 opt-in inputs. Strip only these properties, then continue
+// checking the prior native-region contract and untouched frozen oracle.
+const referenceReadinessAdditions={
+ 'pixel_refinement.approx_grid_inspect':['c91a77c2f6867465ab323ab4ed6edaaaa98dc62e322524f3aef8ed39d08729fc','includeExactAlternatives'],
+ 'pixel_refinement.approx_grid_preview':['eb08e09b52e3fc01fab57cf2e8a79e1f5a1382f3e160b3f3c5100e99a3673f45','includeExactAlternatives'],
+ 'pixel_refinement.approx_grid_create_copy':['657c2a492a8546fce8f15dbe1d34ec4d0189f9015635dc25fd6670dc21c42479','includeExactAlternatives'],
+ 'material_relief.preview':['baf925294c408287b4b1576e294ab94a20fe39392dd66c972883d9f829b6192d','guidePlaneMaskIds'],
+ 'material_relief.apply':['26b9e0d3dd36a5127bff12c34a22981b4402ed59078ba701d380a1d1793ea30b','guidePlaneMaskIds'],
+ 'reference_segmentation.preview':['32a27ac025d98f572cb0a5c243f61291f89c9fccceb2bc83779b009aadfc006c','sharedColorPolicy'],
+ 'reference_segmentation.apply':['301255f0cc9f04c4994c45751e07644fd930e0a6552bf8f11206d4397b36c7cd','sharedColorPolicy'],
+}
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(referenceReadinessAdditions,x.name)){
+  const [digest,field]=referenceReadinessAdditions[x.name]
+  assert.equal(hash(schema),digest,x.name+' reviewed reference readiness opt-in')
+  const expected=field==='guidePlaneMaskIds'?{minItems:2,maxItems:8,type:'array',items:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}}:field==='sharedColorPolicy'?{default:'local',type:'string',enum:['local','residual']}:{type:'boolean'}
+  assert.deepEqual(schema.properties[field],expected)
+  assert.ok(!schema.required?.includes(field))
+  delete schema.properties[field]
+  if(field==='includeExactAlternatives'&&schema.properties.candidate){
+   const c=schema.properties.candidate
+   assert.deepEqual(c.properties.exactAlternativeScales,{maxItems:14,type:'array',items:{type:'integer',minimum:2,maximum:16}})
+   assert.ok(!c.required?.includes('exactAlternativeScales'))
+   delete c.properties.exactAlternativeScales
+  }
+ }
  if(Object.hasOwn(nativeRegionAdditions,x.name)){
   const [digest,field]=nativeRegionAdditions[x.name]
   assert.equal(hash(schema),digest,x.name+' reviewed optional native region/animation')
