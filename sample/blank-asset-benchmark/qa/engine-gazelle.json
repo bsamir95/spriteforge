@@ -1,0 +1,367 @@
+{
+  "group": "gazelle",
+  "godotSha256": "483d188d62d2c07807cbcbd5b0042ecd8e413328b3b9a1d747f1e24e6a12a15c",
+  "phaserSha256": "bf49dd1822a5a59dc0a8c3bc4e23722983c17cd1dde2efb30feed8297601436e",
+  "engines": {
+    "godot": {
+      "clips": [
+        {
+          "completed": true,
+          "declaredMs": 739.999997615814,
+          "direction": "down",
+          "elapsedMs": 739,
+          "frames": 2,
+          "loop": true,
+          "name": "clip_12_faf79829-1e0_Idle",
+          "tag": "Idle",
+          "visited": [
+            0,
+            1
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 880.000019073486,
+          "direction": "down",
+          "elapsedMs": 870,
+          "frames": 8,
+          "loop": true,
+          "name": "clip_12_faf79829-1e0_Walk",
+          "tag": "Walk",
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 739.999997615814,
+          "direction": "left",
+          "elapsedMs": 739,
+          "frames": 2,
+          "loop": true,
+          "name": "clip_12_660f2d31-905_Idle",
+          "tag": "Idle",
+          "visited": [
+            0,
+            1
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 880.000019073486,
+          "direction": "left",
+          "elapsedMs": 870,
+          "frames": 8,
+          "loop": true,
+          "name": "clip_12_660f2d31-905_Walk",
+          "tag": "Walk",
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 739.999997615814,
+          "direction": "right",
+          "elapsedMs": 739,
+          "frames": 2,
+          "loop": true,
+          "name": "clip_12_a9c49ad9-3e2_Idle",
+          "tag": "Idle",
+          "visited": [
+            0,
+            1
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 880.000019073486,
+          "direction": "right",
+          "elapsedMs": 870,
+          "frames": 8,
+          "loop": true,
+          "name": "clip_12_a9c49ad9-3e2_Walk",
+          "tag": "Walk",
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 739.999997615814,
+          "direction": "up",
+          "elapsedMs": 739,
+          "frames": 2,
+          "loop": true,
+          "name": "clip_12_278a754e-f40_Idle",
+          "tag": "Idle",
+          "visited": [
+            0,
+            1
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 880.000019073486,
+          "direction": "up",
+          "elapsedMs": 870,
+          "frames": 8,
+          "loop": true,
+          "name": "clip_12_278a754e-f40_Walk",
+          "tag": "Walk",
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "framebuffer": false,
+      "headlessPlayback": true,
+      "metadataExact": true
+    },
+    "phaser": {
+      "clips": [
+        {
+          "effectiveMs": [
+            360,
+            190
+          ],
+          "timingExact": false,
+          "name": "clip_12_faf79829-1e0_Idle",
+          "tag": "Idle",
+          "direction": "down",
+          "frames": 2,
+          "loop": true,
+          "declaredMs": 740,
+          "visited": [
+            "faf79829-1e0-000",
+            "faf79829-1e0-001",
+            "faf79829-1e0-000"
+          ],
+          "completed": true,
+          "elapsedMs": 551.6999999999534
+        },
+        {
+          "effectiveMs": [
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999
+          ],
+          "timingExact": true,
+          "name": "clip_12_faf79829-1e0_Walk",
+          "tag": "Walk",
+          "direction": "down",
+          "frames": 8,
+          "loop": true,
+          "declaredMs": 880,
+          "visited": [
+            "faf79829-1e0-002",
+            "faf79829-1e0-003",
+            "faf79829-1e0-004",
+            "faf79829-1e0-005",
+            "faf79829-1e0-006",
+            "faf79829-1e0-007",
+            "faf79829-1e0-008",
+            "faf79829-1e0-009",
+            "faf79829-1e0-002"
+          ],
+          "completed": true,
+          "elapsedMs": 882.4000000000233
+        },
+        {
+          "effectiveMs": [
+            360,
+            190
+          ],
+          "timingExact": false,
+          "name": "clip_12_660f2d31-905_Idle",
+          "tag": "Idle",
+          "direction": "left",
+          "frames": 2,
+          "loop": true,
+          "declaredMs": 740,
+          "visited": [
+            "660f2d31-905-000",
+            "660f2d31-905-001",
+            "660f2d31-905-000"
+          ],
+          "completed": true,
+          "elapsedMs": 549.3999999999069
+        },
+        {
+          "effectiveMs": [
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999
+          ],
+          "timingExact": true,
+          "name": "clip_12_660f2d31-905_Walk",
+          "tag": "Walk",
+          "direction": "left",
+          "frames": 8,
+          "loop": true,
+          "declaredMs": 880,
+          "visited": [
+            "660f2d31-905-002",
+            "660f2d31-905-003",
+            "660f2d31-905-004",
+            "660f2d31-905-005",
+            "660f2d31-905-006",
+            "660f2d31-905-007",
+            "660f2d31-905-008",
+            "660f2d31-905-009",
+            "660f2d31-905-002"
+          ],
+          "completed": true,
+          "elapsedMs": 880.5999999999767
+        },
+        {
+          "effectiveMs": [
+            360,
+            190
+          ],
+          "timingExact": false,
+          "name": "clip_12_a9c49ad9-3e2_Idle",
+          "tag": "Idle",
+          "direction": "right",
+          "frames": 2,
+          "loop": true,
+          "declaredMs": 740,
+          "visited": [
+            "a9c49ad9-3e2-000",
+            "a9c49ad9-3e2-001",
+            "a9c49ad9-3e2-000"
+          ],
+          "completed": true,
+          "elapsedMs": 547.6999999999534
+        },
+        {
+          "effectiveMs": [
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999
+          ],
+          "timingExact": true,
+          "name": "clip_12_a9c49ad9-3e2_Walk",
+          "tag": "Walk",
+          "direction": "right",
+          "frames": 8,
+          "loop": true,
+          "declaredMs": 880,
+          "visited": [
+            "a9c49ad9-3e2-002",
+            "a9c49ad9-3e2-003",
+            "a9c49ad9-3e2-004",
+            "a9c49ad9-3e2-005",
+            "a9c49ad9-3e2-006",
+            "a9c49ad9-3e2-007",
+            "a9c49ad9-3e2-008",
+            "a9c49ad9-3e2-009",
+            "a9c49ad9-3e2-002"
+          ],
+          "completed": true,
+          "elapsedMs": 879.4000000000233
+        },
+        {
+          "effectiveMs": [
+            360,
+            190
+          ],
+          "timingExact": false,
+          "name": "clip_12_278a754e-f40_Idle",
+          "tag": "Idle",
+          "direction": "up",
+          "frames": 2,
+          "loop": true,
+          "declaredMs": 740,
+          "visited": [
+            "278a754e-f40-000",
+            "278a754e-f40-001",
+            "278a754e-f40-000"
+          ],
+          "completed": true,
+          "elapsedMs": 546.2999999999302
+        },
+        {
+          "effectiveMs": [
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999,
+            109.99999999999999
+          ],
+          "timingExact": true,
+          "name": "clip_12_278a754e-f40_Walk",
+          "tag": "Walk",
+          "direction": "up",
+          "frames": 8,
+          "loop": true,
+          "declaredMs": 880,
+          "visited": [
+            "278a754e-f40-002",
+            "278a754e-f40-003",
+            "278a754e-f40-004",
+            "278a754e-f40-005",
+            "278a754e-f40-006",
+            "278a754e-f40-007",
+            "278a754e-f40-008",
+            "278a754e-f40-009",
+            "278a754e-f40-002"
+          ],
+          "completed": true,
+          "elapsedMs": 878
+        }
+      ],
+      "rectsExact": true,
+      "timingExact": false,
+      "playback": true,
+      "framebuffer": "canvas screenshot",
+      "phaserVersion": "4.0.0"
+    }
+  }
+}

@@ -110,13 +110,19 @@ export function preloadPack(scene,key,dir){
  scene.load.atlas(key,dir+'/atlas.png',dir+'/atlas.json')
  scene.load.json(key+'-clips',dir+'/animations.json')
 }
-export function createClips(scene,key){
+export function createClips(scene,key,phaserVersion=globalThis.Phaser?.VERSION){
+ // Phaser 3 adds duration to msPerFrame; Phaser 4 uses duration as an absolute
+ // override. Browser globals supply VERSION automatically. ESM users can pass
+ // Phaser.VERSION explicitly; retain legacy 3 semantics when it is unavailable.
+ if(phaserVersion==null){console.warn('[SpriteForge] Phaser version unavailable; legacy Phaser 3 timing assumed. Pass Phaser.VERSION to createClips for Phaser 4.');phaserVersion=3}
+ const major=Number(String(phaserVersion).split('.')[0])
+ if(major!==3&&major!==4)throw Error('SpriteForge animation pack supports Phaser 3 or 4; pass Phaser.VERSION')
  const clips=scene.cache.json.get(key+'-clips')
  return clips.map(clip=>{
   const tick=Math.min(...clip.frames.map(f=>f.ms))
   const animationKey=key+'-'+clip.name
   scene.anims.create({key:animationKey,frameRate:1000/tick,repeat:clip.loop===false?0:-1,
-    frames:clip.frames.map(f=>({key,frame:f.key,duration:f.ms-tick}))})
+    frames:clip.frames.map(f=>({key,frame:f.key,duration:major===4?f.ms:f.ms-tick}))})
   return animationKey
  })
 }`
@@ -231,7 +237,7 @@ register(
       'README.txt': Buffer.from(
         (unity ? unityReadme : god
           ? 'Import the directory into Godot 4. Assign preload("res://pack/spriteforge.gd").load_pack("res://pack") to an AnimatedSprite2D sprite_frames property. Adjust the path to match your directory. Use load_animations() for facing direction and frame events, indexed in playback order. Include animations.json in exported builds and use nearest filtering for pixel art.'
-          : 'Import preloadPack and createClips from spriteforge.js. Call preloadPack(this, "art", "pack") in preload() then const keys = createClips(this, "art") in create(). Play keys[0] on a sprite with the art texture. Serve the folder over HTTP.') +
+          : 'Import preloadPack and createClips from spriteforge.js. Call preloadPack(this, "art", "pack") in preload() then const keys = createClips(this, "art", Phaser.VERSION) in create(). Phaser 3 uses additive frame timing; Phaser 4 uses absolute timing. Browser global Phaser.VERSION is auto-detected, while module consumers should pass the version explicitly (missing version retains legacy Phaser 3 timing with a warning). Play keys[0] on a sprite with the art texture. Serve the folder over HTTP.') +
         '\n\nClip IDs: use animations.json name, stable for the same asset ID and exact tag. To migrate an older integration, re-export the same asset list in the same order and find its old name in legacyName. Update references to name (Phaser prefixes the loader key and a hyphen). legacyName is migration metadata only, not a runtime alias. Existing exported ZIPs still use their original names.',
       ),
     }

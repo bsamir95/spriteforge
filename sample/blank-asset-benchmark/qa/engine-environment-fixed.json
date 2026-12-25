@@ -1,0 +1,174 @@
+{
+  "group": "environment",
+  "phase": "fixed",
+  "godotSha256": "8b05ca9ea22a56d2edd5e3dfe2ab02aa7e2b9c0bfcb6058f13fe4c90e8490141",
+  "phaserSha256": "6c02540ec60b3293570a934bf0e6bc80f92580222d56d3e9c33f457457b11454",
+  "engines": {
+    "godot": {
+      "clips": [
+        {
+          "completed": true,
+          "declaredMs": 1020.00000476837,
+          "direction": "none",
+          "elapsedMs": 1010,
+          "frames": 8,
+          "loop": true,
+          "name": "clip_12_8ab1c7a8-184_wind",
+          "tag": "wind",
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 1099.99998807907,
+          "direction": "none",
+          "elapsedMs": 1092,
+          "frames": 8,
+          "loop": true,
+          "name": "clip_12_cf926be2-617_wash",
+          "tag": "wash",
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 519.999992847443,
+          "direction": "none",
+          "elapsedMs": 506,
+          "frames": 6,
+          "loop": true,
+          "name": "clip_12_7bb174e7-9ce_flutter",
+          "tag": "flutter",
+          "visited": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "framebuffer": false,
+      "headlessPlayback": true,
+      "metadataExact": true
+    },
+    "phaser": {
+      "clips": [
+        {
+          "effectiveMs": [
+            150,
+            120,
+            90,
+            120,
+            140,
+            110,
+            140,
+            150
+          ],
+          "timingExact": true,
+          "name": "clip_12_8ab1c7a8-184_wind",
+          "tag": "wind",
+          "direction": "none",
+          "frames": 8,
+          "loop": true,
+          "declaredMs": 1020,
+          "visited": [
+            "8ab1c7a8-184-000",
+            "8ab1c7a8-184-001",
+            "8ab1c7a8-184-002",
+            "8ab1c7a8-184-003",
+            "8ab1c7a8-184-004",
+            "8ab1c7a8-184-005",
+            "8ab1c7a8-184-006",
+            "8ab1c7a8-184-007",
+            "8ab1c7a8-184-000"
+          ],
+          "completed": true,
+          "elapsedMs": 1026.3000000000466
+        },
+        {
+          "effectiveMs": [
+            155,
+            130,
+            110,
+            105,
+            130,
+            145,
+            165,
+            160
+          ],
+          "timingExact": true,
+          "name": "clip_12_cf926be2-617_wash",
+          "tag": "wash",
+          "direction": "none",
+          "frames": 8,
+          "loop": true,
+          "declaredMs": 1100,
+          "visited": [
+            "cf926be2-617-000",
+            "cf926be2-617-001",
+            "cf926be2-617-002",
+            "cf926be2-617-003",
+            "cf926be2-617-004",
+            "cf926be2-617-005",
+            "cf926be2-617-006",
+            "cf926be2-617-007",
+            "cf926be2-617-000"
+          ],
+          "completed": true,
+          "elapsedMs": 1092
+        },
+        {
+          "effectiveMs": [
+            95,
+            90,
+            75,
+            75,
+            90,
+            95
+          ],
+          "timingExact": true,
+          "name": "clip_12_7bb174e7-9ce_flutter",
+          "tag": "flutter",
+          "direction": "none",
+          "frames": 6,
+          "loop": true,
+          "declaredMs": 520,
+          "visited": [
+            "7bb174e7-9ce-000",
+            "7bb174e7-9ce-001",
+            "7bb174e7-9ce-002",
+            "7bb174e7-9ce-003",
+            "7bb174e7-9ce-004",
+            "7bb174e7-9ce-005",
+            "7bb174e7-9ce-000"
+          ],
+          "completed": true,
+          "elapsedMs": 525.0999999999767
+        }
+      ],
+      "rectsExact": true,
+      "timingExact": true,
+      "playback": true,
+      "framebuffer": "canvas screenshot",
+      "phaserVersion": "4.0.0"
+    }
+  }
+}

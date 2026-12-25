@@ -1,0 +1,204 @@
+{
+  "group": "architecture",
+  "phase": "fixed",
+  "godotSha256": "9fd2005ea9afef0ea41ee252425d5ab0e50793eb8c3efc6c954af86806f954e6",
+  "phaserSha256": "5d285620f1a690ecc0bc3c2c2d63c71cf20d307e75c744291c9fcb1d40085bb1",
+  "engines": {
+    "godot": {
+      "clips": [
+        {
+          "completed": true,
+          "declaredMs": 125,
+          "direction": "none",
+          "elapsedMs": 125,
+          "frames": 1,
+          "loop": true,
+          "name": "clip_12_f727262a-557_Idle",
+          "tag": "Idle",
+          "visited": [
+            0
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 125,
+          "direction": "none",
+          "elapsedMs": 125,
+          "frames": 1,
+          "loop": true,
+          "name": "clip_12_db8de86d-cc2_Idle",
+          "tag": "Idle",
+          "visited": [
+            0
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 125,
+          "direction": "none",
+          "elapsedMs": 125,
+          "frames": 1,
+          "loop": true,
+          "name": "clip_12_83a8024a-1a9_Idle",
+          "tag": "Idle",
+          "visited": [
+            0
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 125,
+          "direction": "none",
+          "elapsedMs": 125,
+          "frames": 1,
+          "loop": true,
+          "name": "clip_12_eeaa53f0-7ca_Idle",
+          "tag": "Idle",
+          "visited": [
+            0
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 125,
+          "direction": "none",
+          "elapsedMs": 125,
+          "frames": 1,
+          "loop": true,
+          "name": "clip_12_97d9db1f-722_Idle",
+          "tag": "Idle",
+          "visited": [
+            0
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 125,
+          "direction": "none",
+          "elapsedMs": 125,
+          "frames": 1,
+          "loop": true,
+          "name": "clip_12_da374437-627_Idle",
+          "tag": "Idle",
+          "visited": [
+            0
+          ]
+        }
+      ],
+      "framebuffer": false,
+      "headlessPlayback": true,
+      "metadataExact": true
+    },
+    "phaser": {
+      "clips": [
+        {
+          "effectiveMs": [
+            125
+          ],
+          "timingExact": true,
+          "name": "clip_12_f727262a-557_Idle",
+          "tag": "Idle",
+          "direction": "none",
+          "frames": 1,
+          "loop": true,
+          "declaredMs": 125,
+          "visited": [
+            "f727262a-557-000"
+          ],
+          "completed": true,
+          "elapsedMs": 127.59999999997672
+        },
+        {
+          "effectiveMs": [
+            125
+          ],
+          "timingExact": true,
+          "name": "clip_12_db8de86d-cc2_Idle",
+          "tag": "Idle",
+          "direction": "none",
+          "frames": 1,
+          "loop": true,
+          "declaredMs": 125,
+          "visited": [
+            "db8de86d-cc2-000"
+          ],
+          "completed": true,
+          "elapsedMs": 126.90000000002328
+        },
+        {
+          "effectiveMs": [
+            125
+          ],
+          "timingExact": true,
+          "name": "clip_12_83a8024a-1a9_Idle",
+          "tag": "Idle",
+          "direction": "none",
+          "frames": 1,
+          "loop": true,
+          "declaredMs": 125,
+          "visited": [
+            "83a8024a-1a9-000"
+          ],
+          "completed": true,
+          "elapsedMs": 126.40000000002328
+        },
+        {
+          "effectiveMs": [
+            125
+          ],
+          "timingExact": true,
+          "name": "clip_12_eeaa53f0-7ca_Idle",
+          "tag": "Idle",
+          "direction": "none",
+          "frames": 1,
+          "loop": true,
+          "declaredMs": 125,
+          "visited": [
+            "eeaa53f0-7ca-000"
+          ],
+          "completed": true,
+          "elapsedMs": 126
+        },
+        {
+          "effectiveMs": [
+            125
+          ],
+          "timingExact": true,
+          "name": "clip_12_97d9db1f-722_Idle",
+          "tag": "Idle",
+          "direction": "none",
+          "frames": 1,
+          "loop": true,
+          "declaredMs": 125,
+          "visited": [
+            "97d9db1f-722-000"
+          ],
+          "completed": true,
+          "elapsedMs": 125.69999999995343
+        },
+        {
+          "effectiveMs": [
+            125
+          ],
+          "timingExact": true,
+          "name": "clip_12_da374437-627_Idle",
+          "tag": "Idle",
+          "direction": "none",
+          "frames": 1,
+          "loop": true,
+          "declaredMs": 125,
+          "visited": [
+            "da374437-627-000"
+          ],
+          "completed": true,
+          "elapsedMs": 125.19999999995343
+        }
+      ],
+      "rectsExact": true,
+      "timingExact": true,
+      "playback": true,
+      "framebuffer": "canvas screenshot",
+      "phaserVersion": "4.0.0"
+    }
+  }
+}

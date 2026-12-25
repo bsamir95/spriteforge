@@ -1,0 +1,390 @@
+{
+  "group": "chicken",
+  "godotSha256": "cc271f79d1740e1bb355950e43b97149c698eb846f7fba78413aae80b09c0836",
+  "phaserSha256": "33b2fb53470552ddb2c17d463405a3838f14b8dc73bee7c9ec1fbbc0654b6107",
+  "engines": {
+    "godot": {
+      "clips": [
+        {
+          "completed": true,
+          "declaredMs": 719.999980926514,
+          "direction": "down",
+          "elapsedMs": 719,
+          "frames": 2,
+          "loop": true,
+          "name": "clip_12_2429d6fc-34b_idle",
+          "tag": "idle",
+          "visited": [
+            0,
+            1
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 580.000019073486,
+          "direction": "down",
+          "elapsedMs": 573,
+          "frames": 4,
+          "loop": true,
+          "name": "clip_12_2429d6fc-34b_walk",
+          "tag": "walk",
+          "visited": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 600,
+          "direction": "down",
+          "elapsedMs": 594,
+          "frames": 3,
+          "loop": false,
+          "name": "clip_12_2429d6fc-34b_peck",
+          "tag": "peck",
+          "visited": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 719.999980926514,
+          "direction": "up",
+          "elapsedMs": 718,
+          "frames": 2,
+          "loop": true,
+          "name": "clip_12_5b9a6e84-7c8_idle",
+          "tag": "idle",
+          "visited": [
+            0,
+            1
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 580.000019073486,
+          "direction": "up",
+          "elapsedMs": 573,
+          "frames": 4,
+          "loop": true,
+          "name": "clip_12_5b9a6e84-7c8_walk",
+          "tag": "walk",
+          "visited": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 600,
+          "direction": "up",
+          "elapsedMs": 594,
+          "frames": 3,
+          "loop": false,
+          "name": "clip_12_5b9a6e84-7c8_peck",
+          "tag": "peck",
+          "visited": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 719.999980926514,
+          "direction": "left",
+          "elapsedMs": 718,
+          "frames": 2,
+          "loop": true,
+          "name": "clip_12_366d0514-637_idle",
+          "tag": "idle",
+          "visited": [
+            0,
+            1
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 580.000019073486,
+          "direction": "left",
+          "elapsedMs": 573,
+          "frames": 4,
+          "loop": true,
+          "name": "clip_12_366d0514-637_walk",
+          "tag": "walk",
+          "visited": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 600,
+          "direction": "left",
+          "elapsedMs": 594,
+          "frames": 3,
+          "loop": false,
+          "name": "clip_12_366d0514-637_peck",
+          "tag": "peck",
+          "visited": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 719.999980926514,
+          "direction": "right",
+          "elapsedMs": 718,
+          "frames": 2,
+          "loop": true,
+          "name": "clip_12_6c005c50-61c_idle",
+          "tag": "idle",
+          "visited": [
+            0,
+            1
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 580.000019073486,
+          "direction": "right",
+          "elapsedMs": 573,
+          "frames": 4,
+          "loop": true,
+          "name": "clip_12_6c005c50-61c_walk",
+          "tag": "walk",
+          "visited": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "completed": true,
+          "declaredMs": 600,
+          "direction": "right",
+          "elapsedMs": 594,
+          "frames": 3,
+          "loop": false,
+          "name": "clip_12_6c005c50-61c_peck",
+          "tag": "peck",
+          "visited": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "framebuffer": false,
+      "headlessPlayback": true,
+      "metadataExact": true
+    },
+    "phaser": {
+      "clips": [
+        {
+          "name": "clip_12_2429d6fc-34b_idle",
+          "tag": "idle",
+          "direction": "down",
+          "frames": 2,
+          "loop": true,
+          "declaredMs": 720,
+          "visited": [
+            "2429d6fc-34b-000",
+            "2429d6fc-34b-001",
+            "2429d6fc-34b-000"
+          ],
+          "completed": true,
+          "elapsedMs": 760.4000000000233
+        },
+        {
+          "name": "clip_12_2429d6fc-34b_walk",
+          "tag": "walk",
+          "direction": "down",
+          "frames": 4,
+          "loop": true,
+          "declaredMs": 580,
+          "visited": [
+            "2429d6fc-34b-002",
+            "2429d6fc-34b-003",
+            "2429d6fc-34b-004",
+            "2429d6fc-34b-005",
+            "2429d6fc-34b-002"
+          ],
+          "completed": true,
+          "elapsedMs": 609.0999999999767
+        },
+        {
+          "name": "clip_12_2429d6fc-34b_peck",
+          "tag": "peck",
+          "direction": "down",
+          "frames": 3,
+          "loop": false,
+          "declaredMs": 600,
+          "visited": [
+            "2429d6fc-34b-006",
+            "2429d6fc-34b-007",
+            "2429d6fc-34b-008"
+          ],
+          "completed": true,
+          "elapsedMs": 458.70000000006985
+        },
+        {
+          "name": "clip_12_5b9a6e84-7c8_idle",
+          "tag": "idle",
+          "direction": "up",
+          "frames": 2,
+          "loop": true,
+          "declaredMs": 720,
+          "visited": [
+            "5b9a6e84-7c8-000",
+            "5b9a6e84-7c8-001",
+            "5b9a6e84-7c8-000"
+          ],
+          "completed": true,
+          "elapsedMs": 756.7000000000698
+        },
+        {
+          "name": "clip_12_5b9a6e84-7c8_walk",
+          "tag": "walk",
+          "direction": "up",
+          "frames": 4,
+          "loop": true,
+          "declaredMs": 580,
+          "visited": [
+            "5b9a6e84-7c8-002",
+            "5b9a6e84-7c8-003",
+            "5b9a6e84-7c8-004",
+            "5b9a6e84-7c8-005",
+            "5b9a6e84-7c8-002"
+          ],
+          "completed": true,
+          "elapsedMs": 606.5999999999767
+        },
+        {
+          "name": "clip_12_5b9a6e84-7c8_peck",
+          "tag": "peck",
+          "direction": "up",
+          "frames": 3,
+          "loop": false,
+          "declaredMs": 600,
+          "visited": [
+            "5b9a6e84-7c8-006",
+            "5b9a6e84-7c8-007",
+            "5b9a6e84-7c8-008"
+          ],
+          "completed": true,
+          "elapsedMs": 456.5
+        },
+        {
+          "name": "clip_12_366d0514-637_idle",
+          "tag": "idle",
+          "direction": "left",
+          "frames": 2,
+          "loop": true,
+          "declaredMs": 720,
+          "visited": [
+            "366d0514-637-000",
+            "366d0514-637-001",
+            "366d0514-637-000"
+          ],
+          "completed": true,
+          "elapsedMs": 754.4000000000233
+        },
+        {
+          "name": "clip_12_366d0514-637_walk",
+          "tag": "walk",
+          "direction": "left",
+          "frames": 4,
+          "loop": true,
+          "declaredMs": 580,
+          "visited": [
+            "366d0514-637-002",
+            "366d0514-637-003",
+            "366d0514-637-004",
+            "366d0514-637-005",
+            "366d0514-637-002"
+          ],
+          "completed": true,
+          "elapsedMs": 604.5999999999767
+        },
+        {
+          "name": "clip_12_366d0514-637_peck",
+          "tag": "peck",
+          "direction": "left",
+          "frames": 3,
+          "loop": false,
+          "declaredMs": 600,
+          "visited": [
+            "366d0514-637-006",
+            "366d0514-637-007",
+            "366d0514-637-008"
+          ],
+          "completed": true,
+          "elapsedMs": 454.60000000009313
+        },
+        {
+          "name": "clip_12_6c005c50-61c_idle",
+          "tag": "idle",
+          "direction": "right",
+          "frames": 2,
+          "loop": true,
+          "declaredMs": 720,
+          "visited": [
+            "6c005c50-61c-000",
+            "6c005c50-61c-001",
+            "6c005c50-61c-000"
+          ],
+          "completed": true,
+          "elapsedMs": 752.2000000000698
+        },
+        {
+          "name": "clip_12_6c005c50-61c_walk",
+          "tag": "walk",
+          "direction": "right",
+          "frames": 4,
+          "loop": true,
+          "declaredMs": 580,
+          "visited": [
+            "6c005c50-61c-002",
+            "6c005c50-61c-003",
+            "6c005c50-61c-004",
+            "6c005c50-61c-005",
+            "6c005c50-61c-002"
+          ],
+          "completed": true,
+          "elapsedMs": 602.2000000000698
+        },
+        {
+          "name": "clip_12_6c005c50-61c_peck",
+          "tag": "peck",
+          "direction": "right",
+          "frames": 3,
+          "loop": false,
+          "declaredMs": 600,
+          "visited": [
+            "6c005c50-61c-006",
+            "6c005c50-61c-007",
+            "6c005c50-61c-008"
+          ],
+          "completed": true,
+          "elapsedMs": 452.10000000009313
+        }
+      ],
+      "metadataExact": true,
+      "playback": true,
+      "framebuffer": "canvas screenshot",
+      "phaserVersion": "4.0.0"
+    }
+  }
+}
