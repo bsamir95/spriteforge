@@ -1,0 +1,150 @@
+{
+  "eventFramebufferScreenshots": [
+    {
+      "clip": "clip_12_ed705679-356_dig",
+      "tag": "dig",
+      "direction": "down",
+      "position": 3,
+      "event": "dig_ground",
+      "opaque": 281,
+      "native": "events/clip_12_ed705679-356_dig-3.png",
+      "nearest4x": "events/clip_12_ed705679-356_dig-3-4x.png"
+    },
+    {
+      "clip": "clip_12_ed705679-356_water",
+      "tag": "water",
+      "direction": "down",
+      "position": 3,
+      "event": "pour",
+      "opaque": 344,
+      "native": "events/clip_12_ed705679-356_water-3.png",
+      "nearest4x": "events/clip_12_ed705679-356_water-3-4x.png"
+    },
+    {
+      "clip": "clip_12_ed705679-356_harvest",
+      "tag": "harvest",
+      "direction": "down",
+      "position": 3,
+      "event": "harvest_grasp",
+      "opaque": 291,
+      "native": "events/clip_12_ed705679-356_harvest-3.png",
+      "nearest4x": "events/clip_12_ed705679-356_harvest-3-4x.png"
+    },
+    {
+      "clip": "clip_12_ed705679-356_fish-cast",
+      "tag": "fish-cast",
+      "direction": "down",
+      "position": 3,
+      "event": "fishing_cast",
+      "opaque": 348,
+      "native": "events/clip_12_ed705679-356_fish-cast-3.png",
+      "nearest4x": "events/clip_12_ed705679-356_fish-cast-3-4x.png"
+    },
+    {
+      "clip": "clip_12_ed705679-356_plant",
+      "tag": "plant",
+      "direction": "down",
+      "position": 3,
+      "event": "plant_seed",
+      "opaque": 315,
+      "native": "events/clip_12_ed705679-356_plant-3.png",
+      "nearest4x": "events/clip_12_ed705679-356_plant-3-4x.png"
+    },
+    {
+      "clip": "clip_12_ed705679-356_fish-reel",
+      "tag": "fish-reel",
+      "direction": "down",
+      "position": 2,
+      "event": "fishing_reel",
+      "opaque": 326,
+      "native": "events/clip_12_ed705679-356_fish-reel-2.png",
+      "nearest4x": "events/clip_12_ed705679-356_fish-reel-2-4x.png"
+    },
+    {
+      "clip": "clip_12_ed705679-356_chop",
+      "tag": "chop",
+      "direction": "down",
+      "position": 4,
+      "event": "chop_wood",
+      "opaque": 356,
+      "native": "events/clip_12_ed705679-356_chop-4.png",
+      "nearest4x": "events/clip_12_ed705679-356_chop-4-4x.png"
+    }
+  ],
+  "clipCount": 18,
+  "frameCount": 111,
+  "actualGodot": true,
+  "actualPhaser": true,
+  "engineAtlasAndMetadataExact": true,
+  "eventCallbacksExact": true,
+  "sourceIndicesExact": true,
+  "frameDurationsExact": true,
+  "godotZipHash": "fe170c7d5f4e521a6173293cb9af4bea3fddfb67cb1c05413a41ba38789fc6b3",
+  "phaserZipHash": "05d4e6c8b08029c95316a250f419e14547a0fec2cafcfd05b74c4bc1170ef2cc",
+  "atlasSha256": "d9b8466e204664ec812f60a742b656e7e22c7865b625b10eee7fb00a341fbf52",
+  "metadataSha256": "7c3a5603c5e079149c2b098842ea9003a8b4e5c0995b0f9aee35d9cddc19811e",
+  "scopes": [
+    {
+      "direction": "down",
+      "tag": "plant",
+      "frames": 7,
+      "eventPositions": [
+        {
+          "position": 3,
+          "event": "plant_seed"
+        }
+      ]
+    },
+    {
+      "direction": "down",
+      "tag": "harvest",
+      "frames": 7,
+      "eventPositions": [
+        {
+          "position": 3,
+          "event": "harvest_grasp"
+        }
+      ]
+    },
+    {
+      "direction": "down",
+      "tag": "fish-cast",
+      "frames": 7,
+      "eventPositions": [
+        {
+          "position": 3,
+          "event": "fishing_cast"
+        }
+      ]
+    },
+    {
+      "direction": "down",
+      "tag": "fish-wait",
+      "frames": 4,
+      "eventPositions": []
+    },
+    {
+      "direction": "down",
+      "tag": "fish-reel",
+      "frames": 6,
+      "eventPositions": [
+        {
+          "position": 2,
+          "event": "fishing_reel"
+        }
+      ]
+    },
+    {
+      "direction": "down",
+      "tag": "chop",
+      "frames": 8,
+      "eventPositions": [
+        {
+          "position": 4,
+          "event": "chop_wood"
+        }
+      ]
+    }
+  ],
+  "clarification": "Engine clips and event metadata observed at playback frame callbacks; game logic and independent scene interaction are not asserted."
+}

@@ -1,0 +1,255 @@
+{
+  "sourceId": "782ac251-ace",
+  "assetId": "ed705679-356",
+  "sourceHash": "b99fa79cc0881f36fa7143522067da658e9c93d658e3661d02229a5b22752f32",
+  "archiveSha256": "16a3233e29962b23a15872c34fdc0642660b9fcf63fd67c09a185a6c4597117e",
+  "priorFramesExact": 101,
+  "oldLayers": 2828,
+  "newFrames": 8,
+  "totalUniqueFrames": 109,
+  "totalClips": 18,
+  "engineOccurrences": 111,
+  "exportFrames": 111,
+  "exportClips": 18,
+  "sourceExact": true,
+  "portableReopenExact": true,
+  "engineExportsExact": true,
+  "records": [
+    {
+      "index": 101,
+      "phase": "ready",
+      "grip": true,
+      "visibleShaft": 17,
+      "visibleBlade": 18,
+      "visiblePalm": 12,
+      "bladeCue": false,
+      "expectedCue": false,
+      "bodyDisconnectedPixels": 0,
+      "edge": 0,
+      "partial": 0,
+      "contact": [
+        {
+          "chain": "near-grip",
+          "error": 3.552713678800501e-15
+        }
+      ]
+    },
+    {
+      "index": 102,
+      "phase": "draw-back",
+      "grip": true,
+      "visibleShaft": 19,
+      "visibleBlade": 18,
+      "visiblePalm": 12,
+      "bladeCue": false,
+      "expectedCue": false,
+      "bodyDisconnectedPixels": 0,
+      "edge": 0,
+      "partial": 0,
+      "contact": [
+        {
+          "chain": "near-grip",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "index": 103,
+      "phase": "wind-up",
+      "grip": true,
+      "visibleShaft": 20,
+      "visibleBlade": 18,
+      "visiblePalm": 12,
+      "bladeCue": false,
+      "expectedCue": false,
+      "bodyDisconnectedPixels": 0,
+      "edge": 0,
+      "partial": 0,
+      "contact": [
+        {
+          "chain": "near-grip",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "index": 104,
+      "phase": "swing",
+      "grip": true,
+      "visibleShaft": 8,
+      "visibleBlade": 17,
+      "visiblePalm": 12,
+      "bladeCue": false,
+      "expectedCue": false,
+      "bodyDisconnectedPixels": 0,
+      "edge": 0,
+      "partial": 0,
+      "contact": [
+        {
+          "chain": "near-grip",
+          "error": 0
+        },
+        {
+          "chain": "far-grip",
+          "error": 3.552713678800501e-15
+        }
+      ]
+    },
+    {
+      "index": 105,
+      "phase": "wood-contact",
+      "grip": true,
+      "visibleShaft": 10,
+      "visibleBlade": 17,
+      "visiblePalm": 12,
+      "bladeCue": true,
+      "expectedCue": true,
+      "bodyDisconnectedPixels": 0,
+      "edge": 0,
+      "partial": 0,
+      "contact": [
+        {
+          "chain": "near-grip",
+          "error": 3.552713678800501e-15
+        },
+        {
+          "chain": "far-grip",
+          "error": 3.552713678800501e-15
+        }
+      ]
+    },
+    {
+      "index": 106,
+      "phase": "follow-through",
+      "grip": true,
+      "visibleShaft": 11,
+      "visibleBlade": 17,
+      "visiblePalm": 12,
+      "bladeCue": false,
+      "expectedCue": false,
+      "bodyDisconnectedPixels": 0,
+      "edge": 0,
+      "partial": 0,
+      "contact": [
+        {
+          "chain": "near-grip",
+          "error": 3.552713678800501e-15
+        },
+        {
+          "chain": "far-grip",
+          "error": 3.552713678800501e-15
+        }
+      ]
+    },
+    {
+      "index": 107,
+      "phase": "recover",
+      "grip": true,
+      "visibleShaft": 16,
+      "visibleBlade": 18,
+      "visiblePalm": 12,
+      "bladeCue": false,
+      "expectedCue": false,
+      "bodyDisconnectedPixels": 0,
+      "edge": 0,
+      "partial": 0,
+      "contact": [
+        {
+          "chain": "near-grip",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "index": 108,
+      "phase": "ready-return",
+      "grip": true,
+      "visibleShaft": 17,
+      "visibleBlade": 18,
+      "visiblePalm": 12,
+      "bladeCue": false,
+      "expectedCue": false,
+      "bodyDisconnectedPixels": 0,
+      "edge": 0,
+      "partial": 0,
+      "contact": [
+        {
+          "chain": "near-grip",
+          "error": 3.552713678800501e-15
+        }
+      ]
+    }
+  ],
+  "scope": "Native down one-handed compact hand axe gesture: separate editable axe and small local bark cue, not the right two-hand axe exact projection; no actual tree physics. No premium artistic claim.",
+  "toolLayer": "Woodcutting axe",
+  "contactCueLayer": "Wood contact cue",
+  "handleColors": [
+    "#b58e56",
+    "#e7c589",
+    "#493238"
+  ],
+  "bladeColors": [
+    "#444352",
+    "#929ba0",
+    "#d1d7d2",
+    "#606c75"
+  ],
+  "requiredHandsByPhase": [
+    {
+      "phase": "ready",
+      "hands": [
+        "Near hand"
+      ],
+      "impact": false
+    },
+    {
+      "phase": "draw-back",
+      "hands": [
+        "Near hand"
+      ],
+      "impact": false
+    },
+    {
+      "phase": "wind-up",
+      "hands": [
+        "Near hand"
+      ],
+      "impact": false
+    },
+    {
+      "phase": "swing",
+      "hands": [
+        "Near hand"
+      ],
+      "impact": false
+    },
+    {
+      "phase": "wood-contact",
+      "hands": [
+        "Near hand"
+      ],
+      "impact": true
+    },
+    {
+      "phase": "follow-through",
+      "hands": [
+        "Near hand"
+      ],
+      "impact": false
+    },
+    {
+      "phase": "recover",
+      "hands": [
+        "Near hand"
+      ],
+      "impact": false
+    },
+    {
+      "phase": "ready-return",
+      "hands": [
+        "Near hand"
+      ],
+      "impact": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[
+ {"phase":"ready","duration":170,"hand":[24,20],"shaft":[[22,23],[24,20],[26,15],[27,12]],"head":[27,12],"blade":"east"},
+ {"phase":"draw-back","duration":120,"hand":[25,18],"shaft":[[23,21],[25,18],[26,13],[27,9]],"head":[27,9],"blade":"east"},
+ {"phase":"wind-up","duration":170,"hand":[25,15],"shaft":[[24,19],[25,15],[26,9],[27,5]],"head":[27,5],"blade":"west"},
+ {"phase":"swing","duration":75,"hand":[25,17],"shaft":[[23,14],[25,17],[26,20],[27,22]],"head":[27,22],"blade":"southeast","balance":[12,18]},
+ {"phase":"wood-contact","duration":170,"event":"chop_wood","hand":[24,20],"shaft":[[22,17],[24,20],[25,23],[26,26]],"head":[26,26],"blade":"southeast","balance":[12,19],"cue":[30,26]},
+ {"phase":"follow-through","duration":100,"hand":[23,20],"shaft":[[22,17],[23,20],[24,24],[25,27]],"head":[25,27],"blade":"southeast","balance":[12,18]},
+ {"phase":"recover","duration":140,"hand":[24,19],"shaft":[[22,22],[24,19],[26,15],[27,11]],"head":[27,11],"blade":"east"},
+ {"phase":"ready-return","duration":180,"copyFirst":true}
+]

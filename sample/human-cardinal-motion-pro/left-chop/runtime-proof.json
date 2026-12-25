@@ -1,0 +1,782 @@
+{
+  "allActualPlayback": true,
+  "allAtlasVisibleRGBA": true,
+  "clipCount": 16,
+  "clips": [
+    {
+      "clip": "clip_12_564f174f-042_idle",
+      "direction": "left",
+      "durationMs": 1570,
+      "events": [],
+      "frames": 5,
+      "loop": true,
+      "observedEvents": [],
+      "observedSourceIndices": [
+        0,
+        9,
+        10,
+        11,
+        12
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourceIndices": [
+        0,
+        9,
+        10,
+        11,
+        12
+      ],
+      "tag": "idle",
+      "visited": 5
+    },
+    {
+      "clip": "clip_12_564f174f-042_walk",
+      "direction": "left",
+      "durationMs": 800,
+      "events": [],
+      "frames": 8,
+      "loop": true,
+      "observedEvents": [],
+      "observedSourceIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sourceIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "tag": "walk",
+      "visited": 8
+    },
+    {
+      "clip": "clip_12_564f174f-042_run",
+      "direction": "left",
+      "durationMs": 520,
+      "events": [
+        {
+          "event": "run_contact_left",
+          "position": 0
+        },
+        {
+          "event": "run_contact_right",
+          "position": 4
+        }
+      ],
+      "frames": 8,
+      "loop": true,
+      "observedEvents": [
+        {
+          "event": "run_contact_left",
+          "position": 0
+        },
+        {
+          "event": "run_contact_right",
+          "position": 4
+        }
+      ],
+      "observedSourceIndices": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sourceIndices": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "tag": "run",
+      "visited": 8
+    },
+    {
+      "clip": "clip_12_564f174f-042_floor-pickup",
+      "direction": "left",
+      "durationMs": 1110,
+      "events": [
+        {
+          "event": "crate_grasp",
+          "position": 3
+        },
+        {
+          "event": "crate_lifted",
+          "position": 4
+        }
+      ],
+      "frames": 7,
+      "loop": false,
+      "observedEvents": [
+        {
+          "event": "crate_grasp",
+          "position": 3
+        },
+        {
+          "event": "crate_lifted",
+          "position": 4
+        }
+      ],
+      "observedSourceIndices": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sourceIndices": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "tag": "floor-pickup",
+      "visited": 7
+    },
+    {
+      "clip": "clip_12_564f174f-042_floor-putdown",
+      "direction": "left",
+      "durationMs": 780,
+      "events": [
+        {
+          "event": "crate_grounded",
+          "position": 2
+        },
+        {
+          "event": "crate_release",
+          "position": 3
+        }
+      ],
+      "frames": 5,
+      "loop": false,
+      "observedEvents": [
+        {
+          "event": "crate_grounded",
+          "position": 2
+        },
+        {
+          "event": "crate_release",
+          "position": 3
+        }
+      ],
+      "observedSourceIndices": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourceIndices": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "tag": "floor-putdown",
+      "visited": 5
+    },
+    {
+      "clip": "clip_12_564f174f-042_carry-idle",
+      "direction": "left",
+      "durationMs": 720,
+      "events": [],
+      "frames": 4,
+      "loop": true,
+      "observedEvents": [],
+      "observedSourceIndices": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceIndices": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "tag": "carry-idle",
+      "visited": 4
+    },
+    {
+      "clip": "clip_12_564f174f-042_carry-walk",
+      "direction": "left",
+      "durationMs": 1000,
+      "events": [],
+      "frames": 8,
+      "loop": true,
+      "observedEvents": [],
+      "observedSourceIndices": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sourceIndices": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "tag": "carry-walk",
+      "visited": 8
+    },
+    {
+      "clip": "clip_12_564f174f-042_dig",
+      "direction": "left",
+      "durationMs": 1000,
+      "events": [
+        {
+          "event": "dig_ground",
+          "position": 3
+        }
+      ],
+      "frames": 7,
+      "loop": false,
+      "observedEvents": [
+        {
+          "event": "dig_ground",
+          "position": 3
+        }
+      ],
+      "observedSourceIndices": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sourceIndices": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "tag": "dig",
+      "visited": 7
+    },
+    {
+      "clip": "clip_12_564f174f-042_water",
+      "direction": "left",
+      "durationMs": 1210,
+      "events": [
+        {
+          "event": "pour",
+          "position": 3
+        }
+      ],
+      "frames": 8,
+      "loop": false,
+      "observedEvents": [
+        {
+          "event": "pour",
+          "position": 3
+        }
+      ],
+      "observedSourceIndices": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sourceIndices": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "tag": "water",
+      "visited": 8
+    },
+    {
+      "clip": "clip_12_564f174f-042_attack",
+      "direction": "left",
+      "durationMs": 460,
+      "events": [
+        {
+          "event": "anticipate",
+          "position": 0
+        },
+        {
+          "event": "impact",
+          "position": 1
+        },
+        {
+          "event": "impact",
+          "position": 2
+        },
+        {
+          "event": "recover",
+          "position": 3
+        }
+      ],
+      "frames": 4,
+      "loop": false,
+      "observedEvents": [
+        {
+          "event": "anticipate",
+          "position": 0
+        },
+        {
+          "event": "impact",
+          "position": 1
+        },
+        {
+          "event": "impact",
+          "position": 2
+        },
+        {
+          "event": "recover",
+          "position": 3
+        }
+      ],
+      "observedSourceIndices": [
+        60,
+        61,
+        61,
+        62
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceIndices": [
+        60,
+        61,
+        61,
+        62
+      ],
+      "tag": "attack",
+      "visited": 4
+    },
+    {
+      "clip": "clip_12_564f174f-042_jump",
+      "direction": "left",
+      "durationMs": 630,
+      "events": [
+        {
+          "event": "crouch",
+          "position": 0
+        },
+        {
+          "event": "takeoff",
+          "position": 1
+        },
+        {
+          "event": "airborne",
+          "position": 2
+        },
+        {
+          "event": "airborne",
+          "position": 3
+        },
+        {
+          "event": "land",
+          "position": 4
+        }
+      ],
+      "frames": 5,
+      "loop": false,
+      "observedEvents": [
+        {
+          "event": "crouch",
+          "position": 0
+        },
+        {
+          "event": "takeoff",
+          "position": 1
+        },
+        {
+          "event": "airborne",
+          "position": 2
+        },
+        {
+          "event": "airborne",
+          "position": 3
+        },
+        {
+          "event": "land",
+          "position": 4
+        }
+      ],
+      "observedSourceIndices": [
+        63,
+        64,
+        65,
+        65,
+        66
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "sourceIndices": [
+        63,
+        64,
+        65,
+        65,
+        66
+      ],
+      "tag": "jump",
+      "visited": 5
+    },
+    {
+      "clip": "clip_12_564f174f-042_death",
+      "direction": "left",
+      "durationMs": 860,
+      "events": [
+        {
+          "event": "stagger",
+          "position": 0
+        },
+        {
+          "event": "fall",
+          "position": 1
+        },
+        {
+          "event": "down",
+          "position": 2
+        }
+      ],
+      "frames": 3,
+      "loop": false,
+      "observedEvents": [
+        {
+          "event": "stagger",
+          "position": 0
+        },
+        {
+          "event": "fall",
+          "position": 1
+        },
+        {
+          "event": "down",
+          "position": 2
+        }
+      ],
+      "observedSourceIndices": [
+        67,
+        68,
+        69
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "sourceIndices": [
+        67,
+        68,
+        69
+      ],
+      "tag": "death",
+      "visited": 3
+    },
+    {
+      "clip": "clip_12_564f174f-042_fish-cast",
+      "direction": "left",
+      "durationMs": 1375,
+      "events": [
+        {
+          "event": "fishing_cast",
+          "position": 3
+        }
+      ],
+      "frames": 7,
+      "loop": false,
+      "observedEvents": [
+        {
+          "event": "fishing_cast",
+          "position": 3
+        }
+      ],
+      "observedSourceIndices": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "sourceIndices": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "tag": "fish-cast",
+      "visited": 7
+    },
+    {
+      "clip": "clip_12_564f174f-042_fish-wait",
+      "direction": "left",
+      "durationMs": 1000,
+      "events": [],
+      "frames": 4,
+      "loop": true,
+      "observedEvents": [],
+      "observedSourceIndices": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sourceIndices": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "tag": "fish-wait",
+      "visited": 4
+    },
+    {
+      "clip": "clip_12_564f174f-042_fish-reel",
+      "direction": "left",
+      "durationMs": 915,
+      "events": [
+        {
+          "event": "fishing_reel",
+          "position": 2
+        }
+      ],
+      "frames": 6,
+      "loop": false,
+      "observedEvents": [
+        {
+          "event": "fishing_reel",
+          "position": 2
+        }
+      ],
+      "observedSourceIndices": [
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "sourceIndices": [
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ],
+      "tag": "fish-reel",
+      "visited": 6
+    },
+    {
+      "clip": "clip_12_564f174f-042_chop",
+      "direction": "left",
+      "durationMs": 1125,
+      "events": [
+        {
+          "event": "chop_wood",
+          "position": 4
+        }
+      ],
+      "frames": 8,
+      "loop": false,
+      "observedEvents": [
+        {
+          "event": "chop_wood",
+          "position": 4
+        }
+      ],
+      "observedSourceIndices": [
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sourceIndices": [
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "tag": "chop",
+      "visited": 8
+    }
+  ],
+  "eventCallbacksExact": true,
+  "fixedFps": 120,
+  "frameCount": 97,
+  "sourceIndicesExact": true,
+  "timingExact": true,
+  "zipSha256": "a0610c7f366af702110ec8408c633e6ac1e10084c265e68ec5e301faeff1380e"
+}
