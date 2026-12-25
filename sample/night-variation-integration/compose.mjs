@@ -57,6 +57,20 @@ export function verifiedUnion(e,sources,styleSourceIndex=0){
 function nativeAnchor(a){const xy=a.anchor.map((v,i)=>v*[a.width,a.height][i]);assert.ok(xy.every(v=>Math.abs(v-Math.round(v))<1e-8),`Non-native anchor: ${a.name}`);return xy.map(Math.round)}
 function checkEdge(image){let alpha=0;for(let i=3;i<image.data.length;i+=4)if(image.data[i]!==0&&image.data[i]!==255)alpha++;return alpha}
 function write(out,name,buf){fs.writeFileSync(path.join(out,name),buf)}
+function groundContact(go,building,placement){
+ const boxes=placement.collisionFootprints??[];assert.ok(boxes.length,'Native canonical foundation required for contact shadow');
+ const ink='#365b43', margin=3, dx=5,dy=3;
+ const left=Math.floor(Math.min(...boxes.map(b=>b.dx-b.width/2))-margin),top=Math.floor(Math.min(...boxes.map(b=>b.dy-b.height/2))-margin);
+ const right=Math.ceil(Math.max(...boxes.map(b=>b.dx+b.width/2))+dx+margin),bottom=Math.ceil(Math.max(...boxes.map(b=>b.dy+b.height/2))+dy+margin);
+ const w=right-left,h=bottom-top,anchor=[-left,-top-1];assert.ok(w<=256&&h<=256&&anchor.every((v,i)=>v>=0&&v<=[w,h][i]));
+ const a=go('asset.create',{name:building.name.slice(0,65)+' · contact shadow',category:'Effects',width:w,height:h}).asset;
+ const mask=(x,y,spread,sx,sy)=>boxes.some(b=>{const ax=Math.max(0,Math.abs(x-sx-b.dx)-b.width/2),ay=Math.max(0,Math.abs(y-sy-b.dy)-b.height/2);return ax*ax+ay*ay<=spread*spread});
+ const layerRuns=(spread,sx,sy)=>{const runs=[];for(let y=0;y<h;y++)for(let x=0;x<w;){if(!mask(x+left+0.5,y+top+0.5,spread,sx,sy)){x++;continue;}let end=x+1;while(end<w&&mask(end+left+0.5,y+top+0.5,spread,sx,sy))end++;runs.push({x,y,length:end-x,color:ink});x=end;}return runs;};
+ const outer=a.layers[0].id;go('layer.update',{assetId:a.id,layerId:outer,patch:{name:'Soft native footprint falloff',opacity:.18}});go('draw.pixel_runs',{assetId:a.id,layerId:outer,runs:layerRuns(3,dx,dy)});
+ const inner=go('layer.create',{assetId:a.id,name:'Contact under foundation'}).layerId;go('layer.update',{assetId:a.id,layerId:inner,patch:{opacity:.32}});go('draw.pixel_runs',{assetId:a.id,layerId:inner,runs:layerRuns(1,2,1)});
+ go('asset.update',{assetId:a.id,patch:{anchor:[anchor[0]/w,anchor[1]/h],pivot:[.5,.5],references:[building.id],tileSize:32,worldScale:32,pixelScale:1,perspective:'Three-quarter',description:'Independent local contact shadow from the canonical footprint; not dynamic volume lighting.'}});
+ return {assetId:a.id,x:placement.x,y:placement.y-1,anchor};
+}
 export function composeVariationScene(config,out){
  const e=new Engine(':memory:');fs.mkdirSync(out,{recursive:true});
  try{
@@ -87,6 +101,7 @@ export function composeVariationScene(config,out){
    if(spec.anchor)assert.deepEqual(obj.anchor,expectedAnchor,'Explicit world anchor differs');
    const img=e.store.render(a,0),box=bounds(img);assert.ok(box);const l=spec.x-obj.anchor[0]+box.x,t=spec.y-obj.anchor[1]+box.y;
    assert.ok(l>=0&&t>=0&&l+box.w<=w&&t+box.h<=h,`${a.name} clipped in scene`);
+   if(spec.contactShadow&&a.buildingConstruction){const shadow=groundContact(go,a,obj);props.push(shadow);entries.push({id:shadow.assetId,name:a.name+' · contact shadow',role:'contact-shadow',shadowOf:a.id,worldAnchor:[shadow.x,shadow.y],nativeAnchor:shadow.anchor});}
    props.push(obj);entries.push({id:a.id,name:a.name,role:spec.role,...(snapshotOf?{staticPoseOf:snapshotOf}:{}),canvas:[a.width,a.height],visibleBounds:box,worldAnchor:[spec.x,spec.y],nativeAnchor:obj.anchor,...(spec.footprintNote?{footprintNote:spec.footprintNote}:{}),partialAlpha:checkEdge(img),declaredScale:{tileSize:a.tileSize,worldScale:a.worldScale,pixelScale:a.pixelScale},lighting:spec.sourceLighting??null,perspective:spec.sourcePerspective??null});
    if(!reviewedItems.some(r=>r.assetId===a.id))reviewedItems.push({assetId:a.id,role:spec.role,requireBinaryAlpha:!spec.allowPartialAlpha,expectedGridStep:1,...(spec.sourceLighting?{sourceLighting:spec.sourceLighting}:{}),...(spec.sourcePerspective?{sourcePerspective:spec.sourcePerspective}:{}),...(spec.physicalBoundsCells?{physicalBoundsCells:spec.physicalBoundsCells}:{})});
   }
