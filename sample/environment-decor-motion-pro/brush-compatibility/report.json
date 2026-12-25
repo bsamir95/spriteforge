@@ -1,0 +1,212 @@
+{
+  "baseHistoricalSceneSha256": "c1894b0e4bdbed6acc98366385fdbad577418559ff0d76b72fdeb82cd6c21b34",
+  "postPatchSceneSha256": "c1894b0e4bdbed6acc98366385fdbad577418559ff0d76b72fdeb82cd6c21b34",
+  "animatedMemberRejection": "Choose a static prop sprite up to 256\u00d7256",
+  "animatedMemberOnLiveSceneRejection": "Choose a static prop sprite up to 256\u00d7256",
+  "staticBrushWithLiveScene": {
+    "supported": true,
+    "unchangedExistingProps": 6,
+    "added": 1,
+    "previewParity": true,
+    "readOnly": true
+  },
+  "godot": {
+    "anchor": true,
+    "automaticTicks": 160,
+    "boundarySamples": 145,
+    "instances": 6,
+    "nativeChecks": 1830,
+    "rgbaExact": true,
+    "seen": {
+      "0": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "1": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "2": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "3": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "4": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "5": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      }
+    },
+    "wraps": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true
+    },
+    "ySort": true
+  },
+  "phaser": {
+    "instances": 6,
+    "allFramesSeen": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "wrap": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "exactBoundarySamples": 132,
+    "browserNativeChecks": 1416,
+    "actualOpaqueFramebufferSamples": 72,
+    "allRequestsLocal": true,
+    "errors": []
+  },
+  "sourceArchiveUnchanged": true,
+  "tileSourceUnchanged": true,
+  "coreFocusedTests": {
+    "passed": 19,
+    "failed": 0
+  },
+  "additionalEngineRegression": {
+    "passed": 6,
+    "failed": 0
+  },
+  "browser": [
+    {
+      "locale": "en",
+      "width": 1440,
+      "actualNativeReedInstances": 2,
+      "actualNativeButterfly": 1,
+      "phaseChangedPixels": true,
+      "moveAndSaveReopenExact": true,
+      "sourceFramesUnchanged": 14,
+      "nativeAnchor": true,
+      "collisionBlocked": true,
+      "staticBrushWithAnimatedDecor": true,
+      "varietyDisabled": true,
+      "brushPreviewSaveUndoExact": true,
+      "noHorizontalOverflow": true
+    },
+    {
+      "locale": "az",
+      "width": 390,
+      "actualNativeReedInstances": 2,
+      "actualNativeButterfly": 1,
+      "phaseChangedPixels": true,
+      "moveAndSaveReopenExact": true,
+      "sourceFramesUnchanged": 14,
+      "nativeAnchor": true,
+      "collisionBlocked": true,
+      "staticBrushWithAnimatedDecor": true,
+      "varietyDisabled": true,
+      "brushPreviewSaveUndoExact": true,
+      "noHorizontalOverflow": true
+    }
+  ]
+}

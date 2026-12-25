@@ -469,7 +469,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       : actorViews?.down.orders.dig ? 'Four directions linked. Press E to Dig in the exported scene.'
       : actorViews ? 'Four directions linked for Idle and Walk.' : 'This sprite uses a single Idle and Walk view.')
     f.stageProp.disabled = busy || !props.length || f.stageMode.value==='animate'
-    f.stageMode.querySelector('[value=brush]').disabled=busy||hasAnimated
+    f.stageMode.querySelector('[value=brush]').disabled=busy
     for (const mode of ['place','animate','move','remove']) {
       const item = f.stageMode.querySelector('[value=' + mode + ']')
       item.disabled = mode === 'place' ? !props.length : mode==='animate' ? !animatedProps.length||specialActions : !scene?.props.length
@@ -532,13 +532,13 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     $('[data-stage=brushDeletePreset]').disabled=busy||!f.brushPreset.value
     $('[data-stage=brushNewPreset]').disabled=busy||!libraryMembers.length||!f.brushPresetName.value.trim()
     $('[data-stage=brushUpdatePreset]').disabled=busy||!loadedPresetId||!libraryMembers.length||!f.brushPresetName.value.trim()
-    $('[data-stage=brushPreview]').disabled=busy||hasAnimated||!state()||(libraryMode&&['stale','missing'].includes(loadedPresetStatus))||chosenBrush().length<1||chosenBrush().length>8||!brushPoints.length||scene?.props.length>=32
-    $('[data-stage=brushSave]').disabled=busy||hasAnimated||!state()||!reviewedBrush||reviewedBrush.version!==s.version||reviewedBrush.revision!==revision||!!editing?.approved
-    $('[data-stage=brushStart]').disabled=busy||hasAnimated||!state()
+    $('[data-stage=brushPreview]').disabled=busy||!state()||(libraryMode&&['stale','missing'].includes(loadedPresetStatus))||chosenBrush().length<1||chosenBrush().length>8||!brushPoints.length||scene?.props.length>=32
+    $('[data-stage=brushSave]').disabled=busy||!state()||!reviewedBrush||reviewedBrush.version!==s.version||reviewedBrush.revision!==revision||!!editing?.approved
+    $('[data-stage=brushStart]').disabled=busy||!state()
     $('[data-stage=brushStop]').disabled=busy||f.stageMode.value!=='brush'
     $('[data-stage=brushClear]').disabled=busy||!brushPoints.length
     board.style.touchAction=f.stageMode.value==='brush'?'none':'auto'
-    $('#stage-brush-hint').textContent=hasAnimated?t('Brush and variety are not yet compatible with animated decor. Place static props manually.'):t('Stroke points: {count}.', {count:brushPoints.length})
+    $('#stage-brush-hint').textContent=hasAnimated?t('Static brush preserves existing animated decor. Variety remains unavailable. Stroke points: {count}.',{count:brushPoints.length}):t('Stroke points: {count}.', {count:brushPoints.length})
   }
   function paint() {
     if (!scene) return

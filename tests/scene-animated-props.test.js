@@ -137,7 +137,7 @@ test('animated decorators fail closed for missing opt-in, invalid phase/tag, abs
  }
  assert.equal((await full('workspace.inspect')).version,before)
  const bargs={scene,members:[{assetId:p.assetId,anchor:p.anchor}],points:[[32,32]],radius:24,requestedCount:1,minSpacing:16}
- await assert.rejects(full('scene.prop_brush.preview',bargs),/does not support scenes containing animated decorative props/)
+ await assert.rejects(full('scene.prop_brush.preview',bargs),/Choose a static prop sprite/)
  await assert.rejects(full('scene.prop_variants.preview',{scene,families:[{id:'test-family',members:scene.props.slice(0,2).map(({assetId,anchor})=>({assetId,anchor}))}]}),/do not support scenes containing animated decorative props/)
  assert.equal((await full('workspace.inspect')).version,before)
  // Two distinct indexes with identical drawings is not an actual visible loop.
@@ -158,4 +158,40 @@ test('animated decorative playback budget rejects before rendering 9 x 256x256 x
  await call('workflow.batch',{steps})
  const draft={...scene,props:Array.from({length:9},(_,i)=>({assetId,x:32+i,y:64,anchor:[128,200],animation:{tag:'wind'}}))}
  await assert.rejects(full('scene.stage.preview',{scene:draft}),/16-megapixel playback budget/)
+})
+
+test('static prop brush preserves authored animated instances and exact playback bytes through preview, preset, save, reopen and undo',async t=>{
+ const {full,call,scene}=await environment(t)
+ const id=(await call('asset.create',{name:'Static brush stone',width:8,height:8,category:'Props'})).assetId
+ await call('draw.stroke',{assetId:id,kind:'rectangle',filled:true,color:'#51505b',points:[[1,1],[6,6]]})
+ const member={assetId:id,anchor:[4,7],collision:{width:4,height:4}}
+ const settings={radius:8,requestedCount:2,minSpacing:16,seed:71,maxNeighborDistance:96,allowedTerrain:['1']}
+ const preset=(await call('scene.prop_brush_preset.save',{name:'QA static stone',members:[member],settings})).preset.id
+ const source=(await full('scene.stage.save',{scene,name:'Animated decorator control'}))
+ const aid=source.result.assetId
+ const oldPreview=(await call('scene.stage.preview',{assetId:aid})).data
+ const getExports=async()=>Object.fromEntries(await Promise.all(['godot','phaser'].map(async target=>[target,unzipSync(bytes((await call('scene.stage.export',{assetId:aid,target})).data))])))
+ const original=await getExports()
+ const points=[[48,144],[200,144]],args={assetId:aid,members:[member],points,...settings,expectedVersion:source.version}
+ const a=await full('scene.prop_brush.preview',args),b=await full('scene.prop_brush_preset.preview',{assetId:aid,presetId:preset,points,expectedVersion:source.version})
+ assert.equal(a.version,source.version);assert.equal(b.version,source.version);assert.deepEqual(a.result,b.result)
+ assert.equal(a.result.placed,2);assert.deepEqual(a.result.scene.props.slice(0,4),scene.props)
+ assert.deepEqual(a.result.scene.props.slice(4).map(p=>p.assetId),[id,id])
+ assert.ok(a.result.scene.props.slice(4).every(x=>!x.animation&&x.collision))
+ assert.deepEqual((await call('scene.stage.preview',{assetId:aid})).scene,scene)
+ assert.equal((await call('scene.stage.preview',{assetId:aid})).data,oldPreview)
+ await full('scene.stage.save',{scene:a.result.scene,replaceAssetId:aid,expectedVersion:a.version,name:'Animated decorator control'})
+ assert.equal((await call('scene.stage.preview',{assetId:aid})).data,a.result.data)
+ const updated=await getExports()
+ for(const target of ['godot','phaser']){
+  const prefix=target==='godot'?'':'assets/',old=json(original[target],prefix+'scene.json'),next=json(updated[target],prefix+'scene.json')
+  assert.deepEqual(next.props.slice(0,4),old.props)
+  for(const p of old.props)for(const f of [{image:p.image},...p.animation.frames])assert.deepEqual(updated[target][prefix+f.image],original[target][prefix+f.image])
+  assert.equal(next.props.length,6);assert.ok(next.props.slice(4).every(p=>!p.animation&&p.collision))
+ }
+ const archive=(await call('project.export_file',{assetIds:[aid]})).data,reopen=(await full('project.import_file',{data:archive})).result.id
+ assert.equal((await call('scene.stage.preview',{assetId:aid},reopen)).data,a.result.data)
+ assert.deepEqual((await call('scene.stage.preview',{assetId:aid},reopen)).scene,a.result.scene)
+ await full('history.undo')
+ assert.deepEqual((await call('scene.stage.preview',{assetId:aid})).scene,scene)
 })
