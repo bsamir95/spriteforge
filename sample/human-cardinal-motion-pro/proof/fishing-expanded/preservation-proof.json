@@ -1,0 +1,222 @@
+{
+  "scope": "Exact prior native frames, layer rasters and authoring metadata; no visual premium or gameplay claim",
+  "rows": [
+    {
+      "direction": "down",
+      "preservedFrames": 95,
+      "preservedClips": 16,
+      "preservedIsolatedLayers": 2660,
+      "addedFrames": 6,
+      "addedClips": [
+        "fish-reel"
+      ],
+      "clipTags": [
+        "idle",
+        "walk",
+        "run",
+        "floor-pickup",
+        "floor-putdown",
+        "carry-idle",
+        "carry-walk",
+        "dig",
+        "water",
+        "plant",
+        "harvest",
+        "attack",
+        "jump",
+        "death",
+        "fish-cast",
+        "fish-wait",
+        "fish-reel"
+      ]
+    },
+    {
+      "direction": "left",
+      "preservedFrames": 87,
+      "preservedClips": 15,
+      "preservedIsolatedLayers": 2088,
+      "addedFrames": 0,
+      "addedClips": [],
+      "clipTags": [
+        "idle",
+        "walk",
+        "run",
+        "floor-pickup",
+        "floor-putdown",
+        "carry-idle",
+        "carry-walk",
+        "dig",
+        "water",
+        "attack",
+        "jump",
+        "death",
+        "fish-cast",
+        "fish-wait",
+        "fish-reel"
+      ]
+    },
+    {
+      "direction": "right",
+      "preservedFrames": 95,
+      "preservedClips": 16,
+      "preservedIsolatedLayers": 2470,
+      "addedFrames": 0,
+      "addedClips": [],
+      "clipTags": [
+        "idle",
+        "walk",
+        "run",
+        "floor-pickup",
+        "floor-putdown",
+        "carry-idle",
+        "carry-walk",
+        "dig",
+        "water",
+        "fish-cast",
+        "fish-wait",
+        "fish-reel",
+        "chop",
+        "attack",
+        "jump",
+        "death"
+      ]
+    },
+    {
+      "direction": "up",
+      "preservedFrames": 43,
+      "preservedClips": 8,
+      "preservedIsolatedLayers": 731,
+      "addedFrames": 8,
+      "addedClips": [
+        "fish-cast",
+        "fish-wait"
+      ],
+      "clipTags": [
+        "idle",
+        "walk",
+        "run",
+        "attack",
+        "jump",
+        "death",
+        "floor-pickup",
+        "floor-putdown",
+        "fish-cast",
+        "fish-wait"
+      ]
+    }
+  ],
+  "priorFrames": 320,
+  "priorClips": 55,
+  "isolatedLayers": 7949,
+  "addedFrames": 14,
+  "matrix": {
+    "idle": {
+      "down": true,
+      "left": true,
+      "right": true,
+      "up": true
+    },
+    "walk": {
+      "down": true,
+      "left": true,
+      "right": true,
+      "up": true
+    },
+    "run": {
+      "down": true,
+      "left": true,
+      "right": true,
+      "up": true
+    },
+    "floor-pickup": {
+      "down": true,
+      "left": true,
+      "right": true,
+      "up": true
+    },
+    "floor-putdown": {
+      "down": true,
+      "left": true,
+      "right": true,
+      "up": true
+    },
+    "carry-idle": {
+      "down": true,
+      "left": true,
+      "right": true,
+      "up": false
+    },
+    "carry-walk": {
+      "down": true,
+      "left": true,
+      "right": true,
+      "up": false
+    },
+    "dig": {
+      "down": true,
+      "left": true,
+      "right": true,
+      "up": false
+    },
+    "water": {
+      "down": true,
+      "left": true,
+      "right": true,
+      "up": false
+    },
+    "plant": {
+      "down": true,
+      "left": false,
+      "right": false,
+      "up": false
+    },
+    "harvest": {
+      "down": true,
+      "left": false,
+      "right": false,
+      "up": false
+    },
+    "attack": {
+      "down": true,
+      "left": true,
+      "right": true,
+      "up": true
+    },
+    "jump": {
+      "down": true,
+      "left": true,
+      "right": true,
+      "up": true
+    },
+    "death": {
+      "down": true,
+      "left": true,
+      "right": true,
+      "up": true
+    },
+    "fish-cast": {
+      "down": true,
+      "left": true,
+      "right": true,
+      "up": true
+    },
+    "fish-wait": {
+      "down": true,
+      "left": true,
+      "right": true,
+      "up": true
+    },
+    "fish-reel": {
+      "down": true,
+      "left": true,
+      "right": true,
+      "up": false
+    },
+    "chop": {
+      "down": false,
+      "left": false,
+      "right": true,
+      "up": false
+    }
+  }
+}

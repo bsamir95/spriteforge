@@ -1,0 +1,46 @@
+{
+  "eventFramebufferScreenshots": [
+    {
+      "clip": "clip_12_0a497c6e-7d0_fish-cast",
+      "tag": "fish-cast",
+      "direction": "up",
+      "position": 3,
+      "event": "fishing_cast",
+      "opaque": 366,
+      "native": "events/clip_12_0a497c6e-7d0_fish-cast-3.png",
+      "nearest4x": "events/clip_12_0a497c6e-7d0_fish-cast-3-4x.png"
+    }
+  ],
+  "clipCount": 10,
+  "frameCount": 53,
+  "actualGodot": true,
+  "actualPhaser": true,
+  "engineAtlasAndMetadataExact": true,
+  "eventCallbacksExact": true,
+  "sourceIndicesExact": true,
+  "frameDurationsExact": true,
+  "godotZipHash": "efabc48435b70002d899f21a1bd47aaa8cc88bd1d0814a3faddc8b29c938fe13",
+  "phaserZipHash": "47bc8de71a6a2224e9b8ba279aaf0c90c3cfac6ef0e210aef539b6f8058ff584",
+  "atlasSha256": "f0ff037a976dbcdd6f1354875fa3c92433d59188cff3806121842554b9894136",
+  "metadataSha256": "5caf5677b476b10b32c651354efabd7507cf7d22e899c5559dcd889a09a00d61",
+  "scopes": [
+    {
+      "direction": "up",
+      "tag": "fish-cast",
+      "frames": 5,
+      "eventPositions": [
+        {
+          "position": 3,
+          "event": "fishing_cast"
+        }
+      ]
+    },
+    {
+      "direction": "up",
+      "tag": "fish-wait",
+      "frames": 3,
+      "eventPositions": []
+    }
+  ],
+  "clarification": "Engine clips and event metadata observed at playback frame callbacks; game logic and independent scene interaction are not asserted."
+}

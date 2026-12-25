@@ -7,6 +7,7 @@ import {join} from 'node:path'
 import {isDeepStrictEqual as equal} from 'node:util'
 import {createHash} from 'node:crypto'
 import {Engine} from '../../core/index.js'
+import {exportProjectFile} from '../../core/project-file.js'
 import {decode,region,png,bitmap,blit} from '../../core/raster.js'
 import {clipOrder,clipSettings} from '../../core/clips.js'
 import {unzipSync} from 'fflate'
@@ -18,6 +19,8 @@ const e=new Engine(':memory:')
 const call=(tool,args={})=>{const r=e.call(tool,args);assert.ok(r.ok,tool+': '+r.error?.message);return r.result}
 try{
  const base=read(config.base).a,root=base.project.id,assetMap=structuredClone(base.project.assets),blobs={...base.blobs},sources={}
+ // Import the base through the bounded public importer, populating verified content digests.
+ call('project.import_file',{data:readFileSync(config.base).toString('base64')})
  const normalize=({projectId,...rest})=>rest
  for(const dir of dirs){
    const spec=config.views[dir],{a,sha256}=read(spec.file)
@@ -38,7 +41,10 @@ try{
    base.project.categories=[...new Set([...base.project.categories,...a.project.categories])]
  }
  base.project.assets=assetMap;base.blobs=blobs;base.project.name='Human cardinal editable action pack'
- const pid=call('project.import_file',{data:Buffer.from(JSON.stringify(base)).toString('base64')}).id
+ // The existing portable exporter emits v2 when the merged legacy v1 envelope exceeds its budget.
+ // All source data has already passed import validation; no limit is weakened.
+ const combined=exportProjectFile(base.project,e.store.db), combinedBytes=Buffer.from(combined.data,'base64'), combinedVersion=JSON.parse(combinedBytes).version
+ const pid=call('project.import_file',{data:combined.data}).id
  const go=(tool,args={})=>call(tool,{projectId:pid,...args});let snapshot=e.store.load(pid).p;const get=id=>snapshot.assets[id]
  for(const dir of dirs)assert.deepEqual(normalize(get(sources[dir].id)),normalize(sources[dir].selected))
  const views=Object.fromEntries(dirs.map(dir=>[dir,{kind:'asset',assetId:sources[dir].id}]))
@@ -71,6 +77,6 @@ try{
  for(const [d,id] of ids.entries())for(const [t,tag] of actionTags.entries())for(const [i,index] of clipOrder(get(id),tag).entries())blit(preview,e.store.render(get(id),index),i*32,(d*actionTags.length+t)*32)
  writeFileSync(join(out,'cardinal-actions-native.png'),png(preview))
  const report={scope:'Native independent manually authored action views, combined only exact identical overlapping identity, no generated new art',directions:dirs,common,verifiedFrames,sources:Object.fromEntries(dirs.map(dir=>[dir,{sourceId:sources[dir].id,inputSHA:sources[dir].sha256}])),
- assets:ids.map((id,i)=>({id,direction:dirs[i],uniqueFrames:get(id).frames.length,clips:get(id).clips.map(c=>({tag:c.tag,occurrences:clipOrder(get(id),c.tag).length,unique:new Set(clipOrder(get(id),c.tag)).size,loop:clipSettings(get(id),c.tag)?.loop}))})),nativeSheetOccurrences:sheet.metadata.frames.length,engineProof,sourceUnchanged:true,portableExact:true}
+ assets:ids.map((id,i)=>({id,direction:dirs[i],uniqueFrames:get(id).frames.length,clips:get(id).clips.map(c=>({tag:c.tag,occurrences:clipOrder(get(id),c.tag).length,unique:new Set(clipOrder(get(id),c.tag)).size,loop:clipSettings(get(id),c.tag)?.loop}))})),nativeSheetOccurrences:sheet.metadata.frames.length,engineProof,sourceUnchanged:true,portableExact:true,combinedPortableVersion:combinedVersion,combinedPortableBytes:combinedBytes.length,deliverablePortableVersion:JSON.parse(Buffer.from(portable.data,'base64')).version}
  writeFileSync(join(out,'proof.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({common,verifiedFrames,engineProof},null,2))
 }finally{e.store.db.close()}

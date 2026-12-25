@@ -1,0 +1,298 @@
+{
+  "sourceId": "8fc646f8-55e",
+  "assetId": "782ac251-ace",
+  "sourceHash": "a97e434c474324f67287b6646296ff0195e430ce9a4a4092de03b6ca898303e2",
+  "archiveSha256": "b99fa79cc0881f36fa7143522067da658e9c93d658e3661d02229a5b22752f32",
+  "priorFramesExact": 95,
+  "oldLayers": 2660,
+  "newFrames": 6,
+  "totalUniqueFrames": 101,
+  "totalClips": 17,
+  "engineOccurrences": 103,
+  "exportFrames": 103,
+  "exportClips": 17,
+  "sourceExact": true,
+  "portableReopenExact": true,
+  "engineExportsExact": true,
+  "records": [
+    {
+      "index": 95,
+      "phase": "ready",
+      "held": true,
+      "tip": true,
+      "float": true,
+      "supportRequired": false,
+      "supportReel": null,
+      "visibleReelPixels": 0,
+      "visibleReelCoordinates": [],
+      "supportCoordinates": null,
+      "visibleNearPalm": 12,
+      "visibleFarPalm": 8,
+      "visibleRod": 6,
+      "visibleLine": 3,
+      "visibleBobber": 3,
+      "bodyDisconnectedPixels": 0,
+      "edge": 0,
+      "partial": 0,
+      "contact": [
+        {
+          "chain": "near-grip",
+          "error": 3.552713678800501e-15
+        }
+      ]
+    },
+    {
+      "index": 96,
+      "phase": "reach-reel",
+      "held": true,
+      "tip": true,
+      "float": true,
+      "supportRequired": true,
+      "supportReel": true,
+      "visibleReelPixels": 2,
+      "visibleReelCoordinates": [
+        [
+          18,
+          20
+        ],
+        [
+          18,
+          21
+        ]
+      ],
+      "supportCoordinates": [
+        [
+          18,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          18
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          16,
+          18
+        ]
+      ],
+      "visibleNearPalm": 12,
+      "visibleFarPalm": 8,
+      "visibleRod": 13,
+      "visibleLine": 8,
+      "visibleBobber": 3,
+      "bodyDisconnectedPixels": 0,
+      "edge": 0,
+      "partial": 0,
+      "contact": [
+        {
+          "chain": "near-grip",
+          "error": 0
+        },
+        {
+          "chain": "far-grip",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "index": 97,
+      "phase": "first-pull",
+      "held": true,
+      "tip": true,
+      "float": true,
+      "supportRequired": true,
+      "supportReel": true,
+      "visibleReelPixels": 1,
+      "visibleReelCoordinates": [
+        [
+          18,
+          19
+        ]
+      ],
+      "supportCoordinates": [
+        [
+          18,
+          17
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          18,
+          16
+        ],
+        [
+          19,
+          16
+        ],
+        [
+          17,
+          17
+        ]
+      ],
+      "visibleNearPalm": 12,
+      "visibleFarPalm": 5,
+      "visibleRod": 17,
+      "visibleLine": 9,
+      "visibleBobber": 3,
+      "bodyDisconnectedPixels": 0,
+      "edge": 0,
+      "partial": 0,
+      "contact": [
+        {
+          "chain": "near-grip",
+          "error": 3.552713678800501e-15
+        },
+        {
+          "chain": "far-grip",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "index": 98,
+      "phase": "wind",
+      "held": true,
+      "tip": true,
+      "float": true,
+      "supportRequired": true,
+      "supportReel": true,
+      "visibleReelPixels": 3,
+      "visibleReelCoordinates": [
+        [
+          18,
+          20
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          18,
+          21
+        ]
+      ],
+      "supportCoordinates": [
+        [
+          18,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          16,
+          18
+        ]
+      ],
+      "visibleNearPalm": 12,
+      "visibleFarPalm": 7,
+      "visibleRod": 16,
+      "visibleLine": 7,
+      "visibleBobber": 3,
+      "bodyDisconnectedPixels": 0,
+      "edge": 0,
+      "partial": 0,
+      "contact": [
+        {
+          "chain": "near-grip",
+          "error": 0
+        },
+        {
+          "chain": "far-grip",
+          "error": 0
+        }
+      ]
+    },
+    {
+      "index": 99,
+      "phase": "recover",
+      "held": true,
+      "tip": true,
+      "float": true,
+      "supportRequired": false,
+      "supportReel": null,
+      "visibleReelPixels": 0,
+      "visibleReelCoordinates": [],
+      "supportCoordinates": null,
+      "visibleNearPalm": 12,
+      "visibleFarPalm": 8,
+      "visibleRod": 16,
+      "visibleLine": 8,
+      "visibleBobber": 3,
+      "bodyDisconnectedPixels": 0,
+      "edge": 0,
+      "partial": 0,
+      "contact": [
+        {
+          "chain": "near-grip",
+          "error": 3.552713678800501e-15
+        }
+      ]
+    },
+    {
+      "index": 100,
+      "phase": "ready-return",
+      "held": true,
+      "tip": true,
+      "float": true,
+      "supportRequired": false,
+      "supportReel": null,
+      "visibleReelPixels": 0,
+      "visibleReelCoordinates": [],
+      "supportCoordinates": null,
+      "visibleNearPalm": 12,
+      "visibleFarPalm": 8,
+      "visibleRod": 13,
+      "visibleLine": 9,
+      "visibleBobber": 3,
+      "bodyDisconnectedPixels": 0,
+      "edge": 0,
+      "partial": 0,
+      "contact": [
+        {
+          "chain": "near-grip",
+          "error": 3.552713678800501e-15
+        }
+      ]
+    }
+  ],
+  "scope": "Native down reel gesture with visible grip and support reel contacts; exact boundary poses to prior wait and cast. No fish, water, gameplay or long-range line; no premium artistic claim."
+}

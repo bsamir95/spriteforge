@@ -1,0 +1,129 @@
+{
+  "eventFramebufferScreenshots": [
+    {
+      "clip": "clip_12_782ac251-ace_dig",
+      "tag": "dig",
+      "direction": "down",
+      "position": 3,
+      "event": "dig_ground",
+      "opaque": 281,
+      "native": "events/clip_12_782ac251-ace_dig-3.png",
+      "nearest4x": "events/clip_12_782ac251-ace_dig-3-4x.png"
+    },
+    {
+      "clip": "clip_12_782ac251-ace_water",
+      "tag": "water",
+      "direction": "down",
+      "position": 3,
+      "event": "pour",
+      "opaque": 344,
+      "native": "events/clip_12_782ac251-ace_water-3.png",
+      "nearest4x": "events/clip_12_782ac251-ace_water-3-4x.png"
+    },
+    {
+      "clip": "clip_12_782ac251-ace_harvest",
+      "tag": "harvest",
+      "direction": "down",
+      "position": 3,
+      "event": "harvest_grasp",
+      "opaque": 291,
+      "native": "events/clip_12_782ac251-ace_harvest-3.png",
+      "nearest4x": "events/clip_12_782ac251-ace_harvest-3-4x.png"
+    },
+    {
+      "clip": "clip_12_782ac251-ace_fish-cast",
+      "tag": "fish-cast",
+      "direction": "down",
+      "position": 3,
+      "event": "fishing_cast",
+      "opaque": 348,
+      "native": "events/clip_12_782ac251-ace_fish-cast-3.png",
+      "nearest4x": "events/clip_12_782ac251-ace_fish-cast-3-4x.png"
+    },
+    {
+      "clip": "clip_12_782ac251-ace_plant",
+      "tag": "plant",
+      "direction": "down",
+      "position": 3,
+      "event": "plant_seed",
+      "opaque": 315,
+      "native": "events/clip_12_782ac251-ace_plant-3.png",
+      "nearest4x": "events/clip_12_782ac251-ace_plant-3-4x.png"
+    },
+    {
+      "clip": "clip_12_782ac251-ace_fish-reel",
+      "tag": "fish-reel",
+      "direction": "down",
+      "position": 2,
+      "event": "fishing_reel",
+      "opaque": 326,
+      "native": "events/clip_12_782ac251-ace_fish-reel-2.png",
+      "nearest4x": "events/clip_12_782ac251-ace_fish-reel-2-4x.png"
+    }
+  ],
+  "clipCount": 17,
+  "frameCount": 103,
+  "actualGodot": true,
+  "actualPhaser": true,
+  "engineAtlasAndMetadataExact": true,
+  "eventCallbacksExact": true,
+  "sourceIndicesExact": true,
+  "frameDurationsExact": true,
+  "godotZipHash": "c80698dbf37a380e31a8ec635ef74f174a1b3245fd8675a5202b3d3719c0a89b",
+  "phaserZipHash": "762d76b62f684415e342ba7cb7fb45f487f5f7f7a09fc370e32c563f3aab1773",
+  "atlasSha256": "a706d423eadbdb6463920b05ba2bb4c01b921118eed7e22edc10b02adc2eaae1",
+  "metadataSha256": "c018ff8d204bfb02fbabfc0d0ab5ef48b003b974df44441b1c081dcc1dadebf1",
+  "scopes": [
+    {
+      "direction": "down",
+      "tag": "plant",
+      "frames": 7,
+      "eventPositions": [
+        {
+          "position": 3,
+          "event": "plant_seed"
+        }
+      ]
+    },
+    {
+      "direction": "down",
+      "tag": "harvest",
+      "frames": 7,
+      "eventPositions": [
+        {
+          "position": 3,
+          "event": "harvest_grasp"
+        }
+      ]
+    },
+    {
+      "direction": "down",
+      "tag": "fish-cast",
+      "frames": 7,
+      "eventPositions": [
+        {
+          "position": 3,
+          "event": "fishing_cast"
+        }
+      ]
+    },
+    {
+      "direction": "down",
+      "tag": "fish-wait",
+      "frames": 4,
+      "eventPositions": []
+    },
+    {
+      "direction": "down",
+      "tag": "fish-reel",
+      "frames": 6,
+      "eventPositions": [
+        {
+          "position": 2,
+          "event": "fishing_reel"
+        }
+      ]
+    }
+  ],
+  "clarification": "Engine clips and event metadata observed at playback frame callbacks; game logic and independent scene interaction are not asserted."
+}
