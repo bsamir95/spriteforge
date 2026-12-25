@@ -1,0 +1,97 @@
+{
+  "verifiedPython": true,
+  "visualReview": "Human Review Required",
+  "reproduction": "sample/animation-anatomy-pro/native-animal-pilot.mjs",
+  "results": {
+    "chicken": {
+      "sourceSha256": "029b368580eb919af00ffd4e27023c4b7d9250c5992b236e3353744b399e2496",
+      "profile": "avian",
+      "unrigged": true,
+      "frames": 36,
+      "clips": 12,
+      "nativeRoleSamples": 108,
+      "exactRoleSampleMatches": 108,
+      "partiallyOccluded": 53,
+      "nativeCandidates": 0,
+      "rest": {
+        "rigBones": 7,
+        "boundLayers": 4,
+        "compositeRgbaSha256": "b86aa093e0d2ff6951bfd5c5a3869ac41b2b98a5475eaff3ffb914dd98c868a0",
+        "exactSourcePixels": true,
+        "portableReplayExact": true
+      },
+      "restCandidates": 0,
+      "detached": {
+        "role": "Near leg",
+        "jointDistance": 4.123106,
+        "parentDistance": 1.414214,
+        "issues": [
+          "joint-detached-candidate"
+        ],
+        "candidates": 1
+      },
+      "missing": {
+        "state": "empty-source",
+        "issues": [
+          "empty-source"
+        ],
+        "candidates": 1
+      },
+      "occluded": {
+        "state": "occluded",
+        "placedPixels": 8,
+        "visiblePixels": 0,
+        "jointDistance": null,
+        "issues": [],
+        "candidates": 0,
+        "compositeUnchanged": true
+      },
+      "limits": "No individual limb/head/tail inference from grouped cels; source has no joint or IK motion, this is explicit pixel evidence. Frozen rest annotation; distal joints are authored projection landmarks, not independently bound upper/lower limb sprites or actual gait motion."
+    },
+    "gazelle": {
+      "sourceSha256": "efa80fea1545067a31b17e7bb0774052bd220fd77b3dea8452de3ea98c02d73a",
+      "profile": "quadruped",
+      "unrigged": true,
+      "frames": 40,
+      "clips": 8,
+      "nativeRoleSamples": 160,
+      "exactRoleSampleMatches": 160,
+      "partiallyOccluded": 100,
+      "nativeCandidates": 0,
+      "rest": {
+        "rigBones": 19,
+        "boundLayers": 7,
+        "compositeRgbaSha256": "9d7ac5478fa351c16f021663bf27ff31e8233894a2d2edb0c61ef89d5e36e918",
+        "exactSourcePixels": true,
+        "portableReplayExact": true
+      },
+      "restCandidates": 0,
+      "detached": {
+        "role": "Near foreleg",
+        "jointDistance": 8,
+        "parentDistance": 4,
+        "issues": [
+          "joint-detached-candidate"
+        ],
+        "candidates": 2
+      },
+      "missing": {
+        "state": "empty-source",
+        "issues": [
+          "empty-source"
+        ],
+        "candidates": 1
+      },
+      "occluded": {
+        "state": "occluded",
+        "placedPixels": 69,
+        "visiblePixels": 0,
+        "jointDistance": null,
+        "issues": [],
+        "candidates": 0,
+        "compositeUnchanged": true
+      },
+      "limits": "No individual limb/head/tail inference from grouped cels; source has no joint or IK motion, this is explicit pixel evidence. Frozen rest annotation; distal joints are authored projection landmarks, not independently bound upper/lower limb sprites or actual gait motion."
+    }
+  }
+}

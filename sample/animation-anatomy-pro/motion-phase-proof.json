@@ -1,0 +1,745 @@
+{
+  "sourceHash": "64876ba43050f45c26f98911624f2429f60707624d6d631dbeea9608d4a00e44",
+  "authoredPhases": [
+    "contact",
+    "compression",
+    "push-off",
+    "suspension",
+    "contact",
+    "compression",
+    "push-off",
+    "suspension"
+  ],
+  "rows": {
+    "down": {
+      "indices": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "sourceRgbaSha256": [
+        "fcb45ec4eba1d51cbc50e2b470b95740dfe5e83c8acbf254c36082f3f3dbed2b",
+        "7d62f068c2d130840bcdf2f94f4723f9bb85fdcba36ba3278f49aa2333afb971",
+        "e2aaba61304697ec9c138745e9d92999a3e3d051bab81d577d8b79baf293149d",
+        "5a78e6859a62b8b4703eac2db35354a5952c214bf1f5419ede76821993a556ef",
+        "9b56b7eff8eb155fd7a6e38e3010487ca878de292213433408a2e06c7e8ad6a1",
+        "5e1d79b4d8198310756555a6ae0250186127e805f1703ffd58de1eeafe1d1ab7",
+        "4c3fd39d9cedb7ba60d55f4e5eb61eb9281f2e52a5ab4f4cdf273bc38e2270b2",
+        "6ce0faf8bef0427d5169325e4b6da6b8e32d44e71ae5338370a7998d0b238c5e"
+      ],
+      "old": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 352,
+        "changedPixels": 201,
+        "changedFraction": 0.571023,
+        "interiorMedian": 0.20059,
+        "interiorMAD": 0.024995,
+        "reviewThreshold": 0.35059,
+        "outlierCandidate": true
+      },
+      "phaseAware": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 352,
+        "changedPixels": 201,
+        "changedFraction": 0.571023,
+        "interiorMedian": 0.579545,
+        "interiorMAD": 0,
+        "reviewThreshold": 0.729545,
+        "outlierCandidate": false,
+        "phaseComparison": {
+          "fromPhase": "suspension",
+          "toPhase": "contact",
+          "status": "measured",
+          "samples": [
+            {
+              "from": 16,
+              "to": 17,
+              "coveredPixels": 352,
+              "changedPixels": 204,
+              "changedFraction": 0.579545
+            }
+          ],
+          "reason": null
+        }
+      }
+    },
+    "left": {
+      "indices": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "sourceRgbaSha256": [
+        "7d83fe99c5c6ad453c8aec72f23b67eb749ad78d943e384068b85354d72a69d2",
+        "b9cf2c38c58204be900d7e5de6becc5f83b4ef51665ec729c5823cf6a176192c",
+        "e1f9c33ec706ce7c2b870923da08b246b42defc26625708f949e151017ff8def",
+        "38806b29c6170f4a9c5e7a96b0ed00cef039ff493d74385a12201eaa63edfd2d",
+        "830b23486ad5545a9fa4ab02b9904ec61a6c2a699f5116fe5076f7bd379be5b1",
+        "41a3fdaffd8332c00c69f1c984e1733539c84825e75d6dac4271f3c24d0a64cc",
+        "531bcc6d103298a3509faa029f1a2351bb505083716f064784fff0a675805773",
+        "8b61b926ef10066c52eced6d940be24d1f2e2c2a84410feb8afb1d4e6bb0612b"
+      ],
+      "old": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 270,
+        "changedPixels": 180,
+        "changedFraction": 0.666667,
+        "interiorMedian": 0.313253,
+        "interiorMAD": 0.075965,
+        "reviewThreshold": 0.617113,
+        "outlierCandidate": true
+      },
+      "phaseAware": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 270,
+        "changedPixels": 180,
+        "changedFraction": 0.666667,
+        "interiorMedian": 0.664151,
+        "interiorMAD": 0,
+        "reviewThreshold": 0.830189,
+        "outlierCandidate": false,
+        "phaseComparison": {
+          "fromPhase": "suspension",
+          "toPhase": "contact",
+          "status": "measured",
+          "samples": [
+            {
+              "from": 16,
+              "to": 17,
+              "coveredPixels": 265,
+              "changedPixels": 176,
+              "changedFraction": 0.664151
+            }
+          ],
+          "reason": null
+        }
+      }
+    },
+    "right": {
+      "indices": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "sourceRgbaSha256": [
+        "edad9a050e0e16f415a5272b45f6eb33be58a46cb94b9451ee4c39af3dc33818",
+        "f4022df521b588639c983f3f6ca14994ee1c3608f08570d96ef018eba1940ea2",
+        "7abd493628bb781355825f7f377c9eb7447fae8836e35e64b0273106516b9b06",
+        "718cfe91032aa6bfc26479ee00d3c54c11db88cd4205e345847a3e613b167ed4",
+        "b385d436b70103627897ab855b4e0c298b59dadddfef97d62956a4ccb5dbc238",
+        "6e66c135b083c22392dc3f14c9823d380ee12bec17b34efc3d08fb263a78ad33",
+        "1dcaf2198bc417ec0acac5ad6dfcfa532731664d23fd8330790f4bbd4492ab4b",
+        "9a93cd14e6256830794134af4f3a132990a3c6489db4046d60b3ebedc7b1c52c"
+      ],
+      "old": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 270,
+        "changedPixels": 178,
+        "changedFraction": 0.659259,
+        "interiorMedian": 0.317343,
+        "interiorMAD": 0.051783,
+        "reviewThreshold": 0.524475,
+        "outlierCandidate": true
+      },
+      "phaseAware": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 270,
+        "changedPixels": 178,
+        "changedFraction": 0.659259,
+        "interiorMedian": 0.655678,
+        "interiorMAD": 0,
+        "reviewThreshold": 0.819597,
+        "outlierCandidate": false,
+        "phaseComparison": {
+          "fromPhase": "suspension",
+          "toPhase": "contact",
+          "status": "measured",
+          "samples": [
+            {
+              "from": 16,
+              "to": 17,
+              "coveredPixels": 273,
+              "changedPixels": 179,
+              "changedFraction": 0.655678
+            }
+          ],
+          "reason": null
+        }
+      }
+    },
+    "up": {
+      "indices": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "sourceRgbaSha256": [
+        "1ec4fcce32d3241f2a8859a48f289d81884d41ace3503db2f83905b16b10ba21",
+        "b95a25c5f24ad0aa348be9282337dfe956476e50047d9155cbb52156a2ac64f3",
+        "5bb4d5dd5c5779095f7979e3df871b879aeebb373dd3ad99e5aefa63d1c3387b",
+        "0ce56acd126edd95eb627cd116ec3805ca2cf01db7c9c880ff9ba5345175c481",
+        "6a498fe752f75bef3f9f371281bf82fd9e19ffdcb84f3bcbce5d77eb162e934b",
+        "e08f5c681a1b056fd15ecc75e05273d68b54e16f35d2311e06051858be7bf703",
+        "152ef9bcd41cb263a538e4db8ec48fec16d585e6c4db6c15e33e58c670011a2e",
+        "daf5776a9d237358893e914139b0a17952302f194965b68cecce18e53d62b553"
+      ],
+      "old": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 351,
+        "changedPixels": 222,
+        "changedFraction": 0.632479,
+        "interiorMedian": 0.269461,
+        "interiorMAD": 0.065257,
+        "reviewThreshold": 0.530489,
+        "outlierCandidate": true
+      },
+      "phaseAware": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 351,
+        "changedPixels": 222,
+        "changedFraction": 0.632479,
+        "interiorMedian": 0.607955,
+        "interiorMAD": 0,
+        "reviewThreshold": 0.759944,
+        "outlierCandidate": false,
+        "phaseComparison": {
+          "fromPhase": "suspension",
+          "toPhase": "contact",
+          "status": "measured",
+          "samples": [
+            {
+              "from": 16,
+              "to": 17,
+              "coveredPixels": 352,
+              "changedPixels": 214,
+              "changedFraction": 0.607955
+            }
+          ],
+          "reason": null
+        }
+      }
+    },
+    "down-left": {
+      "indices": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "sourceRgbaSha256": [
+        "7c07ae4e77683d2e3ccae12f17c20a913a695367a656a8d9d032f98aa81e2522",
+        "7b462b544c9445a26670e9c86cf28014d7fc32bfb8aa6bcc0bb067ed2ee6dc92",
+        "2549e24939800f13154d5732c1de94d820e56bb8c11d5c6bff960afb82fb21a0",
+        "e98c7673fed76882b48e9e3cbb0ad768a608cb2588ba419bb17e05a6d416b778",
+        "e437dc58fa4ab86b4b48fc5f93cc45caf05a920c3cace1553a81127a49d08d3a",
+        "5d58d50570669363c2a9963e1553c8cb1ae5016da86cf3613448181689832945",
+        "e6cbf09379bac5cf08ebc878044b82848c819bb1f4b17d415ce014c5be1be602",
+        "7dc8dc6a9b2623ea846bdd39dbd6575e50471a7224d9e0e305c3430e20b6fc74"
+      ],
+      "old": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 344,
+        "changedPixels": 223,
+        "changedFraction": 0.648256,
+        "interiorMedian": 0.345794,
+        "interiorMAD": 0.056757,
+        "reviewThreshold": 0.572822,
+        "outlierCandidate": true
+      },
+      "phaseAware": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 344,
+        "changedPixels": 223,
+        "changedFraction": 0.648256,
+        "interiorMedian": 0.564356,
+        "interiorMAD": 0,
+        "reviewThreshold": 0.714356,
+        "outlierCandidate": false,
+        "phaseComparison": {
+          "fromPhase": "suspension",
+          "toPhase": "contact",
+          "status": "measured",
+          "samples": [
+            {
+              "from": 16,
+              "to": 17,
+              "coveredPixels": 303,
+              "changedPixels": 171,
+              "changedFraction": 0.564356
+            }
+          ],
+          "reason": null
+        }
+      }
+    },
+    "down-right": {
+      "indices": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "sourceRgbaSha256": [
+        "a892415732e9f9ce7e6fba36eb929f5b3105338309d108dddc8ce12118deb90e",
+        "c144fad3da0b4716a1f645a0d5248cddf53a86aea9707479ccba6db4c56c52e0",
+        "9b1004db4da80b3fddfa5edf5813a58c58d413e04f30d17ec4e20be944e16657",
+        "216310768ae0100f667dc99be8c0ec0363c2b8a9cd97a1f27182991d5ef60acd",
+        "b77ac28fb39528749a14a9e2adbc3bd0dac19c0ab377154fb076ee2c02d4f1d4",
+        "302f7a55ce83ba4e9cbe92a80fb1336e426d7d10311f623940caa552a23559c7",
+        "b4ce43ef8d05ee1d55e76de77cddf37d26b492be4512ce96471472588bdeb838",
+        "960477dd0a358c6df437acae8582e096e8c847bb9e63c7ab8c5ee08b59fd1cef"
+      ],
+      "old": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 311,
+        "changedPixels": 177,
+        "changedFraction": 0.569132,
+        "interiorMedian": 0.35,
+        "interiorMAD": 0.060963,
+        "reviewThreshold": 0.593852,
+        "outlierCandidate": false
+      },
+      "phaseAware": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 311,
+        "changedPixels": 177,
+        "changedFraction": 0.569132,
+        "interiorMedian": 0.676385,
+        "interiorMAD": 0,
+        "reviewThreshold": 0.845481,
+        "outlierCandidate": false,
+        "phaseComparison": {
+          "fromPhase": "suspension",
+          "toPhase": "contact",
+          "status": "measured",
+          "samples": [
+            {
+              "from": 16,
+              "to": 17,
+              "coveredPixels": 343,
+              "changedPixels": 232,
+              "changedFraction": 0.676385
+            }
+          ],
+          "reason": null
+        }
+      }
+    },
+    "up-left": {
+      "indices": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "sourceRgbaSha256": [
+        "2cdd7a8ea38083df6d6899952f67a44ddfee93fe3878f28829a67eb9fa734707",
+        "1f68999a1de43c5cc0712d7b403be1abc8b970e353a0be3fbb52b0513942c12a",
+        "d721fc12d52e2072b61b12ce9508cca76fda70a464a172b6b8fba082399aee27",
+        "d916a81e2b10b564d065e499e84c955d3dc2c43b7fd490ea7fdad74545911793",
+        "6206b9d71953ecf88c283b36cf31f44e4fb6f062be6a2b480d89a992e61b8fb5",
+        "1145b15557fe16e1025b196c620b3942f2220de90969adb8f81c5252527cd45d",
+        "cdb42f2652b4ddd71777f9120fa34f73b24d23bd3fae327776ad818d9f48e600",
+        "3e20e3bafd7a9ce4f956cd64f38d1b29c341e675e8951f5f10ed063fbc7b6c26"
+      ],
+      "old": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 315,
+        "changedPixels": 200,
+        "changedFraction": 0.634921,
+        "interiorMedian": 0.275081,
+        "interiorMAD": 0.05696,
+        "reviewThreshold": 0.502921,
+        "outlierCandidate": true
+      },
+      "phaseAware": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 315,
+        "changedPixels": 200,
+        "changedFraction": 0.634921,
+        "interiorMedian": 0.646154,
+        "interiorMAD": 0,
+        "reviewThreshold": 0.807693,
+        "outlierCandidate": false,
+        "phaseComparison": {
+          "fromPhase": "suspension",
+          "toPhase": "contact",
+          "status": "measured",
+          "samples": [
+            {
+              "from": 16,
+              "to": 17,
+              "coveredPixels": 325,
+              "changedPixels": 210,
+              "changedFraction": 0.646154
+            }
+          ],
+          "reason": null
+        }
+      }
+    },
+    "up-right": {
+      "indices": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "sourceRgbaSha256": [
+        "54a407f212910c0032afd98694113a0d94ec91ba8b1b89710ceea4c4408d6d72",
+        "b6487188d98852a3d528829cdb459723af35fad75eccaae81206f107b36e8341",
+        "07f8918930ba11688f11a6e56ff6d68870d3de3cd64452b2dadb731af3cf5bcc",
+        "adf4d1c144ed404db98506259c085da037d8fdf32e29980d6e24ab345290868c",
+        "b93ba2ca24ffdd8e0ee3a0b5f452c9f4f44c274fbd017a9d5c8969966e2cbff8",
+        "152a6af09bee6d1d8ef109f05817aaab4aaaa4a2256c77385ff5626efe7d7aff",
+        "b96d195fa72c4fc4b19dfb8f76bb4c7ba8a72eeef1b9dcf370102b03b28f31c0",
+        "6f03d77825cea49bf310cb7aaa9033842e4e0ae858676ee72535c85fb9438197"
+      ],
+      "old": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 326,
+        "changedPixels": 210,
+        "changedFraction": 0.644172,
+        "interiorMedian": 0.296774,
+        "interiorMAD": 0.071608,
+        "reviewThreshold": 0.583206,
+        "outlierCandidate": true
+      },
+      "phaseAware": {
+        "from": 20,
+        "to": 13,
+        "coveredPixels": 326,
+        "changedPixels": 210,
+        "changedFraction": 0.644172,
+        "interiorMedian": 0.632075,
+        "interiorMAD": 0,
+        "reviewThreshold": 0.790094,
+        "outlierCandidate": false,
+        "phaseComparison": {
+          "fromPhase": "suspension",
+          "toPhase": "contact",
+          "status": "measured",
+          "samples": [
+            {
+              "from": 16,
+              "to": 17,
+              "coveredPixels": 318,
+              "changedPixels": 201,
+              "changedFraction": 0.632075
+            }
+          ],
+          "reason": null
+        }
+      }
+    }
+  },
+  "summary": {
+    "directionCount": 8,
+    "authoredNativeFrames": 64,
+    "legacyWarnings": 7,
+    "phaseAwareWarnings": 0
+  },
+  "controls": {
+    "corrupt": {
+      "from": 20,
+      "to": 13,
+      "coveredPixels": 327,
+      "changedPixels": 327,
+      "changedFraction": 1,
+      "phaseComparison": {
+        "fromPhase": "suspension",
+        "toPhase": "contact",
+        "samples": [
+          {
+            "from": 16,
+            "to": 17,
+            "coveredPixels": 352,
+            "changedPixels": 204,
+            "changedFraction": 0.579545
+          }
+        ],
+        "status": "measured",
+        "reason": null
+      },
+      "interiorMedian": 0.579545,
+      "interiorMAD": 0,
+      "reviewThreshold": 0.729545,
+      "outlierCandidate": true
+    },
+    "abstain": {
+      "from": 20,
+      "to": 13,
+      "coveredPixels": 352,
+      "changedPixels": 201,
+      "changedFraction": 0.571023,
+      "interiorMedian": null,
+      "interiorMAD": null,
+      "reviewThreshold": null,
+      "outlierCandidate": null,
+      "phaseComparison": {
+        "fromPhase": "different-7",
+        "toPhase": "different-0",
+        "status": "abstain",
+        "samples": [],
+        "reason": "insufficient-independent-pair"
+      }
+    },
+    "overlap": {
+      "from": 20,
+      "to": 13,
+      "coveredPixels": 352,
+      "changedPixels": 201,
+      "changedFraction": 0.571023,
+      "phaseComparison": {
+        "fromPhase": "a",
+        "toPhase": "a",
+        "samples": [],
+        "status": "abstain",
+        "reason": "insufficient-independent-pair"
+      },
+      "interiorMedian": null,
+      "interiorMAD": null,
+      "reviewThreshold": null,
+      "outlierCandidate": null
+    },
+    "allSame": {
+      "from": 20,
+      "to": 13,
+      "coveredPixels": 352,
+      "changedPixels": 201,
+      "changedFraction": 0.571023,
+      "phaseComparison": {
+        "fromPhase": "hold",
+        "toPhase": "hold",
+        "samples": [
+          {
+            "from": 14,
+            "to": 15,
+            "coveredPixels": 339,
+            "changedPixels": 68,
+            "changedFraction": 0.20059
+          },
+          {
+            "from": 16,
+            "to": 17,
+            "coveredPixels": 352,
+            "changedPixels": 204,
+            "changedFraction": 0.579545
+          },
+          {
+            "from": 18,
+            "to": 19,
+            "coveredPixels": 340,
+            "changedPixels": 68,
+            "changedFraction": 0.2
+          }
+        ],
+        "status": "measured",
+        "reason": null
+      },
+      "interiorMedian": 0.20059,
+      "interiorMAD": 0.00059,
+      "reviewThreshold": 0.35059,
+      "outlierCandidate": true
+    },
+    "emptyComparison": {
+      "from": 20,
+      "to": 13,
+      "coveredPixels": 352,
+      "changedPixels": 201,
+      "changedFraction": 0.571023,
+      "phaseComparison": {
+        "fromPhase": "suspension",
+        "toPhase": "contact",
+        "samples": [],
+        "status": "abstain",
+        "reason": "insufficient-independent-pair"
+      },
+      "interiorMedian": null,
+      "interiorMAD": null,
+      "reviewThreshold": null,
+      "outlierCandidate": null
+    },
+    "emptySeam": {
+      "from": 20,
+      "to": 13,
+      "coveredPixels": 0,
+      "changedPixels": 0,
+      "changedFraction": null,
+      "phaseComparison": {
+        "fromPhase": "suspension",
+        "toPhase": "contact",
+        "samples": [
+          {
+            "from": 16,
+            "to": 17,
+            "coveredPixels": 352,
+            "changedPixels": 204,
+            "changedFraction": 0.579545
+          }
+        ],
+        "status": "abstain",
+        "reason": "empty-boundary"
+      },
+      "interiorMedian": null,
+      "interiorMAD": null,
+      "reviewThreshold": null,
+      "outlierCandidate": null
+    },
+    "rejected": 5,
+    "shiftedControls": {
+      "down": {
+        "1": {
+          "changedFraction": 0.774799,
+          "threshold": 0.729545,
+          "candidate": true
+        },
+        "2": {
+          "changedFraction": 0.842893,
+          "threshold": 0.729545,
+          "candidate": true
+        }
+      },
+      "left": {
+        "1": {
+          "changedFraction": 0.827957,
+          "threshold": 0.830189,
+          "candidate": false
+        },
+        "2": {
+          "changedFraction": 0.906667,
+          "threshold": 0.830189,
+          "candidate": true
+        }
+      },
+      "right": {
+        "1": {
+          "changedFraction": 0.758865,
+          "threshold": 0.819597,
+          "candidate": false
+        },
+        "2": {
+          "changedFraction": 0.872131,
+          "threshold": 0.819597,
+          "candidate": true
+        }
+      },
+      "up": {
+        "1": {
+          "changedFraction": 0.737838,
+          "threshold": 0.759944,
+          "candidate": false
+        },
+        "2": {
+          "changedFraction": 0.825316,
+          "threshold": 0.759944,
+          "candidate": true
+        }
+      },
+      "down-left": {
+        "1": {
+          "changedFraction": 0.789326,
+          "threshold": 0.714356,
+          "candidate": true
+        },
+        "2": {
+          "changedFraction": 0.884514,
+          "threshold": 0.714356,
+          "candidate": true
+        }
+      },
+      "down-right": {
+        "1": {
+          "changedFraction": 0.766871,
+          "threshold": 0.845481,
+          "candidate": false
+        },
+        "2": {
+          "changedFraction": 0.848138,
+          "threshold": 0.845481,
+          "candidate": true
+        }
+      },
+      "up-left": {
+        "1": {
+          "changedFraction": 0.816817,
+          "threshold": 0.807693,
+          "candidate": true
+        },
+        "2": {
+          "changedFraction": 0.868715,
+          "threshold": 0.807693,
+          "candidate": true
+        }
+      },
+      "up-right": {
+        "1": {
+          "changedFraction": 0.744807,
+          "threshold": 0.790094,
+          "candidate": false
+        },
+        "2": {
+          "changedFraction": 0.840659,
+          "threshold": 0.790094,
+          "candidate": true
+        }
+      }
+    },
+    "shiftedOnePixelWarnings": 3,
+    "shiftedTwoPixelWarnings": 8
+  },
+  "sourceUnchanged": true,
+  "readOnly": true,
+  "interpretation": "Declared same-phase pairs give transition evidence; no phase inference, body-part diagnosis or artistic acceptance."
+}

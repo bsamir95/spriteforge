@@ -42,6 +42,15 @@ export function leanMcpResponse(response) {
   const summary = pick(result, ['assetId', 'assetIds', 'atlasId', 'count', 'name', 'preview',
     'fileName', 'mimeType', 'committed', 'ephemeralIds', 'reviewToken', 'reviewScope', 'unreviewedOutputs',
     'total', 'next', 'directionSet'])
+  if(response.tool==='python_analysis.review'&&result.analysis?.mode==='anatomy'){
+    const report=result.analysis.report
+    summary.anatomy={scope:report.scope,frames:report.frames.length,candidates:report.candidateCount,
+      unmeasurableParts:report.frames.reduce((n,f)=>n+f.parts.filter(p=>['occluded','hidden','ambiguous-visibility'].includes(p.state)).length,0),
+      frameCandidates:report.frames.map(f=>({index:f.index,position:f.position,candidates:f.candidateCount})),
+      visualReview:report.visualReview,semanticRecognition:false,groundContactInferred:false}
+    if(result.clip)summary.clip=pick(result.clip,['tag','direction','offset','total','loop'])
+    summary.moreEvidence='Exact bone, layer, contact and frame measurements are in structuredContent'
+  }
   if(response.tool==='quality.review_style_pack'){
     Object.assign(summary,pick(result,['status','detail','reviewedVersion','summary','flaggedFrameCount','entriesOmitted','detailHint']))
     summary.coverage={assetCount:result.coverage?.length??0,allAssets:result.coverage?.filter(row=>row.coverage==='all').length??0,sampledAssets:result.coverage?.filter(row=>row.coverage==='sampled').length??0}

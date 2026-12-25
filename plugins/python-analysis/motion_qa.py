@@ -6,6 +6,7 @@ one-pixel ring. Contacts are only measured from explicitly nominated visible
 sole pixels, not inferred from silhouette bottoms or skeletal joints.
 """
 import math
+import re
 import numpy as np
 import cv2
 
@@ -14,6 +15,7 @@ MAX_FRAMES = 8
 MAX_PIXELS = 1024 * 1024
 MAX_COMPONENTS_INSPECTED = 256
 MAX_EXAMPLES_PER_FRAME = 12
+PHASE_LABEL = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,31}")
 
 
 def _point(value, low=-4096, high=4096, integer=False):
@@ -171,6 +173,35 @@ def _contacts(tracks, frames, indices):
     return reports
 
 
+
+def _phase_boundary_samples(phases, frame_reports, transitions, boundary):
+    """Use only interior repetitions of the same ordered, declared phase pair.
+
+    One independent half-cycle is useful for an eight-frame run. Do not count
+    neighbors sharing either seam endpoint, overlapping comparator pairs, or
+    empty reference frames as independent samples. Labels are supplied by the
+    caller (e.g. an authored rig/gait); no phase or semantic inference occurs.
+    """
+    pair = (phases[-1], phases[0])
+    used = {boundary["from"], boundary["to"]}
+    samples = []
+    for pos, transition in enumerate(transitions):
+        if (phases[pos], phases[pos+1]) != pair or transition["changedFraction"] is None:
+            continue
+        if not frame_reports[pos]["visible"] or not frame_reports[pos+1]["visible"]:
+            continue
+        ends = {transition["from"], transition["to"]}
+        if ends & used:
+            continue
+        samples.append(transition)
+        used |= ends
+    reason = ("empty-boundary" if boundary["changedFraction"] is None else
+              "insufficient-independent-pair" if not samples else None)
+    return {"fromPhase": pair[0], "toPhase": pair[1], "samples": samples,
+            "status": "measured" if reason is None else "abstain",
+            "reason": reason}
+
+
 def analyze_motion(frames, indices, options=None):
     """Analyze a single ordered clip of 1–8 native RGBA frames; return JSON-safe dict.
 
@@ -178,16 +209,28 @@ def analyze_motion(frames, indices, options=None):
     points, allowed RGB, world position and authored anchors. Only a lower edge
     visible on the composite is comparable. All temporal findings are review
     candidates; intentional effects can legitimately violate these heuristics.
+    Optional phases are caller-declared labels for the complete looping clip.
+    They restrict boundary evidence to disjoint same-phase-pair transitions,
+    not a median over distinct movement phases. Missing comparable evidence
+    abstains instead of falling back to the misleading aggregate.
     """
     if options is None:
         options = {}
-    if not isinstance(options, dict) or set(options) - {"loop", "maxArtifactPixels", "binaryAlpha", "pivots", "contactTracks"}:
+    if not isinstance(options, dict) or set(options) - {"loop", "maxArtifactPixels", "binaryAlpha", "pivots", "contactTracks", "phases"}:
         raise ValueError("options")
     loop, maximum, binary_alpha = options.get("loop", True), options.get("maxArtifactPixels", 2), options.get("binaryAlpha", False)
     if type(loop) is not bool or type(binary_alpha) is not bool or type(maximum) is not int or not 1 <= maximum <= 4:
         raise ValueError("options")
     if not isinstance(frames, list) or not 1 <= len(frames) <= MAX_FRAMES or not isinstance(indices, list) or len(indices) != len(frames):
         raise ValueError("frames")
+    if "phases" in options:
+        phases = options["phases"]
+        if (not loop or len(frames) < 2 or not isinstance(phases, list)
+                or len(phases) != len(frames)
+                or not all(isinstance(p, str) and PHASE_LABEL.fullmatch(p) for p in phases)):
+            raise ValueError("phases need exactly one declared label per frame of a complete looping clip")
+    else:
+        phases = None
     if not all(type(i) is int and 0 <= i <= 239 for i in indices) or len(set(indices)) != len(indices):
         raise ValueError("indices")
     if not all(isinstance(f, np.ndarray) and f.dtype == np.uint8 and f.ndim == 3 and f.shape[-1] == 4 for f in frames):
@@ -205,8 +248,17 @@ def analyze_motion(frames, indices, options=None):
         boundary = _transition(frames[-1], frames[0], indices[-1], indices[0])
         values = [t["changedFraction"] for t in transitions if t["changedFraction"] is not None]
         med, mad, limit, candidate = None, None, None, None
-        # At least three interior transitions are needed to provide context.
-        if len(values) >= 3 and boundary["changedFraction"] is not None:
+        # Without the optional labels, preserve the legacy aggregate exactly.
+        # With labels, one independently sampled same-phase transition is useful
+        # evidence; it is deliberately not treated as a reliable population.
+        if phases is not None:
+            phase_comparison = _phase_boundary_samples(phases, frame_reports, transitions, boundary)
+            boundary["phaseComparison"] = phase_comparison
+            values = [t["changedFraction"] for t in phase_comparison["samples"]]
+            comparable = phase_comparison["status"] == "measured"
+        else:
+            comparable = len(values) >= 3 and boundary["changedFraction"] is not None
+        if comparable:
             med = float(np.median(values))
             mad = float(np.median(np.abs(np.array(values)-med)))
             # Require both absolute and multiplicative separation and robust

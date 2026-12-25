@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { z, id, int } from '../../core/registry.js'
 import { digest, findAsset } from '../../core/store.js'
 import { check } from '../../core/raster.js'
+import { anatomyOptions, anatomyResultSchema, prepareAnatomy, validateAnatomy } from './anatomy.js'
 
 const worker = fileURLToPath(new URL('./worker.py', import.meta.url))
 const maxPixels=1024*1024, maxSide=512, maxFrames=8, maxInput=6*1024*1024
@@ -24,6 +25,7 @@ const reportSchema=z.strictObject({protocol:z.literal(1),backend:z.literal('open
     changedSilhouettePixels:n,centroidDelta:point.nullable(),baselineDelta:z.number().int().min(-maxSide).max(maxSide).nullable()})).max(maxFrames-1)})
 const rgbTuple=z.tuple([int(0,255),int(0,255),int(0,255)])
 const frameIndices=z.array(int(0,239)).min(1).max(maxFrames)
+const phaseLabel=z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$/)
 const contactTrack=z.strictObject({
   name:z.string().min(1).max(64),tolerance:z.number().min(0).max(64),colors:z.array(rgbTuple).min(1).max(16),
   samples:z.array(z.strictObject({index:int(0,239),sole:z.tuple([int(0,511),int(0,511)]).nullable(),
@@ -33,8 +35,10 @@ const reviewOptions=z.discriminatedUnion('mode',[
   z.strictObject({mode:z.literal('grid'),scale:int(2,16),phaseX:int(0,15).default(0),phaseY:int(0,15).default(0)}),
   z.strictObject({mode:z.literal('palette'),approvedPalette:z.array(rgbTuple).min(1).max(256),loop:z.boolean().default(false)}),
   z.strictObject({mode:z.literal('motion'),loop:z.boolean().default(false),binaryAlpha:z.boolean().default(false),maxArtifactPixels:int(1,4).default(2),
-    pivots:z.array(point.nullable()).min(1).max(8).optional(),contactTracks:z.array(contactTrack).max(4).optional()}),
+    pivots:z.array(point.nullable()).min(1).max(8).optional(),contactTracks:z.array(contactTrack).max(4).optional(),
+    phases:z.array(phaseLabel).min(2).max(8).optional()}),
   z.strictObject({mode:z.literal('terrain'),tileSize:int(8,128)}),
+  anatomyOptions,
 ])
 const reviewResult=z.strictObject({protocol:z.literal(1),backend:z.literal('opencv'),mode:z.enum(['grid','palette','motion','terrain']),
   width:int(1,maxSide),height:int(1,maxSide),
@@ -66,7 +70,10 @@ const motionReport=z.strictObject({
   width:int(1,512),height:int(1,512),loop:z.boolean(),binaryAlphaPolicy:z.boolean(),
   frames:z.array(z.strictObject({index:int(0,239),visible:n,partialAlpha:n})).min(1).max(8),
   transitions:z.array(z.strictObject(transition)).max(7),
-  boundary:z.strictObject({...transition,interiorMedian:ratio,interiorMAD:ratio,reviewThreshold:z.number().min(0).max(4).nullable(),outlierCandidate:z.boolean().nullable()}).nullable(),
+  boundary:z.strictObject({...transition,interiorMedian:ratio,interiorMAD:ratio,reviewThreshold:z.number().min(0).max(4).nullable(),outlierCandidate:z.boolean().nullable(),
+    phaseComparison:z.strictObject({fromPhase:phaseLabel,toPhase:phaseLabel,status:z.enum(['measured','abstain']),
+      samples:z.array(z.strictObject(transition)).max(3),
+      reason:z.enum(['insufficient-independent-pair','empty-boundary']).nullable()}).optional()}).nullable(),
   temporal:z.strictObject({maxArtifactPixels:int(1,4),candidateCount:n,truncated:z.boolean(),
     frames:z.array(z.strictObject({index:int(0,239),candidateCount:n,examinedSmallChanges:int(0,256),eligibleSmallChanges:n,truncated:z.boolean(),
       examples:z.array(z.strictObject({index:int(0,239),kind:z.enum(['transient-addition','transient-removal','transient-partial-alpha']),pixels:int(1,4),bounds:rect,
@@ -97,6 +104,23 @@ function validateReview(report,options,frames,width,height){
     check(r.loop===options.loop&&r.approvedPaletteColors===options.approvedPalette.length&&r.frames.length===frames.length&&r.frames.every((x,i)=>x.index===i&&x.visiblePixels<=width*height&&x.outOfPalettePixels<=x.visiblePixels)&&r.triples.every(x=>x.frames.every(i=>i<frames.length)),'Invalid palette review identity','PYTHON_ERROR')
   }else if(options.mode==='motion'){
     const known=new Set(frames.map(f=>f.index))
+    if(options.phases){
+      const p=r.boundary?.phaseComparison, phases=options.phases
+      const expected=[], used=new Set([0,frames.length-1])
+      for(let i=1;i<frames.length-2;i++){
+        if(phases[i]!==phases.at(-1)||phases[i+1]!==phases[0]||used.has(i)||used.has(i+1)||
+          !r.frames[i]?.visible||!r.frames[i+1]?.visible||!r.transitions[i])continue
+        expected.push(r.transitions[i]);used.add(i);used.add(i+1)
+      }
+      const reason=r.boundary?.changedFraction===null?'empty-boundary':expected.length?'null':'insufficient-independent-pair'
+      check(p&&r.transitions.length===frames.length-1&&r.transitions.every((t,i)=>t.from===frames[i].index&&t.to===frames[i+1].index)&&
+        r.boundary.from===frames.at(-1).index&&r.boundary.to===frames[0].index&&p.reason===(reason==='null'?null:reason)&&
+        p.fromPhase===phases.at(-1)&&p.toPhase===phases[0]&&
+        JSON.stringify(p.samples)===JSON.stringify(expected)&&
+        (p.status==='measured'?(p.reason===null&&p.samples.length>0&&r.boundary.interiorMedian!==null&&r.boundary.outlierCandidate!==null)
+          :(p.reason!==null&&['interiorMedian','interiorMAD','reviewThreshold','outlierCandidate'].every(k=>r.boundary[k]===null))),
+        'Invalid phase comparison identity','PYTHON_ERROR')
+    }else check(!r.boundary?.phaseComparison,'Unexpected phase comparison','PYTHON_ERROR')
     check(r.width===width&&r.height===height&&r.loop===options.loop&&r.binaryAlphaPolicy===options.binaryAlpha&&r.frames.length===frames.length&&r.frames.every((x,i)=>x.index===frames[i].index&&x.visible<=width*height&&x.partialAlpha<=x.visible)&&r.temporal.frames.every(x=>known.has(x.index)&&x.examples.every(ex=>ex.index===x.index&&ex.coordinates.every(([x,y])=>x<width&&y<height)))&&r.contacts.length===(options.contactTracks?.length??0),'Invalid motion review identity','PYTHON_ERROR')
   }else check(r.width===width&&r.height===height&&r.tileSize===options.tileSize&&r.cols===width/options.tileSize&&r.rows===height/options.tileSize,'Invalid terrain review identity','PYTHON_ERROR')
   return r
@@ -120,7 +144,7 @@ function invoke(request,schema){
   const input=Buffer.from(JSON.stringify(request))
   check(input.length<=maxInput,'Python analysis input budget exceeded')
   const executable=process.env.SPRITEFORGE_PYTHON_EXECUTABLE || (process.platform==='win32'?'python':'python3')
-  const result=spawnSync(executable,['-I','-B','-u',worker],{input,env:environment(),encoding:'utf8',timeout:5000,maxBuffer:65536,windowsHide:true,shell:false,killSignal:'SIGKILL'})
+  const result=spawnSync(executable,['-I','-B','-u',worker],{input,env:environment(),encoding:'utf8',timeout:5000,maxBuffer:request.command==='anatomy'?262144:65536,windowsHide:true,shell:false,killSignal:'SIGKILL'})
   if(result.error?.code==='ENOENT'||result.status===3)
     check(false,'Optional Python interpreter or OpenCV dependencies are missing. Follow docs/PYTHON-ANALYSIS.az.md.','PYTHON_UNAVAILABLE')
   if(result.error?.code==='ETIMEDOUT')check(false,'Python analysis exceeded the 5-second budget. Use fewer/smaller frames.','PYTHON_TIMEOUT')
@@ -148,13 +172,21 @@ export default function registerPythonAnalysis({register}){
     return {assetId:a.id,assetVersion:a.version,...(o.layerId?{layerId:o.layerId,scope:'isolated-layer'}:{}),analysis:report,visualReview:'Human Review Required',
       note:'Pixel evidence only. Frame shifts can be intentional; this is not semantic segmentation or automatic animation repair.'}
   },'read')
-  register('python_analysis.review','Optional local raster evidence: review a declared shared pixel lattice, palette excursions, temporal contour and contact candidates or aligned terrain repetition. Optional layerId isolates a native layer with frame placement and mask; visibility/opacity are ignored in this scope. Read-only; never applies corrections.',{
+  register('python_analysis.review','Optional local raster evidence: review a declared shared pixel lattice, palette excursions, temporal contour and contact candidates, aligned terrain repetition, or authored skeleton/native anatomy evidence. Optional layerId isolates a native layer with frame placement and mask; visibility/opacity are ignored in this scope. Read-only; never applies corrections.',{
     assetId:id,layerId:id.optional(),frames:frameIndices.default([0]),options:reviewOptions,
   },{assetId:'cottage',frames:[0],options:{mode:'motion'}},(c,o)=>{
     const a=findAsset(c.p,o.assetId), opts=o.options
+    if(opts.mode==='anatomy'){
+      const {request,selection}=prepareAnatomy(c,a,o)
+      const analysis=validateAnatomy(invoke(request,anatomyResultSchema),request)
+      return {assetId:a.id,assetVersion:a.version,scope:request.scope,...(selection?{clip:selection}:{}),analysis,
+        visualReview:'Human Review Required',
+        note:'Declared skeletal and isolated pixel evidence only. Candidate distances are not artistic defects; occlusion and blend ambiguity remain unknown. IK target residual is not inferred ground contact. No changes applied.'}
+    }
     if(opts.mode==='grid')check(opts.phaseX<opts.scale&&opts.phaseY<opts.scale&&Math.floor((a.width-opts.phaseX)/opts.scale)>=3&&Math.floor((a.height-opts.phaseY)/opts.scale)>=3,'Grid phase and complete cell dimensions are invalid')
     if(opts.mode==='terrain')check(o.frames.length===1&&a.width%opts.tileSize===0&&a.height%opts.tileSize===0&&Math.min(a.width,a.height)>=2*opts.tileSize,'Terrain requires one raster with at least two complete aligned cells per side')
     if(opts.mode==='palette')check(o.frames.length>=3&&new Set(opts.approvedPalette.map(x=>x.join(','))).size===opts.approvedPalette.length,'Palette review requires at least three ordered frames and a unique approved palette')
+    if(opts.mode==='motion'&&opts.phases)check(opts.loop&&opts.phases.length===o.frames.length,'Phase comparison needs one phase per frame of a complete looping clip')
     if(opts.mode==='motion'&&opts.pivots)check(opts.pivots.length===o.frames.length,'One pivot per chosen frame is required')
     const frames=sourceFrames(c,a,o.frames,o.layerId)
     const analysis=invoke({command:'review',width:a.width,height:a.height,frames,options:opts},reviewResult)

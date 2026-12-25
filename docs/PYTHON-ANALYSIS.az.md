@@ -44,7 +44,7 @@ Actual Linux Python 3.12.16, OpenCV 5.1.0 və NumPy 2.5.5 ilə sınaqdan keçiri
 - Dəqiq RGB rəng tezliyi və 16 əsas rəng; sol-sağ maska IoU.
 - İstifadəçinin seçdiyi kadrlarda ilk kadrla siluet IoU, fərqlənən maska pikselləri, centroid və baseline dəyişməsi. Yerimə, zərbə və başqa məqsədli hərəkətdə fərq normal ola bilər. Animasiya avtomatik dəyişdirilmir, vizual keyfiyyət balı və ya semantik material identifikasiyası iddia olunmur.
 
-Native frame hash Node və Python arasında yoxlanılır. Worker yalnız stdout JSON qaytarır, qapalı sabit komanda, shell olmadan lokal Python executable, 512×512 per-frame / maksimum 8 frame / 1 megapiksel ümumi, 6 MiB stdin, 64 KiB stdout, 5 saniyə timeout. Kənar fayl yolu, URL, shell əmri, model yolu və ya kod input kimi qəbul olunmur; provider açarları subprocess-ə ötürülmür. İlk pilot kiçik bounded read-only əməliyyatdır; bundan sonra daha uzun model inference üçün ayrıca async worker/queue lazım ola bilər, UI/server-i uzun müddət bloklamamalıdır.
+Native frame hash Node və Python arasında yoxlanılır. Worker yalnız stdout JSON qaytarır, qapalı sabit komanda, shell olmadan lokal Python executable, 512×512 per-frame / maksimum 8 frame / 1 megapiksel ümumi, 6 MiB stdin, 64 KiB stdout (anatomy rejimi 256 KiB), 5 saniyə timeout. Kənar fayl yolu, URL, shell əmri, model yolu və ya kod input kimi qəbul olunmur; provider açarları subprocess-ə ötürülmür. İlk pilot kiçik bounded read-only əməliyyatdır; bundan sonra daha uzun model inference üçün ayrıca async worker/queue lazım ola bilər, UI/server-i uzun müddət bloklamamalıdır.
 
 ## Test
 
@@ -78,3 +78,54 @@ Lokal öyrətmə araşdırması: [Material Learning Pro](MATERIAL-LEARNING-PRO.a
 - CLI: `node cli.js python_analysis.inspect '{"assetId":"...","layerId":"...","frames":[0]}'`
 - MCP və SDK: eyni optional layerId; cavabda `scope:"isolated-layer"`, layerId və native RGBA hash dəlili.
 - Kontur, boşluqlar, kompozisiyadan gizlənən material klasterləri, konkret geyim qatının kadrlararası hərəkəti ayrıca ölçülə bilər. Bədii qiymət və avtomatik düzəliş deyil.
+
+## Animasiya: müəllifin skeleti və native piksel anatomiyası
+
+Yeni alət ID-si yaratmadan `python_analysis.review` üçün `options.mode: "anatomy"` rejimi əlavə olunur:
+
+```json
+{
+  "assetId": "your-character",
+  "options": {
+    "mode": "anatomy",
+    "clip": {"tag": "walk", "start": 0, "count": 4}
+  }
+}
+```
+
+`clip` göstərildikdə real playback sırası, o cümlədən təkrarlanan hold kadrları qorunur. `start` playback mövqeyidir, xam timeline indeksi deyil. Maksimum səkkiz occurrence; uzun clip ardıcıl pəncərələrlə yoxlanır. Əvvəlki `frames` seçimi də qalır (clip olmadıqda fərqli mövcud indekslər). Hər ölçü native composite və isolated layer RGBA hash-ləri ilə əlaqəlidir.
+
+- Mövcud `skeleton.bindings` əsasında bir sümüyə bağlı native qatlar qruplaşdırılır; parent-child istirahət və pozadakı məsafə ölçülür, həddən artıq dəyişmə namizədi göstərilir.
+- İstifadəçi `options.parts` ilə dəqiq `boneId`, `layerIds`, `role`, `minPixels` və `jointTolerance` seçə bilər. Sümük verildikdə qatlar həqiqətən ona bağlı olmalıdır. Eyni qat iki rola yazıla bilməz. Skeletsiz sprite-da yalnız açıq `role` və `layerIds` seçimi ilə `declared-pixel-parts` diaqnostikası aparılır; uydurma sümük, poza, ayaq və ya qanad yaranmır.
+- Əlaqə yoxlaması yalnız seçilmiş və birbaşa parent-child bağlı iki qrup arasındakı native pixellərin minimum Euclidean məsafəsini ölçür. Tam örtülmüş, gizli və ya qarışıq blend/alpha olan hissələr qeyri-müəyyəndir; belə halda qopmuş əza hökmü çıxarılmır. IK hədəf xətası ölçülür, amma döşəmə/yerlə təmas və dünya trayektoriyası avtomatik tanınmır.
+- İstəyə bağlı `proportionProfile` və `proportions` siyahısı müəllifin özü müəyyən etdiyi növ/üslub qaydalarını yoxlayır. Məsələn, mövcud rig-study insan skeleti üçün müəllifin sınaq həddi:
+
+```json
+{
+  "assetId": "your-character",
+  "frames": [0],
+  "options": {
+    "mode": "anatomy",
+    "proportionProfile": "Müəllifin insan profili",
+    "proportions": [
+      {
+        "name": "Ayaq və qol məsafələrinin nisbəti",
+        "numerator": ["near-thigh", "near-foot"],
+        "denominator": ["near-upper-arm", "near-hand"],
+        "min": 0.7,
+        "max": 0.9
+      }
+    ]
+  }
+}
+```
+
+Bu nümunədəki nisbətlər universal insan anatomiyası norması deyil. Python iki açıq joint cütü arasındakı **istirahət pozasının Euclidean məsafəsini**, nisbətini və verilmiş [min,max] həddini ölçür. Sıfıra yaxın məxrəc `unknown` qaytarır; yanlış bone ID, təkrarlanan yoxlama adı və tərs interval rədd olunur. Maksimum 16 yoxlama. Skelet və ölçü profilini insan, orklar, elflər, fantastik canlılar, dördayaqlılar və quşlar üçün eyni ümumi müqavilə ilə müəllif müəyyən edə bilər. Bu, növü avtomatik tanımaq, doğru bədən proporsiyasını öyrənmək və ya çəkilmiş anatomiya keyfiyyətini təsdiqləmək deyil. Perspektivdə qısalmış pozanın ölçüsü istirahət profilinə qarışdırılmır. Profil namizədlərinin sayı ayrıca qaytarılır, kadrların namizəd sayına əlavə olunmur.
+
+Məhdudiyyətlər: 512×512, ən çox səkkiz occurrence, 1 Mi native composite pixel, 2 Mi part-mask pixel, 8 Mi layer işi, 192 bone və 128 part ölçüsü, 128 IK chain occurrence, maksimum 32 rol (hər rolda maksimum 8 qat). 6 MiB request və 5 saniyə Python timeout əvvəlki qaydada qalır; daha ətraflı anatomy cavabı üçün yalnız bu mode-da 256 KiB stdout sərhədi tətbiq olunur. Yeni asılılıq və şəbəkə yoxdur. Vizual baxış mütləqdir, heç bir düzəliş avtomatik tətbiq edilmir.
+
+`SPRITEFORGE_TEST_PYTHON` göstəriləndə `node --test tests/python-anatomy-qa.test.js` real OpenCV və SDK/CLI/REST/MCP parity-ni, native hash-ləri, hold sırasını, qopma/missing/blend/occlusion nəzarətlərini, deklarativ istirahət nisbətlərini və layihənin dəyişməməsini yoxlayır.
+
+### Skelet, native bədən hissələri və faza yoxlaması
+
+İstəyə bağlı anatomy mode və faza müqayisəsi barədə [Animation Anatomy Pro](ANIMATION-ANATOMY-PRO.az.md) hesabatına baxın.

@@ -69,6 +69,10 @@ def run():
         return {'protocol': 1, 'backend': 'opencv', 'python': '.'.join(map(str, sys.version_info[:3])),
                 'opencv': cv2.__version__, 'numpy': np.__version__}
     command = request.get('command')
+    if command == 'anatomy':
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from anatomy_qa import analyze
+        return analyze(request)
     if command == 'review':
         if set(request) != {'command', 'width', 'height', 'frames', 'options'}:
             raise ValueError('request')
@@ -123,7 +127,7 @@ def run():
         elif mode == 'palette' and set(options) == {'mode','approvedPalette','loop'}:
             from grid_palette import palette_sequence_report
             report=palette_sequence_report(images, options['approvedPalette'], loop=options['loop'])
-        elif mode == 'motion' and set(options) <= {'mode','loop','binaryAlpha','maxArtifactPixels','pivots','contactTracks'}:
+        elif mode == 'motion' and set(options) <= {'mode','loop','binaryAlpha','maxArtifactPixels','pivots','contactTracks','phases'}:
             from motion_qa import analyze_motion
             report=analyze_motion(images, [i['index'] for i in identities], {k:v for k,v in options.items() if k!='mode'})
         elif mode == 'terrain' and set(options) == {'mode','tileSize'} and len(images)==1:

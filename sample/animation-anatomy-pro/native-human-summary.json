@@ -1,0 +1,1167 @@
+{
+  "sourceSha256": "64876ba43050f45c26f98911624f2429f60707624d6d631dbeea9608d4a00e44",
+  "totals": {
+    "clips": 64,
+    "frames": 420,
+    "boneMeasurements": 6720,
+    "partMeasurements": 5880,
+    "candidates": 187,
+    "authoredTargets": 985
+  },
+  "readOnly": true,
+  "sourceHashesExact": true,
+  "scope": "authored skeletal and native layer evidence; candidates are not confirmed art defects",
+  "clips": [
+    {
+      "direction": "down",
+      "tag": "idle",
+      "frames": 5,
+      "boneMeasurements": 80,
+      "partMeasurements": 70,
+      "candidates": 0,
+      "partStates": {
+        "partly-occluded": 38,
+        "visible": 32
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "down",
+      "tag": "walk",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 10,
+      "partStates": {
+        "partly-occluded": 50,
+        "occluded": 6,
+        "visible": 56
+      },
+      "lengthCandidates": 10,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "down",
+      "tag": "run",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 14,
+      "partStates": {
+        "partly-occluded": 46,
+        "empty-source": 4,
+        "visible": 55,
+        "occluded": 7
+      },
+      "lengthCandidates": 10,
+      "connectionCandidates": 0,
+      "partCandidates": {
+        "empty-source": 4
+      },
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "down",
+      "tag": "floor-pickup",
+      "frames": 7,
+      "boneMeasurements": 112,
+      "partMeasurements": 98,
+      "candidates": 8,
+      "partStates": {
+        "partly-occluded": 61,
+        "visible": 32,
+        "occluded": 5
+      },
+      "lengthCandidates": 8,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 26
+    },
+    {
+      "direction": "down",
+      "tag": "floor-putdown",
+      "frames": 5,
+      "boneMeasurements": 80,
+      "partMeasurements": 70,
+      "candidates": 6,
+      "partStates": {
+        "partly-occluded": 43,
+        "visible": 23,
+        "occluded": 4
+      },
+      "lengthCandidates": 6,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 18
+    },
+    {
+      "direction": "down",
+      "tag": "carry-idle",
+      "frames": 4,
+      "boneMeasurements": 64,
+      "partMeasurements": 56,
+      "candidates": 0,
+      "partStates": {
+        "partly-occluded": 28,
+        "visible": 28
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 16
+    },
+    {
+      "direction": "down",
+      "tag": "carry-walk",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 0,
+      "partStates": {
+        "partly-occluded": 58,
+        "visible": 54
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 32
+    },
+    {
+      "direction": "down",
+      "tag": "dig",
+      "frames": 7,
+      "boneMeasurements": 112,
+      "partMeasurements": 98,
+      "candidates": 3,
+      "partStates": {
+        "partly-occluded": 60,
+        "visible": 32,
+        "occluded": 6
+      },
+      "lengthCandidates": 3,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 28
+    },
+    {
+      "direction": "down",
+      "tag": "water",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 0,
+      "partStates": {
+        "partly-occluded": 61,
+        "visible": 45,
+        "occluded": 6
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 32
+    },
+    {
+      "direction": "down",
+      "tag": "plant",
+      "frames": 7,
+      "boneMeasurements": 112,
+      "partMeasurements": 98,
+      "candidates": 2,
+      "partStates": {
+        "partly-occluded": 54,
+        "visible": 36,
+        "occluded": 8
+      },
+      "lengthCandidates": 2,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 28
+    },
+    {
+      "direction": "down",
+      "tag": "harvest",
+      "frames": 7,
+      "boneMeasurements": 112,
+      "partMeasurements": 98,
+      "candidates": 7,
+      "partStates": {
+        "partly-occluded": 55,
+        "visible": 38,
+        "occluded": 5
+      },
+      "lengthCandidates": 7,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 25
+    },
+    {
+      "direction": "left",
+      "tag": "idle",
+      "frames": 5,
+      "boneMeasurements": 80,
+      "partMeasurements": 70,
+      "candidates": 0,
+      "partStates": {
+        "occluded": 25,
+        "partly-occluded": 25,
+        "visible": 20
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "left",
+      "tag": "walk",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 4,
+      "partStates": {
+        "occluded": 33,
+        "partly-occluded": 49,
+        "visible": 30
+      },
+      "lengthCandidates": 4,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "left",
+      "tag": "run",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 4,
+      "partStates": {
+        "occluded": 37,
+        "partly-occluded": 47,
+        "visible": 28
+      },
+      "lengthCandidates": 4,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "left",
+      "tag": "floor-pickup",
+      "frames": 7,
+      "boneMeasurements": 112,
+      "partMeasurements": 98,
+      "candidates": 2,
+      "partStates": {
+        "occluded": 25,
+        "partly-occluded": 48,
+        "visible": 25
+      },
+      "lengthCandidates": 2,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 26
+    },
+    {
+      "direction": "left",
+      "tag": "floor-putdown",
+      "frames": 5,
+      "boneMeasurements": 80,
+      "partMeasurements": 70,
+      "candidates": 2,
+      "partStates": {
+        "occluded": 18,
+        "partly-occluded": 34,
+        "visible": 18
+      },
+      "lengthCandidates": 2,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 18
+    },
+    {
+      "direction": "left",
+      "tag": "carry-idle",
+      "frames": 4,
+      "boneMeasurements": 64,
+      "partMeasurements": 56,
+      "candidates": 0,
+      "partStates": {
+        "occluded": 12,
+        "partly-occluded": 28,
+        "visible": 16
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 16
+    },
+    {
+      "direction": "left",
+      "tag": "carry-walk",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 0,
+      "partStates": {
+        "partly-occluded": 56,
+        "visible": 32,
+        "occluded": 24
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 32
+    },
+    {
+      "direction": "left",
+      "tag": "dig",
+      "frames": 7,
+      "boneMeasurements": 112,
+      "partMeasurements": 98,
+      "candidates": 1,
+      "partStates": {
+        "occluded": 21,
+        "partly-occluded": 48,
+        "visible": 29
+      },
+      "lengthCandidates": 1,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 28
+    },
+    {
+      "direction": "left",
+      "tag": "water",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 0,
+      "partStates": {
+        "occluded": 36,
+        "partly-occluded": 53,
+        "visible": 23
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 32
+    },
+    {
+      "direction": "right",
+      "tag": "idle",
+      "frames": 5,
+      "boneMeasurements": 80,
+      "partMeasurements": 70,
+      "candidates": 0,
+      "partStates": {
+        "occluded": 25,
+        "partly-occluded": 25,
+        "visible": 20
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "right",
+      "tag": "walk",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 4,
+      "partStates": {
+        "partly-occluded": 49,
+        "visible": 29,
+        "occluded": 34
+      },
+      "lengthCandidates": 4,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "right",
+      "tag": "run",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 4,
+      "partStates": {
+        "occluded": 39,
+        "partly-occluded": 44,
+        "visible": 29
+      },
+      "lengthCandidates": 4,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "right",
+      "tag": "floor-pickup",
+      "frames": 7,
+      "boneMeasurements": 112,
+      "partMeasurements": 98,
+      "candidates": 2,
+      "partStates": {
+        "occluded": 28,
+        "partly-occluded": 45,
+        "visible": 25
+      },
+      "lengthCandidates": 2,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 26
+    },
+    {
+      "direction": "right",
+      "tag": "floor-putdown",
+      "frames": 5,
+      "boneMeasurements": 80,
+      "partMeasurements": 70,
+      "candidates": 2,
+      "partStates": {
+        "occluded": 21,
+        "partly-occluded": 31,
+        "visible": 18
+      },
+      "lengthCandidates": 2,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 18
+    },
+    {
+      "direction": "right",
+      "tag": "carry-idle",
+      "frames": 4,
+      "boneMeasurements": 64,
+      "partMeasurements": 56,
+      "candidates": 0,
+      "partStates": {
+        "occluded": 12,
+        "partly-occluded": 28,
+        "visible": 16
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 16
+    },
+    {
+      "direction": "right",
+      "tag": "carry-walk",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 0,
+      "partStates": {
+        "occluded": 24,
+        "partly-occluded": 56,
+        "visible": 32
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 32
+    },
+    {
+      "direction": "right",
+      "tag": "dig",
+      "frames": 7,
+      "boneMeasurements": 112,
+      "partMeasurements": 98,
+      "candidates": 1,
+      "partStates": {
+        "occluded": 23,
+        "partly-occluded": 47,
+        "visible": 28
+      },
+      "lengthCandidates": 1,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 28
+    },
+    {
+      "direction": "right",
+      "tag": "water",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 0,
+      "partStates": {
+        "occluded": 32,
+        "partly-occluded": 57,
+        "visible": 23
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 32
+    },
+    {
+      "direction": "right",
+      "tag": "fish-cast",
+      "frames": 7,
+      "boneMeasurements": 112,
+      "partMeasurements": 98,
+      "candidates": 0,
+      "partStates": {
+        "occluded": 31,
+        "partly-occluded": 42,
+        "visible": 25
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 28
+    },
+    {
+      "direction": "right",
+      "tag": "fish-wait",
+      "frames": 4,
+      "boneMeasurements": 64,
+      "partMeasurements": 56,
+      "candidates": 0,
+      "partStates": {
+        "occluded": 20,
+        "partly-occluded": 20,
+        "visible": 16
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 16
+    },
+    {
+      "direction": "right",
+      "tag": "fish-reel",
+      "frames": 6,
+      "boneMeasurements": 96,
+      "partMeasurements": 84,
+      "candidates": 0,
+      "partStates": {
+        "occluded": 24,
+        "partly-occluded": 40,
+        "visible": 20
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 24
+    },
+    {
+      "direction": "right",
+      "tag": "chop",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 1,
+      "partStates": {
+        "occluded": 23,
+        "partly-occluded": 57,
+        "visible": 31,
+        "empty-source": 1
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {
+        "empty-source": 1
+      },
+      "targetCandidates": 0,
+      "authoredTargets": 32
+    },
+    {
+      "direction": "up",
+      "tag": "idle",
+      "frames": 5,
+      "boneMeasurements": 80,
+      "partMeasurements": 70,
+      "candidates": 0,
+      "partStates": {
+        "partly-occluded": 38,
+        "visible": 32
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "up",
+      "tag": "walk",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 14,
+      "partStates": {
+        "partly-occluded": 56,
+        "visible": 56
+      },
+      "lengthCandidates": 14,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "up",
+      "tag": "run",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 20,
+      "partStates": {
+        "partly-occluded": 56,
+        "visible": 50,
+        "occluded": 6
+      },
+      "lengthCandidates": 20,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "down-left",
+      "tag": "idle",
+      "frames": 5,
+      "boneMeasurements": 80,
+      "partMeasurements": 70,
+      "candidates": 0,
+      "partStates": {
+        "partly-occluded": 45,
+        "visible": 25
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "down-left",
+      "tag": "walk",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 5,
+      "partStates": {
+        "partly-occluded": 69,
+        "occluded": 8,
+        "visible": 35
+      },
+      "lengthCandidates": 5,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "down-left",
+      "tag": "run",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 3,
+      "partStates": {
+        "partly-occluded": 67,
+        "occluded": 12,
+        "visible": 33
+      },
+      "lengthCandidates": 3,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "down-left",
+      "tag": "floor-pickup",
+      "frames": 7,
+      "boneMeasurements": 112,
+      "partMeasurements": 98,
+      "candidates": 4,
+      "partStates": {
+        "partly-occluded": 55,
+        "visible": 30,
+        "occluded": 13
+      },
+      "lengthCandidates": 4,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 26
+    },
+    {
+      "direction": "down-left",
+      "tag": "floor-putdown",
+      "frames": 5,
+      "boneMeasurements": 80,
+      "partMeasurements": 70,
+      "candidates": 4,
+      "partStates": {
+        "occluded": 10,
+        "partly-occluded": 39,
+        "visible": 21
+      },
+      "lengthCandidates": 4,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 18
+    },
+    {
+      "direction": "down-left",
+      "tag": "carry-idle",
+      "frames": 4,
+      "boneMeasurements": 64,
+      "partMeasurements": 56,
+      "candidates": 0,
+      "partStates": {
+        "occluded": 6,
+        "partly-occluded": 30,
+        "visible": 20
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 16
+    },
+    {
+      "direction": "down-left",
+      "tag": "carry-walk",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 0,
+      "partStates": {
+        "occluded": 17,
+        "partly-occluded": 55,
+        "visible": 40
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 32
+    },
+    {
+      "direction": "down-right",
+      "tag": "idle",
+      "frames": 5,
+      "boneMeasurements": 80,
+      "partMeasurements": 70,
+      "candidates": 0,
+      "partStates": {
+        "partly-occluded": 47,
+        "visible": 23
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "down-right",
+      "tag": "walk",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 5,
+      "partStates": {
+        "partly-occluded": 68,
+        "visible": 36,
+        "occluded": 8
+      },
+      "lengthCandidates": 5,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "down-right",
+      "tag": "run",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 3,
+      "partStates": {
+        "partly-occluded": 65,
+        "visible": 35,
+        "occluded": 12
+      },
+      "lengthCandidates": 3,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "down-right",
+      "tag": "floor-pickup",
+      "frames": 7,
+      "boneMeasurements": 112,
+      "partMeasurements": 98,
+      "candidates": 4,
+      "partStates": {
+        "partly-occluded": 54,
+        "visible": 29,
+        "occluded": 15
+      },
+      "lengthCandidates": 4,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 26
+    },
+    {
+      "direction": "down-right",
+      "tag": "floor-putdown",
+      "frames": 5,
+      "boneMeasurements": 80,
+      "partMeasurements": 70,
+      "candidates": 4,
+      "partStates": {
+        "occluded": 12,
+        "partly-occluded": 38,
+        "visible": 20
+      },
+      "lengthCandidates": 4,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 18
+    },
+    {
+      "direction": "down-right",
+      "tag": "carry-idle",
+      "frames": 4,
+      "boneMeasurements": 64,
+      "partMeasurements": 56,
+      "candidates": 0,
+      "partStates": {
+        "occluded": 10,
+        "partly-occluded": 26,
+        "visible": 20
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 16
+    },
+    {
+      "direction": "down-right",
+      "tag": "carry-walk",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 0,
+      "partStates": {
+        "occluded": 23,
+        "partly-occluded": 55,
+        "visible": 34
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 32
+    },
+    {
+      "direction": "up-left",
+      "tag": "idle",
+      "frames": 5,
+      "boneMeasurements": 80,
+      "partMeasurements": 70,
+      "candidates": 0,
+      "partStates": {
+        "partly-occluded": 35,
+        "visible": 20,
+        "occluded": 15
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "up-left",
+      "tag": "walk",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 7,
+      "partStates": {
+        "partly-occluded": 57,
+        "visible": 31,
+        "occluded": 24
+      },
+      "lengthCandidates": 7,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "up-left",
+      "tag": "run",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 11,
+      "partStates": {
+        "partly-occluded": 61,
+        "visible": 33,
+        "occluded": 18
+      },
+      "lengthCandidates": 11,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "up-left",
+      "tag": "floor-pickup",
+      "frames": 7,
+      "boneMeasurements": 112,
+      "partMeasurements": 98,
+      "candidates": 2,
+      "partStates": {
+        "partly-occluded": 52,
+        "visible": 23,
+        "occluded": 23
+      },
+      "lengthCandidates": 2,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 28
+    },
+    {
+      "direction": "up-left",
+      "tag": "floor-putdown",
+      "frames": 5,
+      "boneMeasurements": 80,
+      "partMeasurements": 70,
+      "candidates": 2,
+      "partStates": {
+        "partly-occluded": 37,
+        "visible": 16,
+        "occluded": 17
+      },
+      "lengthCandidates": 2,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 20
+    },
+    {
+      "direction": "up-left",
+      "tag": "carry-idle",
+      "frames": 4,
+      "boneMeasurements": 64,
+      "partMeasurements": 56,
+      "candidates": 0,
+      "partStates": {
+        "partly-occluded": 36,
+        "visible": 12,
+        "occluded": 8
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 16
+    },
+    {
+      "direction": "up-left",
+      "tag": "carry-walk",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 0,
+      "partStates": {
+        "partly-occluded": 54,
+        "occluded": 33,
+        "visible": 25
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 32
+    },
+    {
+      "direction": "up-right",
+      "tag": "idle",
+      "frames": 5,
+      "boneMeasurements": 80,
+      "partMeasurements": 70,
+      "candidates": 0,
+      "partStates": {
+        "partly-occluded": 35,
+        "visible": 20,
+        "occluded": 15
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "up-right",
+      "tag": "walk",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 7,
+      "partStates": {
+        "partly-occluded": 55,
+        "visible": 32,
+        "occluded": 25
+      },
+      "lengthCandidates": 7,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "up-right",
+      "tag": "run",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 11,
+      "partStates": {
+        "partly-occluded": 60,
+        "occluded": 19,
+        "visible": 33
+      },
+      "lengthCandidates": 11,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 0
+    },
+    {
+      "direction": "up-right",
+      "tag": "floor-pickup",
+      "frames": 7,
+      "boneMeasurements": 112,
+      "partMeasurements": 98,
+      "candidates": 2,
+      "partStates": {
+        "partly-occluded": 48,
+        "visible": 30,
+        "occluded": 20
+      },
+      "lengthCandidates": 2,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 28
+    },
+    {
+      "direction": "up-right",
+      "tag": "floor-putdown",
+      "frames": 5,
+      "boneMeasurements": 80,
+      "partMeasurements": 70,
+      "candidates": 2,
+      "partStates": {
+        "partly-occluded": 33,
+        "visible": 22,
+        "occluded": 15
+      },
+      "lengthCandidates": 2,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 20
+    },
+    {
+      "direction": "up-right",
+      "tag": "carry-idle",
+      "frames": 4,
+      "boneMeasurements": 64,
+      "partMeasurements": 56,
+      "candidates": 0,
+      "partStates": {
+        "partly-occluded": 32,
+        "visible": 20,
+        "occluded": 4
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 16
+    },
+    {
+      "direction": "up-right",
+      "tag": "carry-walk",
+      "frames": 8,
+      "boneMeasurements": 128,
+      "partMeasurements": 112,
+      "candidates": 0,
+      "partStates": {
+        "partly-occluded": 72,
+        "visible": 29,
+        "occluded": 11
+      },
+      "lengthCandidates": 0,
+      "connectionCandidates": 0,
+      "partCandidates": {},
+      "targetCandidates": 0,
+      "authoredTargets": 32
+    }
+  ]
+}

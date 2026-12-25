@@ -34,7 +34,7 @@ create(){
     const tex=scene.textures.get('catalog').get(f.key),r=f.rect,af=animation.frames[i];
     check(af.textureKey==='catalog'&&af.textureFrame===f.key&&af.frame===tex,'wrong authored frame mapping '+clip.name+' '+i);
     check(tex&&tex.cutX===r[0]&&tex.cutY===r[1]&&tex.cutWidth===r[2]&&tex.cutHeight===r[3],'texture rect '+clip.name+' '+i);
-    check(Math.abs(base+Number(af.duration??0)-f.ms)<0.001,'frame duration '+clip.name+' '+i);
+    check(Math.abs((Number(String(Phaser.VERSION).split('.')[0])===4?Number(af.duration??0):base+Number(af.duration??0))-f.ms)<0.001,'frame duration '+clip.name+' '+i);
    }
    const sprite=scene.add.sprite(32+64*(j%4),32+64*Math.floor(j/4),'catalog',clip.frames[0].key);
    const visited=[],observedEvents=[],observedSourceIndices=[];

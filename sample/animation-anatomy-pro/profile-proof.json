@@ -1,0 +1,200 @@
+{
+  "scope": "explicit authored diagnostic ranges only",
+  "results": [
+    {
+      "kind": "human",
+      "bones": 16,
+      "profile": {
+        "name": "human diagnostic only",
+        "checks": [
+          {
+            "name": "Declared rest ratio",
+            "numerator": [
+              "torso",
+              "head"
+            ],
+            "denominator": [
+              "hips",
+              "torso"
+            ],
+            "min": 0.7,
+            "max": 1,
+            "numeratorLength": 6,
+            "denominatorLength": 7,
+            "ratio": 0.857143,
+            "status": "within-range",
+            "candidate": false
+          },
+          {
+            "name": "Out-of-range control",
+            "numerator": [
+              "torso",
+              "head"
+            ],
+            "denominator": [
+              "hips",
+              "torso"
+            ],
+            "min": 2,
+            "max": 8,
+            "numeratorLength": 6,
+            "denominatorLength": 7,
+            "ratio": 0.857143,
+            "status": "outside-range",
+            "candidate": true
+          },
+          {
+            "name": "Unknown denominator control",
+            "numerator": [
+              "torso",
+              "head"
+            ],
+            "denominator": [
+              "hips",
+              "hips"
+            ],
+            "min": 0.7,
+            "max": 1,
+            "numeratorLength": 6,
+            "denominatorLength": 0,
+            "ratio": null,
+            "status": "unknown",
+            "candidate": null
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "kind": "chicken",
+      "bones": 7,
+      "profile": {
+        "name": "chicken diagnostic only",
+        "checks": [
+          {
+            "name": "Declared rest ratio",
+            "numerator": [
+              "near-ankle",
+              "near-toe"
+            ],
+            "denominator": [
+              "neck",
+              "crown"
+            ],
+            "min": 0.3,
+            "max": 0.5,
+            "numeratorLength": 2,
+            "denominatorLength": 5,
+            "ratio": 0.4,
+            "status": "within-range",
+            "candidate": false
+          },
+          {
+            "name": "Out-of-range control",
+            "numerator": [
+              "near-ankle",
+              "near-toe"
+            ],
+            "denominator": [
+              "neck",
+              "crown"
+            ],
+            "min": 2,
+            "max": 8,
+            "numeratorLength": 2,
+            "denominatorLength": 5,
+            "ratio": 0.4,
+            "status": "outside-range",
+            "candidate": true
+          },
+          {
+            "name": "Unknown denominator control",
+            "numerator": [
+              "near-ankle",
+              "near-toe"
+            ],
+            "denominator": [
+              "neck",
+              "neck"
+            ],
+            "min": 0.3,
+            "max": 0.5,
+            "numeratorLength": 2,
+            "denominatorLength": 0,
+            "ratio": null,
+            "status": "unknown",
+            "candidate": null
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sourceUnchanged": true
+    },
+    {
+      "kind": "gazelle",
+      "bones": 19,
+      "profile": {
+        "name": "gazelle diagnostic only",
+        "checks": [
+          {
+            "name": "Declared rest ratio",
+            "numerator": [
+              "near-fore-knee",
+              "near-fore-hoof"
+            ],
+            "denominator": [
+              "far-fore-knee",
+              "far-fore-hoof"
+            ],
+            "min": 1.3,
+            "max": 1.6,
+            "numeratorLength": 9.055385,
+            "denominatorLength": 6.082763,
+            "ratio": 1.488696,
+            "status": "within-range",
+            "candidate": false
+          },
+          {
+            "name": "Out-of-range control",
+            "numerator": [
+              "near-fore-knee",
+              "near-fore-hoof"
+            ],
+            "denominator": [
+              "far-fore-knee",
+              "far-fore-hoof"
+            ],
+            "min": 2,
+            "max": 8,
+            "numeratorLength": 9.055385,
+            "denominatorLength": 6.082763,
+            "ratio": 1.488696,
+            "status": "outside-range",
+            "candidate": true
+          },
+          {
+            "name": "Unknown denominator control",
+            "numerator": [
+              "near-fore-knee",
+              "near-fore-hoof"
+            ],
+            "denominator": [
+              "far-fore-knee",
+              "far-fore-knee"
+            ],
+            "min": 1.3,
+            "max": 1.6,
+            "numeratorLength": 9.055385,
+            "denominatorLength": 0,
+            "ratio": null,
+            "status": "unknown",
+            "candidate": null
+          }
+        ],
+        "candidateCount": 1
+      },
+      "sourceUnchanged": true
+    }
+  ]
+}
