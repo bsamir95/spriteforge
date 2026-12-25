@@ -1025,6 +1025,8 @@ function reuseRigDialog(a,templates,apply){
     opts('templateId','Rig template',templates.map(x=>[x.id,x.name]),templates[0].id,label=>label)+
     field('name','Asset name',(a.name+' rig').slice(0,96),'text','required maxlength="96"')+
     info('Creates a separate asset with your artwork and the selected template poses. No donor pixels are imported.')+
+    '<label class="toggle"><input name="rigOnly" type="checkbox">'+esc(t('Prepare skeleton only (no motion clips)'))+'</label>'+
+    info('Skeleton-only preparation keeps one neutral frame for manual binding. Motion reuse needs visible artwork on at least one bound layer.')+
     '<div data-rig-mapping></div><div data-rig-tags></div>'+
     info('A single flat image cannot articulate independently. Separate body parts into editable layers before binding them.')+
     '<p class="muted" data-rig-coverage aria-live="polite"></p>',
@@ -1032,11 +1034,11 @@ function reuseRigDialog(a,templates,apply){
       const donor=templates.find(x=>x.id===f.templateId)
       const layerMap=Object.fromEntries(a.layers.flatMap((l,i)=>f['rigLayer'+i]?[[l.id,f['rigLayer'+i]]]:[]))
       const tags=[...form.querySelectorAll('[data-rig-tags] input:checked')].map(x=>x.value)
-      if(!tags.length){form.querySelector('#err').textContent=t('Select at least one motion clip.');return false}
+      if(!f.rigOnly&&!tags.length){form.querySelector('#err').textContent=t('Select at least one motion clip.');return false}
       if(new Set(Object.values(layerMap)).size!==Object.values(layerMap).length){form.querySelector('#err').textContent=t('Choose one artwork layer for each template slot');return false}
       const matches=a.layers.some(l=>donor.layers.filter(x=>x.name===l.name).length===1&&a.layers.filter(x=>x.name===l.name).length===1&&donor.skeleton.bindings.some(b=>donor.layers.find(x=>x.id===b.layerId)?.name===l.name))
-      if(!Object.keys(layerMap).length&&!matches){form.querySelector('#err').textContent=t('Bind at least one artwork layer to a template bone.');return false}
-      await apply('skeleton.reuse',{templateId:donor.id,name:f.name,layerMap,tags},true)
+      if(!f.rigOnly&&!Object.keys(layerMap).length&&!matches){form.querySelector('#err').textContent=t('Bind at least one artwork layer to a template bone.');return false}
+      await apply('skeleton.reuse',{templateId:donor.id,name:f.name,layerMap,...(f.rigOnly?{rigOnly:true}:{tags})},true)
     },true)
   const form=$('dialog form'),mapping=form.querySelector('[data-rig-mapping]'),tagsPanel=form.querySelector('[data-rig-tags]'),coverage=form.querySelector('[data-rig-coverage]')
   function rebuild(){
@@ -1056,7 +1058,13 @@ function reuseRigDialog(a,templates,apply){
     }
     mapping.onchange=refresh;refresh()
   }
-  form.elements.templateId.onchange=rebuild;rebuild()
+  const mode=()=>{
+    tagsPanel.hidden=form.elements.rigOnly.checked
+    form.querySelector('.actions .primary').textContent=t(form.elements.rigOnly.checked?'Prepare skeleton only':'Create')
+    form.querySelector('#err').textContent=''
+  }
+  form.elements.rigOnly.onchange=mode
+  form.elements.templateId.onchange=rebuild;rebuild();mode()
 }
 
 function referenceImportDialog() {

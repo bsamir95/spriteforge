@@ -1,0 +1,25 @@
+✔ custom character keeps originals, previews atomically and exports four unrigged views (927.626669ms)
+✔ rig template maps custom layer IDs without changing the master or copying tool cels (886.850169ms)
+✔ native right chop: missing axe artwork blocks event-bearing append; reviewed strip preserves pose and timing, complete art exact (7539.496864ms)
+✔ eventless raster-dependent clips still append; partial artwork with otherwise no omitted raster key blocks generic event (218.872166ms)
+✔ native imported artwork cannot silently copy motion without usable bindings; rig-only is explicit and neutral (6780.334506ms)
+✔ skeletal traveler keeps planted feet in world space and waters with the same rig (1381.405926ms)
+✔ tool study keeps both grips on the axe through chop and changes tools cleanly (1090.578861ms)
+✔ Orchard Keeper reuses the humanoid with independent braid and coat animation (1082.422392ms)
+✔ custom artwork can reuse a template and author a skeleton from its own layers (244.571299ms)
+✔ farming study hands off a basket without slipping or changing poses across clips (3327.949081ms)
+✔ plant and harvest hand off crop artwork on their game event frames (1440.276774ms)
+✔ side-facing farm rigs reflect artwork and keep the hoe grip on contact (6256.686198ms)
+✔ rear Orchard Keeper boots remain visible in every walk and run frame (1397.357708ms)
+✔ e9f24c2 baseline plus reviewed optional fields: every prior registered ID, schema, annotation, effect and full/compact startup retained (5198.883868ms)
+✔ legacy exact, filter, keyword, pagination and no-match responses stay unchanged (565.538359ms)
+✔ curated workflow intent returns actual exact tools, filters and pages without unrelated fallback (151.887852ms)
+✔ agent intent discovery parity: actual SDK, CLI, REST, compact lean MCP; read-only project state (4115.787701ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25372.602766

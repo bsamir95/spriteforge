@@ -151,6 +151,11 @@ const disconnectedReviewAdditions={
 }
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(x.name==='skeleton.reuse'){
+  assert.equal(hash(schema),'a99534feab33319f541d7fab5be18eb3628e111757dc6a9a5954a8c62e36c137','reviewed explicit rig-only preparation input')
+  assert.deepEqual(schema.properties.rigOnly,{type:'boolean'})
+  assert.ok(!schema.required?.includes('rigOnly'));delete schema.properties.rigOnly
+ }
  // Reviewed selective pose copy/reset and frame-local attachment edits:
  // exactly one new literal and explicitly optional fields in each existing tool.
  if(x.name==='timeline.selection'){

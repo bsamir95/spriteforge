@@ -185,21 +185,27 @@ edit(
 
 register(
   'skeleton.reuse',
-  'Create a separate character from base artwork and an equal-size skeleton template. Bind layers with matching names and reuse its pose timelines.',
-  { ...asset, templateId: id, name: label.optional(), layerMap: z.record(id, id).optional(), tags: z.array(label).min(1).max(32).optional() },
+  'Create a separate character from equal-size base artwork. Motion reuse requires at least one usable visible artwork binding; rigOnly=true copies a neutral skeleton without motion clips for manual setup.',
+  { ...asset, templateId: id, name: label.optional(), layerMap: z.record(id, id).optional(), tags: z.array(label).min(1).max(32).optional(), rigOnly: z.boolean().optional() },
   { assetId: 'custom-character', templateId: 'rig-template' },
   ({ p, store }, o) => {
     const art = findAsset(p, o.assetId), donor = findAsset(p, o.templateId)
     check(donor.skeleton, 'Choose a template with a skeleton')
     check(art.width === donor.width && art.height === donor.height, 'Match the template canvas size before reusing its skeleton')
+    if (o.rigOnly) {
+      check(!o.tags, 'Rig-only preparation does not copy motion clips')
+      check(art.frames.length === 1 && !art.skeleton && !art.rigs?.length &&
+        art.layers.every(layer => !layer.attachment) && !Object.keys(art.frames[0].overrides ?? {}).length,
+      'Rig-only preparation requires static unrigged artwork with no frame overrides')
+    }
     const fork = store.add(p, o.name || art.name + ' rig', art.category, art.layers.map((layer) => ({
       name: layer.name, image: store.pixels(art, layer.pixels),
     })), {
       source: 'Skeleton template',
       anchor: donor.anchor,
       references: [...new Set([art.id, donor.id])],
-      clips: donor.clips ? structuredClone(donor.clips) : undefined,
-      poseLibrary: donor.poseLibrary ? structuredClone(donor.poseLibrary) : undefined,
+      clips: !o.rigOnly && donor.clips ? structuredClone(donor.clips) : undefined,
+      poseLibrary: !o.rigOnly && donor.poseLibrary ? structuredClone(donor.poseLibrary) : undefined,
     })
     const layers = new Map()
     const duplicates = new Set()
@@ -227,13 +233,6 @@ register(
       for (const [key, value] of match) if (value === target) match.delete(key)
       match.set(templateId, target)
     }
-    const filter = o.tags ? new Set(o.tags) : null
-    const frameMap = new Map(donor.frames.flatMap(({ tag }, index) => !filter || filter.has(tag) ? [[index, 0]] : []))
-    let position = 0
-    for (const index of frameMap.keys()) frameMap.set(index, position++)
-    check(position > 0 && (!filter || o.tags.every((tag) => clipOrder(donor, tag).length)), 'Choose existing template clips')
-    if (filter && fork.clips) fork.clips = fork.clips.filter(({ tag }) => filter.has(tag)).map((clip) =>
-      clip.order ? { ...clip, order: clip.order.map((index) => frameMap.get(index)) } : clip)
     fork.skeleton = {
       ...(donor.skeleton.mirrorX ? { mirrorX: true } : {}),
       bones: structuredClone(donor.skeleton.bones),
@@ -242,6 +241,27 @@ register(
         match.has(layerId) ? [{ ...structuredClone(binding), layerId: match.get(layerId) }] : [],
       ),
     }
+    // A name match alone is not usable: blank, hidden, masked-out or
+    // off-canvas bindings cannot make the copied pose visible. Inspect the
+    // actual placed native layer at neutral rest, not donor pixels.
+    const usableBindings = fork.skeleton.bindings.filter(({ layerId }) => {
+      const layer = fork.layers.find(l => l.id === layerId)
+      if (!layer.visible || layer.opacity <= 0) return false
+      const image = store.render(fork, 0, layerId)
+      return image.data.some((alpha, i) => i % 4 === 3 && Math.round(alpha * layer.opacity) > 0)
+    }).length
+    const coverage = { boundLayers: fork.skeleton.bindings.length, usableBindings }
+    if (o.rigOnly) {
+      return { ...result(fork), reuse: { mode: 'rig-only', ...coverage, copiedMotionFrames: 0 } }
+    }
+    check(usableBindings > 0, 'Motion reuse requires at least one visible, nonempty bound artwork layer. Separate or map artwork layers, or choose rig-only preparation.')
+    const filter = o.tags ? new Set(o.tags) : null
+    const frameMap = new Map(donor.frames.flatMap(({ tag }, index) => !filter || filter.has(tag) ? [[index, 0]] : []))
+    let position = 0
+    for (const index of frameMap.keys()) frameMap.set(index, position++)
+    check(position > 0 && (!filter || o.tags.every((tag) => clipOrder(donor, tag).length)), 'Choose existing template clips')
+    if (filter && fork.clips) fork.clips = fork.clips.filter(({ tag }) => filter.has(tag)).map((clip) =>
+      clip.order ? { ...clip, order: clip.order.map((index) => frameMap.get(index)) } : clip)
     fork.frames = donor.frames.filter((_, index) => frameMap.has(index)).map(({ tag, duration, event, bonePose, ikTargets, layerOrder }) => ({
       tag, duration, event,
       ...(bonePose ? { bonePose: structuredClone(bonePose) } : {}),
@@ -249,7 +269,7 @@ register(
       ...(layerOrder ? { layerOrder: layerOrder.map((id) => match.get(id)).filter(Boolean) } : {}),
       overrides: {},
     }))
-    return result(fork)
+    return { ...result(fork), reuse: { mode: 'motion', ...coverage, copiedMotionFrames: fork.frames.length } }
   },
 )
 
