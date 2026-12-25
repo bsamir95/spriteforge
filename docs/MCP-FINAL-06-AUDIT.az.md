@@ -54,3 +54,47 @@ Python sınağı üçün asılılıqlar ayrıca quraşdırılmalıdır; Python o
 Real CLI `list/help` və lokal REST `GET /api/tools` nəticələri bütün 374 standart alətin tam deskriptoruna bərabərdir; eyni JSON SHA-256: `cc11918aab1d7edbf4fe602ef39fa46070d180438f0a983df8849103aba9dd6d`. Hər alətin annotasiyası elan edilmiş effekt növünə uyğundur. Hər 374 alət üçün REST naməlum parametrdə 400 cavabı, SDK isə eyni kodla exception qaytarır. Hər iki yeni yaddaş bazasında versiya dəyişməyib. Bu mənfi müqavilə sınağıdır; hər alətin hər səthdə bütün uğurlu parametr kombinasiyası sınağı deyil.
 
 `node sample/mcp-final-06-audit/surface-parity.mjs /tmp/spriteforge-mcp-audit` ilə təkrarlanır; `surface-parity-matrix.json` və `surface-parity-summary.json` sübutları əlavə olunub.
+
+## Tam davranış sınağının iz matrisi
+
+Baza `182b972a` ayrıca worktree-də, 3 paralel test prosesi limiti ilə, könüllü Python və tileset route yoxlaması aktiv olaraq sınaqdan keçirildi. Müvəqqəti ölçmə örtüyü yalnız Engine.call/execute nəticəsinin alət adı, actor, ok və xəta kodunu yazırdı; parametrlər, şəkil, token və digər payload-lar qeydə alınmadı. Örtük məhsul koduna commit edilmədi. **1003/1003 test keçdi, 0 uğursuz, 0 buraxılmış**; paylaşılan hesablama mühitində 1763,9048 saniyə (29 dəqiqə 24 saniyə).
+
+- 30 522 icra izi (call və execute eyni əməliyyatı iki dəfə saya bilər; bu, test/assertion sayı deyil).
+- Tam suite-də faktiki uğurlu Engine cavabı müşahidə edilən **352 fərqli alət**; uğursuz/xəta cavabı müşahidə edilən **219 fərqli alət**. Bu qruplar üst-üstə düşür.
+- Test mənbəsində dəqiq alət adı olan **356 fərqli alət**. Mənbə adı təkbaşına icra və ya davranış sübutu deyil.
+- Tam suite izi, müstəqil nümunə sınağı və könüllü Python nəticələri birgə götürüldükdə **375/377 alətdə ən azı bir lokal uğurlu cavab** müşahidə edildi. Bütün alətlər üzrə deskriptor və mənfi giriş sınağı ayrıca təsdiqlənib.
+- **Uğurlu cavabı müşahidə edilməmiş dəqiq iki alət:** `autotile.validate_tileset` (nümunəsində `tiles` asset-i mövcud deyil, NOT_FOUND), `building_constructor.placement` (nümunəsində `saved-building` mövcud deyil, NOT_FOUND). Hər ikisinə real mənfi çağırış, discovery və sxem uyğunluğu yoxlanıb, lakin pozitiv icra nəticəsi yoxdur. Alt alqoritmin başqa yolla testini bu alətin uğuru kimi saymırıq.
+
+`sample/mcp-final-06-audit/tool-matrix.json` hər 377 ID üçün nəticəni, test actor-larını, xəta kodlarını və statik test fayl adlarını verir. `behavior-summary.json` tam sınağın sayları və xam məlumat SHA-256-larıdır. Xam iz və sınaq log-u təkrarlana bilən sıxılmış sənədlərdir; bunlar runtime npm paketinə daxil edilmir.
+
+Müvəqqəti örtüyün təkrar qurulması (yalnız ayrı worktree-də `core/registry.js` sonuna; sınaqdan sonra tam geri qaytarılmalıdır):
+
+```js
+if (process.env.SPRITEFORGE_AUDIT_TRACE) {
+  const { appendFileSync } = await import('node:fs')
+  const path = process.env.SPRITEFORGE_AUDIT_TRACE
+  const trace = entry => appendFileSync(path, JSON.stringify(entry) + '\\n')
+  const origCall = Engine.prototype.call, origExecute = Engine.prototype.execute
+  Engine.prototype.call = function(name,args,actor,prepared) {
+    const r = origCall.call(this,name,args,actor,prepared)
+    trace({route:'call',tool:name,actualTool:r.tool,actor:actor??'cli',ok:r.ok,code:r.error?.code})
+    return r
+  }
+  Engine.prototype.execute = async function(name,args,actor) {
+    const r = await origExecute.call(this,name,args,actor)
+    trace({route:'execute',tool:name,actualTool:r.tool,actor:actor??'cli',ok:r.ok,code:r.error?.code})
+    return r
+  }
+}
+```
+
+```sh
+SPRITEFORGE_TILESET_ROUTE_CHECK=1 SPRITEFORGE_TEST_PYTHON=/path/to/python \\
+SPRITEFORGE_AUDIT_TRACE=/tmp/spriteforge-trace.jsonl \\
+node --test --test-concurrency=3 tests/*.test.js > /tmp/spriteforge-suite.log
+node sample/mcp-final-06-audit/aggregate-trace.mjs \\
+  sample/mcp-final-06-audit/tool-probe-matrix.json \\
+  /tmp/spriteforge-trace.jsonl /tmp/spriteforge-mcp-audit /tmp/spriteforge-suite.log
+```
+
+Bu suite lokal düzəlişdən əvvəlki bazanın tam izidir; düzəlişin iki yeni regressiya sınağı ayrıca keçib. Son birləşdirilmiş 0.6 namizədin suite nəticəsini release rəhbəri ayrıca verməlidir. Auditorun faktiki nəticələri məhz bu sənəddəki hədlərlə məhdudlaşır.
