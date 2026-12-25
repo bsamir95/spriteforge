@@ -1,0 +1,48 @@
+✔ animation engine and directional ZIP bytes are reproducible across wall clock changes (3190.378004ms)
+✔ animation QA reports evidence per clip position and never implies visual approval (948.766548ms)
+✔ authored planted-foot drift measures world speed and non-uniform frame durations (276.112382ms)
+✔ linked audit synchronizes independent views into a real PNG and flags missing requested clips (148.195637ms)
+✔ attachment audit identifies the exact frame where a support hand misses its socket (147.035963ms)
+✔ visual jitter review isolates a shifted pose without flagging clean or intentional changing art (152.63959ms)
+✔ Orc walk master catches an off-palette pixel and 2px registration fault without rejecting other poses (639.977698ms)
+✔ compact lean MCP preserves palette and anchor evidence with a native contact sheet (1340.403335ms)
+✔ a modular character swaps wardrobe parts and hair colors without changing its animations (15453.350551ms)
+✔ four modular facings share clips, short arms, appearance slots and stable tool contacts (20864.643779ms)
+✔ actual 16px compact eight-view palette variants preserve all native layers, motion, source and atomic Undo (4255.661177ms)
+✔ actual 32px eight-view matrix: strict source edge refusal, explicit exact all-frame edge preservation, and no new alpha (38672.671765ms)
+✔ edge-preserve rejects newly enabled edge-touching layers even in an unreviewed Idle frame (708.985394ms)
+✔ actual compact matrix preview PNG, validation and token are identical SDK/CLI/REST/lean MCP (6129.170268ms)
+✔ Orc matrix shows six distinct four-view walk kits and saves all in one undo (25905.084853ms)
+✔ compact lean MCP previews and commits the same native Orc matrix (22858.838703ms)
+✔ engine clip names depend only on exact asset identity and tag, not pack ordering (802.549147ms)
+✔ extended clips give each linked view real editable poses and do not replace the default pack (11726.906652ms)
+✔ archetype clothing is separate and preset roles look different at native size (562.224684ms)
+✔ bounded two-bone mesh bends the posed raster without introducing colors, stays transparent, and remaps brush corrections (572.631305ms)
+✔ mesh draft preview is isolated, valid rigs roundtrip, invalid mesh payloads fail, and reflected pose mirrors exact pixels (351.904698ms)
+✔ Parts export reconstructs changing mesh poses and reuses identical posed cels (363.245854ms)
+✔ pose library round trip, mirrored cross-rig apply and timing/pixel edit independence (1086.13829ms)
+✔ local FK/IK bounds retain authored keys and survive export; unreachable IK is reported (242.271783ms)
+✔ contact lock compensates variable frame durations and rejects partial unreachable changes (224.969423ms)
+✔ numeric humanoid proportions create a separate editable asset with fitted contacts (1256.651434ms)
+✔ symbolic bone and IK chain rename preserves full native FK/IK, mesh, sockets and saved poses; undo/redo/export (948.08035ms)
+✔ actual native eight-view knight renames all views in one revision, no changed PNGs, while single-view rename is refused (16723.737219ms)
+✔ real four-view V3 FK/IK chain rename preserves 104 native frames and fails atomically when a member is approved (11251.318014ms)
+✔ skeletal traveler keeps planted feet in world space and waters with the same rig (1869.130837ms)
+✔ tool study keeps both grips on the axe through chop and changes tools cleanly (1154.645237ms)
+✔ Orchard Keeper reuses the humanoid with independent braid and coat animation (1016.691686ms)
+✔ custom artwork can reuse a template and author a skeleton from its own layers (336.265452ms)
+✔ farming study hands off a basket without slipping or changing poses across clips (1675.039692ms)
+✔ plant and harvest hand off crop artwork on their game event frames (971.261674ms)
+✔ side-facing farm rigs reflect artwork and keep the hoe grip on contact (5193.902874ms)
+✔ rear Orchard Keeper boots remain visible in every walk and run frame (1805.253001ms)
+✔ discrete selection edits and duplicates stay atomic, preserve clip order and undo as one operation (564.513477ms)
+✔ copying a pose onto multiple frames never copies cel pixels, duration, events or tags (166.06291ms)
+✔ custom easing uses authored elapsed time and preserves cel pixels and endpoint keys (155.795725ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53608.252573

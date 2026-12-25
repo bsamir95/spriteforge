@@ -55,6 +55,9 @@ export function leanMcpResponse(response) {
     Object.assign(summary,pick(result,['reviewedVersion','reviewToken','frameCount','maxContactError','donorArtworkTransferred','targetCelLinksDetached']))
     summary.motionPack=result.rows.map(r=>({tag:r.tag,frames:r.frames.length,occurrences:r.destinationOrder.length,
       distinctRenders:r.distinctRenders,rasterDependent:r.rasterDependent,warnings:r.warnings,omittedChannels:r.omittedChannels}))
+    if(result.retarget)summary.retarget={method:result.retarget.method,rootScale:result.retarget.rootScale,
+      mappedBones:result.retarget.boneMap.length,mappedChains:result.retarget.chainMap.length,
+      maxAlignmentError:result.maxAlignmentError,policy:result.retarget.policy}
     summary.note=result.note
   }
   if(response.tool==='quality.review_style_pack'){

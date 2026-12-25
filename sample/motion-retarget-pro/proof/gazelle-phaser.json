@@ -1,0 +1,109 @@
+{
+  "eventFramebufferScreenshots": [],
+  "clipCount": 2,
+  "frameCount": 9,
+  "fullActualPlayback": true,
+  "textureRectsExact": true,
+  "frameDurationExact": true,
+  "eventCallbacksExact": true,
+  "sourceIndicesExact": true,
+  "zipSha256": "0aca55022114ea24d83d4352c9324eea393027c068ead8b5808a3d2af4efef8e",
+  "missedClips": [],
+  "clips": [
+    {
+      "clip": "clip_12_7870ef77-45f_Neutral",
+      "tag": "Neutral",
+      "direction": "right",
+      "frames": 1,
+      "loop": false,
+      "order": [
+        0
+      ],
+      "missing": [],
+      "durationMs": 500,
+      "events": [],
+      "observedEvents": [],
+      "observedSourceIndices": [
+        0
+      ],
+      "sourceIndices": [
+        0
+      ]
+    },
+    {
+      "clip": "clip_12_7870ef77-45f_Run",
+      "tag": "Run",
+      "direction": "right",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 556,
+      "events": [
+        {
+          "position": 0,
+          "event": "reach"
+        },
+        {
+          "position": 1,
+          "event": "front_contact"
+        },
+        {
+          "position": 5,
+          "event": "hind_contact"
+        },
+        {
+          "position": 7,
+          "event": "flight"
+        }
+      ],
+      "observedEvents": [
+        {
+          "position": 0,
+          "event": "reach"
+        },
+        {
+          "position": 1,
+          "event": "front_contact"
+        },
+        {
+          "position": 5,
+          "event": "hind_contact"
+        },
+        {
+          "position": 7,
+          "event": "flight"
+        }
+      ],
+      "observedSourceIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sourceIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ]
+}

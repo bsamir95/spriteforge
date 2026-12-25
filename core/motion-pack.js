@@ -6,12 +6,14 @@ import { clipOrder, clipSettings } from './clips.js'
 import { validateClips } from './clip-edit.js'
 import { rigSignature } from './clip-motion.js'
 import { skeletonContacts } from './skeleton.js'
+import { motionRetargetSchema, prepareMotionRetarget } from './motion-retarget.js'
 import { digest, editable, findAsset } from './store.js'
 
 const shape = {
   sourceAssetId: id,
   tags: z.array(label).min(1).max(16),
   targetFrame: frameIndex.default(0),
+  retarget: motionRetargetSchema,
 }
 const example = { assetId:'target', sourceAssetId:'motion-source', tags:['walk','run'], targetFrame:0 }
 const token = z.string().regex(/^[a-f0-9]{64}$/)
@@ -52,7 +54,7 @@ function prepare(ctx, target, o) {
   const source=findAsset(ctx.p,o.sourceAssetId), base=target.frames[o.targetFrame]
   check(source.id!==target.id,'Choose a different authored motion source')
   check(source.skeleton && target.skeleton && target.skeleton.bindings.length &&
-    rigSignature(source)===rigSignature(target),
+    (o.retarget||rigSignature(source)===rigSignature(target)),
     'Motion pack requires matching bone geometry, facing and canvas, with bound target artwork')
   check(base && neutral(base),'Choose a neutral target drawing with no active bone displacement, rotation or IK targets')
   check(!target.styleFamily,'Duplicate the linked Style Family view before adding animated clips')
@@ -60,6 +62,8 @@ function prepare(ctx, target, o) {
   check(o.tags.every(tag=>!target.frames.some(f=>f.tag===tag)&&!clipSettings(target,tag)),
     'Choose new clip tags only; motion pack never overwrites existing clips')
   const targetFacing=facing(target,base.tag), specs=[]
+  if(o.retarget)check(targetFacing!=='none','Retarget requires a declared directional facing')
+  const retarget=o.retarget?prepareMotionRetarget(source,target,o.retarget):null
   let total=0
   for(const tag of o.tags) {
     const sourceOrder=clipOrder(source,tag), settings=clipSettings(source,tag)
@@ -98,8 +102,11 @@ function prepare(ctx, target, o) {
       if(base.layerOrder!==undefined)n.layerOrder=structuredClone(base.layerOrder)
       if(base.rigAngles!==undefined)n.rigAngles=structuredClone(base.rigAngles)
       if(f.event!==undefined)n.event=f.event
-      if(f.bonePose!==undefined)n.bonePose=structuredClone(f.bonePose)
-      if(f.ikTargets!==undefined)n.ikTargets=structuredClone(f.ikTargets)
+      if(retarget)Object.assign(n,retarget.transform(f))
+      else {
+        if(f.bonePose!==undefined)n.bonePose=structuredClone(f.bonePose)
+        if(f.ikTargets!==undefined)n.ikTargets=structuredClone(f.ikTargets)
+      }
       mapped.set(sourceIndex,frames.length)
       frames.push(n)
     }
@@ -119,12 +126,14 @@ function prepare(ctx, target, o) {
   for(const [rowIndex,row] of rows.entries()) {
     const renders=new Map()
     row.frames=[];row.edgeFrames=[];row.blankFrames=[];row.maxContactError=0
+    if(retarget)row.maxAlignmentError=0
     for(const [sourceIndex,index] of row.mapped) {
       const f=frames[index], image=ctx.store.render(proposed,index), b=bounds(image)
       renders.set(index,image)
       if(!b)row.blankFrames.push(index)
       else if(b.x===0||b.y===0||b.x+b.w===image.w||b.y+b.h===image.h)row.edgeFrames.push(index)
       row.maxContactError=Math.max(row.maxContactError,...skeletonContacts(target.skeleton,f).map(c=>c.error))
+      if(retarget)row.maxAlignmentError=Math.max(row.maxAlignmentError,retarget.alignmentError(f))
       row.frames.push({index,sourceIndex,duration:f.duration,...(f.event!==undefined?{event:f.event}:{}),rgbaSha256:digest(image.data)})
     }
     row.distinctRenders=new Set(row.frames.map(f=>f.rgbaSha256)).size
@@ -135,32 +144,36 @@ function prepare(ctx, target, o) {
       ...(row.edgeFrames.length?['canvas-edge-contact']:[]),
       ...(row.blankFrames.length?['blank-frame']:[]),
       ...(row.maxContactError>.01?['unreachable-ik-target']:[]),
+      ...(retarget&&row.maxAlignmentError>.01?['unreachable-ik-alignment']:[]),
+      ...(retarget&&row.frames.some(f=>has(frames[f.index].ikTargets))?['retargeted-ik-not-world-lock']:[]),
     ]
     for(const {index,column} of row.shown)blit(strip,renders.get(index),column*target.width,rowIndex*target.height)
     delete row.mapped;delete row.unique
   }
   const reviewToken=digest(JSON.stringify({projectId:ctx.p.id,version:ctx.row.version,assetId:target.id,
-    sourceAssetId:source.id,targetFrame:o.targetFrame,tags:o.tags,rows}))
+    sourceAssetId:source.id,targetFrame:o.targetFrame,tags:o.tags,rows,...(retarget?{retarget:retarget.summary}:{})}))
   const metadata={columns,rows,frameCount:total,reviewedVersion:ctx.row.version,reviewToken,
     maxContactError:Math.max(0,...rows.map(r=>r.maxContactError)),donorArtworkTransferred:false,targetCelLinksDetached,
+    ...(retarget?{retarget:retarget.summary,maxAlignmentError:Math.max(0,...rows.map(r=>r.maxAlignmentError))}:{}),
     note:'Only authored donor skeletal keys, clip order, timing and frame events are transferred. Target local drawing is reused; appended frame cels are independent of old linked cels. No donor artwork, props, contact gameplay or audio is synthesized.'}
   return {frames,clips,metadata,strip}
 }
 register('timeline.preview_motion_pack',
-  'Preview adding selected named authored skeletal clips as new editable frames on a compatible neutral target drawing; preserve donor timing, event and playback order but never donor artwork or action props. Reports omitted donor channels and destination pixel evidence; no project writes.',
+  'Preview adding selected named authored skeletal clips as new editable frames on a compatible neutral target drawing or an explicitly mapped proportion-only rig; preserve donor timing, event and playback order but never donor artwork or action props. Reports omitted donor channels and destination pixel evidence; no project writes.',
   {...asset,...shape},example,
   (ctx,o)=>{
     const {metadata,strip}=prepare(ctx,findAsset(ctx.p,o.assetId),o)
     return {...metadata,mimeType:'image/png',fileName:'motion-pack-preview.png',data:png(strip).toString('base64')}
   },'read')
 edit('timeline.apply_motion_pack',
-  'Atomically append the reviewed compatible authored motion pack, copying only skeletal keys, clip timing, frame events and playback order. Existing target artwork, clips and source are untouched. Requires exact preview token and project version.',
+  'Atomically append the reviewed compatible or explicitly retargeted authored motion pack, copying only skeletal keys, clip timing, frame events and playback order. Existing target artwork, clips and source are untouched. Requires exact preview token and project version.',
   {...shape,reviewToken:token},{...example,reviewToken:'0'.repeat(64),expectedVersion:1},
   (ctx,o,target)=>{
     check(o.expectedVersion!==undefined,'Preview the motion pack and include its reviewed project version')
     const {frames,clips,metadata}=prepare(ctx,target,o)
     check(o.reviewToken===metadata.reviewToken,'Motion pack preview changed; review the current selection first','CONFLICT')
     check(metadata.maxContactError<=.01,'The proposed motion contains an unreachable IK target')
+    if(o.retarget)check(metadata.maxAlignmentError<=.01,'The proposed motion contains an unreachable IK attachment alignment')
     check(metadata.rows.every(r=>!r.blankFrames.length),'The proposed pack has blank frames; review target drawing and pose before applying')
     target.frames=frames;target.clips=clips
     return metadata

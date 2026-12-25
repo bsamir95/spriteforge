@@ -1,0 +1,200 @@
+{
+  "scope": "Native gazelle with authored hind-hock and tail-tip rest length changes; no automatic cross-species retarget.",
+  "sourceUnchanged": true,
+  "baseUnchanged": true,
+  "portableExact": true,
+  "edges": 0,
+  "unique": 8,
+  "distinct": 8,
+  "engines": {
+    "godot": {
+      "clips": 2,
+      "occurrences": 9
+    },
+    "phaser": {
+      "clips": 2,
+      "occurrences": 9
+    }
+  },
+  "retarget": {
+    "method": "proportion-only-v1",
+    "rootScale": 1,
+    "boneMap": [
+      {
+        "sourceBoneId": "far-fore-hoof",
+        "targetBoneId": "far-fore-hoof"
+      },
+      {
+        "sourceBoneId": "far-fore-knee",
+        "targetBoneId": "far-fore-knee"
+      },
+      {
+        "sourceBoneId": "far-fore-shoulder",
+        "targetBoneId": "far-fore-shoulder"
+      },
+      {
+        "sourceBoneId": "far-hind-hip",
+        "targetBoneId": "far-hind-hip"
+      },
+      {
+        "sourceBoneId": "far-hind-hock",
+        "targetBoneId": "far-hind-hock"
+      },
+      {
+        "sourceBoneId": "far-hind-hoof",
+        "targetBoneId": "far-hind-hoof"
+      },
+      {
+        "sourceBoneId": "far-hind-knee",
+        "targetBoneId": "far-hind-knee"
+      },
+      {
+        "sourceBoneId": "head",
+        "targetBoneId": "head"
+      },
+      {
+        "sourceBoneId": "near-fore-hoof",
+        "targetBoneId": "near-fore-hoof"
+      },
+      {
+        "sourceBoneId": "near-fore-knee",
+        "targetBoneId": "near-fore-knee"
+      },
+      {
+        "sourceBoneId": "near-fore-shoulder",
+        "targetBoneId": "near-fore-shoulder"
+      },
+      {
+        "sourceBoneId": "near-hind-hip",
+        "targetBoneId": "near-hind-hip"
+      },
+      {
+        "sourceBoneId": "near-hind-hock",
+        "targetBoneId": "custom-hock"
+      },
+      {
+        "sourceBoneId": "near-hind-hoof",
+        "targetBoneId": "near-hind-hoof"
+      },
+      {
+        "sourceBoneId": "near-hind-knee",
+        "targetBoneId": "near-hind-knee"
+      },
+      {
+        "sourceBoneId": "neck",
+        "targetBoneId": "neck"
+      },
+      {
+        "sourceBoneId": "tail-root",
+        "targetBoneId": "tail-root"
+      },
+      {
+        "sourceBoneId": "tail-tip",
+        "targetBoneId": "tail-tip"
+      },
+      {
+        "sourceBoneId": "trunk",
+        "targetBoneId": "trunk"
+      }
+    ],
+    "chainMap": [],
+    "boneScales": [
+      {
+        "sourceBoneId": "far-fore-hoof",
+        "targetBoneId": "far-fore-hoof",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "far-fore-knee",
+        "targetBoneId": "far-fore-knee",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "far-fore-shoulder",
+        "targetBoneId": "far-fore-shoulder",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "far-hind-hip",
+        "targetBoneId": "far-hind-hip",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "far-hind-hock",
+        "targetBoneId": "far-hind-hock",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "far-hind-hoof",
+        "targetBoneId": "far-hind-hoof",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "far-hind-knee",
+        "targetBoneId": "far-hind-knee",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "head",
+        "targetBoneId": "head",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "near-fore-hoof",
+        "targetBoneId": "near-fore-hoof",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "near-fore-knee",
+        "targetBoneId": "near-fore-knee",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "near-fore-shoulder",
+        "targetBoneId": "near-fore-shoulder",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "near-hind-hip",
+        "targetBoneId": "near-hind-hip",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "near-hind-hock",
+        "targetBoneId": "custom-hock",
+        "scale": 0.6666666666666666
+      },
+      {
+        "sourceBoneId": "near-hind-hoof",
+        "targetBoneId": "near-hind-hoof",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "near-hind-knee",
+        "targetBoneId": "near-hind-knee",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "neck",
+        "targetBoneId": "neck",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "tail-root",
+        "targetBoneId": "tail-root",
+        "scale": 1
+      },
+      {
+        "sourceBoneId": "tail-tip",
+        "targetBoneId": "tail-tip",
+        "scale": 0.75
+      },
+      {
+        "sourceBoneId": "trunk",
+        "targetBoneId": "trunk",
+        "scale": 1
+      }
+    ],
+    "policy": "FK deltas follow the mapped native rest-link length; zero/root links use rootScale. Angles remain local. Uniform IK chain targets preserve relative reach, not a world-space lock."
+  }
+}

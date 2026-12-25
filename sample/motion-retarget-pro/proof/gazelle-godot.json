@@ -1,0 +1,107 @@
+{
+	"allActualPlayback": true,
+	"allAtlasVisibleRGBA": true,
+	"clipCount": 2,
+	"clips": [
+		{
+			"clip": "clip_12_7870ef77-45f_Neutral",
+			"direction": "right",
+			"durationMs": 500.0,
+			"events": [],
+			"frames": 1,
+			"loop": false,
+			"observedEvents": [],
+			"observedSourceIndices": [
+				0
+			],
+			"order": [
+				0
+			],
+			"sourceIndices": [
+				0
+			],
+			"tag": "Neutral",
+			"visited": 1
+		},
+		{
+			"clip": "clip_12_7870ef77-45f_Run",
+			"direction": "right",
+			"durationMs": 556.0,
+			"events": [
+				{
+					"event": "reach",
+					"position": 0
+				},
+				{
+					"event": "front_contact",
+					"position": 1
+				},
+				{
+					"event": "hind_contact",
+					"position": 5
+				},
+				{
+					"event": "flight",
+					"position": 7
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"observedEvents": [
+				{
+					"event": "reach",
+					"position": 0
+				},
+				{
+					"event": "front_contact",
+					"position": 1
+				},
+				{
+					"event": "hind_contact",
+					"position": 5
+				},
+				{
+					"event": "flight",
+					"position": 7
+				}
+			],
+			"observedSourceIndices": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8
+			],
+			"order": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"sourceIndices": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8
+			],
+			"tag": "Run",
+			"visited": 8
+		}
+	],
+	"eventCallbacksExact": true,
+	"fixedFps": 120,
+	"frameCount": 9,
+	"sourceIndicesExact": true,
+	"timingExact": true
+}

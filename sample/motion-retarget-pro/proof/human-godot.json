@@ -1,0 +1,336 @@
+{
+	"allActualPlayback": true,
+	"allAtlasVisibleRGBA": true,
+	"clipCount": 6,
+	"clips": [
+		{
+			"clip": "clip_12_d4dff8d6-10a_idle",
+			"direction": "right",
+			"durationMs": 200.0,
+			"events": [],
+			"frames": 1,
+			"loop": true,
+			"observedEvents": [],
+			"observedSourceIndices": [
+				0
+			],
+			"order": [
+				0
+			],
+			"sourceIndices": [
+				0
+			],
+			"tag": "idle",
+			"visited": 1
+		},
+		{
+			"clip": "clip_12_d4dff8d6-10a_run",
+			"direction": "right",
+			"durationMs": 520.0,
+			"events": [
+				{
+					"event": "run_contact_left",
+					"position": 0
+				},
+				{
+					"event": "run_contact_right",
+					"position": 4
+				}
+			],
+			"frames": 8,
+			"loop": true,
+			"observedEvents": [
+				{
+					"event": "run_contact_left",
+					"position": 0
+				},
+				{
+					"event": "run_contact_right",
+					"position": 4
+				}
+			],
+			"observedSourceIndices": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8
+			],
+			"order": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7
+			],
+			"sourceIndices": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8
+			],
+			"tag": "run",
+			"visited": 8
+		},
+		{
+			"clip": "clip_12_d4dff8d6-10a_floor-pickup",
+			"direction": "right",
+			"durationMs": 1110.0,
+			"events": [
+				{
+					"event": "crate_grasp",
+					"position": 3
+				},
+				{
+					"event": "crate_lifted",
+					"position": 4
+				}
+			],
+			"frames": 7,
+			"loop": false,
+			"observedEvents": [
+				{
+					"event": "crate_grasp",
+					"position": 3
+				},
+				{
+					"event": "crate_lifted",
+					"position": 4
+				}
+			],
+			"observedSourceIndices": [
+				9,
+				10,
+				11,
+				12,
+				13,
+				14,
+				15
+			],
+			"order": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
+			"sourceIndices": [
+				9,
+				10,
+				11,
+				12,
+				13,
+				14,
+				15
+			],
+			"tag": "floor-pickup",
+			"visited": 7
+		},
+		{
+			"clip": "clip_12_d4dff8d6-10a_attack",
+			"direction": "right",
+			"durationMs": 460.0,
+			"events": [
+				{
+					"event": "anticipate",
+					"position": 0
+				},
+				{
+					"event": "impact",
+					"position": 1
+				},
+				{
+					"event": "impact",
+					"position": 2
+				},
+				{
+					"event": "recover",
+					"position": 3
+				}
+			],
+			"frames": 4,
+			"loop": false,
+			"observedEvents": [
+				{
+					"event": "anticipate",
+					"position": 0
+				},
+				{
+					"event": "impact",
+					"position": 1
+				},
+				{
+					"event": "impact",
+					"position": 2
+				},
+				{
+					"event": "recover",
+					"position": 3
+				}
+			],
+			"observedSourceIndices": [
+				16,
+				17,
+				17,
+				18
+			],
+			"order": [
+				0,
+				1,
+				2,
+				3
+			],
+			"sourceIndices": [
+				16,
+				17,
+				17,
+				18
+			],
+			"tag": "attack",
+			"visited": 4
+		},
+		{
+			"clip": "clip_12_d4dff8d6-10a_jump",
+			"direction": "right",
+			"durationMs": 630.0,
+			"events": [
+				{
+					"event": "crouch",
+					"position": 0
+				},
+				{
+					"event": "takeoff",
+					"position": 1
+				},
+				{
+					"event": "airborne",
+					"position": 2
+				},
+				{
+					"event": "airborne",
+					"position": 3
+				},
+				{
+					"event": "land",
+					"position": 4
+				}
+			],
+			"frames": 5,
+			"loop": false,
+			"observedEvents": [
+				{
+					"event": "crouch",
+					"position": 0
+				},
+				{
+					"event": "takeoff",
+					"position": 1
+				},
+				{
+					"event": "airborne",
+					"position": 2
+				},
+				{
+					"event": "airborne",
+					"position": 3
+				},
+				{
+					"event": "land",
+					"position": 4
+				}
+			],
+			"observedSourceIndices": [
+				19,
+				20,
+				21,
+				21,
+				22
+			],
+			"order": [
+				0,
+				1,
+				2,
+				3,
+				4
+			],
+			"sourceIndices": [
+				19,
+				20,
+				21,
+				21,
+				22
+			],
+			"tag": "jump",
+			"visited": 5
+		},
+		{
+			"clip": "clip_12_d4dff8d6-10a_death",
+			"direction": "right",
+			"durationMs": 860.0,
+			"events": [
+				{
+					"event": "stagger",
+					"position": 0
+				},
+				{
+					"event": "fall",
+					"position": 1
+				},
+				{
+					"event": "down",
+					"position": 2
+				}
+			],
+			"frames": 3,
+			"loop": false,
+			"observedEvents": [
+				{
+					"event": "stagger",
+					"position": 0
+				},
+				{
+					"event": "fall",
+					"position": 1
+				},
+				{
+					"event": "down",
+					"position": 2
+				}
+			],
+			"observedSourceIndices": [
+				23,
+				24,
+				25
+			],
+			"order": [
+				0,
+				1,
+				2
+			],
+			"sourceIndices": [
+				23,
+				24,
+				25
+			],
+			"tag": "death",
+			"visited": 3
+		}
+	],
+	"eventCallbacksExact": true,
+	"fixedFps": 120,
+	"frameCount": 28,
+	"sourceIndicesExact": true,
+	"timingExact": true
+}

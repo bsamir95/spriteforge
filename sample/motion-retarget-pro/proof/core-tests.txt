@@ -1,0 +1,23 @@
+✔ motion preview and reviewed commit move only skeletal channels from Farmer to Orc (1434.394248ms)
+✔ opt-in time sampling transfers held donor poses to a shorter uneven target clip without changing destination art or timing (675.12482ms)
+✔ reviewed motion pack appends six manually authored arbitrary clips atomically, preserves holds, target cels, exact SDK/CLI/REST/MCP preview and both engine packs (3714.231316ms)
+✔ native source run, pickup and fishing use editable target rest only; omitted hybrid cels and absent native tags are explicit (7209.209259ms)
+✔ new motion cels detach live target links; unreachable IK and incompatible target cannot commit (270.434952ms)
+✔ explicit bone and chain mapping retargets different native dimensions, FK rest-relative and uniform IK, with exact API transport/export/undo (4012.610395ms)
+✔ proportion retarget rejects ambiguous/missing mappings, facing, topology, unsupported active chains and invalid limits without mutation (357.260601ms)
+✔ target IK failure produces a diagnostic preview and cannot be committed; differing chain bend rejects (243.991826ms)
+✔ portable import preserves authored chains with shared end-effector role and zero FK marker offset (790.08861ms)
+✔ portable rig import rejects malformed roots, shared IK drivers, zero rest segments and dangling references before writing project or blob (339.840777ms)
+✔ representative shipped 16px, 32px, woman and knight editable archives still import and render exact PNGs (9849.427614ms)
+✔ e9f24c2 baseline plus reviewed optional fields: every prior registered ID, schema, annotation, effect and full/compact startup retained (6299.399157ms)
+✔ legacy exact, filter, keyword, pagination and no-match responses stay unchanged (515.377491ms)
+✔ curated workflow intent returns actual exact tools, filters and pages without unrelated fallback (166.370213ms)
+✔ agent intent discovery parity: actual SDK, CLI, REST, compact lean MCP; read-only project state (3581.126187ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16584.118119

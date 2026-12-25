@@ -860,7 +860,9 @@ const rigGeometry = a => JSON.stringify([a.width,a.height,!!a.skeleton?.mirrorX,
 ])
 const motionPackTags=(source,target)=>[...new Set(source.frames.map(f=>f.tag).filter(Boolean))].filter(tag=>
   !target.frames.some(f=>f.tag===tag)&&clipOrder(source,tag).some(i=>Object.keys(source.frames[i].bonePose??{}).length||Object.keys(source.frames[i].ikTargets??{}).length))
-const motionPackSources=(assets,a)=>a.skeleton?assets.filter(other=>other.id!==a.id&&other.skeleton&&rigGeometry(other)===rigGeometry(a)&&motionPackTags(other,a).length):[]
+const motionPackSources=(assets,a)=>a.skeleton?assets.filter(other=>other.id!==a.id&&other.skeleton&&
+  other.skeleton.bones.length===a.skeleton.bones.length&&!!other.skeleton.mirrorX===!!a.skeleton.mirrorX&&motionPackTags(other,a).length)
+  .sort((x,y)=>Number(rigGeometry(y)===rigGeometry(a))-Number(rigGeometry(x)===rigGeometry(a))):[]
 function motionPackDialog(a,candidates,apply){
   let reviewed,generation=0
   const neutral=a.frames.flatMap((f,i)=>Object.values(f.bonePose??{}).every(p=>!(p.x||p.y||p.degrees))&&!Object.keys(f.ikTargets??{}).length?[[String(i),t('Frame {number}',{number:i+1})+' · '+animationLabel(f.tag)]]:[])
@@ -869,7 +871,7 @@ function motionPackDialog(a,candidates,apply){
     info('Append selected skeletal clips to your own layered character. Existing clips and artwork stay unchanged.')+
     opts('sourceAssetId','Motion source',candidates.map(x=>[x.id,x.name]),candidates[0].id,label=>label)+
     opts('targetFrame','Neutral artwork frame',neutral,String(neutral.some(([i])=>Number(i)===s.frame)?s.frame:Number(neutral[0][0])),label=>label)+
-    '<div data-pack-tags></div>'+
+    '<div data-pack-mapping></div><div data-pack-tags></div>'+
     info('Source cel drawings, equipment and other per-frame effects are not copied. Review the actual target preview before adding the motion.')+
     '<button type="button" class="outline" data-pack-preview>'+esc(t('Preview'))+'</button>'+
     '<div data-pack-output role="status"></div>','Append selected clips',async f=>{
@@ -879,11 +881,37 @@ function motionPackDialog(a,candidates,apply){
       const first=r.rows?.[0]?.destinationOrder?.[0]
       if(Number.isInteger(first))setFrame(first)
     },true)
-  const projectId=s.projectId,form=$('dialog form'),output=form.querySelector('[data-pack-output]'),submit=form.querySelector('.primary'),previewButton=form.querySelector('[data-pack-preview]'),err=form.querySelector('#err'),packTags=form.querySelector('[data-pack-tags]')
+  const projectId=s.projectId,form=$('dialog form'),output=form.querySelector('[data-pack-output]'),submit=form.querySelector('.primary'),previewButton=form.querySelector('[data-pack-preview]'),err=form.querySelector('#err'),packTags=form.querySelector('[data-pack-tags]'),mapping=form.querySelector('[data-pack-mapping]')
   const source=()=>candidates.find(x=>x.id===form.elements.sourceAssetId.value)
-  const packArgs=()=>({sourceAssetId:source().id,targetFrame:Number(form.elements.targetFrame.value),tags:[...packTags.querySelectorAll('input:checked')].map(el=>el.value)})
+  const needsMapping=()=>rigGeometry(source())!==rigGeometry(a)
+  const boneOptions=()=>[['',t('Choose target bone')],...a.skeleton.bones.map(b=>[b.id,b.id])]
+  const chainOptions=()=>[['',t('Not mapped')],...a.skeleton.chains.map(c=>[c.id,c.id])]
+  const packArgs=()=>{
+    const args={sourceAssetId:source().id,targetFrame:Number(form.elements.targetFrame.value),tags:[...packTags.querySelectorAll('input:checked')].map(el=>el.value)}
+    if(needsMapping())args.retarget={
+      boneMap:source().skeleton.bones.map((b,i)=>({sourceBoneId:b.id,targetBoneId:form.elements['packBone'+i].value})),
+      chainMap:source().skeleton.chains.flatMap((c,i)=>form.elements['packChain'+i].value?[{sourceChainId:c.id,targetChainId:form.elements['packChain'+i].value}]:[]),
+      rootScale:Number(form.elements.packRootScale.value)
+    }
+    return args
+  }
+  const mappingError=()=>{
+    if(!needsMapping())return ''
+    const {boneMap,chainMap,rootScale}=packArgs().retarget
+    if(boneMap.some(b=>!b.targetBoneId)||new Set(boneMap.map(b=>b.targetBoneId)).size!==boneMap.length)return 'Map every source bone to a different target bone.'
+    if(new Set(chainMap.map(c=>c.targetChainId)).size!==chainMap.length)return 'Each IK chain must have a different target.'
+    if(!Number.isFinite(rootScale)||rootScale<.125||rootScale>8)return 'Root motion scale must be between 0.125 and 8.'
+    return ''
+  }
   const reset=()=>{generation++;reviewed=undefined;submit.disabled=true;output.replaceChildren();err.textContent='';previewButton.disabled=!packTags.querySelector('input:checked')}
   const updateTags=()=>{
+    mapping.innerHTML=needsMapping()?info('Different rest geometry: check the bone and IK mapping before preview. Only matching anatomy and rest directions are supported.')+
+      '<details open><summary>'+esc(t('Bone mapping'))+'</summary>'+
+      source().skeleton.bones.map((b,i)=>opts('packBone'+i,b.id,boneOptions(),a.skeleton.bones.some(x=>x.id===b.id)?b.id:'',x=>x)).join('')+
+      '</details><details><summary>'+esc(t('IK chain mapping'))+'</summary>'+
+      info('Map the chains used by the chosen clips. Unmapped active IK is rejected.')+
+      source().skeleton.chains.map((c,i)=>opts('packChain'+i,c.id,chainOptions(),a.skeleton.chains.some(x=>x.id===c.id)?c.id:'',x=>x)).join('')+
+      '</details>'+field('packRootScale','Root motion scale',1,'number','min="0.125" max="8" step="any" required'):''
     packTags.innerHTML='<h3>'+esc(t('Available missing clips'))+'</h3>'+motionPackTags(source(),a).map(tag=>
       '<label class="toggle"><input type="checkbox" value="'+esc(tag)+'">'+esc(animationLabel(tag))+' · '+clipOrder(source(),tag).length+' '+esc(t('frames'))+'</label>').join('')
     reset()
@@ -891,25 +919,33 @@ function motionPackDialog(a,candidates,apply){
   form.elements.sourceAssetId.onchange=updateTags
   form.elements.targetFrame.onchange=reset
   packTags.addEventListener('change',reset)
+  mapping.addEventListener('change',reset)
+  mapping.addEventListener('input',reset)
   updateTags()
   previewButton.onclick=async ()=>{
     reset()
     const serial=generation,args=packArgs()
     if(!args.tags.length)return
+    const problem=mappingError();if(problem){err.textContent=t(problem);return}
     previewButton.disabled=true
     try{
       const {result}=await api('timeline.preview_motion_pack',{assetId:a.id,...args},false)
       if(!form.isConnected||serial!==generation)return
       const summary=document.createElement('p');summary.textContent=t('Clips in preview')+': '+result.rows.length+' · '+t('Frames')+': '+result.frameCount;output.append(summary)
+      if(result.retarget){const note=document.createElement('p');note.textContent=t('Retargeted bone motion; check shape and contact on your own artwork.');output.append(note)}
       if(result.targetCelLinksDetached){const note=document.createElement('p');note.textContent=t('New clip cel links are detached to preserve existing frames.');output.append(note)}
       const img=document.createElement('img');img.className='preview';img.alt=t('Motion pack preview on destination artwork');img.style.cssText='width:100%;height:auto;image-rendering:pixelated';img.src='data:image/png;base64,'+result.data;output.append(img)
       for(const row of result.rows){
         const item=document.createElement('div');item.className='item';item.textContent=animationLabel(row.tag)+' · '+row.destinationOrder.length+' '+t('frames')+' · '+row.distinctRenders+' '+t('Distinct native drawings')+(row.rasterDependent?' · '+t('Pose only: source raster details omitted'):'')
+        if(row.warnings?.includes('unreachable-ik-alignment'))item.textContent+=' · '+t('IK orientation cannot be preserved')
+        if(row.warnings?.includes('retargeted-ik-not-world-lock'))item.textContent+=' · '+t('IK reach adapted; world contact is not locked')
         if(row.distinctRenders<=1)item.textContent+=' · '+t('No visible pose change in this preview')
         if(row.blankFrames?.length||row.edgeFrames?.length)item.textContent+=' · '+t('Review blank or edge-touching frames')
         output.append(item)
       }
       if(result.maxContactError>.01){err.textContent=t('The source motion contains an unreachable IK contact');return}
+      if(result.maxAlignmentError>.01){err.textContent=t('IK orientation cannot be preserved');return}
+      if(result.rows.some(row=>row.blankFrames?.length)){err.textContent=t('The proposed pack has blank frames; review target drawing and pose before applying');return}
       await img.decode()
       if(!form.isConnected||serial!==generation)return
       summary.scrollIntoView({block:'start'})

@@ -1,0 +1,338 @@
+{
+  "eventFramebufferScreenshots": [],
+  "clipCount": 6,
+  "frameCount": 28,
+  "fullActualPlayback": true,
+  "textureRectsExact": true,
+  "frameDurationExact": true,
+  "eventCallbacksExact": true,
+  "sourceIndicesExact": true,
+  "zipSha256": "a1abbc4c31530ebdfaa438ab78f8cb84470161d2c614bd228f9ffba909beb3d8",
+  "missedClips": [],
+  "clips": [
+    {
+      "clip": "clip_12_d59a7f21-acd_idle",
+      "tag": "idle",
+      "direction": "right",
+      "frames": 1,
+      "loop": true,
+      "order": [
+        0
+      ],
+      "missing": [],
+      "durationMs": 200,
+      "events": [],
+      "observedEvents": [],
+      "observedSourceIndices": [
+        0
+      ],
+      "sourceIndices": [
+        0
+      ]
+    },
+    {
+      "clip": "clip_12_d59a7f21-acd_attack",
+      "tag": "attack",
+      "direction": "right",
+      "frames": 4,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "missing": [],
+      "durationMs": 460,
+      "events": [
+        {
+          "position": 0,
+          "event": "anticipate"
+        },
+        {
+          "position": 1,
+          "event": "impact"
+        },
+        {
+          "position": 2,
+          "event": "impact"
+        },
+        {
+          "position": 3,
+          "event": "recover"
+        }
+      ],
+      "observedEvents": [
+        {
+          "position": 0,
+          "event": "anticipate"
+        },
+        {
+          "position": 1,
+          "event": "impact"
+        },
+        {
+          "position": 2,
+          "event": "impact"
+        },
+        {
+          "position": 3,
+          "event": "recover"
+        }
+      ],
+      "observedSourceIndices": [
+        16,
+        17,
+        17,
+        18
+      ],
+      "sourceIndices": [
+        16,
+        17,
+        17,
+        18
+      ]
+    },
+    {
+      "clip": "clip_12_d59a7f21-acd_run",
+      "tag": "run",
+      "direction": "right",
+      "frames": 8,
+      "loop": true,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "missing": [],
+      "durationMs": 520,
+      "events": [
+        {
+          "position": 0,
+          "event": "run_contact_left"
+        },
+        {
+          "position": 4,
+          "event": "run_contact_right"
+        }
+      ],
+      "observedEvents": [
+        {
+          "position": 0,
+          "event": "run_contact_left"
+        },
+        {
+          "position": 4,
+          "event": "run_contact_right"
+        }
+      ],
+      "observedSourceIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sourceIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "clip": "clip_12_d59a7f21-acd_jump",
+      "tag": "jump",
+      "direction": "right",
+      "frames": 5,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing": [],
+      "durationMs": 630,
+      "events": [
+        {
+          "position": 0,
+          "event": "crouch"
+        },
+        {
+          "position": 1,
+          "event": "takeoff"
+        },
+        {
+          "position": 2,
+          "event": "airborne"
+        },
+        {
+          "position": 3,
+          "event": "airborne"
+        },
+        {
+          "position": 4,
+          "event": "land"
+        }
+      ],
+      "observedEvents": [
+        {
+          "position": 0,
+          "event": "crouch"
+        },
+        {
+          "position": 1,
+          "event": "takeoff"
+        },
+        {
+          "position": 2,
+          "event": "airborne"
+        },
+        {
+          "position": 3,
+          "event": "airborne"
+        },
+        {
+          "position": 4,
+          "event": "land"
+        }
+      ],
+      "observedSourceIndices": [
+        19,
+        20,
+        21,
+        21,
+        22
+      ],
+      "sourceIndices": [
+        19,
+        20,
+        21,
+        21,
+        22
+      ]
+    },
+    {
+      "clip": "clip_12_d59a7f21-acd_death",
+      "tag": "death",
+      "direction": "right",
+      "frames": 3,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "missing": [],
+      "durationMs": 860,
+      "events": [
+        {
+          "position": 0,
+          "event": "stagger"
+        },
+        {
+          "position": 1,
+          "event": "fall"
+        },
+        {
+          "position": 2,
+          "event": "down"
+        }
+      ],
+      "observedEvents": [
+        {
+          "position": 0,
+          "event": "stagger"
+        },
+        {
+          "position": 1,
+          "event": "fall"
+        },
+        {
+          "position": 2,
+          "event": "down"
+        }
+      ],
+      "observedSourceIndices": [
+        23,
+        24,
+        25
+      ],
+      "sourceIndices": [
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "clip": "clip_12_d59a7f21-acd_floor-pickup",
+      "tag": "floor-pickup",
+      "direction": "right",
+      "frames": 7,
+      "loop": false,
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "missing": [],
+      "durationMs": 1110,
+      "events": [
+        {
+          "position": 3,
+          "event": "crate_grasp"
+        },
+        {
+          "position": 4,
+          "event": "crate_lifted"
+        }
+      ],
+      "observedEvents": [
+        {
+          "position": 3,
+          "event": "crate_grasp"
+        },
+        {
+          "position": 4,
+          "event": "crate_lifted"
+        }
+      ],
+      "observedSourceIndices": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "sourceIndices": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  ]
+}

@@ -151,6 +151,23 @@ const disconnectedReviewAdditions={
 }
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ // Retarget is a reviewed opt-in on the existing motion pack commands only.
+ // Strip only the new property before matching the original motion-pack hashes.
+ const retargetInputs={
+  'timeline.preview_motion_pack':'42ced7cdf9745db93987b933dc122b8514ac8f29f20dafb8fc5a1fd17258c264',
+  'timeline.apply_motion_pack':'9d59f8de25c09b6bad154114e81375112eb3b03619468c760361a4916f2a8a6d',
+ }
+ if(Object.hasOwn(retargetInputs,x.name)){
+  assert.equal(hash(schema),retargetInputs[x.name],x.name+' reviewed optional retarget input')
+  const id={type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}
+  const pair=(from,to)=>({type:'object',properties:{[from]:id,[to]:id},required:[from,to],additionalProperties:false})
+  assert.deepEqual(schema.properties.retarget,{type:'object',properties:{
+    boneMap:{minItems:1,maxItems:128,type:'array',items:pair('sourceBoneId','targetBoneId')},
+    chainMap:{default:[],maxItems:64,type:'array',items:pair('sourceChainId','targetChainId')},
+    rootScale:{default:1,type:'number',minimum:.125,maximum:8}},required:['boneMap'],additionalProperties:false})
+  assert.ok(!schema.required?.includes('retarget'))
+  delete schema.properties.retarget
+ }
  if(x.name==='reference_plane.preview'){
   assert.equal(hash(schema),'86ff34560280f4d15016f667bdb5c00b20162b728560d80eb7f3503d57786df0','reviewed lost-source diagnostic input')
   assert.deepEqual(schema.properties.includeLostMask,{type:'boolean'})
@@ -333,7 +350,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
