@@ -1,0 +1,3368 @@
+[
+  {
+    "name": "reference.prepare_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference.prepare_asset",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "pixel_refinement.grid_inspect",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "pixel_refinement.grid_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "pixel_refinement.grid_create_copy",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "pixel_refinement.approx_grid_inspect",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "pixel_refinement.approx_grid_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "pixel_refinement.approx_grid_create_copy",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "game.frame_boxes",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "game.socket",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "game.inspect",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "protected_regions.list",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "protected_regions.save",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "protected_regions.remove",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "protected_regions.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "pixel_refinement.palette_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "pixel_refinement.palette_create_copy",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "pixel_refinement.diagnostic_inspect",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "pixel_refinement.diagnostic_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "pixel_refinement.diagnostic_create_copy",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "export.reusable_asset",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "workflow.kit_edit_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "workflow.kit_edit_commit",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "system.search",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "system.describe",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "workspace.brief",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "workflow.batch",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "workflow.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "system.invoke",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.rotate_group",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "brush.list",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "rig.bind",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "rig.pose",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "rig.unbind",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.pose",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.target",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "layer.attach",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "layer.detach",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.layer_order",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "layer.split_selection",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "selection.polygon",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "selection.color",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "selection.refine",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "selection.transform",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.cel",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.range",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.preview_cel",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.preview_clip_motion",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.apply_clip_motion",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.preview_transition",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "quality.audit_animation",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "import.reusable_asset",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "character.preview_direction_set",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "character.create_direction_set",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "character.duplicate_direction_set",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "character.swap_direction_set",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "character.map_hair_direction_set",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "character.secondary_direction_set",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "character.retarget_direction_set",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "character.retarget_dimensions_set",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "character.export_direction_set",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "spritesheet.restore_directional",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "character.import_direction_set",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "character.preview_variants",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "character.create_variants",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "pixel_effect.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "pixel_effect.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_finish.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_finish.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_samples.list",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_samples.add",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_samples.remove",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_samples.classify",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_regions.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_regions.select",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_part.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_part.select",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_regions.analysis_packet",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_regions.review_labels",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_regions.expand_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_regions.expand_select",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_guided.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_guided.select",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "selection.keep_colors_swatches",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "selection.keep_colors_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "selection.keep_colors",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "detail_contrast.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "detail_contrast.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_ramp.source_swatches",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_ramp.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_ramp.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_brush.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_brush.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_relief.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_relief.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_brush_preset.save",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_brush_preset.list",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_brush_preset.get",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_brush_preset.delete",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_brush_preset.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_brush_preset.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_brush_preset.export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_brush_preset.import",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_brush_preset.inspect_file",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_brush_preset.remap_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_brush_preset.remap_import",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_style.swatches",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_style.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_style.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "component_reshape.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "component_reshape.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "component_assembly.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "component_assembly.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "modular_component.register",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "modular_assembly.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "modular_assembly.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "modular_span.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "modular_span.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "building_constructor.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "building_constructor.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_component.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_component.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_component.reshape_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_component.reshape_apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_component.capture_selection",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_component.multi_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_component.multi_apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_vision.packet",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_vision.review",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_vision.correction_packet",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_vision.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_vision.provider_list",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_vision.suggest",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_vision.revise",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_material.eligibility",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_material.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_material.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_segmentation.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_segmentation.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_style.adapt_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_style.adapt_apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_style.fit",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_repair.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_repair.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_plane.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_plane.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_multiface.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_multiface.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_rectify.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "reference_rectify.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "nine_slice.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "nine_slice.save",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "nine_slice.export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "sfx.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "sfx.assign_frame",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "sfx.clear_frame",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.selection",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.ease_layer",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.preview_bone_curve",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.ease_bone",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.preview_idle_bounce",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.idle_bounce",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "clip_cleanup.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "clip_cleanup.create_copy",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style.from_reference",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "spritesheet.detect_grid",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "export.engine",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "provider.list",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "image.generate",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "generator.catalog",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "generator.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "generator.create",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "generator.remix",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "generator.compare",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "generator.variants",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "generator.pack",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "vector.draw",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "export.svg",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.create",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.adopt",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.inspect",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.edit",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.activate",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.fork_raster",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.previews",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.upgrade",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.pack",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.palette",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.palette_set",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.palette_export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.palette_import",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.look",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.recipe_apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.recipe_export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_family.finish_set",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_profile.export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_profile.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style_profile.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "project.create",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "workspace.inspect",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "project.update",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style.get",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style.update",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "asset.create",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "asset.inspect",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "library.search",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "asset.update",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "asset.duplicate",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "asset.delete",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "image.import",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "layer.create",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "layer.update",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "layer.duplicate",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "layer.delete",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "layer.mask",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "selection.create_mask",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "selection.trim_transparent",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "selection.paint_mask",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "draw.stroke",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "draw.set_pixel",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "draw.draw_line",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "draw.fill_region",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "draw.draw_polygon",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "canvas.read_region",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "canvas.write_region",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "transform.resize",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "transform.flip",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "palette.extract",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "palette.replace_color",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "palette.adjust",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "style.normalize",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "image.cleanup",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "draw.pixel_runs",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "draw.native_path_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "draw.native_path",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "native_contour.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "native_contour.apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "native_contour.inspect",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "draw.material_courses",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "draw.foliage_clusters",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "draw.stone_facets",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "generator.create_tree",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "generator.create_building",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "texture.create_seamless",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material.list",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "asset.create_from_description",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "asset.generate_variants",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "autotile.build_blob47",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "autotile.build",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "autotile.validate_tileset",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "tilemap.create",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "scene.generate_environment",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "tilemap.paint",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "scene.place",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "animation.create_loop",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.frame",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.clip",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.keyframe",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "spritesheet.restore",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "spritesheet.slice",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "quality.validate_asset",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "quality.compare_style",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "asset.approve",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "history.list",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "history.snapshot",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "history.undo",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "history.redo",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "history.rollback",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "render.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "scene.render_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "spritesheet.build",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "atlas.pack",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "export.asset",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "export.export_project",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "system.capabilities",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "quality.review_prop_kit",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "tileset.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "tileset.export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "tileset.save",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "tilemap.set_variant",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "tileset.import",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.path.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.path.save",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.path.export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.trail.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.trail.save",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.elevation.example",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.elevation.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.elevation.stroke",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.elevation.save",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.waterway.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.waterway.export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.waterway.motion_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.waterway.motion_export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.world.example",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.world.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.world.stroke",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.world.material_stroke",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.world.save",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.world.open",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.world.export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.world.motion_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.world.motion_atlas_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.world.motion_export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.world.motion_godot_export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.elevation.waterfall_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.elevation.waterfall_export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "building_constructor.placement",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "scene.stage.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "scene.stage.compare_styles",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "scene.stage.save",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "scene.stage.export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "tileset.preview_recolor_linked",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "tileset.recolor_linked",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "scene.prop_variants.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "scene.prop_brush.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "scene.prop_brush_preset.save",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "scene.prop_brush_preset.list",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "scene.prop_brush_preset.get",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "scene.prop_brush_preset.delete",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "scene.prop_brush_preset.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "terrain.world.engine_export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "export.reusable_pack",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "import.reusable_pack",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_masks.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_masks.save",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_masks.list",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_masks.activate",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_masks.remove",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_masks.update_preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "material_masks.update_apply",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "editable_asset.export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "editable_asset.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "editable_asset.restore",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "editable_kit.export",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "editable_kit.preview",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "editable_kit.restore",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "knowledge.list",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "workflow.generate_asset_pack",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "workflow.correct",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "history.compare",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "generator.create_character",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "particle.create_loop",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "draw.bezier",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "transform.rotate",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "layer.merge_down",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "project.export_file",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "project.import_file",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.add_bone",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.rest_pose",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.bind_layer",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.add_chain",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.rename_bone",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.rename_chain",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.reuse",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.rotation_limits",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.save_pose",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.list_poses",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.delete_pose",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.apply_pose",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.inspect_pose",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.lock_contact",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.retarget_dimensions",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.layer_mesh",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "skeleton.preview_layer_mesh",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "character.secondary_motion",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "character.retarget_body",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "character.swap_attachment",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "palette.map_layers",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "quality.review_style_pack",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.preview_motion_pack",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  },
+  {
+    "name": "timeline.apply_motion_pack",
+    "cliListed": true,
+    "cliHelpExact": true,
+    "restDescriptorExact": true,
+    "restInvalidCode": "VALIDATION",
+    "sdkInvalidCode": "VALIDATION",
+    "annotationsMatchDeclaredEffect": true
+  }
+]

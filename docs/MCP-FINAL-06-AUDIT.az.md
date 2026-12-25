@@ -48,3 +48,9 @@ node --test tests/mcp-final-safety.test.js tests/workflow-discovery-independent.
 ```
 
 Python sınağı üçün asılılıqlar ayrıca quraşdırılmalıdır; Python olmayan sistemdə əsas MCP-nin işləməsi dəyişmir. Xarici provayderin əlçatanlığı, real credentials, bütün SDK/CLI/REST funksiyalarının ayrıca hər mümkün parametr üzrə icrası, Windows təmiz quraşdırma və bütün UI/visual iş axınları bu nəticədən avtomatik çıxarıla bilməz.
+
+## CLI, REST və SDK səthlərinin ayrıca müqayisəsi
+
+Real CLI `list/help` və lokal REST `GET /api/tools` nəticələri bütün 374 standart alətin tam deskriptoruna bərabərdir; eyni JSON SHA-256: `cc11918aab1d7edbf4fe602ef39fa46070d180438f0a983df8849103aba9dd6d`. Hər alətin annotasiyası elan edilmiş effekt növünə uyğundur. Hər 374 alət üçün REST naməlum parametrdə 400 cavabı, SDK isə eyni kodla exception qaytarır. Hər iki yeni yaddaş bazasında versiya dəyişməyib. Bu mənfi müqavilə sınağıdır; hər alətin hər səthdə bütün uğurlu parametr kombinasiyası sınağı deyil.
+
+`node sample/mcp-final-06-audit/surface-parity.mjs /tmp/spriteforge-mcp-audit` ilə təkrarlanır; `surface-parity-matrix.json` və `surface-parity-summary.json` sübutları əlavə olunub.
