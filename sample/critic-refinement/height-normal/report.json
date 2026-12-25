@@ -1,0 +1,145 @@
+{
+  "scope": "Two explicit reviewed planar patches (upper shelf and recessed central face); no inferred depth or automatic art score",
+  "sourcePngSha256": "d29357fa0cb083acb846e5d7fcd2faca48b626514ced6bc44e027c673ec9a587",
+  "guideSha256": "12fb694068d35b445d5ab037b4d065d1ebc13fe890102f6a8c1ea923e66984df",
+  "normalSha256": "12f02c5f8dd43d7eb2d89c9da96ac1407769a26ea6a08805b413786ae7c59cda",
+  "afterSha256": "e072f649623d30a085efe4be7690add17a9b6650a03fa3fb2a650f4b54e8e23b",
+  "planes": [
+    {
+      "name": "Upper shelf, reviewed planar incline",
+      "polygon": [
+        [
+          7,
+          11
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          17,
+          6
+        ],
+        [
+          20,
+          7
+        ],
+        [
+          24,
+          7
+        ],
+        [
+          26,
+          9
+        ],
+        [
+          24,
+          10
+        ],
+        [
+          22,
+          10
+        ],
+        [
+          18,
+          12
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          6,
+          14
+        ]
+      ],
+      "origin": [
+        13,
+        8
+      ],
+      "base": 110,
+      "dx": 6,
+      "dy": 12
+    },
+    {
+      "name": "Central recessed face, reviewed plane away from joints and rim",
+      "polygon": [
+        [
+          16,
+          14
+        ],
+        [
+          24,
+          14
+        ],
+        [
+          24,
+          17
+        ],
+        [
+          22,
+          19
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          15,
+          17
+        ]
+      ],
+      "origin": [
+        16,
+        15
+      ],
+      "base": 180,
+      "dx": -14,
+      "dy": 4
+    }
+  ],
+  "guidePixels": 97,
+  "knownPixels": 27,
+  "visiblePixels": 658,
+  "unknownVisibleFlatPixels": 631,
+  "normalConvention": "tangent X+, Y+, Z+; raster y down; flat 128,128,255; source alpha exact; fully transparent RGBA zero",
+  "metrics": {
+    "matchingPixels": 210,
+    "geometryPixels": 97,
+    "guideOpaquePixels": 97,
+    "protectedPixels": 0,
+    "coveredPixels": 40,
+    "missingGuidePixels": 77,
+    "boundaryPixels": 66,
+    "flatPixels": 30,
+    "deadzonePixels": 0,
+    "clampedPixels": 0,
+    "changedPixels": 63,
+    "lightenedPixels": 35,
+    "darkenedPixels": 28,
+    "changedBounds": {
+      "x": 8,
+      "y": 6,
+      "w": 16,
+      "h": 13
+    }
+  },
+  "changed": 63,
+  "sourcePreserved": true,
+  "undoRedoExact": true,
+  "portableExact": true,
+  "rewardUnits": 0,
+  "productionChanged": false
+}
