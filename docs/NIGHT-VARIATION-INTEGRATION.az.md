@@ -19,3 +19,5 @@ SPRITEFORGE_BROWSER_PATH=/path/to/chromium node sample/night-variation-integrati
 ```
 
 İlk izolə sınaq: dörd mövcud native mənbə layihəsi, 10 kompozit kadr və 44 lay-kadr dəqiq, 14 açılan kadr, 47 maska/256 kombinasiya/0 seam, iki müstəqil engine package metadata exact. İki focused test (münaqişəli ID və olmayan dependency rəddi daxil) keçdi. Bu ilkin, qəsdən iki obyektli placement fixture-dir; yekun gecə variasiyası səhnəsi deyil.
+
+İlk real runtime: Godot 4.8, 2/2 prop anchor və reachable footprint, görünən RGBA və path overlay eyni; Godot import 7,164 tam şəffaf pikselin gizli RGB kanallarını dəyişdi (alpha 0; görünən rəng itkisi 0). Phaser 4.0, real Canvas 512×384, 2 prop, native tilemap + Arcade physics, klaviatura 119.17 px sağ hərəkət və ağacda collision, 0 səhifə xətası; 7 engine package faylı byte-exact. Əvvəlki system Chromium wrapper executable-i yox idi, ayrı headless Chromium ilə real sınaq edildi. Bu baseline runtime yeni variasiyaların yekun QA-sı deyil.
