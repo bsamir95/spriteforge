@@ -1,0 +1,3876 @@
+{
+  "source": "sample/scene-editable-closure-pro/evidence/field-selected.spriteforge",
+  "sourceSha256": "6084db2822753a81910c0da1bac10afa4cf2853dda644ea1931aaef77db738a7",
+  "sceneId": "846cd26d-038",
+  "sceneSha256": "aec6d733c3a0b39a4e3e17e173ef44d49f572d84e8654b95f4df0289cc022e60",
+  "sourceProfile": {
+    "palette": [
+      "#342A32",
+      "#503C42",
+      "#694936",
+      "#896047",
+      "#B47B52",
+      "#D9A36A",
+      "#EAC58A",
+      "#51505B",
+      "#6B6870",
+      "#8A8580",
+      "#ADA49A",
+      "#D1C5B0",
+      "#28483D",
+      "#3E6548",
+      "#58804D",
+      "#79A15A",
+      "#A9BC72",
+      "#633E49",
+      "#94534D",
+      "#BD7459",
+      "#DE9B70",
+      "#31535A",
+      "#47777C",
+      "#70A2A0",
+      "#A4C7B8",
+      "#B18B52",
+      "#E0B969",
+      "#F1D79A"
+    ],
+    "locked": false,
+    "references": [],
+    "masters": [],
+    "id": "main",
+    "name": "Willow Market study",
+    "version": 2,
+    "primary": "Detailed pixel art",
+    "secondary": "Rustic",
+    "atmosphere": "Cozy rustic",
+    "perspective": "Three-quarter",
+    "tileSize": 32,
+    "pixelScale": 1,
+    "worldScale": 32,
+    "lighting": "Upper left",
+    "shadow": "Lower right",
+    "outline": 1,
+    "outlineColor": "#342A32",
+    "shading": "Clustered",
+    "constraints": [],
+    "forbidden": [],
+    "materials": {
+      "grass": [
+        "#28483D",
+        "#3E6548",
+        "#58804D",
+        "#79A15A"
+      ],
+      "soil": [
+        "#694936",
+        "#896047",
+        "#B47B52",
+        "#D9A36A"
+      ]
+    },
+    "notes": ""
+  },
+  "terrainSource": {
+    "rendererRevision": 7,
+    "preset": "project",
+    "seed": 73,
+    "storedProfile": {
+      "palette": [
+        "#342a32",
+        "#503c42",
+        "#694936",
+        "#896047",
+        "#b47b52",
+        "#d9a36a",
+        "#eac58a",
+        "#51505b",
+        "#6b6870",
+        "#8a8580",
+        "#ada49a",
+        "#d1c5b0",
+        "#28483d",
+        "#3e6548",
+        "#58804d",
+        "#79a15a",
+        "#a9bc72",
+        "#633e49",
+        "#94534d",
+        "#bd7459",
+        "#de9b70",
+        "#31535a",
+        "#47777c",
+        "#70a2a0",
+        "#a4c7b8",
+        "#b18b52",
+        "#e0b969",
+        "#f1d79a"
+      ],
+      "locked": false,
+      "materials": {
+        "grass": [
+          "#28483d",
+          "#3e6548",
+          "#58804d",
+          "#79a15a"
+        ]
+      }
+    },
+    "activeSoilRamp": [
+      "#694936",
+      "#896047",
+      "#B47B52",
+      "#D9A36A"
+    ],
+    "originalFieldCropMatchesNativeMap": true,
+    "soilCropColors": [
+      {
+        "name": "Willow native soil 3,4 · original crop",
+        "colors": [
+          "#63503f",
+          "#70593f",
+          "#81694e",
+          "#947956"
+        ]
+      },
+      {
+        "name": "Willow native soil 3,4 · dug",
+        "colors": [
+          "#63503f",
+          "#70593f",
+          "#775f44",
+          "#81694e",
+          "#8b7250",
+          "#947956"
+        ]
+      },
+      {
+        "name": "Willow native soil 3,4 · wet",
+        "colors": [
+          "#503f35",
+          "#5c483a",
+          "#63503f",
+          "#655040",
+          "#70593f",
+          "#775f49",
+          "#81694e",
+          "#886e53",
+          "#947956"
+        ]
+      }
+    ],
+    "cause": "Rev7 profile omits soil ramp; unlocked trailMaterialTile uses fallback soil tones and wear colors. Neither color difference nor palette lock alone establishes artistic quality."
+  },
+  "rows": [
+    {
+      "assetId": "b004bb3c-bbc",
+      "role": "building",
+      "name": "Hearthstone workshop",
+      "frame": 0,
+      "frameCount": 1,
+      "sceneLinked": true,
+      "source": "Import",
+      "provenance": "",
+      "canvas": [
+        96,
+        96
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "styleId": "main",
+      "styleVersion": 2,
+      "perspective": "Three-quarter",
+      "bounds": {
+        "x": 8,
+        "y": 4,
+        "w": 82,
+        "h": 86
+      },
+      "pngSha256": "6815835cc806eb0e1f7cf54aef4dc1e4b7851973086ec4b70a56749549916a24",
+      "rgbaSha256": "ae8933ad262b0cf78ec1f703c0ba21c57c1e9809ecbc93fb1d34812f26f2ae5e",
+      "visibleColors": [
+        "#28483d",
+        "#31535a",
+        "#342a32",
+        "#3e6548",
+        "#47777c",
+        "#503c42",
+        "#51505b",
+        "#58804d",
+        "#633e49",
+        "#694936",
+        "#6b6870",
+        "#70a2a0",
+        "#79a15a",
+        "#896047",
+        "#8a8580",
+        "#94534d",
+        "#a4c7b8",
+        "#a9bc72",
+        "#ada49a",
+        "#b18b52",
+        "#b47b52",
+        "#bd7459",
+        "#d1c5b0",
+        "#d9a36a",
+        "#de9b70",
+        "#e0b969",
+        "#f1d79a"
+      ]
+    },
+    {
+      "assetId": "6465a6a2-1ae",
+      "role": "market-stall",
+      "name": "Morning Harvest Market Stall",
+      "frame": 0,
+      "frameCount": 1,
+      "sceneLinked": true,
+      "source": "Import",
+      "provenance": "",
+      "canvas": [
+        88,
+        80
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "styleId": "main",
+      "styleVersion": 2,
+      "perspective": "Three-quarter",
+      "bounds": {
+        "x": 7,
+        "y": 7,
+        "w": 73,
+        "h": 69
+      },
+      "pngSha256": "a2d34f4a49e31045bb784aaa8f3ba01cfa63eca1d0cfe6ce638a79daa0992241",
+      "rgbaSha256": "8add38e46ab9c0d4453d2b7352c1f50b1c1913aeca3c510b1859558dbc2f12d3",
+      "visibleColors": [
+        "#28483d",
+        "#31535a",
+        "#342a32",
+        "#3e6548",
+        "#47777c",
+        "#503c42",
+        "#51505b",
+        "#58804d",
+        "#633e49",
+        "#694936",
+        "#70a2a0",
+        "#79a15a",
+        "#896047",
+        "#a4c7b8",
+        "#a9bc72",
+        "#b18b52",
+        "#b47b52",
+        "#bd7459",
+        "#d9a36a",
+        "#de9b70",
+        "#e0b969",
+        "#eac58a",
+        "#f1d79a"
+      ]
+    },
+    {
+      "assetId": "6ee279aa-f30",
+      "role": "workbench",
+      "name": "Herbalist outdoor workbench",
+      "frame": 0,
+      "frameCount": 1,
+      "sceneLinked": true,
+      "source": "Import",
+      "provenance": "",
+      "canvas": [
+        72,
+        64
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "styleId": "main",
+      "styleVersion": 2,
+      "perspective": "Three-quarter",
+      "bounds": {
+        "x": 7,
+        "y": 5,
+        "w": 58,
+        "h": 57
+      },
+      "pngSha256": "d2b95eca965501ba1d8f52fe5b3cc9fbe4403a7902924d585f143798b57f75bc",
+      "rgbaSha256": "9ba77d0276141d211f57693152dbfc70e52102bba6455f203aec49b5720a622c",
+      "visibleColors": [
+        "#28483d",
+        "#31535a",
+        "#342a32",
+        "#3e6548",
+        "#47777c",
+        "#503c42",
+        "#58804d",
+        "#633e49",
+        "#694936",
+        "#6b6870",
+        "#70a2a0",
+        "#79a15a",
+        "#896047",
+        "#8a8580",
+        "#94534d",
+        "#a4c7b8",
+        "#a9bc72",
+        "#ada49a",
+        "#b18b52",
+        "#b47b52",
+        "#bd7459",
+        "#d1c5b0",
+        "#d9a36a",
+        "#de9b70",
+        "#e0b969",
+        "#eac58a",
+        "#f1d79a"
+      ]
+    },
+    {
+      "assetId": "d90ae8e5-e98",
+      "role": "well",
+      "name": "Brookside draw well",
+      "frame": 0,
+      "frameCount": 1,
+      "sceneLinked": true,
+      "source": "Import",
+      "provenance": "",
+      "canvas": [
+        52,
+        56
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "styleId": "main",
+      "styleVersion": 2,
+      "perspective": "Three-quarter",
+      "bounds": {
+        "x": 3,
+        "y": 1,
+        "w": 47,
+        "h": 53
+      },
+      "pngSha256": "175b430836e5967de5437c57b4da81f9a247e9c3ad69d9d84517a9e938102172",
+      "rgbaSha256": "c47bde4bf07ff62c57195a55c61936b62ec534e8c9413bb7c635dfa5be483774",
+      "visibleColors": [
+        "#28483d",
+        "#31535a",
+        "#342a32",
+        "#3e6548",
+        "#47777c",
+        "#503c42",
+        "#51505b",
+        "#58804d",
+        "#633e49",
+        "#694936",
+        "#6b6870",
+        "#70a2a0",
+        "#79a15a",
+        "#896047",
+        "#8a8580",
+        "#94534d",
+        "#a4c7b8",
+        "#ada49a",
+        "#b18b52",
+        "#b47b52",
+        "#bd7459",
+        "#d1c5b0",
+        "#d9a36a",
+        "#de9b70"
+      ]
+    },
+    {
+      "assetId": "73efa1a1-22c",
+      "role": "tree",
+      "name": "Meadow broadleaf",
+      "frame": 0,
+      "frameCount": 1,
+      "sceneLinked": true,
+      "source": "Import",
+      "provenance": "",
+      "canvas": [
+        64,
+        80
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "styleId": "main",
+      "styleVersion": 2,
+      "perspective": "Three-quarter",
+      "bounds": {
+        "x": 3,
+        "y": 4,
+        "w": 59,
+        "h": 71
+      },
+      "pngSha256": "bc1d546023aaeef0f4cea4f154aaaafb37d461edb3ca1bc5fb3ea28fdda17c43",
+      "rgbaSha256": "29c153a50cfd7f9b57e33a8dac2682cb324f7c72712a6f5a7e2ff8d80d68f2a6",
+      "visibleColors": [
+        "#28483d",
+        "#342a32",
+        "#3e6548",
+        "#503c42",
+        "#58804d",
+        "#694936",
+        "#79a15a",
+        "#896047",
+        "#a9bc72",
+        "#b47b52",
+        "#d9a36a"
+      ]
+    },
+    {
+      "assetId": "0ea42091-ebe",
+      "role": "rock",
+      "name": "Meadow granite",
+      "frame": 0,
+      "frameCount": 1,
+      "sceneLinked": true,
+      "source": "Import",
+      "provenance": "",
+      "canvas": [
+        40,
+        32
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "styleId": "main",
+      "styleVersion": 2,
+      "perspective": "Three-quarter",
+      "bounds": {
+        "x": 4,
+        "y": 3,
+        "w": 34,
+        "h": 27
+      },
+      "pngSha256": "2eb3ba9adf42482f7b3f097d2773c374a63442830e4524ac5cdd0327c7b43609",
+      "rgbaSha256": "937797c95c3902932d2424a7d039f17baaa8e40e972e631de52669c6db172536",
+      "visibleColors": [
+        "#28483d",
+        "#342a32",
+        "#3e6548",
+        "#503c42",
+        "#51505b",
+        "#58804d",
+        "#6b6870",
+        "#8a8580",
+        "#ada49a",
+        "#d1c5b0"
+      ]
+    },
+    {
+      "assetId": "1232b166-163",
+      "role": "fence",
+      "name": "Oak fence straight module",
+      "frame": 0,
+      "frameCount": 1,
+      "sceneLinked": true,
+      "source": "Import",
+      "provenance": "",
+      "canvas": [
+        32,
+        32
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "styleId": "main",
+      "styleVersion": 2,
+      "perspective": "Three-quarter",
+      "bounds": {
+        "x": 0,
+        "y": 5,
+        "w": 32,
+        "h": 25
+      },
+      "pngSha256": "e1f69b7ac33e7cec1031f4752e5f44c1d03d37d47dd66da6f072ba4e7bd8f336",
+      "rgbaSha256": "0bd55f20e23abdefde03fff541cdf846466ef54177d3795603adb379012a6b3f",
+      "visibleColors": [
+        "#342a32",
+        "#503c42",
+        "#694936",
+        "#6b6870",
+        "#896047",
+        "#b47b52",
+        "#d9a36a",
+        "#eac58a"
+      ]
+    },
+    {
+      "assetId": "b658961a-b51",
+      "role": "ruin-arch",
+      "name": "Mosswake ruined arch",
+      "frame": 0,
+      "frameCount": 1,
+      "sceneLinked": true,
+      "source": "Import",
+      "provenance": "",
+      "canvas": [
+        64,
+        64
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "styleId": "main",
+      "styleVersion": 2,
+      "perspective": "Three-quarter",
+      "bounds": {
+        "x": 3,
+        "y": 4,
+        "w": 57,
+        "h": 57
+      },
+      "pngSha256": "b0e86ec1a9e576a785041f16add6596fb2e28338c5470514f3016ee4fe48ef81",
+      "rgbaSha256": "508a14ea28315fc9190b35168182402b30c2ada7358ecfc5d79c2d4299399441",
+      "visibleColors": [
+        "#28483d",
+        "#342a32",
+        "#3e6548",
+        "#503c42",
+        "#51505b",
+        "#58804d",
+        "#6b6870",
+        "#79a15a",
+        "#8a8580",
+        "#ada49a",
+        "#d1c5b0"
+      ]
+    },
+    {
+      "assetId": "ce1e5896-612",
+      "role": "character",
+      "name": "Native herbalist eight Run · Front",
+      "frame": 0,
+      "frameCount": 74,
+      "sceneLinked": true,
+      "source": "Duplicate",
+      "provenance": "",
+      "canvas": [
+        32,
+        32
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 16,
+      "styleId": "main",
+      "styleVersion": 1,
+      "perspective": "3/4 top-down",
+      "bounds": {
+        "x": 8,
+        "y": 2,
+        "w": 18,
+        "h": 27
+      },
+      "pngSha256": "b61974db4b3815f906524b88aadb91f9e262ea8eba8d164189b149df161c5859",
+      "rgbaSha256": "e6ebd226858c3ed4053bef7f16f2440c1c90eddb0418a2deca1e877f074e6031",
+      "visibleColors": [
+        "#342a32",
+        "#345a58",
+        "#392a3d",
+        "#39445b",
+        "#493238",
+        "#4e3c39",
+        "#535e75",
+        "#56846b",
+        "#694936",
+        "#6f9877",
+        "#75829b",
+        "#87ac7d",
+        "#896047",
+        "#a87567",
+        "#ae8154",
+        "#b47b52",
+        "#b87a63",
+        "#c0ce9a",
+        "#e0b969",
+        "#e1ae7c",
+        "#f5c78b"
+      ]
+    },
+    {
+      "assetId": "8520bd29-acd",
+      "role": "terrain-tile-original",
+      "name": "Willow native soil 3,4 · original crop",
+      "frame": 0,
+      "frameCount": 1,
+      "sceneLinked": false,
+      "source": "Import",
+      "provenance": "Exact native 32px map crop 3,4",
+      "canvas": [
+        32,
+        32
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "styleId": "main",
+      "styleVersion": 2,
+      "perspective": "Three-quarter",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "pngSha256": "d481447952e19cacf16e3ff9d50b213d082c0ff92f3ea68348b8958b1f8525e3",
+      "rgbaSha256": "129e7bc79272cf38f04c5005aac0459d2a5dd92854e41276c30ff30d97f3c5f5",
+      "visibleColors": [
+        "#63503f",
+        "#70593f",
+        "#81694e",
+        "#947956"
+      ]
+    },
+    {
+      "assetId": "f66796f1-9a2",
+      "role": "terrain-tile-dug",
+      "name": "Willow native soil 3,4 · dug",
+      "frame": 0,
+      "frameCount": 1,
+      "sceneLinked": true,
+      "source": "Duplicate",
+      "provenance": "Exact native 32px map crop 3,4",
+      "canvas": [
+        32,
+        32
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "styleId": "main",
+      "styleVersion": 2,
+      "perspective": "Three-quarter",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "pngSha256": "2fedd6c4c0afe64f73afcc939bf528c665a1209569bb50048a3c3cece45443d0",
+      "rgbaSha256": "f610acfc04a480d2d6acadd125ab921ac1d96efa29b58960d37065c2ce300b4b",
+      "visibleColors": [
+        "#63503f",
+        "#70593f",
+        "#775f44",
+        "#81694e",
+        "#8b7250",
+        "#947956"
+      ]
+    },
+    {
+      "assetId": "913eaa00-3b3",
+      "role": "terrain-tile-wet",
+      "name": "Willow native soil 3,4 · wet",
+      "frame": 0,
+      "frameCount": 1,
+      "sceneLinked": true,
+      "source": "Duplicate",
+      "provenance": "Exact native 32px map crop 3,4",
+      "canvas": [
+        32,
+        32
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "styleId": "main",
+      "styleVersion": 2,
+      "perspective": "Three-quarter",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      },
+      "pngSha256": "46f7352d344093a44d79984b5b43bd323f8d284d411aa0e184a31b24382803bc",
+      "rgbaSha256": "1bc4b8b4f7c62d75477801d8b8c07350a6c183406ad360d8ac7fd6e0abb20a8c",
+      "visibleColors": [
+        "#503f35",
+        "#5c483a",
+        "#63503f",
+        "#655040",
+        "#70593f",
+        "#775f49",
+        "#81694e",
+        "#886e53",
+        "#947956"
+      ]
+    },
+    {
+      "assetId": "9beb855e-65a",
+      "role": "terrain-atlas",
+      "name": "Willow Market scale-check ground atlas",
+      "frame": 0,
+      "frameCount": 1,
+      "sceneLinked": true,
+      "source": "Autotile",
+      "provenance": "",
+      "canvas": [
+        256,
+        192
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "styleId": "main",
+      "styleVersion": 2,
+      "perspective": "Three-quarter",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 192
+      },
+      "pngSha256": "e86cfc24a4522da938455c21591cd7f73f8f058c9c5a7068a1e65766da1555f2",
+      "rgbaSha256": "915ded0cde50df523f0f3cf744536aa807ddffb8aa9f1eea81092eb0df0e3d45",
+      "visibleColors": [
+        "#28483d",
+        "#3a4f40",
+        "#3e6548",
+        "#426247",
+        "#446447",
+        "#456146",
+        "#466549",
+        "#486346",
+        "#48674a",
+        "#4a5e45",
+        "#4b5d45",
+        "#4b6649",
+        "#4f694b",
+        "#506145",
+        "#53664a",
+        "#565742",
+        "#56664a",
+        "#58804d",
+        "#5a6b4c",
+        "#5d6c4d",
+        "#5d7d4d",
+        "#5f5d42",
+        "#607b4d",
+        "#625d48",
+        "#63503f",
+        "#67784d",
+        "#686744",
+        "#6a684c",
+        "#70593f",
+        "#73714e",
+        "#767251",
+        "#81694e",
+        "#947956"
+      ]
+    },
+    {
+      "assetId": "32ff105b-e02",
+      "role": "terrain-map",
+      "name": "Willow Market scale-check ground",
+      "frame": 0,
+      "frameCount": 1,
+      "sceneLinked": true,
+      "source": "Drawing",
+      "provenance": "",
+      "canvas": [
+        384,
+        320
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "styleId": "main",
+      "styleVersion": 2,
+      "perspective": "Three-quarter",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 384,
+        "h": 320
+      },
+      "pngSha256": "115e2a502575a70a80b26e57face6d3ee06b4efa8bdb55584946a10783063fcb",
+      "rgbaSha256": "d1fa5c9ba7054a525a439c6226c86bf380dae12423d43eec4557691e6ab7e161",
+      "visibleColors": [
+        "#28483d",
+        "#2f493d",
+        "#3a4f40",
+        "#3e6548",
+        "#426247",
+        "#445342",
+        "#446447",
+        "#456146",
+        "#466549",
+        "#485443",
+        "#486346",
+        "#48674a",
+        "#4a5e45",
+        "#4b5d45",
+        "#4b6649",
+        "#4f694b",
+        "#506145",
+        "#53664a",
+        "#565742",
+        "#56664a",
+        "#58804d",
+        "#5a6b4c",
+        "#5a764a",
+        "#5c7149",
+        "#5d6c4d",
+        "#5d7d4d",
+        "#5f5d42",
+        "#607b4d",
+        "#625d48",
+        "#63503f",
+        "#65794d",
+        "#67784d",
+        "#686744",
+        "#6a684c",
+        "#6b7e50",
+        "#70593f",
+        "#706d4d",
+        "#73714e",
+        "#767251",
+        "#79774f",
+        "#79a15a",
+        "#81694e",
+        "#8b7250",
+        "#947956"
+      ]
+    }
+  ],
+  "positions": [
+    {
+      "number": 1,
+      "assetId": "b004bb3c-bbc",
+      "origin": [
+        13,
+        15
+      ],
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "number": 2,
+      "assetId": "6465a6a2-1ae",
+      "origin": [
+        129,
+        31
+      ],
+      "size": [
+        88,
+        80
+      ]
+    },
+    {
+      "number": 3,
+      "assetId": "6ee279aa-f30",
+      "origin": [
+        249,
+        47
+      ],
+      "size": [
+        72,
+        64
+      ]
+    },
+    {
+      "number": 4,
+      "assetId": "d90ae8e5-e98",
+      "origin": [
+        35,
+        167
+      ],
+      "size": [
+        52,
+        56
+      ]
+    },
+    {
+      "number": 5,
+      "assetId": "73efa1a1-22c",
+      "origin": [
+        141,
+        143
+      ],
+      "size": [
+        64,
+        80
+      ]
+    },
+    {
+      "number": 6,
+      "assetId": "0ea42091-ebe",
+      "origin": [
+        265,
+        191
+      ],
+      "size": [
+        40,
+        32
+      ]
+    },
+    {
+      "number": 7,
+      "assetId": "1232b166-163",
+      "origin": [
+        45,
+        303
+      ],
+      "size": [
+        32,
+        32
+      ]
+    },
+    {
+      "number": 8,
+      "assetId": "b658961a-b51",
+      "origin": [
+        141,
+        271
+      ],
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "number": 9,
+      "assetId": "ce1e5896-612",
+      "origin": [
+        269,
+        303
+      ],
+      "size": [
+        32,
+        32
+      ]
+    },
+    {
+      "number": 10,
+      "assetId": "8520bd29-acd",
+      "origin": [
+        45,
+        415
+      ],
+      "size": [
+        32,
+        32
+      ]
+    },
+    {
+      "number": 11,
+      "assetId": "f66796f1-9a2",
+      "origin": [
+        157,
+        415
+      ],
+      "size": [
+        32,
+        32
+      ]
+    },
+    {
+      "number": 12,
+      "assetId": "913eaa00-3b3",
+      "origin": [
+        269,
+        415
+      ],
+      "size": [
+        32,
+        32
+      ]
+    },
+    {
+      "number": 13,
+      "assetId": "9beb855e-65a",
+      "origin": [
+        364,
+        10
+      ],
+      "size": [
+        256,
+        192
+      ]
+    },
+    {
+      "number": 14,
+      "assetId": "32ff105b-e02",
+      "origin": [
+        356,
+        208
+      ],
+      "size": [
+        384,
+        320
+      ]
+    }
+  ],
+  "naturalAudit": {
+    "schemaVersion": 1,
+    "status": "human-visual-review-required",
+    "reviewedVersion": 1,
+    "profile": {
+      "id": "main",
+      "version": 2,
+      "sha256": "531c7b626026cf094859eee808626f841e231051230ffc47a98d3cad154c0048",
+      "palette": [
+        "#342A32",
+        "#503C42",
+        "#694936",
+        "#896047",
+        "#B47B52",
+        "#D9A36A",
+        "#EAC58A",
+        "#51505B",
+        "#6B6870",
+        "#8A8580",
+        "#ADA49A",
+        "#D1C5B0",
+        "#28483D",
+        "#3E6548",
+        "#58804D",
+        "#79A15A",
+        "#A9BC72",
+        "#633E49",
+        "#94534D",
+        "#BD7459",
+        "#DE9B70",
+        "#31535A",
+        "#47777C",
+        "#70A2A0",
+        "#A4C7B8",
+        "#B18B52",
+        "#E0B969",
+        "#F1D79A"
+      ],
+      "locked": false,
+      "tileSize": 32,
+      "pixelScale": 1,
+      "worldScale": 32,
+      "perspective": "Three-quarter",
+      "lighting": "Upper left"
+    },
+    "policy": {
+      "requireLockedPalette": true,
+      "unlockedPalette": "advisory-only",
+      "physicalBounds": "explicit role-specific fully opaque visible bounds, not world dimensions",
+      "grid": "candidate is not proof of resolution intent",
+      "context": "declared only",
+      "hiddenLayers": "not-audited",
+      "artisticScore": null,
+      "reward": null
+    },
+    "entries": [
+      {
+        "assetId": "b004bb3c-bbc",
+        "name": "Hearthstone workshop",
+        "role": "building",
+        "frame": 0,
+        "frameCount": 1,
+        "technicalStatus": "review-required",
+        "checks": {
+          "palette": "advisory",
+          "alpha": "advisory",
+          "grid": "unknown",
+          "physicalBounds": "match",
+          "pixelScale": "match",
+          "tileSize": "match",
+          "worldScale": "match",
+          "perspective": "unknown",
+          "lighting": "unknown",
+          "assetContract": "match"
+        },
+        "native": {
+          "width": 96,
+          "height": 96,
+          "bounds": {
+            "x": 8,
+            "y": 4,
+            "w": 82,
+            "h": 86
+          },
+          "visiblePixels": 5308,
+          "partialAlphaPixels": 352,
+          "visibleColors": 27,
+          "transparentPixels": 3908,
+          "opaqueBounds": {
+            "x": 8,
+            "y": 4,
+            "w": 81,
+            "h": 82
+          },
+          "scope": "visible-composite-frame-only"
+        },
+        "palette": {
+          "locked": false,
+          "paletteColors": 28,
+          "insidePixels": 5308,
+          "outsidePixels": 0,
+          "insideColors": 27,
+          "outsideColors": 0,
+          "membershipRatio": 1,
+          "distance": {
+            "status": "measured",
+            "method": "OKLab×100",
+            "weight": "visible-pixels",
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "status": "advisory"
+        },
+        "alpha": {
+          "status": "advisory",
+          "partialPixels": 352,
+          "requireBinaryAlpha": false
+        },
+        "declaredScale": {
+          "pixelScale": {
+            "recorded": 1,
+            "target": 1,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "tileSize": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "worldScale": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          }
+        },
+        "visibleBounds": {
+          "status": "match",
+          "actual": {
+            "width": 2.5313,
+            "height": 2.5625
+          },
+          "limits": {
+            "width": [
+              2,
+              3.5
+            ],
+            "height": [
+              2,
+              3.5
+            ]
+          },
+          "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+          "physicalSize": "not-verified"
+        },
+        "grid": {
+          "status": "unknown",
+          "expectedStep": 1,
+          "declaredContract": null,
+          "diagnosis": {
+            "status": "abstain",
+            "reason": "no-exact-grid",
+            "candidates": []
+          },
+          "evidence": "exact-block-pattern-only",
+          "warning": null
+        },
+        "declarations": {
+          "perspective": {
+            "source": null,
+            "target": "Three-quarter",
+            "status": "unknown",
+            "evidence": "not-observed"
+          },
+          "lighting": {
+            "source": null,
+            "target": "Upper left",
+            "status": "unknown",
+            "evidence": "not-observed"
+          }
+        },
+        "contract": {
+          "status": "exported",
+          "sha256": {
+            "png": "6815835cc806eb0e1f7cf54aef4dc1e4b7851973086ec4b70a56749549916a24",
+            "rgba": "ae8933ad262b0cf78ec1f703c0ba21c57c1e9809ecbc93fb1d34812f26f2ae5e"
+          },
+          "bounds": {
+            "x": 8,
+            "y": 4,
+            "w": 82,
+            "h": 86
+          },
+          "pivot": [
+            42,
+            84
+          ],
+          "collision": {
+            "x": 15,
+            "y": 66,
+            "width": 66,
+            "height": 18
+          },
+          "paletteTruncated": false
+        },
+        "artReview": "required",
+        "artisticScore": null,
+        "reward": null
+      },
+      {
+        "assetId": "6465a6a2-1ae",
+        "name": "Morning Harvest Market Stall",
+        "role": "market-stall",
+        "frame": 0,
+        "frameCount": 1,
+        "technicalStatus": "review-required",
+        "checks": {
+          "palette": "advisory",
+          "alpha": "advisory",
+          "grid": "unknown",
+          "physicalBounds": "match",
+          "pixelScale": "match",
+          "tileSize": "match",
+          "worldScale": "match",
+          "perspective": "unknown",
+          "lighting": "unknown",
+          "assetContract": "match"
+        },
+        "native": {
+          "width": 88,
+          "height": 80,
+          "bounds": {
+            "x": 7,
+            "y": 7,
+            "w": 73,
+            "h": 69
+          },
+          "visiblePixels": 4429,
+          "partialAlphaPixels": 234,
+          "visibleColors": 23,
+          "transparentPixels": 2611,
+          "opaqueBounds": {
+            "x": 7,
+            "y": 7,
+            "w": 72,
+            "h": 67
+          },
+          "scope": "visible-composite-frame-only"
+        },
+        "palette": {
+          "locked": false,
+          "paletteColors": 28,
+          "insidePixels": 4429,
+          "outsidePixels": 0,
+          "insideColors": 23,
+          "outsideColors": 0,
+          "membershipRatio": 1,
+          "distance": {
+            "status": "measured",
+            "method": "OKLab×100",
+            "weight": "visible-pixels",
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "status": "advisory"
+        },
+        "alpha": {
+          "status": "advisory",
+          "partialPixels": 234,
+          "requireBinaryAlpha": false
+        },
+        "declaredScale": {
+          "pixelScale": {
+            "recorded": 1,
+            "target": 1,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "tileSize": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "worldScale": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          }
+        },
+        "visibleBounds": {
+          "status": "match",
+          "actual": {
+            "width": 2.25,
+            "height": 2.0938
+          },
+          "limits": {
+            "width": [
+              1.5,
+              3.5
+            ],
+            "height": [
+              1.5,
+              3
+            ]
+          },
+          "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+          "physicalSize": "not-verified"
+        },
+        "grid": {
+          "status": "unknown",
+          "expectedStep": 1,
+          "declaredContract": null,
+          "diagnosis": {
+            "status": "abstain",
+            "reason": "no-exact-grid",
+            "candidates": []
+          },
+          "evidence": "exact-block-pattern-only",
+          "warning": null
+        },
+        "declarations": {
+          "perspective": {
+            "source": null,
+            "target": "Three-quarter",
+            "status": "unknown",
+            "evidence": "not-observed"
+          },
+          "lighting": {
+            "source": null,
+            "target": "Upper left",
+            "status": "unknown",
+            "evidence": "not-observed"
+          }
+        },
+        "contract": {
+          "status": "exported",
+          "sha256": {
+            "png": "a2d34f4a49e31045bb784aaa8f3ba01cfa63eca1d0cfe6ce638a79daa0992241",
+            "rgba": "8add38e46ab9c0d4453d2b7352c1f50b1c1913aeca3c510b1859558dbc2f12d3"
+          },
+          "bounds": {
+            "x": 7,
+            "y": 7,
+            "w": 73,
+            "h": 69
+          },
+          "pivot": [
+            39,
+            70
+          ],
+          "collision": {
+            "x": 12,
+            "y": 56,
+            "width": 61,
+            "height": 15
+          },
+          "paletteTruncated": false
+        },
+        "artReview": "required",
+        "artisticScore": null,
+        "reward": null
+      },
+      {
+        "assetId": "6ee279aa-f30",
+        "name": "Herbalist outdoor workbench",
+        "role": "workbench",
+        "frame": 0,
+        "frameCount": 1,
+        "technicalStatus": "review-required",
+        "checks": {
+          "palette": "advisory",
+          "alpha": "advisory",
+          "grid": "unknown",
+          "physicalBounds": "match",
+          "pixelScale": "match",
+          "tileSize": "match",
+          "worldScale": "match",
+          "perspective": "unknown",
+          "lighting": "unknown",
+          "assetContract": "match"
+        },
+        "native": {
+          "width": 72,
+          "height": 64,
+          "bounds": {
+            "x": 7,
+            "y": 5,
+            "w": 58,
+            "h": 57
+          },
+          "visiblePixels": 2597,
+          "partialAlphaPixels": 165,
+          "visibleColors": 27,
+          "transparentPixels": 2011,
+          "opaqueBounds": {
+            "x": 7,
+            "y": 5,
+            "w": 53,
+            "h": 57
+          },
+          "scope": "visible-composite-frame-only"
+        },
+        "palette": {
+          "locked": false,
+          "paletteColors": 28,
+          "insidePixels": 2597,
+          "outsidePixels": 0,
+          "insideColors": 27,
+          "outsideColors": 0,
+          "membershipRatio": 1,
+          "distance": {
+            "status": "measured",
+            "method": "OKLab×100",
+            "weight": "visible-pixels",
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "status": "advisory"
+        },
+        "alpha": {
+          "status": "advisory",
+          "partialPixels": 165,
+          "requireBinaryAlpha": false
+        },
+        "declaredScale": {
+          "pixelScale": {
+            "recorded": 1,
+            "target": 1,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "tileSize": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "worldScale": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          }
+        },
+        "visibleBounds": {
+          "status": "match",
+          "actual": {
+            "width": 1.6563,
+            "height": 1.7813
+          },
+          "limits": {
+            "width": [
+              1,
+              3
+            ],
+            "height": [
+              1,
+              2.5
+            ]
+          },
+          "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+          "physicalSize": "not-verified"
+        },
+        "grid": {
+          "status": "unknown",
+          "expectedStep": 1,
+          "declaredContract": null,
+          "diagnosis": {
+            "status": "abstain",
+            "reason": "no-exact-grid",
+            "candidates": []
+          },
+          "evidence": "exact-block-pattern-only",
+          "warning": null
+        },
+        "declarations": {
+          "perspective": {
+            "source": null,
+            "target": "Three-quarter",
+            "status": "unknown",
+            "evidence": "not-observed"
+          },
+          "lighting": {
+            "source": null,
+            "target": "Upper left",
+            "status": "unknown",
+            "evidence": "not-observed"
+          }
+        },
+        "contract": {
+          "status": "exported",
+          "sha256": {
+            "png": "d2b95eca965501ba1d8f52fe5b3cc9fbe4403a7902924d585f143798b57f75bc",
+            "rgba": "9ba77d0276141d211f57693152dbfc70e52102bba6455f203aec49b5720a622c"
+          },
+          "bounds": {
+            "x": 7,
+            "y": 5,
+            "w": 58,
+            "h": 57
+          },
+          "pivot": [
+            35,
+            59
+          ],
+          "collision": {
+            "x": 13,
+            "y": 46,
+            "width": 43,
+            "height": 13
+          },
+          "paletteTruncated": false
+        },
+        "artReview": "required",
+        "artisticScore": null,
+        "reward": null
+      },
+      {
+        "assetId": "d90ae8e5-e98",
+        "name": "Brookside draw well",
+        "role": "well",
+        "frame": 0,
+        "frameCount": 1,
+        "technicalStatus": "review-required",
+        "checks": {
+          "palette": "advisory",
+          "alpha": "advisory",
+          "grid": "unknown",
+          "physicalBounds": "match",
+          "pixelScale": "match",
+          "tileSize": "match",
+          "worldScale": "match",
+          "perspective": "unknown",
+          "lighting": "unknown",
+          "assetContract": "match"
+        },
+        "native": {
+          "width": 52,
+          "height": 56,
+          "bounds": {
+            "x": 3,
+            "y": 1,
+            "w": 47,
+            "h": 53
+          },
+          "visiblePixels": 1786,
+          "partialAlphaPixels": 164,
+          "visibleColors": 24,
+          "transparentPixels": 1126,
+          "opaqueBounds": {
+            "x": 3,
+            "y": 1,
+            "w": 47,
+            "h": 51
+          },
+          "scope": "visible-composite-frame-only"
+        },
+        "palette": {
+          "locked": false,
+          "paletteColors": 28,
+          "insidePixels": 1786,
+          "outsidePixels": 0,
+          "insideColors": 24,
+          "outsideColors": 0,
+          "membershipRatio": 1,
+          "distance": {
+            "status": "measured",
+            "method": "OKLab×100",
+            "weight": "visible-pixels",
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "status": "advisory"
+        },
+        "alpha": {
+          "status": "advisory",
+          "partialPixels": 164,
+          "requireBinaryAlpha": false
+        },
+        "declaredScale": {
+          "pixelScale": {
+            "recorded": 1,
+            "target": 1,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "tileSize": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "worldScale": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          }
+        },
+        "visibleBounds": {
+          "status": "match",
+          "actual": {
+            "width": 1.4688,
+            "height": 1.5938
+          },
+          "limits": {
+            "width": [
+              0.75,
+              2
+            ],
+            "height": [
+              1,
+              2.5
+            ]
+          },
+          "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+          "physicalSize": "not-verified"
+        },
+        "grid": {
+          "status": "unknown",
+          "expectedStep": 1,
+          "declaredContract": null,
+          "diagnosis": {
+            "status": "abstain",
+            "reason": "no-exact-grid",
+            "candidates": []
+          },
+          "evidence": "exact-block-pattern-only",
+          "warning": null
+        },
+        "declarations": {
+          "perspective": {
+            "source": null,
+            "target": "Three-quarter",
+            "status": "unknown",
+            "evidence": "not-observed"
+          },
+          "lighting": {
+            "source": null,
+            "target": "Upper left",
+            "status": "unknown",
+            "evidence": "not-observed"
+          }
+        },
+        "contract": {
+          "status": "exported",
+          "sha256": {
+            "png": "175b430836e5967de5437c57b4da81f9a247e9c3ad69d9d84517a9e938102172",
+            "rgba": "c47bde4bf07ff62c57195a55c61936b62ec534e8c9413bb7c635dfa5be483774"
+          },
+          "bounds": {
+            "x": 3,
+            "y": 1,
+            "w": 47,
+            "h": 53
+          },
+          "pivot": [
+            26,
+            50
+          ],
+          "collision": {
+            "x": 9,
+            "y": 32,
+            "width": 34,
+            "height": 17
+          },
+          "paletteTruncated": false
+        },
+        "artReview": "required",
+        "artisticScore": null,
+        "reward": null
+      },
+      {
+        "assetId": "73efa1a1-22c",
+        "name": "Meadow broadleaf",
+        "role": "tree",
+        "frame": 0,
+        "frameCount": 1,
+        "technicalStatus": "review-required",
+        "checks": {
+          "palette": "advisory",
+          "alpha": "match",
+          "grid": "unknown",
+          "physicalBounds": "match",
+          "pixelScale": "match",
+          "tileSize": "match",
+          "worldScale": "match",
+          "perspective": "unknown",
+          "lighting": "unknown",
+          "assetContract": "match"
+        },
+        "native": {
+          "width": 64,
+          "height": 80,
+          "bounds": {
+            "x": 3,
+            "y": 4,
+            "w": 59,
+            "h": 71
+          },
+          "visiblePixels": 2461,
+          "partialAlphaPixels": 0,
+          "visibleColors": 11,
+          "transparentPixels": 2659,
+          "opaqueBounds": {
+            "x": 3,
+            "y": 4,
+            "w": 59,
+            "h": 71
+          },
+          "scope": "visible-composite-frame-only"
+        },
+        "palette": {
+          "locked": false,
+          "paletteColors": 28,
+          "insidePixels": 2461,
+          "outsidePixels": 0,
+          "insideColors": 11,
+          "outsideColors": 0,
+          "membershipRatio": 1,
+          "distance": {
+            "status": "measured",
+            "method": "OKLab×100",
+            "weight": "visible-pixels",
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "status": "advisory"
+        },
+        "alpha": {
+          "status": "match",
+          "partialPixels": 0,
+          "requireBinaryAlpha": false
+        },
+        "declaredScale": {
+          "pixelScale": {
+            "recorded": 1,
+            "target": 1,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "tileSize": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "worldScale": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          }
+        },
+        "visibleBounds": {
+          "status": "match",
+          "actual": {
+            "width": 1.8438,
+            "height": 2.2188
+          },
+          "limits": {
+            "width": [
+              1.25,
+              3.5
+            ],
+            "height": [
+              1.5,
+              3.5
+            ]
+          },
+          "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+          "physicalSize": "not-verified"
+        },
+        "grid": {
+          "status": "unknown",
+          "expectedStep": 1,
+          "declaredContract": null,
+          "diagnosis": {
+            "status": "abstain",
+            "reason": "no-exact-grid",
+            "candidates": []
+          },
+          "evidence": "exact-block-pattern-only",
+          "warning": null
+        },
+        "declarations": {
+          "perspective": {
+            "source": null,
+            "target": "Three-quarter",
+            "status": "unknown",
+            "evidence": "not-observed"
+          },
+          "lighting": {
+            "source": null,
+            "target": "Upper left",
+            "status": "unknown",
+            "evidence": "not-observed"
+          }
+        },
+        "contract": {
+          "status": "exported",
+          "sha256": {
+            "png": "bc1d546023aaeef0f4cea4f154aaaafb37d461edb3ca1bc5fb3ea28fdda17c43",
+            "rgba": "29c153a50cfd7f9b57e33a8dac2682cb324f7c72712a6f5a7e2ff8d80d68f2a6"
+          },
+          "bounds": {
+            "x": 3,
+            "y": 4,
+            "w": 59,
+            "h": 71
+          },
+          "pivot": [
+            32,
+            70
+          ],
+          "collision": {
+            "x": 27,
+            "y": 61,
+            "width": 11,
+            "height": 10
+          },
+          "paletteTruncated": false
+        },
+        "artReview": "required",
+        "artisticScore": null,
+        "reward": null
+      },
+      {
+        "assetId": "0ea42091-ebe",
+        "name": "Meadow granite",
+        "role": "rock",
+        "frame": 0,
+        "frameCount": 1,
+        "technicalStatus": "review-required",
+        "checks": {
+          "palette": "advisory",
+          "alpha": "match",
+          "grid": "unknown",
+          "physicalBounds": "match",
+          "pixelScale": "match",
+          "tileSize": "match",
+          "worldScale": "match",
+          "perspective": "unknown",
+          "lighting": "unknown",
+          "assetContract": "match"
+        },
+        "native": {
+          "width": 40,
+          "height": 32,
+          "bounds": {
+            "x": 4,
+            "y": 3,
+            "w": 34,
+            "h": 27
+          },
+          "visiblePixels": 709,
+          "partialAlphaPixels": 0,
+          "visibleColors": 10,
+          "transparentPixels": 571,
+          "opaqueBounds": {
+            "x": 4,
+            "y": 3,
+            "w": 34,
+            "h": 27
+          },
+          "scope": "visible-composite-frame-only"
+        },
+        "palette": {
+          "locked": false,
+          "paletteColors": 28,
+          "insidePixels": 709,
+          "outsidePixels": 0,
+          "insideColors": 10,
+          "outsideColors": 0,
+          "membershipRatio": 1,
+          "distance": {
+            "status": "measured",
+            "method": "OKLab×100",
+            "weight": "visible-pixels",
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "status": "advisory"
+        },
+        "alpha": {
+          "status": "match",
+          "partialPixels": 0,
+          "requireBinaryAlpha": false
+        },
+        "declaredScale": {
+          "pixelScale": {
+            "recorded": 1,
+            "target": 1,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "tileSize": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "worldScale": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          }
+        },
+        "visibleBounds": {
+          "status": "match",
+          "actual": {
+            "width": 1.0625,
+            "height": 0.8438
+          },
+          "limits": {
+            "width": [
+              0.5,
+              1.5
+            ],
+            "height": [
+              0.4,
+              1.25
+            ]
+          },
+          "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+          "physicalSize": "not-verified"
+        },
+        "grid": {
+          "status": "unknown",
+          "expectedStep": 1,
+          "declaredContract": null,
+          "diagnosis": {
+            "status": "abstain",
+            "reason": "no-exact-grid",
+            "candidates": []
+          },
+          "evidence": "exact-block-pattern-only",
+          "warning": null
+        },
+        "declarations": {
+          "perspective": {
+            "source": null,
+            "target": "Three-quarter",
+            "status": "unknown",
+            "evidence": "not-observed"
+          },
+          "lighting": {
+            "source": null,
+            "target": "Upper left",
+            "status": "unknown",
+            "evidence": "not-observed"
+          }
+        },
+        "contract": {
+          "status": "exported",
+          "sha256": {
+            "png": "2eb3ba9adf42482f7b3f097d2773c374a63442830e4524ac5cdd0327c7b43609",
+            "rgba": "937797c95c3902932d2424a7d039f17baaa8e40e972e631de52669c6db172536"
+          },
+          "bounds": {
+            "x": 4,
+            "y": 3,
+            "w": 34,
+            "h": 27
+          },
+          "pivot": [
+            20,
+            25
+          ],
+          "collision": {
+            "x": 6,
+            "y": 14,
+            "width": 29,
+            "height": 12
+          },
+          "paletteTruncated": false
+        },
+        "artReview": "required",
+        "artisticScore": null,
+        "reward": null
+      },
+      {
+        "assetId": "1232b166-163",
+        "name": "Oak fence straight module",
+        "role": "fence",
+        "frame": 0,
+        "frameCount": 1,
+        "technicalStatus": "review-required",
+        "checks": {
+          "palette": "advisory",
+          "alpha": "advisory",
+          "grid": "unknown",
+          "physicalBounds": "match",
+          "pixelScale": "match",
+          "tileSize": "match",
+          "worldScale": "match",
+          "perspective": "unknown",
+          "lighting": "unknown",
+          "assetContract": "match"
+        },
+        "native": {
+          "width": 32,
+          "height": 32,
+          "bounds": {
+            "x": 0,
+            "y": 5,
+            "w": 32,
+            "h": 25
+          },
+          "visiblePixels": 626,
+          "partialAlphaPixels": 40,
+          "visibleColors": 8,
+          "transparentPixels": 398,
+          "opaqueBounds": {
+            "x": 0,
+            "y": 5,
+            "w": 32,
+            "h": 24
+          },
+          "scope": "visible-composite-frame-only"
+        },
+        "palette": {
+          "locked": false,
+          "paletteColors": 28,
+          "insidePixels": 626,
+          "outsidePixels": 0,
+          "insideColors": 8,
+          "outsideColors": 0,
+          "membershipRatio": 1,
+          "distance": {
+            "status": "measured",
+            "method": "OKLab×100",
+            "weight": "visible-pixels",
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "status": "advisory"
+        },
+        "alpha": {
+          "status": "advisory",
+          "partialPixels": 40,
+          "requireBinaryAlpha": false
+        },
+        "declaredScale": {
+          "pixelScale": {
+            "recorded": 1,
+            "target": 1,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "tileSize": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "worldScale": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          }
+        },
+        "visibleBounds": {
+          "status": "match",
+          "actual": {
+            "width": 1,
+            "height": 0.75
+          },
+          "limits": {
+            "width": [
+              0.8,
+              1.2
+            ],
+            "height": [
+              0.3,
+              1.2
+            ]
+          },
+          "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+          "physicalSize": "not-verified"
+        },
+        "grid": {
+          "status": "unknown",
+          "expectedStep": 1,
+          "declaredContract": null,
+          "diagnosis": {
+            "status": "abstain",
+            "reason": "no-exact-grid",
+            "candidates": []
+          },
+          "evidence": "exact-block-pattern-only",
+          "warning": null
+        },
+        "declarations": {
+          "perspective": {
+            "source": null,
+            "target": "Three-quarter",
+            "status": "unknown",
+            "evidence": "not-observed"
+          },
+          "lighting": {
+            "source": null,
+            "target": "Upper left",
+            "status": "unknown",
+            "evidence": "not-observed"
+          }
+        },
+        "contract": {
+          "status": "exported",
+          "sha256": {
+            "png": "e1f69b7ac33e7cec1031f4752e5f44c1d03d37d47dd66da6f072ba4e7bd8f336",
+            "rgba": "0bd55f20e23abdefde03fff541cdf846466ef54177d3795603adb379012a6b3f"
+          },
+          "bounds": {
+            "x": 0,
+            "y": 5,
+            "w": 32,
+            "h": 25
+          },
+          "pivot": [
+            16,
+            28
+          ],
+          "collision": {
+            "x": 0,
+            "y": 23,
+            "width": 32,
+            "height": 5
+          },
+          "paletteTruncated": false
+        },
+        "artReview": "required",
+        "artisticScore": null,
+        "reward": null
+      },
+      {
+        "assetId": "b658961a-b51",
+        "name": "Mosswake ruined arch",
+        "role": "ruin-arch",
+        "frame": 0,
+        "frameCount": 1,
+        "technicalStatus": "review-required",
+        "checks": {
+          "palette": "advisory",
+          "alpha": "match",
+          "grid": "unknown",
+          "physicalBounds": "match",
+          "pixelScale": "match",
+          "tileSize": "match",
+          "worldScale": "match",
+          "perspective": "unknown",
+          "lighting": "unknown",
+          "assetContract": "match"
+        },
+        "native": {
+          "width": 64,
+          "height": 64,
+          "bounds": {
+            "x": 3,
+            "y": 4,
+            "w": 57,
+            "h": 57
+          },
+          "visiblePixels": 2098,
+          "partialAlphaPixels": 0,
+          "visibleColors": 11,
+          "transparentPixels": 1998,
+          "opaqueBounds": {
+            "x": 3,
+            "y": 4,
+            "w": 57,
+            "h": 57
+          },
+          "scope": "visible-composite-frame-only"
+        },
+        "palette": {
+          "locked": false,
+          "paletteColors": 28,
+          "insidePixels": 2098,
+          "outsidePixels": 0,
+          "insideColors": 11,
+          "outsideColors": 0,
+          "membershipRatio": 1,
+          "distance": {
+            "status": "measured",
+            "method": "OKLab×100",
+            "weight": "visible-pixels",
+            "mean": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "status": "advisory"
+        },
+        "alpha": {
+          "status": "match",
+          "partialPixels": 0,
+          "requireBinaryAlpha": false
+        },
+        "declaredScale": {
+          "pixelScale": {
+            "recorded": 1,
+            "target": 1,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "tileSize": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "worldScale": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          }
+        },
+        "visibleBounds": {
+          "status": "match",
+          "actual": {
+            "width": 1.7813,
+            "height": 1.7813
+          },
+          "limits": {
+            "width": [
+              1,
+              2.5
+            ],
+            "height": [
+              1,
+              2.5
+            ]
+          },
+          "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+          "physicalSize": "not-verified"
+        },
+        "grid": {
+          "status": "unknown",
+          "expectedStep": 1,
+          "declaredContract": null,
+          "diagnosis": {
+            "status": "abstain",
+            "reason": "no-exact-grid",
+            "candidates": []
+          },
+          "evidence": "exact-block-pattern-only",
+          "warning": null
+        },
+        "declarations": {
+          "perspective": {
+            "source": null,
+            "target": "Three-quarter",
+            "status": "unknown",
+            "evidence": "not-observed"
+          },
+          "lighting": {
+            "source": null,
+            "target": "Upper left",
+            "status": "unknown",
+            "evidence": "not-observed"
+          }
+        },
+        "contract": {
+          "status": "exported",
+          "sha256": {
+            "png": "b0e86ec1a9e576a785041f16add6596fb2e28338c5470514f3016ee4fe48ef81",
+            "rgba": "508a14ea28315fc9190b35168182402b30c2ada7358ecfc5d79c2d4299399441"
+          },
+          "bounds": {
+            "x": 3,
+            "y": 4,
+            "w": 57,
+            "h": 57
+          },
+          "pivot": [
+            32,
+            55
+          ],
+          "collision": null,
+          "paletteTruncated": false
+        },
+        "artReview": "required",
+        "artisticScore": null,
+        "reward": null
+      },
+      {
+        "assetId": "ce1e5896-612",
+        "name": "Native herbalist eight Run · Front",
+        "role": "character",
+        "frame": 0,
+        "frameCount": 74,
+        "technicalStatus": "review-required",
+        "checks": {
+          "palette": "advisory",
+          "alpha": "match",
+          "grid": "unknown",
+          "physicalBounds": "match",
+          "pixelScale": "match",
+          "tileSize": "mismatch",
+          "worldScale": "match",
+          "perspective": "unknown",
+          "lighting": "unknown",
+          "assetContract": "match"
+        },
+        "native": {
+          "width": 32,
+          "height": 32,
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "visiblePixels": 336,
+          "partialAlphaPixels": 0,
+          "visibleColors": 21,
+          "transparentPixels": 688,
+          "opaqueBounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "scope": "visible-composite-frame-only"
+        },
+        "palette": {
+          "locked": false,
+          "paletteColors": 28,
+          "insidePixels": 122,
+          "outsidePixels": 214,
+          "insideColors": 5,
+          "outsideColors": 16,
+          "membershipRatio": 0.3631,
+          "distance": {
+            "status": "measured",
+            "method": "OKLab×100",
+            "weight": "visible-pixels",
+            "mean": 2.1238,
+            "p95": 5.2446,
+            "max": 5.357
+          },
+          "status": "advisory"
+        },
+        "alpha": {
+          "status": "match",
+          "partialPixels": 0,
+          "requireBinaryAlpha": false
+        },
+        "declaredScale": {
+          "pixelScale": {
+            "recorded": 1,
+            "target": 1,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "tileSize": {
+            "recorded": 16,
+            "target": 32,
+            "status": "mismatch",
+            "evidence": "metadata-only"
+          },
+          "worldScale": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          }
+        },
+        "visibleBounds": {
+          "status": "match",
+          "actual": {
+            "width": 0.5625,
+            "height": 0.8438
+          },
+          "limits": {
+            "width": [
+              0.4,
+              1
+            ],
+            "height": [
+              0.6,
+              1.1
+            ]
+          },
+          "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+          "physicalSize": "not-verified"
+        },
+        "grid": {
+          "status": "unknown",
+          "expectedStep": 1,
+          "declaredContract": null,
+          "diagnosis": {
+            "status": "abstain",
+            "reason": "no-exact-grid",
+            "candidates": []
+          },
+          "evidence": "exact-block-pattern-only",
+          "warning": null
+        },
+        "declarations": {
+          "perspective": {
+            "source": null,
+            "target": "Three-quarter",
+            "status": "unknown",
+            "evidence": "not-observed"
+          },
+          "lighting": {
+            "source": null,
+            "target": "Upper left",
+            "status": "unknown",
+            "evidence": "not-observed"
+          }
+        },
+        "contract": {
+          "status": "exported",
+          "sha256": {
+            "png": "b61974db4b3815f906524b88aadb91f9e262ea8eba8d164189b149df161c5859",
+            "rgba": "e6ebd226858c3ed4053bef7f16f2440c1c90eddb0418a2deca1e877f074e6031"
+          },
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 18,
+            "h": 27
+          },
+          "pivot": [
+            16,
+            16
+          ],
+          "collision": null,
+          "paletteTruncated": false
+        },
+        "artReview": "required",
+        "artisticScore": null,
+        "reward": null
+      },
+      {
+        "assetId": "8520bd29-acd",
+        "name": "Willow native soil 3,4 · original crop",
+        "role": "terrain-tile-original",
+        "frame": 0,
+        "frameCount": 1,
+        "technicalStatus": "review-required",
+        "checks": {
+          "palette": "advisory",
+          "alpha": "match",
+          "grid": "unknown",
+          "physicalBounds": "match",
+          "pixelScale": "match",
+          "tileSize": "match",
+          "worldScale": "match",
+          "perspective": "unknown",
+          "lighting": "unknown",
+          "assetContract": "match"
+        },
+        "native": {
+          "width": 32,
+          "height": 32,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 32
+          },
+          "visiblePixels": 1024,
+          "partialAlphaPixels": 0,
+          "visibleColors": 4,
+          "transparentPixels": 0,
+          "opaqueBounds": {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 32
+          },
+          "scope": "visible-composite-frame-only"
+        },
+        "palette": {
+          "locked": false,
+          "paletteColors": 28,
+          "insidePixels": 0,
+          "outsidePixels": 1024,
+          "insideColors": 0,
+          "outsideColors": 4,
+          "membershipRatio": 0,
+          "distance": {
+            "status": "measured",
+            "method": "OKLab×100",
+            "weight": "visible-pixels",
+            "mean": 2.7098,
+            "p95": 4.7767,
+            "max": 5.4649
+          },
+          "status": "advisory"
+        },
+        "alpha": {
+          "status": "match",
+          "partialPixels": 0,
+          "requireBinaryAlpha": false
+        },
+        "declaredScale": {
+          "pixelScale": {
+            "recorded": 1,
+            "target": 1,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "tileSize": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "worldScale": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          }
+        },
+        "visibleBounds": {
+          "status": "match",
+          "actual": {
+            "width": 1,
+            "height": 1
+          },
+          "limits": {
+            "width": [
+              1,
+              1
+            ],
+            "height": [
+              1,
+              1
+            ]
+          },
+          "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+          "physicalSize": "not-verified"
+        },
+        "grid": {
+          "status": "unknown",
+          "expectedStep": 1,
+          "declaredContract": null,
+          "diagnosis": {
+            "status": "abstain",
+            "reason": "no-exact-grid",
+            "candidates": []
+          },
+          "evidence": "exact-block-pattern-only",
+          "warning": null
+        },
+        "declarations": {
+          "perspective": {
+            "source": null,
+            "target": "Three-quarter",
+            "status": "unknown",
+            "evidence": "not-observed"
+          },
+          "lighting": {
+            "source": null,
+            "target": "Upper left",
+            "status": "unknown",
+            "evidence": "not-observed"
+          }
+        },
+        "contract": {
+          "status": "exported",
+          "sha256": {
+            "png": "d481447952e19cacf16e3ff9d50b213d082c0ff92f3ea68348b8958b1f8525e3",
+            "rgba": "129e7bc79272cf38f04c5005aac0459d2a5dd92854e41276c30ff30d97f3c5f5"
+          },
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 32
+          },
+          "pivot": [
+            16,
+            16
+          ],
+          "collision": null,
+          "paletteTruncated": false
+        },
+        "artReview": "required",
+        "artisticScore": null,
+        "reward": null
+      },
+      {
+        "assetId": "f66796f1-9a2",
+        "name": "Willow native soil 3,4 · dug",
+        "role": "terrain-tile-dug",
+        "frame": 0,
+        "frameCount": 1,
+        "technicalStatus": "review-required",
+        "checks": {
+          "palette": "advisory",
+          "alpha": "match",
+          "grid": "unknown",
+          "physicalBounds": "match",
+          "pixelScale": "match",
+          "tileSize": "match",
+          "worldScale": "match",
+          "perspective": "unknown",
+          "lighting": "unknown",
+          "assetContract": "match"
+        },
+        "native": {
+          "width": 32,
+          "height": 32,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 32
+          },
+          "visiblePixels": 1024,
+          "partialAlphaPixels": 0,
+          "visibleColors": 6,
+          "transparentPixels": 0,
+          "opaqueBounds": {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 32
+          },
+          "scope": "visible-composite-frame-only"
+        },
+        "palette": {
+          "locked": false,
+          "paletteColors": 28,
+          "insidePixels": 0,
+          "outsidePixels": 1024,
+          "insideColors": 0,
+          "outsideColors": 6,
+          "membershipRatio": 0,
+          "distance": {
+            "status": "measured",
+            "method": "OKLab×100",
+            "weight": "visible-pixels",
+            "mean": 3.0186,
+            "p95": 4.8534,
+            "max": 5.4649
+          },
+          "status": "advisory"
+        },
+        "alpha": {
+          "status": "match",
+          "partialPixels": 0,
+          "requireBinaryAlpha": false
+        },
+        "declaredScale": {
+          "pixelScale": {
+            "recorded": 1,
+            "target": 1,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "tileSize": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "worldScale": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          }
+        },
+        "visibleBounds": {
+          "status": "match",
+          "actual": {
+            "width": 1,
+            "height": 1
+          },
+          "limits": {
+            "width": [
+              1,
+              1
+            ],
+            "height": [
+              1,
+              1
+            ]
+          },
+          "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+          "physicalSize": "not-verified"
+        },
+        "grid": {
+          "status": "unknown",
+          "expectedStep": 1,
+          "declaredContract": null,
+          "diagnosis": {
+            "status": "abstain",
+            "reason": "no-exact-grid",
+            "candidates": []
+          },
+          "evidence": "exact-block-pattern-only",
+          "warning": null
+        },
+        "declarations": {
+          "perspective": {
+            "source": null,
+            "target": "Three-quarter",
+            "status": "unknown",
+            "evidence": "not-observed"
+          },
+          "lighting": {
+            "source": null,
+            "target": "Upper left",
+            "status": "unknown",
+            "evidence": "not-observed"
+          }
+        },
+        "contract": {
+          "status": "exported",
+          "sha256": {
+            "png": "2fedd6c4c0afe64f73afcc939bf528c665a1209569bb50048a3c3cece45443d0",
+            "rgba": "f610acfc04a480d2d6acadd125ab921ac1d96efa29b58960d37065c2ce300b4b"
+          },
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 32
+          },
+          "pivot": [
+            16,
+            16
+          ],
+          "collision": null,
+          "paletteTruncated": false
+        },
+        "artReview": "required",
+        "artisticScore": null,
+        "reward": null
+      },
+      {
+        "assetId": "913eaa00-3b3",
+        "name": "Willow native soil 3,4 · wet",
+        "role": "terrain-tile-wet",
+        "frame": 0,
+        "frameCount": 1,
+        "technicalStatus": "review-required",
+        "checks": {
+          "palette": "advisory",
+          "alpha": "match",
+          "grid": "unknown",
+          "physicalBounds": "match",
+          "pixelScale": "match",
+          "tileSize": "match",
+          "worldScale": "match",
+          "perspective": "unknown",
+          "lighting": "unknown",
+          "assetContract": "match"
+        },
+        "native": {
+          "width": 32,
+          "height": 32,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 32
+          },
+          "visiblePixels": 1024,
+          "partialAlphaPixels": 0,
+          "visibleColors": 9,
+          "transparentPixels": 0,
+          "opaqueBounds": {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 32
+          },
+          "scope": "visible-composite-frame-only"
+        },
+        "palette": {
+          "locked": false,
+          "paletteColors": 28,
+          "insidePixels": 0,
+          "outsidePixels": 1024,
+          "insideColors": 0,
+          "outsideColors": 9,
+          "membershipRatio": 0,
+          "distance": {
+            "status": "measured",
+            "method": "OKLab×100",
+            "weight": "visible-pixels",
+            "mean": 2.7127,
+            "p95": 4.7767,
+            "max": 5.4649
+          },
+          "status": "advisory"
+        },
+        "alpha": {
+          "status": "match",
+          "partialPixels": 0,
+          "requireBinaryAlpha": false
+        },
+        "declaredScale": {
+          "pixelScale": {
+            "recorded": 1,
+            "target": 1,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "tileSize": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "worldScale": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          }
+        },
+        "visibleBounds": {
+          "status": "match",
+          "actual": {
+            "width": 1,
+            "height": 1
+          },
+          "limits": {
+            "width": [
+              1,
+              1
+            ],
+            "height": [
+              1,
+              1
+            ]
+          },
+          "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+          "physicalSize": "not-verified"
+        },
+        "grid": {
+          "status": "unknown",
+          "expectedStep": 1,
+          "declaredContract": null,
+          "diagnosis": {
+            "status": "abstain",
+            "reason": "no-exact-grid",
+            "candidates": []
+          },
+          "evidence": "exact-block-pattern-only",
+          "warning": null
+        },
+        "declarations": {
+          "perspective": {
+            "source": null,
+            "target": "Three-quarter",
+            "status": "unknown",
+            "evidence": "not-observed"
+          },
+          "lighting": {
+            "source": null,
+            "target": "Upper left",
+            "status": "unknown",
+            "evidence": "not-observed"
+          }
+        },
+        "contract": {
+          "status": "exported",
+          "sha256": {
+            "png": "46f7352d344093a44d79984b5b43bd323f8d284d411aa0e184a31b24382803bc",
+            "rgba": "1bc4b8b4f7c62d75477801d8b8c07350a6c183406ad360d8ac7fd6e0abb20a8c"
+          },
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 32
+          },
+          "pivot": [
+            16,
+            16
+          ],
+          "collision": null,
+          "paletteTruncated": false
+        },
+        "artReview": "required",
+        "artisticScore": null,
+        "reward": null
+      },
+      {
+        "assetId": "9beb855e-65a",
+        "name": "Willow Market scale-check ground atlas",
+        "role": "terrain-atlas",
+        "frame": 0,
+        "frameCount": 1,
+        "technicalStatus": "review-required",
+        "checks": {
+          "palette": "advisory",
+          "alpha": "match",
+          "grid": "unknown",
+          "physicalBounds": "unknown",
+          "pixelScale": "match",
+          "tileSize": "match",
+          "worldScale": "match",
+          "perspective": "unknown",
+          "lighting": "unknown",
+          "assetContract": "match"
+        },
+        "native": {
+          "width": 256,
+          "height": 192,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 256,
+            "h": 192
+          },
+          "visiblePixels": 48128,
+          "partialAlphaPixels": 0,
+          "visibleColors": 33,
+          "transparentPixels": 1024,
+          "opaqueBounds": {
+            "x": 0,
+            "y": 0,
+            "w": 256,
+            "h": 192
+          },
+          "scope": "visible-composite-frame-only"
+        },
+        "palette": {
+          "locked": false,
+          "paletteColors": 28,
+          "insidePixels": 11118,
+          "outsidePixels": 37010,
+          "insideColors": 3,
+          "outsideColors": 30,
+          "membershipRatio": 0.231,
+          "distance": {
+            "status": "measured",
+            "method": "OKLab×100",
+            "weight": "visible-pixels",
+            "mean": 2.1202,
+            "p95": 4.7767,
+            "max": 5.8598
+          },
+          "status": "advisory"
+        },
+        "alpha": {
+          "status": "match",
+          "partialPixels": 0,
+          "requireBinaryAlpha": false
+        },
+        "declaredScale": {
+          "pixelScale": {
+            "recorded": 1,
+            "target": 1,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "tileSize": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "worldScale": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          }
+        },
+        "visibleBounds": {
+          "status": "unknown",
+          "actual": {
+            "width": 8,
+            "height": 6
+          },
+          "limits": null,
+          "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+          "physicalSize": "not-verified"
+        },
+        "grid": {
+          "status": "unknown",
+          "expectedStep": 1,
+          "declaredContract": null,
+          "diagnosis": {
+            "status": "abstain",
+            "reason": "no-exact-grid",
+            "candidates": []
+          },
+          "evidence": "exact-block-pattern-only",
+          "warning": null
+        },
+        "declarations": {
+          "perspective": {
+            "source": null,
+            "target": "Three-quarter",
+            "status": "unknown",
+            "evidence": "not-observed"
+          },
+          "lighting": {
+            "source": null,
+            "target": "Upper left",
+            "status": "unknown",
+            "evidence": "not-observed"
+          }
+        },
+        "contract": {
+          "status": "exported",
+          "sha256": {
+            "png": "e86cfc24a4522da938455c21591cd7f73f8f058c9c5a7068a1e65766da1555f2",
+            "rgba": "915ded0cde50df523f0f3cf744536aa807ddffb8aa9f1eea81092eb0df0e3d45"
+          },
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 256,
+            "h": 192
+          },
+          "pivot": [
+            128,
+            96
+          ],
+          "collision": null,
+          "paletteTruncated": false
+        },
+        "artReview": "required",
+        "artisticScore": null,
+        "reward": null
+      },
+      {
+        "assetId": "32ff105b-e02",
+        "name": "Willow Market scale-check ground",
+        "role": "terrain-map",
+        "frame": 0,
+        "frameCount": 1,
+        "technicalStatus": "review-required",
+        "checks": {
+          "palette": "advisory",
+          "alpha": "match",
+          "grid": "unknown",
+          "physicalBounds": "match",
+          "pixelScale": "match",
+          "tileSize": "match",
+          "worldScale": "match",
+          "perspective": "unknown",
+          "lighting": "unknown",
+          "assetContract": "match"
+        },
+        "native": {
+          "width": 384,
+          "height": 320,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 384,
+            "h": 320
+          },
+          "visiblePixels": 122880,
+          "partialAlphaPixels": 0,
+          "visibleColors": 44,
+          "transparentPixels": 0,
+          "opaqueBounds": {
+            "x": 0,
+            "y": 0,
+            "w": 384,
+            "h": 320
+          },
+          "scope": "visible-composite-frame-only"
+        },
+        "palette": {
+          "locked": false,
+          "paletteColors": 28,
+          "insidePixels": 86900,
+          "outsidePixels": 35980,
+          "insideColors": 4,
+          "outsideColors": 40,
+          "membershipRatio": 0.7072,
+          "distance": {
+            "status": "measured",
+            "method": "OKLab×100",
+            "weight": "visible-pixels",
+            "mean": 0.8122,
+            "p95": 2.567,
+            "max": 5.8598
+          },
+          "status": "advisory"
+        },
+        "alpha": {
+          "status": "match",
+          "partialPixels": 0,
+          "requireBinaryAlpha": false
+        },
+        "declaredScale": {
+          "pixelScale": {
+            "recorded": 1,
+            "target": 1,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "tileSize": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          },
+          "worldScale": {
+            "recorded": 32,
+            "target": 32,
+            "status": "match",
+            "evidence": "metadata-only"
+          }
+        },
+        "visibleBounds": {
+          "status": "match",
+          "actual": {
+            "width": 12,
+            "height": 10
+          },
+          "limits": {
+            "width": [
+              12,
+              12
+            ],
+            "height": [
+              10,
+              10
+            ]
+          },
+          "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+          "physicalSize": "not-verified"
+        },
+        "grid": {
+          "status": "unknown",
+          "expectedStep": 1,
+          "declaredContract": null,
+          "diagnosis": {
+            "status": "abstain",
+            "reason": "no-exact-grid",
+            "candidates": []
+          },
+          "evidence": "exact-block-pattern-only",
+          "warning": null
+        },
+        "declarations": {
+          "perspective": {
+            "source": null,
+            "target": "Three-quarter",
+            "status": "unknown",
+            "evidence": "not-observed"
+          },
+          "lighting": {
+            "source": null,
+            "target": "Upper left",
+            "status": "unknown",
+            "evidence": "not-observed"
+          }
+        },
+        "contract": {
+          "status": "exported",
+          "sha256": {
+            "png": "115e2a502575a70a80b26e57face6d3ee06b4efa8bdb55584946a10783063fcb",
+            "rgba": "d1fa5c9ba7054a525a439c6226c86bf380dae12423d43eec4557691e6ab7e161"
+          },
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 384,
+            "h": 320
+          },
+          "pivot": [
+            192,
+            160
+          ],
+          "collision": null,
+          "paletteTruncated": false
+        },
+        "artReview": "required",
+        "artisticScore": null,
+        "reward": null
+      }
+    ],
+    "coverage": [
+      {
+        "assetId": "b004bb3c-bbc",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1,
+        "coverage": "all"
+      },
+      {
+        "assetId": "6465a6a2-1ae",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1,
+        "coverage": "all"
+      },
+      {
+        "assetId": "6ee279aa-f30",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1,
+        "coverage": "all"
+      },
+      {
+        "assetId": "d90ae8e5-e98",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1,
+        "coverage": "all"
+      },
+      {
+        "assetId": "73efa1a1-22c",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1,
+        "coverage": "all"
+      },
+      {
+        "assetId": "0ea42091-ebe",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1,
+        "coverage": "all"
+      },
+      {
+        "assetId": "1232b166-163",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1,
+        "coverage": "all"
+      },
+      {
+        "assetId": "b658961a-b51",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1,
+        "coverage": "all"
+      },
+      {
+        "assetId": "ce1e5896-612",
+        "frames": [
+          0
+        ],
+        "totalFrames": 74,
+        "coverage": "sampled"
+      },
+      {
+        "assetId": "8520bd29-acd",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1,
+        "coverage": "all"
+      },
+      {
+        "assetId": "f66796f1-9a2",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1,
+        "coverage": "all"
+      },
+      {
+        "assetId": "913eaa00-3b3",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1,
+        "coverage": "all"
+      },
+      {
+        "assetId": "9beb855e-65a",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1,
+        "coverage": "all"
+      },
+      {
+        "assetId": "32ff105b-e02",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1,
+        "coverage": "all"
+      }
+    ],
+    "summary": {
+      "assetCount": 14,
+      "frameCount": 14,
+      "nativePixels": 211424,
+      "technicalStatus": {
+        "match": 0,
+        "mismatch": 0,
+        "review-required": 14
+      },
+      "checks": {
+        "palette": {
+          "match": 0,
+          "mismatch": 0,
+          "unknown": 0,
+          "advisory": 14
+        },
+        "alpha": {
+          "match": 9,
+          "mismatch": 0,
+          "unknown": 0,
+          "advisory": 5
+        },
+        "grid": {
+          "match": 0,
+          "mismatch": 0,
+          "unknown": 14,
+          "advisory": 0
+        },
+        "physicalBounds": {
+          "match": 13,
+          "mismatch": 0,
+          "unknown": 1,
+          "advisory": 0
+        },
+        "pixelScale": {
+          "match": 14,
+          "mismatch": 0,
+          "unknown": 0,
+          "advisory": 0
+        },
+        "tileSize": {
+          "match": 13,
+          "mismatch": 1,
+          "unknown": 0,
+          "advisory": 0
+        },
+        "worldScale": {
+          "match": 14,
+          "mismatch": 0,
+          "unknown": 0,
+          "advisory": 0
+        },
+        "perspective": {
+          "match": 0,
+          "mismatch": 0,
+          "unknown": 14,
+          "advisory": 0
+        },
+        "lighting": {
+          "match": 0,
+          "mismatch": 0,
+          "unknown": 14,
+          "advisory": 0
+        },
+        "assetContract": {
+          "match": 14,
+          "mismatch": 0,
+          "unknown": 0,
+          "advisory": 0
+        }
+      }
+    }
+  },
+  "controls": {
+    "synthetic": true,
+    "sourceProfileLocked": true,
+    "audit": {
+      "schemaVersion": 1,
+      "status": "human-visual-review-required",
+      "reviewedVersion": 7,
+      "profile": {
+        "id": "main",
+        "version": 3,
+        "sha256": "9d4ed88758e74fa1c4582ab316b4d2dcf84b95641d306e76a4b104b665a95230",
+        "palette": [
+          "#342A32",
+          "#503C42",
+          "#694936",
+          "#896047",
+          "#B47B52",
+          "#D9A36A",
+          "#EAC58A",
+          "#51505B",
+          "#6B6870",
+          "#8A8580",
+          "#ADA49A",
+          "#D1C5B0",
+          "#28483D",
+          "#3E6548",
+          "#58804D",
+          "#79A15A",
+          "#A9BC72",
+          "#633E49",
+          "#94534D",
+          "#BD7459",
+          "#DE9B70",
+          "#31535A",
+          "#47777C",
+          "#70A2A0",
+          "#A4C7B8",
+          "#B18B52",
+          "#E0B969",
+          "#F1D79A"
+        ],
+        "locked": true,
+        "tileSize": 32,
+        "pixelScale": 1,
+        "worldScale": 32,
+        "perspective": "Three-quarter",
+        "lighting": "Upper left"
+      },
+      "policy": {
+        "requireLockedPalette": true,
+        "unlockedPalette": "advisory-only",
+        "physicalBounds": "explicit role-specific fully opaque visible bounds, not world dimensions",
+        "grid": "candidate is not proof of resolution intent",
+        "context": "declared only",
+        "hiddenLayers": "not-audited",
+        "artisticScore": null,
+        "reward": null
+      },
+      "entries": [
+        {
+          "assetId": "quality-probe-good",
+          "name": "quality-probe-good",
+          "role": "synthetic-positive-control",
+          "frame": 0,
+          "frameCount": 1,
+          "technicalStatus": "match",
+          "checks": {
+            "palette": "match",
+            "alpha": "match",
+            "grid": "match",
+            "physicalBounds": "match",
+            "pixelScale": "match",
+            "tileSize": "match",
+            "worldScale": "match",
+            "perspective": "match",
+            "lighting": "match",
+            "assetContract": "match"
+          },
+          "native": {
+            "width": 32,
+            "height": 32,
+            "bounds": {
+              "x": 8,
+              "y": 8,
+              "w": 16,
+              "h": 16
+            },
+            "visiblePixels": 256,
+            "partialAlphaPixels": 0,
+            "visibleColors": 1,
+            "transparentPixels": 768,
+            "opaqueBounds": {
+              "x": 8,
+              "y": 8,
+              "w": 16,
+              "h": 16
+            },
+            "scope": "visible-composite-frame-only"
+          },
+          "palette": {
+            "locked": true,
+            "paletteColors": 28,
+            "insidePixels": 256,
+            "outsidePixels": 0,
+            "insideColors": 1,
+            "outsideColors": 0,
+            "membershipRatio": 1,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "status": "match"
+          },
+          "alpha": {
+            "status": "match",
+            "partialPixels": 0,
+            "requireBinaryAlpha": false
+          },
+          "declaredScale": {
+            "pixelScale": {
+              "recorded": 1,
+              "target": 1,
+              "status": "match",
+              "evidence": "metadata-only"
+            },
+            "tileSize": {
+              "recorded": 32,
+              "target": 32,
+              "status": "match",
+              "evidence": "metadata-only"
+            },
+            "worldScale": {
+              "recorded": 32,
+              "target": 32,
+              "status": "match",
+              "evidence": "metadata-only"
+            }
+          },
+          "visibleBounds": {
+            "status": "match",
+            "actual": {
+              "width": 0.5,
+              "height": 0.5
+            },
+            "limits": {
+              "width": [
+                0.5,
+                0.5
+              ],
+              "height": [
+                0.5,
+                0.5
+              ]
+            },
+            "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+            "physicalSize": "not-verified"
+          },
+          "grid": {
+            "status": "match",
+            "expectedStep": 1,
+            "declaredContract": {
+              "step": 1,
+              "span": [
+                32,
+                32
+              ],
+              "origin": [
+                0,
+                0
+              ],
+              "aligned": true
+            },
+            "diagnosis": {
+              "status": "abstain",
+              "reason": "insufficient-two-axis-evidence",
+              "candidates": []
+            },
+            "evidence": "recorded-grid-contract",
+            "warning": null
+          },
+          "declarations": {
+            "perspective": {
+              "source": "Three-quarter",
+              "target": "Three-quarter",
+              "status": "match",
+              "evidence": "user-declared"
+            },
+            "lighting": {
+              "source": "Upper left",
+              "target": "Upper left",
+              "status": "match",
+              "evidence": "user-declared"
+            }
+          },
+          "contract": {
+            "status": "exported",
+            "sha256": {
+              "png": "15ea27721ac4dcf7a9a7a81c512e7155cbc7ab559812daee877ea0411536e6c6",
+              "rgba": "43ec9b67585ad898e35503b1bc53fad6a9780bd4225c98c11451d6651575181f"
+            },
+            "bounds": {
+              "x": 8,
+              "y": 8,
+              "w": 16,
+              "h": 16
+            },
+            "pivot": [
+              16,
+              16
+            ],
+            "collision": null,
+            "paletteTruncated": false
+          },
+          "artReview": "required",
+          "artisticScore": null,
+          "reward": null
+        },
+        {
+          "assetId": "quality-probe-bad",
+          "name": "quality-probe-bad",
+          "role": "synthetic-negative-control",
+          "frame": 0,
+          "frameCount": 1,
+          "technicalStatus": "mismatch",
+          "checks": {
+            "palette": "mismatch",
+            "alpha": "match",
+            "grid": "unknown",
+            "physicalBounds": "mismatch",
+            "pixelScale": "match",
+            "tileSize": "match",
+            "worldScale": "match",
+            "perspective": "mismatch",
+            "lighting": "mismatch",
+            "assetContract": "match"
+          },
+          "native": {
+            "width": 32,
+            "height": 32,
+            "bounds": {
+              "x": 8,
+              "y": 8,
+              "w": 16,
+              "h": 16
+            },
+            "visiblePixels": 256,
+            "partialAlphaPixels": 0,
+            "visibleColors": 1,
+            "transparentPixels": 768,
+            "opaqueBounds": {
+              "x": 8,
+              "y": 8,
+              "w": 16,
+              "h": 16
+            },
+            "scope": "visible-composite-frame-only"
+          },
+          "palette": {
+            "locked": true,
+            "paletteColors": 28,
+            "insidePixels": 0,
+            "outsidePixels": 256,
+            "insideColors": 0,
+            "outsideColors": 1,
+            "membershipRatio": 0,
+            "distance": {
+              "status": "measured",
+              "method": "OKLab×100",
+              "weight": "visible-pixels",
+              "mean": 31.5679,
+              "p95": 31.5679,
+              "max": 31.5679
+            },
+            "status": "mismatch"
+          },
+          "alpha": {
+            "status": "match",
+            "partialPixels": 0,
+            "requireBinaryAlpha": false
+          },
+          "declaredScale": {
+            "pixelScale": {
+              "recorded": 1,
+              "target": 1,
+              "status": "match",
+              "evidence": "metadata-only"
+            },
+            "tileSize": {
+              "recorded": 32,
+              "target": 32,
+              "status": "match",
+              "evidence": "metadata-only"
+            },
+            "worldScale": {
+              "recorded": 32,
+              "target": 32,
+              "status": "match",
+              "evidence": "metadata-only"
+            }
+          },
+          "visibleBounds": {
+            "status": "mismatch",
+            "actual": {
+              "width": 0.5,
+              "height": 0.5
+            },
+            "limits": {
+              "width": [
+                1,
+                1
+              ],
+              "height": [
+                1,
+                1
+              ]
+            },
+            "evidence": "fully-opaque-visible-bounds-in-project-tile-units-only",
+            "physicalSize": "not-verified"
+          },
+          "grid": {
+            "status": "unknown",
+            "expectedStep": 1,
+            "declaredContract": null,
+            "diagnosis": {
+              "status": "abstain",
+              "reason": "insufficient-two-axis-evidence",
+              "candidates": []
+            },
+            "evidence": "exact-block-pattern-only",
+            "warning": null
+          },
+          "declarations": {
+            "perspective": {
+              "source": "Isometric",
+              "target": "Three-quarter",
+              "status": "mismatch",
+              "evidence": "user-declared"
+            },
+            "lighting": {
+              "source": "Lower right",
+              "target": "Upper left",
+              "status": "mismatch",
+              "evidence": "user-declared"
+            }
+          },
+          "contract": {
+            "status": "exported",
+            "sha256": {
+              "png": "d08d51151b6994d40a8d0c81e4534a394c2d9b70875b04740182a0ab3c2e5d40",
+              "rgba": "6e9af8e8b6576b979aa78816d44bd3b0ffd31b70e169a982e83736d63ab91729"
+            },
+            "bounds": {
+              "x": 8,
+              "y": 8,
+              "w": 16,
+              "h": 16
+            },
+            "pivot": [
+              16,
+              16
+            ],
+            "collision": null,
+            "paletteTruncated": false
+          },
+          "artReview": "required",
+          "artisticScore": null,
+          "reward": null
+        }
+      ],
+      "coverage": [
+        {
+          "assetId": "quality-probe-good",
+          "frames": [
+            0
+          ],
+          "totalFrames": 1,
+          "coverage": "all"
+        },
+        {
+          "assetId": "quality-probe-bad",
+          "frames": [
+            0
+          ],
+          "totalFrames": 1,
+          "coverage": "all"
+        }
+      ],
+      "summary": {
+        "assetCount": 2,
+        "frameCount": 2,
+        "nativePixels": 2048,
+        "technicalStatus": {
+          "match": 1,
+          "mismatch": 1,
+          "review-required": 0
+        },
+        "checks": {
+          "palette": {
+            "match": 1,
+            "mismatch": 1,
+            "unknown": 0,
+            "advisory": 0
+          },
+          "alpha": {
+            "match": 2,
+            "mismatch": 0,
+            "unknown": 0,
+            "advisory": 0
+          },
+          "grid": {
+            "match": 1,
+            "mismatch": 0,
+            "unknown": 1,
+            "advisory": 0
+          },
+          "physicalBounds": {
+            "match": 1,
+            "mismatch": 1,
+            "unknown": 0,
+            "advisory": 0
+          },
+          "pixelScale": {
+            "match": 2,
+            "mismatch": 0,
+            "unknown": 0,
+            "advisory": 0
+          },
+          "tileSize": {
+            "match": 2,
+            "mismatch": 0,
+            "unknown": 0,
+            "advisory": 0
+          },
+          "worldScale": {
+            "match": 2,
+            "mismatch": 0,
+            "unknown": 0,
+            "advisory": 0
+          },
+          "perspective": {
+            "match": 1,
+            "mismatch": 1,
+            "unknown": 0,
+            "advisory": 0
+          },
+          "lighting": {
+            "match": 1,
+            "mismatch": 1,
+            "unknown": 0,
+            "advisory": 0
+          },
+          "assetContract": {
+            "match": 2,
+            "mismatch": 0,
+            "unknown": 0,
+            "advisory": 0
+          }
+        }
+      }
+    }
+  },
+  "sourceReadOnly": true,
+  "portableRoundtripExact": true,
+  "contactSheet": {
+    "native": [
+      752,
+      536
+    ],
+    "zoom": [
+      1504,
+      1072
+    ],
+    "method": "Nearest neighbor 2×"
+  },
+  "runtimeExecuted": false
+}

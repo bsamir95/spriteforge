@@ -1,0 +1,409 @@
+{
+  "sourceSha256": "6084db2822753a81910c0da1bac10afa4cf2853dda644ea1931aaef77db738a7",
+  "sceneSha256": "aec6d733c3a0b39a4e3e17e173ef44d49f572d84e8654b95f4df0289cc022e60",
+  "seed": 73,
+  "grid": [
+    "000000000000",
+    "000000000000",
+    "000000000000",
+    "001111111100",
+    "011111111110",
+    "111111111111",
+    "000011001110",
+    "000011000110",
+    "000000000110",
+    "000000000110"
+  ],
+  "profile": "Willow Market study",
+  "locked": false,
+  "baseline": {
+    "recipe": {
+      "version": 1,
+      "rendererRevision": 7,
+      "tileSize": 32,
+      "foreground": "soil",
+      "background": "grass",
+      "system": "blob47",
+      "edgeStyle": "rounded",
+      "seed": 73,
+      "extend": false,
+      "preset": "project",
+      "profile": {
+        "palette": [
+          "#342a32",
+          "#503c42",
+          "#694936",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#eac58a",
+          "#51505b",
+          "#6b6870",
+          "#8a8580",
+          "#ada49a",
+          "#d1c5b0",
+          "#28483d",
+          "#3e6548",
+          "#58804d",
+          "#79a15a",
+          "#a9bc72",
+          "#633e49",
+          "#94534d",
+          "#bd7459",
+          "#de9b70",
+          "#31535a",
+          "#47777c",
+          "#70a2a0",
+          "#a4c7b8",
+          "#b18b52",
+          "#e0b969",
+          "#f1d79a"
+        ],
+        "locked": false,
+        "materials": {
+          "grass": [
+            "#28483d",
+            "#3e6548",
+            "#58804d",
+            "#79a15a"
+          ]
+        }
+      }
+    },
+    "validation": {
+      "status": "Passed",
+      "combinations": 256,
+      "unique": 47,
+      "empty": [],
+      "pairsChecked": 338,
+      "seams": 0,
+      "examples": [],
+      "errors": [],
+      "variants": {
+        "pairsChecked": 412,
+        "seams": 0,
+        "distinctSoil": 5,
+        "distinctGrass": 5,
+        "distinctTransitions": {
+          "24": 3,
+          "31": 3,
+          "38": 3,
+          "42": 3
+        }
+      }
+    },
+    "map": {
+      "size": [
+        384,
+        320
+      ],
+      "sha256": "115e2a502575a70a80b26e57face6d3ee06b4efa8bdb55584946a10783063fcb",
+      "palette": {
+        "paletteColors": 28,
+        "insidePixels": 86900,
+        "outsidePixels": 35980,
+        "insideColors": 4,
+        "outsideColors": 40,
+        "membershipRatio": 0.7072,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 0.8122,
+          "p95": 2.567,
+          "max": 5.8598
+        }
+      }
+    },
+    "expandedAtlas": {
+      "size": [
+        256,
+        288
+      ],
+      "sha256": "1ba50661730be1f34d648263e28c71e34b482db0f1abe7abff50f6c461bed325",
+      "palette": {
+        "paletteColors": 28,
+        "insidePixels": 17765,
+        "outsidePixels": 47771,
+        "insideColors": 4,
+        "outsideColors": 45,
+        "membershipRatio": 0.2711,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 2.0146,
+          "p95": 4.7767,
+          "max": 5.8598
+        }
+      }
+    }
+  },
+  "candidate": {
+    "recipe": {
+      "version": 1,
+      "rendererRevision": 9,
+      "tileSize": 32,
+      "foreground": "soil",
+      "background": "grass",
+      "system": "blob47",
+      "edgeStyle": "rounded",
+      "seed": 73,
+      "extend": false,
+      "preset": "project",
+      "profile": {
+        "palette": [
+          "#342a32",
+          "#503c42",
+          "#694936",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#eac58a",
+          "#51505b",
+          "#6b6870",
+          "#8a8580",
+          "#ada49a",
+          "#d1c5b0",
+          "#28483d",
+          "#3e6548",
+          "#58804d",
+          "#79a15a",
+          "#a9bc72",
+          "#633e49",
+          "#94534d",
+          "#bd7459",
+          "#de9b70",
+          "#31535a",
+          "#47777c",
+          "#70a2a0",
+          "#a4c7b8",
+          "#b18b52",
+          "#e0b969",
+          "#f1d79a"
+        ],
+        "locked": false,
+        "materials": {
+          "grass": [
+            "#28483d",
+            "#3e6548",
+            "#58804d",
+            "#79a15a"
+          ],
+          "soil": [
+            "#694936",
+            "#896047",
+            "#b47b52",
+            "#d9a36a"
+          ]
+        }
+      }
+    },
+    "validation": {
+      "status": "Failed",
+      "combinations": 256,
+      "unique": 47,
+      "empty": [],
+      "pairsChecked": 338,
+      "seams": 0,
+      "examples": [],
+      "errors": [
+        "Atlas exceeds the pilot palette"
+      ],
+      "variants": {
+        "pairsChecked": 412,
+        "seams": 0,
+        "distinctSoil": 5,
+        "distinctGrass": 5,
+        "distinctTransitions": {
+          "24": 3,
+          "31": 3,
+          "38": 3,
+          "42": 3
+        }
+      }
+    },
+    "map": {
+      "size": [
+        384,
+        320
+      ],
+      "sha256": "bf1c4c1d4c4e8b7ad3f4ebaae05bb94379346d81f7e8384417403b1e6c0ded54",
+      "palette": {
+        "paletteColors": 28,
+        "insidePixels": 99336,
+        "outsidePixels": 23544,
+        "insideColors": 7,
+        "outsideColors": 81,
+        "membershipRatio": 0.8084,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 0.5864,
+          "p95": 3.4782,
+          "max": 6.367
+        }
+      }
+    },
+    "expandedAtlas": {
+      "size": [
+        256,
+        288
+      ],
+      "sha256": "e93e69764a9b3f8f6c1d4a497eb598f9365158eec0ad5db1122b6b885219f6c6",
+      "palette": {
+        "paletteColors": 28,
+        "insidePixels": 49574,
+        "outsidePixels": 15962,
+        "insideColors": 7,
+        "outsideColors": 86,
+        "membershipRatio": 0.7564,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 0.7734,
+          "p95": 4.1147,
+          "max": 6.367
+        }
+      }
+    }
+  },
+  "lockedOptInCandidate": {
+    "recipe": {
+      "version": 1,
+      "rendererRevision": 9,
+      "tileSize": 32,
+      "foreground": "soil",
+      "background": "grass",
+      "system": "blob47",
+      "edgeStyle": "rounded",
+      "seed": 73,
+      "extend": false,
+      "preset": "project",
+      "profile": {
+        "palette": [
+          "#342a32",
+          "#503c42",
+          "#694936",
+          "#896047",
+          "#b47b52",
+          "#d9a36a",
+          "#eac58a",
+          "#51505b",
+          "#6b6870",
+          "#8a8580",
+          "#ada49a",
+          "#d1c5b0",
+          "#28483d",
+          "#3e6548",
+          "#58804d",
+          "#79a15a",
+          "#a9bc72",
+          "#633e49",
+          "#94534d",
+          "#bd7459",
+          "#de9b70",
+          "#31535a",
+          "#47777c",
+          "#70a2a0",
+          "#a4c7b8",
+          "#b18b52",
+          "#e0b969",
+          "#f1d79a"
+        ],
+        "locked": true,
+        "materials": {
+          "grass": [
+            "#28483d",
+            "#3e6548",
+            "#58804d",
+            "#79a15a"
+          ],
+          "soil": [
+            "#694936",
+            "#896047",
+            "#b47b52",
+            "#d9a36a"
+          ]
+        }
+      }
+    },
+    "validation": {
+      "status": "Passed",
+      "combinations": 256,
+      "unique": 47,
+      "empty": [],
+      "pairsChecked": 338,
+      "seams": 0,
+      "examples": [],
+      "errors": [],
+      "variants": {
+        "pairsChecked": 412,
+        "seams": 0,
+        "distinctSoil": 5,
+        "distinctGrass": 5,
+        "distinctTransitions": {
+          "24": 3,
+          "31": 3,
+          "38": 3,
+          "42": 3
+        }
+      }
+    },
+    "map": {
+      "size": [
+        384,
+        320
+      ],
+      "sha256": "20ec6e02e7e8f2166e05e90c458f7a2a4f61ce6b62389a84c0e2d861e95215a4",
+      "palette": {
+        "paletteColors": 28,
+        "insidePixels": 122880,
+        "outsidePixels": 0,
+        "insideColors": 8,
+        "outsideColors": 0,
+        "membershipRatio": 1,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 0,
+          "p95": 0,
+          "max": 0
+        }
+      }
+    },
+    "expandedAtlas": {
+      "size": [
+        256,
+        288
+      ],
+      "sha256": "35a61f23bfce09cdf81c51f8505d3b80aa0b771afff1085045a8fa6bf194fddd",
+      "palette": {
+        "paletteColors": 28,
+        "insidePixels": 65536,
+        "outsidePixels": 0,
+        "insideColors": 8,
+        "outsideColors": 0,
+        "membershipRatio": 1,
+        "distance": {
+          "status": "measured",
+          "method": "OKLab×100",
+          "weight": "visible-pixels",
+          "mean": 0,
+          "p95": 0,
+          "max": 0
+        }
+      }
+    },
+    "usesActualProfilePalette": true,
+    "projectStyleLockChanged": false
+  },
+  "sameTileLookup": true,
+  "sameMapTileIds": true,
+  "seedReplayExact": true,
+  "projectUnchanged": true,
+  "conclusion": "New texture candidate; palette membership improves but built-in validation fails. Not migration or production ready. No write/export/runtime execution."
+}

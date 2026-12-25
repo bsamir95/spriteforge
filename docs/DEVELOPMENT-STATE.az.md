@@ -348,3 +348,6 @@ Baza fc8409d, main 78cd075. Əvvəlki yeddi branch xətti tarixçədədir. GitHu
 
 
 GitHub CI #98: Linux, Windows, macOS və browser 4/4 uğurlu. 13:12 Bakı vaxtı origin/main fast-forward 09a6210; əvvəlki yeddi branch qorunur. Yeni Style DNA tədqiqat branch-i bu yoxlanmış main-i və 0a05b81 checkpoint-i birləşdirir; push/release yoxdur.
+
+### 2026-12-25 — Style DNA Pack Pro
+`work/style-dna-pack-pro`, parent merge ed324d4 (09a6210 verified main + 0a05b81 source-only). Mövcud profil, reference_style.fit, quality.review_prop_kit, export.reusable_asset ilə 14 real asset / 87 real kadrda oxuma auditi; 74 hero kadr 30,08–42,80% palette, 8 prop 100%, source unlocked; hero tileSize16 vs32 metadata, bütün 87 export müqaviləsi exact. Tək limit32/4MP və bounded100/16MP frame stress; 7/7 test. Rev7 grass-soil snapshot soil ramp-ı saxlamır; rev9 current project variant 80,84% map palette amma 64 rəng limitini aşır, recipe-only lock 100%/0 seam, vizual zəif; köhnə scene saxlanır. Native 1×/2× və real scene exact SDK proof, no game runtime replay claim. Yeni production tool/model, reward, push/release yoxdur. Tam regression 895/894 pass/0 fail/1 skip; route4/4. Bax docs/STYLE-DNA-PACK-PRO.az.md və sample/style-dna-pack. Növbəti: reviewer-protected minority detail recovery, existing approximate grid/resize əsasında.
