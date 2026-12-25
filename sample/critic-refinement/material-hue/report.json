@@ -1,0 +1,136 @@
+{
+  "scope": "Native source-only material-hue preview; alternative swatches authored explicitly, not a production update or autonomous quality score.",
+  "originalPaletteCompatible": false,
+  "proposedPaletteAdditions": [
+    "#4e8159",
+    "#8a9e57"
+  ],
+  "tree": {
+    "lockedDecision": "no-approved-hue-target:middle-cool",
+    "expandedPlan": {
+      "status": "preview",
+      "reason": null,
+      "rows": [
+        {
+          "role": "occlusion",
+          "from": "#28483d",
+          "to": "#28483d",
+          "fixed": true,
+          "requestedHueDegrees": 0,
+          "achievedHueDegrees": 0,
+          "before": {
+            "l": 0.373121,
+            "c": 0.04274,
+            "h": 169.934741
+          },
+          "after": {
+            "l": 0.373121,
+            "c": 0.04274,
+            "h": 169.934741
+          }
+        },
+        {
+          "role": "shadow",
+          "from": "#3e6548",
+          "to": "#3e6548",
+          "fixed": true,
+          "requestedHueDegrees": 0,
+          "achievedHueDegrees": 0,
+          "before": {
+            "l": 0.468874,
+            "c": 0.06467,
+            "h": 151.411366
+          },
+          "after": {
+            "l": 0.468874,
+            "c": 0.06467,
+            "h": 151.411366
+          }
+        },
+        {
+          "role": "middle-cool",
+          "from": "#58804d",
+          "to": "#4e8159",
+          "fixed": false,
+          "requestedHueDegrees": 12,
+          "achievedHueDegrees": 10.838754,
+          "before": {
+            "l": 0.556622,
+            "c": 0.088211,
+            "h": 139.072612
+          },
+          "after": {
+            "l": 0.55581,
+            "c": 0.082943,
+            "h": 149.911366
+          }
+        },
+        {
+          "role": "lit-warm",
+          "from": "#79a15a",
+          "to": "#8a9e57",
+          "fixed": false,
+          "requestedHueDegrees": -12,
+          "achievedHueDegrees": -10.681152,
+          "before": {
+            "l": 0.662356,
+            "c": 0.107975,
+            "h": 132.681143
+          },
+          "after": {
+            "l": 0.666892,
+            "c": 0.098795,
+            "h": 121.999992
+          }
+        },
+        {
+          "role": "highlight",
+          "from": "#a9bc72",
+          "to": "#a9bc72",
+          "fixed": true,
+          "requestedHueDegrees": 0,
+          "achievedHueDegrees": 0,
+          "before": {
+            "l": 0.76328,
+            "c": 0.100299,
+            "h": 120.573604
+          },
+          "after": {
+            "l": 0.76328,
+            "c": 0.100299,
+            "h": 120.573604
+          }
+        }
+      ],
+      "newColors": [],
+      "automaticArtScore": false,
+      "reward": null
+    },
+    "metrics": {
+      "reviewedPixels": 700,
+      "protectedPixels": 0,
+      "fixedPixels": 0,
+      "unmappedPixels": 0,
+      "partialAlphaPixels": 0,
+      "changedPixels": 700
+    },
+    "alphaChanges": 0,
+    "protectedChanges": 0,
+    "sourcePngSha256": "091836ccff2ac870f22245b3e4395bd94035263bb811eed7f6831170462f4c3c",
+    "previewPngSha256": "42b7079875cbe739f08edac20dd5e31bfcf1e8a70c2ba465cc002bad3ef0ffc0",
+    "exactSdkOverlay": true,
+    "hideRestoresOriginal": true,
+    "undoRestoresAlternative": true,
+    "portableReopenExact": true,
+    "sourceAndStyleUnchanged": true,
+    "metadataUnchanged": true
+  },
+  "rock": {
+    "decision": "neutral-hue-undefined:shadow",
+    "sourcePngSha256": "d29357fa0cb083acb846e5d7fcd2faca48b626514ced6bc44e027c673ec9a587",
+    "sourceUnchanged": true
+  },
+  "automaticArtScore": false,
+  "rewardUnits": 0,
+  "productionChanged": false
+}
