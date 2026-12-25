@@ -1,0 +1,98 @@
+{
+  "scope": "Explicit late-autumn vegetation scene variant, no calendar, no season runtime or generalized swap tool. Original map, water, material, blocked, anchors, source unchanged.",
+  "sourceHash": "ab787479cc1842d44182292bff95ee37332838cc3ee3734b902b479608abc81c",
+  "newArchiveHash": "1756ca03079917ad6accb6d55a9e47133ee4ab0a967113127e797484ee9dd39b",
+  "sourceSceneId": "23c0f928-d7f",
+  "newId": "d7fe5c42-3b9",
+  "operations": [
+    {
+      "assetId": "37bcec59-7e3",
+      "name": "Autumn reed standing",
+      "sourceId": "df4f8d4d-04d",
+      "runCount": 208,
+      "sourceWaterLayerExact": true,
+      "oldOnly": 172,
+      "newOnly": 54,
+      "changed": 438,
+      "visiblePixels": 310,
+      "layerCount": 2,
+      "sha256": "21f9609761a5210d017c9a675363d05726462db9abe88d84e76c2439d54bf102"
+    },
+    {
+      "assetId": "da7207b1-a00",
+      "name": "Autumn reed broken",
+      "sourceId": "df4f8d4d-04d",
+      "runCount": 169,
+      "sourceWaterLayerExact": true,
+      "oldOnly": 240,
+      "newOnly": 93,
+      "changed": 490,
+      "visiblePixels": 281,
+      "layerCount": 2,
+      "sha256": "d99912c3a4ed1ef1290c0956b7b44baaed0676c88cba386c1fdd9ab89df875be"
+    },
+    {
+      "assetId": "db1281a8-e91",
+      "name": "Autumn lily remnant",
+      "sourceId": "dae0ac36-990",
+      "runCount": 70,
+      "sourceWaterLayerExact": true,
+      "oldOnly": 71,
+      "newOnly": 17,
+      "changed": 196,
+      "visiblePixels": 199,
+      "layerCount": 2,
+      "sha256": "b37f2d3218278be23b04ba156592555e4a8a951a75ee76e09e8c454a669add1c"
+    }
+  ],
+  "edits": [
+    {
+      "index": 0,
+      "oldId": "df4f8d4d-04d",
+      "to": "37bcec59-7e3"
+    },
+    {
+      "index": 1,
+      "oldId": "df4f8d4d-04d",
+      "to": "da7207b1-a00"
+    },
+    {
+      "index": 3,
+      "oldId": "dae0ac36-990",
+      "to": "db1281a8-e91"
+    },
+    {
+      "index": 8,
+      "oldId": "dae0ac36-990",
+      "to": "db1281a8-e91"
+    },
+    {
+      "index": 9,
+      "oldId": "df4f8d4d-04d",
+      "to": "37bcec59-7e3"
+    },
+    {
+      "index": 10,
+      "oldId": "dae0ac36-990",
+      "to": "db1281a8-e91"
+    },
+    {
+      "index": 12,
+      "oldId": "df4f8d4d-04d",
+      "to": "da7207b1-a00"
+    }
+  ],
+  "oldAssetsProtected": 22,
+  "sceneChangedPixels": 2435,
+  "sceneUnchangedPixels": 194173,
+  "outsideEdits": 0,
+  "blocked": 60,
+  "terrainHash": "4236772e581fd72df217fe139cae9461438640307935f55cd87738920a4c86c6",
+  "engineExportsExactTerrain": true,
+  "engineRuntime": false,
+  "portableReopenExact": true,
+  "references": [
+    "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_tyla.pdf",
+    "https://www.rhs.org.uk/plants/waterlilies/growing-guide"
+  ]
+}

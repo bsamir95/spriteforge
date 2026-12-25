@@ -15,6 +15,53 @@ const hash=(x,y,seed)=>{
 }
 const same=(data,i,c)=>data[i]===c[0]&&data[i+1]===c[1]&&data[i+2]===c[2]&&data[i+3]===255
 
+// Legacy wavelets are horizontal and require eight contiguous eligible
+// pixels. A legal narrow stream may have deep water but not eight pixels
+// across. Only when legacy selection produced none, use short, sparse pulses
+// travelling along the dominant cardinal direction of the nearest authored
+// river segment. No undeclared flow for tiny lakes; never relax eligibility.
+function shortFlowRipples(recipe,eligible){
+ const {width:w,height:h,seed}=recipe
+ const segments=recipe.rivers.flatMap(path=>path.slice(1).map((end,i)=>{
+  const a=path[i],dx=end[0]-a[0],dy=end[1]-a[1],len2=dx*dx+dy*dy
+  return {a,end,dx,dy,len2,step:Math.abs(dx)>Math.abs(dy)?[Math.sign(dx),0]:[0,Math.sign(dy)]}
+ }))
+ const direction=(x,y)=>{
+  let best=null,distance=Infinity
+  for(const s of segments){
+   if(!s.len2)continue
+   const t=Math.max(0,Math.min(1,((x+.5-s.a[0])*s.dx+(y+.5-s.a[1])*s.dy)/s.len2))
+   const d=Math.hypot(x+.5-s.a[0]-s.dx*t,y+.5-s.a[1]-s.dy*t)
+   const radius=(s.a[2]+(s.end[2]-s.a[2])*t)/2
+   if(d<=radius&&d<distance){distance=d;best=s.step}
+  }
+  return best
+ }
+ const used=new Set(),result=[]
+ for(let by=0;by<h;by+=16)for(let bx=0;bx<w;bx+=16){
+  let choice=null,rank=Infinity
+  for(let y=Math.max(3,by);y<Math.min(h-3,by+16);y++)for(let x=Math.max(3,bx);x<Math.min(w-3,bx+16);x++){
+   const n=y*w+x
+   if(!eligible[n]||used.has(n))continue
+   const step=direction(x,y)
+   if(!step)continue
+   const cells=[]
+   for(let i=0;i<4;i++){
+    const xx=x+step[0]*i,yy=y+step[1]*i,k=yy*w+xx
+    if(xx<bx||xx>=Math.min(w,bx+16)||yy<by||yy>=Math.min(h,by+16)||!eligible[k]||used.has(k))break
+    cells.push(k)
+   }
+   if(cells.length!==4)continue
+   const score=hash(x,y,seed+97)
+   if(score<rank){rank=score;choice={kind:'short-flow',x,y,cells,step,offset:(score>>>13)%WATER_FRAMES}}
+  }
+  if(choice){result.push(choice);choice.cells.forEach(n=>used.add(n))}
+ }
+ return result
+}
+export const waterRippleCandidates=(r,w)=>r.kind==='short-flow'?r.cells:Array.from({length:7},(_,i)=>r.y*w+r.x+i)
+export const shortFlowRippleCount=p=>p.ripples.filter(r=>r.kind==='short-flow').length
+
 // A small, temporally coherent pulse changes only existing deep-water base ink.
 // Never alter static shallow bands, original ripples, land, bridge or cast shadow.
 export function prepareWaterMotion(recipe) {
@@ -41,7 +88,7 @@ export function prepareWaterMotion(recipe) {
     if((k>>>20)%5===0)continue
     ripples.push({x,y,offset:(k>>>13)%WATER_FRAMES,bright:((k>>>28)&3)===0})
   }
-  return {...world,ripples,eligible,refined}
+  return {...world,ripples:ripples.length?ripples:shortFlowRipples(recipe,eligible),eligible,refined}
 }
 export function waterMotionFrame(prepared,phase){
   check(Number.isSafeInteger(phase),'Water motion phase must be integer')
@@ -50,6 +97,13 @@ export function waterMotionFrame(prepared,phase){
   const position=[0,1,2,3,2,1],length=[2,3,4,3,2,2]
   for(const r of prepared.ripples){
     const p=((phase+r.offset)%WATER_FRAMES+WATER_FRAMES)%WATER_FRAMES
+    if(r.kind==='short-flow'){
+      // Grow, traverse four pixels, dissolve, then reappear on the next loop.
+      // Unlike a color pulse, this changes the occupied ripple coordinates.
+      const phases=[[0],[0,1],[1,2],[2,3],[3],[]]
+      for(const n of phases[p])frame.data.set(prepared.refined?refinedRipple:rippleTone,r.cells[n]*4)
+      continue
+    }
     for(let n=0;n<length[p];n++){
       const i=(r.y*frame.w+r.x+position[p]+n)*4
       frame.data.set(prepared.refined?(r.bright&&p===2&&n===1?refinedBright:refinedRipple):(r.bright&&p===2&&n===1?brightTone:rippleTone),i)

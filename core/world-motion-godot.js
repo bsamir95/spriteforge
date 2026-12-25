@@ -2,6 +2,7 @@ import {prepareWorldWaterMotion,worldWaterMotionAtlas,WATER_FRAME_MS} from './wo
 import {worldEngineFiles} from './world-engine-project.js'
 import {png,check} from './raster.js'
 import {jsonFile} from './pack.js'
+import {shortFlowRippleCount} from './waterway-motion.js'
 import {digest} from './store.js'
 
 const oldBackground=`    var bg := Sprite2D.new()
@@ -89,6 +90,6 @@ export function worldMotionGodotFiles(recipe){
  const p=prepareWorldWaterMotion(recipe),{atlas,frames}=worldWaterMotionAtlas(p),sheet=png(atlas)
  const files=worldEngineFiles(p.world,'godot')
  check(typeof files['world.gd']==='string'&&files['world.gd'].includes(oldBackground)&&files['world.gd'].includes('    if "--verify" in OS.get_cmdline_user_args():'),'World Godot runtime no longer matches animated background adapter')
- const metadata={schemaVersion:1,renderer:'world-water-motion-v1',recipe:p.world.recipe,frameWidth:p.world.image.w,frameHeight:p.world.image.h,frameCount:6,frameDurationMs:WATER_FRAME_MS,loop:true,atlasSha256:digest(sheet),routingMaskSha256:digest(png(p.world.routing)),frames:frames.map((f,i)=>({index:i,x:i%3*f.w,y:Math.floor(i/3)*f.h,width:f.w,height:f.h,durationMs:WATER_FRAME_MS,rgbaSha256:digest(f.data)}))}
+ const metadata={schemaVersion:1,renderer:'world-water-motion-v1',recipe:p.world.recipe,frameWidth:p.world.image.w,frameHeight:p.world.image.h,frameCount:6,frameDurationMs:WATER_FRAME_MS,loop:true,...(shortFlowRippleCount(p.water)?{shortFlowRippleCount:shortFlowRippleCount(p.water),motionProfile:'narrow-flow-fallback-v1'}:{}),atlasSha256:digest(sheet),routingMaskSha256:digest(png(p.world.routing)),frames:frames.map((f,i)=>({index:i,x:i%3*f.w,y:Math.floor(i/3)*f.h,width:f.w,height:f.h,durationMs:WATER_FRAME_MS,rgbaSha256:digest(f.data)}))}
  return {...files,'world-motion.png':sheet,'world-motion.json':jsonFile(metadata),'motion-mask.png':png(p.mask),'world.gd':files['world.gd'].replace(oldBackground,animatedBackground).replace('    if "--verify" in OS.get_cmdline_user_args():',testMotion+'    if "--verify" in OS.get_cmdline_user_args():')+verification}
 }

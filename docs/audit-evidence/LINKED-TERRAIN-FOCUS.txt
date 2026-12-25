@@ -1,0 +1,33 @@
+✔ lazy discovery preserves every validated input contract and caches materialized schemas (390.226661ms)
+Compact discovery: 19 tools, 52024 bytes; full: 374 tools, 929516 bytes
+✔ actual compact MCP discovery stays within 64 KiB and every other tool remains discoverable (1557.801684ms)
+✔ linked paint and fill materialize all dependent scenes; preserve unrelated assets, metadata, history, portable and native exports (1375.275071ms)
+✔ approved or modified relocked dependent cache rejects whole paint; no-op and unrelated map retain prior behavior (676.771042ms)
+✔ scene refresh limit rejects 49 real dependent scenes atomically; same helper enforces 16MP total (303.288812ms)
+✔ real compact lean MCP paint yields identical SDK cached and live PNGs (2363.097157ms)
+✔ existing native field contract stays valid; post-render terrain rejection rolls back even another refreshed scene (7774.576589ms)
+✔ CLI and REST mutations on persistent scene materialize identical SDK PNGs with one version step (2601.053035ms)
+✔ Scene Stage saves linked terrain, three editable props and footprints without touching sources, and exports a reproducible Godot package (1905.547082ms)
+✔ Scene stage verifies bounds, independent blockers and spawn without writing invalid scenes (576.833802ms)
+✔ Scene preview sorts prop pixels by foot Y, not by input order (535.842317ms)
+✔ Two user-painted base tiles export as a native scene without losing map edits, props, or collision (913.795212ms)
+✔ Legacy low-level atlas scenes still export an image-mode standalone project (425.625205ms)
+✔ Chosen player keeps the original Idle and Walk artwork, order and durations in both engines (2073.208313ms)
+✔ A linked player exports four independent views and an authored Dig event after a wardrobe edit (12182.088378ms)
+✔ An ineligible scene player is rejected without creating anything (415.80759ms)
+✔ explicit scene updates preserve identity and source assets; undo and copies are independent (1226.57132ms)
+✔ diamond geometry clips and connected fill separates diagonals and collects before mutation (2.386697ms)
+✔ saved map brush radius and connected fill match full render, with legacy default unchanged (923.110845ms)
+✔ Authored atlas recolor refreshes two independently saved maps and scenes in one reversible revision (1456.421661ms)
+✔ e9f24c2 baseline plus reviewed optional fields: every prior registered ID, schema, annotation, effect and full/compact startup retained (5562.988372ms)
+✔ legacy exact, filter, keyword, pagination and no-match responses stay unchanged (545.870014ms)
+✔ curated workflow intent returns actual exact tools, filters and pages without unrelated fallback (171.061754ms)
+✔ agent intent discovery parity: actual SDK, CLI, REST, compact lean MCP; read-only project state (3506.470334ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29674.387602

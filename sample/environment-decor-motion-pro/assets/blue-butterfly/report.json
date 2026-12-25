@@ -1,0 +1,147 @@
+{
+  "id": "blue-butterfly",
+  "name": "Little blue meadow butterfly",
+  "scope": "local closed flight arc, no pathing or collision",
+  "dimensions": [
+    16,
+    16
+  ],
+  "frameCount": 8,
+  "frameHashes": [
+    "d4cb268ae17286e93b35be4c320549cc2b1e7085446547862d9260c32d620e0f",
+    "a7433b8a718c2c7612f68e317a21e60813d7ad1fb9dcd572f5a678057d98280b",
+    "e9cc2387e82014f4053cb123f127633a25b52a7b161699216bf70fe54029b00f",
+    "11170da7e2f78bdfb1879982f6ba58b325163550618950353b22b0211a8ff346",
+    "71be66a774c532e31a97e6d9fd9c21fa7f63aaa4bd64ea55c518e715bc757dc6",
+    "d3736f314e8620155859a90498889e1d6343f69151e4d81e288d6cdfe38e6b5a",
+    "760c64e1132ef8e39ddd983ee72a5b664647066375142b8855486512c92c5a7c",
+    "96cdc5008c04478fd5547a22401ef214be438e255f0d80cca632932039318a06"
+  ],
+  "uniqueFrames": 8,
+  "frameDurationMs": [
+    110,
+    90,
+    100,
+    90,
+    110,
+    90,
+    100,
+    110
+  ],
+  "totalLoopMs": 800,
+  "loop": true,
+  "colors": [
+    "#31535a",
+    "#342a32",
+    "#70a2a0",
+    "#a4c7b8"
+  ],
+  "offPalette": 0,
+  "partialAlphaPixels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "rootStable": null,
+  "seams": null,
+  "transitions": [
+    {
+      "changed": 41,
+      "covered": 48,
+      "fraction": 0.8542
+    },
+    {
+      "changed": 30,
+      "covered": 34,
+      "fraction": 0.8824
+    },
+    {
+      "changed": 31,
+      "covered": 35,
+      "fraction": 0.8857
+    },
+    {
+      "changed": 41,
+      "covered": 48,
+      "fraction": 0.8542
+    },
+    {
+      "changed": 40,
+      "covered": 44,
+      "fraction": 0.9091
+    },
+    {
+      "changed": 26,
+      "covered": 27,
+      "fraction": 0.963
+    },
+    {
+      "changed": 23,
+      "covered": 33,
+      "fraction": 0.697
+    },
+    {
+      "changed": 28,
+      "covered": 42,
+      "fraction": 0.6667
+    }
+  ],
+  "source": "blank canvas, hand-authored native SDK draw strokes",
+  "sdkCalls": 54,
+  "atomicDrawingSteps": 60,
+  "toolCounts": {
+    "asset.create": 1,
+    "layer.update": 1,
+    "layer.create": 1,
+    "asset.update": 1,
+    "workflow.batch": 8,
+    "timeline.frame": 15,
+    "timeline.clip": 1,
+    "asset.inspect": 2,
+    "render.preview": 16,
+    "export.asset": 5,
+    "editable_asset.export": 1,
+    "project.export_file": 1,
+    "project.import_file": 1
+  },
+  "elapsedMs": 260,
+  "editableArchive": {
+    "file": "editable-project.spriteforge",
+    "sha256": "8b89dd2028a4666a144f5426ba25368f3953b09704ac89e8685b0f1ce48fdd1e",
+    "bytes": 51463,
+    "reopenedAllFramesExact": true,
+    "editableSingleAssetUnsupported": "Editable archive requires a standalone static raster asset up to 256 px per side and 24 layers; animation, cels, rigs, vector and linked assets are unsupported"
+  },
+  "exports": {
+    "gif": {
+      "file": "native.gif",
+      "sha256": "e795032c0bed47d25ab133603a78b262e300c6cb677748cee3026af13910c724",
+      "bytes": 821
+    },
+    "apng": {
+      "file": "native.apng",
+      "sha256": "ce63ce8aede26fbe3bdcb333a853de7a3b80a7199268e141ccedf0f7625ca8b3",
+      "bytes": 1316
+    },
+    "frames": {
+      "file": "frames.zip",
+      "sha256": "174b90cffcad2b4937ea6a855f0e625142dd2f69196e426c906affb09ae94bb1",
+      "bytes": 2743
+    },
+    "sheet": {
+      "file": "sheet.zip",
+      "sha256": "831307c1fb5ae964bced3924ef0cde8d8604b641f49f030496af18e269458887",
+      "bytes": 1117
+    }
+  },
+  "preview": "board-1x.png",
+  "animatedPreview": "preview-4x.gif",
+  "assetId": "145b07bc-50e",
+  "artisticScore": null,
+  "reward": null
+}

@@ -1,0 +1,532 @@
+{
+  "source": "sample/environment-decor-motion-pro/assets/environment-motion.spriteforge",
+  "sourceSha256": "7d2d47568e793fec9a22c8ce551107037c9cb026aef60951a9b00cc77007f144",
+  "tileSourceSha256": "88e9806b7bf423e279fd645d6a05d69cc06f5f5a1f42e1a0bd3a3541425d77a7",
+  "sceneId": "3efdacc8-d10",
+  "sceneSha256": "c1894b0e4bdbed6acc98366385fdbad577418559ff0d76b72fdeb82cd6c21b34",
+  "portableExact": true,
+  "nativeFramesAuthenticated": 48,
+  "instances": 6,
+  "manifest": [
+    {
+      "x": 105,
+      "y": 49,
+      "anchor": [
+        16,
+        31
+      ],
+      "animation": {
+        "tag": "breeze",
+        "loop": true,
+        "phaseMs": 0,
+        "frames": [
+          {
+            "image": "prop-0-anim-0.png",
+            "sha256": "eee0b7b88b5d0f03f01f3c66ea14a21733b143b4442691371b5924a4fbdf4f50",
+            "duration": 180
+          },
+          {
+            "image": "prop-0-anim-1.png",
+            "sha256": "947a1df4b481da7700932f240471372f819afcfdb88dd3bf06580c8449d95353",
+            "duration": 120
+          },
+          {
+            "image": "prop-0-anim-2.png",
+            "sha256": "27ef04311c43f705a83867a7828340cec4f6ccdcc0c2c8a43e852afb344aaaa1",
+            "duration": 110
+          },
+          {
+            "image": "prop-0-anim-3.png",
+            "sha256": "947a1df4b481da7700932f240471372f819afcfdb88dd3bf06580c8449d95353",
+            "duration": 170
+          },
+          {
+            "image": "prop-0-anim-4.png",
+            "sha256": "eee0b7b88b5d0f03f01f3c66ea14a21733b143b4442691371b5924a4fbdf4f50",
+            "duration": 130
+          },
+          {
+            "image": "prop-0-anim-5.png",
+            "sha256": "f3a040293894b4888f4fee456fc1664773c69123a3e84e31a8fb84975c512844",
+            "duration": 110
+          },
+          {
+            "image": "prop-0-anim-6.png",
+            "sha256": "5eb9ab63bd07a9bdf7b6d4820953c67ab07f01573aa348beaa8d1ad3225ff647",
+            "duration": 150
+          },
+          {
+            "image": "prop-0-anim-7.png",
+            "sha256": "f3a040293894b4888f4fee456fc1664773c69123a3e84e31a8fb84975c512844",
+            "duration": 200
+          }
+        ]
+      },
+      "image": "prop-0.png",
+      "width": 32,
+      "height": 32,
+      "sha256": "eee0b7b88b5d0f03f01f3c66ea14a21733b143b4442691371b5924a4fbdf4f50"
+    },
+    {
+      "x": 414,
+      "y": 320,
+      "anchor": [
+        16,
+        31
+      ],
+      "animation": {
+        "tag": "breeze",
+        "loop": true,
+        "phaseMs": 420,
+        "frames": [
+          {
+            "image": "prop-1-anim-0.png",
+            "sha256": "eee0b7b88b5d0f03f01f3c66ea14a21733b143b4442691371b5924a4fbdf4f50",
+            "duration": 180
+          },
+          {
+            "image": "prop-1-anim-1.png",
+            "sha256": "947a1df4b481da7700932f240471372f819afcfdb88dd3bf06580c8449d95353",
+            "duration": 120
+          },
+          {
+            "image": "prop-1-anim-2.png",
+            "sha256": "27ef04311c43f705a83867a7828340cec4f6ccdcc0c2c8a43e852afb344aaaa1",
+            "duration": 110
+          },
+          {
+            "image": "prop-1-anim-3.png",
+            "sha256": "947a1df4b481da7700932f240471372f819afcfdb88dd3bf06580c8449d95353",
+            "duration": 170
+          },
+          {
+            "image": "prop-1-anim-4.png",
+            "sha256": "eee0b7b88b5d0f03f01f3c66ea14a21733b143b4442691371b5924a4fbdf4f50",
+            "duration": 130
+          },
+          {
+            "image": "prop-1-anim-5.png",
+            "sha256": "f3a040293894b4888f4fee456fc1664773c69123a3e84e31a8fb84975c512844",
+            "duration": 110
+          },
+          {
+            "image": "prop-1-anim-6.png",
+            "sha256": "5eb9ab63bd07a9bdf7b6d4820953c67ab07f01573aa348beaa8d1ad3225ff647",
+            "duration": 150
+          },
+          {
+            "image": "prop-1-anim-7.png",
+            "sha256": "f3a040293894b4888f4fee456fc1664773c69123a3e84e31a8fb84975c512844",
+            "duration": 200
+          }
+        ]
+      },
+      "image": "prop-1.png",
+      "width": 32,
+      "height": 32,
+      "sha256": "947a1df4b481da7700932f240471372f819afcfdb88dd3bf06580c8449d95353"
+    },
+    {
+      "x": 137,
+      "y": 52,
+      "anchor": [
+        8,
+        14
+      ],
+      "animation": {
+        "tag": "flight",
+        "loop": true,
+        "phaseMs": 0,
+        "frames": [
+          {
+            "image": "prop-2-anim-0.png",
+            "sha256": "59f0c7c82f46727a20d2d3c692967b975ed58638acdaaa3b1c6acfeeffa6a08b",
+            "duration": 110
+          },
+          {
+            "image": "prop-2-anim-1.png",
+            "sha256": "e25e29155efd3806ffc53fe514127e75dce2dfaa158d86418686ed9fda750525",
+            "duration": 90
+          },
+          {
+            "image": "prop-2-anim-2.png",
+            "sha256": "e9b138fd82c9d795b5847d25120642d0a321f23f07ddbc471385af7fe06c1335",
+            "duration": 100
+          },
+          {
+            "image": "prop-2-anim-3.png",
+            "sha256": "58b8a49336fbc67954cad64693f465b79341f56f602a4958f905b22af31d4e4f",
+            "duration": 90
+          },
+          {
+            "image": "prop-2-anim-4.png",
+            "sha256": "2eb0c3f0017413ac97b11c9f07006ccfa877162951b183ab89e88a392f008f41",
+            "duration": 110
+          },
+          {
+            "image": "prop-2-anim-5.png",
+            "sha256": "54a7d3bc918ac62fd44d8008d57ea88a277b098dec26123f3a3e7e2160d1abcb",
+            "duration": 90
+          },
+          {
+            "image": "prop-2-anim-6.png",
+            "sha256": "4ed3b4cb0dfc265bba272545ac87c72c1afd4c8ca19c6c04bdbc42157557d992",
+            "duration": 100
+          },
+          {
+            "image": "prop-2-anim-7.png",
+            "sha256": "0fa6e2c3b7c930b69288405c8fda961f280b46c8f0856741442f014d30dbcbc6",
+            "duration": 110
+          }
+        ]
+      },
+      "image": "prop-2.png",
+      "width": 16,
+      "height": 16,
+      "sha256": "59f0c7c82f46727a20d2d3c692967b975ed58638acdaaa3b1c6acfeeffa6a08b"
+    },
+    {
+      "x": 383,
+      "y": 308,
+      "anchor": [
+        8,
+        14
+      ],
+      "animation": {
+        "tag": "flight",
+        "loop": true,
+        "phaseMs": 245,
+        "frames": [
+          {
+            "image": "prop-3-anim-0.png",
+            "sha256": "59f0c7c82f46727a20d2d3c692967b975ed58638acdaaa3b1c6acfeeffa6a08b",
+            "duration": 110
+          },
+          {
+            "image": "prop-3-anim-1.png",
+            "sha256": "e25e29155efd3806ffc53fe514127e75dce2dfaa158d86418686ed9fda750525",
+            "duration": 90
+          },
+          {
+            "image": "prop-3-anim-2.png",
+            "sha256": "e9b138fd82c9d795b5847d25120642d0a321f23f07ddbc471385af7fe06c1335",
+            "duration": 100
+          },
+          {
+            "image": "prop-3-anim-3.png",
+            "sha256": "58b8a49336fbc67954cad64693f465b79341f56f602a4958f905b22af31d4e4f",
+            "duration": 90
+          },
+          {
+            "image": "prop-3-anim-4.png",
+            "sha256": "2eb0c3f0017413ac97b11c9f07006ccfa877162951b183ab89e88a392f008f41",
+            "duration": 110
+          },
+          {
+            "image": "prop-3-anim-5.png",
+            "sha256": "54a7d3bc918ac62fd44d8008d57ea88a277b098dec26123f3a3e7e2160d1abcb",
+            "duration": 90
+          },
+          {
+            "image": "prop-3-anim-6.png",
+            "sha256": "4ed3b4cb0dfc265bba272545ac87c72c1afd4c8ca19c6c04bdbc42157557d992",
+            "duration": 100
+          },
+          {
+            "image": "prop-3-anim-7.png",
+            "sha256": "0fa6e2c3b7c930b69288405c8fda961f280b46c8f0856741442f014d30dbcbc6",
+            "duration": 110
+          }
+        ]
+      },
+      "image": "prop-3.png",
+      "width": 16,
+      "height": 16,
+      "sha256": "e9b138fd82c9d795b5847d25120642d0a321f23f07ddbc471385af7fe06c1335"
+    },
+    {
+      "x": 69,
+      "y": 58,
+      "anchor": [
+        12,
+        39
+      ],
+      "animation": {
+        "tag": "swing",
+        "loop": true,
+        "phaseMs": 155,
+        "frames": [
+          {
+            "image": "prop-4-anim-0.png",
+            "sha256": "dad85c527b6c960b93c5c6d064043812248fcfb786ee5554c170894f7ae14871",
+            "duration": 180
+          },
+          {
+            "image": "prop-4-anim-1.png",
+            "sha256": "87c0a801bfa93fe4717b3bc36cb94b8c3390dacc3ef621f7bc457c038938451c",
+            "duration": 160
+          },
+          {
+            "image": "prop-4-anim-2.png",
+            "sha256": "92767e1d661ae3b802e6d6ad0cfedf543905a04e54ab42aa9a5f1b634bbc24f2",
+            "duration": 125
+          },
+          {
+            "image": "prop-4-anim-3.png",
+            "sha256": "f6995602fa889deff0976c31a45acccfc4c06c1dca690bc53521bc5d9eccc85f",
+            "duration": 170
+          },
+          {
+            "image": "prop-4-anim-4.png",
+            "sha256": "2dd3ba42d403f917edaf4ed536f74895cd579a0e37eaeaec859b3427a1cd70a9",
+            "duration": 180
+          },
+          {
+            "image": "prop-4-anim-5.png",
+            "sha256": "28a8d5cf7de156d8957e65c1d0a3de02cd2f185c394a9cdab5d1082377410ee9",
+            "duration": 125
+          },
+          {
+            "image": "prop-4-anim-6.png",
+            "sha256": "0714d63e65c3fbe28b49bf85c07d8a3b574ca3ade5b7ce86b301b8186043c772",
+            "duration": 140
+          },
+          {
+            "image": "prop-4-anim-7.png",
+            "sha256": "9f79fb74243f165e32374fc09ceb881cd082e7b8abcb5ed1b478bcf56de0b041",
+            "duration": 160
+          }
+        ]
+      },
+      "image": "prop-4.png",
+      "width": 32,
+      "height": 40,
+      "sha256": "dad85c527b6c960b93c5c6d064043812248fcfb786ee5554c170894f7ae14871"
+    },
+    {
+      "x": 451,
+      "y": 328,
+      "anchor": [
+        12,
+        39
+      ],
+      "animation": {
+        "tag": "swing",
+        "loop": true,
+        "phaseMs": 390,
+        "frames": [
+          {
+            "image": "prop-5-anim-0.png",
+            "sha256": "dad85c527b6c960b93c5c6d064043812248fcfb786ee5554c170894f7ae14871",
+            "duration": 180
+          },
+          {
+            "image": "prop-5-anim-1.png",
+            "sha256": "87c0a801bfa93fe4717b3bc36cb94b8c3390dacc3ef621f7bc457c038938451c",
+            "duration": 160
+          },
+          {
+            "image": "prop-5-anim-2.png",
+            "sha256": "92767e1d661ae3b802e6d6ad0cfedf543905a04e54ab42aa9a5f1b634bbc24f2",
+            "duration": 125
+          },
+          {
+            "image": "prop-5-anim-3.png",
+            "sha256": "f6995602fa889deff0976c31a45acccfc4c06c1dca690bc53521bc5d9eccc85f",
+            "duration": 170
+          },
+          {
+            "image": "prop-5-anim-4.png",
+            "sha256": "2dd3ba42d403f917edaf4ed536f74895cd579a0e37eaeaec859b3427a1cd70a9",
+            "duration": 180
+          },
+          {
+            "image": "prop-5-anim-5.png",
+            "sha256": "28a8d5cf7de156d8957e65c1d0a3de02cd2f185c394a9cdab5d1082377410ee9",
+            "duration": 125
+          },
+          {
+            "image": "prop-5-anim-6.png",
+            "sha256": "0714d63e65c3fbe28b49bf85c07d8a3b574ca3ade5b7ce86b301b8186043c772",
+            "duration": 140
+          },
+          {
+            "image": "prop-5-anim-7.png",
+            "sha256": "9f79fb74243f165e32374fc09ceb881cd082e7b8abcb5ed1b478bcf56de0b041",
+            "duration": 160
+          }
+        ]
+      },
+      "image": "prop-5.png",
+      "width": 32,
+      "height": 40,
+      "sha256": "92767e1d661ae3b802e6d6ad0cfedf543905a04e54ab42aa9a5f1b634bbc24f2"
+    }
+  ],
+  "godot": {
+    "anchor": true,
+    "automaticTicks": 160,
+    "boundarySamples": 145,
+    "instances": 6,
+    "nativeChecks": 1830,
+    "rgbaExact": true,
+    "seen": {
+      "0": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "1": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "2": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "3": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "4": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "5": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      }
+    },
+    "wraps": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true
+    },
+    "ySort": true
+  },
+  "phaser": {
+    "instances": 6,
+    "allFramesSeen": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "wrap": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "exactBoundarySamples": 132,
+    "browserNativeChecks": 1494,
+    "actualOpaqueFramebufferSamples": 72,
+    "allRequestsLocal": true,
+    "errors": []
+  },
+  "runtimeExecuted": true,
+  "brush": {
+    "animatedMemberRejection": "Choose a static prop sprite up to 256×256",
+    "animatedBrushRejection": "Static prop brush does not support scenes containing animated decorative props"
+  },
+  "noPropCollisions": true,
+  "allAnchorCellsPassable": true,
+  "sourceArchiveUnchanged": true,
+  "tileSourceUnchanged": true
+}

@@ -1,0 +1,60 @@
+✔ Native placement returns exact canonical rectangles, half-center positions, no writes, rejects staleness (18.79089ms)
+✔ Legacy runtime retains 4/64 integer checks; expanded runtime uses 32/256 half-centers (28.342336ms)
+✔ animated decoration authenticates exact source PNG, initial phase, dimensions, paths and bounds (11.31502ms)
+✔ only opt-in engine exports receive playback; static Godot bytes unchanged (26.203293ms)
+✔ pure browser/core eligibility requires explicit looping non-directional clip and complete valid native order (2.540569ms)
+✔ real reed, butterfly and shoreline cels: deterministic phased scene preview, save, portable reopen, export PNG/timing/anchor parity (1931.368288ms)
+✔ animated decorators fail closed for missing opt-in, invalid phase/tag, absent anchor, unsupported collisions/style, carry/field and static brushes (417.713516ms)
+✔ animated decorative playback budget rejects before rendering 9 x 256x256 x 32 frames (304.827844ms)
+✔ static prop brush preserves authored animated instances and exact playback bytes through preview, preset, save, reopen and undo (994.433967ms)
+✔ opt-in visual path exclusion respects alpha and full local footprints, not canopy or physics, with legacy/default compatibility and preset replay (1793.633226ms)
+✔ optional visible continuous path exclusion protects anchors and footprints, not canopy, and honors preset and layer visibility (1472.993207ms)
+mixed safe additions 28
+32x32 max brush ms 270 blocked ms 308 member rejection ms 405 rejected members 29152 placed 32
+✔ mixed terrain, sparse allowed cells, manual offset colliders, clipped manual visual and spawn exclusion remain safe read-only (877.968699ms)
+✔ visible alpha edge rather than transparent canvas padding; oversized opaque prop has zero feasible placements (329.76568ms)
+✔ 32×32 maximum map dense stroke is bounded, respects hard prop cap, deterministic and returns partial capacity (1996.577929ms)
+✔ named preset create/update/delete and Undo are atomic; invalid anchor, collision, duplicates and settings reject without revision (1049.743481ms)
+✔ selection-only and name edits do not stale, pixel or native metadata edits stale; repin explicit; missing/replaced member cannot replay silently (635.315769ms)
+✔ cross-scene replay matches direct native brush, remains read-only and survives a portable project round-trip; old projects work without preset field (879.198212ms)
+✔ portable preset records are bounded and strict; malformed identities, member pins and settings fail import atomically (992.846878ms)
+maximum preset list ms 64 members 256
+✔ SDK CLI REST and compact MCP preserve exact replay image, no duplicate inline PNG or project writes (3515.754689ms)
+✔ maximum 32 presets with shared eight 256px native images are bounded and read-only (4134.678823ms)
+{"placed":16,"attempts":99,"rejected":{"outsideStroke":37,"blockedCell":3,"spawnCell":0,"terrainCell":22,"spacing":20,"worldBounds":0,"colliderOverlap":0,"spawnClearance":0},"memberRejected":{"outsideStroke":0,"blockedCell":0,"spawnCell":0,"terrainCell":2,"spacing":0,"worldBounds":3,"colliderOverlap":0,"spawnClearance":0},"usage":[{"assetId":"3ed3bfb0-0c9","count":5},{"assetId":"4555cc19-7c6","count":5},{"assetId":"31df82ca-44f","count":6}]}
+✔ polyline brush is deterministic, respects exact cells/spacing, colliders and fixed prior scene; save only after review (1623.814435ms)
+✔ brush rejects invalid contracts; reports partial capacity and blocked/terrain/spawn exhaustion (1132.658977ms)
+✔ SDK, CLI, editor REST and compact lean MCP have exact read-only brush parity (3270.560264ms)
+{"before":12,"after":0,"changed":9}
+✔ two explicit native families: deterministic alternative seed, fixed placement, exact anchors/collisions and versioned save/undo (1904.657054ms)
+✔ strict declarations, candidate-specific collision ineligibility and no mutation on bad original (905.486691ms)
+✔ SDK, CLI, editor REST and compact lean MCP share exact read-only variant plan (2732.037882ms)
+✔ unprojected legacy and speed-only engine program bytes match the frozen pre-projection 7dc0e86 runtime (8.697835ms)
+✔ optional screen-Y projection persists, validates, leaves native images and old modes unchanged (7610.637069ms)
+✔ legacy waterway default bytes stay exact (1339.821883ms)
+✔ validated timber bridge has exact dry-to-dry route, unchanged water mask and bank pixels (659.375604ms)
+✔ horizontal bridge works, unsafe and duplicate crossings rejected (674.061499ms)
+✔ water motion is a real six-frame loop while all dry, shallow, bridge and shadow pixels remain exact (301.96144ms)
+✔ SDK ZIP manifest matches native preview, masks and frame hashes; preview/export are read-only (924.010207ms)
+✔ compact lean MCP returns byte-identical animation frame (1318.877819ms)
+✔ 16px streams animate by translating real short deep-water pulses in the authored flow direction; exact masks and loop (1062.82105ms)
+✔ 24px and 48px controls plus canonical mixed terrain retain exact pre-fallback frames and masks (5251.73107ms)
+✔ curved narrow stream with bridge keeps composed terrain geometry, dry pixels, shoreline, depth, deck and routing exact (822.765959ms)
+✔ shallow lake has no invented flow or fake six-frame success; SDK and compact MCP narrow exports agree (4536.071883ms)
+✔ optional natural art changes pixels, retains legacy and all crossing masks (2886.387431ms)
+✔ single atlas preview has exact all six native frames and matches export and compact MCP (11504.269307ms)
+✔ mixed terrain retains all static dry, cliff/ramp, path, bridge and routing pixels across loop for both water art revisions (8309.243442ms)
+✔ world motion SDK export native coordinates, masks and preview parity read-only (6731.265168ms)
+✔ world frame real compact lean MCP equals SDK image bytes (5922.867312ms)
+✔ integrated fall has deterministic projection, reserved source/basin and exact six-frame mask-bound motion (1404.947187ms)
+✔ fall only, invalid grid/drop, material/path and regular wet overlap (2074.514705ms)
+✔ SDK world preview motion/export share static bytes and exact projected masks without mutation (3591.743174ms)
+✔ optional waterfall art revision changes only projected water, retaining exact geometry and motion (1523.309708ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43027.952138

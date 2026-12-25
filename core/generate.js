@@ -23,6 +23,7 @@ import { tiles, validateTiles, renderMap, environment, layout } from './terrain.
 import { updateClipOrders, validateClip, validateClips } from './clip-edit.js'
 import { terrainStamp, terrainFill } from '../public/draw-geometry.js'
 import {writeVariantOverrides} from './tile-variant-overrides.js'
+import { linkedScenesToRefresh, verifyLinkedSceneSnapshot, refreshLinkedScenePreview } from './scene-linked-refresh.js'
 import { gameBoxSchema, resolvedSocketSchema, validateGameMetadata } from './game-metadata.js'
 
 const seed = int(0, 2147483647).default(42),
@@ -380,29 +381,30 @@ edit(
     mode: z.enum(['stroke','fill']).default('stroke'),
   },
   { points: [[2, 1]], terrain: 1 },
-  ({ p, store }, o, a) => {
+  (ctx, o, a) => {
+    const {p,store}=ctx
     check(a.grid, 'Open a tilemap or a generated environment')
     const layer = a.layers[0],
       s = a.tileSize
     editable(a, layer)
     check(a.width === a.grid[0].length * s && a.height === a.grid.length * s, 'Map dimensions changed')
-    const affected = new Set()
+    const affected = new Set(),grid=[...a.grid]
     function paint(x, y) {
-      check(a.grid[y]?.[x], 'Tile coordinate outside map')
-      const row = a.grid[y]
+      check(grid[y]?.[x], 'Tile coordinate outside map')
+      const row = grid[y]
       if (row[x] === String(o.terrain)) return
-      a.grid[y] = row.slice(0, x) + String(o.terrain) + row.slice(x + 1)
+      grid[y] = row.slice(0, x) + String(o.terrain) + row.slice(x + 1)
       for (let v = y - 1; v <= y + 1; v++)
-        for (let u = x - 1; u <= x + 1; u++) if (a.grid[v]?.[u]) affected.add(v * a.grid[0].length + u)
+        for (let u = x - 1; u <= x + 1; u++) if (grid[v]?.[u]) affected.add(v * grid[0].length + u)
     }
     // Validate all supplied centers before any brush operation. Unlike the
     // centers, the outer cells of a radius stamp can safely clip at map bounds.
-    o.points.forEach(([x,y]) => check(a.grid[y]?.[x] !== undefined, 'Tile coordinate outside map'))
+    o.points.forEach(([x,y]) => check(grid[y]?.[x] !== undefined, 'Tile coordinate outside map'))
     if (o.mode === 'fill') {
       check(o.points.length === 1 && !o.continuous && o.radius === 0, 'Fill requires one seed and no radius or continuous stroke')
-      terrainFill(a.grid,...o.points[0],o.terrain,paint)
+      terrainFill(grid,...o.points[0],o.terrain,paint)
     } else {
-      const stamp = (x,y) => terrainStamp(a.grid,x,y,o.radius,paint)
+      const stamp = (x,y) => terrainStamp(grid,x,y,o.radius,paint)
       o.points.forEach((point, i) => {
         if (o.continuous && i) line(...o.points[i - 1], ...point, stamp)
         else stamp(...point)
@@ -420,9 +422,13 @@ edit(
         p.style,
       ))
     }
+    const scenes=affected.size?linkedScenesToRefresh(ctx,new Set([a.id])):[]
+    for(const scene of scenes)verifyLinkedSceneSnapshot(ctx,scene)
+    a.grid=grid
     if(a.variantOverrides?.length)writeVariantOverrides(a,a.variantOverrides.filter(({x,y})=>!affected.has(y*a.grid[0].length+x)))
     const base = renderMap(a.grid, image, info, p.style, store.pixels(a, layer.pixels), affected)
     layer.pixels = store.put(base)
+    for(const scene of scenes)refreshLinkedScenePreview(ctx,scene)
     return { changedLayers: [layer.id], cells: affected.size }
   },
 )

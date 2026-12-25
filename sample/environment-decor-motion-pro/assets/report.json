@@ -1,0 +1,466 @@
+{
+  "profile": "Blank Benchmark \u2014 Rustwater",
+  "scope": "3 original native SDK-based environment loops, no physics",
+  "assetCount": 3,
+  "projectSha256": "7d2d47568e793fec9a22c8ce551107037c9cb026aef60951a9b00cc77007f144",
+  "reports": [
+    {
+      "id": "feather-grass",
+      "name": "Tufted feather grass",
+      "scope": "root-stable grass with clustered feather tips; not canopy simulation",
+      "dimensions": [
+        32,
+        32
+      ],
+      "frameCount": 8,
+      "frameHashes": [
+        "b4b4b8698689ba2a54d9562bff572ac97a815823a945b515f7d493a7c2a58f40",
+        "cfdfd5e2ad862c5e38ee0fcde5c6dc4bac3ce86d563f65d680ee9bb632b9dca4",
+        "03b7faea37cb52ae76168cfe2642889659d8aaf645b5690ab99cc3cd95a5f881",
+        "cfdfd5e2ad862c5e38ee0fcde5c6dc4bac3ce86d563f65d680ee9bb632b9dca4",
+        "b4b4b8698689ba2a54d9562bff572ac97a815823a945b515f7d493a7c2a58f40",
+        "969e41d3fd4733f5140771d59515394cfb5cd0492835752a5bfd49e37ecb3033",
+        "94b4ef9067811cd6cc0a1c571822d44b55413b0208f28d9c190cc361894e9af4",
+        "969e41d3fd4733f5140771d59515394cfb5cd0492835752a5bfd49e37ecb3033"
+      ],
+      "uniqueFrames": 5,
+      "frameDurationMs": [
+        180,
+        120,
+        110,
+        170,
+        130,
+        110,
+        150,
+        200
+      ],
+      "totalLoopMs": 1170,
+      "loop": true,
+      "colors": [
+        "#28483d",
+        "#3e6548",
+        "#58804d",
+        "#79a15a",
+        "#d9a36a",
+        "#eac58a"
+      ],
+      "offPalette": 0,
+      "partialAlphaPixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rootStable": {
+        "bottomRows": 3,
+        "differences": 0
+      },
+      "seams": null,
+      "transitions": [
+        {
+          "changed": 155,
+          "covered": 365,
+          "fraction": 0.4247
+        },
+        {
+          "changed": 150,
+          "covered": 358,
+          "fraction": 0.419
+        },
+        {
+          "changed": 150,
+          "covered": 358,
+          "fraction": 0.419
+        },
+        {
+          "changed": 155,
+          "covered": 365,
+          "fraction": 0.4247
+        },
+        {
+          "changed": 161,
+          "covered": 362,
+          "fraction": 0.4448
+        },
+        {
+          "changed": 157,
+          "covered": 367,
+          "fraction": 0.4278
+        },
+        {
+          "changed": 157,
+          "covered": 367,
+          "fraction": 0.4278
+        },
+        {
+          "changed": 161,
+          "covered": 362,
+          "fraction": 0.4448
+        }
+      ],
+      "source": "blank canvas, hand-authored native SDK draw strokes",
+      "sdkCalls": 54,
+      "atomicDrawingSteps": 216,
+      "toolCounts": {
+        "asset.create": 1,
+        "layer.update": 1,
+        "layer.create": 1,
+        "asset.update": 1,
+        "workflow.batch": 8,
+        "timeline.frame": 15,
+        "timeline.clip": 1,
+        "asset.inspect": 2,
+        "render.preview": 16,
+        "export.asset": 5,
+        "editable_asset.export": 1,
+        "project.export_file": 1,
+        "project.import_file": 1
+      },
+      "elapsedMs": 423,
+      "editableArchive": {
+        "file": "editable-project.spriteforge",
+        "sha256": "d139dd3b4e8fac31b6434c6a02694130c2a15af949a73114df445ba3757d36a4",
+        "bytes": 36409,
+        "reopenedAllFramesExact": true,
+        "editableSingleAssetUnsupported": "Editable archive requires a standalone static raster asset up to 256 px per side and 24 layers; animation, cels, rigs, vector and linked assets are unsupported"
+      },
+      "exports": {
+        "gif": {
+          "file": "native.gif",
+          "sha256": "de1b26751350d6898c36484bc8881fbf16d5ac3ac7e79291e9825c0f0eaa78d7",
+          "bytes": 2298
+        },
+        "apng": {
+          "file": "native.apng",
+          "sha256": "a4f6ce334eeb0efe7f7a72ddb51ca5f6ed02b32e38d0101a342d493ae89ecd12",
+          "bytes": 6670
+        },
+        "frames": {
+          "file": "frames.zip",
+          "sha256": "71480a534ff9d9ebbf2b41c3a111379f463ca3937f5e9764e626c560709306af",
+          "bytes": 6524
+        },
+        "sheet": {
+          "file": "sheet.zip",
+          "sha256": "91cdce66309910172687ed889a4fa5a74b8e90a2b668c4d924bec992b68a0ea9",
+          "bytes": 3369
+        }
+      },
+      "preview": "board-1x.png",
+      "animatedPreview": "preview-4x.gif",
+      "assetId": "380e5693-4ba",
+      "artisticScore": null,
+      "reward": null
+    },
+    {
+      "id": "blue-butterfly",
+      "name": "Little blue meadow butterfly",
+      "scope": "local closed flight arc, no pathing or collision",
+      "dimensions": [
+        16,
+        16
+      ],
+      "frameCount": 8,
+      "frameHashes": [
+        "d4cb268ae17286e93b35be4c320549cc2b1e7085446547862d9260c32d620e0f",
+        "a7433b8a718c2c7612f68e317a21e60813d7ad1fb9dcd572f5a678057d98280b",
+        "e9cc2387e82014f4053cb123f127633a25b52a7b161699216bf70fe54029b00f",
+        "11170da7e2f78bdfb1879982f6ba58b325163550618950353b22b0211a8ff346",
+        "71be66a774c532e31a97e6d9fd9c21fa7f63aaa4bd64ea55c518e715bc757dc6",
+        "d3736f314e8620155859a90498889e1d6343f69151e4d81e288d6cdfe38e6b5a",
+        "760c64e1132ef8e39ddd983ee72a5b664647066375142b8855486512c92c5a7c",
+        "96cdc5008c04478fd5547a22401ef214be438e255f0d80cca632932039318a06"
+      ],
+      "uniqueFrames": 8,
+      "frameDurationMs": [
+        110,
+        90,
+        100,
+        90,
+        110,
+        90,
+        100,
+        110
+      ],
+      "totalLoopMs": 800,
+      "loop": true,
+      "colors": [
+        "#31535a",
+        "#342a32",
+        "#70a2a0",
+        "#a4c7b8"
+      ],
+      "offPalette": 0,
+      "partialAlphaPixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rootStable": null,
+      "seams": null,
+      "transitions": [
+        {
+          "changed": 41,
+          "covered": 48,
+          "fraction": 0.8542
+        },
+        {
+          "changed": 30,
+          "covered": 34,
+          "fraction": 0.8824
+        },
+        {
+          "changed": 31,
+          "covered": 35,
+          "fraction": 0.8857
+        },
+        {
+          "changed": 41,
+          "covered": 48,
+          "fraction": 0.8542
+        },
+        {
+          "changed": 40,
+          "covered": 44,
+          "fraction": 0.9091
+        },
+        {
+          "changed": 26,
+          "covered": 27,
+          "fraction": 0.963
+        },
+        {
+          "changed": 23,
+          "covered": 33,
+          "fraction": 0.697
+        },
+        {
+          "changed": 28,
+          "covered": 42,
+          "fraction": 0.6667
+        }
+      ],
+      "source": "blank canvas, hand-authored native SDK draw strokes",
+      "sdkCalls": 54,
+      "atomicDrawingSteps": 60,
+      "toolCounts": {
+        "asset.create": 1,
+        "layer.update": 1,
+        "layer.create": 1,
+        "asset.update": 1,
+        "workflow.batch": 8,
+        "timeline.frame": 15,
+        "timeline.clip": 1,
+        "asset.inspect": 2,
+        "render.preview": 16,
+        "export.asset": 5,
+        "editable_asset.export": 1,
+        "project.export_file": 1,
+        "project.import_file": 1
+      },
+      "elapsedMs": 260,
+      "editableArchive": {
+        "file": "editable-project.spriteforge",
+        "sha256": "8b89dd2028a4666a144f5426ba25368f3953b09704ac89e8685b0f1ce48fdd1e",
+        "bytes": 51463,
+        "reopenedAllFramesExact": true,
+        "editableSingleAssetUnsupported": "Editable archive requires a standalone static raster asset up to 256 px per side and 24 layers; animation, cels, rigs, vector and linked assets are unsupported"
+      },
+      "exports": {
+        "gif": {
+          "file": "native.gif",
+          "sha256": "e795032c0bed47d25ab133603a78b262e300c6cb677748cee3026af13910c724",
+          "bytes": 821
+        },
+        "apng": {
+          "file": "native.apng",
+          "sha256": "ce63ce8aede26fbe3bdcb333a853de7a3b80a7199268e141ccedf0f7625ca8b3",
+          "bytes": 1316
+        },
+        "frames": {
+          "file": "frames.zip",
+          "sha256": "174b90cffcad2b4937ea6a855f0e625142dd2f69196e426c906affb09ae94bb1",
+          "bytes": 2743
+        },
+        "sheet": {
+          "file": "sheet.zip",
+          "sha256": "831307c1fb5ae964bced3924ef0cde8d8604b641f49f030496af18e269458887",
+          "bytes": 1117
+        }
+      },
+      "preview": "board-1x.png",
+      "animatedPreview": "preview-4x.gif",
+      "assetId": "145b07bc-50e",
+      "artisticScore": null,
+      "reward": null
+    },
+    {
+      "id": "wind-chime",
+      "name": "Brass garden wind bell",
+      "scope": "stationary timber support plus hinged decorative brass bell; noncolliding decor, no sound",
+      "dimensions": [
+        32,
+        40
+      ],
+      "frameCount": 8,
+      "frameHashes": [
+        "846ca5e52b79f875646d576b9d686704a1808ed357fc457a94bfe654876c6034",
+        "cee3df9728e715d659994cd2e23c34b41691f3fe0419cecfefb0a541d0e1d2f8",
+        "e6e4f6fa31b4b47dc7a82033cfc4d79afa00c235595eadc4c0a8303cbed6633a",
+        "f121820084c836d6a595227592931d528f0267444d12360ea468fbebf3153a9c",
+        "409f6dac1decb1959f563eef329c31e0ef673459768913c7c6221f4064bf00b4",
+        "8e43ebc9fa6cc86e95b240f383405b4999801e065f46d4796cebc7cc76bfa264",
+        "db1c9e984786db41a6ad60a6def81a390ba382e058e9ee92f28976b95ad3207b",
+        "c18a2c29f30a42029f32e6329da90b18599ae39e2b083b714ad26c3ad66c330a"
+      ],
+      "uniqueFrames": 8,
+      "frameDurationMs": [
+        180,
+        160,
+        125,
+        170,
+        180,
+        125,
+        140,
+        160
+      ],
+      "totalLoopMs": 1240,
+      "loop": true,
+      "colors": [
+        "#28483d",
+        "#342a32",
+        "#3e6548",
+        "#633e49",
+        "#694936",
+        "#896047",
+        "#94534d",
+        "#b18b52",
+        "#e0b969",
+        "#eac58a"
+      ],
+      "offPalette": 0,
+      "partialAlphaPixels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rootStable": null,
+      "seams": null,
+      "transitions": [
+        {
+          "changed": 81,
+          "covered": 363,
+          "fraction": 0.2231
+        },
+        {
+          "changed": 74,
+          "covered": 358,
+          "fraction": 0.2067
+        },
+        {
+          "changed": 81,
+          "covered": 363,
+          "fraction": 0.2231
+        },
+        {
+          "changed": 81,
+          "covered": 363,
+          "fraction": 0.2231
+        },
+        {
+          "changed": 74,
+          "covered": 358,
+          "fraction": 0.2067
+        },
+        {
+          "changed": 74,
+          "covered": 358,
+          "fraction": 0.2067
+        },
+        {
+          "changed": 81,
+          "covered": 363,
+          "fraction": 0.2231
+        },
+        {
+          "changed": 74,
+          "covered": 358,
+          "fraction": 0.2067
+        }
+      ],
+      "source": "blank canvas, hand-authored native SDK draw strokes",
+      "sdkCalls": 55,
+      "atomicDrawingSteps": 88,
+      "toolCounts": {
+        "asset.create": 1,
+        "layer.update": 1,
+        "layer.create": 1,
+        "asset.update": 1,
+        "workflow.batch": 9,
+        "timeline.frame": 15,
+        "timeline.clip": 1,
+        "asset.inspect": 2,
+        "render.preview": 16,
+        "export.asset": 5,
+        "editable_asset.export": 1,
+        "project.export_file": 1,
+        "project.import_file": 1
+      },
+      "elapsedMs": 411,
+      "editableArchive": {
+        "file": "editable-project.spriteforge",
+        "sha256": "7d2d47568e793fec9a22c8ce551107037c9cb026aef60951a9b00cc77007f144",
+        "bytes": 122547,
+        "reopenedAllFramesExact": true,
+        "editableSingleAssetUnsupported": "Editable archive requires a standalone static raster asset up to 256 px per side and 24 layers; animation, cels, rigs, vector and linked assets are unsupported"
+      },
+      "exports": {
+        "gif": {
+          "file": "native.gif",
+          "sha256": "9808ab3a323543cd2b77e5956ace4af0ac605654b47e2f5f7e959fd992611a3d",
+          "bytes": 2502
+        },
+        "apng": {
+          "file": "native.apng",
+          "sha256": "4c3dae4f931b86a294d421ce7b6e0a5a4a02f1d205518353467f9ceee283b2a1",
+          "bytes": 7306
+        },
+        "frames": {
+          "file": "frames.zip",
+          "sha256": "6c23bbe656ec766682e81cf049e3673d683c18c53f8e2aee7c4a369cf0902320",
+          "bytes": 6600
+        },
+        "sheet": {
+          "file": "sheet.zip",
+          "sha256": "4d22ba70404991b52ae881fd328a4fdcec3aa3da42c2c8ee2e285944fda23971",
+          "bytes": 3066
+        }
+      },
+      "preview": "board-1x.png",
+      "animatedPreview": "preview-4x.gif",
+      "assetId": "bbee48c7-f22",
+      "artisticScore": null,
+      "reward": null
+    }
+  ],
+  "limitations": [
+    "Editable single-asset archive is static-only; portable editable project preserves animated layers/cels.",
+    "Existing static prop brush does not support animated assets; scene stage placement is tested separately.",
+    "Native poses are authored, not a universal wind/creature solver.",
+    "No terrain, sound, collision, pathfinding, or seasons authored in this pilot."
+  ]
+}

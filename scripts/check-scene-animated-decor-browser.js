@@ -17,7 +17,7 @@ let browser
 try {
  browser=await chromium.launch({executablePath:process.env.SPRITEFORGE_BROWSER_PATH||undefined,args:['--no-sandbox']})
  for(const [az,width] of [[false,1440],[true,390]]){
-  const page=await browser.newPage({viewport:{width,height:950},acceptDownloads:true})
+  const page=await browser.newPage({viewport:{width,height:950},acceptDownloads:true,hasTouch:az})
   if(az)await page.addInitScript(()=>localStorage.setItem('spriteforge.preferences',JSON.stringify({language:'az'})))
   const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(25000)
   const pending=tool=>page.waitForResponse(r=>r.url()===server.url+'/api/call'&&r.request().method()==='POST'&&r.request().postDataJSON()?.tool===tool)
@@ -38,6 +38,8 @@ try {
   const before=[]
   for(const a of [reed,butterfly])for(let frame=0;frame<a.frames.length;frame++)before.push((await api('render.preview',{assetId:a.id,frame})).result.data)
   const map=(await api('tileset.save',{name:'Decor test landscape',grid:Array(6).fill('0000000000')})).result
+  const rock=(await api('asset.create',{name:'Static brush stone',width:8,height:8,category:'Props'})).result.assetId
+  await api('draw.stroke',{assetId:rock,kind:'rectangle',filled:true,color:'#51505b',points:[[1,1],[6,6]]})
   const version=(await api('workspace.inspect')).version
   await page.reload();await page.waitForFunction(async v=>(await import('/app.js')).s.version===v,version)
   const open=async()=>{await b('Environment','Mühit',page).click();await b('Scene Editor','Səhnə redaktoru').click();await ready()}
@@ -62,7 +64,7 @@ try {
   preview=await capture('scene.stage.preview',()=>b('Apply decor phase','Dekor fazasını tətbiq et').click());await ready()
   assert.equal(preview.scene.props[1].animation.phaseMs,550);assert.notEqual(preview.data,prior)
   assert.ok(!await d.locator('#stage-footprint').isVisible())
-  assert.ok(await d.locator('[data-stage=brushStart]').isDisabled())
+  assert.ok(await d.locator('[data-stage=brushStart]').isEnabled())
   assert.ok(await d.locator('[data-stage=variantPreview]').isDisabled())
   await sel('stageAnimatedProp').selectOption(butterfly.id)
   const flutterTag=butterfly.clips[0].tag
@@ -84,6 +86,36 @@ try {
   const reopened=await capture('scene.stage.preview',()=>b('Open saved scene','Saxlanmış səhnəni aç').click());await ready()
   assert.deepEqual(reopened.scene,finalScene);assert.equal(reopened.data,preview.data)
   await sel('placedProp').selectOption('1');assert.equal(await sel('stageSelectedAnimationPhase').inputValue(),'550')
+  await d.locator('#stage-brush summary').click()
+  const brush=d.locator('#stage-brush')
+  await brush.locator('[name=brushSource]').selectOption('library');await brush.locator('[name=brushLibraryAsset]').selectOption(rock);await brush.locator('[data-stage=brushAddMember]').click()
+  await brush.locator('[name=brushTerrain]').selectOption('0')
+  await brush.locator('[name=brushCount]').fill('2')
+  await brush.locator('[data-stage=brushStart]').click()
+  const board=d.locator('#stage-board')
+  await board.scrollIntoViewIfNeeded()
+  const rect=await board.boundingBox()
+  const xy=[[80,160],[100,160],[140,160],[180,160]].map(([x,y])=>[rect.x+x/320*rect.width,rect.y+y/192*rect.height])
+  if(az){
+   const cdp=await page.context().newCDPSession(page)
+   const touch=async(type,p)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:p?[{x:p[0],y:p[1]}]:[]})
+   await touch('touchStart',xy[0]);for(const p of xy.slice(1))await touch('touchMove',p);await touch('touchEnd')
+  }else{
+   await page.mouse.move(...xy[0]);await page.mouse.down();for(const p of xy.slice(1))await page.mouse.move(...p);await page.mouse.up()
+  }
+  const brushPreview=await capture('scene.prop_brush.preview',()=>brush.locator('[data-stage=brushPreview]').click())
+  assert.equal(brushPreview.placed,2)
+  assert.deepEqual(brushPreview.scene.props.slice(0,3),finalScene.props)
+  assert.ok(brushPreview.scene.props.slice(3).every(p=>!p.animation&&p.assetId===rock))
+  const original=(await api('scene.stage.preview',{assetId:saved.assetId})).result
+  assert.deepEqual(original.scene,finalScene);assert.equal(original.data,reopened.data)
+  await brush.locator('#stage-brush-images').scrollIntoViewIfNeeded()
+  await d.screenshot({path:join(output,(az?'az390':'en1440')+'-brush-preview.png')})
+  await brush.locator('[data-stage=brushSave]').click();await ready()
+  const persisted=(await api('scene.stage.preview',{assetId:saved.assetId})).result
+  assert.deepEqual(persisted.scene,brushPreview.scene);assert.equal(persisted.data,brushPreview.data)
+  await api('history.undo')
+  assert.deepEqual((await api('scene.stage.preview',{assetId:saved.assetId})).result.scene,finalScene)
   const after=[]
   for(const a of [reed,butterfly])for(let frame=0;frame<a.frames.length;frame++)after.push((await api('render.preview',{assetId:a.id,frame})).result.data)
   assert.deepEqual(after,before)
@@ -91,9 +123,9 @@ try {
   assert.equal(overflow,false,'dialog horizontal overflow')
   await d.screenshot({path:join(output,(az?'az390':'en1440')+'.png')})
   assert.deepEqual(errors,[])
-  report.push({locale:az?'az':'en',width,actualNativeReedInstances:2,actualNativeButterfly:1,phaseChangedPixels:true,moveAndSaveReopenExact:true,sourceFramesUnchanged:before.length,nativeAnchor:true,collisionBlocked:true,brushAndVarietyDisabled:true,noHorizontalOverflow:true})
+  report.push({locale:az?'az':'en',width,actualNativeReedInstances:2,actualNativeButterfly:1,phaseChangedPixels:true,moveAndSaveReopenExact:true,sourceFramesUnchanged:before.length,nativeAnchor:true,collisionBlocked:true,staticBrushWithAnimatedDecor:true,varietyDisabled:true,brushPreviewSaveUndoExact:true,noHorizontalOverflow:true})
   await page.close()
  }
  await writeFile(join(output,'report.json'),JSON.stringify(report,null,2)+'\n')
- console.log('PASS: native animated decor UI EN1440 and AZ390 placement, independent phase, move, save and reopen.')
+ console.log('PASS: native animated decor UI EN1440 and AZ390 placement, independent phase, move, save/reopen, static brush preview/save/Undo.')
 }finally{await browser?.close();await server.stop()}

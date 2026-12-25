@@ -1,0 +1,153 @@
+{
+  "id": "wind-chime",
+  "name": "Brass garden wind bell",
+  "scope": "stationary timber support plus hinged decorative brass bell; noncolliding decor, no sound",
+  "dimensions": [
+    32,
+    40
+  ],
+  "frameCount": 8,
+  "frameHashes": [
+    "846ca5e52b79f875646d576b9d686704a1808ed357fc457a94bfe654876c6034",
+    "cee3df9728e715d659994cd2e23c34b41691f3fe0419cecfefb0a541d0e1d2f8",
+    "e6e4f6fa31b4b47dc7a82033cfc4d79afa00c235595eadc4c0a8303cbed6633a",
+    "f121820084c836d6a595227592931d528f0267444d12360ea468fbebf3153a9c",
+    "409f6dac1decb1959f563eef329c31e0ef673459768913c7c6221f4064bf00b4",
+    "8e43ebc9fa6cc86e95b240f383405b4999801e065f46d4796cebc7cc76bfa264",
+    "db1c9e984786db41a6ad60a6def81a390ba382e058e9ee92f28976b95ad3207b",
+    "c18a2c29f30a42029f32e6329da90b18599ae39e2b083b714ad26c3ad66c330a"
+  ],
+  "uniqueFrames": 8,
+  "frameDurationMs": [
+    180,
+    160,
+    125,
+    170,
+    180,
+    125,
+    140,
+    160
+  ],
+  "totalLoopMs": 1240,
+  "loop": true,
+  "colors": [
+    "#28483d",
+    "#342a32",
+    "#3e6548",
+    "#633e49",
+    "#694936",
+    "#896047",
+    "#94534d",
+    "#b18b52",
+    "#e0b969",
+    "#eac58a"
+  ],
+  "offPalette": 0,
+  "partialAlphaPixels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "rootStable": null,
+  "seams": null,
+  "transitions": [
+    {
+      "changed": 81,
+      "covered": 363,
+      "fraction": 0.2231
+    },
+    {
+      "changed": 74,
+      "covered": 358,
+      "fraction": 0.2067
+    },
+    {
+      "changed": 81,
+      "covered": 363,
+      "fraction": 0.2231
+    },
+    {
+      "changed": 81,
+      "covered": 363,
+      "fraction": 0.2231
+    },
+    {
+      "changed": 74,
+      "covered": 358,
+      "fraction": 0.2067
+    },
+    {
+      "changed": 74,
+      "covered": 358,
+      "fraction": 0.2067
+    },
+    {
+      "changed": 81,
+      "covered": 363,
+      "fraction": 0.2231
+    },
+    {
+      "changed": 74,
+      "covered": 358,
+      "fraction": 0.2067
+    }
+  ],
+  "source": "blank canvas, hand-authored native SDK draw strokes",
+  "sdkCalls": 55,
+  "atomicDrawingSteps": 88,
+  "toolCounts": {
+    "asset.create": 1,
+    "layer.update": 1,
+    "layer.create": 1,
+    "asset.update": 1,
+    "workflow.batch": 9,
+    "timeline.frame": 15,
+    "timeline.clip": 1,
+    "asset.inspect": 2,
+    "render.preview": 16,
+    "export.asset": 5,
+    "editable_asset.export": 1,
+    "project.export_file": 1,
+    "project.import_file": 1
+  },
+  "elapsedMs": 411,
+  "editableArchive": {
+    "file": "editable-project.spriteforge",
+    "sha256": "7d2d47568e793fec9a22c8ce551107037c9cb026aef60951a9b00cc77007f144",
+    "bytes": 122547,
+    "reopenedAllFramesExact": true,
+    "editableSingleAssetUnsupported": "Editable archive requires a standalone static raster asset up to 256 px per side and 24 layers; animation, cels, rigs, vector and linked assets are unsupported"
+  },
+  "exports": {
+    "gif": {
+      "file": "native.gif",
+      "sha256": "9808ab3a323543cd2b77e5956ace4af0ac605654b47e2f5f7e959fd992611a3d",
+      "bytes": 2502
+    },
+    "apng": {
+      "file": "native.apng",
+      "sha256": "4c3dae4f931b86a294d421ce7b6e0a5a4a02f1d205518353467f9ceee283b2a1",
+      "bytes": 7306
+    },
+    "frames": {
+      "file": "frames.zip",
+      "sha256": "6c23bbe656ec766682e81cf049e3673d683c18c53f8e2aee7c4a369cf0902320",
+      "bytes": 6600
+    },
+    "sheet": {
+      "file": "sheet.zip",
+      "sha256": "4d22ba70404991b52ae881fd328a4fdcec3aa3da42c2c8ee2e285944fda23971",
+      "bytes": 3066
+    }
+  },
+  "preview": "board-1x.png",
+  "animatedPreview": "preview-4x.gif",
+  "assetId": "bbee48c7-f22",
+  "artisticScore": null,
+  "reward": null
+}

@@ -11,6 +11,10 @@ Tools: `scene.stage.preview`, `scene.stage.save`, `scene.stage.export`. Export d
 
 This slice supports linked 32px tilemaps up to 32×32 cells and up to 32 static props. The editor does not create arbitrary collision polygons, navigation meshes, animated props, or gameplay scripts. It does not automatically interpret water or other material as blocked; use the blocking tool for that. Older maps from the low-level autotile tools without a Tileset Creator render profile still export with an image backdrop for compatibility. If no player is selected, the default player is a test character.
 
+## Editing a linked terrain map
+
+Painting or filling the saved linked tileset map updates editable Scene Editor snapshots and live previews in the same project revision. One Undo restores both. An approved, customized, or stale cached scene preview blocks the terrain edit rather than silently discarding the saved image; review and save the scene first or retain an independent copy. The existing linked refresh budget (48 scenes and 16 megapixels total) applies. This does not infer collisions from terrain materials; blocked cells are still manually authored. See [linked terrain snapshot fix (AZ)](LINKED-TERRAIN-SCENE-PREVIEW-FIX.az.md).
+
 ## Reuse a prop family
 
 Save a named library prop family with native anchors, collision footprints and brush settings. Reuse it on another map in the same project, review the placement preview and save the scene. A saved family becomes stale when its rendered source or placement-relevant metadata changes, and missing assets must be reviewed before replay. See [Reusable prop brush presets (AZ)](SCENE-PROP-PRESETS.az.md).
