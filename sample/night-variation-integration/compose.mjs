@@ -83,11 +83,11 @@ export function composeVariationScene(config,out){
     go('draw.pixel_runs',{assetId:copy.id,layerId:copy.layers[0].id,runs});go('asset.update',{assetId:copy.id,patch:{anchor:origin.anchor,pivot:origin.pivot,references:[origin.id],tileSize:origin.tileSize,worldScale:origin.worldScale,pixelScale:origin.pixelScale,perspective:origin.perspective,description:'Static idle comparison only; original directional rig retained.'}});a=get(e,pid,copy.id);assert.deepEqual(e.store.render(a,0).data,img.data,'Static comparison pixels changed');snapshotOf=origin.id;
    }
    const expectedAnchor=spec.anchor??nativeAnchor(a);
-   const obj=a.buildingConstruction?go('building_constructor.placement',{assetId:a.id,x:spec.x,y:spec.y}).prop:{assetId:a.id,x:spec.x,y:spec.y,anchor:expectedAnchor,...(spec.collision?{collision:spec.collision}:{})};
+   const obj=a.buildingConstruction?go('building_constructor.placement',{assetId:a.id,x:spec.x,y:spec.y}).prop:{assetId:a.id,x:spec.x,y:spec.y,anchor:expectedAnchor,...(spec.collision?{collision:spec.collision}:{}),...(spec.collisionFootprints?{collisionFootprints:spec.collisionFootprints}:{})};
    if(spec.anchor)assert.deepEqual(obj.anchor,expectedAnchor,'Explicit world anchor differs');
    const img=e.store.render(a,0),box=bounds(img);assert.ok(box);const l=spec.x-obj.anchor[0]+box.x,t=spec.y-obj.anchor[1]+box.y;
    assert.ok(l>=0&&t>=0&&l+box.w<=w&&t+box.h<=h,`${a.name} clipped in scene`);
-   props.push(obj);entries.push({id:a.id,name:a.name,role:spec.role,...(snapshotOf?{staticPoseOf:snapshotOf}:{}),canvas:[a.width,a.height],visibleBounds:box,worldAnchor:[spec.x,spec.y],nativeAnchor:obj.anchor,partialAlpha:checkEdge(img),declaredScale:{tileSize:a.tileSize,worldScale:a.worldScale,pixelScale:a.pixelScale},lighting:spec.sourceLighting??null,perspective:spec.sourcePerspective??null});
+   props.push(obj);entries.push({id:a.id,name:a.name,role:spec.role,...(snapshotOf?{staticPoseOf:snapshotOf}:{}),canvas:[a.width,a.height],visibleBounds:box,worldAnchor:[spec.x,spec.y],nativeAnchor:obj.anchor,...(spec.footprintNote?{footprintNote:spec.footprintNote}:{}),partialAlpha:checkEdge(img),declaredScale:{tileSize:a.tileSize,worldScale:a.worldScale,pixelScale:a.pixelScale},lighting:spec.sourceLighting??null,perspective:spec.sourcePerspective??null});
    if(!reviewedItems.some(r=>r.assetId===a.id))reviewedItems.push({assetId:a.id,role:spec.role,requireBinaryAlpha:!spec.allowPartialAlpha,expectedGridStep:1,...(spec.sourceLighting?{sourceLighting:spec.sourceLighting}:{}),...(spec.sourcePerspective?{sourcePerspective:spec.sourcePerspective}:{}),...(spec.physicalBoundsCells?{physicalBoundsCells:spec.physicalBoundsCells}:{})});
   }
   let player;
