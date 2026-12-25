@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {createHash} from "node:crypto";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,4 +32,23 @@ test('pilot union rejects conflicting identities, and identical duplicate archiv
  assert.throws(()=>verifiedUnion(e,[...root,{file:different,assetIds:[treeId]}]),/Conflicting source asset identity/);
  assert.throws(()=>verifiedUnion(e,[root[0],{file:oak,assetIds:['missing-id']}]),/Missing selected asset dependency/);
  }finally{e.store.db.close()}
+}));
+
+test('actual new native architecture, vegetation and two body families stage together with exact doorway approach and frozen scene pixels',()=>scope(dir=>{
+ const config=JSON.parse(fs.readFileSync('sample/night-variation-integration/final-layout.json'));
+ const proof=composeVariationScene(config,dir);
+ assert.equal(proof.sourceProjectCount,6);assert.equal(proof.sourceCompositeFramesExact,210);assert.equal(proof.sourceLayerFramesExact,3092);assert.equal(proof.reopenedFramesExact,218);
+ assert.equal(proof.styleAuditFrames,119);assert.equal(proof.manifest.props.length,31);assert.equal(proof.sourceRastersUnchanged,true);assert.equal(proof.engineManifestExact,true);
+ assert.equal(proof.entries.filter(p=>p.role==='building').length,3);assert.equal(proof.entries.filter(p=>p.role==='contact-shadow').length,3);assert.ok(proof.entries.find(p=>p.staticPoseOf));
+ assert.equal(new Set(proof.entries.filter(p=>p.role==='tree').map(p=>p.id)).size,4);
+ const manifest=JSON.parse(fs.readFileSync('sample/night-building-clearance/manifest.json'));
+ for(const a of manifest.assets){const opening=a.openings.find(o=>o.kind==='door');const entry=proof.entries.find(p=>p.id===a.assetId);assert.ok(opening?.clearance&&entry);
+  assert.equal(opening.clearance.nativeWidth,20);assert.equal(opening.clearance.nativeHeight,30);assert.equal(opening.clearance.requiredPixels,600);assert.equal(opening.clearance.visiblePixels,600);
+  const world=[entry.worldAnchor[0]-entry.nativeAnchor[0]+opening.foot[0],entry.worldAnchor[1]-entry.nativeAnchor[1]+opening.foot[1]];
+  assert.deepEqual(config.entrances[a.slug],world);assert.ok(config.paths.some(p=>{const n=p.at(-1);return n.x===world[0]&&n.y>=world[1]+1&&n.y<=world[1]+4;}));
+ }
+ assert.equal(proof.manifest.player.walkSpeed,20);assert.equal(proof.manifest.player.walkProjectionY,.5);assert.deepEqual(Object.keys(proof.manifest.player.views),['down','left','right','up']);
+ const checks=proof.styleAudit.flatMap(p=>p.entries);assert.ok(checks.every(r=>r.artReview==='required'));assert.equal(checks.filter(r=>r.checks.worldScale==='mismatch').length,6); // legacy context metadata, never silently rewritten
+ const bytes=fs.readFileSync(path.join(dir,'scene-native.png'));
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),'c879edc2476808dfb0be2b5a42627af71cab9b5a986b979836c544fb45148a48');
 }));
