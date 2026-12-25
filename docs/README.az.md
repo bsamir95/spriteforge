@@ -1,6 +1,6 @@
 # Spriteforge
 
-[English](../README.md) · [0.5.0 yenilikləri](RELEASE-0.5.0.md) · [Hazır imkanlar və limitlər](ROADMAP.md)
+[English](../README.md) · [0.5.0 yenilikləri](RELEASE-0.5.0.md) · [Hazır imkanlar və limitlər](ROADMAP.md) · [0.6 yekun hazırlıq auditi](RELEASE-06-FINAL-READINESS.az.md)
 
 Spriteforge lokal 2D resurs studiyasıdır. Brauzerdə resurs yaradın, qatları redaktə edin, animasiya hazırlayın və oyun üçün ixrac edin. Eyni mühərrik CLI, JavaScript SDK, REST və MCP ilə işləyir.
 
@@ -61,7 +61,7 @@ Yeni sadə giriş: **Hazırla → Seç → Redaktə et → Yoxla → İxrac et**
 
 Avtomatik hissə təklifi sınaq mərhələsindədir. Fənərdə metalın konturu taxta və şüşə ilə eyni rəngi paylaşdığı üçün avtomatik seçim nəticə vermədi. Əl ilə seçim və rəng filtri palitra hazırlığından sonra **189 metal pikselini** dəyişdi, taxta ilə şüşənin **805 pikseli** isə olduğu kimi qaldı.
 
-Bu mənbə **0.5.0 inkişaf versiyasıdır**; son yayımlanmış mənbə versiyası **0.4.0** olaraq qalır. 21 dekabrın yoxlamasında **287 test keçdi**, 1 opsional test buraxıldı. 24 dekabrın Workflow Simplification tam paket reqressiyasında **727 keçdi, 0 fail, 1 optional skip**, həmin optional Tileset transport testi ayrıca işə salındı və **1/1 keçdi**. 33/34 köhnə browser yoxlaması keçdi; tarixi Watermill fixture çatmadığı üçün biri icra edilmədi. Müstəqil ilk istifadəçi sınağı aparılmayıb.
+Bu mənbə **0.6 üçün lokal inkişaf namizədidir**, dəqiq paket versiyası `package.json`-dadır; son yayımlanmış mənbə versiyası **0.4.0** olaraq qalır. 25 dekabrda `a18079a7` kod ağacında Python və Tileset opt-in yolları daxil olmaqla **1003/1003 Node testi keçdi**, 0 fail/skip/cancelled. [Birləşdirilmiş sübut](HUMAN-TERRAIN-THIRD-MILESTONE.az.md). Bu fakt əvvəlki test saylarını əvəz edir, əlavə engine sınaqları bu saya yenidən toplanmır. İlk müstəqil istifadəçi, yeni Windows/macOS və remote CI namizəd sınağı hələ aparılmayıb. [Paket və buraxılış sərhədləri](RELEASE-06-FINAL-READINESS.az.md).
 
 ## Personaj və animasiya studiyası
 
@@ -78,16 +78,18 @@ Bu mənbə **0.5.0 inkişaf versiyasıdır**; son yayımlanmış mənbə versiya
 | --- | --- | --- | --- |
 | ![Külünglə mədən işi](images/native/mining.gif) | ![Cəngavərin müdafiəsi](images/native/guard.gif) | ![Orkun yayınması](images/native/dodge.gif) | ![Kuryerin yük daşıması](images/native/carry.gif) |
 
-Nümunələr Spriteforge-un öz animasiya kadrlarıdır. [Bütün 37 klipə bax](ANIMATION-GALLERY.md). Godot-da oxutma sınağı keçib. Unity paketi yoxlanılıb, amma Unity Editor-da işə salınmayıb.
+Nümunələr Spriteforge-un öz animasiya kadrlarıdır. [Bütün 37 klipə bax](ANIMATION-GALLERY.md). Godot-da oxutma sınağı keçib. Unity paketi yoxlanılıb, amma Unity Editor-da işə salınmayıb. [Yeni native insan pilotu](HUMAN-NATURAL-ANATOMY-PRO.az.md): dörd istiqamət, 36 native rəsm / 8 klip, real Godot/Phaser səhnəsi. Əvvəlki 350 rəsm və 60 klip qorunub. Yeni yeriş ön/arxada bir qədər sərtdir, premium qəbul olunmayıb. [Sümük rolları və nisbət](HUMANOID-BODY-ROLES.az.md), [Rig reuse qoruması](SKELETON-REUSE-GUARD.az.md), [Motion event müqaviləsi](MOTION-PACK-EVENT-CONTRACT.az.md).
 
 ## Xəritə
 
-Xəritədə yumru və ya klassik kənarları seçin. Siçanın sol düyməsi ilə torpağı, sağ düyməsi ilə suyu çəkin. Fırça sürətli hərəkətlər arasındakı boşluqları doldurur və sahil künclərini yeniləyir.
+32 px plitələrlə maksimum 32×32 xanalı xəritələr qurulur. Xəritədə yumru və ya klassik kənarları seçin. Siçanın sol düyməsi ilə torpağı, sağ düyməsi ilə suyu çəkin. Fırça sürətli hərəkətlər arasındakı boşluqları doldurur və sahil künclərini yeniləyir.
 
 ```sh
 node cli.js make cottage --style watercolor --seed 59 --size 256 --out cottage.png
 node cli.js make oak,pine,tower --style cartoon --out woodland.zip
 ```
+
+Native tilemap səhnəsində manual bloklarla yanaşı açıq seçilmiş ikili terrain sinfinin kolliziyası və keçilə bilən körpü xanaları mümkündür. [Toqquşma sınağı](SCENE-TERRAIN-COLLISION.az.md). Ayrı **Terrain World qraf səhnəsi** orijinal yüksəklik, resept və proyeksiyalı marşrutu saxlayaraq bağlı doğulma nöqtəsi, sıfır səviyyədə statik, toqquşmasız dekor, Godot-da seçimli su animasiyası və statik Phaser ixracını dəstəkləyir. Bu, sərbəst custom personajlı native TileMap və ya fiziki kolliziya deyil; yüksəklikdə dekor, dinamik prop və Phaser su animasiyası yoxdur. [Qraf səhnəsinin real sınağı](TERRAIN-SCENE-BRIDGE-PRO.az.md).
 
 Ətraflı CLI, SDK və MCP nümunələri üçün [ingiliscə README](../README.md#use-in-a-build-pipeline), provayderlər üçün isə [quraşdırma bələdçisi](PROVIDERS.md) mövcuddur. [Qalan işlər](ROADMAP.md) və [MIT lisenziyası](../LICENSE) repozitoriyadadır.
 
@@ -98,4 +100,8 @@ node cli.js make oak,pine,tower --style cartoon --out woodland.zip
 
 [Ayrı material sahələrinin, Python qat analizinin, perspektiv diaqnostikasının və yeni referans Quick Start axınının faktiki sübutu](REFERENCE-06-WORKFLOW-PRO.az.md).
 
-Ortaq rənglərdə təhlükəsiz abstention, adlandırılmış material maskaları ilə relyef və alternativ piksel şəbəkələrinin təsdiqli bərpası. [Faktiki nəticələr, qalan məhdudiyyətlər və qəbul yoxlaması](REFERENCE-06-GUIDED-READINESS.az.md). Paket hələ 0.5.0; avtomatik semantik tanıma və premium nəticə iddiası yoxdur.
+Ortaq rənglərdə təhlükəsiz abstention, adlandırılmış material maskaları ilə relyef və alternativ piksel şəbəkələrinin təsdiqli bərpası. [Faktiki nəticələr, qalan məhdudiyyətlər və qəbul yoxlaması](REFERENCE-06-GUIDED-READINESS.az.md). Avtomatik semantik tanıma və premium nəticə iddiası yoxdur. Ayrı material tədqiqatı 93 native nümunə, 12 müəllif və 31 qəbul maneəsini göstərir; yeni model öyrədilməyib və runtime-a qoşulmayıb. [Material mənbə auditi](MATERIAL-INDEPENDENT-INTAKE.az.md).
+
+## Paket və sübutlar
+
+Lokal npm tarball-u `npm pack` ilə qurulur; npm registry-yə yayımlanmış paket və quraşdırıcısız EXE deyil. Təmiz istehlakçı qovluğunda `npm install /path/to/generated-spriteforge.tgz` və `npx spriteforge serve` işlətmək mümkündür. `sample/` tədqiqat sübutları və böyük redaktə arxivləri runtime tarball-da saxlanmır; tam Git checkout-dadır. Bəzi üçüncü tərəf nümunələrinin ayrı lisenziyaları var, MIT onları yenidən lisenziyalaşdırmır. Mənbə ZIP-i də ayrıca, seçilmiş fayllarla hazırlanmış preview-dur: onun sınağı `npm run test:source`, tam reqressiya isə bütün tracked fixture-ları olan Git checkout-da `npm test` ilə aparılır. [Paket izahı](RUNTIME-PACKAGE.md).
