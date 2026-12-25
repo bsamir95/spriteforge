@@ -1,0 +1,23 @@
+{
+  "totalDefault": 374,
+  "totalOptional": 377,
+  "compact": 19,
+  "defaultListBytes": 936007,
+  "compactListBytes": 52024,
+  "defaultListSha256": "cc11918aab1d7edbf4fe602ef39fa46070d180438f0a983df8849103aba9dd6d",
+  "compactListSha256": "b8efdac3283c652e00cd21245000b0e6102f1228cde6d2b030b7b53a19f56b33",
+  "allDescriptionsExact": true,
+  "safeCount": {
+    "NOT_RUN_SCHEMA_PLACEHOLDER_OR_STALE": 36,
+    "SUCCESS_RETURN": 150,
+    "REJECTED": 185,
+    "NOT_RUN_EXTERNAL_PROVIDER": 3
+  },
+  "exampleSchemaInvalid": 36,
+  "exampleOutputSchemaViolations": [],
+  "promptCount": 4,
+  "resourceCount": 11,
+  "resourceTemplateCount": 6,
+  "elapsedMs": 61842,
+  "notes": "Success-return smoke is not an independently asserted feature test. External provider hooks never called with valid inputs."
+}
