@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "kind": "bounded-technical-critic-pilot",
+  "automaticArtScore": false,
+  "automaticTraining": false,
+  "productionDefaultChanged": false,
+  "results": [
+    {
+      "name": "tree",
+      "sourcePngSha256": "091836ccff2ac870f22245b3e4395bd94035263bb811eed7f6831170462f4c3c",
+      "sourceRgbaSha256": "e590866099179b14b1f478403f6691e7415128329e95a6d8b8c8bbf3847353db",
+      "reviewMaskSha256": "1e749dc12e017be7f29c4ad95549ec6e396eb51b46e80c4049f7663601b79ed8",
+      "reviewedPixels": 700,
+      "actualNative": {
+        "technicalScanEvidence": {
+          "protectedMaskSha256": "1573ad4fd545c8f3c407e3159bdb5bece23d87973b4b3f0a020840acfef5727a",
+          "palette": [
+            "#58804d",
+            "#79a15a"
+          ],
+          "minimumNeighborSupport": 7,
+          "maximumCommandEdits": 32,
+          "counts": {
+            "reviewedCenters": 700,
+            "border": 0,
+            "protectedNeighborhood": 568,
+            "outsideReviewedRegion": 0,
+            "nonOpaqueNeighborhood": 0,
+            "paletteMismatch": 0,
+            "connectedDetail": 132,
+            "ambiguousNeighborhood": 0,
+            "actionable": 0,
+            "deferredBudget": 0
+          },
+          "pixelContexts": [],
+          "scope": "explicit-reviewed-interior-color-only",
+          "automaticArtScore": false,
+          "sourceMutated": false
+        },
+        "abstentions": [
+          {
+            "code": "shape",
+            "reason": "unsupported-complaint"
+          },
+          {
+            "code": "facet",
+            "reason": "unsupported-complaint"
+          },
+          {
+            "code": "isolated-color",
+            "reason": "no-high-confidence-reviewed-isolated-pixel"
+          }
+        ],
+        "attempts": [],
+        "sourcePreserved": true,
+        "priorArtScoreTenths": 81,
+        "newArtScore": null,
+        "rewardUnits": 0,
+        "notAppliedToProduction": true
+      },
+      "control": {
+        "injected": {
+          "x": 30,
+          "y": 13,
+          "old": "#79a15a",
+          "to": "#58804d"
+        },
+        "dirtyPngSha256": "077b9ae7712e8ce4102d746e5a6c3119ba4511f6e2fd1eeab773b6ec17b0ae03",
+        "restoredPngSha256": "091836ccff2ac870f22245b3e4395bd94035263bb811eed7f6831170462f4c3c",
+        "restoredRgbaSha256": "e590866099179b14b1f478403f6691e7415128329e95a6d8b8c8bbf3847353db",
+        "iterations": [
+          {
+            "sourceSha256": "2794df8e63cd8ca121b9ea254c8f19841060bb97821cd08780ce90be05f99e84",
+            "command": {
+              "version": 1,
+              "operation": "recolor-isolated-pixel",
+              "source": {
+                "sha256": "2794df8e63cd8ca121b9ea254c8f19841060bb97821cd08780ce90be05f99e84",
+                "width": 64,
+                "height": 80
+              },
+              "reviewMaskSha256": "1e749dc12e017be7f29c4ad95549ec6e396eb51b46e80c4049f7663601b79ed8",
+              "edits": [
+                {
+                  "x": 30,
+                  "y": 13,
+                  "from": "#58804d",
+                  "to": "#79a15a"
+                }
+              ]
+            },
+            "decision": {
+              "accepted": true,
+              "reason": "accepted",
+              "previousObjective": 1,
+              "objective": 0,
+              "attempts": 1,
+              "appliedEdits": [
+                {
+                  "x": 30,
+                  "y": 13,
+                  "from": "#58804d",
+                  "to": "#79a15a"
+                }
+              ],
+              "sourceSha256": "e590866099179b14b1f478403f6691e7415128329e95a6d8b8c8bbf3847353db",
+              "stopped": true,
+              "stopReason": "no-eligible-isolated-pixels",
+              "artisticScore": null,
+              "reward": null
+            },
+            "evidence": {
+              "protectedMaskSha256": "1573ad4fd545c8f3c407e3159bdb5bece23d87973b4b3f0a020840acfef5727a",
+              "palette": [
+                "#58804d",
+                "#79a15a"
+              ],
+              "minimumNeighborSupport": 7,
+              "maximumCommandEdits": 32,
+              "counts": {
+                "reviewedCenters": 700,
+                "border": 0,
+                "protectedNeighborhood": 568,
+                "outsideReviewedRegion": 0,
+                "nonOpaqueNeighborhood": 0,
+                "paletteMismatch": 0,
+                "connectedDetail": 131,
+                "ambiguousNeighborhood": 0,
+                "actionable": 1,
+                "deferredBudget": 0
+              },
+              "pixelContexts": [
+                {
+                  "x": 30,
+                  "y": 13,
+                  "from": "#58804d",
+                  "to": "#79a15a",
+                  "neighborSupport": 8,
+                  "sourceOccurrencesAmongNeighbors": 0
+                }
+              ],
+              "scope": "explicit-reviewed-interior-color-only",
+              "automaticArtScore": false,
+              "sourceMutated": false
+            },
+            "abstentions": [
+              {
+                "code": "shape",
+                "reason": "unsupported-complaint"
+              },
+              {
+                "code": "facet",
+                "reason": "unsupported-complaint"
+              }
+            ]
+          },
+          {
+            "sourceSha256": "e590866099179b14b1f478403f6691e7415128329e95a6d8b8c8bbf3847353db",
+            "decision": "abstain",
+            "evidence": {
+              "protectedMaskSha256": "1573ad4fd545c8f3c407e3159bdb5bece23d87973b4b3f0a020840acfef5727a",
+              "palette": [
+                "#58804d",
+                "#79a15a"
+              ],
+              "minimumNeighborSupport": 7,
+              "maximumCommandEdits": 32,
+              "counts": {
+                "reviewedCenters": 700,
+                "border": 0,
+                "protectedNeighborhood": 568,
+                "outsideReviewedRegion": 0,
+                "nonOpaqueNeighborhood": 0,
+                "paletteMismatch": 0,
+                "connectedDetail": 132,
+                "ambiguousNeighborhood": 0,
+                "actionable": 0,
+                "deferredBudget": 0
+              },
+              "pixelContexts": [],
+              "scope": "explicit-reviewed-interior-color-only",
+              "automaticArtScore": false,
+              "sourceMutated": false
+            },
+            "abstentions": [
+              {
+                "code": "shape",
+                "reason": "unsupported-complaint"
+              },
+              {
+                "code": "facet",
+                "reason": "unsupported-complaint"
+              },
+              {
+                "code": "isolated-color",
+                "reason": "no-high-confidence-reviewed-isolated-pixel"
+              }
+            ]
+          }
+        ],
+        "exactRecovery": true,
+        "sourcePreserved": true,
+        "hideCorrectionRevealsFault": true,
+        "undoExact": true,
+        "portableExact": true,
+        "rewardUnits": 0
+      }
+    },
+    {
+      "name": "rock",
+      "sourcePngSha256": "d29357fa0cb083acb846e5d7fcd2faca48b626514ced6bc44e027c673ec9a587",
+      "sourceRgbaSha256": "ec9106e578b2d0be98e1ede8a64797e0b5df2c1ff1cf93035f263eb69581d70a",
+      "reviewMaskSha256": "6afda4cfa166c2bb8504315178bdaad1de85c48ae56079a7e6a372e507421d39",
+      "reviewedPixels": 170,
+      "actualNative": {
+        "technicalScanEvidence": {
+          "protectedMaskSha256": "b3adc04d98328066c389c906f364448427f6048aa6fa9750fb4f48cd488ced30",
+          "palette": [
+            "#8a8580",
+            "#ada49a"
+          ],
+          "minimumNeighborSupport": 7,
+          "maximumCommandEdits": 32,
+          "counts": {
+            "reviewedCenters": 170,
+            "border": 0,
+            "protectedNeighborhood": 133,
+            "outsideReviewedRegion": 0,
+            "nonOpaqueNeighborhood": 0,
+            "paletteMismatch": 0,
+            "connectedDetail": 37,
+            "ambiguousNeighborhood": 0,
+            "actionable": 0,
+            "deferredBudget": 0
+          },
+          "pixelContexts": [],
+          "scope": "explicit-reviewed-interior-color-only",
+          "automaticArtScore": false,
+          "sourceMutated": false
+        },
+        "abstentions": [
+          {
+            "code": "facet",
+            "reason": "unsupported-complaint"
+          },
+          {
+            "code": "isolated-color",
+            "reason": "no-high-confidence-reviewed-isolated-pixel"
+          }
+        ],
+        "attempts": [],
+        "sourcePreserved": true,
+        "priorArtScoreTenths": 75,
+        "newArtScore": null,
+        "rewardUnits": 0,
+        "notAppliedToProduction": true
+      },
+      "control": {
+        "injected": {
+          "x": 17,
+          "y": 13,
+          "old": "#8a8580",
+          "to": "#ada49a"
+        },
+        "dirtyPngSha256": "9f6fd45c2285f0201a2031594eabc5e878f6e5831d9dcefdac6c0ccdacb09835",
+        "restoredPngSha256": "d29357fa0cb083acb846e5d7fcd2faca48b626514ced6bc44e027c673ec9a587",
+        "restoredRgbaSha256": "ec9106e578b2d0be98e1ede8a64797e0b5df2c1ff1cf93035f263eb69581d70a",
+        "iterations": [
+          {
+            "sourceSha256": "9d8b3c1e7b6081d2c1c224b42783fb31d96bd1faf5c603791e1620eff62b6f8e",
+            "command": {
+              "version": 1,
+              "operation": "recolor-isolated-pixel",
+              "source": {
+                "sha256": "9d8b3c1e7b6081d2c1c224b42783fb31d96bd1faf5c603791e1620eff62b6f8e",
+                "width": 40,
+                "height": 32
+              },
+              "reviewMaskSha256": "6afda4cfa166c2bb8504315178bdaad1de85c48ae56079a7e6a372e507421d39",
+              "edits": [
+                {
+                  "x": 17,
+                  "y": 13,
+                  "from": "#ada49a",
+                  "to": "#8a8580"
+                }
+              ]
+            },
+            "decision": {
+              "accepted": true,
+              "reason": "accepted",
+              "previousObjective": 1,
+              "objective": 0,
+              "attempts": 1,
+              "appliedEdits": [
+                {
+                  "x": 17,
+                  "y": 13,
+                  "from": "#ada49a",
+                  "to": "#8a8580"
+                }
+              ],
+              "sourceSha256": "ec9106e578b2d0be98e1ede8a64797e0b5df2c1ff1cf93035f263eb69581d70a",
+              "stopped": true,
+              "stopReason": "no-eligible-isolated-pixels",
+              "artisticScore": null,
+              "reward": null
+            },
+            "evidence": {
+              "protectedMaskSha256": "b3adc04d98328066c389c906f364448427f6048aa6fa9750fb4f48cd488ced30",
+              "palette": [
+                "#8a8580",
+                "#ada49a"
+              ],
+              "minimumNeighborSupport": 7,
+              "maximumCommandEdits": 32,
+              "counts": {
+                "reviewedCenters": 170,
+                "border": 0,
+                "protectedNeighborhood": 133,
+                "outsideReviewedRegion": 0,
+                "nonOpaqueNeighborhood": 0,
+                "paletteMismatch": 0,
+                "connectedDetail": 36,
+                "ambiguousNeighborhood": 0,
+                "actionable": 1,
+                "deferredBudget": 0
+              },
+              "pixelContexts": [
+                {
+                  "x": 17,
+                  "y": 13,
+                  "from": "#ada49a",
+                  "to": "#8a8580",
+                  "neighborSupport": 8,
+                  "sourceOccurrencesAmongNeighbors": 0
+                }
+              ],
+              "scope": "explicit-reviewed-interior-color-only",
+              "automaticArtScore": false,
+              "sourceMutated": false
+            },
+            "abstentions": [
+              {
+                "code": "facet",
+                "reason": "unsupported-complaint"
+              }
+            ]
+          },
+          {
+            "sourceSha256": "ec9106e578b2d0be98e1ede8a64797e0b5df2c1ff1cf93035f263eb69581d70a",
+            "decision": "abstain",
+            "evidence": {
+              "protectedMaskSha256": "b3adc04d98328066c389c906f364448427f6048aa6fa9750fb4f48cd488ced30",
+              "palette": [
+                "#8a8580",
+                "#ada49a"
+              ],
+              "minimumNeighborSupport": 7,
+              "maximumCommandEdits": 32,
+              "counts": {
+                "reviewedCenters": 170,
+                "border": 0,
+                "protectedNeighborhood": 133,
+                "outsideReviewedRegion": 0,
+                "nonOpaqueNeighborhood": 0,
+                "paletteMismatch": 0,
+                "connectedDetail": 37,
+                "ambiguousNeighborhood": 0,
+                "actionable": 0,
+                "deferredBudget": 0
+              },
+              "pixelContexts": [],
+              "scope": "explicit-reviewed-interior-color-only",
+              "automaticArtScore": false,
+              "sourceMutated": false
+            },
+            "abstentions": [
+              {
+                "code": "facet",
+                "reason": "unsupported-complaint"
+              },
+              {
+                "code": "isolated-color",
+                "reason": "no-high-confidence-reviewed-isolated-pixel"
+              }
+            ]
+          }
+        ],
+        "exactRecovery": true,
+        "sourcePreserved": true,
+        "hideCorrectionRevealsFault": true,
+        "undoExact": true,
+        "portableExact": true,
+        "rewardUnits": 0
+      }
+    }
+  ]
+}

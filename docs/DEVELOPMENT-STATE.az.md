@@ -329,3 +329,6 @@ Bərpa yoxlandı, ayrıca work/native-asset-quality-pro branch açıldı. Beş m
 - Native Asset Quality Pro mərhələ 3–5: bina 7,8→8,1; stall 8,1→8,1; quyu 7,8→7,8. Beş placement scene-də 3486 pixel dəyişib; Godot/Phaser mövcud hərəkət/prop collision parity, 11/11 world water/elevation tests. 62 namizəd: 6 reward, 47 reject, 9 quarantine. Yeni material modeli təlimə buraxılmayıb; həqiqi yeni lisenziyalı data gözlənir.
 
 - Yekun regression: 853 test/852 pass/0 fail/1 optional skip; ayrı tileset route 4/4; 15 yeni test hamısı keçdi.
+
+### 2026-12-25 — Critic Refinement Pro
+Baza GitHub fc8409d, yeni work/critic-refinement-pro. docs/CRITIC-REFINEMENT-PRO.az.md. Phase1 11/11 focus, real native two controlled pixel faults recovered exact Python→JS→SDK, natural tree/rock abstain, no art reward or production changes. Phase2 scene grammar next.
