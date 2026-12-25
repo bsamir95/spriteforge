@@ -1,0 +1,160 @@
+{
+  "nativeAssets": 6,
+  "allBinaryAlpha": true,
+  "allMargins": true,
+  "allSingleStructuralComponent": true,
+  "originalShapeComparison": [
+    {
+      "a": "old-spruce",
+      "b": "slender-pine",
+      "anchorAlignedSilhouetteIoU": 0.4393
+    },
+    {
+      "a": "old-spruce",
+      "b": "wind-pine",
+      "anchorAlignedSilhouetteIoU": 0.3714
+    },
+    {
+      "a": "old-spruce",
+      "b": "young-fir",
+      "anchorAlignedSilhouetteIoU": 0.3224
+    },
+    {
+      "a": "slender-pine",
+      "b": "wind-pine",
+      "anchorAlignedSilhouetteIoU": 0.2939
+    },
+    {
+      "a": "slender-pine",
+      "b": "young-fir",
+      "anchorAlignedSilhouetteIoU": 0.1662
+    },
+    {
+      "a": "wind-pine",
+      "b": "young-fir",
+      "anchorAlignedSilhouetteIoU": 0.2095
+    }
+  ],
+  "assets": [
+    {
+      "slug": "old-spruce",
+      "canvas": [
+        46,
+        70
+      ],
+      "visibleBoundingBox": [
+        3,
+        3,
+        44,
+        67
+      ],
+      "opaquePixels": 1393,
+      "paletteColors": 13,
+      "structuralConnectedComponents": [
+        1298
+      ],
+      "chimneyRGBA": null
+    },
+    {
+      "slug": "slender-pine",
+      "canvas": [
+        34,
+        80
+      ],
+      "visibleBoundingBox": [
+        2,
+        3,
+        32,
+        77
+      ],
+      "opaquePixels": 901,
+      "paletteColors": 13,
+      "structuralConnectedComponents": [
+        802
+      ],
+      "chimneyRGBA": null
+    },
+    {
+      "slug": "wind-pine",
+      "canvas": [
+        54,
+        59
+      ],
+      "visibleBoundingBox": [
+        2,
+        4,
+        52,
+        57
+      ],
+      "opaquePixels": 1175,
+      "paletteColors": 14,
+      "structuralConnectedComponents": [
+        1091
+      ],
+      "chimneyRGBA": null
+    },
+    {
+      "slug": "young-fir",
+      "canvas": [
+        29,
+        42
+      ],
+      "visibleBoundingBox": [
+        2,
+        2,
+        28,
+        40
+      ],
+      "opaquePixels": 487,
+      "paletteColors": 10,
+      "structuralConnectedComponents": [
+        433
+      ],
+      "chimneyRGBA": null
+    },
+    {
+      "slug": "ridge-lodge",
+      "canvas": [
+        112,
+        104
+      ],
+      "visibleBoundingBox": [
+        5,
+        7,
+        110,
+        100
+      ],
+      "opaquePixels": 8133,
+      "paletteColors": 26,
+      "structuralConnectedComponents": [
+        7385
+      ],
+      "chimneyRGBA": [
+        41,
+        59,
+        64,
+        255
+      ]
+    },
+    {
+      "slug": "cedar-woodshed",
+      "canvas": [
+        76,
+        77
+      ],
+      "visibleBoundingBox": [
+        5,
+        6,
+        72,
+        74
+      ],
+      "opaquePixels": 3635,
+      "paletteColors": 18,
+      "structuralConnectedComponents": [
+        3253
+      ],
+      "chimneyRGBA": null
+    }
+  ],
+  "note": "Ground-excluded, anchor-aligned native silhouette IoU demonstrates differing outlines, not species accuracy or artistic rating."
+}

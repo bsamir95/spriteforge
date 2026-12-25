@@ -1,0 +1,43 @@
+{
+  "freshReplayNativeAssets": 6,
+  "freshReplayIsolatedLayers": 28,
+  "assets": [
+    {
+      "slug": "old-spruce",
+      "nativePNGByteExact": true,
+      "isolatedLayerPNGByteExact": 5,
+      "differentFreshId": true
+    },
+    {
+      "slug": "slender-pine",
+      "nativePNGByteExact": true,
+      "isolatedLayerPNGByteExact": 4,
+      "differentFreshId": true
+    },
+    {
+      "slug": "wind-pine",
+      "nativePNGByteExact": true,
+      "isolatedLayerPNGByteExact": 4,
+      "differentFreshId": true
+    },
+    {
+      "slug": "young-fir",
+      "nativePNGByteExact": true,
+      "isolatedLayerPNGByteExact": 4,
+      "differentFreshId": true
+    },
+    {
+      "slug": "ridge-lodge",
+      "nativePNGByteExact": true,
+      "isolatedLayerPNGByteExact": 6,
+      "differentFreshId": true
+    },
+    {
+      "slug": "cedar-woodshed",
+      "nativePNGByteExact": true,
+      "isolatedLayerPNGByteExact": 5,
+      "differentFreshId": true
+    }
+  ],
+  "note": "Project and asset IDs intentionally differ across fresh SDK projects; compare native raster bytes, not portable archive IDs."
+}
