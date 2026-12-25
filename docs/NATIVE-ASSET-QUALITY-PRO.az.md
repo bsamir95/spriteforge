@@ -59,3 +59,5 @@ Beş native placement dəyişdi: tree 1587, rock 572, building 975, stall 238, w
 ### Samirdən gələcək referans linkləri üçün qəbul qaydası
 
 Birbaşa müəllifin pack səhifəsi və lisenziya məlumatı kifayətdir; istifadəçinin əvvəlcədən hər prop-u tək-tək label etməsi tələb edilmir. Açıq icazəli native PNG/spritesheet və source arxivi hash ilə saxlanır. Source qrupları: eyni müəllif və eyni üslub ailəsi train/validation/test arasında bölüşdürülmür. Material/komponent maskası reviewed və ya naməlum; yoxlanmamış model proqnozu ground truth deyil. Lisenziyası qeyri-müəyyən, qadağan edilən və ya yalnız referans baxışına icazə verən asset təlimdən kənar qalır. Texture, terrain, building, vegetation, props, character və animation ayrıca qiymətləndirilir. İstifadəçidən gələn link və arxivlər private source kimi baxılır, publication/push yalnız ayrıca razılıqla.
+
+Yekun regression (Python NumPy/OpenCV real və Chromium): **853 test, 852 pass, 0 fail, 1 optional skip**; ayrıca tileset route 4/4 keçdi. 15 yeni fokus test hamısı keçdi. Main və production default toxunulmayıb.

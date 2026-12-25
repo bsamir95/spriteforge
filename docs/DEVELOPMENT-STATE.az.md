@@ -327,3 +327,5 @@ Bərpa yoxlandı, ayrıca work/native-asset-quality-pro branch açıldı. Beş m
 - Native Asset Quality Pro, mərhələ 2: ağac 7,8→8,1, qaya 7,2→7,5; 2 editable native variant, real 384×320 səhnədə 2159 pixel dəyişib, bütün digər placement eyni. 7/7 fokus; real Phaser movement parity və Godot speed-aware movement/collision (legacy verifier hər iki versiyada eyni xətanı verir), 59 namizəddən 6 reward, 44 reject, 9 quarantine. Yeni variantlar reward=0.
 
 - Native Asset Quality Pro mərhələ 3–5: bina 7,8→8,1; stall 8,1→8,1; quyu 7,8→7,8. Beş placement scene-də 3486 pixel dəyişib; Godot/Phaser mövcud hərəkət/prop collision parity, 11/11 world water/elevation tests. 62 namizəd: 6 reward, 47 reject, 9 quarantine. Yeni material modeli təlimə buraxılmayıb; həqiqi yeni lisenziyalı data gözlənir.
+
+- Yekun regression: 853 test/852 pass/0 fail/1 optional skip; ayrı tileset route 4/4; 15 yeni test hamısı keçdi.
