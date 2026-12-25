@@ -29,14 +29,14 @@ export function roofProfileDistance(roof,d,halfSpan) {
 
 // Structural cell-space contour masks, evaluated on the native facade plane.
 // Coordinates are integer samples of a shape; no downscaling or AA.
-export function openingMask(style,w,h){
+export function openingMask(style,w,h,doorSpring){
   const cx=(w-1)/2,cy=(h-1)/2,rx=w/2,ry=h/2
   const contains=(x,y)=>{
     if(x<0||x>=w||y<0||y>=h)return false
     const dx=Math.abs(x-cx)
     if(style==='oval')return ((x-cx)/rx)**2+((y-cy)/ry)**2<=1
     if(style==='pointed'){
-      const spring=Math.floor(h*.55)
+      const spring=doorSpring??Math.floor(h*.55)
       return y<=spring||y<=spring+(h-1-spring)*(1-Math.max(0,dx-.5)/rx)+.001
     }
     if(style==='round'){
@@ -47,4 +47,24 @@ export function openingMask(style,w,h){
     return true
   }
   return {contains,boundary:(x,y)=>contains(x,y)&&[[-1,0],[1,0],[0,-1],[0,1]].some(([u,v])=>!contains(x+u,y+v))}
+}
+
+// Optional character-scale opening. Existing artwork keeps its original
+// mask: only a clearance request derives taller jambs for pointed arches.
+// Width/height are native character dimensions; margin applies both sides,
+// top and bottom. Count the one-pixel architectural frame separately.
+export function doorClearanceGeometry(style,request,cell,H){
+  const {width,height,margin=1}=request??{}
+  if(!Number.isInteger(width)||width<3||width>64||!Number.isInteger(height)||height<3||height>64||!Number.isInteger(margin)||margin<0||margin>4)
+    throw Error('Invalid native entrance clearance')
+  const clearWidth=width+2*margin,clearHeight=height+2*margin,w=clearWidth+2
+  const rise=style==='pointed'?Math.max(2,Math.ceil(w*.4)):style==='round'?Math.max(2,Math.floor(w/2)):0
+  const h=clearHeight+2+rise
+  if(w>cell-2||h>H-5)throw Error('Entrance clearance does not fit the selected native wall; increase cell size or wall height')
+  const mask=openingMask(style,w,h,style==='pointed'?h-rise-1:undefined)
+  // The complete requested envelope must be interior to the authored
+  // contour, not merely contained in its generous bounding box.
+  for(let z=1;z<=clearHeight;z++)for(let x=1;x<=clearWidth;x++)
+    if(!mask.contains(x,z)||mask.boundary(x,z))throw Error('Entrance clearance intersects the architectural frame')
+  return {w,h,clearWidth,clearHeight,rise,mask}
 }

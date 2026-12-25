@@ -1,5 +1,5 @@
 import {bitmap, color, check} from './raster.js'
-import {BUILDING_ROOF_COVERS,BUILDING_WINDOW_STYLES,BUILDING_DOOR_STYLES,BUILDING_ORNAMENTS,BUILDING_GABLE_DETAILS,ROOF_COVER_PALETTES,roofAlongX,roofAlongY,roofProfileDistance,openingMask} from './building-architecture.js'
+import {BUILDING_ROOF_COVERS,BUILDING_WINDOW_STYLES,BUILDING_DOOR_STYLES,BUILDING_ORNAMENTS,BUILDING_GABLE_DETAILS,ROOF_COVER_PALETTES,roofAlongX,roofAlongY,roofProfileDistance,openingMask,doorClearanceGeometry} from './building-architecture.js'
 
 // Native orthographic sprite rasterizer: x screen = east - south/4,
 // y screen = south/2 - elevation. All surfaces use the same depth buffer.
@@ -110,6 +110,10 @@ export function renderBuilding(plan,appearance={},lockedPalette=undefined){
   const offX=m-Math.floor(minX),offY=m-Math.floor(minY),width=Math.ceil(maxX)-Math.floor(minX)+2*m+1,height=Math.ceil(maxY)-Math.floor(minY)+2*m+1
   check(width<=256&&height<=256,'Native building exceeds 256px canvas; reduce rooms/cell size or roof pitch')
   const layers=names.map(name=>({name,image:bitmap(width,height)})),depth=new Float64Array(width*height).fill(-Infinity),owners=new Int8Array(width*height).fill(-1)
+  // Tag only pixels won by the actual requested opening. All later
+  // winning surfaces clear ownership, including other architectural details.
+  const doorOwners=appearance.doorClearance?new Uint8Array(width*height):null
+  let paintingDoor=false,clearanceGeometry=null
   const pr=(x,y,z)=>{const p=project(x,y,z);return [p[0]+offX,p[1]+offY,p[2]]}
   function plot(layer,x,y,d,c){
     if(x<0||y<0||x>=width||y>=height)return
@@ -117,7 +121,7 @@ export function renderBuilding(plan,appearance={},lockedPalette=undefined){
     if(layer===0){layers[0].image.data.set(c,at);return}
     if(d<depth[i]-1e-6)return
     const old=owners[i];if(old!==-1&&old!==layer)layers[old].image.data.fill(0,at,at+4)
-    depth[i]=d;owners[i]=layer;layers[layer].image.data.set(c,at)
+    depth[i]=d;owners[i]=layer;if(doorOwners)doorOwners[i]=paintingDoor?1:0;layers[layer].image.data.set(c,at)
   }
   function tri(layer,a,b,c,col,bias=0){
     const den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<1e-8)return
@@ -222,17 +226,19 @@ export function renderBuilding(plan,appearance={},lockedPalette=undefined){
   function shapedArchitecture(e,isDoor,style){
     // Keep opening dimensions bounded by the actual cell width / wall height.
     // A double door is genuinely wider than its legacy single-door sibling.
-    const H=e.wallHeight,w=isDoor?(style==='double'?cell-4:Math.min(14,cell-4)):
+    const H=e.wallHeight,clearance=isDoor&&appearance.doorClearance?doorClearanceGeometry(style,appearance.doorClearance,cell,H):null
+    const w=clearance?clearance.w:isDoor?(style==='double'?cell-4:Math.min(14,cell-4)):
       style==='slot'?Math.min(7,cell-6):style==='shutters'?cell-4:Math.min(style==='oval'?14:12,cell-6)
     const y0=isDoor?1:Math.max(8,Math.floor(H*(style==='pointed'?.28:.37)))
-    const h=isDoor?Math.min(style==='double'?31:32,H-y0-4):Math.min(style==='pointed'?21:style==='oval'?11:14,H-y0-5)
+    const h=clearance?clearance.h:isDoor?Math.min(style==='double'?31:32,H-y0-4):Math.min(style==='pointed'?21:style==='oval'?11:14,H-y0-5)
     if(h<5||w<5)return
-    const start=Math.floor((cell-w)/2),end=start+w,y1=y0+h,mask=openingMask(style,w,h)
+    const start=Math.floor((cell-w)/2),end=start+w,y1=y0+h,mask=clearance?.mask??openingMask(style,w,h)
     const east=e.side==='e'||e.side==='n',material=e.facade??facade
     const stoneFrame=style==='pointed'||style==='round'||style==='oval'||material==='stone'
     const frame=stoneFrame?(east?P.stone:P.stoneL):P.woodL,frameDark=stoneFrame?P.stoneD:P.woodD
     const paint=(a,b,z0,z1,col,bias=.003)=>face(3,e,a,b,z0,z1,z0,z1,col,bias)
     const mid=Math.floor(w/2),midZ=Math.floor(h/2)
+    if(clearance)paintingDoor=true
     for(let z=0;z<h;z++)for(let x=0;x<w;x++){
       if(!mask.contains(x,z))continue
       let col
@@ -261,6 +267,7 @@ export function renderBuilding(plan,appearance={},lockedPalette=undefined){
       }
       paint(start+x,start+x+1,y0+z,y0+z+1,col,.004)
     }
+    if(clearance){paintingDoor=false;clearanceGeometry={...clearance,e,start,y0}}
     if(isDoor){
       paint(start-1,end+1,0,2,P.stoneL,.008)
       if(!cellMap.has(KEY(e.x+DIR[e.side][0],e.y+DIR[e.side][1]))){
@@ -275,7 +282,7 @@ export function renderBuilding(plan,appearance={},lockedPalette=undefined){
     openings.push({kind:isDoor?'door':'window',roomId:e.roomId,side:e.side,cell:[e.x,e.y],foot:[Math.round(pos[0]),Math.round(pos[1])],nativeWidth:w,nativeHeight:h,style})
   }
   function architecture(e,isDoor){
-    const style=isDoor?appearance.doorStyle:appearance.windowStyle
+    const style=isDoor?(appearance.doorStyle??(appearance.doorClearance?'double':undefined)):appearance.windowStyle
     if(style==='none')return
     if(style)return shapedArchitecture(e,isDoor,style)
     const H=e.wallHeight,doorW=Math.min(16,cell-2),w=isDoor?doorW:Math.min(12,cell-6),start=Math.floor((cell-w)/2),end=start+w,y0=isDoor?1:Math.max(9,Math.floor(H*.32)),h=isDoor?Math.min(29,H-5):Math.min(13,H-y0-5),y1=y0+h
@@ -473,6 +480,24 @@ export function renderBuilding(plan,appearance={},lockedPalette=undefined){
     plane(3,x-1,y-1,sx+2,sy+2,z,P.stoneL,.003);plane(3,x+1,y+1,sx-2,sy-2,z+.05,P.outline,.004)
   }
   check(!specified||openings.some(o=>o.kind==='door'),'Specified entrance cannot fit this room wall')
+  if(appearance.doorClearance){
+    check(clearanceGeometry,'Requested entrance clearance has no visible exterior opening')
+    const {e,start,y0,clearWidth,clearHeight}=clearanceGeometry
+    const ground=edgeAt(e,start+1),[gx,gy]=pr(...ground,0),points=[],visible=[]
+    // Inverse the actual native facade projection at raster pixel centers.
+    // This measures the preserved core, not the door or canvas bounding box.
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+      const px=x+.5,py=y+.5,t=e.side==='s'?px-gx:(gx-px)*4,z=gy+(e.side==='e'?t/2:0)-py
+      if(t>=0&&t<clearWidth&&z>=y0+1&&z<y0+1+clearHeight){
+        points.push([x,y]);if(doorOwners[y*width+x])visible.push([x,y])
+      }
+    }
+    check(points.length>0&&visible.length===points.length,'Requested entrance clearance is occluded by the rendered architecture')
+    const extents=pts=>{const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);return {x,y,width:Math.max(...xs)-x+1,height:Math.max(...ys)-y+1}}
+    const all=[];for(let i=0;i<doorOwners.length;i++)if(doorOwners[i])all.push([i%width,Math.floor(i/width)])
+    const door=openings.find(o=>o.kind==='door')
+    door.clearance={target:appearance.doorClearance,nativeWidth:clearWidth,nativeHeight:clearHeight,projectedClearance:extents(points),visibleOpening:extents(all),requiredPixels:points.length,visiblePixels:visible.length,scope:'closed-door facade; no traversal validation'}
+  }
   const nativeRect=(r)=>{const y=(r.y+.5)*cell,lp=pr(r.x*cell,y,0);return{x:Math.round(lp[0]),y:Math.round(pr(0,r.y*cell,0)[1]),width:r.width*cell,height:r.height*cell/2}}
   const collisionRects=[]
   for(const r of plan.collisionRects??[])for(let y=r.y;y<r.y+r.height;y++){
@@ -484,10 +509,10 @@ export function renderBuilding(plan,appearance={},lockedPalette=undefined){
     footprintPolygons:(plan.footprintRects??[]).map(polygon),collisionPolygons:(plan.collisionRects??[]).map(polygon),logicalCollisionRects:plan.collisionRects??[],
     collisionMode:'projected-row-strips',roofGroups:groups.map(g=>({id:g.id,roof:g.roof,kind:g.kind,wallHeight:g.wallHeight,cells:g.cells.map(c=>[c.x,c.y]),roomIds:[...new Set(g.cells.map(c=>c.roomId))]})),roomCount:plan.rooms.length,
     chimneys:stacks.map(st=>({x:st.x,y:st.y,height:st.z})),joinMode:'continuous same-profile roof field; material-bearing raised walls with narrow flashing between differing profiles',enclosedWallFaces:extWalls.length+openJoins.length,
-    ...((appearance.roofCover||appearance.doorStyle||appearance.windowStyle||appearance.ornament||appearance.gableDetail||appearance.entrance||appearance.chimney||plan.rooms.some(r=>r.facade||r.roofCover))?{
+    ...((appearance.roofCover||appearance.doorStyle||appearance.windowStyle||appearance.ornament||appearance.gableDetail||appearance.entrance||appearance.chimney||appearance.doorClearance||plan.rooms.some(r=>r.facade||r.roofCover))?{
       architectureProfile:{roofCover:appearance.roofCover??'clay-tiles',facade,windowStyle:appearance.windowStyle??'classic',
-        doorStyle:appearance.doorStyle??'classic',ornament:appearance.ornament??'none',
-        ...(appearance.chimney?{chimney:appearance.chimney}:{}),...(appearance.entrance?{entrance:appearance.entrance}:{}),...(appearance.gableDetail?{gableDetail:appearance.gableDetail,gableDetails}:{}),
+        doorStyle:appearance.doorStyle??(appearance.doorClearance?'double':'classic'),ornament:appearance.ornament??'none',
+        ...(appearance.doorClearance?{doorClearance:appearance.doorClearance}:{}),...(appearance.chimney?{chimney:appearance.chimney}:{}),...(appearance.entrance?{entrance:appearance.entrance}:{}),...(appearance.gableDetail?{gableDetail:appearance.gableDetail,gableDetails}:{}),
         roomMaterials:plan.rooms.map(r=>({roomId:r.id,facade:r.facade??facade,roofCover:r.roofCover??appearance.roofCover??'clay-tiles'}))}
     }:{})}
   return {width,height,pivot,layers,collisionRects,metadata}

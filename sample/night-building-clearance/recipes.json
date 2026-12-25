@@ -1,0 +1,162 @@
+[
+  {
+    "name": "Oakridge double-gate barn",
+    "plan": {
+      "width": 5,
+      "height": 3,
+      "rooms": [
+        {
+          "id": "barn",
+          "x": 0,
+          "y": 0,
+          "width": 4,
+          "height": 3,
+          "roof": "gambrel-y",
+          "wallHeight": 37
+        },
+        {
+          "id": "lean-to",
+          "x": 4,
+          "y": 1,
+          "width": 1,
+          "height": 2,
+          "roof": "shed",
+          "wallHeight": 20,
+          "roofCover": "wood-shake",
+          "facade": "stone"
+        }
+      ]
+    },
+    "appearance": {
+      "seed": 51,
+      "cellSize": 24,
+      "roofPitch": 12,
+      "facade": "timber",
+      "roofCover": "clay-tiles",
+      "windowStyle": "shutters",
+      "doorStyle": "double",
+      "ornament": "timber-brace",
+      "entrance": {
+        "x": 1,
+        "y": 2,
+        "side": "s"
+      },
+      "gableDetail": "louver",
+      "chimney": "none",
+      "doorClearance": {
+        "width": 18,
+        "height": 28,
+        "margin": 1
+      }
+    }
+  },
+  {
+    "name": "Ashford pointed-arch chapel",
+    "plan": {
+      "width": 5,
+      "height": 4,
+      "rooms": [
+        {
+          "id": "nave",
+          "x": 1,
+          "y": 0,
+          "width": 3,
+          "height": 3,
+          "roof": "gable-y",
+          "wallHeight": 40
+        },
+        {
+          "id": "vestibule",
+          "x": 3,
+          "y": 3,
+          "width": 1,
+          "height": 1,
+          "roof": "gable-y",
+          "wallHeight": 46
+        },
+        {
+          "id": "belfry",
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 2,
+          "roof": "gable-y",
+          "wallHeight": 48,
+          "roofCover": "wood-shake"
+        }
+      ]
+    },
+    "appearance": {
+      "seed": 80,
+      "cellSize": 24,
+      "roofPitch": 12,
+      "facade": "stone",
+      "roofCover": "slate",
+      "windowStyle": "pointed",
+      "doorStyle": "pointed",
+      "ornament": "stone-band",
+      "entrance": {
+        "x": 3,
+        "y": 3,
+        "side": "s"
+      },
+      "gableDetail": "oculus",
+      "chimney": "none",
+      "doorClearance": {
+        "width": 18,
+        "height": 28,
+        "margin": 1
+      }
+    }
+  },
+  {
+    "name": "Willowbend vaulted workshop",
+    "plan": {
+      "width": 5,
+      "height": 3,
+      "rooms": [
+        {
+          "id": "workshop",
+          "x": 0,
+          "y": 0,
+          "width": 3,
+          "height": 3,
+          "roof": "barrel-y",
+          "wallHeight": 48,
+          "facade": "plaster"
+        },
+        {
+          "id": "store",
+          "x": 3,
+          "y": 1,
+          "width": 2,
+          "height": 2,
+          "roof": "shed",
+          "wallHeight": 23,
+          "roofCover": "wood-shake",
+          "facade": "timber"
+        }
+      ]
+    },
+    "appearance": {
+      "seed": 93,
+      "cellSize": 24,
+      "roofPitch": 11,
+      "facade": "stone",
+      "roofCover": "thatch",
+      "windowStyle": "oval",
+      "doorStyle": "round",
+      "entrance": {
+        "x": 1,
+        "y": 2,
+        "side": "s"
+      },
+      "gableDetail": "louver",
+      "doorClearance": {
+        "width": 18,
+        "height": 28,
+        "margin": 1
+      }
+    }
+  }
+]

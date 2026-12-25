@@ -17,6 +17,7 @@ import {testServer} from '../scripts/test-server.js'
 
 const base=(roof='gable-y')=>({width:4,height:3,rooms:[{id:'main',x:0,y:0,width:4,height:3,wallHeight:34,roof}]})
 const recipes=JSON.parse(readFileSync(new URL('../sample/night-building-variations/recipes.json',import.meta.url),'utf8'))
+const clearanceRecipes=JSON.parse(readFileSync(new URL('../sample/night-building-clearance/recipes.json',import.meta.url),'utf8'))
 function composite(r){const im=bitmap(r.width,r.height);for(const l of r.layers)blit(im,l.image,0,0);return im}
 const sha=d=>createHash('sha256').update(d).digest('hex'),imageHash=r=>sha(composite(r).data)
 const alpha=im=>Buffer.from(Array.from(im.data).filter((v,i)=>i%4===3))
@@ -155,7 +156,7 @@ test('actual CLI REST and compact lean MCP accept new explicit architecture sche
  const app=studio({database}),client=new Client({name:'new-building-variants',version:'1'}),server=await testServer(database)
  try{
   await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env}))
-  const recipe=recipes[1],expectedVersion=(await app.call('workspace.inspect')).version,req={recipe,expectedVersion}
+  const recipe=clearanceRecipes[1],expectedVersion=(await app.call('workspace.inspect')).version,req={recipe,expectedVersion}
   const local=(await app.call('building_constructor.preview',req)).result
   const cli=spawnSync(process.execPath,['cli.js','building_constructor.preview',JSON.stringify(req)],{encoding:'utf8',env,maxBuffer:16_000_000})
   assert.equal(cli.status,0,cli.stderr||cli.stdout);assert.deepEqual(JSON.parse(cli.stdout).result,local)
@@ -169,4 +170,42 @@ test('actual CLI REST and compact lean MCP accept new explicit architecture sche
   assert.ok(applied.structuredContent?.ok,JSON.stringify(applied.structuredContent))
   assert.equal((await app.call('render.preview',{assetId:applied.structuredContent.result.assetId})).result.data,local.data)
  }finally{await client.close();await server.stop();app.close()}
+})
+
+test('character-scale native clearance verifies the actual projected interior and rejects inadequate and occluded walls',()=>{
+ const request={width:18,height:28,margin:1},plan=base('gable-y');plan.rooms[0].wallHeight=48
+ for(const side of ['s','e'])for(const style of ['double','pointed','round']){
+  const result=render(plan,{doorStyle:style,doorClearance:request,entrance:side==='s'?{x:1,y:2,side}:{x:3,y:1,side}})
+  const door=result.metadata.openings.find(o=>o.kind==='door'),c=door.clearance
+  assert.deepEqual([c.nativeWidth,c.nativeHeight],[20,30])
+  assert.deepEqual([c.projectedClearance.width,c.projectedClearance.height],side==='s'?[20,30]:[5,38])
+  assert.equal(c.requiredPixels,side==='s'?600:150);assert.equal(c.visiblePixels,c.requiredPixels)
+  assert.equal(door.nativeWidth,22);assert.ok(door.nativeHeight>=32)
+  // Inspect every independently projected pixel-center in the actual
+  // architecture layer (not metadata or the full opaque wall).
+  const {x,y,width:w,height:h}=c.projectedClearance,{height:imH,width:imW}=result
+  let n=0
+  for(let v=y;v<y+h;v++)for(let u=x;u<x+w;u++){
+    if(side==='e'){
+      const col=u-x,low=y+(w-1-col)*2
+      if(v<low||v>=low+30)continue
+    }
+    assert.ok(u>=0&&v>=0&&u<imW&&v<imH)
+    assert.equal(result.layers[3].image.data[(v*imW+u)*4+3],255)
+    n++
+  }
+  assert.equal(n,c.requiredPixels)
+ }
+ const low=base('flat');low.rooms[0].wallHeight=32
+ assert.throws(()=>render(low,{doorClearance:request}),/does not fit/)
+ assert.throws(()=>render(plan,{doorClearance:request,cellSize:16}),/does not fit/)
+ assert.throws(()=>render(plan,{doorClearance:{...request,height:64}}),/does not fit/)
+ const occluded={width:1,height:2,rooms:[{id:'a',x:0,y:0,width:1,height:1,roof:'flat',wallHeight:48},{id:'b',x:0,y:1,width:1,height:1,roof:'flat',wallHeight:30,kind:'porch'}]}
+ assert.throws(()=>render(occluded,{doorClearance:request,entrance:{x:0,y:0,side:'s'}}),/occluded/)
+ const oldManifest=JSON.parse(readFileSync(new URL('../sample/night-building-variations/manifest.json',import.meta.url),'utf8'))
+ for(let i=0;i<recipes.length;i++){
+  assert.equal(imageHash(render(recipes[i].plan,recipes[i].appearance)),oldManifest.assets[i].pixelSha256)
+  const b=render(clearanceRecipes[i].plan,clearanceRecipes[i].appearance)
+  assert.equal(b.metadata.openings.find(o=>o.kind==='door').clearance.visiblePixels,600);inspect(b)
+ }
 })
