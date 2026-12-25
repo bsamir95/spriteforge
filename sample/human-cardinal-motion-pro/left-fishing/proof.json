@@ -1,0 +1,390 @@
+{
+  "sourceId": "e945f4f9-072",
+  "assetId": "5c543945-b3d",
+  "sourceHash": "c734e219e0e3f580f612acedfcd0cf29a4d50630d2f7f0c5830c06c87152748b",
+  "donorHash": "6e8dded226c73bd6412e14c2ba106fa061edbc50e7c52d81273f82858dc4d441",
+  "priorFramesExact": 70,
+  "priorLayersExact": 1470,
+  "frames": 87,
+  "clips": 15,
+  "exportOccurrences": 89,
+  "portableExact": true,
+  "engineAtlasExact": true,
+  "records": [
+    {
+      "frame": 70,
+      "donorFrame": 60,
+      "tag": "fish-cast",
+      "name": "ready",
+      "hash": "aee4558135433cc06ccb7aa7dc8545f16ccfd1f60be9fb3ebccd0fa6b707c392",
+      "contactError": 3.552713678800501e-15,
+      "visibleRod": 18,
+      "visibleLine": 8,
+      "visibleBobber": 4,
+      "visiblePalm": 12,
+      "support": null,
+      "bodyComponents": 1,
+      "tip": [
+        4,
+        11
+      ],
+      "float": [
+        4,
+        20
+      ]
+    },
+    {
+      "frame": 71,
+      "donorFrame": 61,
+      "tag": "fish-cast",
+      "name": "raise",
+      "hash": "34bb29b7c0db8f78f27f518995183949c23164ae08efad89743b803df1a38c9c",
+      "contactError": 0,
+      "visibleRod": 19,
+      "visibleLine": 7,
+      "visibleBobber": 4,
+      "visiblePalm": 12,
+      "support": null,
+      "bodyComponents": 1,
+      "tip": [
+        8,
+        6
+      ],
+      "float": [
+        6,
+        14
+      ]
+    },
+    {
+      "frame": 72,
+      "donorFrame": 62,
+      "tag": "fish-cast",
+      "name": "load-back",
+      "hash": "7b979ab1b8d76455295e8f237aee2c7f09835882ceae2a338494d5c24a6f308b",
+      "contactError": 1.7763568394002505e-15,
+      "visibleRod": 17,
+      "visibleLine": 7,
+      "visibleBobber": 4,
+      "visiblePalm": 12,
+      "support": null,
+      "bodyComponents": 1,
+      "tip": [
+        10,
+        4
+      ],
+      "float": [
+        5,
+        10
+      ]
+    },
+    {
+      "frame": 73,
+      "donorFrame": 63,
+      "tag": "fish-cast",
+      "name": "forward-release",
+      "hash": "cb1b82ff834b85843254ac57d5bf8d458ad100214d7132521872f13bfa5aed1b",
+      "contactError": 1.7763568394002505e-15,
+      "visibleRod": 16,
+      "visibleLine": 10,
+      "visibleBobber": 4,
+      "visiblePalm": 12,
+      "support": null,
+      "bodyComponents": 1,
+      "tip": [
+        2,
+        10
+      ],
+      "float": [
+        3,
+        21
+      ]
+    },
+    {
+      "frame": 74,
+      "donorFrame": 64,
+      "tag": "fish-cast",
+      "name": "line-flight",
+      "hash": "39676cba365e6fb9c4f3d3b1d044be8c61a8dd505f33e7bbf9f75c7c674e0e43",
+      "contactError": 1.7763568394002505e-15,
+      "visibleRod": 16,
+      "visibleLine": 11,
+      "visibleBobber": 4,
+      "visiblePalm": 12,
+      "support": null,
+      "bodyComponents": 1,
+      "tip": [
+        2,
+        13
+      ],
+      "float": [
+        3,
+        25
+      ]
+    },
+    {
+      "frame": 75,
+      "donorFrame": 65,
+      "tag": "fish-cast",
+      "name": "settle",
+      "hash": "2723517a741e85cfa24f34936869a3f3f097e6b64cae5af0c3f28945b0190809",
+      "contactError": 0,
+      "visibleRod": 16,
+      "visibleLine": 12,
+      "visibleBobber": 4,
+      "visiblePalm": 12,
+      "support": null,
+      "bodyComponents": 1,
+      "tip": [
+        3,
+        14
+      ],
+      "float": [
+        3,
+        27
+      ]
+    },
+    {
+      "frame": 76,
+      "donorFrame": 66,
+      "tag": "fish-cast",
+      "name": "taut-wait",
+      "hash": "2723517a741e85cfa24f34936869a3f3f097e6b64cae5af0c3f28945b0190809",
+      "contactError": 0,
+      "visibleRod": 16,
+      "visibleLine": 12,
+      "visibleBobber": 4,
+      "visiblePalm": 12,
+      "support": null,
+      "bodyComponents": 1,
+      "tip": [
+        3,
+        14
+      ],
+      "float": [
+        3,
+        27
+      ]
+    },
+    {
+      "frame": 77,
+      "donorFrame": 67,
+      "tag": "fish-wait",
+      "name": "wait-rest",
+      "hash": "2723517a741e85cfa24f34936869a3f3f097e6b64cae5af0c3f28945b0190809",
+      "contactError": 0,
+      "visibleRod": 16,
+      "visibleLine": 12,
+      "visibleBobber": 4,
+      "visiblePalm": 12,
+      "support": null,
+      "bodyComponents": 1,
+      "tip": [
+        3,
+        14
+      ],
+      "float": [
+        3,
+        27
+      ]
+    },
+    {
+      "frame": 78,
+      "donorFrame": 68,
+      "tag": "fish-wait",
+      "name": "wait-rise",
+      "hash": "8b12d820d749e0bbc7cf94fb956f14d9689f3c4b29b347c1dcc314aea4edd8be",
+      "contactError": 0,
+      "visibleRod": 16,
+      "visibleLine": 11,
+      "visibleBobber": 4,
+      "visiblePalm": 12,
+      "support": null,
+      "bodyComponents": 1,
+      "tip": [
+        3,
+        14
+      ],
+      "float": [
+        3,
+        26
+      ]
+    },
+    {
+      "frame": 79,
+      "donorFrame": 69,
+      "tag": "fish-wait",
+      "name": "wait-settle",
+      "hash": "2723517a741e85cfa24f34936869a3f3f097e6b64cae5af0c3f28945b0190809",
+      "contactError": 0,
+      "visibleRod": 16,
+      "visibleLine": 12,
+      "visibleBobber": 4,
+      "visiblePalm": 12,
+      "support": null,
+      "bodyComponents": 1,
+      "tip": [
+        3,
+        14
+      ],
+      "float": [
+        3,
+        27
+      ]
+    },
+    {
+      "frame": 80,
+      "donorFrame": 70,
+      "tag": "fish-wait",
+      "name": "wait-drift",
+      "hash": "0923da8c467d4010f8038790b62232b323d49a7c340362db5a7c2a7455062952",
+      "contactError": 0,
+      "visibleRod": 16,
+      "visibleLine": 12,
+      "visibleBobber": 4,
+      "visiblePalm": 12,
+      "support": null,
+      "bodyComponents": 1,
+      "tip": [
+        3,
+        14
+      ],
+      "float": [
+        2,
+        27
+      ]
+    },
+    {
+      "frame": 81,
+      "donorFrame": 71,
+      "tag": "fish-reel",
+      "name": "reel-ready",
+      "hash": "2723517a741e85cfa24f34936869a3f3f097e6b64cae5af0c3f28945b0190809",
+      "contactError": 0,
+      "visibleRod": 16,
+      "visibleLine": 12,
+      "visibleBobber": 4,
+      "visiblePalm": 12,
+      "support": null,
+      "bodyComponents": 1,
+      "tip": [
+        3,
+        14
+      ],
+      "float": [
+        3,
+        27
+      ]
+    },
+    {
+      "frame": 82,
+      "donorFrame": 72,
+      "tag": "fish-reel",
+      "name": "reach-reel",
+      "hash": "c0cb44e011c16b3ead80f99adcbcab4366b0b00f17b33f4ef02413d10ee4b3d8",
+      "contactError": 1.7763568394002505e-15,
+      "visibleRod": 15,
+      "visibleLine": 12,
+      "visibleBobber": 4,
+      "visiblePalm": 6,
+      "support": 8,
+      "bodyComponents": 1,
+      "tip": [
+        3,
+        8
+      ],
+      "float": [
+        3,
+        21
+      ]
+    },
+    {
+      "frame": 83,
+      "donorFrame": 73,
+      "tag": "fish-reel",
+      "name": "first-pull",
+      "hash": "c519ef0256d98d68149404ca73be9fc19e9ec000f0d6a6b9049571c09504fc6e",
+      "contactError": 1.7763568394002505e-15,
+      "visibleRod": 16,
+      "visibleLine": 10,
+      "visibleBobber": 4,
+      "visiblePalm": 6,
+      "support": 8,
+      "bodyComponents": 1,
+      "tip": [
+        3,
+        6
+      ],
+      "float": [
+        3,
+        17
+      ]
+    },
+    {
+      "frame": 84,
+      "donorFrame": 74,
+      "tag": "fish-reel",
+      "name": "wind",
+      "hash": "b1df2eb41080a7a5f2f19412ed93d2fca10b3a4ae724fd0b27ca4db65440174d",
+      "contactError": 1.7763568394002505e-15,
+      "visibleRod": 16,
+      "visibleLine": 9,
+      "visibleBobber": 4,
+      "visiblePalm": 6,
+      "support": 8,
+      "bodyComponents": 1,
+      "tip": [
+        4,
+        6
+      ],
+      "float": [
+        4,
+        16
+      ]
+    },
+    {
+      "frame": 85,
+      "donorFrame": 75,
+      "tag": "fish-reel",
+      "name": "recover",
+      "hash": "a1a4a3b85e8050ef05348cc0742631bd46395584b15358a7a5ab9694c4b0216c",
+      "contactError": 0,
+      "visibleRod": 19,
+      "visibleLine": 8,
+      "visibleBobber": 4,
+      "visiblePalm": 12,
+      "support": null,
+      "bodyComponents": 1,
+      "tip": [
+        8,
+        6
+      ],
+      "float": [
+        6,
+        15
+      ]
+    },
+    {
+      "frame": 86,
+      "donorFrame": 76,
+      "tag": "fish-reel",
+      "name": "ready-return",
+      "hash": "aee4558135433cc06ccb7aa7dc8545f16ccfd1f60be9fb3ebccd0fa6b707c392",
+      "contactError": 3.552713678800501e-15,
+      "visibleRod": 18,
+      "visibleLine": 8,
+      "visibleBobber": 4,
+      "visiblePalm": 12,
+      "support": null,
+      "bodyComponents": 1,
+      "tip": [
+        4,
+        11
+      ],
+      "float": [
+        4,
+        20
+      ]
+    }
+  ],
+  "scope": "Original left native art, existing left IK and native editable cels; rod, line and bobber only reflected in source world coordinates about x=16. No fish catch/water/world gameplay."
+}

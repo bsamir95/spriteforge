@@ -1,0 +1,87 @@
+{
+  "eventFramebufferScreenshots": [
+    {
+      "clip": "clip_12_5c543945-b3d_fish-reel",
+      "tag": "fish-reel",
+      "direction": "left",
+      "position": 2,
+      "event": "fishing_reel",
+      "opaque": 251,
+      "native": "events/clip_12_5c543945-b3d_fish-reel-2.png",
+      "nearest4x": "events/clip_12_5c543945-b3d_fish-reel-2-4x.png"
+    },
+    {
+      "clip": "clip_12_5c543945-b3d_dig",
+      "tag": "dig",
+      "direction": "left",
+      "position": 3,
+      "event": "dig_ground",
+      "opaque": 276,
+      "native": "events/clip_12_5c543945-b3d_dig-3.png",
+      "nearest4x": "events/clip_12_5c543945-b3d_dig-3-4x.png"
+    },
+    {
+      "clip": "clip_12_5c543945-b3d_water",
+      "tag": "water",
+      "direction": "left",
+      "position": 3,
+      "event": "pour",
+      "opaque": 272,
+      "native": "events/clip_12_5c543945-b3d_water-3.png",
+      "nearest4x": "events/clip_12_5c543945-b3d_water-3-4x.png"
+    },
+    {
+      "clip": "clip_12_5c543945-b3d_fish-cast",
+      "tag": "fish-cast",
+      "direction": "left",
+      "position": 3,
+      "event": "fishing_cast",
+      "opaque": 253,
+      "native": "events/clip_12_5c543945-b3d_fish-cast-3.png",
+      "nearest4x": "events/clip_12_5c543945-b3d_fish-cast-3-4x.png"
+    }
+  ],
+  "clipCount": 15,
+  "frameCount": 89,
+  "actualGodot": true,
+  "actualPhaser": true,
+  "engineAtlasAndMetadataExact": true,
+  "eventCallbacksExact": true,
+  "sourceIndicesExact": true,
+  "frameDurationsExact": true,
+  "godotZipHash": "201c69d618a7d493cbe5f55cebf48a0527cbfadc18ca5dfb18aba3990147ddf8",
+  "phaserZipHash": "a8808ca8fad825779bf9cc89ee1ca68d277e2f0e144177acf5b368a5708d0c32",
+  "atlasSha256": "dcec261b1743802f140b2047e3441cc213982a6a6dd35de9b60671879a5608cd",
+  "metadataSha256": "38f002974dc6a7c254cc9a9a110796d311ed6845b512ae5b6320107757065a07",
+  "scopes": [
+    {
+      "direction": "left",
+      "tag": "fish-cast",
+      "frames": 7,
+      "eventPositions": [
+        {
+          "position": 3,
+          "event": "fishing_cast"
+        }
+      ]
+    },
+    {
+      "direction": "left",
+      "tag": "fish-wait",
+      "frames": 4,
+      "eventPositions": []
+    },
+    {
+      "direction": "left",
+      "tag": "fish-reel",
+      "frames": 6,
+      "eventPositions": [
+        {
+          "position": 2,
+          "event": "fishing_reel"
+        }
+      ]
+    }
+  ],
+  "clarification": "Engine clips and event metadata observed at playback frame callbacks; game logic and independent scene interaction are not asserted."
+}
