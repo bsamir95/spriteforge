@@ -17,6 +17,7 @@ const shape = {
   targetFrame: frameIndex.default(0),
   retarget: motionRetargetSchema,
   artwork: motionArtworkSchema,
+  eventPolicy: z.enum(['block','strip-affected']).default('block'),
 }
 const example = { assetId:'target', sourceAssetId:'motion-source', tags:['walk','run'], targetFrame:0 }
 const token = z.string().regex(/^[a-f0-9]{64}$/)
@@ -85,7 +86,16 @@ function prepare(ctx, target, o) {
     check(originals.some(f=>has(f.bonePose)||has(f.ikTargets)),'The source clip has no skeletal motion: '+tag)
     const omittedChannels=omitted(originals,artwork)
     const rasterDependent=omittedChannels.some(n=>['donor-cel-pixels',...(artwork?[]:['donor-cel-link']),'donor-layer-placement','donor-layer-order','donor-legacy-rig-angles'].includes(n))
-    specs.push({tag,direction:settings?.direction??'none',loop:settings?.loop??true, sourceOrder,unique,omittedChannels,rasterDependent})
+    // No semantic dependency is inferred from event names. If authored raster
+    // channels are omitted, or artwork pairing is incomplete, an event may
+    // no longer describe the target drawing. Explicit strip is the only way
+    // to accept those events' associated poses without their event metadata.
+    const incompleteArtwork=!!artwork&&!artwork.summary.completeMapping
+    const eventsAtRisk=(rasterDependent||incompleteArtwork)?sourceOrder.flatMap((sourceIndex,position)=>{
+      const event=source.frames[sourceIndex].event
+      return event ? [{position,sourceIndex,event}] : []
+    }):[]
+    specs.push({tag,direction:settings?.direction??'none',loop:settings?.loop??true, sourceOrder,unique,omittedChannels,rasterDependent,eventsAtRisk})
     total+=unique.length
   }
   check(target.frames.length+total<=240,'Motion pack would exceed 240 unique timeline frames')
@@ -110,7 +120,7 @@ function prepare(ctx, target, o) {
       const n={tag:spec.tag,duration:f.duration,overrides:structuredClone(baseOverrides)}
       if(base.layerOrder!==undefined)n.layerOrder=structuredClone(base.layerOrder)
       if(base.rigAngles!==undefined)n.rigAngles=structuredClone(base.rigAngles)
-      if(f.event!==undefined)n.event=f.event
+      if(f.event!==undefined&&!(o.eventPolicy==='strip-affected'&&spec.eventsAtRisk.some(event=>event.sourceIndex===sourceIndex)))n.event=f.event
       if(retarget)Object.assign(n,retarget.transform(f))
       else {
         if(f.bonePose!==undefined)n.bonePose=structuredClone(f.bonePose)
@@ -150,6 +160,7 @@ function prepare(ctx, target, o) {
     row.staticRender=row.distinctRenders===1
     row.warnings=[
       ...(row.rasterDependent?['raster-dependent-donor']:[]),
+      ...(row.eventsAtRisk.length?[o.eventPolicy==='strip-affected'?'affected-events-stripped':'event-policy-required']:[]),
       ...(artwork?artwork.warnings():[]),
       ...(row.staticRender&&row.sourceOrder.length>1?['single-distinct-raster']:[]),
       ...(row.edgeFrames.length?['canvas-edge-contact']:[]),
@@ -161,29 +172,34 @@ function prepare(ctx, target, o) {
     for(const {index,column} of row.shown)blit(strip,renders.get(index),column*target.width,rowIndex*target.height)
     delete row.mapped;delete row.unique
   }
-  const reviewToken=digest(JSON.stringify({projectId:ctx.p.id,version:ctx.row.version,assetId:target.id,
+  const affectedEventOccurrences=rows.reduce((n,r)=>n+r.eventsAtRisk.length,0)
+  const eventReview={policy:o.eventPolicy,blocked:affectedEventOccurrences>0&&o.eventPolicy==='block',affectedEventOccurrences,
+    strippedOccurrences:o.eventPolicy==='strip-affected'?affectedEventOccurrences:0}
+  const reviewToken=digest(JSON.stringify({eventReview,projectId:ctx.p.id,version:ctx.row.version,assetId:target.id,
     sourceAssetId:source.id,targetFrame:o.targetFrame,tags:o.tags,rows,...(retarget?{retarget:retarget.summary}:{}),...(artwork?{artwork:artwork.summary}:{})}))
   const metadata={columns,rows,frameCount:total,reviewedVersion:ctx.row.version,reviewToken,
-    maxContactError:Math.max(0,...rows.map(r=>r.maxContactError)),donorArtworkTransferred:!!artwork,targetCelLinksDetached,
+    eventReview,maxContactError:Math.max(0,...rows.map(r=>r.maxContactError)),donorArtworkTransferred:!!artwork,targetCelLinksDetached,
     ...(retarget?{retarget:retarget.summary,maxAlignmentError:Math.max(0,...rows.map(r=>r.maxAlignmentError))}:{}),
     ...(artwork?{artwork:artwork.summary}:{}),
-    note:artwork?'Only selected donor raster layers, local placement and opacity are copied to independent appended cels; absent donor cels use donor base pixels. Unmapped target layers retain the neutral target drawing. No attachments, layers, gameplay or audio synthesized. Review the resulting composition.':'Only authored donor skeletal keys, clip order, timing and frame events are transferred. Target local drawing is reused; appended frame cels are independent of old linked cels. No donor artwork, props, contact gameplay or audio is synthesized.'}
+    note:artwork?'Only selected donor raster layers, local placement and opacity are copied to independent appended cels; absent donor cels use donor base pixels. Unmapped target layers retain the neutral target drawing. No attachments, layers, gameplay or audio synthesized. Review the resulting composition.':'Only authored donor skeletal keys, clip order, timing and frame events are transferred. Target local drawing is reused; appended frame cels are independent of old linked cels. No donor artwork, props, contact gameplay or audio is synthesized. If required by event review, preview with strip-affected to remove affected clip events while preserving timing.'}
   return {frames,clips,metadata,strip}
 }
 register('timeline.preview_motion_pack',
-  'Preview adding selected named authored skeletal clips as new editable frames on a compatible neutral target drawing or an explicitly mapped proportion-only rig; preserve donor timing, event and playback order with optional explicit exact-rig authored artwork pairs (local pixels, placement and opacity; donor fallback base; optional complete layer order). Reports omitted donor channels and destination pixel evidence; no project writes.',
+  'Preview adding selected named authored skeletal clips as new editable frames on a compatible neutral target drawing or an explicitly mapped proportion-only rig; preserve donor timing, event and playback order with optional explicit exact-rig authored artwork pairs (local pixels, placement and opacity; donor fallback base; optional complete layer order). Reports omitted donor channels, affected event occurrences and destination pixel evidence; no project writes. Default blocks affected-event apply; strip-affected explicitly removes affected events.',
   {...asset,...shape},example,
   (ctx,o)=>{
     const {metadata,strip}=prepare(ctx,findAsset(ctx.p,o.assetId),o)
     return {...metadata,mimeType:'image/png',fileName:'motion-pack-preview.png',data:png(strip).toString('base64')}
   },'read')
 edit('timeline.apply_motion_pack',
-  'Atomically append the reviewed compatible or explicitly retargeted authored motion pack, copying skeletal keys, clip timing, frame events and playback order, plus explicitly selected authored artwork on exact-compatible rigs only. Existing target artwork, clips and source are untouched. Requires exact preview token and project version.',
+  'Atomically append the reviewed compatible or explicitly retargeted authored motion pack, copying skeletal keys, clip timing, frame events and playback order, plus explicitly selected authored artwork on exact-compatible rigs only. Existing target artwork, clips and source are untouched. Event-bearing incomplete raster transfer is blocked unless a preview explicitly strips affected events. Requires exact preview token and project version.',
   {...shape,reviewToken:token},{...example,reviewToken:'0'.repeat(64),expectedVersion:1},
   (ctx,o,target)=>{
     check(o.expectedVersion!==undefined,'Preview the motion pack and include its reviewed project version')
     const {frames,clips,metadata}=prepare(ctx,target,o)
     check(o.reviewToken===metadata.reviewToken,'Motion pack preview changed; review the current selection first','CONFLICT')
+    check(!metadata.eventReview.blocked,
+      'Affected source events cannot be copied with omitted raster channels or incomplete artwork. Review complete artwork, or set eventPolicy=strip-affected and preview again.')
     check(metadata.maxContactError<=.01,'The proposed motion contains an unreachable IK target')
     if(o.retarget)check(metadata.maxAlignmentError<=.01,'The proposed motion contains an unreachable IK attachment alignment')
     check(metadata.rows.every(r=>!r.blankFrames.length),'The proposed pack has blank frames; review target drawing and pose before applying')

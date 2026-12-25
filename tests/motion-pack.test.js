@@ -76,7 +76,7 @@ function compare(e, projectId, before, sourceBefore, preview, image) {
    assert.deepEqual(row.sourceOrder.map(i=>donorToTarget.get(i)),row.destinationOrder)
    for(const f of row.frames){
      const raw=a.frames[f.index], donor=sourceBefore.frames[f.sourceIndex]
-     assert.equal(raw.duration,donor.duration);assert.equal(raw.event,donor.event)
+     assert.equal(raw.duration,donor.duration);assert.equal(raw.event,f.event);assert.equal(raw.event,row.eventsAtRisk.some(r=>r.sourceIndex===f.sourceIndex)?undefined:donor.event)
      assert.deepEqual(raw.bonePose,donor.bonePose);assert.deepEqual(raw.ikTargets,donor.ikTargets)
      assert.deepEqual(raw.overrides,before.frames[0].overrides)
      assert.deepEqual(raw.layerOrder,before.frames[0].layerOrder)
@@ -97,10 +97,16 @@ test('reviewed motion pack appends six manually authored arbitrary clips atomica
  try{
    const {s,t}=fixture(e), read=()=>e.store.load('woodland')
    const before=read().p.assets[t.assetId], source=read().p.assets[s.assetId], head=read().row.version
-   const args={assetId:t.assetId,sourceAssetId:s.assetId,tags:names,targetFrame:0}
+   const defaultArgs={assetId:t.assetId,sourceAssetId:s.assetId,tags:names,targetFrame:0}
+   const defaultPreview=call(e,'timeline.preview_motion_pack',defaultArgs)
+   assert.equal(defaultPreview.eventReview.blocked,true)
+   assert.equal(defaultPreview.eventReview.affectedEventOccurrences,4)
+   assert.equal(e.call('timeline.apply_motion_pack',{...defaultArgs,reviewToken:defaultPreview.reviewToken,expectedVersion:head}).ok,false)
+   const args={...defaultArgs,eventPolicy:'strip-affected'}
    const preview=call(e,'timeline.preview_motion_pack',args)
    assert.equal(preview.frameCount,18);assert.equal(preview.rows.length,6);assert.equal(preview.reviewedVersion,head)
-   assert.equal(preview.columns,4)
+   assert.equal(preview.columns,4);assert.deepEqual(preview.eventReview,{policy:'strip-affected',blocked:false,affectedEventOccurrences:4,strippedOccurrences:4});assert.equal(preview.rows[0].frames.filter(f=>f.event).length,0);assert.ok(preview.rows.slice(1).every(r=>r.frames.every(f=>f.event)))
+   assert.equal(e.call('timeline.apply_motion_pack',{...args,reviewToken:defaultPreview.reviewToken,expectedVersion:head}).error.code,'CONFLICT')
    assert.deepEqual(preview.rows[0].omittedChannels,['donor-cel-pixels','donor-gameplay','donor-layer-order','donor-layer-placement','donor-sfx'])
    assert.equal(preview.rows[0].rasterDependent,true);assert.ok(preview.rows.slice(1).every(r=>!r.rasterDependent))
    assert.ok(preview.rows.every(r=>r.distinctRenders>1))
@@ -126,7 +132,7 @@ test('reviewed motion pack appends six manually authored arbitrary clips atomica
    assert.deepEqual(m.structuredContent.result,metadata)
    assert.equal(m.content.find(c=>c.type==='image')?.data,pngData)
    const synopsis=JSON.parse(m.content.find(c=>c.type==='text').text).result
-   assert.equal(synopsis.frameCount,18);assert.ok(synopsis.motionPack[0].warnings.includes('raster-dependent-donor'))
+   assert.equal(synopsis.frameCount,18);assert.ok(synopsis.motionPack[0].warnings.includes('raster-dependent-donor'));assert.deepEqual(synopsis.eventReview,preview.eventReview);assert.equal(synopsis.motionPack[0].affectedEventOccurrences,4)
    assert.equal(read().row.version,head)
    const {expectedVersion,...applyArgs}=checked
    const applied=await client.callTool({name:'system.invoke',arguments:{tool:'timeline.apply_motion_pack',args:applyArgs,expectedVersion}})
@@ -185,7 +191,7 @@ test('native source run, pickup and fishing use editable target rest only; omitt
    const scope=(tool,args)=>call(e,tool,{projectId,...args}),read=()=>e.store.load(projectId)
    const src='d4b969d8-c34',source=read().p.assets[src], assetId=scope('asset.duplicate',{assetId:src,name:'Rest-only target'}).assetId
    scope('timeline.selection',{assetId,operation:'delete',indices:source.frames.slice(1).map((_,i)=>i+1)})
-   const before=read().p.assets[assetId],args={assetId,sourceAssetId:src,tags:['run','floor-pickup','fish-cast','fish-wait','fish-reel','chop'],targetFrame:0}
+   const before=read().p.assets[assetId],args={assetId,sourceAssetId:src,tags:['run','floor-pickup','fish-cast','fish-wait','fish-reel','chop'],targetFrame:0,eventPolicy:'strip-affected'}
    assert.equal(before.frames.length,1)
    const p=scope('timeline.preview_motion_pack',args)
    assert.equal(p.frameCount,40);assert.ok(p.rows.every(r=>r.rasterDependent&&!r.blankFrames.length&&!r.edgeFrames.length))

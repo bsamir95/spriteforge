@@ -182,6 +182,14 @@ const entry=x=>{
   'timeline.apply_motion_pack':'9d59f8de25c09b6bad154114e81375112eb3b03619468c760361a4916f2a8a6d',
  }
  if(Object.hasOwn(retargetInputs,x.name)){
+  // Optional reviewed event omission policy; old inputs remain byte-identical after removing it.
+  const eventInputs={
+    'timeline.preview_motion_pack':'42b5380f48d57c14447328155c2de5fafe67944971d9607aaee2f6714286fa31',
+    'timeline.apply_motion_pack':'deebda620bd6471156b95ed3d11fc45a64800eb1f77abe5ade59d1d69fa464ba',
+  }
+  assert.equal(hash(schema),eventInputs[x.name],x.name+' reviewed event omission policy')
+  assert.deepEqual(schema.properties.eventPolicy,{default:'block',type:'string',enum:['block','strip-affected']})
+  assert.ok(!schema.required?.includes('eventPolicy'));delete schema.properties.eventPolicy
   // Additive, reviewed authored raster transfer on the same exact rig.
   const artworkInputs={
     'timeline.preview_motion_pack':'6584bf3e17057de921218c46e0030b859412174af728f38ee1a13d78f0c02910',

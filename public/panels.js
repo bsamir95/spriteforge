@@ -873,6 +873,8 @@ function motionPackDialog(a,candidates,apply){
     opts('sourceAssetId','Motion source',candidates.map(x=>[x.id,x.name]),candidates[0].id,label=>label)+
     opts('targetFrame','Neutral artwork frame',neutral,String(neutral.some(([i])=>Number(i)===s.frame)?s.frame:Number(neutral[0][0])),label=>label)+
     '<div data-pack-mapping></div><div data-pack-tags></div><div data-pack-artwork></div>'+
+    tick('packStripEvents','Remove affected events when donor artwork is incomplete (pose only)',false)+
+    '<p class="muted" data-pack-event-status role="status" hidden></p>'+
     '<p class="muted" data-pack-artwork-note>'+esc(t('Source cel drawings, equipment and other per-frame effects are not copied. Review the actual target preview before adding the motion.'))+'</p>'+
     '<button type="button" class="outline" data-pack-preview>'+esc(t('Preview'))+'</button>'+
     '<div data-pack-output role="status"></div>','Append selected clips',async f=>{
@@ -882,7 +884,7 @@ function motionPackDialog(a,candidates,apply){
       const first=r.rows?.[0]?.destinationOrder?.[0]
       if(Number.isInteger(first))setFrame(first)
     },true)
-  const projectId=s.projectId,form=$('dialog form'),output=form.querySelector('[data-pack-output]'),submit=form.querySelector('.primary'),previewButton=form.querySelector('[data-pack-preview]'),err=form.querySelector('#err'),packTags=form.querySelector('[data-pack-tags]'),mapping=form.querySelector('[data-pack-mapping]'),artwork=form.querySelector('[data-pack-artwork]'),artNote=form.querySelector('[data-pack-artwork-note]')
+  const projectId=s.projectId,form=$('dialog form'),output=form.querySelector('[data-pack-output]'),submit=form.querySelector('.primary'),previewButton=form.querySelector('[data-pack-preview]'),err=form.querySelector('#err'),packTags=form.querySelector('[data-pack-tags]'),mapping=form.querySelector('[data-pack-mapping]'),artwork=form.querySelector('[data-pack-artwork]'),artNote=form.querySelector('[data-pack-artwork-note]'),eventStatus=form.querySelector('[data-pack-event-status]')
   const source=()=>candidates.find(x=>x.id===form.elements.sourceAssetId.value)
   const needsMapping=()=>rigGeometry(source())!==rigGeometry(a)
   const artPairs=()=>[...artwork.querySelectorAll('[data-pack-art-pair]')].map(row=>({sourceLayerId:row.querySelector('[data-pack-art-source]').value,targetLayerId:row.querySelector('[data-pack-art-target]').value})).filter(pair=>pair.sourceLayerId||pair.targetLayerId)
@@ -939,6 +941,7 @@ function motionPackDialog(a,candidates,apply){
       rootScale:Number(form.elements.packRootScale.value)
     }
     if(artOn())args.artwork={layerPairs:artPairs(),copyLayerOrder:!!form.elements.packArtOrder?.checked}
+    if(form.elements.packStripEvents?.checked)args.eventPolicy='strip-affected'
     return args
   }
   const mappingError=()=>{
@@ -955,7 +958,7 @@ function motionPackDialog(a,candidates,apply){
     if(!Number.isFinite(rootScale)||rootScale<.125||rootScale>8)return 'Root motion scale must be between 0.125 and 8.'
     return ''
   }
-  const reset=()=>{generation++;reviewed=undefined;submit.disabled=true;output.replaceChildren();err.textContent='';previewButton.disabled=!packTags.querySelector('input:checked')}
+  const reset=()=>{generation++;reviewed=undefined;submit.disabled=true;output.replaceChildren();err.textContent='';eventStatus.hidden=true;eventStatus.textContent='';previewButton.disabled=!packTags.querySelector('input:checked')}
   const updateTags=()=>{
     mapping.innerHTML=needsMapping()?info('Different rest geometry: check the bone and IK mapping before preview. Only matching anatomy and rest directions are supported.')+
       '<details open><summary>'+esc(t('Bone mapping'))+'</summary>'+
@@ -971,6 +974,7 @@ function motionPackDialog(a,candidates,apply){
   }
   form.elements.sourceAssetId.onchange=updateTags
   form.elements.targetFrame.onchange=reset
+  form.elements.packStripEvents.onchange=reset
   packTags.addEventListener('change',reset)
   mapping.addEventListener('change',reset)
   mapping.addEventListener('input',reset)
@@ -996,10 +1000,13 @@ function motionPackDialog(a,candidates,apply){
         if(row.warnings?.includes('donor-layer-order-not-copied'))item.textContent+=' · '+t('Source layer order is not copied')
         if(row.warnings?.includes('unreachable-ik-alignment'))item.textContent+=' · '+t('IK orientation cannot be preserved')
         if(row.warnings?.includes('retargeted-ik-not-world-lock'))item.textContent+=' · '+t('IK reach adapted; world contact is not locked')
+        if(row.eventsAtRisk?.length)item.textContent+=' · '+t(row.warnings.includes('affected-events-stripped')?'Affected events removed: {count}':'Affected events require review: {count}',{count:row.eventsAtRisk.length})
         if(row.distinctRenders<=1)item.textContent+=' · '+t('No visible pose change in this preview')
         if(row.blankFrames?.length||row.edgeFrames?.length)item.textContent+=' · '+t('Review blank or edge-touching frames')
         output.append(item)
       }
+      if(result.eventReview?.blocked){const message=t('Cannot copy affected events with missing artwork. Map complete artwork or choose event removal, then preview again.');err.textContent=message;eventStatus.textContent=message;eventStatus.hidden=false;eventStatus.scrollIntoView({block:'nearest'});return}
+      if(result.eventReview?.strippedOccurrences){eventStatus.textContent=t('Affected events removed: {count}',{count:result.eventReview.strippedOccurrences});eventStatus.hidden=false}
       if(result.maxContactError>.01){err.textContent=t('The source motion contains an unreachable IK contact');return}
       if(result.maxAlignmentError>.01){err.textContent=t('IK orientation cannot be preserved');return}
       if(result.rows.some(row=>row.blankFrames?.length)){err.textContent=t('The proposed pack has blank frames; review target drawing and pose before applying');return}

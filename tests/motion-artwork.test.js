@@ -41,7 +41,11 @@ test('explicit hybrid pack transfers local chosen raster, placement, base fallba
  try{
   const {s,t,args,layerPairs}=fixture(e),read=()=>e.store.load('woodland'),get=id=>read().p.assets[id],before=get(t.assetId),donor=get(s.assetId),version=read().row.version
   const artwork={layerPairs:layerPairs.slice(1)}
-  const p=call(e,'timeline.preview_motion_pack',{...args,artwork})
+  const defaultPreview=call(e,'timeline.preview_motion_pack',{...args,artwork})
+  assert.equal(defaultPreview.eventReview.blocked,true);assert.equal(defaultPreview.eventReview.affectedEventOccurrences,4)
+  assert.equal(e.call('timeline.apply_motion_pack',{...args,artwork,reviewToken:defaultPreview.reviewToken,expectedVersion:version}).ok,false)
+  const p=call(e,'timeline.preview_motion_pack',{...args,artwork,eventPolicy:'strip-affected'})
+  assert.equal(p.eventReview.strippedOccurrences,4)
   assert.equal(p.artwork.explicitFrameCels,2);assert.equal(p.artwork.baseFallbackCels,1);assert.equal(p.artwork.detachedSourceCelLinks,2)
   assert.equal(p.donorArtworkTransferred,true);assert.ok(p.rows[0].warnings.includes('partial-artwork-transfer'));assert.ok(p.rows[0].warnings.includes('donor-layer-order-not-copied'))
   const bad=[
@@ -52,7 +56,7 @@ test('explicit hybrid pack transfers local chosen raster, placement, base fallba
    {...args,artwork,retarget:{boneMap:[{sourceBoneId:'root',targetBoneId:'root'}]}},
   ]
   for(const a of bad){assert.equal(e.call('timeline.preview_motion_pack',a).ok,false);assert.equal(read().row.version,version)}
-  const checked={...args,artwork,reviewToken:p.reviewToken,expectedVersion:version}
+  const checked={...args,artwork,eventPolicy:'strip-affected',reviewToken:p.reviewToken,expectedVersion:version}
   assert.equal(e.call('timeline.apply_motion_pack',{...checked,artwork:{layerPairs}}).error.code,'CONFLICT')
   assert.equal(read().row.version,version)
   call(e,'timeline.apply_motion_pack',checked)
@@ -61,6 +65,7 @@ test('explicit hybrid pack transfers local chosen raster, placement, base fallba
   const row=p.rows[0];assert.equal(row.destinationOrder[0],row.destinationOrder[2])
   for(const f of row.frames){
    const d=donor.frames[f.sourceIndex].overrides[s.prop]??{},actual=a.frames[f.index].overrides[t.prop]
+   assert.equal(a.frames[f.index].event,undefined)
    assert.equal(actual.pixels,d.pixels??donor.layers.find(l=>l.id===s.prop).pixels);assert.equal(actual.celLink,undefined)
    for(const k of ['x','y','opacity'])assert.equal(actual[k],d[k])
    assert.deepEqual(a.frames[f.index].overrides[t.body],before.frames[0].overrides[t.body])
@@ -77,10 +82,10 @@ test('complete mapping copies effective full layer order; portable and both engi
  try{
   const {s,t,args,layerPairs}=fixture(e),get=id=>e.store.load('woodland').p.assets[id],source=get(s.assetId),before=get(t.assetId)
   const artwork={layerPairs,copyLayerOrder:true},p=call(e,'timeline.preview_motion_pack',{...args,artwork})
-  assert.equal(p.artwork.completeMapping,true);assert.ok(!p.rows[0].warnings.includes('donor-layer-order-not-copied'))
+  assert.equal(p.artwork.completeMapping,true);assert.ok(!p.rows[0].warnings.includes('donor-layer-order-not-copied'));assert.equal(p.eventReview.affectedEventOccurrences,0);assert.equal(p.eventReview.blocked,false)
   call(e,'timeline.apply_motion_pack',{...args,artwork,reviewToken:p.reviewToken,expectedVersion:p.reviewedVersion})
   const target=get(t.assetId);assert.deepEqual(target.frames[0],before.frames[0])
-  for(const f of p.rows[0].frames)assert.deepEqual(e.store.render(target,f.index),e.store.render(source,f.sourceIndex))
+  for(const f of p.rows[0].frames){assert.deepEqual(e.store.render(target,f.index),e.store.render(source,f.sourceIndex));assert.equal(target.frames[f.index].event,source.frames[f.sourceIndex].event)}
   const archive=call(e,'project.export_file',{assetIds:[t.assetId]})
   const pid=call(e,'project.import_file',{data:archive.data}).id,reopened=e.store.load(pid).p.assets[t.assetId]
   assert.deepEqual({...reopened,projectId:target.projectId},target)

@@ -49,11 +49,19 @@ try{
    for(const tag of chosen)await modal.locator('[data-pack-tags] input[value="'+tag+'"]').check()
    assert.ok(await modal.locator('.primary').isDisabled())
    const pre=await api('workspace.inspect')
-   let pending=response('timeline.preview_motion_pack');await modal.locator('[data-pack-preview]').click();const preview=await result(pending)
+   let pending=response('timeline.preview_motion_pack');await modal.locator('[data-pack-preview]').click();let preview=await result(pending)
    assert.deepEqual(preview.rows.map(r=>r.tag),chosen)
    assert.ok(preview.rows.some(r=>r.rasterDependent))
    assert.equal((await api('asset.inspect',{assetId:target})).asset.frames.length,1)
    await modal.locator('[data-pack-output] img').waitFor();await modal.locator('[data-pack-output] img').evaluate(x=>x.decode())
+   assert.equal(preview.eventReview.blocked,true)
+   assert.ok(preview.eventReview.affectedEventOccurrences>0)
+   assert.ok(await modal.locator('.primary').isDisabled());await modal.locator('[data-pack-event-status]').waitFor({state:'visible'});assert.ok((await modal.locator('[data-pack-event-status]').textContent()).trim().length>20)
+   await modal.screenshot({path:join(out,'blocked-'+width+'.png')})
+   await modal.locator('[name=packStripEvents]').check();assert.ok(await modal.locator('.primary').isDisabled())
+   pending=response('timeline.preview_motion_pack');await modal.locator('[data-pack-preview]').click();preview=await result(pending)
+   assert.equal(preview.eventReview.blocked,false);assert.ok(preview.eventReview.strippedOccurrences>0);assert.ok(preview.rows.every(r=>!r.eventsAtRisk.length||r.frames.every(f=>!f.event)))
+   await modal.locator('[data-pack-output] img').waitFor();await modal.locator('.primary').waitFor({state:'visible'});await page.waitForFunction(()=>!document.querySelector('dialog .primary').disabled)
    assert.ok(await modal.locator('.primary').isEnabled())
    await modal.screenshot({path:join(out,'pack-'+width+'.png')})
    pending=response('timeline.apply_motion_pack');await modal.locator('.primary').click();const applied=await result(pending)
@@ -63,7 +71,7 @@ try{
    assert.deepEqual((await api('asset.inspect',{assetId:donorId})).asset,donor)
    for(const r of applied.rows){
     assert.deepEqual(actual.clips.find(c=>c.tag===r.tag).order,r.destinationOrder)
-    for(const f of r.frames){const png=(await api('render.preview',{assetId:target,frame:f.index})).data;assert.equal(hash(decode(Buffer.from(png,'base64')).data),f.rgbaSha256)}
+    for(const f of r.frames){assert.equal(actual.frames[f.index].event,f.event);const png=(await api('render.preview',{assetId:target,frame:f.index})).data;assert.equal(hash(decode(Buffer.from(png,'base64')).data),f.rgbaSha256)}
    }
    const packFrames=actual.frames.length
    assert.equal(packFrames,1+preview.frameCount)
@@ -99,7 +107,7 @@ try{
    const eng=await api('export.engine',{ids:[target],engine:'phaser'})
    assert.ok(eng.data)
    assert.deepEqual(errors,[])
-   proof.push({width,locale:az?'az':'en',appended:applied.rows.map(r=>({tag:r.tag,frames:r.destinationOrder.length,rasterDependent:r.rasterDependent})),packFrames,explicitBindings:r.skeleton.bindings.length,selectedReuseTags:r.clips.map(x=>x.tag),targetPortableExact:true,originalSourceUnchanged:true})
+   proof.push({width,locale:az?'az':'en',appended:applied.rows.map(r=>({tag:r.tag,frames:r.destinationOrder.length,rasterDependent:r.rasterDependent})),packFrames,reviewedEventRemoval:preview.eventReview,explicitBindings:r.skeleton.bindings.length,selectedReuseTags:r.clips.map(x=>x.tag),targetPortableExact:true,originalSourceUnchanged:true})
    console.log('PASS',width,'actual clip pack UI, raster-dependent warnings, explicit image layer mapping, portable reopen')
   }finally{await page.close();await server.stop()}
  }
