@@ -320,3 +320,6 @@ Baza `ba534a6`, yeni `work/python-nightly-pro`. Əvvəlki `acc1117`, `102a8d4`, 
 - Mənbələr, nəticələr, komandalar: `docs/QUALITY-LEARNING-PRO.az.md`, `docs/MATERIAL-LEARNING-QUALITY-PRO.az.md`. CraftPix AI/ML təlim və test qadağası səbəbilə datasetə daxil edilməyib; Slynyrd/Lospec yalnız vizual prinsiplər.
 
 - Yekun regression: 838 test, 837 pass, 0 fail, 1 optional skip; ayrıca route 4/4; runtime package 5 447 796 packed bytes/450 files.
+
+### 2026-12-25 — Native Asset Quality Pro
+Bərpa yoxlandı, ayrıca work/native-asset-quality-pro branch açıldı. Beş mərhələ və dəqiq native baseline audit: docs/NATIVE-ASSET-QUALITY-PRO.az.md. Reward index testi 1/1; yeni asset pilotu hələ başlamayıb.
