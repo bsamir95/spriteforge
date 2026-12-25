@@ -82,8 +82,10 @@ export function composeVariationScene(config,out){
    if(!reviewedItems.some(r=>r.assetId===a.id))reviewedItems.push({assetId:a.id,role:spec.role,requireBinaryAlpha:!spec.allowPartialAlpha,expectedGridStep:1,...(spec.sourceLighting?{sourceLighting:spec.sourceLighting}:{}),...(spec.sourcePerspective?{sourcePerspective:spec.sourcePerspective}:{}),...(spec.physicalBoundsCells?{physicalBoundsCells:spec.physicalBoundsCells}:{})});
   }
   let player;
-  if(config.player){const a=get(e,pid,config.player.id);assert.ok(a);player={assetId:a.id,anchorMode:'authored',walkSpeed:24};const ids=a.directionSet?Object.values(a.directionSet.members):[a.id];
-   for(const aid of ids){const v=get(e,pid,aid);assert.ok(v);if(!reviewedItems.some(r=>r.assetId===aid))reviewedItems.push({assetId:aid,role:'character',allFrames:true,requireBinaryAlpha:true,expectedGridStep:1});}
+  if(config.player){const a=get(e,pid,config.player.id);assert.ok(a);player={assetId:a.id,anchorMode:'authored',walkSpeed:24};}
+  for(const aid of [...(config.player?[config.player.id]:[]),...(config.additionalCharacterIds??[])]){
+   const a=get(e,pid,aid);assert.ok(a,'Missing character review root');const ids=a.directionSet?Object.values(a.directionSet.members):[a.id];
+   for(const viewId of ids){const v=get(e,pid,viewId);assert.ok(v);const old=reviewedItems.findIndex(r=>r.assetId===viewId);const fields={assetId:viewId,role:'character',allFrames:true,requireBinaryAlpha:true,expectedGridStep:1,physicalBoundsCells:{width:[0.25,1.4],height:[0.55,1.35]}};if(old>=0)reviewedItems[old]={...reviewedItems[old],...fields};else reviewedItems.push(fields);}
   }
   const scene={mapId,pathOverlay,spawn:config.spawn,props,blocked:[],...(player?{player}:{})};
   const projectVersion=e.store.load(pid).version,before=go('scene.stage.preview',{scene});assert.equal(e.store.load(pid).version,projectVersion);
