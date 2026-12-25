@@ -1,0 +1,32 @@
+{
+  "scope": "independent original PNG byte hash, binary alpha, native bounds, contiguous four-neighbor silhouette, unique per view; contact record numerical check only",
+  "frames": 36,
+  "records": [
+    {
+      "direction": "down",
+      "distinctFrames": 9,
+      "opaqueMin": 252,
+      "opaqueMax": 294
+    },
+    {
+      "direction": "left",
+      "distinctFrames": 9,
+      "opaqueMin": 197,
+      "opaqueMax": 230
+    },
+    {
+      "direction": "right",
+      "distinctFrames": 9,
+      "opaqueMin": 197,
+      "opaqueMax": 230
+    },
+    {
+      "direction": "up",
+      "distinctFrames": 9,
+      "opaqueMin": 258,
+      "opaqueMax": 295
+    }
+  ],
+  "supportIntervals": 8,
+  "maxRecordedVisibleSupportDrift": 0.016000000000005343
+}

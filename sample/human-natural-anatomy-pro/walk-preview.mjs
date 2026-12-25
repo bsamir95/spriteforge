@@ -1,0 +1,5 @@
+// Preliminary debug-only pixel board; accepted proof is generated via real SDK/core in replay.mjs.
+import assert from 'node:assert/strict';import{writeFileSync}from'node:fs';import{bitmap,png,blit,resize,set,bounds}from'../../core/raster.js';import{palette,dirs,walkPose,neutralPose}from'./art.mjs';
+const board=bitmap(32*8,32*4),neutralBoard=bitmap(32*4,32),frames={};function draw(p){const b=bitmap(32,32);for(const n of p.order){assert.ok(p.maps[n],n);for(const[k,c]of p.maps[n]){assert.ok(k>=0&&k<1024&&palette[c],JSON.stringify({n,k,c}));const rgb=palette[c].slice(1).match(/.{2}/g).map(x=>parseInt(x,16));set(b,k%32,Math.floor(k/32),[...rgb,255])}}return b};
+for(const[di,d]of dirs.entries()){blit(neutralBoard,draw(neutralPose(d)),di*32,0);frames[d]=[];for(let i=0;i<8;i++){const r=draw(walkPose(d,i));console.log(d,i,bounds(r));frames[d].push(r);blit(board,r,i*32,di*32)}}
+for(const[n,b]of[['walk-candidate',board],['neutral-candidate',neutralBoard]])for(const scale of [1,3,6])writeFileSync(new URL(`${n}-${scale}x.png`,import.meta.url),png(resize(b,b.w*scale,b.h*scale)));

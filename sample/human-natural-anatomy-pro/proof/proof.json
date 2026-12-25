@@ -1,0 +1,5339 @@
+{
+  "scope": "Original authored 4-view neutral and brisk walk: separate editable pilot. Not universal automatic rig retarget or premium art.",
+  "oldArchiveSha": "83598ed52694280fe00cc109018b6aebf87f49a3f1f7a0565ef69bd0be172115",
+  "oldFrameCount": 350,
+  "oldClipCount": 60,
+  "oldAssetsAnd350PixelsExact": true,
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "group": {
+    "down": "0eb8e5e6-d62",
+    "left": "5a14a418-5e8",
+    "right": "46234e9c-297",
+    "up": "b8fb6f6f-9a1"
+  },
+  "frames": 36,
+  "clips": 8,
+  "sdkExact": 36,
+  "portableExact": 36,
+  "bindings": 16,
+  "bones": 17,
+  "chainTargets": "inactive FK; manually drawn frame-specific raster shape corrections",
+  "engineProof": {
+    "godot": {
+      "clips": 8,
+      "frames": 36,
+      "atlasRGBAExact": true
+    },
+    "phaser": {
+      "clips": 8,
+      "frames": 36,
+      "atlasRGBAExact": true
+    }
+  },
+  "references": {
+    "down": {
+      "direction": "down",
+      "anchor": [
+        0.5,
+        0.90625
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "tag": "idle",
+          "duration": 400,
+          "hash": "c4f52b4ffaa9255055e7a6279cca8f67b1b0a526e71f3e821765a09fbad8dfe0",
+          "bounds": {
+            "x": 8,
+            "y": 4,
+            "w": 17,
+            "h": 26
+          },
+          "components": [
+            294
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 21,
+                "sole": [
+                  12,
+                  29
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 21,
+                "sole": [
+                  19,
+                  29
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 3,
+              "Far shin": 9,
+              "Far boot": 21,
+              "Near thigh": 8,
+              "Near shin": 12,
+              "Near boot": 21,
+              "Far upper sleeve": 10,
+              "Far forearm": 3,
+              "Far hand": 20,
+              "Torso": 64,
+              "Neck": 0,
+              "Head": 37,
+              "Hair": 45,
+              "Near upper sleeve": 17,
+              "Near forearm": 5,
+              "Near hand": 19
+            }
+          },
+          "phase": null,
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              20
+            ],
+            "torso": [
+              16,
+              15
+            ],
+            "neck": [
+              15,
+              13
+            ],
+            "head": [
+              15,
+              9
+            ],
+            "far-thigh": [
+              13,
+              20
+            ],
+            "far-shin": [
+              13,
+              23
+            ],
+            "far-foot": [
+              13,
+              27
+            ],
+            "far-upper-arm": [
+              10,
+              15
+            ],
+            "far-forearm": [
+              10,
+              18
+            ],
+            "far-hand": [
+              10,
+              22
+            ],
+            "near-thigh": [
+              19,
+              20
+            ],
+            "near-shin": [
+              19,
+              23
+            ],
+            "near-foot": [
+              19,
+              27
+            ],
+            "near-upper-arm": [
+              21,
+              15
+            ],
+            "near-forearm": [
+              21,
+              18
+            ],
+            "near-hand": [
+              21,
+              22
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "b8bf668858c205139bb42c920a7f34dba8264ca1a23de64de6bfcc96b742e7b3",
+          "bounds": {
+            "x": 8,
+            "y": 4,
+            "w": 17,
+            "h": 26
+          },
+          "components": [
+            263
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 16,
+                "sole": [
+                  12,
+                  25
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 21,
+                "sole": [
+                  19,
+                  29
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 0,
+              "Far boot": 16,
+              "Near thigh": 8,
+              "Near shin": 10,
+              "Near boot": 21,
+              "Far upper sleeve": 9,
+              "Far forearm": 11,
+              "Far hand": 12,
+              "Torso": 68,
+              "Neck": 0,
+              "Head": 37,
+              "Hair": 45,
+              "Near upper sleeve": 8,
+              "Near forearm": 6,
+              "Near hand": 12
+            }
+          },
+          "phase": "Contact A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              20
+            ],
+            "torso": [
+              16,
+              15
+            ],
+            "neck": [
+              15,
+              13
+            ],
+            "head": [
+              15,
+              9
+            ],
+            "far-thigh": [
+              13,
+              20
+            ],
+            "far-shin": [
+              13,
+              21
+            ],
+            "far-foot": [
+              12,
+              23
+            ],
+            "far-upper-arm": [
+              10,
+              15
+            ],
+            "far-forearm": [
+              10,
+              17
+            ],
+            "far-hand": [
+              10,
+              22
+            ],
+            "near-thigh": [
+              18,
+              20
+            ],
+            "near-shin": [
+              18,
+              23
+            ],
+            "near-foot": [
+              19,
+              27
+            ],
+            "near-upper-arm": [
+              22,
+              15
+            ],
+            "near-forearm": [
+              22,
+              16
+            ],
+            "near-hand": [
+              22,
+              19
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "0192acebdda1098c564b05cf05522b1dac3558fc3447ed19f2a18a199f76b442",
+          "bounds": {
+            "x": 8,
+            "y": 5,
+            "w": 17,
+            "h": 23
+          },
+          "components": [
+            252
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 18,
+                "sole": [
+                  12,
+                  26
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 21,
+                "sole": [
+                  19,
+                  27
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 1,
+              "Far boot": 18,
+              "Near thigh": 3,
+              "Near shin": 1,
+              "Near boot": 21,
+              "Far upper sleeve": 9,
+              "Far forearm": 7,
+              "Far hand": 12,
+              "Torso": 68,
+              "Neck": 0,
+              "Head": 37,
+              "Hair": 45,
+              "Near upper sleeve": 8,
+              "Near forearm": 10,
+              "Near hand": 12
+            }
+          },
+          "phase": "Down A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              21
+            ],
+            "torso": [
+              16,
+              16
+            ],
+            "neck": [
+              15,
+              14
+            ],
+            "head": [
+              15,
+              10
+            ],
+            "far-thigh": [
+              13,
+              21
+            ],
+            "far-shin": [
+              13,
+              23
+            ],
+            "far-foot": [
+              12,
+              24
+            ],
+            "far-upper-arm": [
+              10,
+              16
+            ],
+            "far-forearm": [
+              10,
+              18
+            ],
+            "far-hand": [
+              10,
+              22
+            ],
+            "near-thigh": [
+              18,
+              21
+            ],
+            "near-shin": [
+              18,
+              23
+            ],
+            "near-foot": [
+              19,
+              25
+            ],
+            "near-upper-arm": [
+              22,
+              16
+            ],
+            "near-forearm": [
+              22,
+              17
+            ],
+            "near-hand": [
+              22,
+              21
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "7ece510a6f747f3f9e6778c1037103541ccee0b5e5322690290504075ae0fd8a",
+          "bounds": {
+            "x": 8,
+            "y": 3,
+            "w": 17,
+            "h": 25
+          },
+          "components": [
+            267
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 21,
+                "sole": [
+                  12,
+                  27
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 21,
+                "sole": [
+                  19,
+                  25
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 2,
+              "Far shin": 10,
+              "Far boot": 21,
+              "Near thigh": 3,
+              "Near shin": 1,
+              "Near boot": 21,
+              "Far upper sleeve": 6,
+              "Far forearm": 6,
+              "Far hand": 12,
+              "Torso": 68,
+              "Neck": 0,
+              "Head": 37,
+              "Hair": 45,
+              "Near upper sleeve": 13,
+              "Near forearm": 10,
+              "Near hand": 12
+            }
+          },
+          "phase": "Passing A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              14
+            ],
+            "neck": [
+              15,
+              12
+            ],
+            "head": [
+              15,
+              8
+            ],
+            "far-thigh": [
+              13,
+              19
+            ],
+            "far-shin": [
+              13,
+              21
+            ],
+            "far-foot": [
+              12,
+              25
+            ],
+            "far-upper-arm": [
+              10,
+              14
+            ],
+            "far-forearm": [
+              10,
+              15
+            ],
+            "far-hand": [
+              10,
+              19
+            ],
+            "near-thigh": [
+              18,
+              19
+            ],
+            "near-shin": [
+              18,
+              21
+            ],
+            "near-foot": [
+              19,
+              23
+            ],
+            "near-upper-arm": [
+              22,
+              14
+            ],
+            "near-forearm": [
+              22,
+              16
+            ],
+            "near-hand": [
+              22,
+              20
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "4890649c00fc7f2b71f3580bbb034f4378176cfe031a98f879c9cfd187da6164",
+          "bounds": {
+            "x": 8,
+            "y": 4,
+            "w": 17,
+            "h": 25
+          },
+          "components": [
+            263
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 21,
+                "sole": [
+                  12,
+                  28
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 20,
+                "sole": [
+                  19,
+                  25
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 8,
+              "Far shin": 7,
+              "Far boot": 21,
+              "Near thigh": 1,
+              "Near shin": 0,
+              "Near boot": 20,
+              "Far upper sleeve": 6,
+              "Far forearm": 3,
+              "Far hand": 12,
+              "Torso": 68,
+              "Neck": 0,
+              "Head": 37,
+              "Hair": 45,
+              "Near upper sleeve": 13,
+              "Near forearm": 10,
+              "Near hand": 12
+            }
+          },
+          "phase": "Swing B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              20
+            ],
+            "torso": [
+              16,
+              15
+            ],
+            "neck": [
+              15,
+              13
+            ],
+            "head": [
+              15,
+              9
+            ],
+            "far-thigh": [
+              13,
+              20
+            ],
+            "far-shin": [
+              13,
+              23
+            ],
+            "far-foot": [
+              12,
+              26
+            ],
+            "far-upper-arm": [
+              10,
+              15
+            ],
+            "far-forearm": [
+              10,
+              16
+            ],
+            "far-hand": [
+              10,
+              19
+            ],
+            "near-thigh": [
+              18,
+              20
+            ],
+            "near-shin": [
+              18,
+              21
+            ],
+            "near-foot": [
+              19,
+              23
+            ],
+            "near-upper-arm": [
+              22,
+              15
+            ],
+            "near-forearm": [
+              22,
+              17
+            ],
+            "near-hand": [
+              22,
+              21
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "8435f408af19bb967db2e208609aa7ba9525883b2912eaaad5af8c85ee3c31c1",
+          "bounds": {
+            "x": 8,
+            "y": 4,
+            "w": 17,
+            "h": 26
+          },
+          "components": [
+            271
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 21,
+                "sole": [
+                  12,
+                  29
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 19,
+                "sole": [
+                  19,
+                  25
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 8,
+              "Far shin": 11,
+              "Far boot": 21,
+              "Near thigh": 1,
+              "Near shin": 0,
+              "Near boot": 19,
+              "Far upper sleeve": 6,
+              "Far forearm": 3,
+              "Far hand": 12,
+              "Torso": 68,
+              "Neck": 0,
+              "Head": 37,
+              "Hair": 45,
+              "Near upper sleeve": 13,
+              "Near forearm": 15,
+              "Near hand": 12
+            }
+          },
+          "phase": "Contact B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              20
+            ],
+            "torso": [
+              16,
+              15
+            ],
+            "neck": [
+              15,
+              13
+            ],
+            "head": [
+              15,
+              9
+            ],
+            "far-thigh": [
+              13,
+              20
+            ],
+            "far-shin": [
+              13,
+              23
+            ],
+            "far-foot": [
+              12,
+              27
+            ],
+            "far-upper-arm": [
+              10,
+              15
+            ],
+            "far-forearm": [
+              10,
+              16
+            ],
+            "far-hand": [
+              10,
+              19
+            ],
+            "near-thigh": [
+              18,
+              20
+            ],
+            "near-shin": [
+              18,
+              21
+            ],
+            "near-foot": [
+              19,
+              23
+            ],
+            "near-upper-arm": [
+              22,
+              15
+            ],
+            "near-forearm": [
+              22,
+              17
+            ],
+            "near-hand": [
+              22,
+              22
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "870224789d1593ddb920c15f6905fd0643f2bad9bd2e32ac2c8feabb1ba95953",
+          "bounds": {
+            "x": 8,
+            "y": 5,
+            "w": 17,
+            "h": 23
+          },
+          "components": [
+            255
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 21,
+                "sole": [
+                  12,
+                  27
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 20,
+                "sole": [
+                  19,
+                  26
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 2,
+              "Far shin": 2,
+              "Far boot": 21,
+              "Near thigh": 1,
+              "Near shin": 0,
+              "Near boot": 20,
+              "Far upper sleeve": 6,
+              "Far forearm": 6,
+              "Far hand": 12,
+              "Torso": 68,
+              "Neck": 0,
+              "Head": 37,
+              "Hair": 45,
+              "Near upper sleeve": 13,
+              "Near forearm": 10,
+              "Near hand": 12
+            }
+          },
+          "phase": "Down B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              21
+            ],
+            "torso": [
+              16,
+              16
+            ],
+            "neck": [
+              15,
+              14
+            ],
+            "head": [
+              15,
+              10
+            ],
+            "far-thigh": [
+              13,
+              21
+            ],
+            "far-shin": [
+              13,
+              23
+            ],
+            "far-foot": [
+              12,
+              25
+            ],
+            "far-upper-arm": [
+              10,
+              16
+            ],
+            "far-forearm": [
+              10,
+              17
+            ],
+            "far-hand": [
+              10,
+              21
+            ],
+            "near-thigh": [
+              18,
+              21
+            ],
+            "near-shin": [
+              18,
+              23
+            ],
+            "near-foot": [
+              19,
+              24
+            ],
+            "near-upper-arm": [
+              22,
+              16
+            ],
+            "near-forearm": [
+              22,
+              18
+            ],
+            "near-hand": [
+              22,
+              22
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "e79b2d21046f357f32d05351714d2a824274f500b51d9378c79c9df33b308c72",
+          "bounds": {
+            "x": 8,
+            "y": 3,
+            "w": 17,
+            "h": 25
+          },
+          "components": [
+            266
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 21,
+                "sole": [
+                  12,
+                  25
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 21,
+                "sole": [
+                  19,
+                  27
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 1,
+              "Far shin": 2,
+              "Far boot": 21,
+              "Near thigh": 3,
+              "Near shin": 10,
+              "Near boot": 21,
+              "Far upper sleeve": 9,
+              "Far forearm": 7,
+              "Far hand": 12,
+              "Torso": 68,
+              "Neck": 0,
+              "Head": 37,
+              "Hair": 45,
+              "Near upper sleeve": 8,
+              "Near forearm": 10,
+              "Near hand": 12
+            }
+          },
+          "phase": "Passing B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              14
+            ],
+            "neck": [
+              15,
+              12
+            ],
+            "head": [
+              15,
+              8
+            ],
+            "far-thigh": [
+              13,
+              19
+            ],
+            "far-shin": [
+              13,
+              21
+            ],
+            "far-foot": [
+              12,
+              23
+            ],
+            "far-upper-arm": [
+              10,
+              14
+            ],
+            "far-forearm": [
+              10,
+              16
+            ],
+            "far-hand": [
+              10,
+              20
+            ],
+            "near-thigh": [
+              18,
+              19
+            ],
+            "near-shin": [
+              18,
+              21
+            ],
+            "near-foot": [
+              19,
+              25
+            ],
+            "near-upper-arm": [
+              22,
+              14
+            ],
+            "near-forearm": [
+              22,
+              15
+            ],
+            "near-hand": [
+              22,
+              19
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "d43e6bc00a12012f444fca93a7b811166e352e138877e449f9ae375268e3d71e",
+          "bounds": {
+            "x": 8,
+            "y": 4,
+            "w": 17,
+            "h": 25
+          },
+          "components": [
+            257
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 18,
+                "sole": [
+                  12,
+                  25
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 21,
+                "sole": [
+                  19,
+                  28
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 0,
+              "Far boot": 18,
+              "Near thigh": 8,
+              "Near shin": 6,
+              "Near boot": 21,
+              "Far upper sleeve": 9,
+              "Far forearm": 7,
+              "Far hand": 12,
+              "Torso": 68,
+              "Neck": 0,
+              "Head": 37,
+              "Hair": 45,
+              "Near upper sleeve": 8,
+              "Near forearm": 6,
+              "Near hand": 12
+            }
+          },
+          "phase": "Swing A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              20
+            ],
+            "torso": [
+              16,
+              15
+            ],
+            "neck": [
+              15,
+              13
+            ],
+            "head": [
+              15,
+              9
+            ],
+            "far-thigh": [
+              13,
+              20
+            ],
+            "far-shin": [
+              13,
+              21
+            ],
+            "far-foot": [
+              12,
+              23
+            ],
+            "far-upper-arm": [
+              10,
+              15
+            ],
+            "far-forearm": [
+              10,
+              17
+            ],
+            "far-hand": [
+              10,
+              21
+            ],
+            "near-thigh": [
+              18,
+              20
+            ],
+            "near-shin": [
+              18,
+              23
+            ],
+            "near-foot": [
+              19,
+              26
+            ],
+            "near-upper-arm": [
+              22,
+              15
+            ],
+            "near-forearm": [
+              22,
+              16
+            ],
+            "near-hand": [
+              22,
+              19
+            ]
+          }
+        }
+      ],
+      "support": [
+        {
+          "index": 0,
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            19,
+            29
+          ],
+          "visible": [
+            19,
+            29
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 1,
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            19,
+            27
+          ],
+          "visible": [
+            19,
+            27
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 2,
+          "role": "near",
+          "phase": 2,
+          "sole": [
+            19,
+            25
+          ],
+          "visible": [
+            19,
+            25
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 4,
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            12,
+            29
+          ],
+          "visible": [
+            12,
+            29
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 5,
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            12,
+            27
+          ],
+          "visible": [
+            12,
+            27
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 6,
+          "role": "far",
+          "phase": 2,
+          "sole": [
+            12,
+            25
+          ],
+          "visible": [
+            12,
+            25
+          ],
+          "visiblePixels": 3
+        }
+      ],
+      "detachedComponentFrames": 0,
+      "id": "0eb8e5e6-d62"
+    },
+    "left": {
+      "direction": "left",
+      "anchor": [
+        0.5,
+        0.90625
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "tag": "idle",
+          "duration": 400,
+          "hash": "806686778a242026af1db2cd4425693f160005bbf5ba6bee1c8f094e26771d2f",
+          "bounds": {
+            "x": 10,
+            "y": 4,
+            "w": 11,
+            "h": 26
+          },
+          "components": [
+            230
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 14,
+                "sole": [
+                  12.5,
+                  28
+                ],
+                "solePixelCount": 2
+              },
+              "near": {
+                "visibleCount": 24,
+                "sole": [
+                  16.5,
+                  29
+                ],
+                "solePixelCount": 4
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 5,
+              "Far boot": 14,
+              "Far upper sleeve": 7,
+              "Far forearm": 1,
+              "Far hand": 10,
+              "Near thigh": 1,
+              "Near shin": 7,
+              "Near boot": 24,
+              "Torso": 33,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 18,
+              "Near forearm": 5,
+              "Near hand": 22
+            }
+          },
+          "phase": null,
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              20
+            ],
+            "torso": [
+              16,
+              15
+            ],
+            "neck": [
+              16,
+              13
+            ],
+            "head": [
+              16,
+              9
+            ],
+            "far-thigh": [
+              14,
+              20
+            ],
+            "far-shin": [
+              14,
+              23
+            ],
+            "far-foot": [
+              14,
+              26
+            ],
+            "far-upper-arm": [
+              13,
+              15
+            ],
+            "far-forearm": [
+              13,
+              18
+            ],
+            "far-hand": [
+              13,
+              22
+            ],
+            "near-thigh": [
+              17,
+              20
+            ],
+            "near-shin": [
+              17,
+              23
+            ],
+            "near-foot": [
+              17,
+              27
+            ],
+            "near-upper-arm": [
+              17,
+              15
+            ],
+            "near-forearm": [
+              17,
+              18
+            ],
+            "near-hand": [
+              17,
+              22
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "f8db109de50b622037d7cc416b4c1b1ce93c5a7fc1096908fa84aacebcda6fd9",
+          "bounds": {
+            "x": 9,
+            "y": 4,
+            "w": 13,
+            "h": 26
+          },
+          "components": [
+            229
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 18,
+                "sole": [
+                  18,
+                  26
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 24,
+                "sole": [
+                  11.5,
+                  29
+                ],
+                "solePixelCount": 4
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 0,
+              "Far boot": 18,
+              "Far upper sleeve": 2,
+              "Far forearm": 1,
+              "Far hand": 12,
+              "Near thigh": 7,
+              "Near shin": 7,
+              "Near boot": 24,
+              "Torso": 37,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 9,
+              "Near hand": 17
+            }
+          },
+          "phase": "Contact A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              20
+            ],
+            "torso": [
+              16,
+              15
+            ],
+            "neck": [
+              16,
+              13
+            ],
+            "head": [
+              16,
+              9
+            ],
+            "far-thigh": [
+              16,
+              19
+            ],
+            "far-shin": [
+              18,
+              22
+            ],
+            "far-foot": [
+              19,
+              24
+            ],
+            "far-upper-arm": [
+              14,
+              15
+            ],
+            "far-forearm": [
+              13,
+              17
+            ],
+            "far-hand": [
+              11,
+              20
+            ],
+            "near-thigh": [
+              17,
+              20
+            ],
+            "near-shin": [
+              14,
+              24
+            ],
+            "near-foot": [
+              12,
+              27
+            ],
+            "near-upper-arm": [
+              17,
+              15
+            ],
+            "near-forearm": [
+              19,
+              17
+            ],
+            "near-hand": [
+              18,
+              21
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "e64593bbda1487bed3aade18a9acd3ece8780d8b884233565498b40b1efa975a",
+          "bounds": {
+            "x": 10,
+            "y": 5,
+            "w": 11,
+            "h": 25
+          },
+          "components": [
+            204
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 3,
+                "sole": [
+                  17.5,
+                  25
+                ],
+                "solePixelCount": 2
+              },
+              "near": {
+                "visibleCount": 24,
+                "sole": [
+                  13.5,
+                  29
+                ],
+                "solePixelCount": 4
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 0,
+              "Far boot": 3,
+              "Far upper sleeve": 2,
+              "Far forearm": 1,
+              "Far hand": 8,
+              "Near thigh": 2,
+              "Near shin": 6,
+              "Near boot": 24,
+              "Torso": 37,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 9,
+              "Near hand": 17
+            }
+          },
+          "phase": "Down A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              21
+            ],
+            "torso": [
+              16,
+              16
+            ],
+            "neck": [
+              16,
+              14
+            ],
+            "head": [
+              16,
+              10
+            ],
+            "far-thigh": [
+              16,
+              20
+            ],
+            "far-shin": [
+              17,
+              22
+            ],
+            "far-foot": [
+              17,
+              23
+            ],
+            "far-upper-arm": [
+              14,
+              16
+            ],
+            "far-forearm": [
+              13,
+              18
+            ],
+            "far-hand": [
+              12,
+              21
+            ],
+            "near-thigh": [
+              17,
+              21
+            ],
+            "near-shin": [
+              15,
+              24
+            ],
+            "near-foot": [
+              14,
+              27
+            ],
+            "near-upper-arm": [
+              17,
+              16
+            ],
+            "near-forearm": [
+              18,
+              18
+            ],
+            "near-hand": [
+              18,
+              22
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "66aa646585b6167e765bdcd5b91f0b5dde6b4548d4c8349ab721c56ae91cf7e8",
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 11,
+            "h": 27
+          },
+          "components": [
+            211
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 10,
+                "sole": [
+                  13,
+                  26
+                ],
+                "solePixelCount": 1
+              },
+              "near": {
+                "visibleCount": 24,
+                "sole": [
+                  15.5,
+                  29
+                ],
+                "solePixelCount": 4
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 2,
+              "Far boot": 10,
+              "Far upper sleeve": 0,
+              "Far forearm": 0,
+              "Far hand": 3,
+              "Near thigh": 6,
+              "Near shin": 10,
+              "Near boot": 24,
+              "Torso": 35,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 9,
+              "Near hand": 17
+            }
+          },
+          "phase": "Passing A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              14
+            ],
+            "neck": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              8
+            ],
+            "far-thigh": [
+              16,
+              18
+            ],
+            "far-shin": [
+              13,
+              21
+            ],
+            "far-foot": [
+              14,
+              24
+            ],
+            "far-upper-arm": [
+              14,
+              14
+            ],
+            "far-forearm": [
+              15,
+              16
+            ],
+            "far-hand": [
+              14,
+              20
+            ],
+            "near-thigh": [
+              17,
+              19
+            ],
+            "near-shin": [
+              16,
+              23
+            ],
+            "near-foot": [
+              16,
+              27
+            ],
+            "near-upper-arm": [
+              17,
+              14
+            ],
+            "near-forearm": [
+              18,
+              16
+            ],
+            "near-hand": [
+              17,
+              20
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "07c72778288869ce5e2307cdfd4621a97a23b312468cb7265865741f289ff90c",
+          "bounds": {
+            "x": 9,
+            "y": 4,
+            "w": 12,
+            "h": 26
+          },
+          "components": [
+            223
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 24,
+                "sole": [
+                  11.5,
+                  27
+                ],
+                "solePixelCount": 4
+              },
+              "near": {
+                "visibleCount": 24,
+                "sole": [
+                  17.5,
+                  29
+                ],
+                "solePixelCount": 4
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 1,
+              "Far shin": 4,
+              "Far boot": 24,
+              "Far upper sleeve": 0,
+              "Far forearm": 0,
+              "Far hand": 3,
+              "Near thigh": 5,
+              "Near shin": 10,
+              "Near boot": 24,
+              "Torso": 35,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 5,
+              "Near hand": 17
+            }
+          },
+          "phase": "Swing B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              20
+            ],
+            "torso": [
+              16,
+              15
+            ],
+            "neck": [
+              16,
+              13
+            ],
+            "head": [
+              16,
+              9
+            ],
+            "far-thigh": [
+              16,
+              19
+            ],
+            "far-shin": [
+              13,
+              22
+            ],
+            "far-foot": [
+              12,
+              25
+            ],
+            "far-upper-arm": [
+              14,
+              15
+            ],
+            "far-forearm": [
+              16,
+              17
+            ],
+            "far-hand": [
+              15,
+              21
+            ],
+            "near-thigh": [
+              17,
+              20
+            ],
+            "near-shin": [
+              18,
+              23
+            ],
+            "near-foot": [
+              18,
+              27
+            ],
+            "near-upper-arm": [
+              17,
+              15
+            ],
+            "near-forearm": [
+              18,
+              17
+            ],
+            "near-hand": [
+              15,
+              20
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "cd45634616ee4061595b252af6b67f8c4856adc6fea2e46f67379ad473eb8108",
+          "bounds": {
+            "x": 8,
+            "y": 4,
+            "w": 15,
+            "h": 25
+          },
+          "components": [
+            216
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 24,
+                "sole": [
+                  10.5,
+                  28
+                ],
+                "solePixelCount": 4
+              },
+              "near": {
+                "visibleCount": 21,
+                "sole": [
+                  19,
+                  27
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 1,
+              "Far shin": 7,
+              "Far boot": 24,
+              "Far upper sleeve": 0,
+              "Far forearm": 0,
+              "Far hand": 3,
+              "Near thigh": 5,
+              "Near shin": 2,
+              "Near boot": 21,
+              "Torso": 36,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 5,
+              "Near hand": 17
+            }
+          },
+          "phase": "Contact B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              20
+            ],
+            "torso": [
+              16,
+              15
+            ],
+            "neck": [
+              16,
+              13
+            ],
+            "head": [
+              16,
+              9
+            ],
+            "far-thigh": [
+              16,
+              19
+            ],
+            "far-shin": [
+              13,
+              23
+            ],
+            "far-foot": [
+              11,
+              26
+            ],
+            "far-upper-arm": [
+              14,
+              15
+            ],
+            "far-forearm": [
+              16,
+              17
+            ],
+            "far-hand": [
+              15,
+              21
+            ],
+            "near-thigh": [
+              17,
+              20
+            ],
+            "near-shin": [
+              19,
+              23
+            ],
+            "near-foot": [
+              20,
+              25
+            ],
+            "near-upper-arm": [
+              17,
+              15
+            ],
+            "near-forearm": [
+              16,
+              17
+            ],
+            "near-hand": [
+              14,
+              20
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "4c6a389cc99efebd4c1699864c1b11da7398c7e41069c3eb7e7700c91265ad08",
+          "bounds": {
+            "x": 10,
+            "y": 5,
+            "w": 11,
+            "h": 24
+          },
+          "components": [
+            198
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 23,
+                "sole": [
+                  12.5,
+                  28
+                ],
+                "solePixelCount": 4
+              },
+              "near": {
+                "visibleCount": 19,
+                "sole": [
+                  18,
+                  26
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 1,
+              "Far boot": 23,
+              "Far upper sleeve": 0,
+              "Far forearm": 0,
+              "Far hand": 3,
+              "Near thigh": 0,
+              "Near shin": 0,
+              "Near boot": 19,
+              "Torso": 35,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 5,
+              "Near hand": 17
+            }
+          },
+          "phase": "Down B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              21
+            ],
+            "torso": [
+              16,
+              16
+            ],
+            "neck": [
+              16,
+              14
+            ],
+            "head": [
+              16,
+              10
+            ],
+            "far-thigh": [
+              16,
+              20
+            ],
+            "far-shin": [
+              14,
+              23
+            ],
+            "far-foot": [
+              13,
+              26
+            ],
+            "far-upper-arm": [
+              14,
+              16
+            ],
+            "far-forearm": [
+              15,
+              18
+            ],
+            "far-hand": [
+              15,
+              22
+            ],
+            "near-thigh": [
+              17,
+              21
+            ],
+            "near-shin": [
+              18,
+              23
+            ],
+            "near-foot": [
+              18,
+              24
+            ],
+            "near-upper-arm": [
+              17,
+              16
+            ],
+            "near-forearm": [
+              16,
+              18
+            ],
+            "near-hand": [
+              15,
+              21
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "139496b6a17392f9b58f3989b72b41a31250ef39b515024560d4a457af185b38",
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 11,
+            "h": 26
+          },
+          "components": [
+            197
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 8,
+                "sole": [
+                  14.5,
+                  28
+                ],
+                "solePixelCount": 4
+              },
+              "near": {
+                "visibleCount": 22,
+                "sole": [
+                  15,
+                  27
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 1,
+              "Far boot": 8,
+              "Far upper sleeve": 0,
+              "Far forearm": 0,
+              "Far hand": 2,
+              "Near thigh": 2,
+              "Near shin": 6,
+              "Near boot": 22,
+              "Torso": 35,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 9,
+              "Near hand": 17
+            }
+          },
+          "phase": "Passing B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              14
+            ],
+            "neck": [
+              16,
+              12
+            ],
+            "head": [
+              16,
+              8
+            ],
+            "far-thigh": [
+              16,
+              18
+            ],
+            "far-shin": [
+              15,
+              22
+            ],
+            "far-foot": [
+              15,
+              26
+            ],
+            "far-upper-arm": [
+              14,
+              14
+            ],
+            "far-forearm": [
+              15,
+              16
+            ],
+            "far-hand": [
+              14,
+              20
+            ],
+            "near-thigh": [
+              17,
+              19
+            ],
+            "near-shin": [
+              14,
+              22
+            ],
+            "near-foot": [
+              15,
+              25
+            ],
+            "near-upper-arm": [
+              17,
+              14
+            ],
+            "near-forearm": [
+              18,
+              16
+            ],
+            "near-hand": [
+              17,
+              20
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "2f707c2a01eaa09ab80c16be3e346a4aefa88a8cb422a63b52b966e640029401",
+          "bounds": {
+            "x": 10,
+            "y": 4,
+            "w": 11,
+            "h": 25
+          },
+          "components": [
+            221
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 19,
+                "sole": [
+                  16.5,
+                  28
+                ],
+                "solePixelCount": 4
+              },
+              "near": {
+                "visibleCount": 24,
+                "sole": [
+                  12.5,
+                  28
+                ],
+                "solePixelCount": 4
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 2,
+              "Far boot": 19,
+              "Far upper sleeve": 0,
+              "Far forearm": 0,
+              "Far hand": 8,
+              "Near thigh": 3,
+              "Near shin": 7,
+              "Near boot": 24,
+              "Torso": 37,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 9,
+              "Near hand": 17
+            }
+          },
+          "phase": "Swing A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              20
+            ],
+            "torso": [
+              16,
+              15
+            ],
+            "neck": [
+              16,
+              13
+            ],
+            "head": [
+              16,
+              9
+            ],
+            "far-thigh": [
+              16,
+              19
+            ],
+            "far-shin": [
+              17,
+              22
+            ],
+            "far-foot": [
+              17,
+              26
+            ],
+            "far-upper-arm": [
+              14,
+              15
+            ],
+            "far-forearm": [
+              15,
+              17
+            ],
+            "far-hand": [
+              12,
+              20
+            ],
+            "near-thigh": [
+              17,
+              20
+            ],
+            "near-shin": [
+              14,
+              23
+            ],
+            "near-foot": [
+              13,
+              26
+            ],
+            "near-upper-arm": [
+              17,
+              15
+            ],
+            "near-forearm": [
+              19,
+              17
+            ],
+            "near-hand": [
+              18,
+              21
+            ]
+          }
+        }
+      ],
+      "support": [
+        {
+          "index": 0,
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            11.5,
+            29
+          ],
+          "visible": [
+            11.5,
+            29
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 1,
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            13.5,
+            29
+          ],
+          "visible": [
+            13.5,
+            29
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 2,
+          "role": "near",
+          "phase": 2,
+          "sole": [
+            15.5,
+            29
+          ],
+          "visible": [
+            15.5,
+            29
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 4,
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            10.5,
+            28
+          ],
+          "visible": [
+            10.5,
+            28
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 5,
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            12.5,
+            28
+          ],
+          "visible": [
+            12.5,
+            28
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 6,
+          "role": "far",
+          "phase": 2,
+          "sole": [
+            14.5,
+            28
+          ],
+          "visible": [
+            14.5,
+            28
+          ],
+          "visiblePixels": 4
+        }
+      ],
+      "detachedComponentFrames": 0,
+      "id": "5a14a418-5e8"
+    },
+    "right": {
+      "direction": "right",
+      "anchor": [
+        0.5,
+        0.90625
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "tag": "idle",
+          "duration": 400,
+          "hash": "b5e17b99dca97a90db939a379f5b89631a41e7c4f3fbde36e9e8ad7d80a31243",
+          "bounds": {
+            "x": 11,
+            "y": 4,
+            "w": 11,
+            "h": 26
+          },
+          "components": [
+            230
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 14,
+                "sole": [
+                  18.5,
+                  28
+                ],
+                "solePixelCount": 2
+              },
+              "near": {
+                "visibleCount": 24,
+                "sole": [
+                  14.5,
+                  29
+                ],
+                "solePixelCount": 4
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 5,
+              "Far boot": 14,
+              "Far upper sleeve": 7,
+              "Far forearm": 1,
+              "Far hand": 10,
+              "Near thigh": 1,
+              "Near shin": 7,
+              "Near boot": 24,
+              "Torso": 33,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 18,
+              "Near forearm": 5,
+              "Near hand": 22
+            }
+          },
+          "phase": null,
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              15,
+              20
+            ],
+            "torso": [
+              15,
+              15
+            ],
+            "neck": [
+              15,
+              13
+            ],
+            "head": [
+              15,
+              9
+            ],
+            "far-thigh": [
+              17,
+              20
+            ],
+            "far-shin": [
+              17,
+              23
+            ],
+            "far-foot": [
+              17,
+              26
+            ],
+            "far-upper-arm": [
+              18,
+              15
+            ],
+            "far-forearm": [
+              18,
+              18
+            ],
+            "far-hand": [
+              18,
+              22
+            ],
+            "near-thigh": [
+              14,
+              20
+            ],
+            "near-shin": [
+              14,
+              23
+            ],
+            "near-foot": [
+              14,
+              27
+            ],
+            "near-upper-arm": [
+              14,
+              15
+            ],
+            "near-forearm": [
+              14,
+              18
+            ],
+            "near-hand": [
+              14,
+              22
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "7ba9f9e313d2a4e27cbf0a7572bc8eb617684668b64a834768e8800ee33d93a4",
+          "bounds": {
+            "x": 10,
+            "y": 4,
+            "w": 13,
+            "h": 26
+          },
+          "components": [
+            229
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 18,
+                "sole": [
+                  13,
+                  26
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 24,
+                "sole": [
+                  19.5,
+                  29
+                ],
+                "solePixelCount": 4
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 0,
+              "Far boot": 18,
+              "Far upper sleeve": 2,
+              "Far forearm": 1,
+              "Far hand": 12,
+              "Near thigh": 7,
+              "Near shin": 7,
+              "Near boot": 24,
+              "Torso": 37,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 9,
+              "Near hand": 17
+            }
+          },
+          "phase": "Contact A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              15,
+              20
+            ],
+            "torso": [
+              15,
+              15
+            ],
+            "neck": [
+              15,
+              13
+            ],
+            "head": [
+              15,
+              9
+            ],
+            "far-thigh": [
+              15,
+              19
+            ],
+            "far-shin": [
+              13,
+              22
+            ],
+            "far-foot": [
+              12,
+              24
+            ],
+            "far-upper-arm": [
+              17,
+              15
+            ],
+            "far-forearm": [
+              18,
+              17
+            ],
+            "far-hand": [
+              20,
+              20
+            ],
+            "near-thigh": [
+              14,
+              20
+            ],
+            "near-shin": [
+              17,
+              24
+            ],
+            "near-foot": [
+              19,
+              27
+            ],
+            "near-upper-arm": [
+              14,
+              15
+            ],
+            "near-forearm": [
+              12,
+              17
+            ],
+            "near-hand": [
+              13,
+              21
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "5d348dfc3239c49699be58d950ad5ef404459eca701e30f0a43bf59c61b9a8f8",
+          "bounds": {
+            "x": 11,
+            "y": 5,
+            "w": 11,
+            "h": 25
+          },
+          "components": [
+            204
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 3,
+                "sole": [
+                  13.5,
+                  25
+                ],
+                "solePixelCount": 2
+              },
+              "near": {
+                "visibleCount": 24,
+                "sole": [
+                  17.5,
+                  29
+                ],
+                "solePixelCount": 4
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 0,
+              "Far boot": 3,
+              "Far upper sleeve": 2,
+              "Far forearm": 1,
+              "Far hand": 8,
+              "Near thigh": 2,
+              "Near shin": 6,
+              "Near boot": 24,
+              "Torso": 37,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 9,
+              "Near hand": 17
+            }
+          },
+          "phase": "Down A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              15,
+              21
+            ],
+            "torso": [
+              15,
+              16
+            ],
+            "neck": [
+              15,
+              14
+            ],
+            "head": [
+              15,
+              10
+            ],
+            "far-thigh": [
+              15,
+              20
+            ],
+            "far-shin": [
+              14,
+              22
+            ],
+            "far-foot": [
+              14,
+              23
+            ],
+            "far-upper-arm": [
+              17,
+              16
+            ],
+            "far-forearm": [
+              18,
+              18
+            ],
+            "far-hand": [
+              19,
+              21
+            ],
+            "near-thigh": [
+              14,
+              21
+            ],
+            "near-shin": [
+              16,
+              24
+            ],
+            "near-foot": [
+              17,
+              27
+            ],
+            "near-upper-arm": [
+              14,
+              16
+            ],
+            "near-forearm": [
+              13,
+              18
+            ],
+            "near-hand": [
+              13,
+              22
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "4472785a472bb2044ebacdea84e802007de3f80eb72467ddec2fbd8eeab3f506",
+          "bounds": {
+            "x": 11,
+            "y": 3,
+            "w": 11,
+            "h": 27
+          },
+          "components": [
+            211
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 10,
+                "sole": [
+                  18,
+                  26
+                ],
+                "solePixelCount": 1
+              },
+              "near": {
+                "visibleCount": 24,
+                "sole": [
+                  15.5,
+                  29
+                ],
+                "solePixelCount": 4
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 2,
+              "Far boot": 10,
+              "Far upper sleeve": 0,
+              "Far forearm": 0,
+              "Far hand": 3,
+              "Near thigh": 6,
+              "Near shin": 10,
+              "Near boot": 24,
+              "Torso": 35,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 9,
+              "Near hand": 17
+            }
+          },
+          "phase": "Passing A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              15,
+              19
+            ],
+            "torso": [
+              15,
+              14
+            ],
+            "neck": [
+              15,
+              12
+            ],
+            "head": [
+              15,
+              8
+            ],
+            "far-thigh": [
+              15,
+              18
+            ],
+            "far-shin": [
+              18,
+              21
+            ],
+            "far-foot": [
+              17,
+              24
+            ],
+            "far-upper-arm": [
+              17,
+              14
+            ],
+            "far-forearm": [
+              16,
+              16
+            ],
+            "far-hand": [
+              17,
+              20
+            ],
+            "near-thigh": [
+              14,
+              19
+            ],
+            "near-shin": [
+              15,
+              23
+            ],
+            "near-foot": [
+              15,
+              27
+            ],
+            "near-upper-arm": [
+              14,
+              14
+            ],
+            "near-forearm": [
+              13,
+              16
+            ],
+            "near-hand": [
+              14,
+              20
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "a522dc9586f6230e2f7e74f318762f31a51dde74ff53be2089f2a5fad03d9237",
+          "bounds": {
+            "x": 11,
+            "y": 4,
+            "w": 12,
+            "h": 26
+          },
+          "components": [
+            223
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 24,
+                "sole": [
+                  19.5,
+                  27
+                ],
+                "solePixelCount": 4
+              },
+              "near": {
+                "visibleCount": 24,
+                "sole": [
+                  13.5,
+                  29
+                ],
+                "solePixelCount": 4
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 1,
+              "Far shin": 4,
+              "Far boot": 24,
+              "Far upper sleeve": 0,
+              "Far forearm": 0,
+              "Far hand": 3,
+              "Near thigh": 5,
+              "Near shin": 10,
+              "Near boot": 24,
+              "Torso": 35,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 5,
+              "Near hand": 17
+            }
+          },
+          "phase": "Swing B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              15,
+              20
+            ],
+            "torso": [
+              15,
+              15
+            ],
+            "neck": [
+              15,
+              13
+            ],
+            "head": [
+              15,
+              9
+            ],
+            "far-thigh": [
+              15,
+              19
+            ],
+            "far-shin": [
+              18,
+              22
+            ],
+            "far-foot": [
+              19,
+              25
+            ],
+            "far-upper-arm": [
+              17,
+              15
+            ],
+            "far-forearm": [
+              15,
+              17
+            ],
+            "far-hand": [
+              16,
+              21
+            ],
+            "near-thigh": [
+              14,
+              20
+            ],
+            "near-shin": [
+              13,
+              23
+            ],
+            "near-foot": [
+              13,
+              27
+            ],
+            "near-upper-arm": [
+              14,
+              15
+            ],
+            "near-forearm": [
+              13,
+              17
+            ],
+            "near-hand": [
+              16,
+              20
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "3e4d5b676674e1e34c2599dc43c51a045faf3fa19c82964d8bccf393191bbcc0",
+          "bounds": {
+            "x": 9,
+            "y": 4,
+            "w": 15,
+            "h": 25
+          },
+          "components": [
+            216
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 24,
+                "sole": [
+                  20.5,
+                  28
+                ],
+                "solePixelCount": 4
+              },
+              "near": {
+                "visibleCount": 21,
+                "sole": [
+                  12,
+                  27
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 1,
+              "Far shin": 7,
+              "Far boot": 24,
+              "Far upper sleeve": 0,
+              "Far forearm": 0,
+              "Far hand": 3,
+              "Near thigh": 5,
+              "Near shin": 2,
+              "Near boot": 21,
+              "Torso": 36,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 5,
+              "Near hand": 17
+            }
+          },
+          "phase": "Contact B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              15,
+              20
+            ],
+            "torso": [
+              15,
+              15
+            ],
+            "neck": [
+              15,
+              13
+            ],
+            "head": [
+              15,
+              9
+            ],
+            "far-thigh": [
+              15,
+              19
+            ],
+            "far-shin": [
+              18,
+              23
+            ],
+            "far-foot": [
+              20,
+              26
+            ],
+            "far-upper-arm": [
+              17,
+              15
+            ],
+            "far-forearm": [
+              15,
+              17
+            ],
+            "far-hand": [
+              16,
+              21
+            ],
+            "near-thigh": [
+              14,
+              20
+            ],
+            "near-shin": [
+              12,
+              23
+            ],
+            "near-foot": [
+              11,
+              25
+            ],
+            "near-upper-arm": [
+              14,
+              15
+            ],
+            "near-forearm": [
+              15,
+              17
+            ],
+            "near-hand": [
+              17,
+              20
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "e2df4b5e2435c0d57b69217c715ffabc0beeda4f6495375c5792bada2230e33c",
+          "bounds": {
+            "x": 11,
+            "y": 5,
+            "w": 11,
+            "h": 24
+          },
+          "components": [
+            198
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 23,
+                "sole": [
+                  18.5,
+                  28
+                ],
+                "solePixelCount": 4
+              },
+              "near": {
+                "visibleCount": 19,
+                "sole": [
+                  13,
+                  26
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 1,
+              "Far boot": 23,
+              "Far upper sleeve": 0,
+              "Far forearm": 0,
+              "Far hand": 3,
+              "Near thigh": 0,
+              "Near shin": 0,
+              "Near boot": 19,
+              "Torso": 35,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 5,
+              "Near hand": 17
+            }
+          },
+          "phase": "Down B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              15,
+              21
+            ],
+            "torso": [
+              15,
+              16
+            ],
+            "neck": [
+              15,
+              14
+            ],
+            "head": [
+              15,
+              10
+            ],
+            "far-thigh": [
+              15,
+              20
+            ],
+            "far-shin": [
+              17,
+              23
+            ],
+            "far-foot": [
+              18,
+              26
+            ],
+            "far-upper-arm": [
+              17,
+              16
+            ],
+            "far-forearm": [
+              16,
+              18
+            ],
+            "far-hand": [
+              16,
+              22
+            ],
+            "near-thigh": [
+              14,
+              21
+            ],
+            "near-shin": [
+              13,
+              23
+            ],
+            "near-foot": [
+              13,
+              24
+            ],
+            "near-upper-arm": [
+              14,
+              16
+            ],
+            "near-forearm": [
+              15,
+              18
+            ],
+            "near-hand": [
+              16,
+              21
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "3ff923dedb610d8eb972390f6df0904bd044d801beac8ed16512d3f936163130",
+          "bounds": {
+            "x": 11,
+            "y": 3,
+            "w": 11,
+            "h": 26
+          },
+          "components": [
+            197
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 8,
+                "sole": [
+                  16.5,
+                  28
+                ],
+                "solePixelCount": 4
+              },
+              "near": {
+                "visibleCount": 22,
+                "sole": [
+                  16,
+                  27
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 1,
+              "Far boot": 8,
+              "Far upper sleeve": 0,
+              "Far forearm": 0,
+              "Far hand": 2,
+              "Near thigh": 2,
+              "Near shin": 6,
+              "Near boot": 22,
+              "Torso": 35,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 9,
+              "Near hand": 17
+            }
+          },
+          "phase": "Passing B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              15,
+              19
+            ],
+            "torso": [
+              15,
+              14
+            ],
+            "neck": [
+              15,
+              12
+            ],
+            "head": [
+              15,
+              8
+            ],
+            "far-thigh": [
+              15,
+              18
+            ],
+            "far-shin": [
+              16,
+              22
+            ],
+            "far-foot": [
+              16,
+              26
+            ],
+            "far-upper-arm": [
+              17,
+              14
+            ],
+            "far-forearm": [
+              16,
+              16
+            ],
+            "far-hand": [
+              17,
+              20
+            ],
+            "near-thigh": [
+              14,
+              19
+            ],
+            "near-shin": [
+              17,
+              22
+            ],
+            "near-foot": [
+              16,
+              25
+            ],
+            "near-upper-arm": [
+              14,
+              14
+            ],
+            "near-forearm": [
+              13,
+              16
+            ],
+            "near-hand": [
+              14,
+              20
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "403a8d2eb98db61a50a915bf58e648075e9286715c231bf3685455fe80eca6f2",
+          "bounds": {
+            "x": 11,
+            "y": 4,
+            "w": 11,
+            "h": 25
+          },
+          "components": [
+            221
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 19,
+                "sole": [
+                  14.5,
+                  28
+                ],
+                "solePixelCount": 4
+              },
+              "near": {
+                "visibleCount": 24,
+                "sole": [
+                  18.5,
+                  28
+                ],
+                "solePixelCount": 4
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 0,
+              "Far shin": 2,
+              "Far boot": 19,
+              "Far upper sleeve": 0,
+              "Far forearm": 0,
+              "Far hand": 8,
+              "Near thigh": 3,
+              "Near shin": 7,
+              "Near boot": 24,
+              "Torso": 37,
+              "Neck": 0,
+              "Head": 36,
+              "Hair": 47,
+              "Near upper sleeve": 12,
+              "Near forearm": 9,
+              "Near hand": 17
+            }
+          },
+          "phase": "Swing A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              15,
+              20
+            ],
+            "torso": [
+              15,
+              15
+            ],
+            "neck": [
+              15,
+              13
+            ],
+            "head": [
+              15,
+              9
+            ],
+            "far-thigh": [
+              15,
+              19
+            ],
+            "far-shin": [
+              14,
+              22
+            ],
+            "far-foot": [
+              14,
+              26
+            ],
+            "far-upper-arm": [
+              17,
+              15
+            ],
+            "far-forearm": [
+              16,
+              17
+            ],
+            "far-hand": [
+              19,
+              20
+            ],
+            "near-thigh": [
+              14,
+              20
+            ],
+            "near-shin": [
+              17,
+              23
+            ],
+            "near-foot": [
+              18,
+              26
+            ],
+            "near-upper-arm": [
+              14,
+              15
+            ],
+            "near-forearm": [
+              12,
+              17
+            ],
+            "near-hand": [
+              13,
+              21
+            ]
+          }
+        }
+      ],
+      "support": [
+        {
+          "index": 0,
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            19.5,
+            29
+          ],
+          "visible": [
+            19.5,
+            29
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 1,
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            17.5,
+            29
+          ],
+          "visible": [
+            17.5,
+            29
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 2,
+          "role": "near",
+          "phase": 2,
+          "sole": [
+            15.5,
+            29
+          ],
+          "visible": [
+            15.5,
+            29
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 4,
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            20.5,
+            28
+          ],
+          "visible": [
+            20.5,
+            28
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 5,
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            18.5,
+            28
+          ],
+          "visible": [
+            18.5,
+            28
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 6,
+          "role": "far",
+          "phase": 2,
+          "sole": [
+            16.5,
+            28
+          ],
+          "visible": [
+            16.5,
+            28
+          ],
+          "visiblePixels": 4
+        }
+      ],
+      "detachedComponentFrames": 0,
+      "id": "46234e9c-297"
+    },
+    "up": {
+      "direction": "up",
+      "anchor": [
+        0.5,
+        0.90625
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "tag": "idle",
+          "duration": 400,
+          "hash": "256207d6ba4b72861134f5ee22fa9ddcf579046addade26b9cf245d6a7912376",
+          "bounds": {
+            "x": 8,
+            "y": 4,
+            "w": 17,
+            "h": 26
+          },
+          "components": [
+            295
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 21,
+                "sole": [
+                  19,
+                  29
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 21,
+                "sole": [
+                  12,
+                  29
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 8,
+              "Far shin": 12,
+              "Far boot": 21,
+              "Near thigh": 3,
+              "Near shin": 9,
+              "Near boot": 21,
+              "Far upper sleeve": 11,
+              "Far forearm": 5,
+              "Far hand": 19,
+              "Near upper sleeve": 10,
+              "Near forearm": 3,
+              "Near hand": 20,
+              "Torso": 71,
+              "Neck": 0,
+              "Head": 14,
+              "Hair": 68
+            }
+          },
+          "phase": null,
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              20
+            ],
+            "torso": [
+              16,
+              15
+            ],
+            "neck": [
+              15,
+              13
+            ],
+            "head": [
+              15,
+              9
+            ],
+            "far-thigh": [
+              19,
+              20
+            ],
+            "far-shin": [
+              19,
+              23
+            ],
+            "far-foot": [
+              19,
+              27
+            ],
+            "far-upper-arm": [
+              21,
+              15
+            ],
+            "far-forearm": [
+              21,
+              18
+            ],
+            "far-hand": [
+              21,
+              22
+            ],
+            "near-thigh": [
+              13,
+              20
+            ],
+            "near-shin": [
+              13,
+              23
+            ],
+            "near-foot": [
+              13,
+              27
+            ],
+            "near-upper-arm": [
+              10,
+              15
+            ],
+            "near-forearm": [
+              10,
+              18
+            ],
+            "near-hand": [
+              10,
+              22
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "e4acb66f173d70698aea78e9980ce0ea98eecfd023e655c53ef9dc3bfaeaad7a",
+          "bounds": {
+            "x": 8,
+            "y": 4,
+            "w": 17,
+            "h": 25
+          },
+          "components": [
+            260
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 21,
+                "sole": [
+                  19,
+                  28
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 16,
+                "sole": [
+                  12,
+                  25
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 8,
+              "Far shin": 6,
+              "Far boot": 21,
+              "Near thigh": 0,
+              "Near shin": 0,
+              "Near boot": 16,
+              "Far upper sleeve": 7,
+              "Far forearm": 5,
+              "Far hand": 12,
+              "Near upper sleeve": 9,
+              "Near forearm": 11,
+              "Near hand": 12,
+              "Torso": 71,
+              "Neck": 0,
+              "Head": 14,
+              "Hair": 68
+            }
+          },
+          "phase": "Contact A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              20
+            ],
+            "torso": [
+              16,
+              15
+            ],
+            "neck": [
+              15,
+              13
+            ],
+            "head": [
+              15,
+              9
+            ],
+            "far-thigh": [
+              18,
+              20
+            ],
+            "far-shin": [
+              18,
+              23
+            ],
+            "far-foot": [
+              19,
+              26
+            ],
+            "far-upper-arm": [
+              22,
+              15
+            ],
+            "far-forearm": [
+              22,
+              16
+            ],
+            "far-hand": [
+              22,
+              19
+            ],
+            "near-thigh": [
+              13,
+              20
+            ],
+            "near-shin": [
+              13,
+              21
+            ],
+            "near-foot": [
+              12,
+              23
+            ],
+            "near-upper-arm": [
+              10,
+              15
+            ],
+            "near-forearm": [
+              10,
+              17
+            ],
+            "near-hand": [
+              10,
+              22
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "4db978d53bd0b42fd47f95f57c4a32dde533fa0b01a069d5cd6db4ea75d97a98",
+          "bounds": {
+            "x": 8,
+            "y": 5,
+            "w": 17,
+            "h": 23
+          },
+          "components": [
+            258
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 21,
+                "sole": [
+                  19,
+                  27
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 21,
+                "sole": [
+                  12,
+                  27
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 3,
+              "Far shin": 1,
+              "Far boot": 21,
+              "Near thigh": 1,
+              "Near shin": 2,
+              "Near boot": 21,
+              "Far upper sleeve": 7,
+              "Far forearm": 9,
+              "Far hand": 12,
+              "Near upper sleeve": 9,
+              "Near forearm": 7,
+              "Near hand": 12,
+              "Torso": 71,
+              "Neck": 0,
+              "Head": 14,
+              "Hair": 68
+            }
+          },
+          "phase": "Down A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              21
+            ],
+            "torso": [
+              16,
+              16
+            ],
+            "neck": [
+              15,
+              14
+            ],
+            "head": [
+              15,
+              10
+            ],
+            "far-thigh": [
+              18,
+              21
+            ],
+            "far-shin": [
+              18,
+              23
+            ],
+            "far-foot": [
+              19,
+              25
+            ],
+            "far-upper-arm": [
+              22,
+              16
+            ],
+            "far-forearm": [
+              22,
+              17
+            ],
+            "far-hand": [
+              22,
+              21
+            ],
+            "near-thigh": [
+              13,
+              21
+            ],
+            "near-shin": [
+              13,
+              23
+            ],
+            "near-foot": [
+              12,
+              25
+            ],
+            "near-upper-arm": [
+              10,
+              16
+            ],
+            "near-forearm": [
+              10,
+              18
+            ],
+            "near-hand": [
+              10,
+              22
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "fa0420d4847fc5aad05520d7df5789955e8dbf1ce45448a3ed3e0d1cc8445d0b",
+          "bounds": {
+            "x": 8,
+            "y": 3,
+            "w": 17,
+            "h": 27
+          },
+          "components": [
+            283
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 21,
+                "sole": [
+                  19,
+                  26
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 21,
+                "sole": [
+                  12,
+                  29
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 3,
+              "Far shin": 5,
+              "Far boot": 21,
+              "Near thigh": 12,
+              "Near shin": 11,
+              "Near boot": 21,
+              "Far upper sleeve": 11,
+              "Far forearm": 10,
+              "Far hand": 12,
+              "Near upper sleeve": 6,
+              "Near forearm": 6,
+              "Near hand": 12,
+              "Torso": 71,
+              "Neck": 0,
+              "Head": 14,
+              "Hair": 68
+            }
+          },
+          "phase": "Passing A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              14
+            ],
+            "neck": [
+              15,
+              12
+            ],
+            "head": [
+              15,
+              8
+            ],
+            "far-thigh": [
+              18,
+              19
+            ],
+            "far-shin": [
+              18,
+              21
+            ],
+            "far-foot": [
+              19,
+              24
+            ],
+            "far-upper-arm": [
+              22,
+              14
+            ],
+            "far-forearm": [
+              22,
+              16
+            ],
+            "far-hand": [
+              22,
+              20
+            ],
+            "near-thigh": [
+              13,
+              19
+            ],
+            "near-shin": [
+              13,
+              23
+            ],
+            "near-foot": [
+              12,
+              27
+            ],
+            "near-upper-arm": [
+              10,
+              14
+            ],
+            "near-forearm": [
+              10,
+              15
+            ],
+            "near-hand": [
+              10,
+              19
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "9485d003a4e6bf0eb0bcc772e0b552b688759d997a7601d8d4e6fe4d8d4b304c",
+          "bounds": {
+            "x": 8,
+            "y": 4,
+            "w": 17,
+            "h": 26
+          },
+          "components": [
+            268
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 20,
+                "sole": [
+                  19,
+                  25
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 21,
+                "sole": [
+                  12,
+                  29
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 1,
+              "Far shin": 0,
+              "Far boot": 20,
+              "Near thigh": 8,
+              "Near shin": 11,
+              "Near boot": 21,
+              "Far upper sleeve": 11,
+              "Far forearm": 10,
+              "Far hand": 12,
+              "Near upper sleeve": 6,
+              "Near forearm": 3,
+              "Near hand": 12,
+              "Torso": 71,
+              "Neck": 0,
+              "Head": 14,
+              "Hair": 68
+            }
+          },
+          "phase": "Swing B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              20
+            ],
+            "torso": [
+              16,
+              15
+            ],
+            "neck": [
+              15,
+              13
+            ],
+            "head": [
+              15,
+              9
+            ],
+            "far-thigh": [
+              18,
+              20
+            ],
+            "far-shin": [
+              18,
+              21
+            ],
+            "far-foot": [
+              19,
+              23
+            ],
+            "far-upper-arm": [
+              22,
+              15
+            ],
+            "far-forearm": [
+              22,
+              17
+            ],
+            "far-hand": [
+              22,
+              21
+            ],
+            "near-thigh": [
+              13,
+              20
+            ],
+            "near-shin": [
+              13,
+              23
+            ],
+            "near-foot": [
+              12,
+              27
+            ],
+            "near-upper-arm": [
+              10,
+              15
+            ],
+            "near-forearm": [
+              10,
+              16
+            ],
+            "near-hand": [
+              10,
+              19
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "daac1ec0bdfc9001cc87c1e216b1ef956cf7aa2218acd2c28ba10710b432147f",
+          "bounds": {
+            "x": 8,
+            "y": 4,
+            "w": 17,
+            "h": 25
+          },
+          "components": [
+            268
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 19,
+                "sole": [
+                  19,
+                  25
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 21,
+                "sole": [
+                  12,
+                  28
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 1,
+              "Far shin": 0,
+              "Far boot": 19,
+              "Near thigh": 8,
+              "Near shin": 7,
+              "Near boot": 21,
+              "Far upper sleeve": 11,
+              "Far forearm": 15,
+              "Far hand": 12,
+              "Near upper sleeve": 6,
+              "Near forearm": 3,
+              "Near hand": 12,
+              "Torso": 71,
+              "Neck": 0,
+              "Head": 14,
+              "Hair": 68
+            }
+          },
+          "phase": "Contact B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              20
+            ],
+            "torso": [
+              16,
+              15
+            ],
+            "neck": [
+              15,
+              13
+            ],
+            "head": [
+              15,
+              9
+            ],
+            "far-thigh": [
+              18,
+              20
+            ],
+            "far-shin": [
+              18,
+              21
+            ],
+            "far-foot": [
+              19,
+              23
+            ],
+            "far-upper-arm": [
+              22,
+              15
+            ],
+            "far-forearm": [
+              22,
+              17
+            ],
+            "far-hand": [
+              22,
+              22
+            ],
+            "near-thigh": [
+              13,
+              20
+            ],
+            "near-shin": [
+              13,
+              23
+            ],
+            "near-foot": [
+              12,
+              26
+            ],
+            "near-upper-arm": [
+              10,
+              15
+            ],
+            "near-forearm": [
+              10,
+              16
+            ],
+            "near-hand": [
+              10,
+              19
+            ]
+          }
+        },
+        {
+          "index": 6,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "96f09fd1bb112e53c1efe1833f83ac8f2ed5827834219726aff137f81887717a",
+          "bounds": {
+            "x": 8,
+            "y": 5,
+            "w": 17,
+            "h": 23
+          },
+          "components": [
+            260
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 21,
+                "sole": [
+                  19,
+                  27
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 21,
+                "sole": [
+                  12,
+                  27
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 3,
+              "Far shin": 1,
+              "Far boot": 21,
+              "Near thigh": 2,
+              "Near shin": 2,
+              "Near boot": 21,
+              "Far upper sleeve": 11,
+              "Far forearm": 10,
+              "Far hand": 12,
+              "Near upper sleeve": 6,
+              "Near forearm": 6,
+              "Near hand": 12,
+              "Torso": 71,
+              "Neck": 0,
+              "Head": 14,
+              "Hair": 68
+            }
+          },
+          "phase": "Down B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              21
+            ],
+            "torso": [
+              16,
+              16
+            ],
+            "neck": [
+              15,
+              14
+            ],
+            "head": [
+              15,
+              10
+            ],
+            "far-thigh": [
+              18,
+              21
+            ],
+            "far-shin": [
+              18,
+              23
+            ],
+            "far-foot": [
+              19,
+              25
+            ],
+            "far-upper-arm": [
+              22,
+              16
+            ],
+            "far-forearm": [
+              22,
+              18
+            ],
+            "far-hand": [
+              22,
+              22
+            ],
+            "near-thigh": [
+              13,
+              21
+            ],
+            "near-shin": [
+              13,
+              23
+            ],
+            "near-foot": [
+              12,
+              25
+            ],
+            "near-upper-arm": [
+              10,
+              16
+            ],
+            "near-forearm": [
+              10,
+              17
+            ],
+            "near-hand": [
+              10,
+              21
+            ]
+          }
+        },
+        {
+          "index": 7,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "9ba0bcbfe0ba7d1f951ccbd83b2b2bd4ae7a57d4ecde7a4af6e45a1321e13fcc",
+          "bounds": {
+            "x": 8,
+            "y": 3,
+            "w": 17,
+            "h": 27
+          },
+          "components": [
+            280
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 21,
+                "sole": [
+                  19,
+                  29
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 21,
+                "sole": [
+                  12,
+                  26
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 13,
+              "Far shin": 10,
+              "Far boot": 21,
+              "Near thigh": 1,
+              "Near shin": 5,
+              "Near boot": 21,
+              "Far upper sleeve": 7,
+              "Far forearm": 9,
+              "Far hand": 12,
+              "Near upper sleeve": 9,
+              "Near forearm": 7,
+              "Near hand": 12,
+              "Torso": 71,
+              "Neck": 0,
+              "Head": 14,
+              "Hair": 68
+            }
+          },
+          "phase": "Passing B",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              19
+            ],
+            "torso": [
+              16,
+              14
+            ],
+            "neck": [
+              15,
+              12
+            ],
+            "head": [
+              15,
+              8
+            ],
+            "far-thigh": [
+              18,
+              19
+            ],
+            "far-shin": [
+              18,
+              23
+            ],
+            "far-foot": [
+              19,
+              27
+            ],
+            "far-upper-arm": [
+              22,
+              14
+            ],
+            "far-forearm": [
+              22,
+              15
+            ],
+            "far-hand": [
+              22,
+              19
+            ],
+            "near-thigh": [
+              13,
+              19
+            ],
+            "near-shin": [
+              13,
+              21
+            ],
+            "near-foot": [
+              12,
+              24
+            ],
+            "near-upper-arm": [
+              10,
+              14
+            ],
+            "near-forearm": [
+              10,
+              16
+            ],
+            "near-hand": [
+              10,
+              20
+            ]
+          }
+        },
+        {
+          "index": 8,
+          "tag": "walk",
+          "duration": 83,
+          "hash": "b67d7c8a2256e7a73bfb3cb382a9a052433a0bba3ea9ffdfd12883ec3d6c0912",
+          "bounds": {
+            "x": 8,
+            "y": 4,
+            "w": 17,
+            "h": 26
+          },
+          "components": [
+            262
+          ],
+          "ownership": {
+            "boots": {
+              "far": {
+                "visibleCount": 21,
+                "sole": [
+                  19,
+                  29
+                ],
+                "solePixelCount": 3
+              },
+              "near": {
+                "visibleCount": 18,
+                "sole": [
+                  12,
+                  25
+                ],
+                "solePixelCount": 3
+              }
+            },
+            "layerCounts": {
+              "Far thigh": 8,
+              "Far shin": 10,
+              "Far boot": 21,
+              "Near thigh": 0,
+              "Near shin": 0,
+              "Near boot": 18,
+              "Far upper sleeve": 7,
+              "Far forearm": 5,
+              "Far hand": 12,
+              "Near upper sleeve": 9,
+              "Near forearm": 7,
+              "Near hand": 12,
+              "Torso": 71,
+              "Neck": 0,
+              "Head": 14,
+              "Hair": 68
+            }
+          },
+          "phase": "Swing A",
+          "joints": {
+            "root": [
+              16,
+              29
+            ],
+            "hips": [
+              16,
+              20
+            ],
+            "torso": [
+              16,
+              15
+            ],
+            "neck": [
+              15,
+              13
+            ],
+            "head": [
+              15,
+              9
+            ],
+            "far-thigh": [
+              18,
+              20
+            ],
+            "far-shin": [
+              18,
+              23
+            ],
+            "far-foot": [
+              19,
+              27
+            ],
+            "far-upper-arm": [
+              22,
+              15
+            ],
+            "far-forearm": [
+              22,
+              16
+            ],
+            "far-hand": [
+              22,
+              19
+            ],
+            "near-thigh": [
+              13,
+              20
+            ],
+            "near-shin": [
+              13,
+              21
+            ],
+            "near-foot": [
+              12,
+              23
+            ],
+            "near-upper-arm": [
+              10,
+              15
+            ],
+            "near-forearm": [
+              10,
+              17
+            ],
+            "near-hand": [
+              10,
+              21
+            ]
+          }
+        }
+      ],
+      "support": [
+        {
+          "index": 0,
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            12,
+            25
+          ],
+          "visible": [
+            12,
+            25
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 1,
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            12,
+            27
+          ],
+          "visible": [
+            12,
+            27
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 2,
+          "role": "near",
+          "phase": 2,
+          "sole": [
+            12,
+            29
+          ],
+          "visible": [
+            12,
+            29
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 4,
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            19,
+            25
+          ],
+          "visible": [
+            19,
+            25
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 5,
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            19,
+            27
+          ],
+          "visible": [
+            19,
+            27
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 6,
+          "role": "far",
+          "phase": 2,
+          "sole": [
+            19,
+            29
+          ],
+          "visible": [
+            19,
+            29
+          ],
+          "visiblePixels": 3
+        }
+      ],
+      "detachedComponentFrames": 0,
+      "id": "b8fb6f6f-9a1"
+    }
+  },
+  "drift": [
+    {
+      "d": "down",
+      "role": "near",
+      "authoredWorldSoleDrift": 0.015999999999998238,
+      "visibleWorldSoleDrift": 0.015999999999998238,
+      "visibleSupportFrames": 3,
+      "visibleSoleOcclusionCaution": false,
+      "samples": [
+        {
+          "index": 0,
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            19,
+            29
+          ],
+          "visible": [
+            19,
+            29
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 1,
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            19,
+            27
+          ],
+          "visible": [
+            19,
+            27
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 2,
+          "role": "near",
+          "phase": 2,
+          "sole": [
+            19,
+            25
+          ],
+          "visible": [
+            19,
+            25
+          ],
+          "visiblePixels": 3
+        }
+      ]
+    },
+    {
+      "d": "down",
+      "role": "far",
+      "authoredWorldSoleDrift": 0.016000000000005343,
+      "visibleWorldSoleDrift": 0.016000000000005343,
+      "visibleSupportFrames": 3,
+      "visibleSoleOcclusionCaution": false,
+      "samples": [
+        {
+          "index": 4,
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            12,
+            29
+          ],
+          "visible": [
+            12,
+            29
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 5,
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            12,
+            27
+          ],
+          "visible": [
+            12,
+            27
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 6,
+          "role": "far",
+          "phase": 2,
+          "sole": [
+            12,
+            25
+          ],
+          "visible": [
+            12,
+            25
+          ],
+          "visiblePixels": 3
+        }
+      ]
+    },
+    {
+      "d": "left",
+      "role": "near",
+      "authoredWorldSoleDrift": 0.016000000000000014,
+      "visibleWorldSoleDrift": 0.016000000000000014,
+      "visibleSupportFrames": 3,
+      "visibleSoleOcclusionCaution": false,
+      "samples": [
+        {
+          "index": 0,
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            11.5,
+            29
+          ],
+          "visible": [
+            11.5,
+            29
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 1,
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            13.5,
+            29
+          ],
+          "visible": [
+            13.5,
+            29
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 2,
+          "role": "near",
+          "phase": 2,
+          "sole": [
+            15.5,
+            29
+          ],
+          "visible": [
+            15.5,
+            29
+          ],
+          "visiblePixels": 4
+        }
+      ]
+    },
+    {
+      "d": "left",
+      "role": "far",
+      "authoredWorldSoleDrift": 0.016000000000000014,
+      "visibleWorldSoleDrift": 0.016000000000000014,
+      "visibleSupportFrames": 3,
+      "visibleSoleOcclusionCaution": false,
+      "samples": [
+        {
+          "index": 4,
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            10.5,
+            28
+          ],
+          "visible": [
+            10.5,
+            28
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 5,
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            12.5,
+            28
+          ],
+          "visible": [
+            12.5,
+            28
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 6,
+          "role": "far",
+          "phase": 2,
+          "sole": [
+            14.5,
+            28
+          ],
+          "visible": [
+            14.5,
+            28
+          ],
+          "visiblePixels": 4
+        }
+      ]
+    },
+    {
+      "d": "right",
+      "role": "near",
+      "authoredWorldSoleDrift": 0.015999999999998238,
+      "visibleWorldSoleDrift": 0.015999999999998238,
+      "visibleSupportFrames": 3,
+      "visibleSoleOcclusionCaution": false,
+      "samples": [
+        {
+          "index": 0,
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            19.5,
+            29
+          ],
+          "visible": [
+            19.5,
+            29
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 1,
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            17.5,
+            29
+          ],
+          "visible": [
+            17.5,
+            29
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 2,
+          "role": "near",
+          "phase": 2,
+          "sole": [
+            15.5,
+            29
+          ],
+          "visible": [
+            15.5,
+            29
+          ],
+          "visiblePixels": 4
+        }
+      ]
+    },
+    {
+      "d": "right",
+      "role": "far",
+      "authoredWorldSoleDrift": 0.01600000000000179,
+      "visibleWorldSoleDrift": 0.01600000000000179,
+      "visibleSupportFrames": 3,
+      "visibleSoleOcclusionCaution": false,
+      "samples": [
+        {
+          "index": 4,
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            20.5,
+            28
+          ],
+          "visible": [
+            20.5,
+            28
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 5,
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            18.5,
+            28
+          ],
+          "visible": [
+            18.5,
+            28
+          ],
+          "visiblePixels": 4
+        },
+        {
+          "index": 6,
+          "role": "far",
+          "phase": 2,
+          "sole": [
+            16.5,
+            28
+          ],
+          "visible": [
+            16.5,
+            28
+          ],
+          "visiblePixels": 4
+        }
+      ]
+    },
+    {
+      "d": "up",
+      "role": "near",
+      "authoredWorldSoleDrift": 0.015999999999998238,
+      "visibleWorldSoleDrift": 0.015999999999998238,
+      "visibleSupportFrames": 3,
+      "visibleSoleOcclusionCaution": false,
+      "samples": [
+        {
+          "index": 0,
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            12,
+            25
+          ],
+          "visible": [
+            12,
+            25
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 1,
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            12,
+            27
+          ],
+          "visible": [
+            12,
+            27
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 2,
+          "role": "near",
+          "phase": 2,
+          "sole": [
+            12,
+            29
+          ],
+          "visible": [
+            12,
+            29
+          ],
+          "visiblePixels": 3
+        }
+      ]
+    },
+    {
+      "d": "up",
+      "role": "far",
+      "authoredWorldSoleDrift": 0.01600000000000179,
+      "visibleWorldSoleDrift": 0.01600000000000179,
+      "visibleSupportFrames": 3,
+      "visibleSoleOcclusionCaution": false,
+      "samples": [
+        {
+          "index": 4,
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            19,
+            25
+          ],
+          "visible": [
+            19,
+            25
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 5,
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            19,
+            27
+          ],
+          "visible": [
+            19,
+            27
+          ],
+          "visiblePixels": 3
+        },
+        {
+          "index": 6,
+          "role": "far",
+          "phase": 2,
+          "sole": [
+            19,
+            29
+          ],
+          "visible": [
+            19,
+            29
+          ],
+          "visiblePixels": 3
+        }
+      ]
+    }
+  ],
+  "frameMs": 83,
+  "worldSpeed": 24,
+  "phases": [
+    "Contact A",
+    "Down A",
+    "Passing A",
+    "Swing B",
+    "Contact B",
+    "Down B",
+    "Passing B",
+    "Swing A"
+  ],
+  "authoredRenderExact": 36
+}
