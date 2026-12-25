@@ -1,0 +1,41 @@
+// Fixed editorial arrangement of a test village; asset IDs are read from each
+// actual pilot manifest (random native IDs are not hardcoded in the scene plan).
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+const [buildDir,treeDir,charDir,charRoots,output]=process.argv.slice(2);
+if(!output)throw Error('Usage: layout.mjs BUILDING_DIR TREE_DIR CHARACTER_DIR CHAR_ROOTS_JSON OUT_LAYOUT_JSON');
+const read=(file)=>JSON.parse(fs.readFileSync(file));const building=read(path.join(buildDir,'manifest.json')),tree=read(path.join(treeDir,'manifest.json'));
+const chars=read(charRoots);assert.ok(chars.player&&chars.other&&chars.portable&&chars.assetIds.length>=8);
+const baseAssetIds=['d90ae8e5-e98','0ea42091-ebe','1232b166-163','6ee279aa-f30'];
+const quiet=['2a23028e-897','4bf013c1-269','5e7e98b6-297','7e262054-586','afe11ed0-b51','1086df14-9bc'];
+const herb=['bef40d06-9d8','534858a7-047','ee6cf748-969','d3a92846-526'];
+const sources=[{file:'sample/asset-production-pro/pilot12-undergrowth/woodland-undergrowth.spriteforge',assetIds:[...quiet,...herb]},
+ {file:path.join(buildDir,'night-architecture.spriteforge'),assetIds:building.assets.map(a=>a.assetId)},
+ {file:path.join(treeDir,'riverside-grove.spriteforge'),assetIds:[...tree.assets.map(a=>a.id),...Object.values(tree.sourceModules).map(a=>a.id)]},
+ {file:path.join(charDir,chars.portable),assetIds:chars.assetIds}];
+const terrain={foregroundAssetId:quiet[5],foregroundVariantAssetIds:quiet.slice(3,5),backgroundAssetId:quiet[1],backgroundVariantAssetIds:[quiet[0],quiet[2]]};
+const p=(x,y,width)=>({x,y,width}),props=[];
+const house=(slug,x,y)=>{const a=building.assets.find(a=>a.slug===slug);assert.ok(a,slug);props.push({id:a.assetId,role:'building',x,y,anchor:a.groundAnchor,sourceLighting:'Upper left',sourcePerspective:'Three-quarter',allowPartialAlpha:false,physicalBoundsCells:{width:[2.5,6.5],height:[2,5.5]}})};
+const arbor=(slug,x,y)=>{const a=tree.assets.find(a=>a.slug===slug);assert.ok(a,slug);props.push({id:a.id,role:'tree',x,y,anchor:a.anchor,sourceLighting:'Upper left',sourcePerspective:'Three-quarter',physicalBoundsCells:{width:[0.75,3.5],height:[1.5,4]},collision:{width:12,height:8}})};
+const prop=(id,role,x,y,collision,allowPartialAlpha=false)=>props.push({id,role,x,y,...(collision?{collision}:{}),allowPartialAlpha});
+// Tall trees frame the buildings from behind; near trees form irregular clusters.
+arbor('lombardy-poplar',73,120);arbor('wind-shaped-poplar',267,113);arbor('weeping-willow',454,135);arbor('lombardy-poplar',692,145);
+house('barn',148,203);house('chapel',384,184);house('workshop',604,216);
+arbor('storm-snag',60,347);arbor('weeping-willow',699,367);arbor('wind-shaped-poplar',493,447);arbor('storm-snag',111,478);
+prop(baseAssetIds[0],'well',441,315,{width:34,height:18},true);prop(baseAssetIds[1],'rock',638,438,{width:16,height:9},true);prop(baseAssetIds[1],'rock',99,142,{width:15,height:8},true);
+prop(baseAssetIds[2],'fence',89,223,{width:29,height:5},true);prop(baseAssetIds[2],'fence',121,223,{width:29,height:5},true);
+prop(baseAssetIds[3],'workbench',640,250,{width:39,height:17},true);
+prop(herb[0],'fern',57,319);prop(herb[0],'fern',702,346);prop(herb[2],'flower',425,290);prop(herb[1],'tuft',351,206);prop(herb[3],'bush',505,416);prop(herb[3],'bush',76,151);prop(herb[1],'tuft',604,453);prop(herb[2],'flower',164,466);prop(herb[0],'fern',210,182);prop(herb[2],'flower',686,245);
+// The second body is shown at native scale as an idle prop for comparison,
+// not as an NPC with simulated AI. Its full directional set is also audited.
+prop(chars.other,'character',500,280);
+const layout={columns:24,rows:17,spawn:[11,13],sources,baseAssetIds,terrain,props,player:{id:chars.player},additionalCharacterIds:[chars.other],paths:[
+ [p(0,290,19),p(94,288,23),p(201,261,29),p(350,285,31),p(478,268,27),p(590,276,25),p(686,266,20),p(767,285,18)],
+ [p(351,543,20),p(359,466,25),p(345,391,27),p(339,336,29),p(350,285,31)],
+ [p(201,261,25),p(157,242,24),p(148,199,21)],
+ [p(350,285,27),p(364,248,22),p(378,211,20),p(395,187,19)],
+ [p(590,276,25),p(594,242,22),p(604,213,20)],
+ [p(339,336,26),p(395,331,22),p(425,313,20)]
+]};
+fs.writeFileSync(output,JSON.stringify(layout,null,2)+'\n');
