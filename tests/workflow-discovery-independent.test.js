@@ -160,8 +160,22 @@ const terrainCollisionAdditions={
  'scene.prop_brush.preview':'f0510463407bfbb51836b5e8be51f8cc0055091f0ce314cffd8e78d716f414c2',
  'scene.prop_brush_preset.preview':'273ccf9c6444864e6f1e357acbe97cf826343cf9ab7c36c849516d00281d4652',
 }
+// Reviewed optional projected graph input; no new registered tools.
+const worldGraphAdditions={
+ 'scene.stage.preview':'874d10173448dfba0a78559152e639b5c6f55aac246070a8abe474bc74fc9fad',
+ 'scene.stage.compare_styles':'806c6d135de81eda7c42922c9743b90287d25e6c12e24480912f0b3fed8c5336',
+ 'scene.stage.save':'23a8c57daf6262768abf5a8e189a1e648f99ef6ec501a028db244b2e37e4cb3e',
+ 'scene.stage.export':'2272b2b4c1c9d4eafe35535929c0d3ddcda0b4996b4b47ad8d4a4679f82a2913',
+}
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(worldGraphAdditions,x.name)){
+  assert.equal(hash(schema),worldGraphAdditions[x.name],x.name+' reviewed graph scene opt-in')
+  const scene=schema.properties.scene
+  const h={type:'string',pattern:'^[a-f0-9]{64}$'}
+  assert.deepEqual(scene.properties.worldGraph,{type:'object',properties:{waterMotion:{type:'boolean'},binding:{type:'object',properties:{terrain:h,recipe:h,graph:h,routing:h},required:['terrain','recipe','graph','routing'],additionalProperties:false}},additionalProperties:false})
+  assert.ok(!scene.required.includes('worldGraph'));delete scene.properties.worldGraph
+ }
  if(Object.hasOwn(terrainCollisionAdditions,x.name)){
   assert.equal(hash(schema),terrainCollisionAdditions[x.name],x.name+' reviewed terrain collision opt-in')
   const scene=schema.properties.scene,coord={type:'integer',minimum:0,maximum:31}
@@ -411,7 +425,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1987),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

@@ -19,6 +19,7 @@ import {drawInitialCultivation} from './scene-cultivation.js'
 import {scenePropAnimationPlan,scenePropAnimationMaxPixels} from '../public/scene-prop-animation.js'
 import {bindLinkedSceneRenderer} from './scene-linked-refresh.js'
 import {sceneEffectiveBlocked} from '../public/scene-terrain-collision.js'
+import {worldGraphSchema,prepareWorldSceneStage,worldSceneEngineFiles,validateGraphSceneBudget} from './scene-world-stage.js'
 
 const tileSize = 32
 const stageSize = 32
@@ -39,7 +40,8 @@ export const sceneSchema = z.strictObject({
   blocked: z.array(cell).max(stageSize ** 2),
   terrainCollision: z.strictObject({blockedClass:z.enum(['0','1']),passable:z.array(cell).max(stageSize ** 2)}).optional(),
 })
-const fields = { scene: sceneSchema.optional(), assetId: id.optional() }
+export const sceneStageSchema=sceneSchema.extend({worldGraph:worldGraphSchema.optional()})
+const fields = { scene: sceneStageSchema.optional(), assetId: id.optional() }
 
 // Native Scene preview blits at whole-pixel coordinates. An explicitly
 // authored anchor must resolve to exact native pixels, not be rounded from
@@ -190,9 +192,13 @@ export function prepareSceneStage(ctx, o) {
   const {p,store} = ctx
   const saved = o.assetId ? findAsset(p,o.assetId) : null
   check(!saved || saved.sceneStage, 'Choose a saved scene stage')
-  const scene = sceneSchema.parse(saved ? saved.sceneStage : o.scene)
+  const scene = sceneStageSchema.parse(saved ? saved.sceneStage : o.scene)
   check(!(scene.player?.field&&scene.player?.carry),'Native field and native carry are mutually exclusive pilots')
   const map = findAsset(p,scene.mapId)
+  if(scene.worldGraph!==undefined){
+    check(!saved||scene.worldGraph.binding,'Saved graph scene is missing its reviewed source binding')
+    return prepareWorldSceneStage(ctx,scene,map)
+  }
   check(map.atlasId && map.tileSize === tileSize && Array.isArray(map.grid) && map.grid.length,
     'Choose a linked 32px tilemap from Tileset Creator')
   const atlas = findAsset(p,map.atlasId)
@@ -243,9 +249,9 @@ export function prepareSceneStage(ctx, o) {
 
 bindLinkedSceneRenderer(prepareSceneStage)
 export { linkedScenesToRefresh, verifyLinkedSceneSnapshot, refreshLinkedScenePreview } from './scene-linked-refresh.js'
-const publicResult = p => ({ scene:p.scene,width:p.width,height:p.height,tileSize,...(p.scene.terrainCollision?{effectiveBlocked:p.effectiveBlocked}:{}) })
+const publicResult = p => ({ scene:p.scene,width:p.width,height:p.height,tileSize,...(p.scene.terrainCollision?{effectiveBlocked:p.effectiveBlocked}:{}),...(p.graph?{terrainMode:'projected-graph',graph:p.graph}:{}) })
 const example = {scene:{mapId:'existing-tileset-map',spawn:[1,1],blocked:[],props:[]}}
-register('scene.stage.preview','Preview a linked tilemap, static props, blocked cells, player start and optional library player without writing.',
+register('scene.stage.preview','Preview a linked tilemap, static props, blocked cells, player start and optional library player without writing. Opt-in worldGraph previews a saved Terrain World graph with decorative props and connected spawn.',
   fields,example,(ctx,o) => {
     const p=prepareSceneStage(ctx,o)
     return {...publicResult(p),data:png(p.preview).toString('base64'),mimeType:'image/png',fileName:'scene-preview.png'}
@@ -255,6 +261,7 @@ register('scene.stage.compare_styles',
   'Compare the same scene viewport at 1× across five linked styles. Only linked props change; terrain, player and placement stay fixed.',
   {...fields,focusPropIndex:int(0,31).optional()},example,(ctx,o)=>{
     const p=prepareSceneStage(ctx,o)
+    check(!p.graph,'Graph scene style comparison is not supported')
     const w=Math.min(480,p.width), h=Math.min(320,p.height)
     const focus=o.focusPropIndex===undefined?null:p.props[o.focusPropIndex]
     check(o.focusPropIndex===undefined||focus,'Choose a placed prop to focus')
@@ -289,7 +296,8 @@ register('scene.stage.save','Save a new scene, or explicitly update a saved scen
     const p=prepareSceneStage(ctx,o)
     const actors = p.player?.views ? Object.values(p.player.views).map(({asset})=>asset.id) : p.scene.player ? [p.scene.player.assetId] : []
     const references=[...new Set([p.scene.mapId,...p.scene.props.map(prop=>prop.assetId),...(p.scene.pathOverlay?[p.scene.pathOverlay.assetId]:[]),...(p.scene.player?.field?[p.scene.player.field.dugAssetId,p.scene.player.field.wetAssetId]:[]),...(p.scene.player?.field?.cultivation?[p.scene.player.field.cultivation.seedAssetId,p.scene.player.field.cultivation.cropAssetId]:[]),...actors])]
-    const meta={sceneStage:p.scene,references,tileSize}
+    const meta={sceneStage:p.scene,references,...(p.graph?{}:{tileSize})}
+    if(p.graph)validateGraphSceneBudget(ctx.p,{id:o.replaceAssetId,width:p.width,height:p.height})
     if(o.replaceAssetId){
       const target=findAsset(ctx.p,o.replaceAssetId)
       check(target.sceneStage,'Choose a saved scene stage to update')
@@ -311,9 +319,15 @@ register('scene.stage.save','Save a new scene, or explicitly update a saved scen
     return {...publicResult(p),assetId:saved.id}
   })
 
-register('scene.stage.export','Export a playable Godot 4 project or an offline Phaser 4 project, with Idle and Walk and an optional linked four-direction player and Dig action. Phaser needs a linked 32px Tileset Creator map.',
+register('scene.stage.export','Export a playable Godot 4 project or an offline Phaser 4 project, with Idle and Walk and an optional linked four-direction player and Dig action. Native Phaser needs a linked 32px Tileset Creator map. Opt-in worldGraph exports the original route: static Godot/Phaser or animated water in Godot.',
   {...fields,target:z.enum(['godot','phaser']).default('godot')},example,(ctx,o) => {
     const p=prepareSceneStage(ctx,o)
+    if(p.graph){
+      if(o.assetId)check(ctx.store.render(findAsset(ctx.p,o.assetId)).data.equals(p.preview.data),
+        'Saved graph scene preview is stale or edited. Reopen and review the scene before export.')
+      const entries=Object.fromEntries(Object.entries(worldSceneEngineFiles(p,o.target)).map(([name,value])=>[name,typeof value==='string'?Buffer.from(value):value]))
+      return {...publicResult(p),target:o.target,data:zip(entries,{mtime:new Date(2000,0,1)}).toString('base64'),mimeType:'application/zip',fileName:'terrain-graph-scene-'+o.target+'.zip'}
+    }
     const terrain=png(p.terrain)
     const editable=p.player?.field?.terrainExport??p.terrainExport??linkedTerrainExport(ctx,p.map,p.terrain)
     const terrainMode=editable ? 'tilemap' : 'image'

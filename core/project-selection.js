@@ -2,7 +2,8 @@
 // dropped merely because the rendered preview already contains its pixels.
 import { check } from './raster.js'
 import { id, z } from './registry.js'
-import { sceneSchema, prepareSceneStage } from './scene-stage.js'
+import { sceneStageSchema, prepareSceneStage } from './scene-stage.js'
+import {worldSourceSchema,validateGraphSceneBudget} from './scene-world-stage.js'
 import { assetDependencies, styleDependencies } from './project-dependencies.js'
 import { brushPresetsSchema, validateBrushPresets } from './prop-brush-preset-schema.js'
 import { materialBrushPresetsSchema, validateMaterialBrushPresets } from './material-brush-preset-schema.js'
@@ -15,7 +16,7 @@ const known = (value, allowed, label) => {
 const fields = words => new Set(words.split(/\s+/))
 const projectFields = fields('id name assets categories style styleFamilyPalettes styleFamilyFinishes styleFamilyRecipeNames propBrushPresets materialBrushPresets')
 const styleFields = fields('id name version primary secondary atmosphere perspective palette locked tileSize pixelScale worldScale lighting shadow outline outlineColor shading references masters constraints forbidden materials notes renderer rules')
-const assetFields = fields('id name category width height description tags favorite projectId styleId styleVersion pixelScale tileSize worldScale perspective created modified version source license provenance references anchor pivot frames layers status approved selection protectedRegions materialMasks terrainPath modularComponent buildingConstruction variantOverrides clips skeleton poseLibrary gameSockets secondaryMotion directionSet editableAssetOrigin atlasId grid tileset sceneStage seed generator collision nineSlice styleFamily rigs rigProportions validation materialExamples renderProfile generatedPixelHash renderer artVersion')
+const assetFields = fields('id name category width height description tags favorite projectId styleId styleVersion pixelScale tileSize worldScale perspective created modified version source license provenance references anchor pivot frames layers status approved selection protectedRegions materialMasks terrainPath worldSource modularComponent buildingConstruction variantOverrides clips skeleton poseLibrary gameSockets secondaryMotion directionSet editableAssetOrigin atlasId grid tileset sceneStage seed generator collision nineSlice styleFamily rigs rigProportions validation materialExamples renderProfile generatedPixelHash renderer artVersion')
 const layerFields = fields('id name pixels mask nativeContour x y visible locked opacity blend attachment vector nativeMaterial')
 const frameFields = fields('duration tag overrides layerOrder bonePose ikTargets gameplay sfx event rigAngles')
 const groupSchema = z.strictObject({id,members:z.record(id,id)})
@@ -67,7 +68,8 @@ export function selectProjectAssets(p, requested, store) {
       if(!['references','atlasId','directionSet','sceneStage','editableAssetOrigin'].includes(key)) suspiciousMetadata(value)
     if(a.editableAssetOrigin!==undefined)originSchema.parse(a.editableAssetOrigin)
     if(a.directionSet!==undefined)groupSchema.parse(a.directionSet)
-    if(a.sceneStage!==undefined)sceneSchema.parse(a.sceneStage)
+    if(a.worldSource!==undefined)worldSourceSchema.parse(a.worldSource)
+    if(a.sceneStage!==undefined)sceneStageSchema.parse(a.sceneStage)
     const graph=assetDependencies(p,a,queue[i])
     check(!graph.issues.length,graph.issues[0]?.message??'Invalid asset dependencies')
     for(const edge of graph.edges)if(edge.hard&&edge.targetType==='asset')include(edge.targetId)
@@ -78,6 +80,7 @@ export function selectProjectAssets(p, requested, store) {
   }
   const assets=Object.fromEntries(Object.entries(p.assets).filter(([assetId])=>selected.has(assetId)))
   const copy={...p,assets}
+  validateGraphSceneBudget(copy)
   // A preset is a project-level convenience rather than an asset's native
   // input. Keep exactly the presets usable for this selected library; never
   // widen the roots for unrelated presets, repair pins, or touch the source.
@@ -85,7 +88,10 @@ export function selectProjectAssets(p, requested, store) {
   if(p.materialBrushPresets!==undefined)copy.materialBrushPresets=p.materialBrushPresets.filter(row=>selected.has(row.sourceAssetId))
   // Confirm the actual retained project is executable with only the copied
   // dependencies, including native carry/field contracts and scene styles.
-  for(const a of Object.values(assets)) if(a.sceneStage)prepareSceneStage({p:copy,store},{assetId:a.id})
+  for(const a of Object.values(assets)) if(a.sceneStage){
+    const stage=prepareSceneStage({p:copy,store},{assetId:a.id})
+    if(stage.graph)check(store.render(a).data.equals(stage.preview.data),'Saved graph scene preview is stale or edited. Reopen and review before export.')
+  }
   const omittedPropBrushPresetCount=(p.propBrushPresets?.length??0)-(copy.propBrushPresets?.length??0)
   const omittedMaterialBrushPresetCount=(p.materialBrushPresets?.length??0)-(copy.materialBrushPresets?.length??0)
   const retainedAssetIds=[...selected].sort()

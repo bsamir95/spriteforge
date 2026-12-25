@@ -76,14 +76,32 @@ export function assetDependencies(p,a,key=a?.id){
     const s=a.sceneStage
     if(!object(s))issue('scene',null,'INVALID','Invalid saved scene')
     else{
-      add('scene.map',s.mapId,{accept:t=>Array.isArray(t.grid)&&t.grid.length>0&&validId(t.atlasId)})
+      add('scene.map',s.mapId,{accept:t=>s.worldGraph!==undefined?object(t.worldSource)&&!t.grid&&!t.atlasId:Array.isArray(t.grid)&&t.grid.length>0&&validId(t.atlasId)})
       const map=own(p.assets,s.mapId)?p.assets[s.mapId]:undefined
       const columns=map?.grid?.[0]?.length,rows=map?.grid?.length
       const validGrid=Number.isInteger(columns)&&columns>0&&columns<=32&&Number.isInteger(rows)&&rows>0&&rows<=32&&
         Array.isArray(map.grid)&&map.grid.every(row=>typeof row==='string'&&row.length===columns&&/^[01]+$/.test(row))
-      if(map&&(!validGrid||map.tileSize!==32||map.width!==columns*32||map.height!==rows*32||a.width!==map.width||a.height!==map.height))
+      if(s.worldGraph===undefined&&map&&(!validGrid||map.tileSize!==32||map.width!==columns*32||map.height!==rows*32||a.width!==map.width||a.height!==map.height))
         issue('scene.map-geometry',s.mapId,'INVALID','Saved scene and linked map dimensions must match the native 32px tile grid')
-      if(validGrid){
+      if(s.worldGraph!==undefined){
+        const heights=map?.worldSource?.recipe?.elevation?.heights
+        if(!Array.isArray(a.references)||!a.references.includes(s.mapId))issue('scene.map',s.mapId,'MISSING_EXPLICIT','Missing explicit saved graph world source reference')
+        const binding=s.worldGraph?.binding
+        if(!object(binding)||!['terrain','recipe','graph','routing'].every(k=>typeof binding[k]==='string'&&/^[a-f0-9]{64}$/.test(binding[k]))||binding.terrain!==map?.worldSource?.fingerprint)
+          issue('scene.world-graph-binding',s.mapId,'INVALID','Saved graph scene is missing its reviewed source binding')
+        if(map&&(a.width!==map.width||a.height!==map.height||!Array.isArray(heights)||!heights.length))
+          issue('scene.map-geometry',s.mapId,'INVALID','Saved graph scene and projected Terrain World dimensions must match')
+        const inside=c=>Array.isArray(c)&&c.length===2&&c.every(Number.isInteger)&&c[0]>=0&&c[1]>=0&&c[1]<heights?.length&&c[0]<heights[c[1]]?.length
+        if(!inside(s.spawn))issue('scene.spawn',s.mapId,'INVALID','Saved graph scene player start is outside the logical world grid')
+        if(!Array.isArray(s.blocked)||s.blocked.length||s.player||s.pathOverlay||s.terrainCollision||s.style)
+          issue('scene.world-graph',s.mapId,'INVALID','Graph scenes use the authored world route only')
+        if(Array.isArray(s.props))for(const [index,prop] of s.props.entries()){
+          if(!Array.isArray(a.references)||!a.references.includes(prop?.assetId)||prop?.animation||prop?.collision||prop?.collisionFootprints||prop?.style)
+            issue('scene.world-graph-prop:'+index,prop?.assetId,'INVALID','Graph scene needs referenced static decorative props')
+          if(!Number.isInteger(prop?.x)||!Number.isInteger(prop?.y)||prop.x<0||prop.x>=map?.width||prop.y<=0||prop.y>=map?.height)
+            issue('scene.prop-position:'+index,prop?.assetId,'INVALID','Graph scene prop foot anchor is outside the projected world')
+        }
+      }else if(validGrid){
         const inside=c=>Array.isArray(c)&&c.length===2&&c.every(Number.isInteger)&&c[0]>=0&&c[0]<columns&&c[1]>=0&&c[1]<rows
         if(!inside(s.spawn))issue('scene.spawn',s.mapId,'INVALID','Saved scene player start is outside the map')
         if(!Array.isArray(s.blocked)||!s.blocked.every(inside)||new Set(s.blocked.map(c=>c.join(','))).size!==s.blocked.length)

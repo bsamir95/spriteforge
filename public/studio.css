@@ -1901,3 +1901,10 @@ body.focus #first-use { display: none; }
   box-sizing: border-box;
 }
 #footAuditFields p, #soleAuditFields p, [data-sole-review] { overflow-wrap: anywhere; }
+
+/* Projected world graph uses native pixels; controls remain separate from the projection. */
+.graph-world-layout{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:16px;margin-top:12px;align-items:start}
+.graph-world-controls,.graph-world-view{min-width:0}
+.graph-world-controls button,#graph-stage-root>.row button{min-height:44px;white-space:normal;max-width:100%}
+.graph-world-controls .row{flex-wrap:wrap}
+@media(max-width:780px){.graph-world-layout{grid-template-columns:minmax(0,1fr)}}

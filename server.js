@@ -88,6 +88,7 @@ const files = {
   '/terrain-world-panel.js': ['public/terrain-world-panel.js', 'text/javascript'],
   '/tileset-creator-panel.js': ['public/tileset-creator-panel.js', 'text/javascript'],
   '/scene-editor-panel.js': ['public/scene-editor-panel.js', 'text/javascript'],
+  '/scene-world-panel.js': ['public/scene-world-panel.js', 'text/javascript'],
   '/scene-player-clips.js': ['public/scene-player-clips.js', 'text/javascript'],
   '/scene-prop-animation.js': ['public/scene-prop-animation.js', 'text/javascript'],
   '/scene-terrain-collision.js': ['public/scene-terrain-collision.js', 'text/javascript'],

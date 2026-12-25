@@ -2,6 +2,7 @@ import { t, errorText } from './i18n.js'
 import { scenePlayerClips, scenePlayerViews } from './scene-player-clips.js'
 import { scenePropAnimationClips, scenePropAnimationPlan } from './scene-prop-animation.js'
 import { sceneEffectiveBlocked } from './scene-terrain-collision.js'
+import {openWorldSceneEditor} from './scene-world-panel.js'
 
 // A selector is only a metadata eligibility check. Actual tool/hand/cell
 // contacts still require the authoritative server preview before save/export.
@@ -44,14 +45,19 @@ function parseCells(raw) {
   return raw.trim().split(';').map(pair=>pair.split(',').map(v=>Number(v)-1))
 }
 
-export function openSceneEditor({ dialog, esc, api, change, load, download, s, project, selected, openTileset, openSavedOnStart = false }) {
+export function openSceneEditor(args) {
+  const {dialog,esc,api,change,load,download,s,project,selected,openTileset,openSavedOnStart=false}=args
+  const worldMaps=project.assets.filter(a=>a.worldSource?.recipe)
+  const nativeMaps=project.assets.filter(a=>a.grid&&a.atlasId&&a.tileSize===32)
+  const openGraph=()=>openWorldSceneEditor({...args,selected:selected?.worldSource||selected?.sceneStage?.worldGraph!==undefined?selected:worldMaps[0],openTileScene:()=>openSceneEditor({...args,project:s.p,selected:nativeMaps[0],openSavedOnStart:false})})
+  if(selected?.worldSource||selected?.sceneStage?.worldGraph!==undefined||(!nativeMaps.length&&worldMaps.length))return openGraph()
   const projectId = s.projectId
   const label = key => esc(t(key))
   const maps = project.assets.filter(a => a.grid && a.atlasId && a.tileSize === 32)
   const props = project.assets.filter(a => !a.atlasId && !a.tileset && !a.sceneStage && a.frames?.length === 1 && a.width <= 256 && a.height <= 256)
   const animatedProps = project.assets.filter(a => scenePropAnimationClips(a).length)
   const actors = project.assets.filter(a => scenePlayerClips(a))
-  let saved = project.assets.filter(a => a.sceneStage)
+  let saved = project.assets.filter(a => a.sceneStage&&a.sceneStage.worldGraph===undefined)
   const choices = values => values.map(({ id, name }) => '<option value="' + esc(id) + '">' + esc(name) + '</option>').join('')
   const looks=[['flat','Flat'],['cartoon','Cartoon'],['wash','Color Wash'],['ink','Ink'],['neon','Neon']]
   const styleOptions=inherit=>'<option value="">'+label(inherit)+'</option>'+
@@ -61,6 +67,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     (help ? ' aria-describedby="' + help + '"' : '') + '>' + label(text) + '</button>'
   dialog('Scene Editor', 'map',
     '<p>' + label('Compose a scene on a saved 32 px tilemap. Set a player spawn, place props, and mark blocked cells.') + '</p>' +
+    (worldMaps.length?'<div class="row"><button type="button" id="stage-world-mode">'+label('Open projected Terrain World scenes')+'</button></div>':'')+
     (!maps.length ? '<section class="terrain-first-run"><div><strong>' + label('Make a map first') + '</strong><p class="muted">' +
       label('Save a 32 px map in Tileset Creator, then come back here to place scenery and set a player start.') +
       '</p></div>' + btn('makeMap', 'Open Tileset Creator') + '</section>' : '') +
@@ -198,6 +205,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
   const form = document.querySelector('#dialog-title').closest('form')
   const $ = q => form.querySelector(q)
   const f = form.elements
+  form.querySelector('#stage-world-mode')?.addEventListener('click',openGraph)
   const board = $('#stage-board')
   const assetName = id => project.assets.find(a => a.id === id)?.name ?? id
   let scene, accepted, timer, editingId, revision = 0, busy = false, mustReopen = false
@@ -206,7 +214,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
   const error = e => { if (current()) $('#err').textContent = errorText(e) }
   const state = () => !mustReopen && accepted?.version === s.version && accepted?.revision === revision
   const refreshSaved = (selectedId=editingId) => {
-    saved=s.p.assets.filter(a=>a.sceneStage)
+    saved=s.p.assets.filter(a=>a.sceneStage&&a.sceneStage.worldGraph===undefined)
     f.stageSaved.replaceChildren(...saved.map(a=>new Option(a.name,a.id)))
     if(saved.some(a=>a.id===selectedId))f.stageSaved.value=selectedId
   }
