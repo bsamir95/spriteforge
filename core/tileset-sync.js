@@ -2,7 +2,7 @@ import { asset, int, register, rgb, update, z } from './registry.js'
 import { bitmap, blit, check, png, resize } from './raster.js'
 import { digest, editable } from './store.js'
 import { prepareLinkedRecolor } from './tileset-pilot.js'
-import { refreshLinkedScenePreview } from './scene-stage.js'
+import { linkedScenesToRefresh, refreshLinkedScenePreview } from './scene-stage.js'
 
 const fields = { ...asset, from:rgb, to:rgb, sourceTile:int(0,55).optional() }
 const example = { assetId:'authored-atlas', from:'#445566', to:'#556677' }
@@ -17,9 +17,7 @@ function synchronize(ctx, o) {
     !Object.keys(atlas.frames[0].overrides).length, 'Restore the original authored atlas layers before syncing terrain')
   const changed = changes.filter(e=>e.changed)
   const changedIds = new Set(changed.map(({map})=>map.id))
-  const scenes = Object.values(ctx.p.assets).filter(a=>changedIds.has(a.sceneStage?.mapId))
-  check(scenes.length <= 48 && scenes.reduce((sum,a)=>sum+a.width*a.height,0) <= 16_777_216,
-    'Linked scenes exceed the refresh budget')
+  const scenes = linkedScenesToRefresh(ctx, changedIds)
   const review = digest(JSON.stringify([ctx.row.version, atlas.id, changes[0].after.tileset.sha256.rgba,
     changed.map(({map})=>map.id), scenes.map(({id})=>id)]))
   if (o.review !== undefined)
