@@ -38,6 +38,6 @@ const layout={columns:24,rows:17,spawn:[11,13],sources,entrances,baseAssetIds,te
  [p(351,543,20),p(359,466,25),p(345,391,27),p(339,336,29),p(350,285,31)],
  [p(201,261,25),p(157,242,24),p(entrances.barn[0],entrances.barn[1]+3,21)],
  [p(350,285,27),p(364,248,22),p(378,211,20),p(entrances.chapel[0],entrances.chapel[1]+4,19)],
- [p(478,268,27),p(523,296,23),p(540,337,22),p(entrances.workshop[0],entrances.workshop[1]+4,20)]
+ [p(345,391,27),p(413,401,24),p(477,401,23),p(525,419,22),p(560,420,22),p(entrances.workshop[0],entrances.workshop[1]+4,20)]
 ]};
 fs.writeFileSync(output,JSON.stringify(layout,null,2)+'\n');

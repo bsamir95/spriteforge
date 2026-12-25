@@ -1,0 +1,712 @@
+{
+  "columns": 24,
+  "rows": 17,
+  "spawn": [
+    11,
+    13
+  ],
+  "sources": [
+    {
+      "file": "sample/asset-production-pro/pilot12-undergrowth/woodland-undergrowth.spriteforge",
+      "assetIds": [
+        "bef40d06-9d8",
+        "534858a7-047",
+        "ee6cf748-969",
+        "d3a92846-526"
+      ]
+    },
+    {
+      "file": "sample/asset-production-pro/pilot14-grounding/mature-yard-grounding.spriteforge",
+      "assetIds": [
+        "c7b98649-c43",
+        "7dabaafc-886",
+        "1b1af42f-46b",
+        "90a9270d-c08",
+        "6f546216-80d",
+        "1caf7d56-759",
+        "a2ef46d8-def",
+        "8c6edc6b-dd9"
+      ]
+    },
+    {
+      "file": "sample/night-building-clearance/night-architecture.spriteforge",
+      "assetIds": [
+        "60380c3b-fef",
+        "5a2a2535-ab9",
+        "22b9730c-811"
+      ]
+    },
+    {
+      "file": "sample/night-vegetation-variations/riverside-grove.spriteforge",
+      "assetIds": [
+        "f9abdbe9-c27",
+        "b7dec272-630",
+        "4a9ad973-566",
+        "62783c88-bd3",
+        "6d8d5ab7-ea0",
+        "42a91d2a-52d",
+        "553812dc-6e7",
+        "4c2283f7-be5",
+        "62710c7c-92e",
+        "95ee16de-51d",
+        "683f638c-372",
+        "f6527205-1cb",
+        "beafa811-154",
+        "e36fe17e-d63",
+        "9156857f-9d7",
+        "7b99d284-8d2"
+      ]
+    },
+    {
+      "file": "sample/night-character-variations/proof/night-body-variations.spriteforge",
+      "assetIds": [
+        "0ff1ea10-445",
+        "49b80124-575",
+        "eba2a922-cf0",
+        "4e49faef-0b5",
+        "908d4c90-de8",
+        "d9a07439-586",
+        "56c9db2e-176",
+        "fa64e1f4-f96"
+      ]
+    }
+  ],
+  "entrances": {
+    "barn": [
+      118,
+      203
+    ],
+    "chapel": [
+      402,
+      184
+    ],
+    "workshop": [
+      574,
+      385
+    ]
+  },
+  "baseAssetIds": [
+    "0ea42091-ebe"
+  ],
+  "terrain": {
+    "foregroundAssetId": "8c6edc6b-dd9",
+    "foregroundVariantAssetIds": [
+      "1caf7d56-759",
+      "a2ef46d8-def"
+    ],
+    "backgroundAssetId": "90a9270d-c08",
+    "backgroundVariantAssetIds": [
+      "1b1af42f-46b",
+      "6f546216-80d"
+    ]
+  },
+  "props": [
+    {
+      "id": "b7dec272-630",
+      "role": "tree",
+      "x": 73,
+      "y": 120,
+      "anchor": [
+        32,
+        81
+      ],
+      "sourceLighting": "Upper left",
+      "sourcePerspective": "Three-quarter",
+      "physicalBoundsCells": {
+        "width": [
+          0.75,
+          3.5
+        ],
+        "height": [
+          1.5,
+          4
+        ]
+      },
+      "collisionFootprints": [
+        {
+          "dx": 1,
+          "dy": -3,
+          "width": 11,
+          "height": 6
+        }
+      ],
+      "footprintNote": "Native author width/height; center rounded to the nearest whole pixel for the existing ordinary prop contract (max 0.5px)."
+    },
+    {
+      "id": "62783c88-bd3",
+      "role": "tree",
+      "x": 267,
+      "y": 113,
+      "anchor": [
+        36,
+        78
+      ],
+      "sourceLighting": "Upper left",
+      "sourcePerspective": "Three-quarter",
+      "physicalBoundsCells": {
+        "width": [
+          0.75,
+          3.5
+        ],
+        "height": [
+          1.5,
+          4
+        ]
+      },
+      "collisionFootprints": [
+        {
+          "dx": 1,
+          "dy": -3,
+          "width": 11,
+          "height": 6
+        }
+      ],
+      "footprintNote": "Native author width/height; center rounded to the nearest whole pixel for the existing ordinary prop contract (max 0.5px)."
+    },
+    {
+      "id": "f9abdbe9-c27",
+      "role": "tree",
+      "x": 454,
+      "y": 135,
+      "anchor": [
+        40,
+        75
+      ],
+      "sourceLighting": "Upper left",
+      "sourcePerspective": "Three-quarter",
+      "physicalBoundsCells": {
+        "width": [
+          0.75,
+          3.5
+        ],
+        "height": [
+          1.5,
+          4
+        ]
+      },
+      "collisionFootprints": [
+        {
+          "dx": 1,
+          "dy": -3,
+          "width": 15,
+          "height": 7
+        }
+      ],
+      "footprintNote": "Native author width/height; center rounded to the nearest whole pixel for the existing ordinary prop contract (max 0.5px)."
+    },
+    {
+      "id": "b7dec272-630",
+      "role": "tree",
+      "x": 692,
+      "y": 145,
+      "anchor": [
+        32,
+        81
+      ],
+      "sourceLighting": "Upper left",
+      "sourcePerspective": "Three-quarter",
+      "physicalBoundsCells": {
+        "width": [
+          0.75,
+          3.5
+        ],
+        "height": [
+          1.5,
+          4
+        ]
+      },
+      "collisionFootprints": [
+        {
+          "dx": 1,
+          "dy": -3,
+          "width": 11,
+          "height": 6
+        }
+      ],
+      "footprintNote": "Native author width/height; center rounded to the nearest whole pixel for the existing ordinary prop contract (max 0.5px)."
+    },
+    {
+      "id": "60380c3b-fef",
+      "role": "building",
+      "x": 148,
+      "y": 203,
+      "anchor": [
+        71,
+        102
+      ],
+      "contactShadow": true,
+      "sourceLighting": "Upper left",
+      "sourcePerspective": "Three-quarter",
+      "allowPartialAlpha": false,
+      "physicalBoundsCells": {
+        "width": [
+          2.5,
+          6.5
+        ],
+        "height": [
+          2,
+          5.5
+        ]
+      }
+    },
+    {
+      "id": "5a2a2535-ab9",
+      "role": "building",
+      "x": 384,
+      "y": 184,
+      "anchor": [
+        59,
+        111
+      ],
+      "contactShadow": true,
+      "sourceLighting": "Upper left",
+      "sourcePerspective": "Three-quarter",
+      "allowPartialAlpha": false,
+      "physicalBoundsCells": {
+        "width": [
+          2.5,
+          6.5
+        ],
+        "height": [
+          2,
+          5.5
+        ]
+      }
+    },
+    {
+      "id": "22b9730c-811",
+      "role": "building",
+      "x": 604,
+      "y": 385,
+      "anchor": [
+        71,
+        106
+      ],
+      "contactShadow": true,
+      "sourceLighting": "Upper left",
+      "sourcePerspective": "Three-quarter",
+      "allowPartialAlpha": false,
+      "physicalBoundsCells": {
+        "width": [
+          2.5,
+          6.5
+        ],
+        "height": [
+          2,
+          5.5
+        ]
+      }
+    },
+    {
+      "id": "4a9ad973-566",
+      "role": "tree",
+      "x": 60,
+      "y": 347,
+      "anchor": [
+        39,
+        71
+      ],
+      "sourceLighting": "Upper left",
+      "sourcePerspective": "Three-quarter",
+      "physicalBoundsCells": {
+        "width": [
+          0.75,
+          3.5
+        ],
+        "height": [
+          1.5,
+          4
+        ]
+      },
+      "collisionFootprints": [
+        {
+          "dx": 1,
+          "dy": -3,
+          "width": 17,
+          "height": 7
+        }
+      ],
+      "footprintNote": "Native author width/height; center rounded to the nearest whole pixel for the existing ordinary prop contract (max 0.5px)."
+    },
+    {
+      "id": "f9abdbe9-c27",
+      "role": "tree",
+      "x": 699,
+      "y": 341,
+      "anchor": [
+        40,
+        75
+      ],
+      "sourceLighting": "Upper left",
+      "sourcePerspective": "Three-quarter",
+      "physicalBoundsCells": {
+        "width": [
+          0.75,
+          3.5
+        ],
+        "height": [
+          1.5,
+          4
+        ]
+      },
+      "collisionFootprints": [
+        {
+          "dx": 1,
+          "dy": -3,
+          "width": 15,
+          "height": 7
+        }
+      ],
+      "footprintNote": "Native author width/height; center rounded to the nearest whole pixel for the existing ordinary prop contract (max 0.5px)."
+    },
+    {
+      "id": "62783c88-bd3",
+      "role": "tree",
+      "x": 493,
+      "y": 447,
+      "anchor": [
+        36,
+        78
+      ],
+      "sourceLighting": "Upper left",
+      "sourcePerspective": "Three-quarter",
+      "physicalBoundsCells": {
+        "width": [
+          0.75,
+          3.5
+        ],
+        "height": [
+          1.5,
+          4
+        ]
+      },
+      "collisionFootprints": [
+        {
+          "dx": 1,
+          "dy": -3,
+          "width": 11,
+          "height": 6
+        }
+      ],
+      "footprintNote": "Native author width/height; center rounded to the nearest whole pixel for the existing ordinary prop contract (max 0.5px)."
+    },
+    {
+      "id": "4a9ad973-566",
+      "role": "tree",
+      "x": 111,
+      "y": 478,
+      "anchor": [
+        39,
+        71
+      ],
+      "sourceLighting": "Upper left",
+      "sourcePerspective": "Three-quarter",
+      "physicalBoundsCells": {
+        "width": [
+          0.75,
+          3.5
+        ],
+        "height": [
+          1.5,
+          4
+        ]
+      },
+      "collisionFootprints": [
+        {
+          "dx": 1,
+          "dy": -3,
+          "width": 17,
+          "height": 7
+        }
+      ],
+      "footprintNote": "Native author width/height; center rounded to the nearest whole pixel for the existing ordinary prop contract (max 0.5px)."
+    },
+    {
+      "id": "0ea42091-ebe",
+      "role": "rock",
+      "x": 638,
+      "y": 438,
+      "collision": {
+        "width": 16,
+        "height": 9
+      },
+      "allowPartialAlpha": true
+    },
+    {
+      "id": "0ea42091-ebe",
+      "role": "rock",
+      "x": 99,
+      "y": 142,
+      "collision": {
+        "width": 15,
+        "height": 8
+      },
+      "allowPartialAlpha": true
+    },
+    {
+      "id": "7dabaafc-886",
+      "role": "woodpile",
+      "x": 209,
+      "y": 207,
+      "collision": {
+        "width": 26,
+        "height": 6
+      },
+      "allowPartialAlpha": false
+    },
+    {
+      "id": "7dabaafc-886",
+      "role": "woodpile",
+      "x": 653,
+      "y": 386,
+      "collision": {
+        "width": 26,
+        "height": 6
+      },
+      "allowPartialAlpha": false
+    },
+    {
+      "id": "c7b98649-c43",
+      "role": "stone step",
+      "x": 402,
+      "y": 190,
+      "allowPartialAlpha": false
+    },
+    {
+      "id": "c7b98649-c43",
+      "role": "stone step",
+      "x": 574,
+      "y": 391,
+      "allowPartialAlpha": false
+    },
+    {
+      "id": "bef40d06-9d8",
+      "role": "fern",
+      "x": 57,
+      "y": 319,
+      "allowPartialAlpha": false
+    },
+    {
+      "id": "bef40d06-9d8",
+      "role": "fern",
+      "x": 702,
+      "y": 321,
+      "allowPartialAlpha": false
+    },
+    {
+      "id": "ee6cf748-969",
+      "role": "flower",
+      "x": 425,
+      "y": 290,
+      "allowPartialAlpha": false
+    },
+    {
+      "id": "534858a7-047",
+      "role": "tuft",
+      "x": 351,
+      "y": 206,
+      "allowPartialAlpha": false
+    },
+    {
+      "id": "d3a92846-526",
+      "role": "bush",
+      "x": 505,
+      "y": 416,
+      "allowPartialAlpha": false
+    },
+    {
+      "id": "d3a92846-526",
+      "role": "bush",
+      "x": 76,
+      "y": 151,
+      "allowPartialAlpha": false
+    },
+    {
+      "id": "534858a7-047",
+      "role": "tuft",
+      "x": 604,
+      "y": 453,
+      "allowPartialAlpha": false
+    },
+    {
+      "id": "ee6cf748-969",
+      "role": "flower",
+      "x": 164,
+      "y": 466,
+      "allowPartialAlpha": false
+    },
+    {
+      "id": "bef40d06-9d8",
+      "role": "fern",
+      "x": 210,
+      "y": 182,
+      "allowPartialAlpha": false
+    },
+    {
+      "id": "ee6cf748-969",
+      "role": "flower",
+      "x": 675,
+      "y": 409,
+      "allowPartialAlpha": false
+    },
+    {
+      "id": "0ff1ea10-445",
+      "role": "character",
+      "x": 500,
+      "y": 280,
+      "staticPose": true,
+      "sourceLighting": "Upper left",
+      "sourcePerspective": "Three-quarter"
+    }
+  ],
+  "player": {
+    "id": "908d4c90-de8",
+    "walkSpeed": 20,
+    "walkProjectionY": 0.5
+  },
+  "additionalCharacterIds": [
+    "0ff1ea10-445"
+  ],
+  "paths": [
+    [
+      {
+        "x": 0,
+        "y": 290,
+        "width": 19
+      },
+      {
+        "x": 94,
+        "y": 288,
+        "width": 23
+      },
+      {
+        "x": 201,
+        "y": 261,
+        "width": 29
+      },
+      {
+        "x": 350,
+        "y": 285,
+        "width": 31
+      },
+      {
+        "x": 478,
+        "y": 268,
+        "width": 27
+      },
+      {
+        "x": 590,
+        "y": 276,
+        "width": 25
+      },
+      {
+        "x": 686,
+        "y": 266,
+        "width": 20
+      },
+      {
+        "x": 767,
+        "y": 285,
+        "width": 18
+      }
+    ],
+    [
+      {
+        "x": 351,
+        "y": 543,
+        "width": 20
+      },
+      {
+        "x": 359,
+        "y": 466,
+        "width": 25
+      },
+      {
+        "x": 345,
+        "y": 391,
+        "width": 27
+      },
+      {
+        "x": 339,
+        "y": 336,
+        "width": 29
+      },
+      {
+        "x": 350,
+        "y": 285,
+        "width": 31
+      }
+    ],
+    [
+      {
+        "x": 201,
+        "y": 261,
+        "width": 25
+      },
+      {
+        "x": 157,
+        "y": 242,
+        "width": 24
+      },
+      {
+        "x": 118,
+        "y": 206,
+        "width": 21
+      }
+    ],
+    [
+      {
+        "x": 350,
+        "y": 285,
+        "width": 27
+      },
+      {
+        "x": 364,
+        "y": 248,
+        "width": 22
+      },
+      {
+        "x": 378,
+        "y": 211,
+        "width": 20
+      },
+      {
+        "x": 402,
+        "y": 188,
+        "width": 19
+      }
+    ],
+    [
+      {
+        "x": 345,
+        "y": 391,
+        "width": 27
+      },
+      {
+        "x": 413,
+        "y": 401,
+        "width": 24
+      },
+      {
+        "x": 477,
+        "y": 401,
+        "width": 23
+      },
+      {
+        "x": 525,
+        "y": 419,
+        "width": 22
+      },
+      {
+        "x": 560,
+        "y": 420,
+        "width": 22
+      },
+      {
+        "x": 574,
+        "y": 389,
+        "width": 20
+      }
+    ]
+  ]
+}
