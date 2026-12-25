@@ -30,3 +30,21 @@ test('real Python critic and SDK bounded overlay repair exactly restore two inje
   }
  }finally{rmSync(output,{recursive:true,force:true})}
 })
+
+test('cross-category copper and linen controls transfer the same safe critic operator without retuning',{skip:!python},async()=>{
+ const output=mkdtempSync(join(tmpdir(),'sf-critic-cross-'))
+ try{
+  const actual=await runPilot(output,python,'cross-category')
+  const reference=JSON.parse(readFileSync('sample/critic-refinement/cross-category/report.json'))
+  assert.deepEqual(actual,reference)
+  for(const r of actual.results){
+   assert.equal(r.actualNative.rewardUnits,0);assert.equal(r.actualNative.newArtScore,null)
+   assert.equal(r.actualNative.attempts.length,0)
+   assert.equal(r.control.iterations[0].decision.previousObjective,1)
+   assert.equal(r.control.iterations[0].decision.objective,0)
+   assert.equal(r.control.exactRecovery,true)
+   assert.equal(r.control.portableExact,true)
+   assert.deepEqual(readFileSync(join(output,r.name+'-control-restored.png')),readFileSync('sample/critic-refinement/cross-category/'+r.name+'-control-restored.png'))
+  }
+ }finally{rmSync(output,{recursive:true,force:true})}
+})

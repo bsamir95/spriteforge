@@ -26,3 +26,7 @@ node scripts/critic-refinement/native-pilot.js output/critic-native
 ```
 
 Native proof `sample/critic-refinement/native/report.json`, 4× nəzarətli müqayisədə sol — mənbə, orta — qəsdən korlanmış, sağ — dəqiq bərpa. Bu, heç bir yeni art score vermir.
+
+### Cross-category technical proof (mərhələ 5 üçün ilk sınaq)
+
+Eyni operatoru parametr dəyişmədən iki başqa native material kateqoriyasında sınadıq: Copper watering can və Linen trader banner, pilot16 original SDK arxivləri. Açıq visible material layer və iki orta tonla yoxlanmış 260 copper, 387 linen pixels; marker və digər rənglər maskadan kənardır. Hər ikisində natural scan 0 actionable, qəsdən natamam 1 pixel olan fork-da isə 1→0, actual SDK bərpası raw RGBA exact, hide/Undo/reopen exact. 1 əlavə fokus regression. Bu əvvəldən öyrədilməmiş yeni xarici ML holdout deyil, indiki operator üçün ayrıca material kateqoriya nəzarət sınağıdır; bədii inkişaf iddiası yox. `sample/critic-refinement/cross-category/report.json`.

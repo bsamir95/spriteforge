@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "kind": "bounded-technical-critic-pilot",
+  "scope": "Independent cross-category technical controls on existing native copper and linen assets; not blind ML holdout or visual quality improvement.",
+  "automaticArtScore": false,
+  "automaticTraining": false,
+  "productionDefaultChanged": false,
+  "results": [
+    {
+      "name": "copper",
+      "sourcePngSha256": "4d3bb1bc4b49b576c353672a4011fb605859eda5fbe0a5e30a2f49caa0ce3025",
+      "sourceRgbaSha256": "3df82482d48a69c76a6810ba8478478a0d84af9565dfe6dd876b8687898c2e38",
+      "reviewMaskSha256": "2a9933394807767da967be962cfb8f426ca73ce31825d3728516ae4753a3e1e8",
+      "reviewedPixels": 260,
+      "actualNative": {
+        "technicalScanEvidence": {
+          "protectedMaskSha256": "315de162b235eb6b2f679011064fece1e9ac187ceecb75d396b028b3eada2cd6",
+          "palette": [
+            "#a75a42",
+            "#c77950"
+          ],
+          "minimumNeighborSupport": 7,
+          "maximumCommandEdits": 32,
+          "counts": {
+            "reviewedCenters": 260,
+            "border": 0,
+            "protectedNeighborhood": 156,
+            "outsideReviewedRegion": 0,
+            "nonOpaqueNeighborhood": 0,
+            "paletteMismatch": 0,
+            "connectedDetail": 104,
+            "ambiguousNeighborhood": 0,
+            "actionable": 0,
+            "deferredBudget": 0
+          },
+          "pixelContexts": [],
+          "scope": "explicit-reviewed-interior-color-only",
+          "automaticArtScore": false,
+          "sourceMutated": false
+        },
+        "abstentions": [
+          {
+            "code": "isolated-color",
+            "reason": "no-high-confidence-reviewed-isolated-pixel"
+          }
+        ],
+        "attempts": [],
+        "sourcePreserved": true,
+        "priorArtScoreTenths": null,
+        "newArtScore": null,
+        "rewardUnits": 0,
+        "notAppliedToProduction": true
+      },
+      "control": {
+        "injected": {
+          "x": 28,
+          "y": 19,
+          "old": "#c77950",
+          "to": "#a75a42"
+        },
+        "dirtyPngSha256": "5c87f51e22143132ec45fadf9921db16e51f26fd59e1e5db3c2c19250ff65b69",
+        "restoredPngSha256": "4d3bb1bc4b49b576c353672a4011fb605859eda5fbe0a5e30a2f49caa0ce3025",
+        "restoredRgbaSha256": "3df82482d48a69c76a6810ba8478478a0d84af9565dfe6dd876b8687898c2e38",
+        "iterations": [
+          {
+            "sourceSha256": "cc154f1783e933662ce3cb70d7f0c5d406e0c2d0abf363bb146a20a117b7efce",
+            "command": {
+              "version": 1,
+              "operation": "recolor-isolated-pixel",
+              "source": {
+                "sha256": "cc154f1783e933662ce3cb70d7f0c5d406e0c2d0abf363bb146a20a117b7efce",
+                "width": 48,
+                "height": 40
+              },
+              "reviewMaskSha256": "2a9933394807767da967be962cfb8f426ca73ce31825d3728516ae4753a3e1e8",
+              "edits": [
+                {
+                  "x": 28,
+                  "y": 19,
+                  "from": "#a75a42",
+                  "to": "#c77950"
+                }
+              ]
+            },
+            "decision": {
+              "accepted": true,
+              "reason": "accepted",
+              "previousObjective": 1,
+              "objective": 0,
+              "attempts": 1,
+              "appliedEdits": [
+                {
+                  "x": 28,
+                  "y": 19,
+                  "from": "#a75a42",
+                  "to": "#c77950"
+                }
+              ],
+              "sourceSha256": "3df82482d48a69c76a6810ba8478478a0d84af9565dfe6dd876b8687898c2e38",
+              "stopped": true,
+              "stopReason": "no-eligible-isolated-pixels",
+              "artisticScore": null,
+              "reward": null
+            },
+            "evidence": {
+              "protectedMaskSha256": "315de162b235eb6b2f679011064fece1e9ac187ceecb75d396b028b3eada2cd6",
+              "palette": [
+                "#a75a42",
+                "#c77950"
+              ],
+              "minimumNeighborSupport": 7,
+              "maximumCommandEdits": 32,
+              "counts": {
+                "reviewedCenters": 260,
+                "border": 0,
+                "protectedNeighborhood": 156,
+                "outsideReviewedRegion": 0,
+                "nonOpaqueNeighborhood": 0,
+                "paletteMismatch": 0,
+                "connectedDetail": 103,
+                "ambiguousNeighborhood": 0,
+                "actionable": 1,
+                "deferredBudget": 0
+              },
+              "pixelContexts": [
+                {
+                  "x": 28,
+                  "y": 19,
+                  "from": "#a75a42",
+                  "to": "#c77950",
+                  "neighborSupport": 8,
+                  "sourceOccurrencesAmongNeighbors": 0
+                }
+              ],
+              "scope": "explicit-reviewed-interior-color-only",
+              "automaticArtScore": false,
+              "sourceMutated": false
+            },
+            "abstentions": []
+          },
+          {
+            "sourceSha256": "3df82482d48a69c76a6810ba8478478a0d84af9565dfe6dd876b8687898c2e38",
+            "decision": "abstain",
+            "evidence": {
+              "protectedMaskSha256": "315de162b235eb6b2f679011064fece1e9ac187ceecb75d396b028b3eada2cd6",
+              "palette": [
+                "#a75a42",
+                "#c77950"
+              ],
+              "minimumNeighborSupport": 7,
+              "maximumCommandEdits": 32,
+              "counts": {
+                "reviewedCenters": 260,
+                "border": 0,
+                "protectedNeighborhood": 156,
+                "outsideReviewedRegion": 0,
+                "nonOpaqueNeighborhood": 0,
+                "paletteMismatch": 0,
+                "connectedDetail": 104,
+                "ambiguousNeighborhood": 0,
+                "actionable": 0,
+                "deferredBudget": 0
+              },
+              "pixelContexts": [],
+              "scope": "explicit-reviewed-interior-color-only",
+              "automaticArtScore": false,
+              "sourceMutated": false
+            },
+            "abstentions": [
+              {
+                "code": "isolated-color",
+                "reason": "no-high-confidence-reviewed-isolated-pixel"
+              }
+            ]
+          }
+        ],
+        "exactRecovery": true,
+        "sourcePreserved": true,
+        "hideCorrectionRevealsFault": true,
+        "undoExact": true,
+        "portableExact": true,
+        "rewardUnits": 0
+      }
+    },
+    {
+      "name": "linen",
+      "sourcePngSha256": "1ab4762ef0ae43237f1192e739281c6edcbdfabd8aacc0c7ae81300b5ae66624",
+      "sourceRgbaSha256": "6eb7bff472f90240f8f74db6d0f46c9b0198e23e3484618ec0b4e42885f507f1",
+      "reviewMaskSha256": "0d10f8fac3786490451eb01249b72b214b0e81d0254c755a1a452d7c45da7929",
+      "reviewedPixels": 387,
+      "actualNative": {
+        "technicalScanEvidence": {
+          "protectedMaskSha256": "59777de48fe69d038f611dc1534402eb1cdf2a0873f2acc7ef77c8d38e150b37",
+          "palette": [
+            "#897889",
+            "#b69a98"
+          ],
+          "minimumNeighborSupport": 7,
+          "maximumCommandEdits": 32,
+          "counts": {
+            "reviewedCenters": 387,
+            "border": 0,
+            "protectedNeighborhood": 253,
+            "outsideReviewedRegion": 0,
+            "nonOpaqueNeighborhood": 0,
+            "paletteMismatch": 0,
+            "connectedDetail": 134,
+            "ambiguousNeighborhood": 0,
+            "actionable": 0,
+            "deferredBudget": 0
+          },
+          "pixelContexts": [],
+          "scope": "explicit-reviewed-interior-color-only",
+          "automaticArtScore": false,
+          "sourceMutated": false
+        },
+        "abstentions": [
+          {
+            "code": "isolated-color",
+            "reason": "no-high-confidence-reviewed-isolated-pixel"
+          }
+        ],
+        "attempts": [],
+        "sourcePreserved": true,
+        "priorArtScoreTenths": null,
+        "newArtScore": null,
+        "rewardUnits": 0,
+        "notAppliedToProduction": true
+      },
+      "control": {
+        "injected": {
+          "x": 18,
+          "y": 14,
+          "old": "#897889",
+          "to": "#b69a98"
+        },
+        "dirtyPngSha256": "da077d933ba50b977c655c543a7483d1e3a3c1950328ad7eccbcfb32baf79537",
+        "restoredPngSha256": "1ab4762ef0ae43237f1192e739281c6edcbdfabd8aacc0c7ae81300b5ae66624",
+        "restoredRgbaSha256": "6eb7bff472f90240f8f74db6d0f46c9b0198e23e3484618ec0b4e42885f507f1",
+        "iterations": [
+          {
+            "sourceSha256": "887a28d38e09cbae65b4aa0642d1fd425c7e43971d748f00594b92c4744f4c61",
+            "command": {
+              "version": 1,
+              "operation": "recolor-isolated-pixel",
+              "source": {
+                "sha256": "887a28d38e09cbae65b4aa0642d1fd425c7e43971d748f00594b92c4744f4c61",
+                "width": 44,
+                "height": 54
+              },
+              "reviewMaskSha256": "0d10f8fac3786490451eb01249b72b214b0e81d0254c755a1a452d7c45da7929",
+              "edits": [
+                {
+                  "x": 18,
+                  "y": 14,
+                  "from": "#b69a98",
+                  "to": "#897889"
+                }
+              ]
+            },
+            "decision": {
+              "accepted": true,
+              "reason": "accepted",
+              "previousObjective": 1,
+              "objective": 0,
+              "attempts": 1,
+              "appliedEdits": [
+                {
+                  "x": 18,
+                  "y": 14,
+                  "from": "#b69a98",
+                  "to": "#897889"
+                }
+              ],
+              "sourceSha256": "6eb7bff472f90240f8f74db6d0f46c9b0198e23e3484618ec0b4e42885f507f1",
+              "stopped": true,
+              "stopReason": "no-eligible-isolated-pixels",
+              "artisticScore": null,
+              "reward": null
+            },
+            "evidence": {
+              "protectedMaskSha256": "59777de48fe69d038f611dc1534402eb1cdf2a0873f2acc7ef77c8d38e150b37",
+              "palette": [
+                "#897889",
+                "#b69a98"
+              ],
+              "minimumNeighborSupport": 7,
+              "maximumCommandEdits": 32,
+              "counts": {
+                "reviewedCenters": 387,
+                "border": 0,
+                "protectedNeighborhood": 253,
+                "outsideReviewedRegion": 0,
+                "nonOpaqueNeighborhood": 0,
+                "paletteMismatch": 0,
+                "connectedDetail": 133,
+                "ambiguousNeighborhood": 0,
+                "actionable": 1,
+                "deferredBudget": 0
+              },
+              "pixelContexts": [
+                {
+                  "x": 18,
+                  "y": 14,
+                  "from": "#b69a98",
+                  "to": "#897889",
+                  "neighborSupport": 8,
+                  "sourceOccurrencesAmongNeighbors": 0
+                }
+              ],
+              "scope": "explicit-reviewed-interior-color-only",
+              "automaticArtScore": false,
+              "sourceMutated": false
+            },
+            "abstentions": []
+          },
+          {
+            "sourceSha256": "6eb7bff472f90240f8f74db6d0f46c9b0198e23e3484618ec0b4e42885f507f1",
+            "decision": "abstain",
+            "evidence": {
+              "protectedMaskSha256": "59777de48fe69d038f611dc1534402eb1cdf2a0873f2acc7ef77c8d38e150b37",
+              "palette": [
+                "#897889",
+                "#b69a98"
+              ],
+              "minimumNeighborSupport": 7,
+              "maximumCommandEdits": 32,
+              "counts": {
+                "reviewedCenters": 387,
+                "border": 0,
+                "protectedNeighborhood": 253,
+                "outsideReviewedRegion": 0,
+                "nonOpaqueNeighborhood": 0,
+                "paletteMismatch": 0,
+                "connectedDetail": 134,
+                "ambiguousNeighborhood": 0,
+                "actionable": 0,
+                "deferredBudget": 0
+              },
+              "pixelContexts": [],
+              "scope": "explicit-reviewed-interior-color-only",
+              "automaticArtScore": false,
+              "sourceMutated": false
+            },
+            "abstentions": [
+              {
+                "code": "isolated-color",
+                "reason": "no-high-confidence-reviewed-isolated-pixel"
+              }
+            ]
+          }
+        ],
+        "exactRecovery": true,
+        "sourcePreserved": true,
+        "hideCorrectionRevealsFault": true,
+        "undoExact": true,
+        "portableExact": true,
+        "rewardUnits": 0
+      }
+    }
+  ]
+}

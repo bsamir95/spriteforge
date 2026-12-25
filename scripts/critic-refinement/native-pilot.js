@@ -19,10 +19,14 @@ const configs=[
  {name:'rock',file:'rock.png',archive:'candidate.sfasset.zip',prefix:'rock-layer-',layer:2,above:[3,4,5],
   colors:['#8a8580','#ada49a'],complaints:['facet'],baselineScoreTenths:75,control:[17,13]}
 ]
+const crossCategoryConfigs=[
+ {name:'copper',dir:join(repo,'sample/asset-production-pro/pilot16-drawing'),file:'copper-watering-can.png',archive:'copper-watering-can.sfasset.zip',layer:3,above:[],colors:['#a75a42','#c77950'],complaints:[],baselineScoreTenths:null,control:[28,19]},
+ {name:'linen',dir:join(repo,'sample/asset-production-pro/pilot16-drawing'),file:'linen-trader-banner.png',archive:'linen-trader-banner.sfasset.zip',layer:2,above:[],colors:['#897889','#b69a98'],complaints:[],baselineScoreTenths:null,control:[18,14]}
+]
 const color=(r,i)=>'#'+r.data.subarray(i*4,i*4+3).toString('hex')
-function reviewedRegion(im,dir,c){
- const owned=decode(readFileSync(join(dir,c.prefix+c.layer+'.png')))
- const high=c.above.map(n=>decode(readFileSync(join(dir,c.prefix+n+'.png'))))
+function reviewedRegion(im,dir,c,layerImages){
+ const owned=layerImages?layerImages[c.layer]:decode(readFileSync(join(dir,c.prefix+c.layer+'.png')))
+ const high=c.above.map(n=>layerImages?layerImages[n]:decode(readFileSync(join(dir,c.prefix+n+'.png'))))
  assert.equal(owned.w,im.w);assert.equal(owned.h,im.h)
  const reviewed=new Uint8Array(im.w*im.h),protectedMask=new Uint8Array(im.w*im.h)
  for(let i=0;i<reviewed.length;i++){
@@ -53,22 +57,34 @@ function createProof(before,dirty,after){
  blit(result,before,0,0);blit(result,dirty,before.w+8,0);blit(result,after,2*before.w+16,0)
  return png(resize(result,result.w*4,result.h*4))
 }
-export async function runPilot(out,python=process.env.SPRITEFORGE_TEST_PYTHON??'python3'){
+export async function runPilot(out,python=process.env.SPRITEFORGE_TEST_PYTHON??'python3',mode='native'){
+ assert.ok(['native','cross-category'].includes(mode))
  mkdirSync(out,{recursive:true})
  const app=studio({database:':memory:'}),results=[]
  try{
-  for(const c of configs){
-   const dir=join(root,c.name),original=readFileSync(join(dir,c.file)),im=decode(original)
-   const recipe=JSON.parse(readFileSync(join(dir,'recipe.json'))),palette=recipe.palette.map(x=>x.toLowerCase())
-   const {reviewed,protectedMask}=reviewedRegion(im,dir,c)
+  for(const c of (mode==='native'?configs:crossCategoryConfigs)){
+   const dir=c.dir??join(root,c.name),original=readFileSync(join(dir,c.file)),im=decode(original)
+   let palette=c.dir?null:JSON.parse(readFileSync(join(dir,'recipe.json'))).palette.map(x=>x.toLowerCase())
    const projectId=(await app.call('project.create',{name:'Critic native '+c.name})).result.id
    const run=(tool,args={})=>app.call(tool,{projectId,...args}),go=async(tool,args={})=>(await run(tool,args)).result
    // Source archive has exact, editable, layered native artwork.
-   await go('style.update',{patch:{locked:true,palette,tileSize:32,pixelScale:1,worldScale:1}})
+   if(palette)await go('style.update',{patch:{locked:true,palette,tileSize:32,pixelScale:1,worldScale:1}})
    const archive=readFileSync(join(dir,c.archive)).toString('base64')
    const pre=await run('editable_asset.preview',{data:archive}),restored=await go('editable_asset.restore',{data:archive,fingerprint:pre.result.fingerprint,expectedVersion:pre.version})
    const assetId=restored.assetId
    assert.deepEqual(await native(go,assetId),original)
+   let layerImages
+   if(c.dir){
+     const asset=(await go('asset.inspect',{assetId})).asset
+     layerImages=[]
+     for(const layer of asset.layers)layerImages.push(decode(data((await go('render.preview',{assetId,layerId:layer.id})).data)))
+     const p=new Set()
+     for(const l of layerImages)for(let i=0;i<l.data.length/4;i++)if(l.data[i*4+3])p.add(color(l,i))
+     palette=[...p].sort();assert.ok(palette.length<=256)
+     await go('style.update',{patch:{locked:true,palette,tileSize:32,pixelScale:1,worldScale:1}})
+     assert.deepEqual(await native(go,assetId),original)
+   }
+   const {reviewed,protectedMask}=reviewedRegion(im,dir,c,layerImages)
    const input={w:im.w,h:im.h,data:Buffer.from(im.data)}
    const opts={palette:c.colors,reviewedMask:reviewed,protectedMask,maxIterations:5,maxEditsPerAttempt:8,minConsensus:7}
    const natural=createCriticSession(input,opts)
@@ -126,9 +142,9 @@ export async function runPilot(out,python=process.env.SPRITEFORGE_TEST_PYTHON??'
      actualNative:{technicalScanEvidence:naturalFeedback.evidence,abstentions:naturalFeedback.abstentions,attempts:actualAttempts,sourcePreserved:true,priorArtScoreTenths:c.baselineScoreTenths,newArtScore:null,rewardUnits:0,notAppliedToProduction:true},
      control:{injected:{x,y,old,to:replacement},dirtyPngSha256:sha(dirtyBytes),restoredPngSha256:sha(corrected),restoredRgbaSha256:sha(decode(corrected).data),iterations,exactRecovery:true,sourcePreserved:true,hideCorrectionRevealsFault:true,undoExact:true,portableExact:true,rewardUnits:0}})
   }
-  const report={schemaVersion:1,kind:'bounded-technical-critic-pilot',automaticArtScore:false,automaticTraining:false,productionDefaultChanged:false,results}
+  const report={schemaVersion:1,kind:'bounded-technical-critic-pilot',...(mode==='cross-category'?{scope:'Independent cross-category technical controls on existing native copper and linen assets; not blind ML holdout or visual quality improvement.'}:{}),automaticArtScore:false,automaticTraining:false,productionDefaultChanged:false,results}
   writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2)+'\n')
   return report
  }finally{app.close()}
 }
-if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url)await runPilot(resolve(process.argv[2]??'sample/critic-refinement/native'))
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url)await runPilot(resolve(process.argv[2]??'sample/critic-refinement/native'),process.env.SPRITEFORGE_TEST_PYTHON??'python3',process.argv[3]??'native')
