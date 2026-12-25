@@ -1,0 +1,29 @@
+{
+ "spawn":[8,9],
+ "props":[
+ {"slug":"ridge-lodge","x":160,"y":151,"smoke":true,"collisionFootprints":[{"dx":-19,"dy":-12,"width":44,"height":24},{"dx":25,"dy":-12,"width":44,"height":24}]},
+ {"slug":"cedar-woodshed","x":352,"y":146,"collisionFootprints":[{"dx":0,"dy":-10,"width":55,"height":20}]},
+ {"slug":"old-spruce","x":45,"y":86,"collision":{"width":11,"height":7}},
+ {"slug":"slender-pine","x":96,"y":96,"collision":{"width":9,"height":7}},
+ {"slug":"wind-pine","x":25,"y":154,"collision":{"width":11,"height":7}},
+ {"slug":"young-fir","x":77,"y":181,"collision":{"width":7,"height":6}},
+ {"slug":"slender-pine","x":268,"y":103,"collision":{"width":9,"height":7}},
+ {"slug":"wind-pine","x":295,"y":132,"collision":{"width":11,"height":7}},
+ {"slug":"old-spruce","x":465,"y":94,"collision":{"width":11,"height":7}},
+ {"slug":"slender-pine","x":417,"y":100,"collision":{"width":9,"height":7}},
+ {"slug":"young-fir","x":471,"y":158,"collision":{"width":7,"height":6}},
+ {"slug":"wind-pine","x":426,"y":207,"collision":{"width":11,"height":7}},
+ {"slug":"old-spruce","x":70,"y":305,"collision":{"width":11,"height":7}},
+ {"slug":"wind-pine","x":143,"y":337,"collision":{"width":11,"height":7}},
+ {"slug":"young-fir","x":113,"y":268,"collision":{"width":7,"height":6}},
+ {"slug":"slender-pine","x":52,"y":354,"collision":{"width":9,"height":7}},
+ {"slug":"old-spruce","x":460,"y":355,"collision":{"width":11,"height":7}},
+ {"slug":"young-fir","x":397,"y":336,"collision":{"width":7,"height":6}},
+ {"slug":"windbank","x":130,"y":226,"anchor":[12,12]},
+ {"slug":"windbank","x":386,"y":230,"anchor":[12,12]},
+ {"slug":"rock","x":208,"y":304,"anchor":[12,15]},
+ {"slug":"rock","x":380,"y":192,"anchor":[12,15]},
+ {"slug":"brush","x":177,"y":278,"anchor":[11,22]},
+ {"slug":"brush","x":420,"y":315,"anchor":[11,22]}
+ ]
+}
