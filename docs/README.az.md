@@ -1,6 +1,6 @@
 # Spriteforge
 
-[English](../README.md) · [0.5.0 yenilikləri](RELEASE-0.5.0.md) · [Hazır imkanlar və limitlər](ROADMAP.md) · [0.6 yekun hazırlıq auditi](RELEASE-06-FINAL-READINESS.az.md)
+[English](../README.md) · [0.5.0 yenilikləri](RELEASE-0.5.0.md) · [Hazır imkanlar və limitlər](ROADMAP.md) · [0.6.0-rc.1 yekun auditi](RELEASE-0.6.0-RC.1.az.md)
 
 Spriteforge lokal 2D resurs studiyasıdır. Brauzerdə resurs yaradın, qatları redaktə edin, animasiya hazırlayın və oyun üçün ixrac edin. Eyni mühərrik CLI, JavaScript SDK, REST və MCP ilə işləyir.
 
@@ -65,7 +65,7 @@ Yeni sadə giriş: **Hazırla → Seç → Redaktə et → Yoxla → İxrac et**
 
 Avtomatik hissə təklifi sınaq mərhələsindədir. Fənərdə metalın konturu taxta və şüşə ilə eyni rəngi paylaşdığı üçün avtomatik seçim nəticə vermədi. Əl ilə seçim və rəng filtri palitra hazırlığından sonra **189 metal pikselini** dəyişdi, taxta ilə şüşənin **805 pikseli** isə olduğu kimi qaldı.
 
-Bu mənbə **0.6.0-rc.1 lokal buraxılış namizədidir**, dəqiq paket versiyası `package.json`-dadır; son yayımlanmış mənbə versiyası **0.4.0** olaraq qalır. 25 dekabrda `a18079a7` kod ağacında Python və Tileset opt-in yolları daxil olmaqla **1003/1003 Node testi keçdi**, 0 fail/skip/cancelled. [Birləşdirilmiş sübut](HUMAN-TERRAIN-THIRD-MILESTONE.az.md). Bu fakt əvvəlki test saylarını əvəz edir, əlavə engine sınaqları bu saya yenidən toplanmır. İlk müstəqil istifadəçi, yeni Windows/macOS və remote CI namizəd sınağı hələ aparılmayıb. [Paket və buraxılış sərhədləri](RELEASE-06-FINAL-READINESS.az.md).
+Bu mənbə **0.6.0-rc.1 lokal buraxılış namizədidir**, dəqiq paket versiyası `package.json`-dadır; son yayımlanmış mənbə versiyası **0.4.0** olaraq qalır. 25 dekabrda `a18079a7` kod ağacında Python və Tileset opt-in yolları daxil olmaqla **1003/1003 Node testi keçdi**, 0 fail/skip/cancelled. [Əvvəlki birləşdirilmiş sübut](HUMAN-TERRAIN-THIRD-MILESTONE.az.md). Son lokal 0.6.0-rc.1 namizədində ayrıca tam **1008/1008 test keçdi**, 0 fail/skip/cancelled. [Yekun audit](RELEASE-0.6.0-RC.1.az.md). Əlavə engine sınaqları bu saya yenidən toplanmır. İlk müstəqil istifadəçi, yeni Windows/macOS və remote CI namizəd sınağı hələ aparılmayıb. [Paket və buraxılış sərhədləri](RELEASE-06-FINAL-READINESS.az.md).
 
 ## Personaj və animasiya studiyası
 

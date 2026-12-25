@@ -2,7 +2,7 @@
 
 **A local 2D game asset studio.** Draw and animate sprites, build tile maps, and export playable scenes for Godot or Phaser. The editor, CLI, SDK, REST, and MCP share the same engine.
 
-[Quick start](#quick-start) · [What works today & roadmap](docs/ROADMAP.md) · [0.6 readiness evidence (AZ)](docs/RELEASE-06-FINAL-READINESS.az.md) · [Azərbaycanca](docs/README.az.md) · [MIT License](LICENSE)
+[Quick start](#quick-start) · [What works today & roadmap](docs/ROADMAP.md) · [0.6.0-rc.1 final local audit (AZ)](docs/RELEASE-0.6.0-RC.1.az.md) · [Azərbaycanca](docs/README.az.md) · [MIT License](LICENSE)
 
 ![Caspian Fish Market with the handmade quay bell, playable dock, and layered props](docs/images/native/caspian-market.png)
 
@@ -261,7 +261,7 @@ Local procedural workflows use no paid services or API keys. OpenAI, ComfyUI, an
 
 ## Development and checks
 
-This source is a **local 0.6.0-rc.1 release candidate**, not a published release, npm registry package, or desktop installer. Its exact package version is recorded in `package.json`; a green local check does not authorize publication. [0.5.0 preview notes](docs/RELEASE-0.5.0.md) · [Latest published source preview: 0.4.0](docs/RELEASE-0.4.0.md) · [Support matrix and roadmap](docs/ROADMAP.md)
+This source is a **local 0.6.0-rc.1 release candidate**, not a published release, npm registry package, or desktop installer. Its exact package version is recorded in `package.json`; a green local check does not authorize publication. The exact Linux RC suite passed 1,008/1,008, with optional Python and tileset route checks enabled; [final acceptance and remaining gates (AZ)](docs/RELEASE-0.6.0-RC.1.az.md). [0.5.0 preview notes](docs/RELEASE-0.5.0.md) · [Latest published source preview: 0.4.0](docs/RELEASE-0.4.0.md) · [Support matrix and roadmap](docs/ROADMAP.md)
 
 In a complete Git checkout, run `npm test` for engine, renderer, and transport tests with their tracked fixtures. In a curated source-preview extraction, use `npm run test:source` for its supported representative fixture suite instead. GitHub Actions is configured for Windows, macOS, and Linux with Node.js 24, plus a Chromium editor check on Linux. See [Contributing](CONTRIBUTING.md) for browser tests and packaging.
 
