@@ -1,0 +1,51 @@
+{
+  "candidateId": "native-quality-brookside-well",
+  "artifactRgbaSha256s": [
+    "818d5a73b13a4556159158666582b1b3638be438d0333de865a902b1e996d0e8"
+  ],
+  "review": {
+    "reviewerId": "independent-native-visual-qa-agent",
+    "kind": "independent-reviewer",
+    "scoreTenths": 78,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "subjective": true,
+  "humanReview": false,
+  "baselineScoreTenths": 78,
+  "contextScoreTenths": 78,
+  "strengths": [
+    "Su işıq refleksi və daş klasteri çökək səthi bir qədər aydınlaşdırır.",
+    "Səhnə miqyası, native placement və rəng uyğunluğu saxlanıb."
+  ],
+  "weaknesses": [
+    "Dairəvi masonry hələ enli üfüqi qat, parlaq su dayaz görünür.",
+    "Dam perspektivində dəyişiklik yoxdur; 1×də artım 0,3 bal deyil."
+  ],
+  "context": {
+    "path": "sample/native-quality/scene-combined/comparison.png",
+    "sha256": "b9521dcab70cb46f4ca307272300ccc1a1f628c8000410542ac3c953720547e8"
+  },
+  "nativeProof": {
+    "path": "sample/native-quality/props/well-compare-4x.png",
+    "sha256": "311988fc3b7314fd26535c6ad987ff8f6bbc3ab05e078adba562ea9df79f2439"
+  },
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "note": "Independent reviewer reports clear object category at native game scale, not premium."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "note": "Unchanged native dimensions, placement and anchor in actual SDK scene."
+    },
+    "materialConsistency": {
+      "passed": true,
+      "note": "Original native palette and alpha unchanged; reviewer recognizes wood, cloth, masonry and water, not premium material fidelity."
+    },
+    "grounding": {
+      "passed": true,
+      "note": "Existing footprint and contact unchanged; actual scene review confirmed placement."
+    }
+  }
+}

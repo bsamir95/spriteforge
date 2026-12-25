@@ -1,0 +1,51 @@
+{
+  "candidateId": "native-quality-hearthstone-shop",
+  "artifactRgbaSha256s": [
+    "73403b63c8aa96a7b53dd8b9ad9b8688121bbd8f932fc6d4383fcfe55a2722a1"
+  ],
+  "review": {
+    "reviewerId": "independent-native-visual-qa-agent",
+    "kind": "independent-reviewer",
+    "scoreTenths": 81,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "subjective": true,
+  "humanReview": false,
+  "baselineScoreTenths": 78,
+  "contextScoreTenths": 81,
+  "strengths": [
+    "Məhsul vitrini və göy örtük satış funksiyasını 1×də aydınlaşdırır.",
+    "Market stall ilə təbii vizual əlaqə; dam, daş, taxta və miqyas qorunub."
+  ],
+  "weaknesses": [
+    "Örtüyün iri düzbucaqlı sahələri, düz horizontal sərhədi və qatlanma/perspektiv zəifliyi.",
+    "Altdakı məhsul material ayrımı və dam ritmi hələ premium deyil."
+  ],
+  "context": {
+    "path": "sample/native-quality/scene-combined/comparison.png",
+    "sha256": "b9521dcab70cb46f4ca307272300ccc1a1f628c8000410542ac3c953720547e8"
+  },
+  "nativeProof": {
+    "path": "sample/native-quality/building/compare-4x.png",
+    "sha256": "9fa8d5498aeaadd4d87c015dc49ea1ab7591acd8e8c243536f7469eec38dd59d"
+  },
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "note": "Independent reviewer reports clear object category at native game scale, not premium."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "note": "Unchanged native dimensions, placement and anchor in actual SDK scene."
+    },
+    "materialConsistency": {
+      "passed": true,
+      "note": "Original native palette and alpha unchanged; reviewer recognizes wood, cloth, masonry and water, not premium material fidelity."
+    },
+    "grounding": {
+      "passed": true,
+      "note": "Existing footprint and contact unchanged; actual scene review confirmed placement."
+    }
+  }
+}

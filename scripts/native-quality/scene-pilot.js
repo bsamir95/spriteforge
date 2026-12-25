@@ -9,10 +9,20 @@ import {decode,bitmap,blit,png} from '../../core/raster.js'
 const sha=b=>createHash('sha256').update(b).digest('hex')
 const bytes=s=>Buffer.from(s,'base64')
 const out=resolve(process.argv[2]??'output/native-quality-scene')
-const descriptors=[
+const baseDescriptors=[
  {name:'tree',archive:'old-oak.sfasset.zip',oldId:'73efa1a1-22c',x:46,y:235,width:64,height:80,anchor:[32,70]},
  {name:'rock',oldId:'0ea42091-ebe',x:352,y:286,width:40,height:32,anchor:[20,25]}
 ]
+const descriptors=process.argv[3]?JSON.parse(await readFile(resolve(process.argv[3]),'utf8')):baseDescriptors
+assert.ok(Array.isArray(descriptors)&&descriptors.length>0&&descriptors.length<=8)
+for(const d of descriptors){
+ assert.match(d.name,/^[a-z][a-z0-9-]{0,31}$/)
+ assert.ok(d.directory===undefined||/^[a-z][a-z0-9-]{0,31}$/.test(d.directory))
+ assert.ok(d.archive===undefined||/^[a-zA-Z0-9_.-]+[.]sfasset[.]zip$/.test(d.archive))
+ assert.ok(typeof d.oldId==='string'&&d.oldId.length<=40)
+ assert.ok([d.x,d.y,d.width,d.height,...d.anchor].every(Number.isInteger))
+ assert.ok(d.width>0&&d.height>0&&d.anchor.length===2)
+}
 const source='sample/scene-editable-closure-pro/evidence/field-selected.spriteforge'
 const sourceBytes=await readFile(source)
 assert.equal(sha(sourceBytes),'6084db2822753a81910c0da1bac10afa4cf2853dda644ea1931aaef77db738a7')
@@ -27,7 +37,7 @@ try{
  assert.equal(sha(bytes(before.data)),'aec6d733c3a0b39a4e3e17e173ef44d49f572d84e8654b95f4df0289cc022e60')
  const draft=structuredClone(before.scene), placements=[],originalData=new Map()
  for(const d of descriptors){
-   const pathname='sample/native-quality/'+d.name+'/'+(d.archive??'candidate.sfasset.zip')
+   const pathname='sample/native-quality/'+(d.directory??d.name)+'/'+(d.archive??'candidate.sfasset.zip')
    const candidate=await readFile(pathname), data=candidate.toString('base64')
    const old=(await go('asset.inspect',{assetId:d.oldId})).asset
    assert.equal(old.width,d.width);assert.equal(old.height,d.height)

@@ -1,0 +1,119 @@
+{
+  "source": "sample/scene-editable-closure-pro/evidence/field-selected.spriteforge",
+  "sourceSha256": "6084db2822753a81910c0da1bac10afa4cf2853dda644ea1931aaef77db738a7",
+  "beforeHash": "aec6d733c3a0b39a4e3e17e173ef44d49f572d84e8654b95f4df0289cc022e60",
+  "afterHash": "1c3452226dadd5a45c3187b251f485a8c5f193257d3299c026fc28f540234f95",
+  "placements": [
+    {
+      "name": "tree",
+      "archive": "old-oak.sfasset.zip",
+      "oldId": "73efa1a1-22c",
+      "x": 46,
+      "y": 235,
+      "width": 64,
+      "height": 80,
+      "anchor": [
+        32,
+        70
+      ],
+      "newId": "c784cb99-408",
+      "candidateSha256": "c9c99968fea5b8a4ba35869e3afddede16ec3e005c2b48f2dec2055c24b271fe",
+      "pngSha256": "091836ccff2ac870f22245b3e4395bd94035263bb811eed7f6831170462f4c3c",
+      "originalPngSha256": "bc1d546023aaeef0f4cea4f154aaaafb37d461edb3ca1bc5fb3ea28fdda17c43",
+      "layers": 5,
+      "changedPixels": 1587
+    },
+    {
+      "name": "rock",
+      "oldId": "0ea42091-ebe",
+      "x": 352,
+      "y": 286,
+      "width": 40,
+      "height": 32,
+      "anchor": [
+        20,
+        25
+      ],
+      "newId": "2b5ceef3-12b",
+      "candidateSha256": "6f620bc8483ac63de0e5381d914ff816a0e1423f926a417c3d97fd648b96db48",
+      "pngSha256": "d29357fa0cb083acb846e5d7fcd2faca48b626514ced6bc44e027c673ec9a587",
+      "originalPngSha256": "2eb3ba9adf42482f7b3f097d2773c374a63442830e4524ac5cdd0327c7b43609",
+      "layers": 6,
+      "changedPixels": 572
+    },
+    {
+      "name": "building",
+      "oldId": "b004bb3c-bbc",
+      "x": 83,
+      "y": 112,
+      "width": 96,
+      "height": 96,
+      "anchor": [
+        42,
+        84
+      ],
+      "newId": "dc2a81f2-a00",
+      "candidateSha256": "eddf544f6513319edda7900c4f8dcc6055ed5cfd3f9aec52e65da29e728922d0",
+      "pngSha256": "dba2429c7cdb025a5812f900cc9e208af345ee8eabdb44af98768cdbf7a8808c",
+      "originalPngSha256": "6815835cc806eb0e1f7cf54aef4dc1e4b7851973086ec4b70a56749549916a24",
+      "layers": 10,
+      "changedPixels": 975
+    },
+    {
+      "name": "stall",
+      "directory": "props",
+      "archive": "stall-candidate.sfasset.zip",
+      "oldId": "6465a6a2-1ae",
+      "x": 190,
+      "y": 122,
+      "width": 88,
+      "height": 80,
+      "anchor": [
+        39,
+        70
+      ],
+      "newId": "d9f164e4-b65",
+      "candidateSha256": "4c0733294d2e8d6d2c907a81e1f825d25255c32aa74f81bf34581247852d4306",
+      "pngSha256": "f6a8965637c0d31e2dfea3368ab7a75ed1f706a9b2e3147acbb094ef1e04c799",
+      "originalPngSha256": "a2d34f4a49e31045bb784aaa8f3ba01cfa63eca1d0cfe6ce638a79daa0992241",
+      "layers": 9,
+      "changedPixels": 238
+    },
+    {
+      "name": "well",
+      "directory": "props",
+      "archive": "well-candidate.sfasset.zip",
+      "oldId": "d90ae8e5-e98",
+      "x": 146,
+      "y": 210,
+      "width": 52,
+      "height": 56,
+      "anchor": [
+        26,
+        50
+      ],
+      "newId": "b9fd37ec-71b",
+      "candidateSha256": "a68d63ff887eac0c9ce7332b9f33c03c60e9e513e1ea0a1f342f46e1a48c5633",
+      "pngSha256": "7fb50b1681dd8c8ebae0588c706e9b7053b833487375f6e5d38d377079488ced",
+      "originalPngSha256": "175b430836e5967de5437c57b4da81f9a247e9c3ad69d9d84517a9e938102172",
+      "layers": 9,
+      "changedPixels": 114
+    }
+  ],
+  "changedPixels": 3486,
+  "unchangedTerrainPlayerAndCollision": true,
+  "sourceUnchanged": true,
+  "portableExact": true,
+  "engineExport": {
+    "godot": {
+      "sha256": "01ae379fe20522f416eeb4b99f6053255f12f5ce2d6bed7e983d6c38c8824627",
+      "bytes": 313027,
+      "runtimeExecuted": false
+    },
+    "phaser": {
+      "sha256": "1c8a2a63f7b26f4de4efc39fa2d6406b150349f1f51dc90fbfc7f43af7eea0ed",
+      "bytes": 639663,
+      "runtimeExecuted": false
+    }
+  }
+}

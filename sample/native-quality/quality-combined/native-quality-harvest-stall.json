@@ -1,0 +1,51 @@
+{
+  "candidateId": "native-quality-harvest-stall",
+  "artifactRgbaSha256s": [
+    "cdf8e5cb63c0579fab075bcb412e511b9575f30dd560c1fed1f33e68645f8dd0"
+  ],
+  "review": {
+    "reviewerId": "independent-native-visual-qa-agent",
+    "kind": "independent-reviewer",
+    "scoreTenths": 81,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "subjective": true,
+  "humanReview": false,
+  "baselineScoreTenths": 81,
+  "contextScoreTenths": 81,
+  "strengths": [
+    "Örtük qatları, hem və taxta detalı bir qədər canlıdır.",
+    "Dəyişikliklər sakitdir, yeni shop ilə uyğun gəlir."
+  ],
+  "weaknesses": [
+    "Simmetrik canopy ritmi və iri düz taxta panellər qalıb.",
+    "1×də fərq bütöv 0,3 bal artımına çatmır."
+  ],
+  "context": {
+    "path": "sample/native-quality/scene-combined/comparison.png",
+    "sha256": "b9521dcab70cb46f4ca307272300ccc1a1f628c8000410542ac3c953720547e8"
+  },
+  "nativeProof": {
+    "path": "sample/native-quality/props/stall-compare-4x.png",
+    "sha256": "7f8363b5f67aa429119536b190ff6aa84303e02b21893726460f72c28ee7b657"
+  },
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "note": "Independent reviewer reports clear object category at native game scale, not premium."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "note": "Unchanged native dimensions, placement and anchor in actual SDK scene."
+    },
+    "materialConsistency": {
+      "passed": true,
+      "note": "Original native palette and alpha unchanged; reviewer recognizes wood, cloth, masonry and water, not premium material fidelity."
+    },
+    "grounding": {
+      "passed": true,
+      "note": "Existing footprint and contact unchanged; actual scene review confirmed placement."
+    }
+  }
+}
