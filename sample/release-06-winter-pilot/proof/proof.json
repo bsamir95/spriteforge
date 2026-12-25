@@ -1,0 +1,2203 @@
+{
+  "scope": "Distinct hand-authored native winter asset pilot; no new core logic. Four-direction new winter cels use prior motion guides but not recolor-only; no new rig. Two-material snow+path map; independent authored original houses and pines, separate chimney animation; no seasonal calendar.",
+  "sourceProjectSha256": "0fb84216ea9d96c292da082fd27d5cf94f09409eb0b4541cec95a8fffef961c7",
+  "sourcePropsUnchanged": 6,
+  "sceneId": "693c1cec-1b4",
+  "mapId": "6a60fef9-95b",
+  "smokeId": "73c294c4-f6f",
+  "group": {
+    "down": "57d907e1-337",
+    "left": "8957221c-b25",
+    "right": "f14224e2-ef4",
+    "up": "54bb8905-2ff"
+  },
+  "scene": {
+    "mapId": "6a60fef9-95b",
+    "pathOverlay": {
+      "assetId": "4aa6c848-5cb",
+      "layerId": "97557561-b55"
+    },
+    "spawn": [
+      8,
+      9
+    ],
+    "props": [
+      {
+        "assetId": "97297da6-2d9",
+        "x": 160,
+        "y": 151,
+        "anchor": [
+          54,
+          92
+        ],
+        "collisionFootprints": [
+          {
+            "dx": -19,
+            "dy": -12,
+            "width": 44,
+            "height": 24
+          },
+          {
+            "dx": 25,
+            "dy": -12,
+            "width": 44,
+            "height": 24
+          }
+        ]
+      },
+      {
+        "assetId": "73c294c4-f6f",
+        "x": 191,
+        "y": 69,
+        "anchor": [
+          9,
+          54
+        ],
+        "animation": {
+          "tag": "smoke",
+          "phaseMs": 0
+        }
+      },
+      {
+        "assetId": "aa87f3c6-203",
+        "x": 352,
+        "y": 146,
+        "anchor": [
+          37,
+          68
+        ],
+        "collisionFootprints": [
+          {
+            "dx": 0,
+            "dy": -10,
+            "width": 55,
+            "height": 20
+          }
+        ]
+      },
+      {
+        "assetId": "059cefb3-3d2",
+        "x": 45,
+        "y": 86,
+        "anchor": [
+          23,
+          64
+        ],
+        "collision": {
+          "width": 11,
+          "height": 7
+        }
+      },
+      {
+        "assetId": "ad40f3f1-5a6",
+        "x": 96,
+        "y": 96,
+        "anchor": [
+          17,
+          73
+        ],
+        "collision": {
+          "width": 9,
+          "height": 7
+        }
+      },
+      {
+        "assetId": "00614fe9-63c",
+        "x": 25,
+        "y": 154,
+        "anchor": [
+          20,
+          53
+        ],
+        "collision": {
+          "width": 11,
+          "height": 7
+        }
+      },
+      {
+        "assetId": "b18e3169-2e0",
+        "x": 77,
+        "y": 181,
+        "anchor": [
+          14,
+          37
+        ],
+        "collision": {
+          "width": 7,
+          "height": 6
+        }
+      },
+      {
+        "assetId": "ad40f3f1-5a6",
+        "x": 268,
+        "y": 103,
+        "anchor": [
+          17,
+          73
+        ],
+        "collision": {
+          "width": 9,
+          "height": 7
+        }
+      },
+      {
+        "assetId": "00614fe9-63c",
+        "x": 295,
+        "y": 132,
+        "anchor": [
+          20,
+          53
+        ],
+        "collision": {
+          "width": 11,
+          "height": 7
+        }
+      },
+      {
+        "assetId": "059cefb3-3d2",
+        "x": 465,
+        "y": 94,
+        "anchor": [
+          23,
+          64
+        ],
+        "collision": {
+          "width": 11,
+          "height": 7
+        }
+      },
+      {
+        "assetId": "ad40f3f1-5a6",
+        "x": 417,
+        "y": 100,
+        "anchor": [
+          17,
+          73
+        ],
+        "collision": {
+          "width": 9,
+          "height": 7
+        }
+      },
+      {
+        "assetId": "b18e3169-2e0",
+        "x": 471,
+        "y": 158,
+        "anchor": [
+          14,
+          37
+        ],
+        "collision": {
+          "width": 7,
+          "height": 6
+        }
+      },
+      {
+        "assetId": "00614fe9-63c",
+        "x": 426,
+        "y": 207,
+        "anchor": [
+          20,
+          53
+        ],
+        "collision": {
+          "width": 11,
+          "height": 7
+        }
+      },
+      {
+        "assetId": "059cefb3-3d2",
+        "x": 70,
+        "y": 305,
+        "anchor": [
+          23,
+          64
+        ],
+        "collision": {
+          "width": 11,
+          "height": 7
+        }
+      },
+      {
+        "assetId": "00614fe9-63c",
+        "x": 143,
+        "y": 337,
+        "anchor": [
+          20,
+          53
+        ],
+        "collision": {
+          "width": 11,
+          "height": 7
+        }
+      },
+      {
+        "assetId": "b18e3169-2e0",
+        "x": 113,
+        "y": 268,
+        "anchor": [
+          14,
+          37
+        ],
+        "collision": {
+          "width": 7,
+          "height": 6
+        }
+      },
+      {
+        "assetId": "ad40f3f1-5a6",
+        "x": 52,
+        "y": 354,
+        "anchor": [
+          17,
+          73
+        ],
+        "collision": {
+          "width": 9,
+          "height": 7
+        }
+      },
+      {
+        "assetId": "059cefb3-3d2",
+        "x": 460,
+        "y": 355,
+        "anchor": [
+          23,
+          64
+        ],
+        "collision": {
+          "width": 11,
+          "height": 7
+        }
+      },
+      {
+        "assetId": "b18e3169-2e0",
+        "x": 397,
+        "y": 336,
+        "anchor": [
+          14,
+          37
+        ],
+        "collision": {
+          "width": 7,
+          "height": 6
+        }
+      },
+      {
+        "assetId": "9b7c5aab-671",
+        "x": 130,
+        "y": 226,
+        "anchor": [
+          12,
+          12
+        ]
+      },
+      {
+        "assetId": "9b7c5aab-671",
+        "x": 386,
+        "y": 230,
+        "anchor": [
+          12,
+          12
+        ]
+      },
+      {
+        "assetId": "c2fead80-f0b",
+        "x": 208,
+        "y": 304,
+        "anchor": [
+          12,
+          15
+        ]
+      },
+      {
+        "assetId": "c2fead80-f0b",
+        "x": 380,
+        "y": 192,
+        "anchor": [
+          12,
+          15
+        ]
+      },
+      {
+        "assetId": "d7ddc0fb-a44",
+        "x": 177,
+        "y": 278,
+        "anchor": [
+          11,
+          22
+        ]
+      },
+      {
+        "assetId": "d7ddc0fb-a44",
+        "x": 420,
+        "y": 315,
+        "anchor": [
+          11,
+          22
+        ]
+      }
+    ],
+    "blocked": [],
+    "player": {
+      "assetId": "57d907e1-337",
+      "anchorMode": "authored",
+      "walkSpeed": 24
+    }
+  },
+  "terrain": {
+    "validation": {
+      "status": "Passed",
+      "combinations": 256,
+      "unique": 47,
+      "empty": [],
+      "pairsChecked": 420,
+      "seams": 0,
+      "examples": [],
+      "errors": [],
+      "foregroundSeams": 0,
+      "backgroundSeams": 0,
+      "repeatSeams": 0,
+      "backgroundExamples": [],
+      "repeatExamples": [],
+      "palette": [
+        "#a69f9e",
+        "#adbcc0",
+        "#b8afab",
+        "#c1b7b1",
+        "#c5d9da",
+        "#d4cbc1",
+        "#d5e3e2",
+        "#e6eeea"
+      ]
+    },
+    "paintRevertExact": true,
+    "repeatedPreviewExact": true
+  },
+  "evidence": [
+    {
+      "name": "Powder snow · 1",
+      "id": "af172afe-08b",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        16
+      ],
+      "layers": [
+        {
+          "name": "Continuous base",
+          "runs": 32,
+          "sha256": "3c20be8e5c9d3722d2dc1f9e98971c3d13de77815380ece0f50bedf47ddf9184"
+        },
+        {
+          "name": "Native sparse texture",
+          "runs": 8,
+          "sha256": "5f5dbe5d4fa3193c39442b6976d16a8c834ce8547d4064993a21696b58edc07f"
+        }
+      ],
+      "sha256": "3f324b8ef260122872a27f756840b4d67609c4ec3328b15ce32224a81e248ea1"
+    },
+    {
+      "name": "Powder snow · 2",
+      "id": "8a59c575-3d9",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        16
+      ],
+      "layers": [
+        {
+          "name": "Continuous base",
+          "runs": 32,
+          "sha256": "3c20be8e5c9d3722d2dc1f9e98971c3d13de77815380ece0f50bedf47ddf9184"
+        },
+        {
+          "name": "Native sparse texture",
+          "runs": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      ],
+      "sha256": "20775891a101c0e8f12e0e76576de2b8ef5df04f2c896450f721b8afbb92211e"
+    },
+    {
+      "name": "Powder snow · 3",
+      "id": "0bd20223-a2d",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        16
+      ],
+      "layers": [
+        {
+          "name": "Continuous base",
+          "runs": 32,
+          "sha256": "3c20be8e5c9d3722d2dc1f9e98971c3d13de77815380ece0f50bedf47ddf9184"
+        },
+        {
+          "name": "Native sparse texture",
+          "runs": 9,
+          "sha256": "10b5544fc13972569265c5ecd4d02dd1f488661a7339c2223d5922ebe2f15e98"
+        }
+      ],
+      "sha256": "45e7cade657ab651c014dc1b9105c26efef5ca7952356e553e9158607db71b58"
+    },
+    {
+      "name": "Powder snow · 4",
+      "id": "c53d1d3a-8a2",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        16
+      ],
+      "layers": [
+        {
+          "name": "Continuous base",
+          "runs": 32,
+          "sha256": "3c20be8e5c9d3722d2dc1f9e98971c3d13de77815380ece0f50bedf47ddf9184"
+        },
+        {
+          "name": "Native sparse texture",
+          "runs": 4,
+          "sha256": "0f81290ac6f23bb88d5c3d587125a258064dfa25904e31c4937a8f1b97971f7a"
+        }
+      ],
+      "sha256": "fb846493b524b928f596afd94b56bbfc927225eb2a8d8a6189fbec76302b46e5"
+    },
+    {
+      "name": "Compacted winter path · 1",
+      "id": "50a8afdf-540",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        16
+      ],
+      "layers": [
+        {
+          "name": "Continuous base",
+          "runs": 32,
+          "sha256": "b4bdbd237741da62ee31b834baaa68f7ce6826bfba3299818bde92b187b52659"
+        },
+        {
+          "name": "Native sparse texture",
+          "runs": 12,
+          "sha256": "7ccb1ca0a399a6b82f57de382191217b08f36a61c8e605833743e318b411dbb2"
+        }
+      ],
+      "sha256": "e2496fbd317b9b330b6b87426ef01a85121b8a0f285d2135c30e7ddf242a8d6c"
+    },
+    {
+      "name": "Compacted winter path · 2",
+      "id": "162f8802-f19",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        16
+      ],
+      "layers": [
+        {
+          "name": "Continuous base",
+          "runs": 32,
+          "sha256": "b4bdbd237741da62ee31b834baaa68f7ce6826bfba3299818bde92b187b52659"
+        },
+        {
+          "name": "Native sparse texture",
+          "runs": 14,
+          "sha256": "b25781e41dc97781807f5f936cc9d34fba4ec5d748a692940b6bc3a8c95df775"
+        }
+      ],
+      "sha256": "1ac0354bc8a53652ffc8cbde7b0864199cdc099267063b8700c845dfa9feb52f"
+    },
+    {
+      "name": "Compacted winter path · 3",
+      "id": "65d6d03e-7fd",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        16
+      ],
+      "layers": [
+        {
+          "name": "Continuous base",
+          "runs": 32,
+          "sha256": "b4bdbd237741da62ee31b834baaa68f7ce6826bfba3299818bde92b187b52659"
+        },
+        {
+          "name": "Native sparse texture",
+          "runs": 11,
+          "sha256": "6d10bd4b6b60e6dd5fc7792de11c54d8c2d010edd3468d8c2f6e4a60e9a857be"
+        }
+      ],
+      "sha256": "c425091df64525eed2a04aee520f1eafde2baa99a22a75eaa3c1d76a3f3b85cc"
+    },
+    {
+      "name": "Compacted winter path · 4",
+      "id": "fc132209-308",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        16
+      ],
+      "layers": [
+        {
+          "name": "Continuous base",
+          "runs": 32,
+          "sha256": "b4bdbd237741da62ee31b834baaa68f7ce6826bfba3299818bde92b187b52659"
+        },
+        {
+          "name": "Native sparse texture",
+          "runs": 13,
+          "sha256": "391f1ba6aeed91474a1505ee752230080512fb7faed9fc103e1e4145cc2f2b11"
+        }
+      ],
+      "sha256": "e710e4e5f00e3f6d839a1c0d4d9326c096eb5d07d8fdf37c53bb0f70d06df002"
+    },
+    {
+      "name": "Winter windbank",
+      "id": "9b7c5aab-671",
+      "width": 44,
+      "height": 17,
+      "anchor": [
+        12,
+        12
+      ],
+      "layers": [
+        {
+          "name": "Snowbank contact",
+          "runs": 20,
+          "sha256": "2b970cae0582f4bbfc2c9482ef009feafa8fb9751ee0238d3378213ad0b92db8"
+        },
+        {
+          "name": "Windward cap",
+          "runs": 25,
+          "sha256": "7b8aad8ea2c0afc636fa1c1fa36477bf1ef34ee078fecf1beb408b5ae525bc79"
+        }
+      ],
+      "sha256": "97cc7f3485a969c120da538a1bada43e9058810ab25b1d9ed610a818c3db93c8"
+    },
+    {
+      "name": "Winter rock",
+      "id": "c2fead80-f0b",
+      "width": 26,
+      "height": 20,
+      "anchor": [
+        12,
+        15
+      ],
+      "layers": [
+        {
+          "name": "Stone clustered planes",
+          "runs": 29,
+          "sha256": "fa9b7c6f22315c6bf156704e09fe317bf5aca6535723414b6ff271096abffd07"
+        },
+        {
+          "name": "Snow mantle",
+          "runs": 33,
+          "sha256": "eac046aea2604948a9dbe93c5134df29a333efcefc741b23818899f92327287c"
+        }
+      ],
+      "sha256": "7c688b55d54c0c6408ff7a209f17d700083bc0a2bea134b424fe00106e74ab8f"
+    },
+    {
+      "name": "Winter brush",
+      "id": "d7ddc0fb-a44",
+      "width": 24,
+      "height": 27,
+      "anchor": [
+        11,
+        22
+      ],
+      "layers": [
+        {
+          "name": "Bare branch",
+          "runs": 46,
+          "sha256": "be523ab9983cb3586091e23aa81c534ca436387d11f4c3cd798fa5429e034a86"
+        },
+        {
+          "name": "Accumulated powder",
+          "runs": 34,
+          "sha256": "652b3142e010e5c72410f3be095ca316e4a29776c25258b13f550e1a4b8532b8"
+        }
+      ],
+      "sha256": "752396a99641f53846e93f0eefed5fe4b730f5f47045887f4762dd0a4eca8aee"
+    },
+    {
+      "name": "Chimney vapor · twelve keyed frames",
+      "id": "73c294c4-f6f",
+      "width": 36,
+      "height": 55,
+      "anchor": [
+        9,
+        54
+      ],
+      "layers": [
+        "Drifting chimney vapor"
+      ],
+      "frameCount": 12,
+      "hashes": [
+        "762e1ebcd73609e4ba6e5983e577b81b825ba7509da4a6d3b1d6c274a131310d",
+        "162e75ca7fcda708c45d2043924721e6b66178a7f83685b01039687edc515d3a",
+        "3864cf3b8156ae573c739e47a46cd2049b179870f79f759e871f5767c3785d16",
+        "c354b4ad049d2bed217b68296f4b84397a871dc0dffde033aa22ce20db64af14",
+        "00b06df6325715fa051798786d75826622f5b55426e05a75b7176387743e2f25",
+        "ad60e09ab8dbba2facef0bad529781c2736b58de39feadc4554fefb1f78daac1",
+        "187dffff34ceadefdcfb808825cb5f1ed3ead3a2669a8b73ac6e81ef32996a41",
+        "5f25e92392bb9e0e40035c94f90e5be4c4fc6d7500745bf36ede04e0b7199524",
+        "508fa0bb8d79e85269b54c946e03b29c074efe2fc742de9064cde551b81f0774",
+        "2a951f893d9d8707f949c84496592f93d86af0c0dfe48413ca14f5361c3a4e10",
+        "f441f8cd18c019245363578d17c7d3483877fcf4312aee2df5ef0e22548f2b89",
+        "4203a8cf60da0d25336f10f4c6278aafbac4d93470495e6f46bb8f7a527fc0fd"
+      ]
+    },
+    {
+      "name": "Winter traveler · down",
+      "id": "3f8e5ee2-931",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        29
+      ],
+      "layers": [
+        "legs",
+        "coat",
+        "head",
+        "scarf",
+        "hands"
+      ],
+      "frameCount": 9,
+      "hashes": [
+        "fecf9999bb895973f229c0ffae55af1221b1f35b6bd44c5c62e5391d1cc783ee",
+        "bfdb7359df685b498403f64af293065215d5fe5e540472f3bc9f7ca08b456c05",
+        "18ed89c431796ad071bc857f97786820bab985545c146babaab6536991a8d805",
+        "4ecfddf812f6ce815ec458203608c2fcc38560de0b0125a6a19ffafe1961e6e4",
+        "e0ff233e17dc92a16ed76fd50a35384e50ef7ef880aa078104159f5240c5b1c7",
+        "4b2bd1de80515b5ba5a9af2b0fdec39e2d472af63e7c5803c4c8d99c7057a37a",
+        "15387156516e36d64cabd57fd653ddab0aca7b4e0844edc79250d35c791e83b6",
+        "04c2e04b958978e34787263b79318e2b84cb1ee96d5e4fb14470966298fc6c90",
+        "567b7268034787994ce9cd7f31bd0e2dad8072f949a669615f40450c6cff598a"
+      ]
+    },
+    {
+      "name": "Winter traveler · left",
+      "id": "d3d32a84-f05",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        29
+      ],
+      "layers": [
+        "legs",
+        "coat",
+        "head",
+        "scarf",
+        "hands"
+      ],
+      "frameCount": 9,
+      "hashes": [
+        "60567947297a113aba64763bda4d1aba0444005310e5dea27bd5d3819b6fc72d",
+        "de242e5ba6f1fb416a39e8a7242bdeeadd8a9ed60e756bf0d72529db87b23295",
+        "bc555e66a836fa4140e5e5385a2c9584baabb322a15e9dc598e7a96b6b55217f",
+        "aecd84aff66e35e50517954ce5dd8ba5e1118a672d5f468eb9f52cfd1dca784e",
+        "a6634656bd0c8a5dbdc2a8224ea788914f6d6389d6c741af8608d662dde32f62",
+        "bdd177d8ca6a273d90e0c0ecff6a2799580e8a126448adcca582fb3605872cf7",
+        "59dd7cff9714a0a41f326e0fe75cd8911fc14f884c04d4278d9923ff06fb2c38",
+        "a8a193dde107048cf61ca64ea3ebe9ac27dd67d4ed3950a69646a948edc0324b",
+        "29d52faaf8c496f42df82bda6feb7a5491b3890e8004ed8b5a369fcf08980f06"
+      ]
+    },
+    {
+      "name": "Winter traveler · right",
+      "id": "f6d94577-e4e",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        29
+      ],
+      "layers": [
+        "legs",
+        "coat",
+        "head",
+        "scarf",
+        "hands"
+      ],
+      "frameCount": 9,
+      "hashes": [
+        "df2046a325c34d7c6ffc29bb8adaed8ecb42423c1639d4b4c74073f756f111cb",
+        "d75aed7072c7ac41af0682af2fad5ae13e56630fec3a6899c26a58d0a772d54d",
+        "9a34a2ec0841436816f27852b02ce9d48aa75979265baf4a62bf2012f64163bb",
+        "84442dc705e2b927926ca95a3aa699f93a01c45b866a1c411fcadcb2cdf47aa7",
+        "4c4c9376e8a4fd585b955fe248af5cd9363edfeeda863c5f75a1b31d287ddc7b",
+        "67eae7c3f61a85cd480bafe5ff7ec52b1be6b1e2b25e7ec86f080d71164807f2",
+        "f1856a95ba4044919615017423e6f23f0f9abd2e30f8308239ceb84ac4aacb27",
+        "9fb52b40f49ae84a4265f1dacb1a2fabe7572fbfceb8b17cdc17486d686979ab",
+        "61265664c9b505e502129b68b10ff5a574b4ec368057fcafbdca85bafdbd7e1b"
+      ]
+    },
+    {
+      "name": "Winter traveler · up",
+      "id": "d4a3bf94-fe6",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        16,
+        29
+      ],
+      "layers": [
+        "legs",
+        "coat",
+        "head",
+        "scarf",
+        "hands"
+      ],
+      "frameCount": 9,
+      "hashes": [
+        "3f9e232ffde333c276d1834bb2eb6a6a6057affd555fbeea28064a233042c22d",
+        "55575302c2054e0b68d27439a090074aa752f504a738fbaa6dc46e23ab2aec6c",
+        "de826565cbb29f486ab4e216bae76370a4282291d7ba3574e64e6ddf8090c9b8",
+        "0dba139a0349012e39b4b3bf49c7587c15e559e23d78cca6e9db49f1e169df6e",
+        "b265084a1efb9731025203769bcc1c24433cc88bc3172e80afaa6b61bf304729",
+        "f09c147a51b37d97ae1628328648bbed394e8f56f22675712d3328c94df4dbd1",
+        "1c2e611303602192ed8cafd7d0bdb87ebf0d2c85bb0a706bd244336f4f036e74",
+        "5f946094a3292624dd61b441a36514bd1229c883231c56bb120451a245c85832",
+        "c72be5e21e53bd3dbe905ff61253a6e45b7ffc6079436d9861679279b12bc6b0"
+      ]
+    }
+  ],
+  "manifests": {
+    "godot": {
+      "schemaVersion": 1,
+      "width": 512,
+      "height": 384,
+      "tileSize": 32,
+      "terrainMode": "tilemap",
+      "spawn": [
+        8,
+        9
+      ],
+      "blocked": [],
+      "props": [
+        {
+          "x": 160,
+          "y": 151,
+          "collisionFootprints": [
+            {
+              "dx": -19,
+              "dy": -12,
+              "width": 44,
+              "height": 24
+            },
+            {
+              "dx": 25,
+              "dy": -12,
+              "width": 44,
+              "height": 24
+            }
+          ],
+          "anchor": [
+            54,
+            92
+          ],
+          "image": "prop-0.png",
+          "width": 112,
+          "height": 104,
+          "sha256": "3c093afd011516fcfa2a40e5280142a9f78457cdaaa855ce7f79747dafa288c2"
+        },
+        {
+          "x": 191,
+          "y": 69,
+          "anchor": [
+            9,
+            54
+          ],
+          "animation": {
+            "tag": "smoke",
+            "loop": true,
+            "phaseMs": 0,
+            "frames": [
+              {
+                "image": "prop-1-anim-0.png",
+                "sha256": "05fd0586b7ccc4ca177e34cf55b650ba16067f929be31568f7dc28b4884d9f0f",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-1.png",
+                "sha256": "fd3b5e7406ad205ccbfce2d6633c16cb85016959be7114f4b8670a0c7e06139a",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-2.png",
+                "sha256": "033a16e063020965280a99b153fee4f5fe79c1d43394ecc40d605db10f5d3430",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-3.png",
+                "sha256": "acfd5b06c5e6c0836e8ede17a16fff49926b4c10e7d3c6daa2e062b79f485ac2",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-4.png",
+                "sha256": "60bb6bf602b6a148135fbef04d8a21f90466074072ba121f796798a4c78ca84c",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-5.png",
+                "sha256": "f5be4d9850fad53b2c3d69893614731634ec9b680cf85b3d098ae9f9ac9307db",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-6.png",
+                "sha256": "e9c3117cb21bfa12f1c5b962ab1db7bb32e8a66e8a08f8389c290aa9ef30382e",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-7.png",
+                "sha256": "6604bb9c1a6989eca9a658630ec15b420e102947fb43b69163c361ebf6c06f48",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-8.png",
+                "sha256": "b0291d25dcdb54d54143869cf3b8a1d71a1a0e1796d90f1075633c76b5788d0c",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-9.png",
+                "sha256": "89ac55d9d16f7296e6f1ce063bf09348ec1ae4c1ad7b075649aa34af80850a19",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-10.png",
+                "sha256": "fdc8a16708b7c26ab868c04581062001f9c3a242083a336c36233d40a3c5f175",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-11.png",
+                "sha256": "d27ce077c1f6d48c441fee0d4375c90adc5fa668ec4aead425d500b772eaadc5",
+                "duration": 115
+              }
+            ]
+          },
+          "image": "prop-1.png",
+          "width": 36,
+          "height": 55,
+          "sha256": "05fd0586b7ccc4ca177e34cf55b650ba16067f929be31568f7dc28b4884d9f0f"
+        },
+        {
+          "x": 352,
+          "y": 146,
+          "collisionFootprints": [
+            {
+              "dx": 0,
+              "dy": -10,
+              "width": 55,
+              "height": 20
+            }
+          ],
+          "anchor": [
+            37,
+            68
+          ],
+          "image": "prop-2.png",
+          "width": 76,
+          "height": 77,
+          "sha256": "ace01666921cf01ff41d9866c92c2ca395b2345356faeb1785dc23051e6d2ea1"
+        },
+        {
+          "x": 45,
+          "y": 86,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            23,
+            64
+          ],
+          "image": "prop-3.png",
+          "width": 46,
+          "height": 70,
+          "sha256": "33ea1f26769b073e98974c65f13efd445ff8af7d771f106bf2c82e61e4e39b75"
+        },
+        {
+          "x": 96,
+          "y": 96,
+          "collision": {
+            "width": 9,
+            "height": 7
+          },
+          "anchor": [
+            17,
+            73
+          ],
+          "image": "prop-4.png",
+          "width": 34,
+          "height": 80,
+          "sha256": "9ce7485d8ab27a1ddede5a9a89a860e1c6deeb3c8c4cfd462a797d717e0c0cde"
+        },
+        {
+          "x": 25,
+          "y": 154,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            20,
+            53
+          ],
+          "image": "prop-5.png",
+          "width": 54,
+          "height": 59,
+          "sha256": "3958097d9173a3c3868c1a524c6a4d67b1b1be2f693749bee6593555b568c914"
+        },
+        {
+          "x": 77,
+          "y": 181,
+          "collision": {
+            "width": 7,
+            "height": 6
+          },
+          "anchor": [
+            14,
+            37
+          ],
+          "image": "prop-6.png",
+          "width": 29,
+          "height": 42,
+          "sha256": "ff8b11f9a89fb1a71fe6e3e6d80c64b8754fa80badb35eecca79c83fccf0320d"
+        },
+        {
+          "x": 268,
+          "y": 103,
+          "collision": {
+            "width": 9,
+            "height": 7
+          },
+          "anchor": [
+            17,
+            73
+          ],
+          "image": "prop-7.png",
+          "width": 34,
+          "height": 80,
+          "sha256": "9ce7485d8ab27a1ddede5a9a89a860e1c6deeb3c8c4cfd462a797d717e0c0cde"
+        },
+        {
+          "x": 295,
+          "y": 132,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            20,
+            53
+          ],
+          "image": "prop-8.png",
+          "width": 54,
+          "height": 59,
+          "sha256": "3958097d9173a3c3868c1a524c6a4d67b1b1be2f693749bee6593555b568c914"
+        },
+        {
+          "x": 465,
+          "y": 94,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            23,
+            64
+          ],
+          "image": "prop-9.png",
+          "width": 46,
+          "height": 70,
+          "sha256": "33ea1f26769b073e98974c65f13efd445ff8af7d771f106bf2c82e61e4e39b75"
+        },
+        {
+          "x": 417,
+          "y": 100,
+          "collision": {
+            "width": 9,
+            "height": 7
+          },
+          "anchor": [
+            17,
+            73
+          ],
+          "image": "prop-10.png",
+          "width": 34,
+          "height": 80,
+          "sha256": "9ce7485d8ab27a1ddede5a9a89a860e1c6deeb3c8c4cfd462a797d717e0c0cde"
+        },
+        {
+          "x": 471,
+          "y": 158,
+          "collision": {
+            "width": 7,
+            "height": 6
+          },
+          "anchor": [
+            14,
+            37
+          ],
+          "image": "prop-11.png",
+          "width": 29,
+          "height": 42,
+          "sha256": "ff8b11f9a89fb1a71fe6e3e6d80c64b8754fa80badb35eecca79c83fccf0320d"
+        },
+        {
+          "x": 426,
+          "y": 207,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            20,
+            53
+          ],
+          "image": "prop-12.png",
+          "width": 54,
+          "height": 59,
+          "sha256": "3958097d9173a3c3868c1a524c6a4d67b1b1be2f693749bee6593555b568c914"
+        },
+        {
+          "x": 70,
+          "y": 305,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            23,
+            64
+          ],
+          "image": "prop-13.png",
+          "width": 46,
+          "height": 70,
+          "sha256": "33ea1f26769b073e98974c65f13efd445ff8af7d771f106bf2c82e61e4e39b75"
+        },
+        {
+          "x": 143,
+          "y": 337,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            20,
+            53
+          ],
+          "image": "prop-14.png",
+          "width": 54,
+          "height": 59,
+          "sha256": "3958097d9173a3c3868c1a524c6a4d67b1b1be2f693749bee6593555b568c914"
+        },
+        {
+          "x": 113,
+          "y": 268,
+          "collision": {
+            "width": 7,
+            "height": 6
+          },
+          "anchor": [
+            14,
+            37
+          ],
+          "image": "prop-15.png",
+          "width": 29,
+          "height": 42,
+          "sha256": "ff8b11f9a89fb1a71fe6e3e6d80c64b8754fa80badb35eecca79c83fccf0320d"
+        },
+        {
+          "x": 52,
+          "y": 354,
+          "collision": {
+            "width": 9,
+            "height": 7
+          },
+          "anchor": [
+            17,
+            73
+          ],
+          "image": "prop-16.png",
+          "width": 34,
+          "height": 80,
+          "sha256": "9ce7485d8ab27a1ddede5a9a89a860e1c6deeb3c8c4cfd462a797d717e0c0cde"
+        },
+        {
+          "x": 460,
+          "y": 355,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            23,
+            64
+          ],
+          "image": "prop-17.png",
+          "width": 46,
+          "height": 70,
+          "sha256": "33ea1f26769b073e98974c65f13efd445ff8af7d771f106bf2c82e61e4e39b75"
+        },
+        {
+          "x": 397,
+          "y": 336,
+          "collision": {
+            "width": 7,
+            "height": 6
+          },
+          "anchor": [
+            14,
+            37
+          ],
+          "image": "prop-18.png",
+          "width": 29,
+          "height": 42,
+          "sha256": "ff8b11f9a89fb1a71fe6e3e6d80c64b8754fa80badb35eecca79c83fccf0320d"
+        },
+        {
+          "x": 130,
+          "y": 226,
+          "anchor": [
+            12,
+            12
+          ],
+          "image": "prop-19.png",
+          "width": 44,
+          "height": 17,
+          "sha256": "bbc965dfe74d3d42feaabaa217b2946f92c8fc9d579e9d79781db9cbacd7d55c"
+        },
+        {
+          "x": 386,
+          "y": 230,
+          "anchor": [
+            12,
+            12
+          ],
+          "image": "prop-20.png",
+          "width": 44,
+          "height": 17,
+          "sha256": "bbc965dfe74d3d42feaabaa217b2946f92c8fc9d579e9d79781db9cbacd7d55c"
+        },
+        {
+          "x": 208,
+          "y": 304,
+          "anchor": [
+            12,
+            15
+          ],
+          "image": "prop-21.png",
+          "width": 26,
+          "height": 20,
+          "sha256": "98d921fda63c37d6af537d3d91bcc949a3fe5a004042e4b586507223f655deab"
+        },
+        {
+          "x": 380,
+          "y": 192,
+          "anchor": [
+            12,
+            15
+          ],
+          "image": "prop-22.png",
+          "width": 26,
+          "height": 20,
+          "sha256": "98d921fda63c37d6af537d3d91bcc949a3fe5a004042e4b586507223f655deab"
+        },
+        {
+          "x": 177,
+          "y": 278,
+          "anchor": [
+            11,
+            22
+          ],
+          "image": "prop-23.png",
+          "width": 24,
+          "height": 27,
+          "sha256": "176895eef3de98da9eedd162e474455e25174b9d69a653b171a22eca0f69bdea"
+        },
+        {
+          "x": 420,
+          "y": 315,
+          "anchor": [
+            11,
+            22
+          ],
+          "image": "prop-24.png",
+          "width": 24,
+          "height": 27,
+          "sha256": "176895eef3de98da9eedd162e474455e25174b9d69a653b171a22eca0f69bdea"
+        }
+      ],
+      "terrainSha256": "d8724da48a0f025aa0db353cf302e53e84004825e558277d5726cfbdcef63242",
+      "pathOverlay": {
+        "image": "path-overlay.png",
+        "width": 512,
+        "height": 384,
+        "sha256": "bf0f80d203d4093f4c695b05826da49fcd3299f46366b02f34ab0c2909d1ca69"
+      },
+      "player": {
+        "width": 32,
+        "height": 32,
+        "anchor": [
+          16,
+          29
+        ],
+        "walkSpeed": 24,
+        "clips": {
+          "idle": [
+            {
+              "image": "player-0.png",
+              "duration": 400
+            }
+          ],
+          "walk": [
+            {
+              "image": "player-1.png",
+              "duration": 83
+            },
+            {
+              "image": "player-2.png",
+              "duration": 83
+            },
+            {
+              "image": "player-3.png",
+              "duration": 83
+            },
+            {
+              "image": "player-4.png",
+              "duration": 83
+            },
+            {
+              "image": "player-5.png",
+              "duration": 83
+            },
+            {
+              "image": "player-6.png",
+              "duration": 83
+            },
+            {
+              "image": "player-7.png",
+              "duration": 83
+            },
+            {
+              "image": "player-8.png",
+              "duration": 83
+            }
+          ]
+        },
+        "views": {
+          "down": {
+            "idle": [
+              {
+                "image": "player-0.png",
+                "duration": 400
+              }
+            ],
+            "walk": [
+              {
+                "image": "player-1.png",
+                "duration": 83
+              },
+              {
+                "image": "player-2.png",
+                "duration": 83
+              },
+              {
+                "image": "player-3.png",
+                "duration": 83
+              },
+              {
+                "image": "player-4.png",
+                "duration": 83
+              },
+              {
+                "image": "player-5.png",
+                "duration": 83
+              },
+              {
+                "image": "player-6.png",
+                "duration": 83
+              },
+              {
+                "image": "player-7.png",
+                "duration": 83
+              },
+              {
+                "image": "player-8.png",
+                "duration": 83
+              }
+            ]
+          },
+          "left": {
+            "idle": [
+              {
+                "image": "player-9.png",
+                "duration": 400
+              }
+            ],
+            "walk": [
+              {
+                "image": "player-10.png",
+                "duration": 83
+              },
+              {
+                "image": "player-11.png",
+                "duration": 83
+              },
+              {
+                "image": "player-12.png",
+                "duration": 83
+              },
+              {
+                "image": "player-13.png",
+                "duration": 83
+              },
+              {
+                "image": "player-14.png",
+                "duration": 83
+              },
+              {
+                "image": "player-15.png",
+                "duration": 83
+              },
+              {
+                "image": "player-16.png",
+                "duration": 83
+              },
+              {
+                "image": "player-17.png",
+                "duration": 83
+              }
+            ]
+          },
+          "right": {
+            "idle": [
+              {
+                "image": "player-18.png",
+                "duration": 400
+              }
+            ],
+            "walk": [
+              {
+                "image": "player-19.png",
+                "duration": 83
+              },
+              {
+                "image": "player-20.png",
+                "duration": 83
+              },
+              {
+                "image": "player-21.png",
+                "duration": 83
+              },
+              {
+                "image": "player-22.png",
+                "duration": 83
+              },
+              {
+                "image": "player-23.png",
+                "duration": 83
+              },
+              {
+                "image": "player-24.png",
+                "duration": 83
+              },
+              {
+                "image": "player-25.png",
+                "duration": 83
+              },
+              {
+                "image": "player-26.png",
+                "duration": 83
+              }
+            ]
+          },
+          "up": {
+            "idle": [
+              {
+                "image": "player-27.png",
+                "duration": 400
+              }
+            ],
+            "walk": [
+              {
+                "image": "player-28.png",
+                "duration": 83
+              },
+              {
+                "image": "player-29.png",
+                "duration": 83
+              },
+              {
+                "image": "player-30.png",
+                "duration": 83
+              },
+              {
+                "image": "player-31.png",
+                "duration": 83
+              },
+              {
+                "image": "player-32.png",
+                "duration": 83
+              },
+              {
+                "image": "player-33.png",
+                "duration": 83
+              },
+              {
+                "image": "player-34.png",
+                "duration": 83
+              },
+              {
+                "image": "player-35.png",
+                "duration": 83
+              }
+            ]
+          }
+        }
+      }
+    },
+    "phaser": {
+      "schemaVersion": 1,
+      "width": 512,
+      "height": 384,
+      "tileSize": 32,
+      "terrainMode": "tilemap",
+      "spawn": [
+        8,
+        9
+      ],
+      "blocked": [],
+      "props": [
+        {
+          "x": 160,
+          "y": 151,
+          "collisionFootprints": [
+            {
+              "dx": -19,
+              "dy": -12,
+              "width": 44,
+              "height": 24
+            },
+            {
+              "dx": 25,
+              "dy": -12,
+              "width": 44,
+              "height": 24
+            }
+          ],
+          "anchor": [
+            54,
+            92
+          ],
+          "image": "prop-0.png",
+          "width": 112,
+          "height": 104,
+          "sha256": "3c093afd011516fcfa2a40e5280142a9f78457cdaaa855ce7f79747dafa288c2"
+        },
+        {
+          "x": 191,
+          "y": 69,
+          "anchor": [
+            9,
+            54
+          ],
+          "animation": {
+            "tag": "smoke",
+            "loop": true,
+            "phaseMs": 0,
+            "frames": [
+              {
+                "image": "prop-1-anim-0.png",
+                "sha256": "05fd0586b7ccc4ca177e34cf55b650ba16067f929be31568f7dc28b4884d9f0f",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-1.png",
+                "sha256": "fd3b5e7406ad205ccbfce2d6633c16cb85016959be7114f4b8670a0c7e06139a",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-2.png",
+                "sha256": "033a16e063020965280a99b153fee4f5fe79c1d43394ecc40d605db10f5d3430",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-3.png",
+                "sha256": "acfd5b06c5e6c0836e8ede17a16fff49926b4c10e7d3c6daa2e062b79f485ac2",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-4.png",
+                "sha256": "60bb6bf602b6a148135fbef04d8a21f90466074072ba121f796798a4c78ca84c",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-5.png",
+                "sha256": "f5be4d9850fad53b2c3d69893614731634ec9b680cf85b3d098ae9f9ac9307db",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-6.png",
+                "sha256": "e9c3117cb21bfa12f1c5b962ab1db7bb32e8a66e8a08f8389c290aa9ef30382e",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-7.png",
+                "sha256": "6604bb9c1a6989eca9a658630ec15b420e102947fb43b69163c361ebf6c06f48",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-8.png",
+                "sha256": "b0291d25dcdb54d54143869cf3b8a1d71a1a0e1796d90f1075633c76b5788d0c",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-9.png",
+                "sha256": "89ac55d9d16f7296e6f1ce063bf09348ec1ae4c1ad7b075649aa34af80850a19",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-10.png",
+                "sha256": "fdc8a16708b7c26ab868c04581062001f9c3a242083a336c36233d40a3c5f175",
+                "duration": 115
+              },
+              {
+                "image": "prop-1-anim-11.png",
+                "sha256": "d27ce077c1f6d48c441fee0d4375c90adc5fa668ec4aead425d500b772eaadc5",
+                "duration": 115
+              }
+            ]
+          },
+          "image": "prop-1.png",
+          "width": 36,
+          "height": 55,
+          "sha256": "05fd0586b7ccc4ca177e34cf55b650ba16067f929be31568f7dc28b4884d9f0f"
+        },
+        {
+          "x": 352,
+          "y": 146,
+          "collisionFootprints": [
+            {
+              "dx": 0,
+              "dy": -10,
+              "width": 55,
+              "height": 20
+            }
+          ],
+          "anchor": [
+            37,
+            68
+          ],
+          "image": "prop-2.png",
+          "width": 76,
+          "height": 77,
+          "sha256": "ace01666921cf01ff41d9866c92c2ca395b2345356faeb1785dc23051e6d2ea1"
+        },
+        {
+          "x": 45,
+          "y": 86,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            23,
+            64
+          ],
+          "image": "prop-3.png",
+          "width": 46,
+          "height": 70,
+          "sha256": "33ea1f26769b073e98974c65f13efd445ff8af7d771f106bf2c82e61e4e39b75"
+        },
+        {
+          "x": 96,
+          "y": 96,
+          "collision": {
+            "width": 9,
+            "height": 7
+          },
+          "anchor": [
+            17,
+            73
+          ],
+          "image": "prop-4.png",
+          "width": 34,
+          "height": 80,
+          "sha256": "9ce7485d8ab27a1ddede5a9a89a860e1c6deeb3c8c4cfd462a797d717e0c0cde"
+        },
+        {
+          "x": 25,
+          "y": 154,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            20,
+            53
+          ],
+          "image": "prop-5.png",
+          "width": 54,
+          "height": 59,
+          "sha256": "3958097d9173a3c3868c1a524c6a4d67b1b1be2f693749bee6593555b568c914"
+        },
+        {
+          "x": 77,
+          "y": 181,
+          "collision": {
+            "width": 7,
+            "height": 6
+          },
+          "anchor": [
+            14,
+            37
+          ],
+          "image": "prop-6.png",
+          "width": 29,
+          "height": 42,
+          "sha256": "ff8b11f9a89fb1a71fe6e3e6d80c64b8754fa80badb35eecca79c83fccf0320d"
+        },
+        {
+          "x": 268,
+          "y": 103,
+          "collision": {
+            "width": 9,
+            "height": 7
+          },
+          "anchor": [
+            17,
+            73
+          ],
+          "image": "prop-7.png",
+          "width": 34,
+          "height": 80,
+          "sha256": "9ce7485d8ab27a1ddede5a9a89a860e1c6deeb3c8c4cfd462a797d717e0c0cde"
+        },
+        {
+          "x": 295,
+          "y": 132,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            20,
+            53
+          ],
+          "image": "prop-8.png",
+          "width": 54,
+          "height": 59,
+          "sha256": "3958097d9173a3c3868c1a524c6a4d67b1b1be2f693749bee6593555b568c914"
+        },
+        {
+          "x": 465,
+          "y": 94,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            23,
+            64
+          ],
+          "image": "prop-9.png",
+          "width": 46,
+          "height": 70,
+          "sha256": "33ea1f26769b073e98974c65f13efd445ff8af7d771f106bf2c82e61e4e39b75"
+        },
+        {
+          "x": 417,
+          "y": 100,
+          "collision": {
+            "width": 9,
+            "height": 7
+          },
+          "anchor": [
+            17,
+            73
+          ],
+          "image": "prop-10.png",
+          "width": 34,
+          "height": 80,
+          "sha256": "9ce7485d8ab27a1ddede5a9a89a860e1c6deeb3c8c4cfd462a797d717e0c0cde"
+        },
+        {
+          "x": 471,
+          "y": 158,
+          "collision": {
+            "width": 7,
+            "height": 6
+          },
+          "anchor": [
+            14,
+            37
+          ],
+          "image": "prop-11.png",
+          "width": 29,
+          "height": 42,
+          "sha256": "ff8b11f9a89fb1a71fe6e3e6d80c64b8754fa80badb35eecca79c83fccf0320d"
+        },
+        {
+          "x": 426,
+          "y": 207,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            20,
+            53
+          ],
+          "image": "prop-12.png",
+          "width": 54,
+          "height": 59,
+          "sha256": "3958097d9173a3c3868c1a524c6a4d67b1b1be2f693749bee6593555b568c914"
+        },
+        {
+          "x": 70,
+          "y": 305,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            23,
+            64
+          ],
+          "image": "prop-13.png",
+          "width": 46,
+          "height": 70,
+          "sha256": "33ea1f26769b073e98974c65f13efd445ff8af7d771f106bf2c82e61e4e39b75"
+        },
+        {
+          "x": 143,
+          "y": 337,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            20,
+            53
+          ],
+          "image": "prop-14.png",
+          "width": 54,
+          "height": 59,
+          "sha256": "3958097d9173a3c3868c1a524c6a4d67b1b1be2f693749bee6593555b568c914"
+        },
+        {
+          "x": 113,
+          "y": 268,
+          "collision": {
+            "width": 7,
+            "height": 6
+          },
+          "anchor": [
+            14,
+            37
+          ],
+          "image": "prop-15.png",
+          "width": 29,
+          "height": 42,
+          "sha256": "ff8b11f9a89fb1a71fe6e3e6d80c64b8754fa80badb35eecca79c83fccf0320d"
+        },
+        {
+          "x": 52,
+          "y": 354,
+          "collision": {
+            "width": 9,
+            "height": 7
+          },
+          "anchor": [
+            17,
+            73
+          ],
+          "image": "prop-16.png",
+          "width": 34,
+          "height": 80,
+          "sha256": "9ce7485d8ab27a1ddede5a9a89a860e1c6deeb3c8c4cfd462a797d717e0c0cde"
+        },
+        {
+          "x": 460,
+          "y": 355,
+          "collision": {
+            "width": 11,
+            "height": 7
+          },
+          "anchor": [
+            23,
+            64
+          ],
+          "image": "prop-17.png",
+          "width": 46,
+          "height": 70,
+          "sha256": "33ea1f26769b073e98974c65f13efd445ff8af7d771f106bf2c82e61e4e39b75"
+        },
+        {
+          "x": 397,
+          "y": 336,
+          "collision": {
+            "width": 7,
+            "height": 6
+          },
+          "anchor": [
+            14,
+            37
+          ],
+          "image": "prop-18.png",
+          "width": 29,
+          "height": 42,
+          "sha256": "ff8b11f9a89fb1a71fe6e3e6d80c64b8754fa80badb35eecca79c83fccf0320d"
+        },
+        {
+          "x": 130,
+          "y": 226,
+          "anchor": [
+            12,
+            12
+          ],
+          "image": "prop-19.png",
+          "width": 44,
+          "height": 17,
+          "sha256": "bbc965dfe74d3d42feaabaa217b2946f92c8fc9d579e9d79781db9cbacd7d55c"
+        },
+        {
+          "x": 386,
+          "y": 230,
+          "anchor": [
+            12,
+            12
+          ],
+          "image": "prop-20.png",
+          "width": 44,
+          "height": 17,
+          "sha256": "bbc965dfe74d3d42feaabaa217b2946f92c8fc9d579e9d79781db9cbacd7d55c"
+        },
+        {
+          "x": 208,
+          "y": 304,
+          "anchor": [
+            12,
+            15
+          ],
+          "image": "prop-21.png",
+          "width": 26,
+          "height": 20,
+          "sha256": "98d921fda63c37d6af537d3d91bcc949a3fe5a004042e4b586507223f655deab"
+        },
+        {
+          "x": 380,
+          "y": 192,
+          "anchor": [
+            12,
+            15
+          ],
+          "image": "prop-22.png",
+          "width": 26,
+          "height": 20,
+          "sha256": "98d921fda63c37d6af537d3d91bcc949a3fe5a004042e4b586507223f655deab"
+        },
+        {
+          "x": 177,
+          "y": 278,
+          "anchor": [
+            11,
+            22
+          ],
+          "image": "prop-23.png",
+          "width": 24,
+          "height": 27,
+          "sha256": "176895eef3de98da9eedd162e474455e25174b9d69a653b171a22eca0f69bdea"
+        },
+        {
+          "x": 420,
+          "y": 315,
+          "anchor": [
+            11,
+            22
+          ],
+          "image": "prop-24.png",
+          "width": 24,
+          "height": 27,
+          "sha256": "176895eef3de98da9eedd162e474455e25174b9d69a653b171a22eca0f69bdea"
+        }
+      ],
+      "terrainSha256": "d8724da48a0f025aa0db353cf302e53e84004825e558277d5726cfbdcef63242",
+      "pathOverlay": {
+        "image": "path-overlay.png",
+        "width": 512,
+        "height": 384,
+        "sha256": "bf0f80d203d4093f4c695b05826da49fcd3299f46366b02f34ab0c2909d1ca69"
+      },
+      "player": {
+        "width": 32,
+        "height": 32,
+        "anchor": [
+          16,
+          29
+        ],
+        "walkSpeed": 24,
+        "clips": {
+          "idle": [
+            {
+              "image": "player-0.png",
+              "duration": 400
+            }
+          ],
+          "walk": [
+            {
+              "image": "player-1.png",
+              "duration": 83
+            },
+            {
+              "image": "player-2.png",
+              "duration": 83
+            },
+            {
+              "image": "player-3.png",
+              "duration": 83
+            },
+            {
+              "image": "player-4.png",
+              "duration": 83
+            },
+            {
+              "image": "player-5.png",
+              "duration": 83
+            },
+            {
+              "image": "player-6.png",
+              "duration": 83
+            },
+            {
+              "image": "player-7.png",
+              "duration": 83
+            },
+            {
+              "image": "player-8.png",
+              "duration": 83
+            }
+          ]
+        },
+        "views": {
+          "down": {
+            "idle": [
+              {
+                "image": "player-0.png",
+                "duration": 400
+              }
+            ],
+            "walk": [
+              {
+                "image": "player-1.png",
+                "duration": 83
+              },
+              {
+                "image": "player-2.png",
+                "duration": 83
+              },
+              {
+                "image": "player-3.png",
+                "duration": 83
+              },
+              {
+                "image": "player-4.png",
+                "duration": 83
+              },
+              {
+                "image": "player-5.png",
+                "duration": 83
+              },
+              {
+                "image": "player-6.png",
+                "duration": 83
+              },
+              {
+                "image": "player-7.png",
+                "duration": 83
+              },
+              {
+                "image": "player-8.png",
+                "duration": 83
+              }
+            ]
+          },
+          "left": {
+            "idle": [
+              {
+                "image": "player-9.png",
+                "duration": 400
+              }
+            ],
+            "walk": [
+              {
+                "image": "player-10.png",
+                "duration": 83
+              },
+              {
+                "image": "player-11.png",
+                "duration": 83
+              },
+              {
+                "image": "player-12.png",
+                "duration": 83
+              },
+              {
+                "image": "player-13.png",
+                "duration": 83
+              },
+              {
+                "image": "player-14.png",
+                "duration": 83
+              },
+              {
+                "image": "player-15.png",
+                "duration": 83
+              },
+              {
+                "image": "player-16.png",
+                "duration": 83
+              },
+              {
+                "image": "player-17.png",
+                "duration": 83
+              }
+            ]
+          },
+          "right": {
+            "idle": [
+              {
+                "image": "player-18.png",
+                "duration": 400
+              }
+            ],
+            "walk": [
+              {
+                "image": "player-19.png",
+                "duration": 83
+              },
+              {
+                "image": "player-20.png",
+                "duration": 83
+              },
+              {
+                "image": "player-21.png",
+                "duration": 83
+              },
+              {
+                "image": "player-22.png",
+                "duration": 83
+              },
+              {
+                "image": "player-23.png",
+                "duration": 83
+              },
+              {
+                "image": "player-24.png",
+                "duration": 83
+              },
+              {
+                "image": "player-25.png",
+                "duration": 83
+              },
+              {
+                "image": "player-26.png",
+                "duration": 83
+              }
+            ]
+          },
+          "up": {
+            "idle": [
+              {
+                "image": "player-27.png",
+                "duration": 400
+              }
+            ],
+            "walk": [
+              {
+                "image": "player-28.png",
+                "duration": 83
+              },
+              {
+                "image": "player-29.png",
+                "duration": 83
+              },
+              {
+                "image": "player-30.png",
+                "duration": 83
+              },
+              {
+                "image": "player-31.png",
+                "duration": 83
+              },
+              {
+                "image": "player-32.png",
+                "duration": 83
+              },
+              {
+                "image": "player-33.png",
+                "duration": 83
+              },
+              {
+                "image": "player-34.png",
+                "duration": 83
+              },
+              {
+                "image": "player-35.png",
+                "duration": 83
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "portableFramesExact": 107,
+  "portableSdkSceneExact": true,
+  "toolCallCounts": {
+    "project.import_file": 2,
+    "style.update": 1,
+    "asset.create": 16,
+    "asset.update": 16,
+    "layer.update": 16,
+    "draw.pixel_runs": 42,
+    "layer.create": 27,
+    "tileset.preview": 6,
+    "tileset.save": 2,
+    "tilemap.paint": 2,
+    "tileset.export": 1,
+    "terrain.path.preview": 1,
+    "terrain.path.save": 1,
+    "timeline.frame": 91,
+    "workflow.batch": 91,
+    "timeline.clip": 9,
+    "export.asset": 1,
+    "character.create_direction_set": 1,
+    "project.export_file": 2,
+    "scene.stage.preview": 4,
+    "scene.stage.save": 1,
+    "scene.stage.export": 2
+  },
+  "errors": [
+    {
+      "case": "Animated chimney smoke with physical collision",
+      "error": {
+        "code": "INVALID_ARGUMENT",
+        "message": "Animated decorative props do not support style or collision overrides"
+      }
+    }
+  ]
+}
