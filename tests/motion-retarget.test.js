@@ -175,3 +175,50 @@ test('target IK failure produces a diagnostic preview and cannot be committed; d
    assert.equal(read(e).row.version,version)
  }finally{e.store.db.close()}
 })
+
+test('opt-in local FK rest basis transfers independent shape directions, preserves reviewed artwork and rejects IK/reversed links', async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'sf-retarget-basis-')),database=join(dir,'qa.sqlite'),e=new Engine(database),sdk=studio({database}),env={...process.env,SPRITEFORGE_DB:database}
+ let other,server,client
+ try{
+   const {source,target,args}=fixture(e)
+   target.go('skeleton.rest_pose',{boneId:'forearm',offset:[6,2]})
+   // A translation defined on the donor's local elbow link [3,0] must
+   // be rotated AND scaled for the target's independently authored [6,2].
+   const strict={...args,tags:['pose']}, config={...args.retarget,restBasis:'link'}, opt={...strict,retarget:config}
+   const start=read(e).row.version,before=structuredClone(read(e).p),preTarget=before.assets[target.assetId]
+   assert.match(e.call('timeline.preview_motion_pack',strict).error.message,/rest direction/)
+   for(const tag of ['grasp','relative']){
+     const r=e.call('timeline.preview_motion_pack',{...opt,tags:[tag]})
+     assert.equal(r.ok,false);assert.match(r.error.message,/FK-only clips/)
+   }
+   const p=preview(e,opt);assert.equal(p.retarget.method,'link-basis-fk-v1')
+   approx(p.retarget.linkRotations.find(x=>x.sourceBoneId==='elbow').degrees,Math.atan2(2,6)*180/Math.PI)
+   assert.equal(p.frameCount,1);assert.equal(p.donorArtworkTransferred,false)
+   assert.deepEqual(read(e).p,before);assert.equal(read(e).row.version,start)
+   assert.deepEqual((await sdk.call('timeline.preview_motion_pack',opt)).result,p)
+   const cli=spawnSync(process.execPath,['cli.js','timeline.preview_motion_pack',JSON.stringify(opt)],{env,encoding:'utf8',timeout:30000})
+   assert.equal(cli.status,0,cli.stderr||cli.stdout);assert.deepEqual(JSON.parse(cli.stdout).result,p)
+   server=await testServer(database)
+   const http=await fetch(server.url+'/api/call',{method:'POST',headers:{'content-type':'application/json',connection:'close'},body:JSON.stringify({tool:'timeline.preview_motion_pack',args:opt})})
+   assert.equal(http.status,200);assert.deepEqual((await http.json()).result,p)
+   client=new Client({name:'motion-retarget-basis-test',version:'1'})
+   await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env}))
+   const m=await client.callTool({name:'system.invoke',arguments:{tool:'timeline.preview_motion_pack',args:opt}})
+   const {data,...metadata}=p;assert.deepEqual(m.structuredContent.result,metadata);assert.equal(m.content.find(c=>c.type==='image')?.data,data)
+   assert.equal(JSON.parse(m.content.find(c=>c.type==='text').text).result.retarget.method,'link-basis-fk-v1')
+   apply(e,opt,p)
+   const a=read(e).p.assets[target.assetId],pos=a.frames[1].bonePose.forearm
+   approx(pos.x,1/3);approx(pos.y,7/3);assert.equal(pos.degrees,-20)
+   assert.deepEqual(a.skeleton,preTarget.skeleton);assert.deepEqual(a.layers,preTarget.layers)
+   assert.deepEqual(a.frames[0],preTarget.frames[0]);assert.deepEqual(a.frames[1].overrides,preTarget.frames[0].overrides)
+   assert.equal(hash(e.store.render(a,1).data),p.rows[0].frames[0].rgbaSha256)
+   assert.deepEqual(read(e).p.assets[source.assetId],before.assets[source.assetId]);assert.equal(a.frames[1].event,'pose-event')
+   const archive=call(e,'project.export_file',{assetIds:[a.id]});other=new Engine(':memory:')
+   const id=call(other,'project.import_file',{data:archive.data}).id,restored=other.store.load(id).p.assets[a.id]
+   assert.deepEqual(restored.skeleton,a.skeleton);assert.deepEqual(restored.frames,a.frames)
+   for(let k=0;k<a.frames.length;k++)assert.deepEqual(other.store.render(restored,k),e.store.render(a,k))
+   call(e,'history.undo');assert.deepEqual(read(e).p,before)
+   target.go('skeleton.rest_pose',{boneId:'forearm',offset:[-6,0]})
+   const unfit=read(e);assert.match(e.call('timeline.preview_motion_pack',opt).error.message,/turns more than 90 degrees/);assert.deepEqual(read(e),unfit)
+ }finally{await client?.close();await server?.stop();sdk.close();other?.store.db.close();e.store.db.close();rmSync(dir,{recursive:true,force:true,maxRetries:5,retryDelay:50})}
+})

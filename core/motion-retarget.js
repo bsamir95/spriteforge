@@ -1,4 +1,4 @@
-// Explicit, proportion-only transfer between independently authored rigs.
+// Explicit, proportion-only or opt-in local rest-basis FK transfer between independently authored rigs.
 // This does not resize artwork, infer semantic joints, change facing, or lock
 // world contacts. All mappings are declared and verified before any write.
 import { id, z } from './registry.js'
@@ -11,6 +11,7 @@ export const motionRetargetSchema=z.strictObject({
   boneMap:z.array(bonePair).min(1).max(128),
   chainMap:z.array(chainPair).max(64).default([]),
   rootScale:z.number().min(.125).max(8).default(1),
+  restBasis:z.literal('link').optional(),
 }).optional()
 
 const EPS=1e-8
@@ -52,7 +53,7 @@ export function prepareMotionRetarget(source,target,config) {
   const boneMap=uniqueMap(config.boneMap,'sourceBoneId','targetBoneId',sb,tb,'bone')
   check(boneMap.size===sb.size&&boneMap.size===tb.size,'Retarget requires a complete bone mapping of both rigs')
   const chainMap=uniqueMap(config.chainMap,'sourceChainId','targetChainId',sc,tc,'IK chain')
-  const boneScale=new Map()
+  const boneScale=new Map(), basis=new Map(), linkBasis=config.restBasis==='link'
   for(const [sid,tid] of boneMap) {
     const a=sb.get(sid),b=tb.get(tid)
     check(a.parentId?boneMap.get(a.parentId)===b.parentId:!b.parentId,
@@ -65,20 +66,31 @@ export function prepareMotionRetarget(source,target,config) {
     const scale=lengthB/lengthA
     // Cross-products or the normalized vectors could also compare direction;
     // comparing the target to the exact positive scaled source avoids angles.
-    check(scale>=.125&&scale<=8&&a.offset.every((v,i)=>near(v*scale,b.offset[i])),
+    check(scale>=.125&&scale<=8&&(linkBasis||a.offset.every((v,i)=>near(v*scale,b.offset[i]))),
       `Retarget rest direction or scale differs at bone ${sid}; re-author the rig direction first`)
     boneScale.set(sid,scale)
+    if(linkBasis){
+      // Similarity in the respective parent coordinate system, not world
+      // space. Native artwork stays untouched and rotations remain local.
+      const [ax,ay]=a.offset.map(v=>v/lengthA),[bx,by]=b.offset.map(v=>v/lengthB)
+      const cos=ax*bx+ay*by,sin=ax*by-ay*bx
+      check(cos>=-EPS,`Retarget rest link turns more than 90 degrees at bone ${sid}; re-author the pose`)
+      basis.set(sid,{cos,sin,rotationDegrees:Math.atan2(sin,cos)*180/Math.PI})
+    }
   }
   for(const [sid,tid] of chainMap) {
     const a=sc.get(sid),b=tc.get(tid)
     check(a.bend===b.bend&&['upperId','lowerId','endId'].every(k=>boneMap.get(a[k])===b[k]),
       `Retarget IK chain topology or bend differs at ${sid}`)
   }
-  const summary={method:'proportion-only-v1',rootScale:config.rootScale,
+  const summary={method:linkBasis?'link-basis-fk-v1':'proportion-only-v1',rootScale:config.rootScale,
     boneMap:sortedPairs(config.boneMap,'sourceBoneId'),chainMap:sortedPairs(config.chainMap,'sourceChainId'),
     boneScales:sortedPairs(config.boneMap.map(p=>({...p,scale:boneScale.get(p.sourceBoneId)})),'sourceBoneId'),
-    policy:'FK deltas follow the mapped native rest-link length; zero/root links use rootScale. Angles remain local. Uniform IK chain targets preserve relative reach, not a world-space lock.'}
+    ...(linkBasis?{linkRotations:sortedPairs(config.boneMap.map(p=>({...p,degrees:basis.get(p.sourceBoneId)?.rotationDegrees??0})),'sourceBoneId')}:{}),
+    policy:linkBasis?'FK deltas rotate and scale in each native parent-local rest-link basis; angles stay local and root/zero links use rootScale. Active IK is not supported in this mode.':'FK deltas follow the mapped native rest-link length; zero/root links use rootScale. Angles remain local. Uniform IK chain targets preserve relative reach, not a world-space lock.'}
   function transform(frame) {
+    check(!linkBasis||!Object.keys(frame.ikTargets??{}).length,
+      'Retarget link basis supports FK-only clips; active IK requires the original proportion-only mode or manual authoring')
     const out={}
     if(frame.bonePose!==undefined)out.bonePose=Object.fromEntries(Object.entries(frame.bonePose).map(([sid,pose])=>{
       const tid=boneMap.get(sid),a=sb.get(sid),b=tb.get(tid),scale=boneScale.get(sid)
@@ -86,6 +98,12 @@ export function prepareMotionRetarget(source,target,config) {
         `Retarget authored FK angle exceeds rotation limits at bone ${sid}`)
       const mapped={...pose}
       for(const k of ['x','y'])if(pose[k]!==undefined)mapped[k]=pose[k]*scale
+      const basisLink=basis.get(sid)
+      if(basisLink&&(pose.x!==undefined||pose.y!==undefined)&&Math.abs(basisLink.sin)>EPS){
+        const x=pose.x??0,y=pose.y??0,{cos,sin}=basisLink
+        mapped.x=(cos*x-sin*y)*scale
+        mapped.y=(sin*x+cos*y)*scale
+      }
       check(boundedPoint([mapped.x??0,mapped.y??0]),`Retarget FK displacement exceeds bounds at bone ${sid}`)
       const pa=add(a.offset,[pose.x??0,pose.y??0]),pb=add(b.offset,[mapped.x??0,mapped.y??0])
       check(finitePoint(pa)&&finitePoint(pb),`Retarget nonfinite posed link at bone ${sid}`)

@@ -1,0 +1,302 @@
+{
+  "format": "SpriteForge native character variation assets",
+  "archive": "night-body-variations.spriteforge",
+  "assets": [
+    {
+      "id": "0ff1ea10-445",
+      "name": "Stout craftsperson · Front",
+      "width": 32,
+      "height": 32,
+      "nativeGroundAnchor": [
+        16,
+        29
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "type": "humanoid",
+      "profile": "stout",
+      "direction": "down",
+      "directionSet": {
+        "down": "0ff1ea10-445",
+        "left": "49b80124-575",
+        "right": "eba2a922-cf0",
+        "up": "4e49faef-0b5"
+      },
+      "tags": [
+        "idle",
+        "walk",
+        "gesture"
+      ],
+      "walkFrameMs": 105,
+      "horizontalScreenSpeed": 9.523809523809524,
+      "verticalScreenSpeed": 9.523809523809524,
+      "artLayers": 17,
+      "bones": 17,
+      "chainCount": 4
+    },
+    {
+      "id": "49b80124-575",
+      "name": "Stout craftsperson · Left",
+      "width": 32,
+      "height": 32,
+      "nativeGroundAnchor": [
+        16,
+        29
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "type": "humanoid",
+      "profile": "stout",
+      "direction": "left",
+      "directionSet": {
+        "down": "0ff1ea10-445",
+        "left": "49b80124-575",
+        "right": "eba2a922-cf0",
+        "up": "4e49faef-0b5"
+      },
+      "tags": [
+        "idle",
+        "walk",
+        "gesture"
+      ],
+      "walkFrameMs": 105,
+      "horizontalScreenSpeed": 9.523809523809524,
+      "verticalScreenSpeed": 9.523809523809524,
+      "artLayers": 17,
+      "bones": 17,
+      "chainCount": 4
+    },
+    {
+      "id": "eba2a922-cf0",
+      "name": "Stout craftsperson · Right",
+      "width": 32,
+      "height": 32,
+      "nativeGroundAnchor": [
+        16,
+        29
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "type": "humanoid",
+      "profile": "stout",
+      "direction": "right",
+      "directionSet": {
+        "down": "0ff1ea10-445",
+        "left": "49b80124-575",
+        "right": "eba2a922-cf0",
+        "up": "4e49faef-0b5"
+      },
+      "tags": [
+        "idle",
+        "walk",
+        "gesture"
+      ],
+      "walkFrameMs": 105,
+      "horizontalScreenSpeed": 9.523809523809524,
+      "verticalScreenSpeed": 9.523809523809524,
+      "artLayers": 17,
+      "bones": 17,
+      "chainCount": 4
+    },
+    {
+      "id": "4e49faef-0b5",
+      "name": "Stout craftsperson · Back",
+      "width": 32,
+      "height": 32,
+      "nativeGroundAnchor": [
+        16,
+        29
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "type": "humanoid",
+      "profile": "stout",
+      "direction": "up",
+      "directionSet": {
+        "down": "0ff1ea10-445",
+        "left": "49b80124-575",
+        "right": "eba2a922-cf0",
+        "up": "4e49faef-0b5"
+      },
+      "tags": [
+        "idle",
+        "walk",
+        "gesture"
+      ],
+      "walkFrameMs": 105,
+      "horizontalScreenSpeed": 9.523809523809524,
+      "verticalScreenSpeed": 9.523809523809524,
+      "artLayers": 17,
+      "bones": 17,
+      "chainCount": 4
+    },
+    {
+      "id": "908d4c90-de8",
+      "name": "Tall fieldhand · Front",
+      "width": 32,
+      "height": 32,
+      "nativeGroundAnchor": [
+        16,
+        29
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "type": "humanoid",
+      "profile": "tall",
+      "direction": "down",
+      "directionSet": {
+        "down": "908d4c90-de8",
+        "left": "d9a07439-586",
+        "right": "56c9db2e-176",
+        "up": "fa64e1f4-f96"
+      },
+      "tags": [
+        "idle",
+        "walk",
+        "gesture"
+      ],
+      "walkFrameMs": 100,
+      "horizontalScreenSpeed": 20,
+      "verticalScreenSpeed": 10,
+      "artLayers": 17,
+      "bones": 17,
+      "chainCount": 4
+    },
+    {
+      "id": "d9a07439-586",
+      "name": "Tall fieldhand · Left",
+      "width": 32,
+      "height": 32,
+      "nativeGroundAnchor": [
+        16,
+        29
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "type": "humanoid",
+      "profile": "tall",
+      "direction": "left",
+      "directionSet": {
+        "down": "908d4c90-de8",
+        "left": "d9a07439-586",
+        "right": "56c9db2e-176",
+        "up": "fa64e1f4-f96"
+      },
+      "tags": [
+        "idle",
+        "walk",
+        "gesture"
+      ],
+      "walkFrameMs": 100,
+      "horizontalScreenSpeed": 20,
+      "verticalScreenSpeed": 10,
+      "artLayers": 17,
+      "bones": 17,
+      "chainCount": 4
+    },
+    {
+      "id": "56c9db2e-176",
+      "name": "Tall fieldhand · Right",
+      "width": 32,
+      "height": 32,
+      "nativeGroundAnchor": [
+        16,
+        29
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "type": "humanoid",
+      "profile": "tall",
+      "direction": "right",
+      "directionSet": {
+        "down": "908d4c90-de8",
+        "left": "d9a07439-586",
+        "right": "56c9db2e-176",
+        "up": "fa64e1f4-f96"
+      },
+      "tags": [
+        "idle",
+        "walk",
+        "gesture"
+      ],
+      "walkFrameMs": 100,
+      "horizontalScreenSpeed": 20,
+      "verticalScreenSpeed": 10,
+      "artLayers": 17,
+      "bones": 17,
+      "chainCount": 4
+    },
+    {
+      "id": "fa64e1f4-f96",
+      "name": "Tall fieldhand · Back",
+      "width": 32,
+      "height": 32,
+      "nativeGroundAnchor": [
+        16,
+        29
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "pixelScale": 1,
+      "worldScale": 32,
+      "tileSize": 32,
+      "type": "humanoid",
+      "profile": "tall",
+      "direction": "up",
+      "directionSet": {
+        "down": "908d4c90-de8",
+        "left": "d9a07439-586",
+        "right": "56c9db2e-176",
+        "up": "fa64e1f4-f96"
+      },
+      "tags": [
+        "idle",
+        "walk",
+        "gesture"
+      ],
+      "walkFrameMs": 100,
+      "horizontalScreenSpeed": 20,
+      "verticalScreenSpeed": 10,
+      "artLayers": 17,
+      "bones": 17,
+      "chainCount": 4
+    }
+  ]
+}

@@ -241,6 +241,15 @@ const entry=x=>{
   'timeline.apply_motion_pack':'9d59f8de25c09b6bad154114e81375112eb3b03619468c760361a4916f2a8a6d',
  }
  if(Object.hasOwn(retargetInputs,x.name)){
+  // Link-basis FK is explicitly opt-in. Normalize only that nested property
+  // before applying every previously frozen contract assertion below.
+  const linkBasisInputs={
+    'timeline.preview_motion_pack':'2fb7cc141d47f383f4eea29ed2e4dfe1eb00e2eb3aa8a73893bb4bccb053d008',
+    'timeline.apply_motion_pack':'af83ade3675c80212525ae05c7431be16554910015a08733640a35428c3f50aa',
+  }
+  assert.equal(hash(schema),linkBasisInputs[x.name],x.name+' reviewed local FK link-basis input')
+  assert.deepEqual(schema.properties.retarget.properties.restBasis,{type:'string',const:'link'})
+  assert.ok(!schema.properties.retarget.required.includes('restBasis'));delete schema.properties.retarget.properties.restBasis
   // Optional reviewed event omission policy; old inputs remain byte-identical after removing it.
   const eventInputs={
     'timeline.preview_motion_pack':'42b5380f48d57c14447328155c2de5fafe67944971d9607aaee2f6714286fa31',
