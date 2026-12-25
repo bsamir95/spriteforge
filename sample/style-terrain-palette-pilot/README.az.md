@@ -42,6 +42,6 @@ Hər iki seed: 256→47 mask, 338 əsas və 412 variant cütlük, 0 seam; 5 ot /
 
 ## Vizual baxış / məhdudiyyət
 
-Hər iki native müqayisədə sağdakı namizəd torpağın sakit, muted rənginə geri yaxınlaşıb və rev9 sərt kilidin narıncı yastılaşmasını aradan qaldırıb. Lakin otun periodik klasterləri və torpağın iri patch ritmi qalır; köhnə rev7 daha sakit, material/miqyas baxımından daha inandırıcıdır. Eyni səhnə grid-i kvadrat kənar topologiyası problemini yenidən həll etmir. Rəng məsafəsi yaxşı bədii bal deyil, çünki həm rəng, həm də yerləşmiş tekstura piksel fərqləri hesablanır. 
+Hər iki native müqayisədə sağdakı namizəd torpağın sakit, muted rənginə geri yaxınlaşıb və rev9 sərt kilidin narıncı yastılaşmasını aradan qaldırıb. Lakin otun periodik klasterləri və torpağın iri patch ritmi qalır; köhnə rev7 daha sakit, material/miqyas baxımından daha inandırıcıdır. Eyni səhnə grid-i kvadrat kənar topologiyası problemini yenidən həll etmir. Rəng məsafəsi yaxşı bədii bal deyil, çünki həm rəng, həm də yerləşmiş tekstura piksel fərqləri hesablanır.
 
-Ona görə texniki uyğun alternativ kimi dondurulur, istehsal resepti olaraq avtomatik qəbul edilmir. Bədii bal təyin edilməyib, reward 0, source map prioritetdir. 
+Ona görə texniki uyğun alternativ kimi dondurulur, istehsal resepti olaraq avtomatik qəbul edilmir. Bədii bal təyin edilməyib, reward 0, source map prioritetdir.
