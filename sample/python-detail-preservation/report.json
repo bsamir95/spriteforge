@@ -1,0 +1,285 @@
+{
+  "scope": "controlled corruption on existing original native assets, exact ground truth from visible cropped native canvas",
+  "orderedComparison": [
+    "exact native ground truth",
+    "center nearest-neighbor",
+    "existing majority recovery",
+    "explicitly reviewer-marked minority rescue"
+  ],
+  "corruption": "2 opaque original-detail blocks per asset: 14 wrong of 25 samples, 11 retained; one center-point accidental noise control",
+  "artisticScore": null,
+  "reward": null,
+  "autoIntentRecognition": false,
+  "results": [
+    {
+      "kind": "oak",
+      "sourceFile": "sample/native-quality/tree/old-oak.png",
+      "originalSha": "091836ccff2ac870f22245b3e4395bd94035263bb811eed7f6831170462f4c3c",
+      "sourceSha": "775d87000e550e86ce2d85f989ef4a6102b80b166b5d9b102d0c6dc4761b10b6",
+      "sourceDimensions": [
+        320,
+        400
+      ],
+      "targetCrop": {
+        "x": 10,
+        "y": 25,
+        "width": 300,
+        "height": 350
+      },
+      "groundTruthDimensions": [
+        60,
+        70
+      ],
+      "groundTruthRgbaSha256": "ae0de30c5c4a16d6b3f44604d35a983e178f296a9e3a3865d264416143d2e970",
+      "nearest": {
+        "rgba": 3,
+        "alpha": 0,
+        "total": 4200
+      },
+      "majority": {
+        "rgba": 2,
+        "alpha": 0,
+        "total": 4200
+      },
+      "reviewed": {
+        "rgba": 0,
+        "alpha": 0,
+        "total": 4200
+      },
+      "reviewedEdits": [
+        [
+          44,
+          18,
+          "#58804dff",
+          "#28483dff",
+          14,
+          11
+        ],
+        [
+          18,
+          24,
+          "#58804dff",
+          "#28483dff",
+          14,
+          11
+        ]
+      ],
+      "noiseControl": {
+        "x": 25,
+        "y": 5,
+        "original": "#28483dff",
+        "noise": "#58804dff",
+        "recovered": true
+      },
+      "sourceReconstructionDelta": {
+        "majority": {
+          "rgba": 23,
+          "alpha": 0,
+          "total": 105000
+        },
+        "reviewed": {
+          "rgba": 29,
+          "alpha": 0,
+          "total": 105000
+        }
+      },
+      "loss": {
+        "changedPixels": 23,
+        "alphaChangedPixels": 0,
+        "visibilityChangedPixels": 0,
+        "visibleUnionPixels": 56650,
+        "changedVisibleFraction": 0.000406,
+        "alphaChangedVisibleFraction": 0,
+        "rgbaAbsoluteDelta": 2760,
+        "alphaAbsoluteDelta": 0,
+        "maxChannelDelta": 56,
+        "nonUniformBlocks": 3,
+        "totalBlocks": 4200,
+        "canonicalReconstructionExact": false
+      },
+      "portableExact": true,
+      "sourceImmutable": true,
+      "majorityImmutable": true
+    },
+    {
+      "kind": "rock",
+      "sourceFile": "sample/native-quality/rock/rock.png",
+      "originalSha": "d29357fa0cb083acb846e5d7fcd2faca48b626514ced6bc44e027c673ec9a587",
+      "sourceSha": "a2e0399d9ad2da29cf01f20b8e59cdccde4da2546138ba2ff4ff32f16e83e441",
+      "sourceDimensions": [
+        200,
+        160
+      ],
+      "targetCrop": {
+        "x": 15,
+        "y": 25,
+        "width": 180,
+        "height": 125
+      },
+      "groundTruthDimensions": [
+        36,
+        25
+      ],
+      "groundTruthRgbaSha256": "b001a0308b400b18c9e1779ad32ba1235a9c0e09f00115710db9d5aad795dd30",
+      "nearest": {
+        "rgba": 3,
+        "alpha": 0,
+        "total": 900
+      },
+      "majority": {
+        "rgba": 2,
+        "alpha": 0,
+        "total": 900
+      },
+      "reviewed": {
+        "rgba": 0,
+        "alpha": 0,
+        "total": 900
+      },
+      "reviewedEdits": [
+        [
+          16,
+          4,
+          "#ada49aff",
+          "#6b6870ff",
+          14,
+          11
+        ],
+        [
+          9,
+          10,
+          "#6b6870ff",
+          "#ada49aff",
+          14,
+          11
+        ]
+      ],
+      "noiseControl": {
+        "x": 14,
+        "y": 5,
+        "original": "#342a32ff",
+        "noise": "#ada49aff",
+        "recovered": true
+      },
+      "sourceReconstructionDelta": {
+        "majority": {
+          "rgba": 23,
+          "alpha": 0,
+          "total": 22500
+        },
+        "reviewed": {
+          "rgba": 29,
+          "alpha": 0,
+          "total": 22500
+        }
+      },
+      "loss": {
+        "changedPixels": 23,
+        "alphaChangedPixels": 0,
+        "visibilityChangedPixels": 0,
+        "visibleUnionPixels": 16450,
+        "changedVisibleFraction": 0.001398,
+        "alphaChangedVisibleFraction": 0,
+        "rgbaAbsoluteDelta": 4043,
+        "alphaAbsoluteDelta": 0,
+        "maxChannelDelta": 122,
+        "nonUniformBlocks": 3,
+        "totalBlocks": 900,
+        "canonicalReconstructionExact": false
+      },
+      "portableExact": true,
+      "sourceImmutable": true,
+      "majorityImmutable": true
+    },
+    {
+      "kind": "copper",
+      "sourceFile": "sample/asset-production-pro/pilot16-drawing/copper-watering-can.png",
+      "originalSha": "4d3bb1bc4b49b576c353672a4011fb605859eda5fbe0a5e30a2f49caa0ce3025",
+      "sourceSha": "71a0bf34ce16a406d61f84e13bd7b424e52857131eaaf7f925751bb70ab066b4",
+      "sourceDimensions": [
+        240,
+        200
+      ],
+      "targetCrop": {
+        "x": 10,
+        "y": 20,
+        "width": 205,
+        "height": 170
+      },
+      "groundTruthDimensions": [
+        41,
+        34
+      ],
+      "groundTruthRgbaSha256": "75be19374085526142d4c6c78e28992ee650e4c4558167fba375885adc1f588d",
+      "nearest": {
+        "rgba": 3,
+        "alpha": 0,
+        "total": 1394
+      },
+      "majority": {
+        "rgba": 2,
+        "alpha": 0,
+        "total": 1394
+      },
+      "reviewed": {
+        "rgba": 0,
+        "alpha": 0,
+        "total": 1394
+      },
+      "reviewedEdits": [
+        [
+          6,
+          6,
+          "#37363aff",
+          "#c77950ff",
+          14,
+          11
+        ],
+        [
+          32,
+          1,
+          "#573a35ff",
+          "#c77950ff",
+          14,
+          11
+        ]
+      ],
+      "noiseControl": {
+        "x": 41,
+        "y": 7,
+        "original": "#573a35ff",
+        "noise": "#37363aff",
+        "recovered": true
+      },
+      "sourceReconstructionDelta": {
+        "majority": {
+          "rgba": 23,
+          "alpha": 0,
+          "total": 34850
+        },
+        "reviewed": {
+          "rgba": 29,
+          "alpha": 0,
+          "total": 34850
+        }
+      },
+      "loss": {
+        "changedPixels": 23,
+        "alphaChangedPixels": 0,
+        "visibilityChangedPixels": 0,
+        "visibleUnionPixels": 21900,
+        "changedVisibleFraction": 0.00105,
+        "alphaChangedVisibleFraction": 0,
+        "rgbaAbsoluteDelta": 4826,
+        "alphaAbsoluteDelta": 0,
+        "maxChannelDelta": 144,
+        "nonUniformBlocks": 3,
+        "totalBlocks": 1394,
+        "canonicalReconstructionExact": false
+      },
+      "portableExact": true,
+      "sourceImmutable": true,
+      "majorityImmutable": true
+    }
+  ]
+}
