@@ -1,0 +1,25 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 108 packages in 9s
+✔ two base tiles deterministically produce all Blob47 roles, preserve pixels, and roundtrip as an authored project (1955.455603ms)
+✔ base tile input rejects mismatched joins, alpha, dimensions, and conflicts without writing (340.148895ms)
+✔ opt-in repair previews only bottom and right changes, leaves original assets intact, and does not permit bad alpha (308.589923ms)
+✔ optional custom variants preserve canonical pixels, all joins, paint stability and saved ZIP metadata (1284.281741ms)
+✔ authored map edges can continue out of frame without changing the atlas or old defaults (514.100546ms)
+✔ JPEG signatures use bounded local decode and honor EXIF orientation (197.001609ms)
+✔ oversize, incomplete, multipicture, and unsupported formats reject before creating an asset (1722.090403ms)
+✔ flat-edge JPEG preview saves precisely one editable sprite with unchanged PNG output metadata semantics (409.895908ms)
+✔ legacy linked style geometry and active image stay identical until an explicit undoable upgrade (2966.571653ms)
+✔ all style packs match individual exports and previews, with identical pivot and transparent margins (1768.39186ms)
+✔ the two trail presets share five grass tiles and provide five seamless surface variants, including cracked stone (8450.530633ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9224.890115
+Real MCP stdio: painted two 32px inputs, generated 47 masks, edited grid, saved/reopened anchors and blockers, and exported identical scene data in native Godot and standalone Phaser packages.
+Spriteforge-0.5.0-source.zip 8099 files 2cda6de5a195d2d1954c37e1c9469833519783ed625e14e22d077b4d00e6e7fe
+PASS: clean extracted source ZIP, npm ci, fixture regressions, actual Phaser/Godot scene export, and served linked-style SVG.
