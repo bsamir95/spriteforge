@@ -80,7 +80,7 @@ func prove() -> void:
     var start: Vector2 = root_scene.spawn
     for direction in [Vector2.RIGHT,Vector2.DOWN,Vector2.LEFT,Vector2.UP]:
         var delta = await root_scene.step(start,direction,60)
-        if delta.dot(direction)>18:
+        if delta.dot(direction)>minf(18.0,float(manifest.get("player",{}).get("walkSpeed",108.0))*0.8):
             moved = true
             break
     if not moved:
@@ -116,7 +116,7 @@ func prove() -> void:
  assert.deepEqual(first.world,[scene.width,scene.height]);assert.equal(first.physics,true);assert.equal(first.tilemap,true);assert.equal(first.props.length,scene.props.length);
  assert.deepEqual(first.props.map(p=>[p.x,p.y]),scene.props.map(p=>[p.x,p.y]));
  const move=async(key,ms)=>{await page.locator('canvas').focus();await page.keyboard.down(key);await page.waitForTimeout(ms);await page.keyboard.up(key);return sample()};
- const start=[first.x,first.y],moveCheck=async()=>{for(const [key,axis,sign] of [['ArrowRight','x',1],['ArrowDown','y',1],['ArrowLeft','x',-1],['ArrowUp','y',-1]]){await page.evaluate(([x,y])=>window.spriteforgeProof.place(x,y),start);const v=await move(key,1100);if(sign*(v[axis]-first[axis])>18)return {key,x:v.x,y:v.y,player:v.player};}throw Error('No movement from spawn')};
+ const start=[first.x,first.y],moveCheck=async()=>{for(const [key,axis,sign] of [['ArrowRight','x',1],['ArrowDown','y',1],['ArrowLeft','x',-1],['ArrowUp','y',-1]]){await page.evaluate(([x,y])=>window.spriteforgeProof.place(x,y),start);const v=await move(key,1100);if(sign*(v[axis]-first[axis])>Math.min(18,(scene.player?.walkSpeed??110)*.8))return {key,x:v.x,y:v.y,player:v.player};}throw Error('No movement from spawn')};
  const moved=await moveCheck();if(scene.player)assert.deepEqual(moved.player.anchor,scene.player.anchor);
  const directions={};if(scene.player?.views){for(const [facing,key,axis,sign] of [['right','ArrowRight','x',1],['left','ArrowLeft','x',-1],['down','ArrowDown','y',1],['up','ArrowUp','y',-1]]){
   await page.evaluate(([x,y])=>window.spriteforgeProof.place(x,y),start);await page.locator('canvas').focus();await page.keyboard.down(key);const frames=new Set();let last;

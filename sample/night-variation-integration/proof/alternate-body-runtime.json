@@ -1,0 +1,82 @@
+{
+  "godot": "VARIATION PASS props=31 reachable-footprints=31 visible overlay and Y-sort exact; transparent RGB differences=35877",
+  "phaser": {
+    "version": "4.0.0",
+    "world": [
+      768,
+      544
+    ],
+    "props": 31,
+    "spawn": [
+      368,
+      432
+    ],
+    "moved": {
+      "key": "ArrowRight",
+      "x": 378.1587301587315,
+      "y": 432,
+      "player": {
+        "clip": "idle",
+        "frame": 0,
+        "image": "player-18.png",
+        "anchor": [
+          16,
+          29
+        ],
+        "facing": "right",
+        "acting": false,
+        "events": []
+      }
+    },
+    "directions": {
+      "right": {
+        "observedFrames": 8,
+        "position": [
+          375.6190476190486,
+          432
+        ],
+        "stableAnchor": true
+      },
+      "left": {
+        "observedFrames": 8,
+        "position": [
+          360.69841269841174,
+          432
+        ],
+        "stableAnchor": true
+      },
+      "down": {
+        "observedFrames": 8,
+        "position": [
+          368,
+          439.6190476190486
+        ],
+        "stableAnchor": true
+      },
+      "up": {
+        "observedFrames": 8,
+        "position": [
+          368,
+          424.3809523809514
+        ],
+        "stableAnchor": true
+      }
+    },
+    "hit": {
+      "key": "prop-0:0",
+      "start": [
+        74,
+        135
+      ],
+      "stop": [
+        74,
+        125
+      ],
+      "contacts": [
+        "prop-0:0"
+      ]
+    },
+    "errors": []
+  },
+  "engineFilesExact": 72
+}

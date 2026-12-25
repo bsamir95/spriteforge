@@ -1,0 +1,30 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> spriteforge@0.6.0-rc.1 test:source
+> node scripts/test-source-preview.js
+
+✔ two base tiles deterministically produce all Blob47 roles, preserve pixels, and roundtrip as an authored project (1834.703851ms)
+✔ base tile input rejects mismatched joins, alpha, dimensions, and conflicts without writing (223.744996ms)
+✔ opt-in repair previews only bottom and right changes, leaves original assets intact, and does not permit bad alpha (252.193782ms)
+✔ optional custom variants preserve canonical pixels, all joins, paint stability and saved ZIP metadata (846.632267ms)
+✔ authored map edges can continue out of frame without changing the atlas or old defaults (328.954988ms)
+✔ JPEG signatures use bounded local decode and honor EXIF orientation (201.725152ms)
+✔ oversize, incomplete, multipicture, and unsupported formats reject before creating an asset (1703.956934ms)
+✔ flat-edge JPEG preview saves precisely one editable sprite with unchanged PNG output metadata semantics (440.349694ms)
+✔ portable import preserves authored chains with shared end-effector role and zero FK marker offset (2907.373829ms)
+✔ portable rig import rejects malformed roots, shared IK drivers, zero rest segments and dangling references before writing project or blob (833.368425ms)
+✔ representative shipped 16px, 32px, woman and knight editable archives still import and render exact PNGs (12143.624945ms)
+✔ curated source preview lists only reviewed sample paths and honest bundled test scope (12.500339ms)
+✔ source inventory refuses unreviewed assets, omitted required fixtures, duplicate or unsafe paths, and full-suite claims (18.846212ms)
+✔ full-suite guard does not substitute reduced tests and leaves full Git checkout command intact (501.140624ms)
+✔ legacy linked style geometry and active image stay identical until an explicit undoable upgrade (1274.776375ms)
+✔ all style packs match individual exports and previews, with identical pivot and transparent margins (724.083743ms)
+✔ the two trail presets share five grass tiles and provide five seamless surface variants, including cracked stone (8326.33003ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18266.548838
