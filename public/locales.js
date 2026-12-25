@@ -2451,6 +2451,7 @@ export const translations = {
   "Set player spawn": ["Oyunçunun başlanğıc yerini seç", "Установить старт игрока"],
   "Place prop": ["Obyekt qoy", "Разместить объект"],
   "Place animated decor": ["Animasiya dekoru yerləşdir", "Разместить анимированный декор"],
+  "No static props yet. Animated decor is available from the Scene tool.": ["Hələ statik obyekt yoxdur. Səhnə alətindən animasiya dekorunu yerləşdirə bilərsən.", "Статичных объектов пока нет. Анимированный декор доступен в инструменте сцены."],
   "Animated decor asset": ["Animasiya dekor elementi", "Анимированный декор"],
   "Loop clip": ["Dövr edən animasiya", "Циклический клип"],
   "Start phase (ms)": ["Başlanğıc fazası (ms)", "Начальная фаза (мс)"],

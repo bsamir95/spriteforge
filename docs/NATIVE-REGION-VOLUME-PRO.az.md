@@ -46,3 +46,12 @@ Sübut: `sample/blank-asset-benchmark/live-decoration/` actual source clips, edi
 5. **Material-aware terrain motion:** əvvəldən işlək sahil, boşluq və qıvrım çay variantlarını qoruyaraq shoreline animasiyasını tile mask və dayaz/dərin rənglərlə həqiqi birləşdirmək; 1× tikiş və bütün kadrların seam testi, yeni qar/bataqlıq nümunələri. Dekor sprite ilə əvəz etməmək.
 
 **Qərar qaydası:** alətin konkret boşluğu, ölçülə bilən real test, source/legacy qorunması, actual UI+engine (tətbiq olunursa), ayrıca bədii qiymət. Texniki skor premium demək deyil.
+
+## 6. Yekun qəbul
+
+- Tam real regresiya: 930 test, 929 pass, 0 fail, 1 şərti skip (326,32 saniyə). Şərti Tileset Creator ayrıca route check 4/4 keçdi; **930 fərqli test keçib**, 0 uğursuz.
+- Native region, plane guide və kontur fokus alətləri; UI real EN/AZ/RU və 1280/390, köhnə static Scene Editor/brush/player; yeni animation decor EN1440/AZ390 phase/preview/move/save/reopen və original 14 source frame hər locale exact. Son kiçik UI copy və compatibility guard dəyişikliklərindən sonra həmin iki scene UI yolu təkrar keçdi.
+- Godot 4.8: 1740 native texture/depth/anchor müşahidəsi, 130 exact phase/boundary nümunəsi və 160 real process tick. Phaser 4: 1020 real timeline/depth/anchor müşahidəsi, 105 boundary və 72 framebuffer sample; bütün 6 obyekt bütün frame-lərə çatıb dövr edir. 0 page error, bütün request-lər lokal. Bu texniki dekor testidir, native shoreline tile animation deyil.
+- Full/compact/lean MCP frozen oracle 4/4. Əlavə public tool sayı 0. Mövcud npm runtime budget yoxlaması. Bu branch Linux cloud və faktiki lokal Chromium/Godot yoxlamasıdır; ayrıca GitHub cross-platform CI icra olunmayıb.
+
+Xam log: `sample/native-region-volume-pro/regression/`. Yekun project/asset arxivləri, engine ZIP, vizual 1×/zoom və actual UI screenshot-lar saxlandı. Heç bir hissə main-ə push/merge edilməyib.

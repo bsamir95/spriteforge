@@ -80,7 +80,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       .map(([k, v]) => '<option value="' + k + '">' + label(v) + '</option>').join('') + '</select></label>' +
     '<label class="control">' + label('Library prop') + '<select name="stageProp" aria-label="' + label('Library prop') +
     '">' + choices(props) + '</select></label></div>' +
-    (!props.length ? '<p class="muted">' + label('No prop sprites yet. Import a static PNG into the Asset Library to place scenery. You can still set the player start and blocked cells.') + '</p>' : '') +
+    (!props.length ? '<p class="muted">' + label(animatedProps.length?'No static props yet. Animated decor is available from the Scene tool.':'No prop sprites yet. Import a static PNG into the Asset Library to place scenery. You can still set the player start and blocked cells.') + '</p>' : '') +
     '<section id="stage-animated-controls" hidden><div class="split"><label class="control">'+label('Animated decor asset')+
     '<select name="stageAnimatedProp" aria-label="'+label('Animated decor asset')+'">'+choices(animatedProps)+'</select></label>'+
     '<label class="control">'+label('Loop clip')+'<select name="stageAnimatedClip" aria-label="'+label('Loop clip')+'"></select></label></div>'+
