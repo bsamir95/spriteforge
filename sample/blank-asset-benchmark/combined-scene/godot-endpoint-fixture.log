@@ -1,0 +1,17 @@
+file:///workspace/scratch/b68c645bfaee/sf-benchmark/scripts/verify-native-scene-edit.js:144
+      throw new Error('Native playable terrain proof failed:\n' + run.stdout + '\n' + run.stderr)
+            ^
+
+Error: Native playable terrain proof failed:
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+
+Native Scene Editor: Representative fixture needs an existing endpoint with an adjacent safe background cell.
+
+    at verifyNativeSceneEdit (file:///workspace/scratch/b68c645bfaee/sf-benchmark/scripts/verify-native-scene-edit.js:144:13)
+    at file:///workspace/scratch/b68c645bfaee/sf-benchmark/scripts/check-scene-godot.js:74:61
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.24.0

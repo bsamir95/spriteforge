@@ -1,0 +1,5 @@
+{
+  "phaser": {"runtimePassed":true,"exitCode":0,"proof":"phaser-runtime-proof.json","nativeFrameBuffer":"phaser-runtime.png","viewport":"phaser-runtime-viewport.png","scope":"Production Phaser browser verifier; castle's four native footprints, traversal, blocked water, world bounds, pixel samples and Y-sort."},
+  "godot":{"runtimePassed":true,"exitCode":0,"proof":"godot-runtime.log","mode":"SPRITEFORGE_SCENE_RUNTIME_ONLY=1","scope":"Godot's actual TileMapLayer, CharacterBody2D physical contacts and canopy traversal.","fullEditFixture":{"exitCode":1,"reason":"Representative fixture needs an existing endpoint with an adjacent safe background cell.","log":"godot-endpoint-fixture.log"}},
+  "priorWetlandPhaser":{"fullCheckerExitCode":1,"reason":"The existing checker reaches fixture-specific line 222 requiring a native prop footprint. Wetland decor-only fixture has none; prior terrain/display/blocked-cell checks completed, but no full prop-collision pass claimed."}
+}
