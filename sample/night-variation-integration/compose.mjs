@@ -82,7 +82,7 @@ export function composeVariationScene(config,out){
    if(!reviewedItems.some(r=>r.assetId===a.id))reviewedItems.push({assetId:a.id,role:spec.role,requireBinaryAlpha:!spec.allowPartialAlpha,expectedGridStep:1,...(spec.sourceLighting?{sourceLighting:spec.sourceLighting}:{}),...(spec.sourcePerspective?{sourcePerspective:spec.sourcePerspective}:{}),...(spec.physicalBoundsCells?{physicalBoundsCells:spec.physicalBoundsCells}:{})});
   }
   let player;
-  if(config.player){const a=get(e,pid,config.player.id);assert.ok(a);player={assetId:a.id,anchorMode:'authored',walkSpeed:24};}
+  if(config.player){const a=get(e,pid,config.player.id);assert.ok(a);player={assetId:a.id,anchorMode:'authored',walkSpeed:config.player.walkSpeed??24,...(config.player.walkProjectionY?{walkProjectionY:config.player.walkProjectionY}:{})};}
   for(const aid of [...(config.player?[config.player.id]:[]),...(config.additionalCharacterIds??[])]){
    const a=get(e,pid,aid);assert.ok(a,'Missing character review root');const ids=a.directionSet?Object.values(a.directionSet.members):[a.id];
    for(const viewId of ids){const v=get(e,pid,viewId);assert.ok(v);const old=reviewedItems.findIndex(r=>r.assetId===viewId);const fields={assetId:viewId,role:'character',allFrames:true,requireBinaryAlpha:true,expectedGridStep:1,physicalBoundsCells:{width:[0.25,1.4],height:[0.55,1.35]}};if(old>=0)reviewedItems[old]={...reviewedItems[old],...fields};else reviewedItems.push(fields);}

@@ -30,7 +30,7 @@ prop(herb[0],'fern',57,319);prop(herb[0],'fern',702,346);prop(herb[2],'flower',4
 // The second body is shown at native scale as an idle prop for comparison,
 // not as an NPC with simulated AI. Its full directional set is also audited.
 prop(chars.other,'character',500,280);
-const layout={columns:24,rows:17,spawn:[11,13],sources,baseAssetIds,terrain,props,player:{id:chars.player},additionalCharacterIds:[chars.other],paths:[
+const layout={columns:24,rows:17,spawn:[11,13],sources,baseAssetIds,terrain,props,player:{id:chars.player,walkSpeed:chars.walkSpeed,walkProjectionY:chars.walkProjectionY},additionalCharacterIds:[chars.other],paths:[
  [p(0,290,19),p(94,288,23),p(201,261,29),p(350,285,31),p(478,268,27),p(590,276,25),p(686,266,20),p(767,285,18)],
  [p(351,543,20),p(359,466,25),p(345,391,27),p(339,336,29),p(350,285,31)],
  [p(201,261,25),p(157,242,24),p(148,199,21)],
