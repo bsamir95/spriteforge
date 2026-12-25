@@ -398,10 +398,15 @@ export interface ModularSpanPreviewRequest { recipe: ModularSpanRecipe; expected
 export interface ModularSpanApplyRequest extends ModularSpanPreviewRequest { fingerprint:string }
 
 /** Native footprint constructor v1; review before saving a new editable draft. */
-export type BuildingRoof = 'gable-x'|'gable-y'|'hip'|'shed'|'flat'
-export interface BuildingRoom {id:string;x:number;y:number;width:number;height:number;roof:BuildingRoof;kind?:'room'|'porch'|'terrace';wallHeight?:number}
+export type BuildingRoof = 'gable-x'|'gable-y'|'hip'|'shed'|'flat'|'gambrel-x'|'gambrel-y'|'barrel-x'|'barrel-y'
+export type BuildingRoofCover = 'clay-tiles'|'slate'|'thatch'|'wood-shake'
+export type BuildingFacade = 'timber'|'plaster'|'stone'
+export type BuildingWindowStyle = 'pointed'|'oval'|'shutters'|'slot'|'none'
+export type BuildingDoorStyle = 'double'|'pointed'|'round'
+export type BuildingOrnament = 'stone-band'|'timber-brace'
+export interface BuildingRoom {id:string;x:number;y:number;width:number;height:number;roof:BuildingRoof;roofCover?:BuildingRoofCover;facade?:BuildingFacade;kind?:'room'|'porch'|'terrace';wallHeight?:number}
 export interface BuildingPlan {width:number;height:number;rooms:BuildingRoom[]}
-export interface BuildingAppearance {seed?:number;cellSize?:16|24;roofPitch?:number;facade?:'timber'|'plaster'|'stone';palette?:Partial<Record<'outline'|'woodD'|'wood'|'woodL'|'plasterD'|'plaster'|'plasterL'|'stoneD'|'stone'|'stoneL'|'roofD'|'roof'|'roofL'|'glassD'|'glass'|'glassL'|'shade'|'woodH'|'plasterSide'|'roofShade'|'roofMid'|'brass',string>>}
+export interface BuildingAppearance {seed?:number;cellSize?:16|24;roofPitch?:number;facade?:BuildingFacade;roofCover?:BuildingRoofCover;windowStyle?:BuildingWindowStyle;doorStyle?:BuildingDoorStyle;ornament?:BuildingOrnament;gableDetail?:'louver'|'oculus';chimney?:'none';entrance?:{x:number;y:number;side:'s'|'e'};palette?:Partial<Record<'outline'|'woodD'|'wood'|'woodL'|'plasterD'|'plaster'|'plasterL'|'stoneD'|'stone'|'stoneL'|'roofD'|'roof'|'roofL'|'glassD'|'glass'|'glassL'|'shade'|'woodH'|'plasterSide'|'roofShade'|'roofMid'|'brass',string>>}
 export interface BuildingRecipe {name:string;plan:BuildingPlan;appearance?:BuildingAppearance}
 export interface BuildingConstructorPreviewRequest {recipe:BuildingRecipe;expectedVersion:number;projectId?:string}
 export interface BuildingConstructorApplyRequest extends BuildingConstructorPreviewRequest {fingerprint:string}

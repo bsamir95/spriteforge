@@ -68,7 +68,7 @@ function publicResult(r,c){
   return {recipe:r.recipe,width:r.width,height:r.height,pivot:r.pivot,collisionRects:r.collisionRects,metadata:r.metadata,
     metrics:r.metrics,fingerprint:r.fingerprint,reviewedVersion:c.row.version}
 }
-register('building_constructor.preview','Preview a connected native footprint with user-defined room rectangles, roof types, wall heights and open porch/terrace extensions. Render to layered 1px pixels, not scaled templates. Local deterministic preview with explicit collision rectangles and a review fingerprint; current v1 uses fixed three-quarter projection and upper-left light.',shape,example,(c,o)=>{
+register('building_constructor.preview','Preview native layered buildings: connected room plans, nine roof forms, room-specific wall/roof materials, shaped openings, explicit entrance, trim, porch and terrace. Deterministic 1px three-quarter rendering with upper-left light, collision rectangles and a review fingerprint.',shape,example,(c,o)=>{
   const r=plan(c,o);return {...publicResult(r,c),mimeType:'image/png',data:png(r.combined).toString('base64')}
 },'read')
 register('building_constructor.apply','Save reviewed native footprint construction as a new layered raster draft in one undo. Preserves original plan provenance and exact collision rectangles; re-preview modified recipe, never overwrite existing assets.',{...shape,fingerprint:stamp},{...example,fingerprint:'0'.repeat(64)},(c,o)=>{

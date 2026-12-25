@@ -53,6 +53,20 @@ try{
    // Extend the exact same plan with another cell width; preview must change.
    const expanded=structuredClone(recipe);expanded.plan.rooms[1].width=2
    await second.getByLabel(az?'Otağın eni (xana)':'Room width (cells)',{exact:true}).fill('2')
+   await second.getByLabel(az?'Dam forması':'Roof form',{exact:true}).selectOption('barrel-y')
+   await second.getByLabel(az?'Otağın dam örtüyü':'Room roof covering',{exact:true}).selectOption('wood-shake')
+   await second.getByLabel(az?'Otağın fasad materialı':'Room facade material',{exact:true}).selectOption('timber')
+   await f('Roof covering','Dam örtüyü').selectOption('slate')
+   await f('Window style','Pəncərə forması').selectOption('pointed')
+   await f('Door style','Qapı forması').selectOption('double')
+   await f('Facade ornament','Fasad bəzəyi').selectOption('stone-band')
+   await f('Gable detail','Damüstü fasad bəzəyi').selectOption('oculus')
+   await f('Chimney','Baca').selectOption('none')
+   await f('Entrance wall','Giriş divarı').selectOption('s')
+   await f('Entrance cell X','Giriş xanası X').fill('1')
+   await f('Entrance cell Y','Giriş xanası Y').fill('4')
+   Object.assign(expanded.plan.rooms[1],{roof:'barrel-y',roofCover:'wood-shake',facade:'timber'})
+   Object.assign(expanded.appearance,{roofCover:'slate',windowStyle:'pointed',doorStyle:'double',ornament:'stone-band',gableDetail:'oculus',chimney:'none',entrance:{x:0,y:3,side:'s'}})
    const next=await doPreview();assert.deepEqual(next.result.recipe,expanded);assert.notEqual(next.result.data,initial.result.data)
    const nextExpected=(await sdk.call('building_constructor.preview',{recipe:expanded,expectedVersion:(await sdk.call('workspace.inspect')).version})).result
    assert.equal(next.result.data,nextExpected.data)
@@ -72,7 +86,7 @@ try{
    await d.getByRole('button',{name:az?'Bağla':'Close',exact:true}).click();await d.waitFor({state:'hidden'})
    assert.equal((await api('workspace.inspect')).version,saved.version);await change('history.undo');await assert.rejects(api('render.preview',{assetId}))
    assert.deepEqual(errors,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-   report.surfaces.push({viewportWidth,locale:az?'az':'en',shape:'L',createdByGrid:true,disconnectedRejected:true,extendedRoomWidth:true,nativeSdkParity:true,oneUndo:true,reviewedRecipeDownloadReload:true,reopenSavedPlan:true,noHorizontalOverflow:true})
+   report.surfaces.push({viewportWidth,locale:az?'az':'en',shape:'L',createdByGrid:true,disconnectedRejected:true,extendedRoomWidth:true,explicitArchitectureProfile:true,nativeSdkParity:true,oneUndo:true,reviewedRecipeDownloadReload:true,reopenSavedPlan:true,noHorizontalOverflow:true})
   }finally{sdk.close();await page.close()}
  }
  await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log('PASS: native building constructor from empty grid, L footprint, extension, exact SDK, invalid topology, recipe replay, saved-plan reopen, one Undo; desktop + AZ390')

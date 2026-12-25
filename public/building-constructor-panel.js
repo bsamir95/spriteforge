@@ -16,7 +16,19 @@ export function openBuildingConstructor({api,change,getVersion,sameProject,proje
  planGrid.className='building-plan-grid';planGrid.setAttribute('aria-label',t('Footprint grid'))
  roomList.className='building-room-list'
  const name=txt(t('Custom building')),width=num(5,1,8),height=num(5,1,8),seed=num(0,0,2147483647),cellSize=select([['16','16 px'],['24','24 px']],'24'),roofPitch=num(8,4,12),facade=select([['timber','Timber facade'],['plaster','Plaster facade'],['stone','Stone facade']],'plaster')
- const kinds=[['room','Room'],['porch','Porch'],['terrace','Terrace']],roofs=[['gable-x','Gable X'],['gable-y','Gable Y'],['hip','Hip roof'],['shed','Shed roof'],['flat','Flat roof']]
+ const kinds=[['room','Room'],['porch','Porch'],['terrace','Terrace']],roofs=[['gable-x','Gable X'],['gable-y','Gable Y'],['hip','Hip roof'],['shed','Shed roof'],['flat','Flat roof'],['gambrel-x','Gambrel roof X'],['gambrel-y','Gambrel roof Y'],['barrel-x','Barrel roof X'],['barrel-y','Barrel roof Y']]
+ const coverOptions=[['clay-tiles','Clay roof tiles'],['slate','Slate roof'],['thatch','Thatched roof'],['wood-shake','Wood shakes']]
+ const facadeOptions=[['timber','Timber facade'],['plaster','Plaster facade'],['stone','Stone facade']]
+ const cover=select([['','Classic roof covering'],...coverOptions],'')
+ const windows=select([['','Classic windows'],['pointed','Pointed arch windows'],['oval','Oval windows'],['shutters','Shuttered windows'],['slot','Narrow slots'],['none','No windows']],'')
+ const doors=select([['','Classic door'],['double','Double-leaf gate'],['pointed','Pointed arch door'],['round','Round arch door']],'')
+ const chimney=select([['','Automatic chimney'],['none','No chimney']],'')
+ const gableDetail=select([['','No gable ornament'],['louver','Louver vent'],['oculus','Circular gable window']],'')
+ const entranceMode=select([['','Automatic entrance'],['s','South wall entrance'],['e','East wall entrance']],'')
+ const entranceX=num(1,1,8),entranceY=num(1,1,8)
+ const syncEntrance=()=>{entranceX.disabled=!entranceMode.value;entranceY.disabled=!entranceMode.value}
+ entranceMode.onchange=syncEntrance;syncEntrance()
+ const ornament=select([['','Classic trim'],['stone-band','Stone cornice and piers'],['timber-brace','Timber braces']],'')
  const newKind=select(kinds,'room'),newRoof=select(roofs,'gable-x'),newWall=num(34,12,48)
  const customPaletteHint=el('p');customPaletteHint.hidden=true;let importedPalette=null
  const rooms=[];let selected=null,corner=null,next=1,approved=null,busy=false,drawMode=false
@@ -75,11 +87,14 @@ export function openBuildingConstructor({api,change,getVersion,sameProject,proje
  function addRoom(part){
    const id=part.id??'room-'+next++;const match=id.match(/^room-(\d+)$/);if(match)next=Math.max(next,Number(match[1])+1)
    const r={...part,id},box=el('fieldset'),legend=el('legend'),roomId=Object.assign(txt(id),{maxLength:64,pattern:'[A-Za-z0-9_-]{1,64}'}),x=num(r.x+1,1,8),y=num(r.y+1,1,8),w=num(r.width,1,8),h=num(r.height,1,8),
-      kind=select(kinds,r.kind),roof=select(roofs,r.roof),wall=num(r.wallHeight,12,48)
+      kind=select(kinds,r.kind),roof=select(roofs,r.roof),wall=num(r.wallHeight,12,48),roomCover=select([['','Inherit roof covering'],...coverOptions],r.roofCover??''),roomFacade=select([['','Inherit facade'],...facadeOptions],r.facade??'')
    box.className='modular-part building-room';box.dataset.id=id
    const update=()=>{
      r.invalid=![roomId,x,y,w,h,wall].every(v=>v.checkValidity())
      Object.assign(r,{x:x.valueAsNumber-1,y:y.valueAsNumber-1,width:w.valueAsNumber,height:h.valueAsNumber,kind:kind.value,roof:roof.value,wallHeight:wall.valueAsNumber})
+     roomCover.disabled=kind.value==='terrace';roomFacade.disabled=kind.value!=='room'
+     if(roomCover.disabled){roomCover.value='';delete r.roofCover}else if(roomCover.value)r.roofCover=roomCover.value;else delete r.roofCover
+     if(roomFacade.disabled){roomFacade.value='';delete r.facade}else if(roomFacade.value)r.facade=roomFacade.value;else delete r.facade
      const candidate=roomId.value.trim()
      if(candidate&&candidate!==r.id&&!rooms.some(v=>v!==r&&v.id===candidate)){if(selected===r.id)selected=candidate;r.id=candidate;box.dataset.id=candidate}
      r.badId=candidate!==r.id;legend.textContent=t('Room {index}',{index:rooms.indexOf(r)+1})+' · '+candidate;clear();renderGrid()
@@ -87,24 +102,25 @@ export function openBuildingConstructor({api,change,getVersion,sameProject,proje
    const remove=button('Remove room',()=>{rooms.splice(rooms.indexOf(r),1);box.remove();if(selected===r.id)selected=null;updateLabels();clear();syncControls()})
    const pick=button('Select room',()=>choose(r.id))
    const show=el('div');show.className='modular-part-actions';show.append(pick,remove)
-   box.append(legend,field('Room ID',roomId),group(field('Grid X',x),field('Grid Y',y),field('Room width (cells)',w),field('Room depth (cells)',h)),group(field('Room kind',kind),field('Roof form',roof),field('Wall height (px)',wall)),show)
+   box.append(legend,field('Room ID',roomId),group(field('Grid X',x),field('Grid Y',y),field('Room width (cells)',w),field('Room depth (cells)',h)),group(field('Room kind',kind),field('Roof form',roof),field('Wall height (px)',wall)),group(field('Room roof covering',roomCover),field('Room facade material',roomFacade)),show)
    box.addEventListener('input',update);box.addEventListener('change',update)
+   roomCover.disabled=kind.value==='terrace';roomFacade.disabled=kind.value!=='room'
    Object.assign(r,{box,legend,roomId,controls:[roomId,x,y,w,h,wall]});rooms.push(r);roomList.append(box);selected=r.id;updateLabels();clear();syncControls()
  }
  function updateLabels(){rooms.forEach((r,i)=>r.legend.textContent=t('Room {index}',{index:i+1})+' · '+r.id)}
  function collect(){
-   if(![name,width,height,seed,roofPitch,...rooms.flatMap(r=>r.controls)].every(n=>n.reportValidity()))return null
+   if(![name,width,height,seed,roofPitch,...(entranceMode.value?[entranceX,entranceY]:[]),...rooms.flatMap(r=>r.controls)].every(n=>n.reportValidity()))return null
    if(!rooms.length)throw Error(t('Add at least one room before preview.'))
    if(rooms.some(r=>r.badId)||new Set(rooms.map(r=>r.id)).size!==rooms.length)throw Error(t('Each room needs a unique ID.'))
-   const [w,h]=bounds(),plan={width:w,height:h,rooms:rooms.map(({id,x,y,width,height,kind,roof,wallHeight})=>({id,x,y,width,height,kind,roof,wallHeight}))}
-   return {name:name.value.trim(),plan,appearance:{seed:seed.valueAsNumber,cellSize:Number(cellSize.value),roofPitch:roofPitch.valueAsNumber,facade:facade.value,...(importedPalette?{palette:importedPalette}:{})}}
+   const [w,h]=bounds(),plan={width:w,height:h,rooms:rooms.map(({id,x,y,width,height,kind,roof,wallHeight,roofCover,facade})=>({id,x,y,width,height,kind,roof,wallHeight,...(roofCover?{roofCover}:{}),...(facade?{facade}:{})}))}
+   return {name:name.value.trim(),plan,appearance:{seed:seed.valueAsNumber,cellSize:Number(cellSize.value),roofPitch:roofPitch.valueAsNumber,facade:facade.value,...(cover.value?{roofCover:cover.value}:{}),...(windows.value?{windowStyle:windows.value}:{}),...(doors.value?{doorStyle:doors.value}:{}),...(ornament.value?{ornament:ornament.value}:{}),...(gableDetail.value?{gableDetail:gableDetail.value}:{}),...(chimney.value?{chimney:chimney.value}:{}),...(entranceMode.value?{entrance:{x:entranceX.valueAsNumber-1,y:entranceY.valueAsNumber-1,side:entranceMode.value}}:{}),...(importedPalette?{palette:importedPalette}:{})}}
  }
  const details=el('details');details.className='modular-recipe';details.append(el('summary','Reusable recipe (JSON)'))
  const recipeText=el('textarea');recipeText.setAttribute('aria-label',t('Recipe JSON'));recipeText.spellcheck=false;recipeText.rows=5
  const file=Object.assign(el('input'),{type:'file',accept:'.json,application/json'});file.setAttribute('aria-label',t('Open recipe JSON'))
  function fillRecipe(r){
    name.value=r.name;width.value=r.plan.width;height.value=r.plan.height
-   seed.value=r.appearance.seed;cellSize.value=r.appearance.cellSize;roofPitch.value=r.appearance.roofPitch;facade.value=r.appearance.facade;importedPalette=r.appearance.palette??null;customPaletteHint.hidden=!importedPalette;resetPalette.hidden=!importedPalette;customPaletteHint.textContent=t('This imported recipe preserves its named color palette.')
+   seed.value=r.appearance.seed;cellSize.value=r.appearance.cellSize;roofPitch.value=r.appearance.roofPitch;facade.value=r.appearance.facade;cover.value=r.appearance.roofCover??'';windows.value=r.appearance.windowStyle??'';doors.value=r.appearance.doorStyle??'';ornament.value=r.appearance.ornament??'';gableDetail.value=r.appearance.gableDetail??'';chimney.value=r.appearance.chimney??'';entranceMode.value=r.appearance.entrance?.side??'';entranceX.value=(r.appearance.entrance?.x??0)+1;entranceY.value=(r.appearance.entrance?.y??0)+1;syncEntrance();importedPalette=r.appearance.palette??null;customPaletteHint.hidden=!importedPalette;resetPalette.hidden=!importedPalette;customPaletteHint.textContent=t('This imported recipe preserves its named color palette.')
    roomList.replaceChildren();rooms.length=0;next=1;selected=null;corner=null;drawMode=false;for(const room of r.plan.rooms)addRoom(room);syncControls();clear()
  }
  const loadRecipe=()=>safe(async()=>{
@@ -130,6 +146,7 @@ export function openBuildingConstructor({api,change,getVersion,sameProject,proje
      zoom.onchange=()=>{const scale=Number(zoom.value);img.style.width=w*scale+'px';img.style.height=h*scale+'px';caption.textContent=scale===1?t('Native composite: {width} × {height} px (1×).',{width:w,height:h}):t('Native dimensions {width} × {height} px · {scale}× zoom.',{width:w,height:h,scale})}
    }
    if(result.metrics){const summary=el('p',t('Rooms: {rooms}. Footprint cells: {cells}. Editable layers: {layers}. Solid collision rectangles: {collision}.',{rooms:result.metrics.roomCount,cells:result.metrics.cellCount,layers:result.metrics.layerCount,collision:result.collisionRects?.length??0}));summary.className='building-preview-summary';pictures.append(summary)}
+   if(result.metadata?.architectureProfile?.gableDetail&&!result.metadata.architectureProfile.gableDetails?.length)pictures.append(el('p','No exposed gable fits the requested ornament.'))
    recipeText.value=JSON.stringify({format:'spriteforge.building-constructor.recipe.v1',projectId,recipe:result.recipe},null,2)
    approved={...args,fingerprint:result.fingerprint,recipeText:recipeText.value};commit.disabled=false;saveRecipe.disabled=false
    status.textContent=t('Building preview ready. Original project assets are unchanged.')
@@ -146,7 +163,7 @@ export function openBuildingConstructor({api,change,getVersion,sameProject,proje
  width.addEventListener('input',()=>{corner=null;renderGrid()});height.addEventListener('input',()=>{corner=null;renderGrid()})
  work.addEventListener('input',e=>{if(e.target!==recipeText&&e.target!==file&&!e.target.dataset.buildingPreviewZoom)clear()});work.addEventListener('change',e=>{if(e.target!==recipeText&&e.target!==file&&!e.target.dataset.buildingPreviewZoom)clear()})
  const controls=el('div');controls.className='modular-part-actions';controls.append(preview,commit)
- work.append(field('Name',name),layout,el('h3','Native rendering settings'),group(field('Seed',seed),field('Cell size (px)',cellSize),field('Roof pitch (px)',roofPitch),field('Facade material',facade)),customPaletteHint,resetPalette,el('p','The current project style guides the native renderer. The preview shows the actual output pixels, not a stretched mockup.'),controls,pictures,details,status)
+ work.append(field('Name',name),layout,el('h3','Native rendering settings'),group(field('Seed',seed),field('Cell size (px)',cellSize),field('Roof pitch (px)',roofPitch),field('Facade material',facade)),group(field('Roof covering',cover),field('Window style',windows),field('Door style',doors),field('Facade ornament',ornament),field('Gable detail',gableDetail),field('Chimney',chimney)),group(field('Entrance wall',entranceMode),field('Entrance cell X',entranceX),field('Entrance cell Y',entranceY)),customPaletteHint,resetPalette,el('p','The current project style guides the native renderer. The preview shows the actual output pixels, not a stretched mockup.'),controls,pictures,details,status)
  const header=el('header');header.className='modular-header';header.append(el('h2','Building Constructor'),button('Close',()=>dialog.close()))
  dialog.append(header,...(initialRecipe?[el('p','The saved building plan opens as a new draft. Changes to the original artwork are not replaced or copied.')]:[]),el('p','Design connected rooms and extensions on a footprint grid. Choose each roof and wall height; review the native pixel result before creating editable layers.'),work)
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal();if(initialRecipe)fillRecipe(initialRecipe);else syncControls()

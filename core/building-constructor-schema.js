@@ -1,5 +1,6 @@
 import { int, label, rgb, z } from './registry.js'
 import { check } from './raster.js'
+import { BUILDING_ROOF_COVERS, BUILDING_WINDOW_STYLES, BUILDING_DOOR_STYLES, BUILDING_ORNAMENTS, BUILDING_GABLE_DETAILS } from './building-architecture.js'
 import { normalizeBuildingPlan,buildingPlanSchema } from './building-footprint.js'
 export { buildingPlanSchema }
 const names=['outline','woodD','wood','woodL','plasterD','plaster','plasterL','stoneD','stone','stoneL','roofD','roof','roofL','glassD','glass','glassL','shade','woodH','plasterSide','roofShade','roofMid','brass']
@@ -7,6 +8,9 @@ const palette=z.strictObject(Object.fromEntries(names.map(k=>[k,rgb.transform(s=
 export const buildingAppearanceSchema=z.strictObject({
   seed:int(0,2147483647).default(0),cellSize:z.union([z.literal(16),z.literal(24)]).default(24),
   roofPitch:int(4,12).default(8),facade:z.enum(['timber','plaster','stone']).default('plaster'),
+  roofCover:z.enum(BUILDING_ROOF_COVERS).optional(),windowStyle:z.enum(BUILDING_WINDOW_STYLES).optional(),
+  doorStyle:z.enum(BUILDING_DOOR_STYLES).optional(),ornament:z.enum(BUILDING_ORNAMENTS).optional(),
+  gableDetail:z.enum(BUILDING_GABLE_DETAILS).optional(),chimney:z.literal('none').optional(),entrance:z.strictObject({x:int(0,7),y:int(0,7),side:z.enum(['s','e'])}).optional(),
   palette:palette.optional(),
 })
 export const buildingRecipeSchema=z.strictObject({
@@ -27,7 +31,13 @@ export const buildingConstructionSchema=z.strictObject({
 })
 export function validateBuildingConstruction(meta){
   const m=buildingConstructionSchema.parse(meta)
-  normalizeBuildingPlan(m.recipe.plan)
+  const norm=normalizeBuildingPlan(m.recipe.plan)
+  const entrance=m.recipe.appearance.entrance
+  if(entrance){
+    const owner=norm.cells.find(c=>c.x===entrance.x&&c.y===entrance.y)
+    const neighbor=norm.cells.find(c=>c.x===entrance.x+(entrance.side==='e'?1:0)&&c.y===entrance.y+(entrance.side==='s'?1:0))
+    check(owner?.kind==='room'&&neighbor?.kind!=='room','Entrance must be on a visible exterior room wall')
+  }
   check(m.originalPivot[0]<=m.originalWidth&&m.originalPivot[1]<=m.originalHeight,'Building provenance pivot outside original canvas')
   for(let i=0;i<m.collisionRects.length;i++){
     const a=m.collisionRects[i]
