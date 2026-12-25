@@ -67,7 +67,12 @@ try{
    await f('Entrance cell Y','Giriş xanası Y').fill('4')
    Object.assign(expanded.plan.rooms[1],{roof:'barrel-y',roofCover:'wood-shake',facade:'timber'})
    Object.assign(expanded.appearance,{roofCover:'slate',windowStyle:'pointed',doorStyle:'double',ornament:'stone-band',gableDetail:'oculus',chimney:'none',entrance:{x:0,y:3,side:'s'}})
-   const next=await doPreview();assert.deepEqual(next.result.recipe,expanded);assert.notEqual(next.result.data,initial.result.data)
+   await f('Character clearance','Personaj üçün giriş boşluğu').selectOption('on')
+   const cramped=await doPreview(false);assert.match(cramped.error.message,/does not fit/);assert.ok(await apply.isDisabled())
+   await f('Character width (px)','Personaj eni (px)').fill('10')
+   await f('Character height (px)','Personaj hündürlüyü (px)').fill('18')
+   expanded.appearance.doorClearance={width:10,height:18,margin:1}
+   const next=await doPreview();assert.equal(next.result.metadata.openings.find(o=>o.kind==='door').clearance.visiblePixels,240);assert.deepEqual(next.result.recipe,expanded);assert.notEqual(next.result.data,initial.result.data)
    const nextExpected=(await sdk.call('building_constructor.preview',{recipe:expanded,expectedVersion:(await sdk.call('workspace.inspect')).version})).result
    assert.equal(next.result.data,nextExpected.data)
    await d.locator('.modular-pictures').scrollIntoViewIfNeeded();await page.screenshot({path:join(out,'preview-'+viewportWidth+'.png')});await writeFile(join(out,'native-'+viewportWidth+'.png'),Buffer.from(next.result.data,'base64'))
@@ -86,7 +91,7 @@ try{
    await d.getByRole('button',{name:az?'Bağla':'Close',exact:true}).click();await d.waitFor({state:'hidden'})
    assert.equal((await api('workspace.inspect')).version,saved.version);await change('history.undo');await assert.rejects(api('render.preview',{assetId}))
    assert.deepEqual(errors,[]);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
-   report.surfaces.push({viewportWidth,locale:az?'az':'en',shape:'L',createdByGrid:true,disconnectedRejected:true,extendedRoomWidth:true,explicitArchitectureProfile:true,nativeSdkParity:true,oneUndo:true,reviewedRecipeDownloadReload:true,reopenSavedPlan:true,noHorizontalOverflow:true})
+   report.surfaces.push({viewportWidth,locale:az?'az':'en',shape:'L',createdByGrid:true,disconnectedRejected:true,extendedRoomWidth:true,explicitArchitectureProfile:true,characterClearanceRejectedAndVerified:true,nativeSdkParity:true,oneUndo:true,reviewedRecipeDownloadReload:true,reopenSavedPlan:true,noHorizontalOverflow:true})
   }finally{sdk.close();await page.close()}
  }
  await writeFile(join(out,'report.json'),JSON.stringify(report,null,2)+'\n');console.log('PASS: native building constructor from empty grid, L footprint, extension, exact SDK, invalid topology, recipe replay, saved-plan reopen, one Undo; desktop + AZ390')

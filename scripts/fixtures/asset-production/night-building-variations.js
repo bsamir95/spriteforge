@@ -7,7 +7,7 @@ import {studio} from '../../../sdk.js'
 import {bitmap,blit,decode,png,resize,bounds} from '../../../core/raster.js'
 import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
-const recipes=JSON.parse(await readFile(fileURLToPath(new URL('../../../sample/night-building-variations/recipes.json',import.meta.url)),'utf8'))
+const recipes=JSON.parse(await readFile(process.argv[3]??fileURLToPath(new URL('../../../sample/night-building-variations/recipes.json',import.meta.url)),'utf8'))
 const out=resolve(process.argv[2]??'output/night-building-variations')
 await mkdir(out,{recursive:true})
 const app=studio({database:':memory:'}),bytes=s=>Buffer.from(s,'base64'),sha=b=>createHash('sha256').update(b).digest('hex')
@@ -23,8 +23,10 @@ try{
   const repeated=await go('building_constructor.preview',{recipe:preview.recipe,expectedVersion:version})
   assert.deepEqual(repeated,preview)
   const old=structuredClone(recipe)
+  if(recipe.appearance.doorClearance){Object.assign(old,JSON.parse(await readFile(fileURLToPath(new URL('../../../sample/night-building-variations/recipes.json',import.meta.url)),'utf8'))[index])}else{
   for(const r of old.plan.rooms){r.roof=r.roof.replace('gambrel-','gable-').replace('barrel-','gable-');delete r.facade;delete r.roofCover}
   for(const key of ['roofCover','windowStyle','doorStyle','ornament','gableDetail','entrance','chimney'])delete old.appearance[key]
+  }
   const oldPreview=await go('building_constructor.preview',{recipe:old,expectedVersion:version})
   assert.notEqual(oldPreview.metrics.pixelSha256,preview.metrics.pixelSha256)
   assert.equal((await run('workspace.inspect')).version,version)

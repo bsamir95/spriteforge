@@ -1,0 +1,1107 @@
+{
+  "projectId": "6e3fe4a9-299",
+  "style": {
+    "id": "main",
+    "name": "Quiet mature architecture",
+    "version": 2,
+    "primary": "Detailed pixel art",
+    "secondary": "Rustic",
+    "atmosphere": "Cozy",
+    "perspective": "Three-quarter",
+    "palette": [
+      "#221e32",
+      "#44344e",
+      "#65546b",
+      "#897786",
+      "#ab98a0",
+      "#ccbcb8",
+      "#e7ddd0",
+      "#fff8e8",
+      "#602734",
+      "#993e39",
+      "#c64a35",
+      "#e96b36",
+      "#f99b45",
+      "#f7c453",
+      "#fbe283",
+      "#fff3b0",
+      "#102f34",
+      "#1d5040",
+      "#317148",
+      "#519142",
+      "#79ae45",
+      "#a3c94e",
+      "#cde35d",
+      "#edf68a",
+      "#202b50",
+      "#344579",
+      "#4466ab",
+      "#518ed1",
+      "#64bdeb",
+      "#74d7d4",
+      "#a1ebdc",
+      "#d6faf0",
+      "#392444",
+      "#624272",
+      "#90549f",
+      "#c081c9",
+      "#e99bc4",
+      "#f2798a",
+      "#c35463",
+      "#823848"
+    ],
+    "locked": false,
+    "tileSize": 32,
+    "pixelScale": 1,
+    "worldScale": 32,
+    "lighting": "Upper left",
+    "shadow": "Lower right",
+    "outline": 1,
+    "outlineColor": "#221e32",
+    "shading": "Clustered",
+    "references": [],
+    "masters": [],
+    "constraints": [],
+    "forbidden": [],
+    "materials": {},
+    "notes": ""
+  },
+  "assets": [
+    {
+      "assetId": "60380c3b-fef",
+      "name": "Oakridge double-gate barn",
+      "slug": "barn",
+      "width": 143,
+      "height": 108,
+      "groundAnchor": [
+        71,
+        102
+      ],
+      "footprint": [
+        {
+          "x": 20,
+          "y": 66,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 84,
+          "y": 66,
+          "width": 32,
+          "height": 12
+        },
+        {
+          "x": 14,
+          "y": 78,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 78,
+          "width": 56,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 90,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 90,
+          "width": 56,
+          "height": 12
+        }
+      ],
+      "collisionFootprints": [
+        {
+          "dx": -19,
+          "dy": -30,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "dx": 29,
+          "dy": -30,
+          "width": 32,
+          "height": 12
+        },
+        {
+          "dx": -25,
+          "dy": -18,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "dx": 35,
+          "dy": -18,
+          "width": 56,
+          "height": 12
+        },
+        {
+          "dx": -31,
+          "dy": -6,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "dx": 29,
+          "dy": -6,
+          "width": 56,
+          "height": 12
+        }
+      ],
+      "lighting": "Upper left",
+      "shadow": "Lower right",
+      "perspective": "Three-quarter",
+      "worldScale": 32,
+      "tileSize": 32,
+      "pixelScale": 1,
+      "layerCount": 5,
+      "bounds": {
+        "x": 2,
+        "y": 4,
+        "w": 138,
+        "h": 99
+      },
+      "pixelSha256": "7956c84d6faffa2d85077b00ca4f64824d774a4db2b09417337a16f33e6cfbc9",
+      "pngSha256": "eede6fc20fc0404daddad94eaff510841ae2532b50a2346e5ad2acf79489fc6a",
+      "doorFoot": [
+        41,
+        102
+      ],
+      "openings": [
+        {
+          "kind": "window",
+          "roomId": "lean-to",
+          "side": "e",
+          "cell": [
+            4,
+            1
+          ],
+          "foot": [
+            134,
+            84
+          ],
+          "nativeWidth": 20,
+          "nativeHeight": 7,
+          "style": "shutters"
+        },
+        {
+          "kind": "window",
+          "roomId": "barn",
+          "side": "s",
+          "cell": [
+            0,
+            2
+          ],
+          "foot": [
+            17,
+            102
+          ],
+          "nativeWidth": 20,
+          "nativeHeight": 14,
+          "style": "shutters"
+        },
+        {
+          "kind": "door",
+          "roomId": "barn",
+          "side": "s",
+          "cell": [
+            1,
+            2
+          ],
+          "foot": [
+            41,
+            102
+          ],
+          "nativeWidth": 22,
+          "nativeHeight": 32,
+          "style": "double",
+          "clearance": {
+            "target": {
+              "width": 18,
+              "height": 28,
+              "margin": 1
+            },
+            "nativeWidth": 20,
+            "nativeHeight": 30,
+            "projectedClearance": {
+              "x": 31,
+              "y": 70,
+              "width": 20,
+              "height": 30
+            },
+            "visibleOpening": {
+              "x": 30,
+              "y": 69,
+              "width": 22,
+              "height": 31
+            },
+            "requiredPixels": 600,
+            "visiblePixels": 600,
+            "scope": "closed-door facade; no traversal validation"
+          }
+        },
+        {
+          "kind": "window",
+          "roomId": "barn",
+          "side": "s",
+          "cell": [
+            2,
+            2
+          ],
+          "foot": [
+            65,
+            102
+          ],
+          "nativeWidth": 20,
+          "nativeHeight": 14,
+          "style": "shutters"
+        },
+        {
+          "kind": "window",
+          "roomId": "lean-to",
+          "side": "s",
+          "cell": [
+            4,
+            2
+          ],
+          "foot": [
+            113,
+            102
+          ],
+          "nativeWidth": 20,
+          "nativeHeight": 7,
+          "style": "shutters"
+        }
+      ],
+      "architectureProfile": {
+        "roofCover": "clay-tiles",
+        "facade": "timber",
+        "windowStyle": "shutters",
+        "doorStyle": "double",
+        "ornament": "timber-brace",
+        "doorClearance": {
+          "width": 18,
+          "height": 28,
+          "margin": 1
+        },
+        "chimney": "none",
+        "entrance": {
+          "x": 1,
+          "y": 2,
+          "side": "s"
+        },
+        "gableDetail": "louver",
+        "gableDetails": [
+          {
+            "roomId": "barn",
+            "side": "s",
+            "cell": [
+              1,
+              2
+            ],
+            "kind": "louver",
+            "wallOffset": 18,
+            "elevation": 44,
+            "width": 8,
+            "height": 7
+          }
+        ],
+        "roomMaterials": [
+          {
+            "roomId": "barn",
+            "facade": "timber",
+            "roofCover": "clay-tiles"
+          },
+          {
+            "roomId": "lean-to",
+            "facade": "stone",
+            "roofCover": "wood-shake"
+          }
+        ]
+      },
+      "roofGroups": [
+        {
+          "id": 0,
+          "roof": "gambrel-y",
+          "kind": "room",
+          "wallHeight": 37,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "roomIds": [
+            "barn"
+          ]
+        },
+        {
+          "id": 1,
+          "roof": "shed",
+          "kind": "room",
+          "wallHeight": 20,
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "roomIds": [
+            "lean-to"
+          ]
+        }
+      ],
+      "legacyPixelSha256": "9159c7798fc0d0097ca01139d93808af9baf37f68dda322e6bfc74d487e58a79",
+      "editableArchiveExact": true
+    },
+    {
+      "assetId": "5a2a2535-ab9",
+      "name": "Ashford pointed-arch chapel",
+      "slug": "chapel",
+      "width": 119,
+      "height": 117,
+      "groundAnchor": [
+        59,
+        111
+      ],
+      "footprint": [
+        {
+          "x": 14,
+          "y": 63,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 63,
+          "width": 32,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 75,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 75,
+          "width": 32,
+          "height": 12
+        },
+        {
+          "x": 26,
+          "y": 87,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 90,
+          "y": 87,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "x": 68,
+          "y": 99,
+          "width": 24,
+          "height": 12
+        }
+      ],
+      "collisionFootprints": [
+        {
+          "dx": -13,
+          "dy": -42,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "dx": 35,
+          "dy": -42,
+          "width": 32,
+          "height": 12
+        },
+        {
+          "dx": -19,
+          "dy": -30,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "dx": 29,
+          "dy": -30,
+          "width": 32,
+          "height": 12
+        },
+        {
+          "dx": -1,
+          "dy": -18,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "dx": 35,
+          "dy": -18,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "dx": 21,
+          "dy": -6,
+          "width": 24,
+          "height": 12
+        }
+      ],
+      "lighting": "Upper left",
+      "shadow": "Lower right",
+      "perspective": "Three-quarter",
+      "worldScale": 32,
+      "tileSize": 32,
+      "pixelScale": 1,
+      "layerCount": 5,
+      "bounds": {
+        "x": 2,
+        "y": 4,
+        "w": 114,
+        "h": 108
+      },
+      "pixelSha256": "4e557601fe6b47d93000077f98d0200262fd671bf1748a282c67763cf60a79f1",
+      "pngSha256": "211d1fe1c1c222c2d0cd5470816b34e1188657e5137f28f82bdd63dbb1e77b89",
+      "doorFoot": [
+        77,
+        111
+      ],
+      "openings": [
+        {
+          "kind": "window",
+          "roomId": "belfry",
+          "side": "s",
+          "cell": [
+            0,
+            1
+          ],
+          "foot": [
+            17,
+            87
+          ],
+          "nativeWidth": 12,
+          "nativeHeight": 21,
+          "style": "pointed"
+        },
+        {
+          "kind": "window",
+          "roomId": "nave",
+          "side": "e",
+          "cell": [
+            3,
+            1
+          ],
+          "foot": [
+            104,
+            81
+          ],
+          "nativeWidth": 12,
+          "nativeHeight": 21,
+          "style": "pointed"
+        },
+        {
+          "kind": "window",
+          "roomId": "nave",
+          "side": "s",
+          "cell": [
+            2,
+            2
+          ],
+          "foot": [
+            59,
+            99
+          ],
+          "nativeWidth": 12,
+          "nativeHeight": 21,
+          "style": "pointed"
+        },
+        {
+          "kind": "window",
+          "roomId": "vestibule",
+          "side": "e",
+          "cell": [
+            3,
+            3
+          ],
+          "foot": [
+            92,
+            105
+          ],
+          "nativeWidth": 12,
+          "nativeHeight": 21,
+          "style": "pointed"
+        },
+        {
+          "kind": "door",
+          "roomId": "vestibule",
+          "side": "s",
+          "cell": [
+            3,
+            3
+          ],
+          "foot": [
+            77,
+            111
+          ],
+          "nativeWidth": 22,
+          "nativeHeight": 41,
+          "style": "pointed",
+          "clearance": {
+            "target": {
+              "width": 18,
+              "height": 28,
+              "margin": 1
+            },
+            "nativeWidth": 20,
+            "nativeHeight": 30,
+            "projectedClearance": {
+              "x": 67,
+              "y": 79,
+              "width": 20,
+              "height": 30
+            },
+            "visibleOpening": {
+              "x": 66,
+              "y": 69,
+              "width": 22,
+              "height": 40
+            },
+            "requiredPixels": 600,
+            "visiblePixels": 600,
+            "scope": "closed-door facade; no traversal validation"
+          }
+        }
+      ],
+      "architectureProfile": {
+        "roofCover": "slate",
+        "facade": "stone",
+        "windowStyle": "pointed",
+        "doorStyle": "pointed",
+        "ornament": "stone-band",
+        "doorClearance": {
+          "width": 18,
+          "height": 28,
+          "margin": 1
+        },
+        "chimney": "none",
+        "entrance": {
+          "x": 3,
+          "y": 3,
+          "side": "s"
+        },
+        "gableDetail": "oculus",
+        "gableDetails": [
+          {
+            "roomId": "nave",
+            "side": "s",
+            "cell": [
+              2,
+              2
+            ],
+            "kind": "oculus",
+            "wallOffset": 12,
+            "elevation": 44,
+            "width": 8,
+            "height": 7
+          }
+        ],
+        "roomMaterials": [
+          {
+            "roomId": "belfry",
+            "facade": "stone",
+            "roofCover": "wood-shake"
+          },
+          {
+            "roomId": "nave",
+            "facade": "stone",
+            "roofCover": "slate"
+          },
+          {
+            "roomId": "vestibule",
+            "facade": "stone",
+            "roofCover": "slate"
+          }
+        ]
+      },
+      "roofGroups": [
+        {
+          "id": 0,
+          "roof": "gable-y",
+          "kind": "room",
+          "wallHeight": 48,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "roomIds": [
+            "belfry"
+          ]
+        },
+        {
+          "id": 1,
+          "roof": "gable-y",
+          "kind": "room",
+          "wallHeight": 40,
+          "cells": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "roomIds": [
+            "nave"
+          ]
+        },
+        {
+          "id": 2,
+          "roof": "gable-y",
+          "kind": "room",
+          "wallHeight": 46,
+          "cells": [
+            [
+              3,
+              3
+            ]
+          ],
+          "roomIds": [
+            "vestibule"
+          ]
+        }
+      ],
+      "legacyPixelSha256": "0443c77d1ace84963296cdb3fe22ef6d24c92bb9930cfe76dd7e3711780a4b26",
+      "editableArchiveExact": true
+    },
+    {
+      "assetId": "22b9730c-811",
+      "name": "Willowbend vaulted workshop",
+      "slug": "workshop",
+      "width": 143,
+      "height": 112,
+      "groundAnchor": [
+        71,
+        106
+      ],
+      "footprint": [
+        {
+          "x": 20,
+          "y": 70,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 84,
+          "y": 70,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "x": 14,
+          "y": 82,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 78,
+          "y": 82,
+          "width": 56,
+          "height": 12
+        },
+        {
+          "x": 8,
+          "y": 94,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "x": 72,
+          "y": 94,
+          "width": 56,
+          "height": 12
+        }
+      ],
+      "collisionFootprints": [
+        {
+          "dx": -19,
+          "dy": -30,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "dx": 17,
+          "dy": -30,
+          "width": 8,
+          "height": 12
+        },
+        {
+          "dx": -25,
+          "dy": -18,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "dx": 35,
+          "dy": -18,
+          "width": 56,
+          "height": 12
+        },
+        {
+          "dx": -31,
+          "dy": -6,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "dx": 29,
+          "dy": -6,
+          "width": 56,
+          "height": 12
+        }
+      ],
+      "lighting": "Upper left",
+      "shadow": "Lower right",
+      "perspective": "Three-quarter",
+      "worldScale": 32,
+      "tileSize": 32,
+      "pixelScale": 1,
+      "layerCount": 5,
+      "bounds": {
+        "x": 2,
+        "y": 5,
+        "w": 138,
+        "h": 102
+      },
+      "pixelSha256": "f12e44854b0480faa073294831ffdcb340f0de0d72b8c27b14c6bc3417ea1ef9",
+      "pngSha256": "c984c9091c2d69668b1c5a3bc902648e6e4472853f35125b584824019d60468a",
+      "doorFoot": [
+        41,
+        106
+      ],
+      "openings": [
+        {
+          "kind": "window",
+          "roomId": "store",
+          "side": "e",
+          "cell": [
+            4,
+            1
+          ],
+          "foot": [
+            134,
+            88
+          ],
+          "nativeWidth": 14,
+          "nativeHeight": 10,
+          "style": "oval"
+        },
+        {
+          "kind": "window",
+          "roomId": "workshop",
+          "side": "s",
+          "cell": [
+            0,
+            2
+          ],
+          "foot": [
+            17,
+            106
+          ],
+          "nativeWidth": 14,
+          "nativeHeight": 11,
+          "style": "oval"
+        },
+        {
+          "kind": "door",
+          "roomId": "workshop",
+          "side": "s",
+          "cell": [
+            1,
+            2
+          ],
+          "foot": [
+            41,
+            106
+          ],
+          "nativeWidth": 22,
+          "nativeHeight": 43,
+          "style": "round",
+          "clearance": {
+            "target": {
+              "width": 18,
+              "height": 28,
+              "margin": 1
+            },
+            "nativeWidth": 20,
+            "nativeHeight": 30,
+            "projectedClearance": {
+              "x": 31,
+              "y": 74,
+              "width": 20,
+              "height": 30
+            },
+            "visibleOpening": {
+              "x": 30,
+              "y": 62,
+              "width": 22,
+              "height": 42
+            },
+            "requiredPixels": 600,
+            "visiblePixels": 600,
+            "scope": "closed-door facade; no traversal validation"
+          }
+        },
+        {
+          "kind": "window",
+          "roomId": "workshop",
+          "side": "s",
+          "cell": [
+            2,
+            2
+          ],
+          "foot": [
+            65,
+            106
+          ],
+          "nativeWidth": 14,
+          "nativeHeight": 11,
+          "style": "oval"
+        },
+        {
+          "kind": "window",
+          "roomId": "store",
+          "side": "s",
+          "cell": [
+            4,
+            2
+          ],
+          "foot": [
+            113,
+            106
+          ],
+          "nativeWidth": 14,
+          "nativeHeight": 10,
+          "style": "oval"
+        }
+      ],
+      "architectureProfile": {
+        "roofCover": "thatch",
+        "facade": "stone",
+        "windowStyle": "oval",
+        "doorStyle": "round",
+        "ornament": "none",
+        "doorClearance": {
+          "width": 18,
+          "height": 28,
+          "margin": 1
+        },
+        "entrance": {
+          "x": 1,
+          "y": 2,
+          "side": "s"
+        },
+        "gableDetail": "louver",
+        "gableDetails": [
+          {
+            "roomId": "workshop",
+            "side": "s",
+            "cell": [
+              1,
+              2
+            ],
+            "kind": "louver",
+            "wallOffset": 8,
+            "elevation": 52,
+            "width": 8,
+            "height": 7
+          }
+        ],
+        "roomMaterials": [
+          {
+            "roomId": "workshop",
+            "facade": "plaster",
+            "roofCover": "thatch"
+          },
+          {
+            "roomId": "store",
+            "facade": "timber",
+            "roofCover": "wood-shake"
+          }
+        ]
+      },
+      "roofGroups": [
+        {
+          "id": 0,
+          "roof": "barrel-y",
+          "kind": "room",
+          "wallHeight": 48,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "roomIds": [
+            "workshop"
+          ]
+        },
+        {
+          "id": 1,
+          "roof": "shed",
+          "kind": "room",
+          "wallHeight": 23,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "roomIds": [
+            "store"
+          ]
+        }
+      ],
+      "legacyPixelSha256": "77d05aa856436dc5840f2087c56145946131ec2d48e7904af0dbde61cff2e0ea",
+      "editableArchiveExact": true
+    }
+  ],
+  "portableExact": true
+}

@@ -1,6 +1,6 @@
 import { int, label, rgb, z } from './registry.js'
 import { check } from './raster.js'
-import { BUILDING_ROOF_COVERS, BUILDING_WINDOW_STYLES, BUILDING_DOOR_STYLES, BUILDING_ORNAMENTS, BUILDING_GABLE_DETAILS } from './building-architecture.js'
+import { BUILDING_ROOF_COVERS, BUILDING_WINDOW_STYLES, BUILDING_DOOR_STYLES, BUILDING_ORNAMENTS, BUILDING_GABLE_DETAILS,doorClearanceGeometry } from './building-architecture.js'
 import { normalizeBuildingPlan,buildingPlanSchema } from './building-footprint.js'
 export { buildingPlanSchema }
 const names=['outline','woodD','wood','woodL','plasterD','plaster','plasterL','stoneD','stone','stoneL','roofD','roof','roofL','glassD','glass','glassL','shade','woodH','plasterSide','roofShade','roofMid','brass']
@@ -11,6 +11,7 @@ export const buildingAppearanceSchema=z.strictObject({
   roofCover:z.enum(BUILDING_ROOF_COVERS).optional(),windowStyle:z.enum(BUILDING_WINDOW_STYLES).optional(),
   doorStyle:z.enum(BUILDING_DOOR_STYLES).optional(),ornament:z.enum(BUILDING_ORNAMENTS).optional(),
   gableDetail:z.enum(BUILDING_GABLE_DETAILS).optional(),chimney:z.literal('none').optional(),entrance:z.strictObject({x:int(0,7),y:int(0,7),side:z.enum(['s','e'])}).optional(),
+  doorClearance:z.strictObject({width:int(3,64),height:int(3,64),margin:int(0,4).default(1)}).optional(),
   palette:palette.optional(),
 })
 export const buildingRecipeSchema=z.strictObject({
@@ -37,6 +38,7 @@ export function validateBuildingConstruction(meta){
     const owner=norm.cells.find(c=>c.x===entrance.x&&c.y===entrance.y)
     const neighbor=norm.cells.find(c=>c.x===entrance.x+(entrance.side==='e'?1:0)&&c.y===entrance.y+(entrance.side==='s'?1:0))
     check(owner?.kind==='room'&&neighbor?.kind!=='room','Entrance must be on a visible exterior room wall')
+    if(m.recipe.appearance.doorClearance)doorClearanceGeometry(m.recipe.appearance.doorStyle??'double',m.recipe.appearance.doorClearance,m.recipe.appearance.cellSize,owner.wallHeight)
   }
   check(m.originalPivot[0]<=m.originalWidth&&m.originalPivot[1]<=m.originalHeight,'Building provenance pivot outside original canvas')
   for(let i=0;i<m.collisionRects.length;i++){
