@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "portable": "northwind-props.spriteforge",
+  "portableSha256": "0fb84216ea9d96c292da082fd27d5cf94f09409eb0b4541cec95a8fffef961c7",
+  "pixelScale": 1,
+  "tileSize": 32,
+  "styleLocked": false,
+  "projectId": "78505bc2-4a3",
+  "assets": [
+    {
+      "slug": "old-spruce",
+      "id": "059cefb3-3d2",
+      "name": "Northwind · old spreading spruce",
+      "width": 46,
+      "height": 70,
+      "anchor": [
+        23,
+        64
+      ],
+      "normalizedAnchor": [
+        0.5,
+        0.9142857142857143
+      ],
+      "collision": {
+        "x": 18,
+        "y": 57,
+        "width": 11,
+        "height": 7
+      },
+      "chimney": null,
+      "bounds": {
+        "x": 3,
+        "y": 3,
+        "width": 41,
+        "height": 64
+      },
+      "opaque": 1393,
+      "paletteColors": 13,
+      "layerCount": 5,
+      "drawStrokes": 29,
+      "layers": [
+        {
+          "name": "Ground contact",
+          "layerId": "7c0fc158-da5",
+          "strokes": 2,
+          "sha256": "a5731f1edc56cfb5c341a39a2c9d6deb41eec84996f7b3beebc90640776afb44",
+          "file": "old-spruce-layer-0.png"
+        },
+        {
+          "name": "Trunk and roots",
+          "layerId": "e5637b75-d19",
+          "strokes": 3,
+          "sha256": "2d16cec05d54b141bb4e77dddbce7c0fada8a09c735bf6fbfff3eeb2c6b9a813",
+          "file": "old-spruce-layer-1.png"
+        },
+        {
+          "name": "Lower hanging limbs and snow",
+          "layerId": "dea95ec3-2e4",
+          "strokes": 8,
+          "sha256": "c1dc646fba8ee6a7f8d769c130f57903ac62bc66a821c0983c4669bc4d7836fa",
+          "file": "old-spruce-layer-2.png"
+        },
+        {
+          "name": "Middle spread and snow",
+          "layerId": "c714560f-968",
+          "strokes": 8,
+          "sha256": "4e8ec9a27e7f13986b757f7c3cbf9c5879301542e59a3cb7e2f3056843ceba5f",
+          "file": "old-spruce-layer-3.png"
+        },
+        {
+          "name": "Crown spire and fresh powder",
+          "layerId": "fc6a9334-e2d",
+          "strokes": 8,
+          "sha256": "38033a654a2533ab640043cdc586281afce6e7dea7cc9c33fbc9f313211fe9d4",
+          "file": "old-spruce-layer-4.png"
+        }
+      ],
+      "nativeFile": "old-spruce.png",
+      "nativeSha256": "33ea1f26769b073e98974c65f13efd445ff8af7d771f106bf2c82e61e4e39b75",
+      "archive": "old-spruce.sfasset.zip",
+      "archiveSha256": "55a7be5b865bc5091964c1722e7010bac77c1f479c263bffdd7081efd248ffda"
+    },
+    {
+      "slug": "slender-pine",
+      "id": "ad40f3f1-5a6",
+      "name": "Silver ridge · tall sparse pine",
+      "width": 34,
+      "height": 80,
+      "anchor": [
+        17,
+        73
+      ],
+      "normalizedAnchor": [
+        0.5,
+        0.9125
+      ],
+      "collision": {
+        "x": 13,
+        "y": 66,
+        "width": 9,
+        "height": 7
+      },
+      "chimney": null,
+      "bounds": {
+        "x": 2,
+        "y": 3,
+        "width": 30,
+        "height": 74
+      },
+      "opaque": 901,
+      "paletteColors": 13,
+      "layerCount": 4,
+      "drawStrokes": 22,
+      "layers": [
+        {
+          "name": "Ground contact",
+          "layerId": "6a29999f-ca0",
+          "strokes": 2,
+          "sha256": "8dd0627fae2e24a3e9e77a573a0cdec0fd319448854ebaed42ea1ca68ea42570",
+          "file": "slender-pine-layer-0.png"
+        },
+        {
+          "name": "Tapered trunk and exposed limbs",
+          "layerId": "5d886e0d-f3c",
+          "strokes": 5,
+          "sha256": "3140bd86c29f8f558b0aa8db1c2ecb33a4cfe2e0869979d8b8811e7c5a34e4df",
+          "file": "slender-pine-layer-1.png"
+        },
+        {
+          "name": "Broom limbs",
+          "layerId": "345b7dd1-394",
+          "strokes": 9,
+          "sha256": "3fc6b526cf4fe6fe4117c52e07061b398a1e8f5b9830184341ed86f3833c8ea6",
+          "file": "slender-pine-layer-2.png"
+        },
+        {
+          "name": "Needled narrow crown",
+          "layerId": "61ca6fa1-fe8",
+          "strokes": 6,
+          "sha256": "5618a489b5a2cfb31bc69f7a4937294934a70de87d46af3dc2b85911e7e2087a",
+          "file": "slender-pine-layer-3.png"
+        }
+      ],
+      "nativeFile": "slender-pine.png",
+      "nativeSha256": "9ce7485d8ab27a1ddede5a9a89a860e1c6deeb3c8c4cfd462a797d717e0c0cde",
+      "archive": "slender-pine.sfasset.zip",
+      "archiveSha256": "ec5fac299d3280bc3b664da990173278e6131040c317467a6ee8c35d1c10015a"
+    },
+    {
+      "slug": "wind-pine",
+      "id": "00614fe9-63c",
+      "name": "Drift · wind-bent pine",
+      "width": 54,
+      "height": 59,
+      "anchor": [
+        20,
+        53
+      ],
+      "normalizedAnchor": [
+        0.37037037037037035,
+        0.8983050847457628
+      ],
+      "collision": {
+        "x": 15,
+        "y": 47,
+        "width": 11,
+        "height": 7
+      },
+      "chimney": null,
+      "bounds": {
+        "x": 2,
+        "y": 4,
+        "width": 50,
+        "height": 53
+      },
+      "opaque": 1175,
+      "paletteColors": 14,
+      "layerCount": 4,
+      "drawStrokes": 25,
+      "layers": [
+        {
+          "name": "Ground contact",
+          "layerId": "293e3e72-f30",
+          "strokes": 2,
+          "sha256": "3301a4869e8c22aacd5a4355d45feae0823aeaaf6e7f32e7590a4d9c1fc4ccdd",
+          "file": "wind-pine-layer-0.png"
+        },
+        {
+          "name": "Crooked trunk",
+          "layerId": "a0ec0514-d12",
+          "strokes": 6,
+          "sha256": "66bef0b5ea968323bd7781ab2d731ab9964bd3f70a98d7da4a6900f20374189c",
+          "file": "wind-pine-layer-1.png"
+        },
+        {
+          "name": "Low windward foliage",
+          "layerId": "d7bcc6fa-18e",
+          "strokes": 10,
+          "sha256": "6e7a6e826151aab591dfdb8029379979079ecb26fe9b32151afa380149a667b3",
+          "file": "wind-pine-layer-2.png"
+        },
+        {
+          "name": "Asymmetrical upper sail",
+          "layerId": "e5c88033-55d",
+          "strokes": 7,
+          "sha256": "c2b4f2f88ad7078b8fbb122c7b46d7bc6bbb8271c2976d376576ef8cb4ca988f",
+          "file": "wind-pine-layer-3.png"
+        }
+      ],
+      "nativeFile": "wind-pine.png",
+      "nativeSha256": "3958097d9173a3c3868c1a524c6a4d67b1b1be2f693749bee6593555b568c914",
+      "archive": "wind-pine.sfasset.zip",
+      "archiveSha256": "accbac777d50cb462950adb814197bbd7cbe30e242a6b93f0c2eb2970ea4c2e7"
+    },
+    {
+      "slug": "young-fir",
+      "id": "b18e3169-2e0",
+      "name": "Snowglint · young fir",
+      "width": 29,
+      "height": 42,
+      "anchor": [
+        14,
+        37
+      ],
+      "normalizedAnchor": [
+        0.4827586206896552,
+        0.8809523809523809
+      ],
+      "collision": {
+        "x": 11,
+        "y": 31,
+        "width": 7,
+        "height": 6
+      },
+      "chimney": null,
+      "bounds": {
+        "x": 2,
+        "y": 2,
+        "width": 26,
+        "height": 38
+      },
+      "opaque": 487,
+      "paletteColors": 10,
+      "layerCount": 4,
+      "drawStrokes": 14,
+      "layers": [
+        {
+          "name": "Ground contact",
+          "layerId": "728f6b24-021",
+          "strokes": 2,
+          "sha256": "62caeb271b67129e6f9b75bed0c2a17eff12964490ac23a1862cd96599ea2aaa",
+          "file": "young-fir-layer-0.png"
+        },
+        {
+          "name": "Young trunk",
+          "layerId": "64959ded-53f",
+          "strokes": 2,
+          "sha256": "04d7768e395091f8052998876f91cfc6959b5cbc45830b78c0b2c61ba840d1cd",
+          "file": "young-fir-layer-1.png"
+        },
+        {
+          "name": "Wide young branch",
+          "layerId": "d273aea4-47e",
+          "strokes": 5,
+          "sha256": "835737c200a015b16920d28a0854f8ff6d2ebd486fa74591976f35b95f7f4fa8",
+          "file": "young-fir-layer-2.png"
+        },
+        {
+          "name": "Small fresh crown",
+          "layerId": "4ca242c5-e99",
+          "strokes": 5,
+          "sha256": "4ba1352ba7a0427472944506a920feeb26521bbb07d78f480fe57ba53dbd8d3a",
+          "file": "young-fir-layer-3.png"
+        }
+      ],
+      "nativeFile": "young-fir.png",
+      "nativeSha256": "ff8b11f9a89fb1a71fe6e3e6d80c64b8754fa80badb35eecca79c83fccf0320d",
+      "archive": "young-fir.sfasset.zip",
+      "archiveSha256": "4ec6864e8d239e3d79c3dbea8c2d97e4706b4fc9109b1b799d87748098f75466"
+    },
+    {
+      "slug": "ridge-lodge",
+      "id": "97297da6-2d9",
+      "name": "Northwind · ridge lodge",
+      "width": 112,
+      "height": 104,
+      "anchor": [
+        54,
+        92
+      ],
+      "normalizedAnchor": [
+        0.48214285714285715,
+        0.8846153846153846
+      ],
+      "collision": {
+        "x": 13,
+        "y": 67,
+        "width": 87,
+        "height": 25
+      },
+      "chimney": [
+        85,
+        10
+      ],
+      "bounds": {
+        "x": 5,
+        "y": 7,
+        "width": 105,
+        "height": 93
+      },
+      "opaque": 8133,
+      "paletteColors": 26,
+      "layerCount": 6,
+      "drawStrokes": 143,
+      "layers": [
+        {
+          "name": "Ground · compact shadow and steps",
+          "layerId": "36f5c9b8-ec0",
+          "strokes": 4,
+          "sha256": "b5c8f34a704c6ce4c67ffad42016cb3e5fdef77f652b174891e35d586885148c",
+          "file": "ridge-lodge-layer-0.png"
+        },
+        {
+          "name": "Masonry footing, wall faces and gable",
+          "layerId": "f961aedc-199",
+          "strokes": 49,
+          "sha256": "8610dd1b95c156a34c15a9ae5aa376292660a3faa50ef2c1b5bd0d2ee6ab68b3",
+          "file": "ridge-lodge-layer-1.png"
+        },
+        {
+          "name": "Windows, front door, porch stones",
+          "layerId": "05b96dff-54b",
+          "strokes": 37,
+          "sha256": "b79c99b495caf5cbe68d1be8a00a6d8a07429ec679e81104c99630657f0d790d",
+          "file": "ridge-lodge-layer-2.png"
+        },
+        {
+          "name": "Roof eaves, timber fascia and shingles",
+          "layerId": "b5c9314a-c1e",
+          "strokes": 22,
+          "sha256": "ce7eb62ed830955c4bfe928b2c543cfac9271fceb251aa331287c30a02685969",
+          "file": "ridge-lodge-layer-3.png"
+        },
+        {
+          "name": "Deep roof snow and fresh overhang",
+          "layerId": "15510d99-494",
+          "strokes": 15,
+          "sha256": "f88e5eab572ef32c6e91162c11261d862219747525cd91a83e897d8bab9ab290",
+          "file": "ridge-lodge-layer-4.png"
+        },
+        {
+          "name": "Masonry chimney with snow cap and real outlet",
+          "layerId": "8d29a8cb-58e",
+          "strokes": 16,
+          "sha256": "58d0430347490aa0cdf1b136c5662d8d914dbe4627ef49adef0a9033c46904f7",
+          "file": "ridge-lodge-layer-5.png"
+        }
+      ],
+      "nativeFile": "ridge-lodge.png",
+      "nativeSha256": "3c093afd011516fcfa2a40e5280142a9f78457cdaaa855ce7f79747dafa288c2",
+      "archive": "ridge-lodge.sfasset.zip",
+      "archiveSha256": "94ea11aae6317dd8d8d865e7c125fd9c0628f14cfc8ffeda7f7b1fcbf8de8416"
+    },
+    {
+      "slug": "cedar-woodshed",
+      "id": "aa87f3c6-203",
+      "name": "Snowglint · cedar woodshed",
+      "width": 76,
+      "height": 77,
+      "anchor": [
+        37,
+        68
+      ],
+      "normalizedAnchor": [
+        0.4868421052631579,
+        0.8831168831168831
+      ],
+      "collision": {
+        "x": 10,
+        "y": 47,
+        "width": 55,
+        "height": 21
+      },
+      "chimney": null,
+      "bounds": {
+        "x": 5,
+        "y": 6,
+        "width": 67,
+        "height": 68
+      },
+      "opaque": 3635,
+      "paletteColors": 18,
+      "layerCount": 5,
+      "drawStrokes": 81,
+      "layers": [
+        {
+          "name": "Ground contact",
+          "layerId": "08c7b7c1-253",
+          "strokes": 2,
+          "sha256": "ab9afd8f67824bd63ee653d23d0752c4cb7c65b24a11d72c57e16c21ea208a98",
+          "file": "cedar-woodshed-layer-0.png"
+        },
+        {
+          "name": "Front wall and receding return",
+          "layerId": "669f1840-a18",
+          "strokes": 21,
+          "sha256": "1b356b400e572bce379cfa632f5b270222349749f0167aeeaa55c4082e7f6fb8",
+          "file": "cedar-woodshed-layer-1.png"
+        },
+        {
+          "name": "Open timber storage bay",
+          "layerId": "c66763e7-75f",
+          "strokes": 44,
+          "sha256": "55b2c8823501f6973eceac2057a2f8a30d3c8850399b1638f614cea1fbe20e0d",
+          "file": "cedar-woodshed-layer-2.png"
+        },
+        {
+          "name": "Shed pitched roof",
+          "layerId": "8dcafb66-165",
+          "strokes": 7,
+          "sha256": "f7a6decb26488405c367beba7b98f9d1b5cdf15215225d86a3dbe6a20680a875",
+          "file": "cedar-woodshed-layer-3.png"
+        },
+        {
+          "name": "Heavy snow roof and ground powder",
+          "layerId": "0dd173bb-c32",
+          "strokes": 7,
+          "sha256": "b3162f713751c0ffc5a6466177b4f25056826a9cde62931a0307cba2ed27a192",
+          "file": "cedar-woodshed-layer-4.png"
+        }
+      ],
+      "nativeFile": "cedar-woodshed.png",
+      "nativeSha256": "ace01666921cf01ff41d9866c92c2ca395b2345356faeb1785dc23051e6d2ea1",
+      "archive": "cedar-woodshed.sfasset.zip",
+      "archiveSha256": "4f3cb114b0e7a4f6ab0438d80e6fef78ddd7203c32c6a2b33bcd5796f5cbceb2"
+    }
+  ],
+  "palette": [
+    "#293b40",
+    "#263f40",
+    "#355757",
+    "#52716a",
+    "#729084",
+    "#65858f",
+    "#88a8af",
+    "#b1cbd0",
+    "#d5e3e2",
+    "#f0f1e6",
+    "#a6bdc3",
+    "#829fa8",
+    "#51433e",
+    "#6d5544",
+    "#977255",
+    "#b18b64",
+    "#4a3d3c",
+    "#685046",
+    "#886855",
+    "#a78364",
+    "#c3a27b",
+    "#46545b",
+    "#607079",
+    "#7b8990",
+    "#48555b",
+    "#657278",
+    "#929a98",
+    "#b6bcb7",
+    "#4c5556",
+    "#956d49",
+    "#d7a15e",
+    "#f0c780",
+    "#675155",
+    "#896767",
+    "#ae8180"
+  ],
+  "source": "original native authored draw.stroke shapes; no imported imagery",
+  "roundTrip": {
+    "assets": 6,
+    "layers": 28,
+    "pixelExact": true
+  }
+}
