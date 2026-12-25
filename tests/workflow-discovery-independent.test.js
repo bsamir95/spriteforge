@@ -116,8 +116,32 @@ const cultivationAdditions={
  'scene.prop_brush.preview':'01f8787e8118ecd587a8fd8e6d099080da1c22c9b6883f63c4a23132260cb20e',
  'scene.prop_brush_preset.preview':'e72a19a49ebc546089630400cfced777a11b5b8800f5fd632dcbd0b1aea05bde',
 }
+// Reviewed optional native region, plane-label, and animated decor inputs.
+// Strip only these exact properties before applying the prior immutable oracle.
+const nativeRegionAdditions={
+ 'material_relief.preview':['851c28cf5a992069811b72acf3326add131ae15d8ffd44f28127808464d8c26f','guidePlaneLayerId'],
+ 'material_relief.apply':['536b1d7faa39be623648d128d1f72eed4579791ad0d4feca7db038f45f2242a6','guidePlaneLayerId'],
+ 'material_masks.preview':['7608ff032b0885c59d9433fb0018022780c431af0a4701c302f3d4d259111e4d','ownership'],
+ 'material_masks.save':['9fddc235a6bef776167cebe127cd4a209ef3bee29c3af093eefb35d9c7296412','ownership'],
+ 'scene.stage.preview':['26debc2cb70b5c85b848026f6cc22fc33a675accfe6bbef2cd602b0e1b688fe2','animation'],
+ 'scene.stage.compare_styles':['c0f53f7ae10f28c8fbaf28ce5f729bafe96d6767b268a921215d016809b3a685','animation'],
+ 'scene.stage.save':['f0c109045f6898647510bc491a86ecc50cb970e69281e3ba44a706b41e959f35','animation'],
+ 'scene.stage.export':['55da7d74771d510ad9c2901a93ab4dec837f1c44a6c64c7a150225d0dddc7311','animation'],
+ 'scene.prop_variants.preview':['48d2299208a75c04abf18be26e0da082fce93667db5c74b3d2282651dfd3da45','animation'],
+ 'scene.prop_brush.preview':['eca83f198b5bca3804ede1534e0a68035f608c56277364c430ec4765605d84d7','animation'],
+ 'scene.prop_brush_preset.preview':['3802959f34de7d88a8fbcdc00bdd64b356cd33a22581e5b752295e117aae8a99','animation'],
+}
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(nativeRegionAdditions,x.name)){
+  const [digest,field]=nativeRegionAdditions[x.name]
+  assert.equal(hash(schema),digest,x.name+' reviewed optional native region/animation')
+  const parent=field==='animation'?schema.properties.scene.properties.props.items:schema
+  const exact=field==='animation'?{type:'object',properties:{tag:{type:'string',minLength:1,maxLength:96},phaseMs:{type:'integer',minimum:0,maximum:1920000}},required:['tag'],additionalProperties:false}:field==='ownership'?{default:'contribution',type:'string',enum:['contribution','topmost']}:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}
+  assert.deepEqual(parent.properties[field],exact)
+  assert.ok(!parent.required?.includes(field))
+  delete parent.properties[field]
+ }
  if(x.name==='project.import_file'){
   assert.equal(hash(schema),'274466e93ce0f00d969060f760186d8327f72b3241528691a56489f2b3c584a6','reviewed bounded portable v2 request')
   assert.deepEqual(schema.properties.data,{type:'string',maxLength:33554432})
@@ -259,7 +283,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

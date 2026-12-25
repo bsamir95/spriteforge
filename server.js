@@ -88,6 +88,7 @@ const files = {
   '/tileset-creator-panel.js': ['public/tileset-creator-panel.js', 'text/javascript'],
   '/scene-editor-panel.js': ['public/scene-editor-panel.js', 'text/javascript'],
   '/scene-player-clips.js': ['public/scene-player-clips.js', 'text/javascript'],
+  '/scene-prop-animation.js': ['public/scene-prop-animation.js', 'text/javascript'],
   '/kit-edit-panel.js': ['public/kit-edit-panel.js', 'text/javascript'],
   '/style-family.js': ['public/style-family.js', 'text/javascript'],
   '/vector-sketch.js': ['public/vector-sketch.js', 'text/javascript'],

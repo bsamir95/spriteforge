@@ -65,6 +65,7 @@ register('scene.prop_brush.preview',
     points:[[100,100],[140,110]],radius:24,requestedCount:4,minSpacing:24,allowedTerrain:['0']},
   (ctx,o)=>{
     const initial=prepareSceneStage(ctx,o),{scene,width,height,map}=initial
+    check(!scene.props.some(prop=>prop.animation!==undefined),'Static prop brush does not support scenes containing animated decorative props')
     const avoid=o.avoidPathOverlay===true, pathHit=avoid&&initial.pathOverlay?pathContact(initial.pathOverlay.raster):null
     const draft=structuredClone(scene),cache=new Map(),memberIds=new Set(),rasterBounds=new Map()
     for(const m of o.members){

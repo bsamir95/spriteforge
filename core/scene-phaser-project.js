@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path'
 import { extendedFootprints } from './building-scene-placement.js'
 import { jsonFile } from './pack.js'
 import { decode } from './raster.js'
+import { animatedPropFiles, applyAnimatedPropRuntime } from './phaser-scene/animated-prop-patch.js'
 import { eightScenePlayerDirections } from '../public/scene-player-clips.js'
 import { applyCarryRuntime, applyThreeCarryRuntime, carryClipTags, validateCarryContract, validateThreeCarryContract } from './phaser-scene/carry-patch.js'
 
@@ -202,6 +203,12 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
     if (typeof image !== 'string' || !/^prop-[a-z0-9-]+[.]png$/i.test(image)) throw new Error('Invalid Phaser scene prop filename')
     const bytes = props instanceof Map ? props.get(image) : props[image]
     output['assets/' + image] = pngBytes(bytes,image)
+  }
+  if (manifest.props.some(prop=>prop.animation!==undefined)) {
+    if(manifest.player?.carry!==undefined||manifest.player?.field!==undefined)
+      throw new Error('Animated decorations are not supported with specialized carry/field scenes')
+    for(const [name,data] of animatedPropFiles(manifest,props))output['assets/'+name]=data
+    output['game.js']=Buffer.from(applyAnimatedPropRuntime(output['game.js'].toString('utf8')))
   }
   if (threeCarry) {
     for (const direction of ['left','right']) {

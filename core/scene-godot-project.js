@@ -1704,7 +1704,104 @@ func set_cultivation(spec: Dictionary, field: Dictionary) -> bool:
 `
 }
 
-export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, eightDirections = false, explicitRunSpeed = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false, nativeCarry = false, directionalCarry = false, nativeField = false, directionalField = false, cultivationField = false } = {}) {
+// Conditional decorative playback. Each item keeps its own normalized
+// millisecond position and swaps textures without moving its native anchor.
+function withAnimatedProps(base) {
+  const declaration='var props: Array[Sprite2D] = []'
+  const append='        props.append(sprite)'
+  if(!base.includes(declaration)||!base.includes(append))throw new Error('Animated Godot prop insertion point changed')
+  return base.replace(declaration,declaration+`
+var live_props: Array[Dictionary] = []
+var live_prop_pixels := 0`)
+    .replace(append,append+`
+        if obj.has("animation") and not register_live_prop(obj, sprite, props.size() - 1):
+            return fail("Invalid decorative prop animation.")
+`)
+    + `
+func live_prop_frame(item: Dictionary) -> void:
+    var remaining := float(item.time)
+    var index := 0
+    while remaining >= float(item.durations[index]):
+        remaining -= float(item.durations[index])
+        index += 1
+    if item.frame != index:
+        item.frame = index
+        item.sprite.texture = item.textures[index]
+
+func advance_live_props(milliseconds: float) -> void:
+    if not is_finite(milliseconds) or milliseconds < 0:
+        return
+    for item: Dictionary in live_props:
+        item.time = fmod(float(item.time) + milliseconds, float(item.total))
+        live_prop_frame(item)
+
+func _process(delta: float) -> void:
+    advance_live_props(delta * 1000.0)
+
+func register_live_prop(obj: Dictionary, sprite: Sprite2D, index: int) -> bool:
+    var spec: Variant = obj.get("animation")
+    if not spec is Dictionary or spec.get("loop") != true or not spec.get("tag") is String or spec.tag.is_empty() or obj.has("collision") or obj.has("collisionFootprints") or obj.has("style"):
+        return false
+    var size := Vector2i(sprite.texture.get_size())
+    if not integer(obj.get("width")) or not integer(obj.get("height")) or Vector2i(obj.width, obj.height) != size or size.x < 1 or size.y < 1 or size.x > 256 or size.y > 256:
+        return false
+    var anchor: Variant = obj.get("anchor")
+    if not point(anchor) or not integer(anchor[0]) or not integer(anchor[1]) or anchor[0] < 0 or anchor[1] < 0 or anchor[0] > size.x or anchor[1] > size.y or sprite.offset != -Vector2(anchor[0], anchor[1]):
+        return false
+    var frames: Variant = spec.get("frames")
+    if not frames is Array or frames.size() < 2 or frames.size() > 32:
+        return false
+    live_prop_pixels += size.x * size.y * frames.size()
+    if live_prop_pixels > 16 * 1024 * 1024:
+        return false
+    var durations: Array[int] = []
+    var textures: Array[ImageTexture] = []
+    var total := 0
+    for j in range(frames.size()):
+        var frame: Variant = frames[j]
+        var name := "prop-%d-anim-%d.png" % [index, j]
+        if not frame is Dictionary or frame.get("image") != name or not integer(frame.get("duration")) or frame.duration < 10 or frame.duration > 60000:
+            return false
+        var sha: Variant = frame.get("sha256")
+        if not sha is String or sha.length() != 64 or not sha.is_valid_hex_number(false) or sha != sha.to_lower():
+            return false
+        if FileAccess.file_exists("res://" + name) and FileAccess.get_sha256("res://" + name) != sha:
+            return false
+        # Local source PNGs are authoritative. The default Godot import can
+        # extend RGB into fully transparent pixels; use the exact bytes when
+        # present and fall back to the resource in a packaged Godot project.
+        var art: Image
+        if FileAccess.file_exists("res://" + name):
+            art = Image.new()
+            if art.load_png_from_buffer(FileAccess.get_file_as_bytes("res://" + name)) != OK:
+                return false
+        else:
+            art = load_png("res://" + name)
+        if art == null or art.get_size() != size:
+            return false
+        textures.append(ImageTexture.create_from_image(art))
+        durations.append(int(frame.duration))
+        total += int(frame.duration)
+    var phase: Variant = spec.get("phaseMs")
+    if not integer(phase) or phase < 0 or phase >= total:
+        return false
+    var initial := 0
+    var remaining := int(phase)
+    while remaining >= durations[initial]:
+        remaining -= durations[initial]
+        initial += 1
+    if obj.get("image") != "prop-%d.png" % index or obj.get("sha256") != frames[initial].sha256:
+        return false
+    if FileAccess.file_exists("res://" + obj.image) and FileAccess.get_sha256("res://" + obj.image) != obj.sha256:
+        return false
+    var item := {"index": index, "sprite": sprite, "textures": textures, "durations": durations, "total": total, "time": float(phase), "phase": int(phase), "frame": -1}
+    live_props.append(item)
+    live_prop_frame(item)
+    return true
+`
+}
+
+export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, eightDirections = false, explicitRunSpeed = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false, nativeCarry = false, directionalCarry = false, nativeField = false, directionalField = false, cultivationField = false, animatedProps = false } = {}) {
   const legacy = nativeTerrain ? nativeScript : script
   const anchored = explicitPropAnchors ? withPropAnchors(legacy) : legacy
   const collisionBase = multiPropFootprints ? withPropFootprints(anchored,extendedPropFootprints) : anchored
@@ -1807,9 +1904,10 @@ export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = fa
   if(directionalField && !nativeField) throw new Error('Directional field requires the native field runtime')
   if(cultivationField && !directionalField) throw new Error('Cultivation requires the three-direction native field runtime')
   const fieldRuntime=cultivationField?withCultivationField(carryRuntime):directionalField?withDirectionalField(carryRuntime):nativeField?withNativeField(carryRuntime):carryRuntime
+  if(animatedProps&&(!explicitPropAnchors||nativeCarry||nativeField))throw new Error('Animated decorations need explicit anchors and cannot coexist with carry/field')
   return {
     'project.godot': project,
     'scene-main.tscn': nativeTerrain ? nativeScene : scene,
-    'scene-main.gd': fieldRuntime,
+    'scene-main.gd': animatedProps ? withAnimatedProps(fieldRuntime) : fieldRuntime,
   }
 }

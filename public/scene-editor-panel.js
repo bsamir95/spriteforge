@@ -1,5 +1,6 @@
 import { t, errorText } from './i18n.js'
 import { scenePlayerClips, scenePlayerViews } from './scene-player-clips.js'
+import { scenePropAnimationClips, scenePropAnimationPlan } from './scene-prop-animation.js'
 
 // A selector is only a metadata eligibility check. Actual tool/hand/cell
 // contacts still require the authoritative server preview before save/export.
@@ -47,6 +48,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
   const label = key => esc(t(key))
   const maps = project.assets.filter(a => a.grid && a.atlasId && a.tileSize === 32)
   const props = project.assets.filter(a => !a.atlasId && !a.tileset && !a.sceneStage && a.frames?.length === 1 && a.width <= 256 && a.height <= 256)
+  const animatedProps = project.assets.filter(a => scenePropAnimationClips(a).length)
   const actors = project.assets.filter(a => scenePlayerClips(a))
   let saved = project.assets.filter(a => a.sceneStage)
   const choices = values => values.map(({ id, name }) => '<option value="' + esc(id) + '">' + esc(name) + '</option>').join('')
@@ -74,11 +76,17 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<p id="stage-path-info" class="muted" role="status"></p>' +
     '<img id="stage-path-mini" hidden alt="' + label('Scene preview') + '"></details>' +
     '<div class="split"><label class="control">' + label('Scene tool') + '<select name="stageMode" aria-label="' + label('Scene tool') + '">' +
-    [['spawn','Set player spawn'],['place','Place prop'],['move','Move selected prop'],['remove','Remove prop'],['blocked','Toggle blocked cell'],['brush','Prop brush stroke']]
+    [['spawn','Set player spawn'],['place','Place prop'],['animate','Place animated decor'],['move','Move selected prop'],['remove','Remove prop'],['blocked','Toggle blocked cell'],['brush','Prop brush stroke']]
       .map(([k, v]) => '<option value="' + k + '">' + label(v) + '</option>').join('') + '</select></label>' +
     '<label class="control">' + label('Library prop') + '<select name="stageProp" aria-label="' + label('Library prop') +
     '">' + choices(props) + '</select></label></div>' +
     (!props.length ? '<p class="muted">' + label('No prop sprites yet. Import a static PNG into the Asset Library to place scenery. You can still set the player start and blocked cells.') + '</p>' : '') +
+    '<section id="stage-animated-controls" hidden><div class="split"><label class="control">'+label('Animated decor asset')+
+    '<select name="stageAnimatedProp" aria-label="'+label('Animated decor asset')+'">'+choices(animatedProps)+'</select></label>'+
+    '<label class="control">'+label('Loop clip')+'<select name="stageAnimatedClip" aria-label="'+label('Loop clip')+'"></select></label></div>'+
+    '<label class="control">'+label('Start phase (ms)')+'<input type="number" name="stageAnimatedPhase" min="0" step="1" value="0"></label>'+
+    '<p class="muted" id="stage-animated-hint" role="status"></p></section>'+
+
     '<label class="control">' + label('Scene player') + '<select name="stageActor" aria-label="' + label('Scene player') +
     '" aria-describedby="stage-actor-hint"><option value="">' + label('Test avatar') + '</option>' + choices(actors) + '</select></label>' +
     '<p id="stage-actor-hint" class="muted">' + label('Choose a library sprite with Idle and Walk clips.') + '</p>' +
@@ -121,6 +129,9 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     '<label class="toggle"><input type="checkbox" name="stageCollision">' + label('Add collision to new props') + '</label>' +
     '<p id="stage-building-collision-hint" class="muted" hidden></p>' +
     '<label class="control">' + label('Placed prop') + '<select name="placedProp" aria-label="' + label('Placed prop') + '"></select></label>' +
+    '<section id="stage-selected-animation" hidden><p class="muted" id="stage-selected-animation-info"></p>'+
+    '<label class="control">'+label('Selected decor phase (ms)')+'<input type="number" name="stageSelectedAnimationPhase" min="0" step="1"></label>'+
+    btn('animationPhase','Apply decor phase')+'</section>'+
     '<div class="split"><label class="control">' + label('Scene style') +
     '<select name="sceneStyle" aria-label="' + label('Scene style') + '">' + styleOptions('Use library styles') + '</select></label>' +
     '<label class="control" id="stage-prop-style">' + label('Selected prop style') +
@@ -214,7 +225,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     const library=s.p?.assets??project.assets
     for(const p of scene?.props??[]){
       const asset=library.find(a=>a.id===p.assetId)
-      if(!asset||asset.styleFamily)continue
+      if(!asset||asset.styleFamily||p.animation)continue
       if(p.style){byAsset.set(p.assetId,{conflict:true});continue}
       const anchor=p.anchor??[asset.width/2,asset.height]
       if(!anchor.every(Number.isInteger))continue
@@ -369,6 +380,8 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     $('#stage-speed-control').hidden=!scene?.player
     syncPathOverlay()
     const library = s.p?.assets ?? project.assets
+    const hasAnimated=scene?.props.some(p=>p.animation)??false
+    const specialActions=!!(scene?.player?.carry||scene?.player?.field)
     const byId = id => library.find(a => a.id === id)
     const actor = byId(f.stageActor.value)
     const actorEight=actor?scenePlayerViews(actor,byId,'eight'):null
@@ -385,19 +398,19 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     if(assigned!==undefined&&!eligibleProps.some(o=>o.value===String(assigned))){const p=scene.props[assigned];eligibleProps.push(new Option(p?assetName(p.assetId)+' #'+(assigned+1):t('Carry object unavailable'),String(assigned)))}
     f.stageCarryProp.replaceChildren(new Option(t('No carry object'),''),...eligibleProps)
     f.stageCarryProp.value=assigned===undefined?'':String(assigned)
-    const carryRequirements=carryReady&&wantsEight&&scene?.player?.anchorMode==='authored'&&Number.isFinite(scene.player.walkSpeed)&&Number.isFinite(scene.player.walkProjectionY)
+    const carryRequirements=!hasAnimated&&carryReady&&wantsEight&&scene?.player?.anchorMode==='authored'&&Number.isFinite(scene.player.walkSpeed)&&Number.isFinite(scene.player.walkProjectionY)
     f.stageCarryProp.disabled=busy||!scene?.player||(!carryRequirements&&!carryConfigured)
     f.stageCarrySpeed.disabled=busy||!carryConfigured
     f.stageCarryMode.disabled=busy||!carryConfigured
     f.stageCarryMode.querySelector('[value=three]').disabled=!threeReady
     f.stageCarryMode.value=scene?.player?.carry?.mode??''
     $('#stage-carry-mode-help').textContent=t(scene?.player?.carry?.mode==='three'?'Press F at the exact approach point. Carry down, left or right. Put down to change the world object orientation; only that orientation can pick it up again.':'Choose a placed, non-colliding prop matching the authored held object. Press F to pick it up or put it down. This pilot carries only while facing down.')
-    $('#stage-carry-hint').textContent=t(carryRequirements?'The selected prop must exactly match the authored crate. The preview validates this.':'Carry needs eight directions, the sprite anchor, walk speed and vertical walk scale.')
+    $('#stage-carry-hint').textContent=t(hasAnimated?'Animated decor is not yet compatible with carry or field actions.':carryRequirements?'The selected prop must exactly match the authored crate. The preview validates this.':'Carry needs eight directions, the sprite anchor, walk speed and vertical walk scale.')
 
     const field = scene?.player?.field
     const fieldReady = ['down','right'].every(d => fieldClipReady(actorEight?.[d],d))
     const leftReady = fieldReady && fieldClipReady(actorEight?.left,'left')
-    const fieldRequirements=fieldReady&&wantsEight&&scene?.player?.anchorMode==='authored'&&Number.isFinite(scene.player.walkSpeed)&&Number.isFinite(scene.player.walkProjectionY)&&!carryConfigured
+    const fieldRequirements=!hasAnimated&&fieldReady&&wantsEight&&scene?.player?.anchorMode==='authored'&&Number.isFinite(scene.player.walkSpeed)&&Number.isFinite(scene.player.walkProjectionY)&&!carryConfigured
     $('#stage-field-control').hidden=!scene?.player||(!fieldReady&&!field)
     const fieldMode = f.stageFieldMode.value
     const modeReady = fieldMode==='down-right' ? fieldReady : fieldMode==='down-left-right' && leftReady
@@ -442,7 +455,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     const cultivationDraftChanged=Boolean(cultivation)!==Boolean(cultivationMode&&f.stageCultivation.checked)||
       (cultivationMode&&f.stageCultivation.checked&&!!cultivation&&(f.stageSeedAsset.value!==cultivation.seedAssetId||
         f.stageCropAsset.value!==cultivation.cropAssetId||f.stageRipeCells.value!==cellText(cultivation.ripeCells)))
-    $('#stage-field-hint').textContent=t(field&&cultivationDraftChanged?'Cultivation choice is not applied yet. Apply field configuration to update the scene.':field&&field.mode!==fieldMode?'Direction choice is not applied yet. Apply field configuration to update the scene.':field?'Field configuration active; preview validates named cells and soil tiles.':fieldRequirements?'Select two native 32 px soil tiles and nominate field cells.':'Field needs a supported actor, authored anchor, explicit movement and no carry.')
+    $('#stage-field-hint').textContent=t(hasAnimated?'Animated decor is not yet compatible with carry or field actions.':field&&cultivationDraftChanged?'Cultivation choice is not applied yet. Apply field configuration to update the scene.':field&&field.mode!==fieldMode?'Direction choice is not applied yet. Apply field configuration to update the scene.':field?'Field configuration active; preview validates named cells and soil tiles.':fieldRequirements?'Select two native 32 px soil tiles and nominate field cells.':'Field needs a supported actor, authored anchor, explicit movement and no carry.')
     const actorViews = actor ? (wantsEight?actorEight:scenePlayerViews(actor,byId)) : null
     $('#stage-directions-control').hidden=!scene?.player||(!wantsEight&&!actorEight&&Object.keys(actor?.directionSet?.members??{}).length!==8)
     f.stageDirectionMode.disabled=busy||!scene?.player
@@ -455,15 +468,30 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       : actorViews ? 'Eight directions linked for Idle and Walk.' : 'Eight directions require eight linked Idle and Walk views with matching native size and anchor.')
       : actorViews?.down.orders.dig ? 'Four directions linked. Press E to Dig in the exported scene.'
       : actorViews ? 'Four directions linked for Idle and Walk.' : 'This sprite uses a single Idle and Walk view.')
-    f.stageProp.disabled = busy || !props.length
-    for (const mode of ['place','move','remove']) {
+    f.stageProp.disabled = busy || !props.length || f.stageMode.value==='animate'
+    f.stageMode.querySelector('[value=brush]').disabled=busy||hasAnimated
+    for (const mode of ['place','animate','move','remove']) {
       const item = f.stageMode.querySelector('[value=' + mode + ']')
-      item.disabled = mode === 'place' ? !props.length : !scene?.props.length
+      item.disabled = mode === 'place' ? !props.length : mode==='animate' ? !animatedProps.length||specialActions : !scene?.props.length
     }
     if (f.stageMode.selectedOptions[0]?.disabled) f.stageMode.value = 'spawn'
-    f.stageCollision.disabled = busy || !props.length
+    const animating=f.stageMode.value==='animate'
+    $('#stage-animated-controls').hidden=!animating
+    f.stageAnimatedProp.disabled=busy||!animating||!animatedProps.length
+    const previousClip=f.stageAnimatedClip.value
+    const clipOptions=scenePropAnimationClips(byId(f.stageAnimatedProp.value))
+    if(JSON.stringify([...f.stageAnimatedClip.options].map(o=>o.value))!==JSON.stringify(clipOptions.map(c=>c.tag))){
+      f.stageAnimatedClip.replaceChildren(...clipOptions.map(c=>new Option(c.tag,c.tag)))
+      if(clipOptions.some(c=>c.tag===previousClip))f.stageAnimatedClip.value=previousClip
+      f.stageAnimatedPhase.value='0'
+    }
+    const activeClip=clipOptions.find(c=>c.tag===f.stageAnimatedClip.value)
+    f.stageAnimatedPhase.max=String(Math.max(0,(activeClip?.totalMs??1)-1))
+    f.stageAnimatedClip.disabled=f.stageAnimatedPhase.disabled=busy||!animating||!activeClip
+    $('#stage-animated-hint').textContent=t('Loop duration: {ms} ms. Preview shows the chosen phase; exported engines play independently. Decorative clips do not collide.',{ms:activeClip?.totalMs??0})
+    f.stageCollision.disabled = busy || !props.length || animating
     const construction=props.find(a=>a.id===f.stageProp.value)?.buildingConstruction
-    $('#stage-building-collision-hint').hidden=!construction
+    $('#stage-building-collision-hint').hidden=!construction||animating
     if(construction)$('#stage-building-collision-hint').textContent=t(f.stageCollision.checked?'The saved building uses its reviewed native footprint; edited artwork requires manual collision.':'The building uses its native anchor. Enable collision to place the reviewed room footprint.')
     f.placedProp.disabled = busy || !scene?.props.length
     f.sceneStyle.disabled = busy || !scene?.props.some(linked)
@@ -472,6 +500,13 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     $('#stage-footprint').hidden = !scene?.props.length
     f.stageBoxW.disabled = f.stageBoxH.disabled = busy || !scene?.props.length
     const selected=scene?.props[f.placedProp.value]
+    const selectedAnimation=selected?.animation
+    const selectedClip=selectedAnimation&&scenePropAnimationClips(byId(selected.assetId)).find(c=>c.tag===selectedAnimation.tag)
+    $('#stage-selected-animation').hidden=!selectedAnimation
+    $('#stage-selected-animation-info').textContent=selectedAnimation?t('Loop: {tag}. This decoration has no collision.',{tag:selectedAnimation.tag}):''
+    f.stageSelectedAnimationPhase.max=String(Math.max(0,(selectedClip?.totalMs??1)-1))
+    f.stageSelectedAnimationPhase.disabled=$('[data-stage=animationPhase]').disabled=busy||!selectedClip
+    if(selectedAnimation)$('#stage-footprint').hidden=true
     f.stageOffsetX.disabled=f.stageOffsetY.disabled=busy||!selected||!!selected.collision
     $('[data-stage=box]').disabled=busy||!selected||!!selected.collisionFootprints
     $('[data-stage=clearBox]').disabled=busy||!selected
@@ -487,8 +522,8 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     for (const key of ['save','copy','export','phaser','compare']) $('[data-stage=' + key + ']').disabled = busy || !state()
     $('[data-stage=save]').disabled ||= !!editing?.approved
     $('[data-stage=compare]').disabled ||= !scene?.props.some(p=>linked(p)&&!p.style)
-    $('[data-stage=variantPreview]').disabled=busy||!state()||chosenVariants().length<2||chosenVariants().length>8
-    $('[data-stage=variantSave]').disabled=busy||!state()||!reviewedVariants||reviewedVariants.version!==s.version||reviewedVariants.revision!==revision||!!editing?.approved
+    $('[data-stage=variantPreview]').disabled=busy||hasAnimated||!state()||chosenVariants().length<2||chosenVariants().length>8
+    $('[data-stage=variantSave]').disabled=busy||hasAnimated||!state()||!reviewedVariants||reviewedVariants.version!==s.version||reviewedVariants.revision!==revision||!!editing?.approved
     const libraryMode=f.brushSource.value==='library'
     $('#stage-brush-library').hidden=!libraryMode
     $('#stage-brush-members').hidden=libraryMode
@@ -497,13 +532,13 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     $('[data-stage=brushDeletePreset]').disabled=busy||!f.brushPreset.value
     $('[data-stage=brushNewPreset]').disabled=busy||!libraryMembers.length||!f.brushPresetName.value.trim()
     $('[data-stage=brushUpdatePreset]').disabled=busy||!loadedPresetId||!libraryMembers.length||!f.brushPresetName.value.trim()
-    $('[data-stage=brushPreview]').disabled=busy||!state()||(libraryMode&&['stale','missing'].includes(loadedPresetStatus))||chosenBrush().length<1||chosenBrush().length>8||!brushPoints.length||scene?.props.length>=32
-    $('[data-stage=brushSave]').disabled=busy||!state()||!reviewedBrush||reviewedBrush.version!==s.version||reviewedBrush.revision!==revision||!!editing?.approved
-    $('[data-stage=brushStart]').disabled=busy||!state()
+    $('[data-stage=brushPreview]').disabled=busy||hasAnimated||!state()||(libraryMode&&['stale','missing'].includes(loadedPresetStatus))||chosenBrush().length<1||chosenBrush().length>8||!brushPoints.length||scene?.props.length>=32
+    $('[data-stage=brushSave]').disabled=busy||hasAnimated||!state()||!reviewedBrush||reviewedBrush.version!==s.version||reviewedBrush.revision!==revision||!!editing?.approved
+    $('[data-stage=brushStart]').disabled=busy||hasAnimated||!state()
     $('[data-stage=brushStop]').disabled=busy||f.stageMode.value!=='brush'
     $('[data-stage=brushClear]').disabled=busy||!brushPoints.length
     board.style.touchAction=f.stageMode.value==='brush'?'none':'auto'
-    $('#stage-brush-hint').textContent=t('Stroke points: {count}.', {count:brushPoints.length})
+    $('#stage-brush-hint').textContent=hasAnimated?t('Brush and variety are not yet compatible with animated decor. Place static props manually.'):t('Stroke points: {count}.', {count:brushPoints.length})
   }
   function paint() {
     if (!scene) return
@@ -620,9 +655,14 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
   }
   function syncProps(index = f.placedProp.value) {
     f.placedProp.replaceChildren(...(scene?.props ?? []).map((p, i) =>
-      new Option(assetName(p.assetId) + ' #' + (i + 1), String(i))))
+      new Option(assetName(p.assetId) + ' #' + (i + 1) + (p.animation?' · '+p.animation.tag:''), String(i))))
     if ([...f.placedProp.options].some(o => o.value === String(index))) f.placedProp.value = index
     syncFootprint()
+    syncSelectedAnimation()
+  }
+  function syncSelectedAnimation(){
+    const selected=scene?.props[f.placedProp.value]
+    f.stageSelectedAnimationPhase.value=String(selected?.animation?.phaseMs??0)
   }
   function receive(result) {
     const img = document.createElement('img')
@@ -763,6 +803,16 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
         }
       }else if (f.stageCollision.checked) prop.collision = { width: 16, height: 12 }
       nextSelected = scene.props.push(prop) - 1
+    } else if(mode==='animate'&&f.stageAnimatedProp.value){
+      if(scene.player?.carry||scene.player?.field)return error(Error(t('Animated decor is not yet compatible with carry or field actions.')))
+      if(scene.props.length>=32)return error(Error(t('A scene can contain up to 32 props.')))
+      const asset=(s.p?.assets??project.assets).find(a=>a.id===f.stageAnimatedProp.value)
+      if(f.stageAnimatedPhase.value===''||!f.stageAnimatedPhase.reportValidity())return
+      const animation={tag:f.stageAnimatedClip.value,phaseMs:Number(f.stageAnimatedPhase.value)}
+      if(!scenePropAnimationPlan(asset,animation))return error(Error(t('Choose a supported animated decor loop and phase.')))
+      const sourceAnchor=asset.anchor??asset.pivot??[.5,1]
+      const anchor=[Math.round(sourceAnchor[0]*asset.width),Math.round(sourceAnchor[1]*asset.height)]
+      nextSelected=scene.props.push({assetId:asset.id,...point,anchor,animation})-1
     } else if (mode === 'move' && f.placedProp.value !== '') {
       nextSelected = Number(f.placedProp.value)
       Object.assign(scene.props[nextSelected], point)
@@ -784,7 +834,8 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     if(event.target.name?.startsWith('brush')||event.target.name==='stageName'){clearBrush();paintBrush();controls()}
   })
   form.addEventListener('change', event => {
-    if(event.target===f.stageMode||event.target===f.stageProp||event.target===f.stageCollision){controls()}
+    if(event.target===f.stageAnimatedProp||event.target===f.stageAnimatedClip)f.stageAnimatedPhase.value='0'
+    if(event.target===f.stageMode||event.target===f.stageProp||event.target===f.stageCollision||event.target===f.stageAnimatedProp||event.target===f.stageAnimatedClip){controls()}
     if(event.target===f.brushLibraryAsset||event.target===f.brushPreset)controls()
     if (event.target === f.stageMap) chooseMap(f.stageMap.value)
     if(event.target===f.stagePathAsset&&scene)changePathAsset(f.stagePathAsset.value)
@@ -792,7 +843,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       const asset=pathSources().find(a=>a.id===scene.pathOverlay.assetId)
       if(pathLayers(asset).some(l=>l.id===f.stagePathLayer.value)){scene.pathOverlay.layerId=f.stagePathLayer.value;schedule()}
     }
-    if (event.target === f.placedProp) { syncFootprint(); paint(); controls() }
+    if (event.target === f.placedProp) { syncFootprint(); syncSelectedAnimation(); paint(); controls() }
     if (event.target === f.sceneStyle && scene) applySceneStyle(f.sceneStyle.value, false)
     if (event.target === f.propStyle && scene && linked(scene.props[f.placedProp.value])) {
       const p=scene.props[f.placedProp.value]
@@ -807,6 +858,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
       schedule()
     }
     if(event.target===f.stageCarryProp&&scene?.player){
+      if(scene.props.some(p=>p.animation))return
       if(f.stageCarryProp.value===''){delete scene.player.carry;f.stageCarrySpeed.value=''}
       else {
         const index=Number(f.stageCarryProp.value),prop=scene.props[index],asset=(s.p?.assets??project.assets).find(a=>a.id===prop?.assetId)
@@ -883,6 +935,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     const key = button?.dataset.stage
     if(key==='clearField'&&scene?.player){delete scene.player.field;f.stageFieldMode.value='down-right';f.stageFieldCells.value='';f.stageCultivation.checked=false;f.stageSeedAsset.value=f.stageCropAsset.value=f.stageRipeCells.value='';schedule();return}
     if(key==='applyField'&&scene?.player&&!scene.player.carry){
+      if(scene.props.some(p=>p.animation))return
       const cells=parseCells(f.stageFieldCells.value)
       if(!cells||!f.stageFieldDug.value||!f.stageFieldWet.value)
         return error(Error(t('Choose both soil tiles and enter valid one-based cell coordinates.')))
@@ -962,6 +1015,14 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     if(key==='brushStop'){f.stageMode.value='spawn';controls();return}
     if(key==='brushClear'){clearStroke();return}
     if (key === 'makeMap') return openTileset?.()
+    if(key==='animationPhase'){
+      const prop=scene?.props[f.placedProp.value]
+      if(!prop?.animation||f.stageSelectedAnimationPhase.value===''||!f.stageSelectedAnimationPhase.reportValidity())return
+      const candidate={...prop.animation,phaseMs:Number(f.stageSelectedAnimationPhase.value)}
+      const asset=(s.p?.assets??project.assets).find(a=>a.id===prop.assetId)
+      if(!scenePropAnimationPlan(asset,candidate))return error(Error(t('Choose a supported animated decor loop and phase.')))
+      prop.animation=candidate;schedule();return
+    }
     if (button?.dataset.stageRemoveFootprint!==undefined) {
       const prop=scene?.props[f.placedProp.value]
       if (!prop?.collisionFootprints||(prop.collisionFootprints.length??0)>4) return
@@ -971,7 +1032,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     }
     if(key==='addFootprint'){
       const prop=scene?.props[f.placedProp.value]
-      if(!prop||prop.collision||(prop.collisionFootprints?.length??0)>=4)return
+      if(!prop||prop.animation||prop.collision||(prop.collisionFootprints?.length??0)>=4)return
       if(![f.stageBoxW,f.stageBoxH,f.stageOffsetX,f.stageOffsetY].every(input=>input.value!==''&&input.reportValidity()))return
       const box={dx:Number(f.stageOffsetX.value),dy:Number(f.stageOffsetY.value),width:Number(f.stageBoxW.value),height:Number(f.stageBoxH.value)}
       ;(prop.collisionFootprints??=[]).push(box)
@@ -979,7 +1040,7 @@ export function openSceneEditor({ dialog, esc, api, change, load, download, s, p
     }
     if (key === 'box' || key === 'clearBox') {
       const prop = scene?.props[f.placedProp.value]
-      if (!prop) return
+      if (!prop || prop.animation) return
       if (key === 'clearBox') {delete prop.collision;delete prop.collisionFootprints}
       else {
         if (prop.collisionFootprints) return

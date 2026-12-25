@@ -1,0 +1,496 @@
+{
+  "source": "sample/blank-asset-benchmark/environment/environment-motion.spriteforge",
+  "sourceSha256": "1e49827af43c7e5ce361903baf928f2eb0fff3ab0cc8fb9edf81f5aa06cff80d",
+  "tileSourceSha256": "88e9806b7bf423e279fd645d6a05d69cc06f5f5a1f42e1a0bd3a3541425d77a7",
+  "sceneId": "d8b0edbb-d3a",
+  "sceneSha256": "c101f977c6538b812f9f3b935a133972c19d4bf1ed5e57a15915c168437fce7d",
+  "portableExact": true,
+  "nativeFramesAuthenticated": 44,
+  "instances": 6,
+  "manifest": [
+    {
+      "x": 119,
+      "y": 160,
+      "anchor": [
+        16,
+        29
+      ],
+      "animation": {
+        "tag": "wind",
+        "loop": true,
+        "phaseMs": 0,
+        "frames": [
+          {
+            "image": "prop-0-anim-0.png",
+            "sha256": "1c719d6eeb31b96bf92ec2d6c081a86f88e26d161c2c01b65a941ceb5ffc509b",
+            "duration": 150
+          },
+          {
+            "image": "prop-0-anim-1.png",
+            "sha256": "079fed1911013336a9bb29f87c4adcab4eb723e5c760e153ecfc650f74e9538c",
+            "duration": 120
+          },
+          {
+            "image": "prop-0-anim-2.png",
+            "sha256": "8ccc79edc9a6073c90769c29a906e76b8661c4916ae2ad2a55cb1e283332e4fd",
+            "duration": 90
+          },
+          {
+            "image": "prop-0-anim-3.png",
+            "sha256": "6200d6995f7e2b144bb43091c8e4e3cbd2d5f88541478477bf4ccb24113dd24c",
+            "duration": 120
+          },
+          {
+            "image": "prop-0-anim-4.png",
+            "sha256": "91856b720c1bd2990635e871793e489d38d9dafeba321605f1a03b63a173a9ff",
+            "duration": 140
+          },
+          {
+            "image": "prop-0-anim-5.png",
+            "sha256": "d260f4e51fc1af068e4fd320290af13b95ffbbfac61eab58bc0f905129147eee",
+            "duration": 110
+          },
+          {
+            "image": "prop-0-anim-6.png",
+            "sha256": "1ec9a06c15fe3133312ce5ce67c2e0836ad70a05ce7b76d1df7162bcb6353bc3",
+            "duration": 140
+          },
+          {
+            "image": "prop-0-anim-7.png",
+            "sha256": "28e88452de37098aee083f0d6df3959f5f4dd206aa82b27628630646cad5cd0a",
+            "duration": 150
+          }
+        ]
+      },
+      "image": "prop-0.png",
+      "width": 32,
+      "height": 32,
+      "sha256": "1c719d6eeb31b96bf92ec2d6c081a86f88e26d161c2c01b65a941ceb5ffc509b"
+    },
+    {
+      "x": 181,
+      "y": 125,
+      "anchor": [
+        16,
+        29
+      ],
+      "animation": {
+        "tag": "wind",
+        "loop": true,
+        "phaseMs": 270,
+        "frames": [
+          {
+            "image": "prop-1-anim-0.png",
+            "sha256": "1c719d6eeb31b96bf92ec2d6c081a86f88e26d161c2c01b65a941ceb5ffc509b",
+            "duration": 150
+          },
+          {
+            "image": "prop-1-anim-1.png",
+            "sha256": "079fed1911013336a9bb29f87c4adcab4eb723e5c760e153ecfc650f74e9538c",
+            "duration": 120
+          },
+          {
+            "image": "prop-1-anim-2.png",
+            "sha256": "8ccc79edc9a6073c90769c29a906e76b8661c4916ae2ad2a55cb1e283332e4fd",
+            "duration": 90
+          },
+          {
+            "image": "prop-1-anim-3.png",
+            "sha256": "6200d6995f7e2b144bb43091c8e4e3cbd2d5f88541478477bf4ccb24113dd24c",
+            "duration": 120
+          },
+          {
+            "image": "prop-1-anim-4.png",
+            "sha256": "91856b720c1bd2990635e871793e489d38d9dafeba321605f1a03b63a173a9ff",
+            "duration": 140
+          },
+          {
+            "image": "prop-1-anim-5.png",
+            "sha256": "d260f4e51fc1af068e4fd320290af13b95ffbbfac61eab58bc0f905129147eee",
+            "duration": 110
+          },
+          {
+            "image": "prop-1-anim-6.png",
+            "sha256": "1ec9a06c15fe3133312ce5ce67c2e0836ad70a05ce7b76d1df7162bcb6353bc3",
+            "duration": 140
+          },
+          {
+            "image": "prop-1-anim-7.png",
+            "sha256": "28e88452de37098aee083f0d6df3959f5f4dd206aa82b27628630646cad5cd0a",
+            "duration": 150
+          }
+        ]
+      },
+      "image": "prop-1.png",
+      "width": 32,
+      "height": 32,
+      "sha256": "8ccc79edc9a6073c90769c29a906e76b8661c4916ae2ad2a55cb1e283332e4fd"
+    },
+    {
+      "x": 103,
+      "y": 95,
+      "anchor": [
+        12,
+        17
+      ],
+      "animation": {
+        "tag": "flutter",
+        "loop": true,
+        "phaseMs": 0,
+        "frames": [
+          {
+            "image": "prop-2-anim-0.png",
+            "sha256": "11c8a3df8baf91536d2eee48870b5799d2bfb221f7e75bb5c0c2c62d8fe54c5d",
+            "duration": 95
+          },
+          {
+            "image": "prop-2-anim-1.png",
+            "sha256": "5cccc7c5559d4896e13222b1275524c056b2e38d64daf3062d741eec915c26d1",
+            "duration": 90
+          },
+          {
+            "image": "prop-2-anim-2.png",
+            "sha256": "788d862335aa6324596be8fb9f8e277c8ad3a860ca8c0cb1efc30a3287518a5c",
+            "duration": 75
+          },
+          {
+            "image": "prop-2-anim-3.png",
+            "sha256": "6fb18adef1a41aad5f2292e3f53344eb15ba7441642637538db445cfc0a4b934",
+            "duration": 75
+          },
+          {
+            "image": "prop-2-anim-4.png",
+            "sha256": "ecab06d032f1926a476a57910458d2220356c8b436429f35911fe8a93c7736b4",
+            "duration": 90
+          },
+          {
+            "image": "prop-2-anim-5.png",
+            "sha256": "fba61238b2e04cb116a7ac1e458e1265f9e27a8067a548d735543c6e00ba836a",
+            "duration": 95
+          }
+        ]
+      },
+      "image": "prop-2.png",
+      "width": 24,
+      "height": 24,
+      "sha256": "11c8a3df8baf91536d2eee48870b5799d2bfb221f7e75bb5c0c2c62d8fe54c5d"
+    },
+    {
+      "x": 284,
+      "y": 254,
+      "anchor": [
+        12,
+        17
+      ],
+      "animation": {
+        "tag": "flutter",
+        "loop": true,
+        "phaseMs": 185,
+        "frames": [
+          {
+            "image": "prop-3-anim-0.png",
+            "sha256": "11c8a3df8baf91536d2eee48870b5799d2bfb221f7e75bb5c0c2c62d8fe54c5d",
+            "duration": 95
+          },
+          {
+            "image": "prop-3-anim-1.png",
+            "sha256": "5cccc7c5559d4896e13222b1275524c056b2e38d64daf3062d741eec915c26d1",
+            "duration": 90
+          },
+          {
+            "image": "prop-3-anim-2.png",
+            "sha256": "788d862335aa6324596be8fb9f8e277c8ad3a860ca8c0cb1efc30a3287518a5c",
+            "duration": 75
+          },
+          {
+            "image": "prop-3-anim-3.png",
+            "sha256": "6fb18adef1a41aad5f2292e3f53344eb15ba7441642637538db445cfc0a4b934",
+            "duration": 75
+          },
+          {
+            "image": "prop-3-anim-4.png",
+            "sha256": "ecab06d032f1926a476a57910458d2220356c8b436429f35911fe8a93c7736b4",
+            "duration": 90
+          },
+          {
+            "image": "prop-3-anim-5.png",
+            "sha256": "fba61238b2e04cb116a7ac1e458e1265f9e27a8067a548d735543c6e00ba836a",
+            "duration": 95
+          }
+        ]
+      },
+      "image": "prop-3.png",
+      "width": 24,
+      "height": 24,
+      "sha256": "788d862335aa6324596be8fb9f8e277c8ad3a860ca8c0cb1efc30a3287518a5c"
+    },
+    {
+      "x": 201,
+      "y": 80,
+      "anchor": [
+        16,
+        32
+      ],
+      "animation": {
+        "tag": "wash",
+        "loop": true,
+        "phaseMs": 155,
+        "frames": [
+          {
+            "image": "prop-4-anim-0.png",
+            "sha256": "2210f092bb8bb92410f7246cc9d5ff065f8cacdb78c36bc5afd91393e1ebb963",
+            "duration": 155
+          },
+          {
+            "image": "prop-4-anim-1.png",
+            "sha256": "b2cdb533829ceaa484553b5d3a3e758a26eb704bf5d4c9236681ce18d49c1abd",
+            "duration": 130
+          },
+          {
+            "image": "prop-4-anim-2.png",
+            "sha256": "104935b44c4ed2afdcbd4d54f11f775c83aaffe2fd85732e0f5c105798e6580b",
+            "duration": 110
+          },
+          {
+            "image": "prop-4-anim-3.png",
+            "sha256": "f310f3df844a318fabe14e04499dd24d600129a90b98b585448fdc109ecb65fc",
+            "duration": 105
+          },
+          {
+            "image": "prop-4-anim-4.png",
+            "sha256": "a843b405a5e5e06ea79da445df52c282f2d2f60e8db5ce0b096e825d30e5110b",
+            "duration": 130
+          },
+          {
+            "image": "prop-4-anim-5.png",
+            "sha256": "bbf314ac06454dcd14344decabb557603b2dcd91e594282b66ab218fc50e4912",
+            "duration": 145
+          },
+          {
+            "image": "prop-4-anim-6.png",
+            "sha256": "126ede5aee1544a3b379b289407d3bae250391e87fee86ac0effb6cf0dc27e1a",
+            "duration": 165
+          },
+          {
+            "image": "prop-4-anim-7.png",
+            "sha256": "285057de15b9ea943d0681f877216f4a18f65c47b277ee2a1e3ccf8dfa3c9f3b",
+            "duration": 160
+          }
+        ]
+      },
+      "image": "prop-4.png",
+      "width": 32,
+      "height": 32,
+      "sha256": "b2cdb533829ceaa484553b5d3a3e758a26eb704bf5d4c9236681ce18d49c1abd"
+    },
+    {
+      "x": 321,
+      "y": 112,
+      "anchor": [
+        16,
+        32
+      ],
+      "animation": {
+        "tag": "wash",
+        "loop": true,
+        "phaseMs": 390,
+        "frames": [
+          {
+            "image": "prop-5-anim-0.png",
+            "sha256": "2210f092bb8bb92410f7246cc9d5ff065f8cacdb78c36bc5afd91393e1ebb963",
+            "duration": 155
+          },
+          {
+            "image": "prop-5-anim-1.png",
+            "sha256": "b2cdb533829ceaa484553b5d3a3e758a26eb704bf5d4c9236681ce18d49c1abd",
+            "duration": 130
+          },
+          {
+            "image": "prop-5-anim-2.png",
+            "sha256": "104935b44c4ed2afdcbd4d54f11f775c83aaffe2fd85732e0f5c105798e6580b",
+            "duration": 110
+          },
+          {
+            "image": "prop-5-anim-3.png",
+            "sha256": "f310f3df844a318fabe14e04499dd24d600129a90b98b585448fdc109ecb65fc",
+            "duration": 105
+          },
+          {
+            "image": "prop-5-anim-4.png",
+            "sha256": "a843b405a5e5e06ea79da445df52c282f2d2f60e8db5ce0b096e825d30e5110b",
+            "duration": 130
+          },
+          {
+            "image": "prop-5-anim-5.png",
+            "sha256": "bbf314ac06454dcd14344decabb557603b2dcd91e594282b66ab218fc50e4912",
+            "duration": 145
+          },
+          {
+            "image": "prop-5-anim-6.png",
+            "sha256": "126ede5aee1544a3b379b289407d3bae250391e87fee86ac0effb6cf0dc27e1a",
+            "duration": 165
+          },
+          {
+            "image": "prop-5-anim-7.png",
+            "sha256": "285057de15b9ea943d0681f877216f4a18f65c47b277ee2a1e3ccf8dfa3c9f3b",
+            "duration": 160
+          }
+        ]
+      },
+      "image": "prop-5.png",
+      "width": 32,
+      "height": 32,
+      "sha256": "104935b44c4ed2afdcbd4d54f11f775c83aaffe2fd85732e0f5c105798e6580b"
+    }
+  ],
+  "godot": {
+    "anchor": true,
+    "automaticTicks": 160,
+    "boundarySamples": 130,
+    "instances": 6,
+    "nativeChecks": 1740,
+    "rgbaExact": true,
+    "seen": {
+      "0": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "1": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "2": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true
+      },
+      "3": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true
+      },
+      "4": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "5": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      }
+    },
+    "wraps": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true
+    },
+    "ySort": true
+  },
+  "phaser": {
+    "instances": 6,
+    "allFramesSeen": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "wrap": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "exactBoundarySamples": 105,
+    "browserNativeChecks": 1020,
+    "actualOpaqueFramebufferSamples": 72,
+    "allRequestsLocal": true,
+    "errors": []
+  },
+  "runtimeExecuted": true
+}

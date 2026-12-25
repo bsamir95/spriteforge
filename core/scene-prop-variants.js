@@ -26,6 +26,7 @@ register('scene.prop_variants.preview',
  fields,{assetId:'scene',families:[{id:'trees',members:[{assetId:'tree-a',anchor:[16,31]},{assetId:'tree-b',anchor:[18,33]}]}]},
  (ctx,o)=>{
   const initial=prepareSceneStage(ctx,o),{scene,width,height}=initial
+  check(!scene.props.some(prop=>prop.animation!==undefined),'Static prop variants do not support scenes containing animated decorative props')
   const draft=structuredClone(scene),cache=new Map(),allIds=new Set(),familyIds=new Set(),changes=[],usage=[]
   let beforeSameNeighborPairs=0,afterSameNeighborPairs=0,ineligiblePlacements=0,eligibleCandidateCount=0
   for(const f of o.families){

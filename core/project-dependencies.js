@@ -3,6 +3,7 @@
 // JSON key names, no fetching historical external origins, and no automatic
 // deletion or rewrite of source data.
 import {check} from './raster.js'
+import {scenePropAnimationPlan,scenePropAnimationMaxPixels} from '../public/scene-prop-animation.js'
 
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)
 const own=(v,k)=>object(v)&&Object.hasOwn(v,k)
@@ -97,7 +98,26 @@ export function assetDependencies(p,a,key=a?.id){
         }
       }
       if(!Array.isArray(s.props))issue('scene.prop',null,'INVALID_LIST','Invalid saved scene props')
-      else for(const prop of s.props)add('scene.prop',prop?.assetId,{accept:t=>!t.atlasId&&!t.tileset&&!t.sceneStage})
+      else {
+        let animationPixels=0
+        for(const [index,prop] of s.props.entries()){
+          add('scene.prop',prop?.assetId,{accept:t=>!t.atlasId&&!t.tileset&&!t.sceneStage})
+          if(prop?.animation===undefined)continue
+          const asset=own(p.assets,prop.assetId)?p.assets[prop.assetId]:undefined
+          const plan=scenePropAnimationPlan(asset,prop.animation)
+          if(!plan)issue('scene.prop-animation:'+index,prop.assetId,'INVALID','Invalid saved animated decorative clip or phase')
+          else animationPixels+=asset.width*asset.height*plan.order.length
+          if(!Array.isArray(prop.anchor)||prop.anchor.length!==2||!prop.anchor.every(Number.isInteger)||
+             prop.anchor.some((v,i)=>v<0||asset&&v>[asset.width,asset.height][i]))
+            issue('scene.prop-animation-anchor:'+index,prop.assetId,'INVALID','Animated decorative props require an explicit native anchor')
+          if(prop.style!==undefined||prop.collision!==undefined||prop.collisionFootprints!==undefined||s.player?.carry!==undefined||s.player?.field!==undefined)
+            issue('scene.prop-animation-mode:'+index,prop.assetId,'INVALID','Animated decorative props do not support style, collision, carry or field overrides')
+          if(!Array.isArray(a.references)||!a.references.includes(prop.assetId))
+            issue('scene.prop-animation-reference:'+index,prop.assetId,'MISSING_EXPLICIT','Missing explicit saved animated decorative prop reference')
+        }
+        if(animationPixels>scenePropAnimationMaxPixels)
+          issue('scene.prop-animation-budget',s.mapId,'INVALID','Animated decorative props exceed the 16-megapixel playback budget')
+      }
       if(s.pathOverlay!==undefined){
         add('scene.path',s.pathOverlay?.assetId,{accept:t=>object(t.terrainPath)})
         add('scene.path-layer',s.pathOverlay?.layerId,{targetType:'layer',targetAssetId:s.pathOverlay?.assetId,missingMessage:'Choose an existing normal raster layer of the saved continuous terrain path'})

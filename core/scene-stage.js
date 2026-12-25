@@ -16,6 +16,7 @@ import {scenePathOverlaySchema,prepareScenePathOverlay} from './scene-path-overl
 import {sceneCarrySchema,prepareNativeCarry} from './scene-carry.js'
 import {sceneFieldSchema,prepareNativeField} from './scene-field.js'
 import {drawInitialCultivation} from './scene-cultivation.js'
+import {scenePropAnimationPlan,scenePropAnimationMaxPixels} from '../public/scene-prop-animation.js'
 
 const tileSize = 32
 const stageSize = 32
@@ -25,13 +26,14 @@ const point = int(0, stageSize * tileSize)
 const collisionSpec = z.strictObject({ width: int(1,64), height: int(1,64) })
 const localOffset=z.number().min(-256).max(256).multipleOf(0.5)
 const footprintSpec = z.strictObject({ dx:localOffset, dy:localOffset, width:int(1,256), height:int(1,256) })
+const propAnimationSpec = z.strictObject({ tag:label, phaseMs:int(0,1920000).optional() })
 export const sceneSchema = z.strictObject({
   mapId: id,
   pathOverlay: scenePathOverlaySchema.optional(),
   spawn: cell,
   style: styleId.optional(),
   player: z.strictObject({ assetId: id, walkSpeed: z.number().min(1).max(512).optional(), runSpeed: z.number().min(1).max(512).optional(), walkProjectionY: z.number().min(0.25).max(1).optional(), directionMode:z.literal('eight').optional(), anchorMode:z.literal('authored').optional(), carry:sceneCarrySchema.optional(), field:sceneFieldSchema.optional() }).optional(),
-  props: z.array(z.strictObject({ assetId: id, x: point, y: point, style: styleId.optional(), collision: collisionSpec.optional(), collisionFootprints:z.array(footprintSpec).min(1).max(maxBuildingFootprints).optional(), anchor: z.tuple([int(0,256),int(0,256)]).optional() })).max(32),
+  props: z.array(z.strictObject({ assetId: id, x: point, y: point, style: styleId.optional(), collision: collisionSpec.optional(), collisionFootprints:z.array(footprintSpec).min(1).max(maxBuildingFootprints).optional(), anchor: z.tuple([int(0,256),int(0,256)]).optional(), animation:propAnimationSpec.optional() })).max(32),
   blocked: z.array(cell).max(stageSize ** 2),
 })
 const fields = { scene: sceneSchema.optional(), assetId: id.optional() }
@@ -134,9 +136,27 @@ export function prepareSceneProp(ctx,scene,width,height,entry,i,propRasters=new 
   const {p,store}=ctx
   const playerX=scene.spawn[0]*tileSize+16,playerY=scene.spawn[1]*tileSize+16
     const asset=findAsset(p,entry.assetId)
-    check(!asset.atlasId && !asset.tileset && !asset.sceneStage &&
+    if(entry.animation===undefined)check(!asset.atlasId && !asset.tileset && !asset.sceneStage &&
       asset.width<=256 && asset.height<=256 && asset.frames.length===1, 'Choose a static prop sprite up to 256×256')
     check(entry.x>=0 && entry.x<width && entry.y>0 && entry.y<height, 'Prop foot anchor is outside the map')
+    if(entry.animation!==undefined) {
+      const plan=scenePropAnimationPlan(asset,entry.animation)
+      check(plan,'Choose an explicit looping decorative clip with 2–32 tagged native playback frames and a valid phase')
+      check(!entry.style&&!entry.collision&&!entry.collisionFootprints,'Animated decorative props do not support style or collision overrides')
+      check(!scene.player?.carry&&!scene.player?.field,'Animated decorative props do not support native carry or field action scenes')
+      check(entry.anchor&&entry.anchor[0]<=asset.width&&entry.anchor[1]<=asset.height,'Animated decorative props require an explicit native anchor inside the sprite')
+      const animationFrames=plan.order.map(index=>{
+        const key='animation:'+asset.id+':'+index
+        if(!propRasters.has(key)){
+          const image=store.render(asset,index)
+          check(image.w===asset.width&&image.h===asset.height&&bounds(image),'Decorative clip frames must keep native dimensions and visible pixels')
+          propRasters.set(key,image)
+        }
+        return {raster:propRasters.get(key),duration:asset.frames[index].duration}
+      })
+      check(new Set(animationFrames.map(({raster})=>digest(raster.data))).size>=2,'Decorative clip must have at least two distinct rendered frames')
+      return {...entry,raster:animationFrames[plan.initialIndex].raster,image:'prop-'+i+'.png',animationFrames,animationPlan:plan}
+    }
     check(!(entry.collision && entry.collisionFootprints), 'Choose either a legacy collision or native collision footprints')
     const footprints=entry.collisionFootprints??(entry.collision?[{...entry.collision,dx:0,dy:0}]:[])
     if(extendedFootprints(footprints)) check(asset.buildingConstruction,'Ordinary props support at most 4 collision footprints with integer offsets and 64px dimensions')
@@ -190,6 +210,13 @@ export function prepareSceneStage(ctx, o) {
   const playerX = scene.spawn[0]*tileSize+16, playerY = scene.spawn[1]*tileSize+16
   const propRasters=new Map()
   check(scene.props.reduce((n,p)=>n+(p.collisionFootprints?.length??(p.collision?1:0)),0)<=maxSceneFootprints,'Scene collision budget exceeds 128 footprints')
+  let animationPixels=0
+  for(const entry of scene.props)if(entry.animation!==undefined){
+    const asset=findAsset(p,entry.assetId),plan=scenePropAnimationPlan(asset,entry.animation)
+    check(plan,'Choose an explicit looping decorative clip with 2–32 tagged native playback frames and a valid phase')
+    animationPixels+=asset.width*asset.height*plan.order.length
+  }
+  check(animationPixels<=scenePropAnimationMaxPixels,'Animated decorative props exceed the 16-megapixel playback budget')
   const props=scene.props.map((entry,i)=>prepareSceneProp(ctx,scene,width,height,entry,i,propRasters))
   const player=preparePlayer(ctx,scene.player)
   const carry=prepareNativeCarry(ctx,scene,player,props,width,height)
@@ -296,9 +323,17 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
     if (o.target === 'phaser')
       check(editable, 'Phaser export needs a map saved in Tileset Creator. Save or import a 32px map there first.')
     const files={}
-    const props=p.props.map(({raster,assetId,...info})=>{
+    const props=p.props.map(({raster,assetId,animationFrames,animationPlan,...info},i)=>{
       const bytes=png(raster)
       files[info.image]=bytes
+      if(animationPlan){
+        const frames=animationFrames.map(({raster,duration},j)=>{
+          const image='prop-'+i+'-anim-'+j+'.png',frameBytes=png(raster)
+          files[image]=frameBytes
+          return {image,sha256:digest(frameBytes),duration}
+        })
+        info.animation={tag:animationPlan.tag,loop:true,phaseMs:animationPlan.phaseMs,frames}
+      }
       return {...info,width:raster.w,height:raster.h,sha256:digest(bytes)}
     })
     if(p.player?.carry?.manifest.mode==='three')for(const [image,raster] of Object.entries(p.player.carry.groundImages))files[image]=png(raster)
@@ -323,7 +358,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       }
       Object.assign(entries,files,playerFrames,playerAudio)
       entries['scene.json']=jsonFile(manifest)
-      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedPlayer: !!actor, explicitWalkSpeed: actor?.walkSpeed!==undefined, explicitWalkProjectionY: actor?.walkProjectionY!==undefined, eightDirections:actor?.directionMode==='eight', explicitRunSpeed:actor?.runSpeed!==undefined, nativeCarry:!!actor?.carry, directionalCarry:actor?.carry?.mode==='three', nativeField:!!actor?.field, directionalField:actor?.field?.mode==='down-left-right', cultivationField:!!actor?.field?.cultivation, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
+      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedProps:props.some(prop=>prop.animation), animatedPlayer: !!actor, explicitWalkSpeed: actor?.walkSpeed!==undefined, explicitWalkProjectionY: actor?.walkProjectionY!==undefined, eightDirections:actor?.directionMode==='eight', explicitRunSpeed:actor?.runSpeed!==undefined, nativeCarry:!!actor?.carry, directionalCarry:actor?.carry?.mode==='three', nativeField:!!actor?.field, directionalField:actor?.field?.mode==='down-left-right', cultivationField:!!actor?.field?.cultivation, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
     }
     const archive=zip(entries,{mtime:new Date(2000,0,1)})
     return {...publicResult(p),target:o.target,terrainMode,data:archive.toString('base64'),mimeType:'application/zip',
