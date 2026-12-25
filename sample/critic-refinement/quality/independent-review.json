@@ -1,0 +1,42 @@
+{
+  "reviewerId": "independent-critic-visual-qa-agent",
+  "kind": "independent AI visual review, not human acceptance",
+  "contextBoardSha256": "07480f0b26eab2f4da04f425c95effe43ab5c81a6940c5c028576dde93442638",
+  "sceneGrammar": {
+    "beforeScoreTenths": 75,
+    "afterScoreTenths": 75,
+    "comparisonSha256": "2876438115364fa8e8a25094b08ab9a4d71944fc1bf85061d2df2eef092a7401",
+    "changedPixels": 937,
+    "rewardUnits": 0,
+    "scope": "Whole-scene visual review; not a terrain material candidate",
+    "finding": "Ağac ətrafı və çəpər kənarı məqsədli yaşıl siluetlər, sarı çiçək fokusları və sakit mərkəz faydalıdır. Bəzi fern istiqamətləri, iki çiçək ritmi, böyük düz çəmən və yol teksturası qalır; ümumi bədii bal artmır."
+  },
+  "wholeMaterialSceneBeforeTenths": 75,
+  "wholeMaterialSceneAfterTenths": 75,
+  "candidates": [
+    {
+      "name":"tree","id":"critic-hue-old-oak","baselineId":"native-quality-old-oak",
+      "beforeScoreTenths":81,"afterScoreTenths":81,"contextScoreTenths":81,
+      "source":"sample/native-quality/tree/old-oak.png",
+      "artifact":"sample/critic-refinement/material-hue/tree-expanded-preview.png",
+      "pngSha256":"42b7079875cbe739f08edac20dd5e31bfcf1e8a70c2ba465cc002bad3ef0ffc0",
+      "rgbaSha256":"febeb0b0124d3688bc0fd9988e1bdd6b1f606120312eb42452935bc62c2cf35f",
+      "reviewProof":"sample/critic-refinement/material-hue/tree-comparison-4x.png",
+      "strengths":["İsti üst işıq və sərin orta ton fərqi görünür.","Native oyun miqyasında ayrı ağac rəng variasiyası kimi oxunur."],
+      "weaknesses":["Eyni tac həndəsəsi və sərt rəng sərhədləri qalır.","İşıq saatı və scene style uyğunluğu birmənalı üstün deyil; iki yeni swatch original palitrada yoxdur."],
+      "originalPaletteCompatible":false
+    },
+    {
+      "name":"rock","id":"critic-height-split-granite","baselineId":"native-quality-split-granite",
+      "beforeScoreTenths":75,"afterScoreTenths":75,"contextScoreTenths":75,
+      "source":"sample/native-quality/rock/rock.png",
+      "artifact":"sample/critic-refinement/height-normal/rock-relief.png",
+      "pngSha256":"cc9375ad720d70ebcfb02ae34f150f22d9c7ca2fe0bac96ea877f0589c296b8f",
+      "rgbaSha256":"e072f649623d30a085efe4be7690add17a9b6650a03fa3fb2a650f4b54e8e23b",
+      "reviewProof":"sample/critic-refinement/height-normal/rock-comparison-4x.png",
+      "strengths":["Üst işıq vurğusu və lokal faset fərqi görünür.","Daş arxası ilə eyni material oxunuşu qorunur."],
+      "weaknesses":["Mərkəzi faset bir az sərt rəng sahəsi kimi qalır.","Native 1× miqyasında dəyişiklik azdır; iki authored region, bütün qayanın həcm rekonstruksiyası deyil."],
+      "originalPaletteCompatible":true
+    }
+  ]
+}

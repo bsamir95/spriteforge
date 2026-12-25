@@ -1,0 +1,50 @@
+{
+  "candidateId": "critic-hue-old-oak",
+  "artifactRgbaSha256s": [
+    "febeb0b0124d3688bc0fd9988e1bdd6b1f606120312eb42452935bc62c2cf35f"
+  ],
+  "review": {
+    "reviewerId": "independent-critic-visual-qa-agent",
+    "kind": "independent-reviewer",
+    "scoreTenths": 81,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "note": "Same alpha; independent reviewer finds original silhouette readable."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "note": "Actual native scene context, same dimensions, anchors and collision."
+    },
+    "materialConsistency": {
+      "passed": false,
+      "note": "Two new swatches not in original style palette."
+    },
+    "grounding": {
+      "passed": true,
+      "note": "Same native placement and collision; no unrelated pixel changes."
+    }
+  },
+  "originalPaletteOutsidePixels": 700,
+  "context": {
+    "path": "sample/critic-refinement/context/comparison.png",
+    "sha256": "07480f0b26eab2f4da04f425c95effe43ab5c81a6940c5c028576dde93442638"
+  },
+  "nativeProof": {
+    "path": "sample/critic-refinement/material-hue/tree-comparison-4x.png",
+    "sha256": "541abe6c2a1518196fcce0d73ef4094724402d7dd4c10a63d25afdec53d83d62"
+  },
+  "subjective": true,
+  "humanReview": false,
+  "strengths": [
+    "İsti üst işıq və sərin orta ton fərqi görünür.",
+    "Native oyun miqyasında ayrı ağac rəng variasiyası kimi oxunur."
+  ],
+  "weaknesses": [
+    "Eyni tac həndəsəsi və sərt rəng sərhədləri qalır.",
+    "İşıq saatı və scene style uyğunluğu birmənalı üstün deyil; iki yeni swatch original palitrada yoxdur."
+  ]
+}

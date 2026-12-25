@@ -1,0 +1,50 @@
+{
+  "candidateId": "critic-height-split-granite",
+  "artifactRgbaSha256s": [
+    "e072f649623d30a085efe4be7690add17a9b6650a03fa3fb2a650f4b54e8e23b"
+  ],
+  "review": {
+    "reviewerId": "independent-critic-visual-qa-agent",
+    "kind": "independent-reviewer",
+    "scoreTenths": 75,
+    "inspectedNative": true,
+    "inspectedContext": true
+  },
+  "checks": {
+    "silhouetteReadability": {
+      "passed": true,
+      "note": "Same alpha; independent reviewer finds original silhouette readable."
+    },
+    "scaleConsistency": {
+      "passed": true,
+      "note": "Actual native scene context, same dimensions, anchors and collision."
+    },
+    "materialConsistency": {
+      "passed": true,
+      "note": "Original palette compliant, not a premium quality claim."
+    },
+    "grounding": {
+      "passed": true,
+      "note": "Same native placement and collision; no unrelated pixel changes."
+    }
+  },
+  "originalPaletteOutsidePixels": 0,
+  "context": {
+    "path": "sample/critic-refinement/context/comparison.png",
+    "sha256": "07480f0b26eab2f4da04f425c95effe43ab5c81a6940c5c028576dde93442638"
+  },
+  "nativeProof": {
+    "path": "sample/critic-refinement/height-normal/rock-comparison-4x.png",
+    "sha256": "940b735752666e0daca0cd60a554fbdf608f76a86cdf75aee6eda67b3a40953e"
+  },
+  "subjective": true,
+  "humanReview": false,
+  "strengths": [
+    "Üst işıq vurğusu və lokal faset fərqi görünür.",
+    "Daş arxası ilə eyni material oxunuşu qorunur."
+  ],
+  "weaknesses": [
+    "Mərkəzi faset bir az sərt rəng sahəsi kimi qalır.",
+    "Native 1× miqyasında dəyişiklik azdır; iki authored region, bütün qayanın həcm rekonstruksiyası deyil."
+  ]
+}

@@ -1,0 +1,2125 @@
+{
+  "schemaVersion": 1,
+  "researchOnly": true,
+  "automaticDeployment": false,
+  "automaticLabeling": false,
+  "minimumReviewTenths": 85,
+  "reviewRatingGuidance": "0.3-step subjective progression encouraged; no automatic visual score",
+  "evidenceLimit": "scores/checks/rights are explicit attestations bound to artifact hashes, not independently authenticated identity or legal conclusions",
+  "nearRepeatPolicy": "same dimensions, 16x16 sample silhouette IoU>=0.96, mean maximum RGBA channel difference<=12; heuristic, not semantics",
+  "limits": {
+    "familyCap": 2,
+    "categoryCap": 12,
+    "sourceCap": 4,
+    "totalCap": 64
+  },
+  "groupLocks": {
+    "broad-native-orc": "test",
+    "crawl": "train",
+    "env-calm-terrain": "train",
+    "env-objects": "train",
+    "idylwild": "train",
+    "orchard-native-worker": "validation",
+    "profile-native-body": "train"
+  },
+  "previousLedgerSha256": "d05115039bcbc934a6f08e515c92c545f6d35378a067ff7b77a1b71674a752cd",
+  "historicalSplitRecords": [
+    {
+      "role": "test",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "sourceSha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+      "canonicalFrameSha256s": [
+        "35141291c584e327b95c36d0c6b47ffc785c0c6028892e1c3b908baa5df4357a",
+        "3575c8d8c9d8125fb51cf0b4ab0b5173e5fcf180c0e919b80188862a3656aaa5",
+        "83903bef32c0685867809a72b3b0adc3f6a85c5bbaa8c30d95974e7ade84ca33",
+        "8c92a0cc224f3e89e8dd57c50724e60f2fbdb1a86905d674df10071f0fe71293",
+        "9d4961c7eda6fad04b2ba6c74dcfae7b56234c8ef16a7c24cbffb32c23c2dd8e",
+        "fdbddfee9bf88795290a7822fa15bf75ba451785e6b012b9d6e817299025d366",
+        "3793fa762ec32c8837d49920f66de8111b5a186d82f157f4a93303af7613d47f",
+        "cc364b565130249e4d5d1a2297bf42c6e6346d611c039c0e098c49b8f6de769c"
+      ]
+    },
+    {
+      "role": "test",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "sourceSha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+      "canonicalFrameSha256s": [
+        "35141291c584e327b95c36d0c6b47ffc785c0c6028892e1c3b908baa5df4357a",
+        "3575c8d8c9d8125fb51cf0b4ab0b5173e5fcf180c0e919b80188862a3656aaa5",
+        "83903bef32c0685867809a72b3b0adc3f6a85c5bbaa8c30d95974e7ade84ca33",
+        "8c92a0cc224f3e89e8dd57c50724e60f2fbdb1a86905d674df10071f0fe71293",
+        "9d4961c7eda6fad04b2ba6c74dcfae7b56234c8ef16a7c24cbffb32c23c2dd8e",
+        "fdbddfee9bf88795290a7822fa15bf75ba451785e6b012b9d6e817299025d366",
+        "83903bef32c0685867809a72b3b0adc3f6a85c5bbaa8c30d95974e7ade84ca33",
+        "cc364b565130249e4d5d1a2297bf42c6e6346d611c039c0e098c49b8f6de769c"
+      ]
+    },
+    {
+      "role": "test",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "sourceSha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+      "canonicalFrameSha256s": [
+        "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+        "bf614f68f5fb5d82d03f509ecb1948f3b6b68ab4713ded62241faf1fc256351b",
+        "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+        "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+        "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+        "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+        "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+        "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f"
+      ]
+    },
+    {
+      "role": "test",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "sourceSha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+      "canonicalFrameSha256s": [
+        "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+        "fac4622e8872a3edce8cf7683ce7b5a3e648da4ee7e8bc17931fc5bf9991cc7c",
+        "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+        "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+        "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+        "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+        "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+        "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f"
+      ]
+    },
+    {
+      "role": "test",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "sourceSha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+      "canonicalFrameSha256s": []
+    },
+    {
+      "role": "train",
+      "groupId": "crawl",
+      "familyId": "crawl-belted-robe",
+      "sourceSha256": "b799ce6c3bc0a89bf7c4d41ab59efab1b20effca00eefbe56967bc5adbfc18a4",
+      "canonicalFrameSha256s": [
+        "38c1ad71664e278f9a8fc5de46443be0740974ec530790d33334ae619f99097e"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "crawl",
+      "familyId": "crawl-coins",
+      "sourceSha256": "cfafd9371ef27c67dfa19f12c07d3b6e6eb4b56d425d13536b459991cc2185a0",
+      "canonicalFrameSha256s": [
+        "27b55686a9a731ced828241c8e2937528fb5e5cb9c817101f169f3529e64902a"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "crawl",
+      "familyId": "crawl-crystal",
+      "sourceSha256": "b76687f69e2b01f253dd7059be7fcc8dbc4211f9ea1f9d723d27e17590f2afbf",
+      "canonicalFrameSha256s": []
+    },
+    {
+      "role": "train",
+      "groupId": "crawl",
+      "familyId": "crawl-glassy-phial",
+      "sourceSha256": "eae25762e0aaa58a3d2c021d9a244b21b5ba114b8a1b5221c96769fb43738a66",
+      "canonicalFrameSha256s": [
+        "43805ca20583eb8e49f04982cdbf52a681f8dfe18c35b0c63c35e2d00cab12b0"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "crawl",
+      "familyId": "crawl-helmet",
+      "sourceSha256": "07d20bad5505785c51f1e34c076af4a79527143d32946eca1ed072e57cb8257c",
+      "canonicalFrameSha256s": [
+        "700cbbee99914eb8bbc7ea54c33218bc3a7ca5866bf75b4a94ed09af0190fa7d"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-calm-terrain",
+      "familyId": "soil-sand",
+      "sourceSha256": "403946ed3ca3f0abdbf53467045367d3fab44d197e48101d489e6fe242866e70",
+      "canonicalFrameSha256s": [
+        "9aa1c96e83246387575e53604d1163dc3808c4aa430ac8e91c9aeb62f42fb2c5",
+        "e8a044937b3907bd86f967947f67563cf8bfcce7f76002b73f29fc8b447d2609"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-calm-terrain",
+      "familyId": "soil-sand",
+      "sourceSha256": "c07014a9dc875d796b8e957b34c442c95fd8ee6382044c3097d75ea0268e852d",
+      "canonicalFrameSha256s": [
+        "9aa1c96e83246387575e53604d1163dc3808c4aa430ac8e91c9aeb62f42fb2c5",
+        "f9372438a61f66a8af1afbf34203a5adce0b9dc5f509c91861394defaf70e8ce",
+        "e8a044937b3907bd86f967947f67563cf8bfcce7f76002b73f29fc8b447d2609",
+        "61ee29b68e6a1673280bc5908d34648a3edfffe8ed67343d244f32a549ae8849"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-calm-terrain",
+      "familyId": "stone-gravel",
+      "sourceSha256": "4df2c0af8932383e4c463ac26d8b1f2f700985fc9e06520e98da793adc4c09a0",
+      "canonicalFrameSha256s": [
+        "c7ba4c598182d46da984cfe442bf1295e89be19a0b5962a0aa67be1d8b702f3d",
+        "b013014f80071d37e1256b677c73caa8aad5766bea9931058a6823577b83c8f6"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-calm-terrain",
+      "familyId": "stone-gravel",
+      "sourceSha256": "aa6e237956c8b2a9bb1e838aefc58b79d88ae7ab8ae7f45c3b21223d937c5c79",
+      "canonicalFrameSha256s": [
+        "53a4b1a45253dc2dc83d103f8652d2315f70482ba3a38dc54e46adcc19b24998",
+        "84a8a98f167cb0c65028f42e4fe22d164441f816f7c23ed2514261a28c23bc94",
+        "e9f33516b37c61395cd92a44555916723fcb9047a303619aca2543e2f4aba024",
+        "a78433a6da2846b6fb6578605336a8c89dbb0557353d0f1925aae0db4b1f8918"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-calm-terrain",
+      "familyId": "stone-gravel",
+      "sourceSha256": "aa6e237956c8b2a9bb1e838aefc58b79d88ae7ab8ae7f45c3b21223d937c5c79",
+      "canonicalFrameSha256s": [
+        "c7ba4c598182d46da984cfe442bf1295e89be19a0b5962a0aa67be1d8b702f3d",
+        "517941dc6418dea1edf706c4960b87b73f15825c2eff590d0ed56494d91b7c0d",
+        "b013014f80071d37e1256b677c73caa8aad5766bea9931058a6823577b83c8f6",
+        "512afac79a7f97d6387653213a73df2d3d05384d6e775a60a71750aacfff3148"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-objects",
+      "familyId": "brookside-native-well",
+      "sourceSha256": "91a9a16f3b6b8bebc7fb842eeff1226ee3bca54b805266bdee0174f155b67faf",
+      "canonicalFrameSha256s": [
+        "818d5a73b13a4556159158666582b1b3638be438d0333de865a902b1e996d0e8"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-objects",
+      "familyId": "harvest-native-stall",
+      "sourceSha256": "ee3dc8daaac87af33d3f167c5b723f399e3dee852520df5f47540bc29959f015",
+      "canonicalFrameSha256s": [
+        "cdf8e5cb63c0579fab075bcb412e511b9575f30dd560c1fed1f33e68645f8dd0"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-objects",
+      "familyId": "hearthstone-native-building",
+      "sourceSha256": "4750a61957a659cba401b8709218f27fee8bb311d66646a2cc7e2a982a903495",
+      "canonicalFrameSha256s": [
+        "73403b63c8aa96a7b53dd8b9ad9b8688121bbd8f932fc6d4383fcfe55a2722a1"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-objects",
+      "familyId": "modular-town",
+      "sourceSha256": "16519c499aac66dccc6b6363bc3436a6f1c9a9bcbfa2ced2b34531ad8557090d",
+      "canonicalFrameSha256s": [
+        "3288713727f4e093d11f93a63a7454c402f3084860da291720ef5dc818b3478d"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-objects",
+      "familyId": "modular-town",
+      "sourceSha256": "34b402d0667e6168250417fedc9c09a2b88c4aa49c3546700d1cb10385d6e256",
+      "canonicalFrameSha256s": [
+        "8ecd3d95def19a0f460e137e2d8e96f042d9ec2149e958356ad2ef4a8299f774"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-objects",
+      "familyId": "modular-town",
+      "sourceSha256": "cf069abdfc70b8c30fc442aa725be748802cd88d0b5acbce86aac8307ef3e450",
+      "canonicalFrameSha256s": [
+        "d3f772fa1a96af97ae5688d09c31cb0f7f43fcd7164fe863398c61e0736a113e"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-objects",
+      "familyId": "rock",
+      "sourceSha256": "2eb3ba9adf42482f7b3f097d2773c374a63442830e4524ac5cdd0327c7b43609",
+      "canonicalFrameSha256s": [
+        "937797c95c3902932d2424a7d039f17baaa8e40e972e631de52669c6db172536"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-objects",
+      "familyId": "rock",
+      "sourceSha256": "5e1f29ff65510e90ae5f95416ae12127bd5c58f28bbdec6b9512fcc4533122c2",
+      "canonicalFrameSha256s": [
+        "ec9106e578b2d0be98e1ede8a64797e0b5df2c1ff1cf93035f263eb69581d70a"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-objects",
+      "familyId": "rock",
+      "sourceSha256": "d29357fa0cb083acb846e5d7fcd2faca48b626514ced6bc44e027c673ec9a587",
+      "canonicalFrameSha256s": [
+        "e072f649623d30a085efe4be7690add17a9b6650a03fa3fb2a650f4b54e8e23b"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-objects",
+      "familyId": "tree",
+      "sourceSha256": "091836ccff2ac870f22245b3e4395bd94035263bb811eed7f6831170462f4c3c",
+      "canonicalFrameSha256s": []
+    },
+    {
+      "role": "train",
+      "groupId": "env-objects",
+      "familyId": "tree",
+      "sourceSha256": "bc1d546023aaeef0f4cea4f154aaaafb37d461edb3ca1bc5fb3ea28fdda17c43",
+      "canonicalFrameSha256s": [
+        "29c153a50cfd7f9b57e33a8dac2682cb324f7c72712a6f5a7e2ff8d80d68f2a6"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "env-objects",
+      "familyId": "tree",
+      "sourceSha256": "cc79c602c9c736c6b096001a88d1b32d5ded6042eae633767bc1bfe34f00b8e8",
+      "canonicalFrameSha256s": [
+        "e590866099179b14b1f478403f6691e7415128329e95a6d8b8c8bbf3847353db"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "idylwild",
+      "familyId": "idylwild-food",
+      "sourceSha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+      "canonicalFrameSha256s": [
+        "db060fcccdf3877eaedacdae5d6171c642917993d9394682ddaf20cffc867af7"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "idylwild",
+      "familyId": "idylwild-fungus",
+      "sourceSha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+      "canonicalFrameSha256s": [
+        "8c5b044dcfbf94df53874268a2ba5fb4c1e5edb5bd540af5d6b6a5209987e167"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "idylwild",
+      "familyId": "idylwild-ingot",
+      "sourceSha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+      "canonicalFrameSha256s": [
+        "3e9fa14890b50ca2f30e4d783c675569dd53cb94ee1610532fc6e1408bb6687a"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "idylwild",
+      "familyId": "idylwild-log",
+      "sourceSha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+      "canonicalFrameSha256s": [
+        "03e11cf6ef6a77fa948403a9234babee58b6d056e3a466c3b3a5da046d371214"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "idylwild",
+      "familyId": "idylwild-plate-helmet",
+      "sourceSha256": "738c7559fa82f23c4cd3de8b98f4431c2a16db8a33e869c04cd3013b6ec7d2db",
+      "canonicalFrameSha256s": [
+        "33af1351a90c9c420eee73b3fb3dc7c1cee28663bf06627de63eff5c92b54678"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "idylwild",
+      "familyId": "idylwild-robe",
+      "sourceSha256": "738c7559fa82f23c4cd3de8b98f4431c2a16db8a33e869c04cd3013b6ec7d2db",
+      "canonicalFrameSha256s": [
+        "0873cbcac62fbdcc7dce98f3292086f4d221b1d8054549e3b13bb793ea07dc77"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "idylwild",
+      "familyId": "idylwild-urn",
+      "sourceSha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+      "canonicalFrameSha256s": [
+        "6a994d04189239ea7dd4369301250254e59ee4398ace6db0942595297077a8ee"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "idylwild",
+      "familyId": "idylwild-wheat",
+      "sourceSha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+      "canonicalFrameSha256s": [
+        "94c513df6554d03382f1fd14ade8cf2752751fd7c03d1c0f54be20e93abc898d"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "sourceSha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+      "canonicalFrameSha256s": [
+        "7f18151f991420f372b22e9930bb2b00c09d2b231b3e14d377390ce74d58c5b1",
+        "ce0de5fa6f3d82f0fa853507dd5eaa3301f0dca0c7a755de580b8fad56cc0015",
+        "d77449f9d4e6c872ddf8ce44f02e7dff47f0ffa22519de337978a7f60b6a2041",
+        "b9c0da32514c9ff46dedc1c4d649607f2980a8ce98590546ac9a0441324191e0"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "sourceSha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+      "canonicalFrameSha256s": [
+        "7f18151f991420f372b22e9930bb2b00c09d2b231b3e14d377390ce74d58c5b1",
+        "ce0de5fa6f3d82f0fa853507dd5eaa3301f0dca0c7a755de580b8fad56cc0015",
+        "d77449f9d4e6c872ddf8ce44f02e7dff47f0ffa22519de337978a7f60b6a2041",
+        "ce0de5fa6f3d82f0fa853507dd5eaa3301f0dca0c7a755de580b8fad56cc0015"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "sourceSha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+      "canonicalFrameSha256s": [
+        "89ff46167e28fbd6c551a0ef0d2c3dad683f784bf0bea78da6b0bbf6366627f9",
+        "3ca177af1e49ec73e1d616685742f206c6d13dc645605a390073bac3a6b6c710",
+        "3d54d069f6dd60a7ab7c27291fcd6214d63e3d3a67c3cbe49a9b0f79622d9560",
+        "bba69c5c4d8573c37f140be0b20fa09f9eb0fc3c3a6deb991f05ae2b505386eb"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "sourceSha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+      "canonicalFrameSha256s": [
+        "89ff46167e28fbd6c551a0ef0d2c3dad683f784bf0bea78da6b0bbf6366627f9",
+        "556c0d02304d5cac0da7c5d94c6a871573390f00469c89a2b033e5171bf95eb8",
+        "3d54d069f6dd60a7ab7c27291fcd6214d63e3d3a67c3cbe49a9b0f79622d9560",
+        "bba69c5c4d8573c37f140be0b20fa09f9eb0fc3c3a6deb991f05ae2b505386eb"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "sourceSha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+      "canonicalFrameSha256s": []
+    },
+    {
+      "role": "train",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "sourceSha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+      "canonicalFrameSha256s": [
+        "5b6207167a0eba00c8754a321d56825614417147d81c6618aca12b0a0a10c861",
+        "25c210f8396a39e95d83e25779187ea0c1d1f23cd9c23420fbc4a99dfd5d1f0f",
+        "4c224c38184ea736a2008b083daba09a5e458da1c516c5134ce1949945a9f63f",
+        "6e07454b18870f1bd262ab8a4343c850386586c5a0cfbe034bc9d0e389fcb44b",
+        "acfca496f7d11a5bde4ce301d63a18af094446717ffb1a36eae736a5e0025134",
+        "0272ef4a2ff8a06aca26ceae170fd67d8c3d977be8aea19c61d505868a953dc5",
+        "04d81a322342629493656a804cb1c11cb44a536cf5fad707af358943f1e516e6",
+        "853449b90b80f65e4d24f6866d1337df5da8edc1190d40f24714c43d0d9d2d4b"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "sourceSha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+      "canonicalFrameSha256s": [
+        "5b6207167a0eba00c8754a321d56825614417147d81c6618aca12b0a0a10c861",
+        "d4e3896ded4c2bda89280f438d9c9ecd35afad1e2c2d13b23f5d652394bc43a1",
+        "4c224c38184ea736a2008b083daba09a5e458da1c516c5134ce1949945a9f63f",
+        "6e07454b18870f1bd262ab8a4343c850386586c5a0cfbe034bc9d0e389fcb44b",
+        "acfca496f7d11a5bde4ce301d63a18af094446717ffb1a36eae736a5e0025134",
+        "0272ef4a2ff8a06aca26ceae170fd67d8c3d977be8aea19c61d505868a953dc5",
+        "04d81a322342629493656a804cb1c11cb44a536cf5fad707af358943f1e516e6",
+        "853449b90b80f65e4d24f6866d1337df5da8edc1190d40f24714c43d0d9d2d4b"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "sourceSha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+      "canonicalFrameSha256s": [
+        "c43fd46f52f5f0f1a3f0e02a859ebff6b6da88b5e565a182a88bef27b6f97220",
+        "d014490f46f0a38d65b1bbf436e38839b575a0cad25c23740c0334aa51b70ad8",
+        "9f34ee6662659bee17c42813051bd232238aa160b7d8e33d24f6cb4f80a1fce6",
+        "5136583961126554e89bd0f6eed1f8ebfcd518166ff270cf3074d03dec9daa35"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "sourceSha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+      "canonicalFrameSha256s": [
+        "c43fd46f52f5f0f1a3f0e02a859ebff6b6da88b5e565a182a88bef27b6f97220",
+        "d014490f46f0a38d65b1bbf436e38839b575a0cad25c23740c0334aa51b70ad8",
+        "9f34ee6662659bee17c42813051bd232238aa160b7d8e33d24f6cb4f80a1fce6",
+        "d014490f46f0a38d65b1bbf436e38839b575a0cad25c23740c0334aa51b70ad8"
+      ]
+    },
+    {
+      "role": "train",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "sourceSha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+      "canonicalFrameSha256s": []
+    },
+    {
+      "role": "validation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalFrameSha256s": [
+        "5608c833b7c574b1b87d712ab3cd017c9d313991c363f231c1520e02ed19118a",
+        "77380e4c6a5c9510bc1a5b9df0fd97edd6b0edbc2a021c41cf6145818ba3d369",
+        "888e8776ff5a2ac24e1ef89ca948579e16a9325557be1adbca70a69f9dd8aa6a",
+        "47dcb41eb59de302f6af4d0690711dfbcce3dd53f3ec6ac467ace394c979a7c9"
+      ]
+    },
+    {
+      "role": "validation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalFrameSha256s": [
+        "5608c833b7c574b1b87d712ab3cd017c9d313991c363f231c1520e02ed19118a",
+        "77380e4c6a5c9510bc1a5b9df0fd97edd6b0edbc2a021c41cf6145818ba3d369",
+        "888e8776ff5a2ac24e1ef89ca948579e16a9325557be1adbca70a69f9dd8aa6a",
+        "77380e4c6a5c9510bc1a5b9df0fd97edd6b0edbc2a021c41cf6145818ba3d369"
+      ]
+    },
+    {
+      "role": "validation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalFrameSha256s": [
+        "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+        "201ecd31b45010076f3d3a90d0efcd2f56416c1e9cccfcf17c8104e37eeb914e",
+        "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+        "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+        "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+        "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+        "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+        "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe"
+      ]
+    },
+    {
+      "role": "validation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalFrameSha256s": [
+        "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+        "66634c0d2363b72be87711c3191d2eda969663c0759db165439f64266cb3bc70",
+        "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+        "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+        "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+        "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+        "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+        "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe"
+      ]
+    },
+    {
+      "role": "validation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalFrameSha256s": [
+        "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+        "d1002f62e22ff161d2516374abe745a823eb0ee95addda447d49fdd804934a7b",
+        "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+        "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+        "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+        "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+        "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+        "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe"
+      ]
+    },
+    {
+      "role": "validation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalFrameSha256s": []
+    }
+  ],
+  "decodedPixels": 1288623,
+  "statusCounts": {
+    "rewarded-train": 6,
+    "reserved-validation": 0,
+    "reserved-test": 0,
+    "reject": 49,
+    "quarantine": 9
+  },
+  "selectedTrainIds": [
+    "reward-icon-idylwild-iron_ingot",
+    "reward-icon-idylwild-log",
+    "reward-icon-idylwild-mushroom",
+    "reward-icon-idylwild-apple",
+    "reward-icon-idylwild-cloth_robe",
+    "reward-icon-idylwild-platemail_helmet"
+  ],
+  "rows": [
+    {
+      "id": "compact-neutral-duplicate-direction",
+      "category": "character",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:directionConsistency"
+      ],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:anatomyConsistency"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 4,
+      "sourceSha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+      "canonicalSequenceSha256": "9e691e503a23e969390658ef9815a7ef63b1d0bc91c7082978920b09b064cceb",
+      "canonicalFrameSha256s": [
+        "7f18151f991420f372b22e9930bb2b00c09d2b231b3e14d377390ce74d58c5b1",
+        "ce0de5fa6f3d82f0fa853507dd5eaa3301f0dca0c7a755de580b8fad56cc0015",
+        "d77449f9d4e6c872ddf8ce44f02e7dff47f0ffa22519de337978a7f60b6a2041",
+        "ce0de5fa6f3d82f0fa853507dd5eaa3301f0dca0c7a755de580b8fad56cc0015"
+      ]
+    },
+    {
+      "id": "compact-neutral-native",
+      "category": "character",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "quarantine",
+      "hardFailures": [],
+      "missing": [
+        "independent-visual-review-missing"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 4,
+      "sourceSha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+      "canonicalSequenceSha256": "735ebee3da858ce5d712264f08ab4bb485a78e13011c2745e415758cd273c6e9",
+      "canonicalFrameSha256s": [
+        "7f18151f991420f372b22e9930bb2b00c09d2b231b3e14d377390ce74d58c5b1",
+        "ce0de5fa6f3d82f0fa853507dd5eaa3301f0dca0c7a755de580b8fad56cc0015",
+        "d77449f9d4e6c872ddf8ce44f02e7dff47f0ffa22519de337978a7f60b6a2041",
+        "b9c0da32514c9ff46dedc1c4d649607f2980a8ce98590546ac9a0441324191e0"
+      ]
+    },
+    {
+      "id": "compact-walk-missing-boots",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:motionConsistency"
+      ],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:loopOrTransition"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 4,
+      "sourceSha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+      "canonicalSequenceSha256": "d9245c48059bfad7d22a48a47998c6c5c39c48285af3427c5630227fbe2fdde4",
+      "canonicalFrameSha256s": [
+        "89ff46167e28fbd6c551a0ef0d2c3dad683f784bf0bea78da6b0bbf6366627f9",
+        "556c0d02304d5cac0da7c5d94c6a871573390f00469c89a2b033e5171bf95eb8",
+        "3d54d069f6dd60a7ab7c27291fcd6214d63e3d3a67c3cbe49a9b0f79622d9560",
+        "bba69c5c4d8573c37f140be0b20fa09f9eb0fc3c3a6deb991f05ae2b505386eb"
+      ]
+    },
+    {
+      "id": "compact-walk-native",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "quarantine",
+      "hardFailures": [],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:loopOrTransition",
+        "missing-check:motionConsistency"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 4,
+      "sourceSha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+      "canonicalSequenceSha256": "562dba2f589723e2c850a6384d0c77421e10832fdfe9d7f7c1603631c8bfcc39",
+      "canonicalFrameSha256s": [
+        "89ff46167e28fbd6c551a0ef0d2c3dad683f784bf0bea78da6b0bbf6366627f9",
+        "3ca177af1e49ec73e1d616685742f206c6d13dc645605a390073bac3a6b6c710",
+        "3d54d069f6dd60a7ab7c27291fcd6214d63e3d3a67c3cbe49a9b0f79622d9560",
+        "bba69c5c4d8573c37f140be0b20fa09f9eb0fc3c3a6deb991f05ae2b505386eb"
+      ]
+    },
+    {
+      "id": "compact-walk-palette-flicker",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "palette-violation"
+      ],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 0,
+      "sourceSha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+      "canonicalSequenceSha256": null,
+      "canonicalFrameSha256s": []
+    },
+    {
+      "id": "compact-walk-partial-alpha",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "alpha-violation"
+      ],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 0,
+      "sourceSha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+      "canonicalSequenceSha256": null,
+      "canonicalFrameSha256s": []
+    },
+    {
+      "id": "compact-walk-pivot-drift",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:pivotAlignment"
+      ],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:loopOrTransition",
+        "missing-check:motionConsistency"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 4,
+      "sourceSha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+      "canonicalSequenceSha256": "562dba2f589723e2c850a6384d0c77421e10832fdfe9d7f7c1603631c8bfcc39",
+      "canonicalFrameSha256s": [
+        "89ff46167e28fbd6c551a0ef0d2c3dad683f784bf0bea78da6b0bbf6366627f9",
+        "3ca177af1e49ec73e1d616685742f206c6d13dc645605a390073bac3a6b6c710",
+        "3d54d069f6dd60a7ab7c27291fcd6214d63e3d3a67c3cbe49a9b0f79622d9560",
+        "bba69c5c4d8573c37f140be0b20fa09f9eb0fc3c3a6deb991f05ae2b505386eb"
+      ]
+    },
+    {
+      "id": "compact-walk-wrong-timing",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:frameSemantics"
+      ],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:loopOrTransition",
+        "missing-check:motionConsistency"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 4,
+      "sourceSha256": "2a7342530c2990b2ee2094190c8c4b4e1cb81c52745f3f37ac1a676a621c55cc",
+      "canonicalSequenceSha256": "562dba2f589723e2c850a6384d0c77421e10832fdfe9d7f7c1603631c8bfcc39",
+      "canonicalFrameSha256s": [
+        "89ff46167e28fbd6c551a0ef0d2c3dad683f784bf0bea78da6b0bbf6366627f9",
+        "3ca177af1e49ec73e1d616685742f206c6d13dc645605a390073bac3a6b6c710",
+        "3d54d069f6dd60a7ab7c27291fcd6214d63e3d3a67c3cbe49a9b0f79622d9560",
+        "bba69c5c4d8573c37f140be0b20fa09f9eb0fc3c3a6deb991f05ae2b505386eb"
+      ]
+    },
+    {
+      "id": "crawl-icon-crawl-04-robe",
+      "category": "item-icon",
+      "groupId": "crawl",
+      "familyId": "crawl-belted-robe",
+      "role": "train",
+      "status": "quarantine",
+      "hardFailures": [],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:inventoryReadability"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "b799ce6c3bc0a89bf7c4d41ab59efab1b20effca00eefbe56967bc5adbfc18a4",
+      "canonicalSequenceSha256": "561dfbfa41981a17828d3c54de445c9d3314732a6c4305497afe3d31c904ef9e",
+      "canonicalFrameSha256s": [
+        "38c1ad71664e278f9a8fc5de46443be0740974ec530790d33334ae619f99097e"
+      ]
+    },
+    {
+      "id": "crawl-icon-crawl-05-helmet",
+      "category": "item-icon",
+      "groupId": "crawl",
+      "familyId": "crawl-helmet",
+      "role": "train",
+      "status": "quarantine",
+      "hardFailures": [],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:inventoryReadability"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "07d20bad5505785c51f1e34c076af4a79527143d32946eca1ed072e57cb8257c",
+      "canonicalSequenceSha256": "d0042b59943a54da58ce4a8a45cf71ea89313ee3271e346698802bee8c8d5d3d",
+      "canonicalFrameSha256s": [
+        "700cbbee99914eb8bbc7ea54c33218bc3a7ca5866bf75b4a94ed09af0190fa7d"
+      ]
+    },
+    {
+      "id": "crawl-icon-crawl-08-coins",
+      "category": "item-icon",
+      "groupId": "crawl",
+      "familyId": "crawl-coins",
+      "role": "train",
+      "status": "quarantine",
+      "hardFailures": [],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:inventoryReadability"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "cfafd9371ef27c67dfa19f12c07d3b6e6eb4b56d425d13536b459991cc2185a0",
+      "canonicalSequenceSha256": "b9c65357c0f69e53771aebcca47ce27a340d2253c58413eac5139ea952a3fcb2",
+      "canonicalFrameSha256s": [
+        "27b55686a9a731ced828241c8e2937528fb5e5cb9c817101f169f3529e64902a"
+      ]
+    },
+    {
+      "id": "crawl-icon-crawl-14-crystal",
+      "category": "item-icon",
+      "groupId": "crawl",
+      "familyId": "crawl-crystal",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "invalid-pixel-contract"
+      ],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 0,
+      "sourceSha256": "b76687f69e2b01f253dd7059be7fcc8dbc4211f9ea1f9d723d27e17590f2afbf",
+      "canonicalSequenceSha256": null,
+      "canonicalFrameSha256s": []
+    },
+    {
+      "id": "crawl-icon-crawl-15-phial",
+      "category": "item-icon",
+      "groupId": "crawl",
+      "familyId": "crawl-glassy-phial",
+      "role": "train",
+      "status": "quarantine",
+      "hardFailures": [],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:inventoryReadability",
+        "missing-check:materialConsistency"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "eae25762e0aaa58a3d2c021d9a244b21b5ba114b8a1b5221c96769fb43738a66",
+      "canonicalSequenceSha256": "c9ff07f65707a7fa4bd873cbb99ff62985e92904d15ec81501c1f576992ace36",
+      "canonicalFrameSha256s": [
+        "43805ca20583eb8e49f04982cdbf52a681f8dfe18c35b0c63c35e2d00cab12b0"
+      ]
+    },
+    {
+      "id": "critic-height-split-granite",
+      "category": "prop",
+      "groupId": "env-objects",
+      "familyId": "rock",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 75,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "d29357fa0cb083acb846e5d7fcd2faca48b626514ced6bc44e027c673ec9a587",
+      "canonicalSequenceSha256": "b7c9fe22d6ef5764df59279f5349b7638e60d5096e428f9c0dbe8b513a3ad198",
+      "canonicalFrameSha256s": [
+        "e072f649623d30a085efe4be7690add17a9b6650a03fa3fb2a650f4b54e8e23b"
+      ]
+    },
+    {
+      "id": "critic-hue-old-oak",
+      "category": "vegetation",
+      "groupId": "env-objects",
+      "familyId": "tree",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "palette-violation"
+      ],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 0,
+      "sourceSha256": "091836ccff2ac870f22245b3e4395bd94035263bb811eed7f6831170462f4c3c",
+      "canonicalSequenceSha256": null,
+      "canonicalFrameSha256s": []
+    },
+    {
+      "id": "env-building-alder-market-house",
+      "category": "building",
+      "groupId": "env-objects",
+      "familyId": "modular-town",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 72,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "34b402d0667e6168250417fedc9c09a2b88c4aa49c3546700d1cb10385d6e256",
+      "canonicalSequenceSha256": "be04ad2847f49cba96c0a60cfc301d94a337f7d4befb68fea0211f4d5c3780be",
+      "canonicalFrameSha256s": [
+        "8ecd3d95def19a0f460e137e2d8e96f042d9ec2149e958356ad2ef4a8299f774"
+      ]
+    },
+    {
+      "id": "env-building-meadow-storehouse",
+      "category": "building",
+      "groupId": "env-objects",
+      "familyId": "modular-town",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 75,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "16519c499aac66dccc6b6363bc3436a6f1c9a9bcbfa2ced2b34531ad8557090d",
+      "canonicalSequenceSha256": "0cf8110f67a134c76c255cf6f3fb03c1b34a8447fa2a26d1751529f8239a57ad",
+      "canonicalFrameSha256s": [
+        "3288713727f4e093d11f93a63a7454c402f3084860da291720ef5dc818b3478d"
+      ]
+    },
+    {
+      "id": "env-building-willow-lane-cottage",
+      "category": "building",
+      "groupId": "env-objects",
+      "familyId": "modular-town",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 69,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "cf069abdfc70b8c30fc442aa725be748802cd88d0b5acbce86aac8307ef3e450",
+      "canonicalSequenceSha256": "7e40ad5a3153314e7e32ab9406218714c85f15016c90c577504cc5e945a589ca",
+      "canonicalFrameSha256s": [
+        "d3f772fa1a96af97ae5688d09c31cb0f7f43fcd7164fe863398c61e0736a113e"
+      ]
+    },
+    {
+      "id": "env-native-rock",
+      "category": "prop",
+      "groupId": "env-objects",
+      "familyId": "rock",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 72,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "2eb3ba9adf42482f7b3f097d2773c374a63442830e4524ac5cdd0327c7b43609",
+      "canonicalSequenceSha256": "a1b56f8566520a02f7addc35625a4f997a1fde604bbc15defd7827b49a3c0325",
+      "canonicalFrameSha256s": [
+        "937797c95c3902932d2424a7d039f17baaa8e40e972e631de52669c6db172536"
+      ]
+    },
+    {
+      "id": "env-native-tree",
+      "category": "vegetation",
+      "groupId": "env-objects",
+      "familyId": "tree",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 78,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "bc1d546023aaeef0f4cea4f154aaaafb37d461edb3ca1bc5fb3ea28fdda17c43",
+      "canonicalSequenceSha256": "ee9b70d99dab725a1d0529ca9b81c0207f924c515fa689e5cfa28697af9c447a",
+      "canonicalFrameSha256s": [
+        "29c153a50cfd7f9b57e33a8dac2682cb324f7c72712a6f5a7e2ff8d80d68f2a6"
+      ]
+    },
+    {
+      "id": "env-soil-sand-primary",
+      "category": "terrain",
+      "groupId": "env-calm-terrain",
+      "familyId": "soil-sand",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:textureRepetition"
+      ],
+      "missing": [
+        "independent-visual-review-missing"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 2,
+      "sourceSha256": "403946ed3ca3f0abdbf53467045367d3fab44d197e48101d489e6fe242866e70",
+      "canonicalSequenceSha256": "3ec8258ae0be1d848e4f8d8c34200d4b86b0eb21c3b93f860a8b8fc618f1b18e",
+      "canonicalFrameSha256s": [
+        "9aa1c96e83246387575e53604d1163dc3808c4aa430ac8e91c9aeb62f42fb2c5",
+        "e8a044937b3907bd86f967947f67563cf8bfcce7f76002b73f29fc8b447d2609"
+      ]
+    },
+    {
+      "id": "env-soil-sand-varied",
+      "category": "terrain",
+      "groupId": "env-calm-terrain",
+      "familyId": "soil-sand",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 72,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 4,
+      "sourceSha256": "c07014a9dc875d796b8e957b34c442c95fd8ee6382044c3097d75ea0268e852d",
+      "canonicalSequenceSha256": "8317101be156eff0effe2ba6de676f24d7797e8f3be92695f5745e18b5bc5985",
+      "canonicalFrameSha256s": [
+        "9aa1c96e83246387575e53604d1163dc3808c4aa430ac8e91c9aeb62f42fb2c5",
+        "f9372438a61f66a8af1afbf34203a5adce0b9dc5f509c91861394defaf70e8ce",
+        "e8a044937b3907bd86f967947f67563cf8bfcce7f76002b73f29fc8b447d2609",
+        "61ee29b68e6a1673280bc5908d34648a3edfffe8ed67343d244f32a549ae8849"
+      ]
+    },
+    {
+      "id": "env-stone-gravel-noise-control",
+      "category": "terrain",
+      "groupId": "env-calm-terrain",
+      "familyId": "stone-gravel",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:textureRepetition",
+        "technical-failure:transitionValidity"
+      ],
+      "missing": [
+        "independent-visual-review-missing"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 4,
+      "sourceSha256": "aa6e237956c8b2a9bb1e838aefc58b79d88ae7ab8ae7f45c3b21223d937c5c79",
+      "canonicalSequenceSha256": "48548d1c7030cd4d35f7708d290b134fa59899fa9b089d9010adc536a34e24e9",
+      "canonicalFrameSha256s": [
+        "53a4b1a45253dc2dc83d103f8652d2315f70482ba3a38dc54e46adcc19b24998",
+        "84a8a98f167cb0c65028f42e4fe22d164441f816f7c23ed2514261a28c23bc94",
+        "e9f33516b37c61395cd92a44555916723fcb9047a303619aca2543e2f4aba024",
+        "a78433a6da2846b6fb6578605336a8c89dbb0557353d0f1925aae0db4b1f8918"
+      ]
+    },
+    {
+      "id": "env-stone-gravel-primary",
+      "category": "terrain",
+      "groupId": "env-calm-terrain",
+      "familyId": "stone-gravel",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:textureRepetition"
+      ],
+      "missing": [
+        "independent-visual-review-missing"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 2,
+      "sourceSha256": "4df2c0af8932383e4c463ac26d8b1f2f700985fc9e06520e98da793adc4c09a0",
+      "canonicalSequenceSha256": "4412d5d97eaab9b7b29e770dff4f6c9705da2be9082eb3bd4dd4609b6396e7da",
+      "canonicalFrameSha256s": [
+        "c7ba4c598182d46da984cfe442bf1295e89be19a0b5962a0aa67be1d8b702f3d",
+        "b013014f80071d37e1256b677c73caa8aad5766bea9931058a6823577b83c8f6"
+      ]
+    },
+    {
+      "id": "env-stone-gravel-varied",
+      "category": "terrain",
+      "groupId": "env-calm-terrain",
+      "familyId": "stone-gravel",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 69,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 4,
+      "sourceSha256": "aa6e237956c8b2a9bb1e838aefc58b79d88ae7ab8ae7f45c3b21223d937c5c79",
+      "canonicalSequenceSha256": "f200c2930ea8c0aec87b060e1b83292b8e5968fd515ba312239e14c5aa20b7b6",
+      "canonicalFrameSha256s": [
+        "c7ba4c598182d46da984cfe442bf1295e89be19a0b5962a0aa67be1d8b702f3d",
+        "517941dc6418dea1edf706c4960b87b73f15825c2eff590d0ed56494d91b7c0d",
+        "b013014f80071d37e1256b677c73caa8aad5766bea9931058a6823577b83c8f6",
+        "512afac79a7f97d6387653213a73df2d3d05384d6e775a60a71750aacfff3148"
+      ]
+    },
+    {
+      "id": "native-quality-brookside-well",
+      "category": "prop",
+      "groupId": "env-objects",
+      "familyId": "brookside-native-well",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 78,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "91a9a16f3b6b8bebc7fb842eeff1226ee3bca54b805266bdee0174f155b67faf",
+      "canonicalSequenceSha256": "e94c2544f9e91b51bbf34120590855835f76dde3638593c9aca11ec721c25c6a",
+      "canonicalFrameSha256s": [
+        "818d5a73b13a4556159158666582b1b3638be438d0333de865a902b1e996d0e8"
+      ]
+    },
+    {
+      "id": "native-quality-harvest-stall",
+      "category": "prop",
+      "groupId": "env-objects",
+      "familyId": "harvest-native-stall",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 81,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "ee3dc8daaac87af33d3f167c5b723f399e3dee852520df5f47540bc29959f015",
+      "canonicalSequenceSha256": "c66ce3aa2742bcf46feef6d5b504b32f22add951da8a128e18d4b7acefee31e9",
+      "canonicalFrameSha256s": [
+        "cdf8e5cb63c0579fab075bcb412e511b9575f30dd560c1fed1f33e68645f8dd0"
+      ]
+    },
+    {
+      "id": "native-quality-hearthstone-shop",
+      "category": "building",
+      "groupId": "env-objects",
+      "familyId": "hearthstone-native-building",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 81,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "4750a61957a659cba401b8709218f27fee8bb311d66646a2cc7e2a982a903495",
+      "canonicalSequenceSha256": "033094fc44970d27b2ca5dbdf7b42f554b54125cefbedb29b10bed613430b6de",
+      "canonicalFrameSha256s": [
+        "73403b63c8aa96a7b53dd8b9ad9b8688121bbd8f932fc6d4383fcfe55a2722a1"
+      ]
+    },
+    {
+      "id": "native-quality-old-oak",
+      "category": "vegetation",
+      "groupId": "env-objects",
+      "familyId": "tree",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 81,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "cc79c602c9c736c6b096001a88d1b32d5ded6042eae633767bc1bfe34f00b8e8",
+      "canonicalSequenceSha256": "c1eb7cd3e30ac3a00c3fd5db3278e7ed7964a369ad1bfdb65c40f077cf5de848",
+      "canonicalFrameSha256s": [
+        "e590866099179b14b1f478403f6691e7415128329e95a6d8b8c8bbf3847353db"
+      ]
+    },
+    {
+      "id": "native-quality-split-granite",
+      "category": "prop",
+      "groupId": "env-objects",
+      "familyId": "rock",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 75,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "5e1f29ff65510e90ae5f95416ae12127bd5c58f28bbdec6b9512fcc4533122c2",
+      "canonicalSequenceSha256": "7eb753740f651edfdd1632e7b88a7a073381baa795a6f879acc59ae4aa6514b3",
+      "canonicalFrameSha256s": [
+        "ec9106e578b2d0be98e1ede8a64797e0b5df2c1ff1cf93035f263eb69581d70a"
+      ]
+    },
+    {
+      "id": "orc-neutral-duplicate-direction",
+      "category": "character",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "role": "test",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:directionConsistency"
+      ],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:anatomyConsistency"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+      "canonicalSequenceSha256": "b7aaa46993b5ac5b8997f5cd0e8787eacaaa24f4f622d77a376bd0aa34bcf8f1",
+      "canonicalFrameSha256s": [
+        "35141291c584e327b95c36d0c6b47ffc785c0c6028892e1c3b908baa5df4357a",
+        "3575c8d8c9d8125fb51cf0b4ab0b5173e5fcf180c0e919b80188862a3656aaa5",
+        "83903bef32c0685867809a72b3b0adc3f6a85c5bbaa8c30d95974e7ade84ca33",
+        "8c92a0cc224f3e89e8dd57c50724e60f2fbdb1a86905d674df10071f0fe71293",
+        "9d4961c7eda6fad04b2ba6c74dcfae7b56234c8ef16a7c24cbffb32c23c2dd8e",
+        "fdbddfee9bf88795290a7822fa15bf75ba451785e6b012b9d6e817299025d366",
+        "83903bef32c0685867809a72b3b0adc3f6a85c5bbaa8c30d95974e7ade84ca33",
+        "cc364b565130249e4d5d1a2297bf42c6e6346d611c039c0e098c49b8f6de769c"
+      ]
+    },
+    {
+      "id": "orc-neutral-native",
+      "category": "character",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "role": "test",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 78,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+      "canonicalSequenceSha256": "b3ff33971e51d4042ecf310d79a594e77f12e9edfce1c44a29c7b635a3896e45",
+      "canonicalFrameSha256s": [
+        "35141291c584e327b95c36d0c6b47ffc785c0c6028892e1c3b908baa5df4357a",
+        "3575c8d8c9d8125fb51cf0b4ab0b5173e5fcf180c0e919b80188862a3656aaa5",
+        "83903bef32c0685867809a72b3b0adc3f6a85c5bbaa8c30d95974e7ade84ca33",
+        "8c92a0cc224f3e89e8dd57c50724e60f2fbdb1a86905d674df10071f0fe71293",
+        "9d4961c7eda6fad04b2ba6c74dcfae7b56234c8ef16a7c24cbffb32c23c2dd8e",
+        "fdbddfee9bf88795290a7822fa15bf75ba451785e6b012b9d6e817299025d366",
+        "3793fa762ec32c8837d49920f66de8111b5a186d82f157f4a93303af7613d47f",
+        "cc364b565130249e4d5d1a2297bf42c6e6346d611c039c0e098c49b8f6de769c"
+      ]
+    },
+    {
+      "id": "orc-walk-missing-boots",
+      "category": "animation",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "role": "test",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:motionConsistency"
+      ],
+      "missing": [
+        "independent-visual-review-missing"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+      "canonicalSequenceSha256": "cb5302bf8adbe5b181fb99fe321355eabd7436c02064af5e085cc905f12cab2d",
+      "canonicalFrameSha256s": [
+        "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+        "fac4622e8872a3edce8cf7683ce7b5a3e648da4ee7e8bc17931fc5bf9991cc7c",
+        "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+        "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+        "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+        "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+        "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+        "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f"
+      ]
+    },
+    {
+      "id": "orc-walk-native",
+      "category": "animation",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "role": "test",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [
+        "missing-check:motionConsistency"
+      ],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 75,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+      "canonicalSequenceSha256": "65f705fb3bb7390f3a6eba71eb5bd45bdd0fd9f41de63be2c5915980fb598a86",
+      "canonicalFrameSha256s": [
+        "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+        "bf614f68f5fb5d82d03f509ecb1948f3b6b68ab4713ded62241faf1fc256351b",
+        "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+        "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+        "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+        "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+        "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+        "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f"
+      ]
+    },
+    {
+      "id": "orc-walk-palette-flicker",
+      "category": "animation",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "role": "test",
+      "status": "reject",
+      "hardFailures": [
+        "palette-violation"
+      ],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 0,
+      "sourceSha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+      "canonicalSequenceSha256": null,
+      "canonicalFrameSha256s": []
+    },
+    {
+      "id": "orc-walk-partial-alpha",
+      "category": "animation",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "role": "test",
+      "status": "reject",
+      "hardFailures": [
+        "alpha-violation"
+      ],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 0,
+      "sourceSha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+      "canonicalSequenceSha256": null,
+      "canonicalFrameSha256s": []
+    },
+    {
+      "id": "orc-walk-pivot-drift",
+      "category": "animation",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "role": "test",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:pivotAlignment"
+      ],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:motionConsistency"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+      "canonicalSequenceSha256": "65f705fb3bb7390f3a6eba71eb5bd45bdd0fd9f41de63be2c5915980fb598a86",
+      "canonicalFrameSha256s": [
+        "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+        "bf614f68f5fb5d82d03f509ecb1948f3b6b68ab4713ded62241faf1fc256351b",
+        "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+        "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+        "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+        "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+        "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+        "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f"
+      ]
+    },
+    {
+      "id": "orc-walk-wrong-timing",
+      "category": "animation",
+      "groupId": "broad-native-orc",
+      "familyId": "broad-native-orc",
+      "role": "test",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:frameSemantics"
+      ],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:motionConsistency"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "8fc8b6659a67c8c890ff89c95d5f911c917b2651878eb928493622b91587409e",
+      "canonicalSequenceSha256": "65f705fb3bb7390f3a6eba71eb5bd45bdd0fd9f41de63be2c5915980fb598a86",
+      "canonicalFrameSha256s": [
+        "8e8ef9f67da9b32efe6185810219eb865fbbf8fb0ebf97aed4d2798edb61446b",
+        "bf614f68f5fb5d82d03f509ecb1948f3b6b68ab4713ded62241faf1fc256351b",
+        "995c25a134bff542977a8aabad0957dfb7fa79fd70514e6cc4ef27453f6f5ce7",
+        "669011e1b076ec7e9f45e17cd33e28e1484e46e81b3361d055d1617655924749",
+        "fa0b2dad5a1feeffc0e6d0d33c3f1bfbfbdcd60c3afe20ca390d8a00fb817998",
+        "bc2270a406420e59dbeb5aa49e4664342413c687b6b362bf48fd17dabf049678",
+        "3f7973a2e994b37a96d7d77e471df1a409afabd933e45bb3fdc366635ddd0627",
+        "ecc80f3ca3f7d056c67fc38253476e63720f81ec882af5f6fcbc8a1a062c5e5f"
+      ]
+    },
+    {
+      "id": "orchard-neutral-duplicate-direction",
+      "category": "character",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "role": "validation",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:directionConsistency"
+      ],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:anatomyConsistency"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 4,
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalSequenceSha256": "26bf142786baa3b91ca19ed46e7f13beccd142823a66562d0b45abd6af0fd638",
+      "canonicalFrameSha256s": [
+        "5608c833b7c574b1b87d712ab3cd017c9d313991c363f231c1520e02ed19118a",
+        "77380e4c6a5c9510bc1a5b9df0fd97edd6b0edbc2a021c41cf6145818ba3d369",
+        "888e8776ff5a2ac24e1ef89ca948579e16a9325557be1adbca70a69f9dd8aa6a",
+        "77380e4c6a5c9510bc1a5b9df0fd97edd6b0edbc2a021c41cf6145818ba3d369"
+      ]
+    },
+    {
+      "id": "orchard-neutral-native",
+      "category": "character",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "role": "validation",
+      "status": "quarantine",
+      "hardFailures": [],
+      "missing": [
+        "independent-visual-review-missing"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 4,
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalSequenceSha256": "93c1e67d69c57bc651d998384d1438935736504963c151a2e2dd3fa41033a7a0",
+      "canonicalFrameSha256s": [
+        "5608c833b7c574b1b87d712ab3cd017c9d313991c363f231c1520e02ed19118a",
+        "77380e4c6a5c9510bc1a5b9df0fd97edd6b0edbc2a021c41cf6145818ba3d369",
+        "888e8776ff5a2ac24e1ef89ca948579e16a9325557be1adbca70a69f9dd8aa6a",
+        "47dcb41eb59de302f6af4d0690711dfbcce3dd53f3ec6ac467ace394c979a7c9"
+      ]
+    },
+    {
+      "id": "orchard-walk-contact-slip",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "role": "validation",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:motionConsistency"
+      ],
+      "missing": [
+        "independent-visual-review-missing"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalSequenceSha256": "0d97dac284249cb86841baec161c80247a8804e0a6cf2265203ec65e0402f312",
+      "canonicalFrameSha256s": [
+        "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+        "d1002f62e22ff161d2516374abe745a823eb0ee95addda447d49fdd804934a7b",
+        "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+        "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+        "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+        "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+        "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+        "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe"
+      ]
+    },
+    {
+      "id": "orchard-walk-missing-boots",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "role": "validation",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:motionConsistency"
+      ],
+      "missing": [
+        "independent-visual-review-missing"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalSequenceSha256": "21139ac8cb300ba8d00bb87d8e62adc417b14f0c0f279c186cf745d6dcb14390",
+      "canonicalFrameSha256s": [
+        "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+        "66634c0d2363b72be87711c3191d2eda969663c0759db165439f64266cb3bc70",
+        "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+        "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+        "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+        "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+        "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+        "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe"
+      ]
+    },
+    {
+      "id": "orchard-walk-native",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "role": "validation",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 75,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalSequenceSha256": "3fe07582e88cca0a9ae7bd20023351d76cb61bf25ed922e3e939324b7b198a71",
+      "canonicalFrameSha256s": [
+        "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+        "201ecd31b45010076f3d3a90d0efcd2f56416c1e9cccfcf17c8104e37eeb914e",
+        "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+        "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+        "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+        "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+        "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+        "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe"
+      ]
+    },
+    {
+      "id": "orchard-walk-palette-flicker",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "role": "validation",
+      "status": "reject",
+      "hardFailures": [
+        "palette-violation"
+      ],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 0,
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalSequenceSha256": null,
+      "canonicalFrameSha256s": []
+    },
+    {
+      "id": "orchard-walk-partial-alpha",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "role": "validation",
+      "status": "reject",
+      "hardFailures": [
+        "alpha-violation"
+      ],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 0,
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalSequenceSha256": null,
+      "canonicalFrameSha256s": []
+    },
+    {
+      "id": "orchard-walk-pivot-drift",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "role": "validation",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:pivotAlignment"
+      ],
+      "missing": [
+        "independent-visual-review-missing"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalSequenceSha256": "3fe07582e88cca0a9ae7bd20023351d76cb61bf25ed922e3e939324b7b198a71",
+      "canonicalFrameSha256s": [
+        "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+        "201ecd31b45010076f3d3a90d0efcd2f56416c1e9cccfcf17c8104e37eeb914e",
+        "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+        "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+        "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+        "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+        "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+        "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe"
+      ]
+    },
+    {
+      "id": "orchard-walk-wrong-loop",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "role": "validation",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:loopOrTransition"
+      ],
+      "missing": [
+        "independent-visual-review-missing"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalSequenceSha256": "3fe07582e88cca0a9ae7bd20023351d76cb61bf25ed922e3e939324b7b198a71",
+      "canonicalFrameSha256s": [
+        "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+        "201ecd31b45010076f3d3a90d0efcd2f56416c1e9cccfcf17c8104e37eeb914e",
+        "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+        "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+        "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+        "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+        "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+        "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe"
+      ]
+    },
+    {
+      "id": "orchard-walk-wrong-timing",
+      "category": "animation",
+      "groupId": "orchard-native-worker",
+      "familyId": "orchard-native-worker",
+      "role": "validation",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:frameSemantics"
+      ],
+      "missing": [
+        "independent-visual-review-missing"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "af63ba68653ae032a19d42b29742175f46e4b5361a5ae9035d29e24b2cc31dc3",
+      "canonicalSequenceSha256": "3fe07582e88cca0a9ae7bd20023351d76cb61bf25ed922e3e939324b7b198a71",
+      "canonicalFrameSha256s": [
+        "6bbba8ffb8e4f2d37fb5a1b56df5b6f0a0d87bb26542ccfa06bdefb268bafc21",
+        "201ecd31b45010076f3d3a90d0efcd2f56416c1e9cccfcf17c8104e37eeb914e",
+        "1680575df6d4b7e47bb6651be65618f30814b182de387a7c0145d23ca48bb796",
+        "581450ea6466f8eff9c3bf3efbec14199cfb5e8bb14bef62ef434b956008f1e0",
+        "15fe8fbd817f0ca64e7c0a10ce2ed9a05e6293db09dacb48cc3b25b3e55576a8",
+        "43c35f375decedd75b0e197a834f53a59182fbe25bf69aa7d8397cad0ee4de47",
+        "5ac046bb25e3fc1045d7f8d03c9812a9b844b658f50add5a9af30f51ce5fe72e",
+        "fd9d1b2ee537e75208d8bf0fe2545b2830713877da54766468560ee3d58568fe"
+      ]
+    },
+    {
+      "id": "reward-icon-idylwild-apple",
+      "category": "item-icon",
+      "groupId": "idylwild",
+      "familyId": "idylwild-food",
+      "role": "train",
+      "status": "rewarded-train",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": 85,
+      "rewardUnits": 85,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+      "canonicalSequenceSha256": "01b603bca83b2bea6a3947f266dc85c09c08a25bbf31e630fe141d228b37adcd",
+      "canonicalFrameSha256s": [
+        "db060fcccdf3877eaedacdae5d6171c642917993d9394682ddaf20cffc867af7"
+      ]
+    },
+    {
+      "id": "reward-icon-idylwild-cloth_robe",
+      "category": "item-icon",
+      "groupId": "idylwild",
+      "familyId": "idylwild-robe",
+      "role": "train",
+      "status": "rewarded-train",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": 85,
+      "rewardUnits": 85,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "738c7559fa82f23c4cd3de8b98f4431c2a16db8a33e869c04cd3013b6ec7d2db",
+      "canonicalSequenceSha256": "e9e71bd28d65d983da8b2707cc224cb73578860defd9376073a7436a75800392",
+      "canonicalFrameSha256s": [
+        "0873cbcac62fbdcc7dce98f3292086f4d221b1d8054549e3b13bb793ea07dc77"
+      ]
+    },
+    {
+      "id": "reward-icon-idylwild-iron_ingot",
+      "category": "item-icon",
+      "groupId": "idylwild",
+      "familyId": "idylwild-ingot",
+      "role": "train",
+      "status": "rewarded-train",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": 88,
+      "rewardUnits": 88,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+      "canonicalSequenceSha256": "e2611d60277c018f7e4bc8be4b63c3479bd68dafe36642d1bf372281e37b579d",
+      "canonicalFrameSha256s": [
+        "3e9fa14890b50ca2f30e4d783c675569dd53cb94ee1610532fc6e1408bb6687a"
+      ]
+    },
+    {
+      "id": "reward-icon-idylwild-log",
+      "category": "item-icon",
+      "groupId": "idylwild",
+      "familyId": "idylwild-log",
+      "role": "train",
+      "status": "rewarded-train",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": 88,
+      "rewardUnits": 88,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+      "canonicalSequenceSha256": "ccd783e528694530de5fc62d2a7b2d9c4d3611f7e1238044ee47b2d8e7601122",
+      "canonicalFrameSha256s": [
+        "03e11cf6ef6a77fa948403a9234babee58b6d056e3a466c3b3a5da046d371214"
+      ]
+    },
+    {
+      "id": "reward-icon-idylwild-mushroom",
+      "category": "item-icon",
+      "groupId": "idylwild",
+      "familyId": "idylwild-fungus",
+      "role": "train",
+      "status": "rewarded-train",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": 88,
+      "rewardUnits": 88,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+      "canonicalSequenceSha256": "85e30f770af407a4e41e29f512175eac98dd882790ff0aaf03d7756bc3b6f482",
+      "canonicalFrameSha256s": [
+        "8c5b044dcfbf94df53874268a2ba5fb4c1e5edb5bd540af5d6b6a5209987e167"
+      ]
+    },
+    {
+      "id": "reward-icon-idylwild-platemail_helmet",
+      "category": "item-icon",
+      "groupId": "idylwild",
+      "familyId": "idylwild-plate-helmet",
+      "role": "train",
+      "status": "rewarded-train",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": 85,
+      "rewardUnits": 85,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "738c7559fa82f23c4cd3de8b98f4431c2a16db8a33e869c04cd3013b6ec7d2db",
+      "canonicalSequenceSha256": "bdde9e74b74ca4936e776ec5292975bbb68703412c84335f255500258bd33e52",
+      "canonicalFrameSha256s": [
+        "33af1351a90c9c420eee73b3fb3dc7c1cee28663bf06627de63eff5c92b54678"
+      ]
+    },
+    {
+      "id": "reward-icon-idylwild-urn",
+      "category": "item-icon",
+      "groupId": "idylwild",
+      "familyId": "idylwild-urn",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [
+        "missing-check:materialConsistency"
+      ],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 82,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+      "canonicalSequenceSha256": "06c86de8d7701bec07f1070061c5a54cfc5ccdc44c8a2edd4f4069c33f117477",
+      "canonicalFrameSha256s": [
+        "6a994d04189239ea7dd4369301250254e59ee4398ace6db0942595297077a8ee"
+      ]
+    },
+    {
+      "id": "reward-icon-idylwild-wheat",
+      "category": "item-icon",
+      "groupId": "idylwild",
+      "familyId": "idylwild-wheat",
+      "role": "train",
+      "status": "quarantine",
+      "hardFailures": [],
+      "missing": [],
+      "policyReasons": [
+        "source-cap"
+      ],
+      "reviewScoreTenths": 85,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 1,
+      "sourceSha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+      "canonicalSequenceSha256": "77a7fa495834f20b37cfa6dc8cf9ffeeb0059712160f4b330afcf791a1449d6e",
+      "canonicalFrameSha256s": [
+        "94c513df6554d03382f1fd14ade8cf2752751fd7c03d1c0f54be20e93abc898d"
+      ]
+    },
+    {
+      "id": "tall-neutral-duplicate-direction",
+      "category": "character",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:directionConsistency"
+      ],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:anatomyConsistency"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 4,
+      "sourceSha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+      "canonicalSequenceSha256": "ddad5daafa02ecd90a457ca370e3bc3a963550f04397b0ff59d39dc3dc9ad7db",
+      "canonicalFrameSha256s": [
+        "c43fd46f52f5f0f1a3f0e02a859ebff6b6da88b5e565a182a88bef27b6f97220",
+        "d014490f46f0a38d65b1bbf436e38839b575a0cad25c23740c0334aa51b70ad8",
+        "9f34ee6662659bee17c42813051bd232238aa160b7d8e33d24f6cb4f80a1fce6",
+        "d014490f46f0a38d65b1bbf436e38839b575a0cad25c23740c0334aa51b70ad8"
+      ]
+    },
+    {
+      "id": "tall-neutral-native",
+      "category": "character",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "quarantine",
+      "hardFailures": [],
+      "missing": [
+        "independent-visual-review-missing"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 4,
+      "sourceSha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+      "canonicalSequenceSha256": "6ebe27e8d485e6be7dd932a1faa2d097a3d4a807acda990fe0214edbfe29e5bf",
+      "canonicalFrameSha256s": [
+        "c43fd46f52f5f0f1a3f0e02a859ebff6b6da88b5e565a182a88bef27b6f97220",
+        "d014490f46f0a38d65b1bbf436e38839b575a0cad25c23740c0334aa51b70ad8",
+        "9f34ee6662659bee17c42813051bd232238aa160b7d8e33d24f6cb4f80a1fce6",
+        "5136583961126554e89bd0f6eed1f8ebfcd518166ff270cf3074d03dec9daa35"
+      ]
+    },
+    {
+      "id": "tall-walk-missing-boots",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:motionConsistency"
+      ],
+      "missing": [
+        "independent-visual-review-missing"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+      "canonicalSequenceSha256": "99d1ff4a39f869f8aab963a7d5eb596358cffd82609b5e9d663b804f03a90d91",
+      "canonicalFrameSha256s": [
+        "5b6207167a0eba00c8754a321d56825614417147d81c6618aca12b0a0a10c861",
+        "d4e3896ded4c2bda89280f438d9c9ecd35afad1e2c2d13b23f5d652394bc43a1",
+        "4c224c38184ea736a2008b083daba09a5e458da1c516c5134ce1949945a9f63f",
+        "6e07454b18870f1bd262ab8a4343c850386586c5a0cfbe034bc9d0e389fcb44b",
+        "acfca496f7d11a5bde4ce301d63a18af094446717ffb1a36eae736a5e0025134",
+        "0272ef4a2ff8a06aca26ceae170fd67d8c3d977be8aea19c61d505868a953dc5",
+        "04d81a322342629493656a804cb1c11cb44a536cf5fad707af358943f1e516e6",
+        "853449b90b80f65e4d24f6866d1337df5da8edc1190d40f24714c43d0d9d2d4b"
+      ]
+    },
+    {
+      "id": "tall-walk-native",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [],
+      "missing": [
+        "missing-check:motionConsistency"
+      ],
+      "policyReasons": [
+        "visual-score-below-threshold"
+      ],
+      "reviewScoreTenths": 60,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+      "canonicalSequenceSha256": "f4cd438426992ca573c658a714965f3dd9aeb429bd6d913d19804c4c14af9a16",
+      "canonicalFrameSha256s": [
+        "5b6207167a0eba00c8754a321d56825614417147d81c6618aca12b0a0a10c861",
+        "25c210f8396a39e95d83e25779187ea0c1d1f23cd9c23420fbc4a99dfd5d1f0f",
+        "4c224c38184ea736a2008b083daba09a5e458da1c516c5134ce1949945a9f63f",
+        "6e07454b18870f1bd262ab8a4343c850386586c5a0cfbe034bc9d0e389fcb44b",
+        "acfca496f7d11a5bde4ce301d63a18af094446717ffb1a36eae736a5e0025134",
+        "0272ef4a2ff8a06aca26ceae170fd67d8c3d977be8aea19c61d505868a953dc5",
+        "04d81a322342629493656a804cb1c11cb44a536cf5fad707af358943f1e516e6",
+        "853449b90b80f65e4d24f6866d1337df5da8edc1190d40f24714c43d0d9d2d4b"
+      ]
+    },
+    {
+      "id": "tall-walk-palette-flicker",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "palette-violation"
+      ],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 0,
+      "sourceSha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+      "canonicalSequenceSha256": null,
+      "canonicalFrameSha256s": []
+    },
+    {
+      "id": "tall-walk-partial-alpha",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "alpha-violation"
+      ],
+      "missing": [],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 0,
+      "sourceSha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+      "canonicalSequenceSha256": null,
+      "canonicalFrameSha256s": []
+    },
+    {
+      "id": "tall-walk-pivot-drift",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:pivotAlignment"
+      ],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:motionConsistency"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+      "canonicalSequenceSha256": "f4cd438426992ca573c658a714965f3dd9aeb429bd6d913d19804c4c14af9a16",
+      "canonicalFrameSha256s": [
+        "5b6207167a0eba00c8754a321d56825614417147d81c6618aca12b0a0a10c861",
+        "25c210f8396a39e95d83e25779187ea0c1d1f23cd9c23420fbc4a99dfd5d1f0f",
+        "4c224c38184ea736a2008b083daba09a5e458da1c516c5134ce1949945a9f63f",
+        "6e07454b18870f1bd262ab8a4343c850386586c5a0cfbe034bc9d0e389fcb44b",
+        "acfca496f7d11a5bde4ce301d63a18af094446717ffb1a36eae736a5e0025134",
+        "0272ef4a2ff8a06aca26ceae170fd67d8c3d977be8aea19c61d505868a953dc5",
+        "04d81a322342629493656a804cb1c11cb44a536cf5fad707af358943f1e516e6",
+        "853449b90b80f65e4d24f6866d1337df5da8edc1190d40f24714c43d0d9d2d4b"
+      ]
+    },
+    {
+      "id": "tall-walk-wrong-timing",
+      "category": "animation",
+      "groupId": "profile-native-body",
+      "familyId": "profile-native-body",
+      "role": "train",
+      "status": "reject",
+      "hardFailures": [
+        "technical-failure:frameSemantics"
+      ],
+      "missing": [
+        "independent-visual-review-missing",
+        "missing-check:motionConsistency"
+      ],
+      "policyReasons": [],
+      "reviewScoreTenths": null,
+      "rewardUnits": 0,
+      "verifiedArtifacts": 8,
+      "sourceSha256": "f1aed393ac3d4edbd4b0a8c0930c7b3434d05b06252a0cdf39fb92f0e50e5235",
+      "canonicalSequenceSha256": "f4cd438426992ca573c658a714965f3dd9aeb429bd6d913d19804c4c14af9a16",
+      "canonicalFrameSha256s": [
+        "5b6207167a0eba00c8754a321d56825614417147d81c6618aca12b0a0a10c861",
+        "25c210f8396a39e95d83e25779187ea0c1d1f23cd9c23420fbc4a99dfd5d1f0f",
+        "4c224c38184ea736a2008b083daba09a5e458da1c516c5134ce1949945a9f63f",
+        "6e07454b18870f1bd262ab8a4343c850386586c5a0cfbe034bc9d0e389fcb44b",
+        "acfca496f7d11a5bde4ce301d63a18af094446717ffb1a36eae736a5e0025134",
+        "0272ef4a2ff8a06aca26ceae170fd67d8c3d977be8aea19c61d505868a953dc5",
+        "04d81a322342629493656a804cb1c11cb44a536cf5fad707af358943f1e516e6",
+        "853449b90b80f65e4d24f6866d1337df5da8edc1190d40f24714c43d0d9d2d4b"
+      ]
+    }
+  ]
+}

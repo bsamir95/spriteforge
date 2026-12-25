@@ -1,0 +1,53 @@
+{
+  "scope": "Actual game-size optional material alternatives in cloned scene; explicitly expanded two palette swatches, original style unchanged; no production apply or automatic quality score.",
+  "beforeHash": "8d4ca4e79f2a09bcfb8936f978a1b7efac647be1a989bb8bcb6801a3cc48045a",
+  "afterHash": "f0a710c11ebdcf30d99d610050f3663ffc1d35347faf9db3e82d0f26b9fae700",
+  "changedPixels": 763,
+  "placements": [
+    {
+      "name": "tree",
+      "oldId": "73efa1a1-22c",
+      "x": 46,
+      "y": 235,
+      "width": 64,
+      "height": 80,
+      "anchor": [
+        32,
+        70
+      ],
+      "baseline": "sample/native-quality/tree/old-oak.sfasset.zip",
+      "project": "sample/critic-refinement/material-hue/tree-preview.spriteforge",
+      "candidateName": "Oak · authored hue alternatives",
+      "candidatePng": "sample/critic-refinement/material-hue/tree-expanded-preview.png",
+      "basePng": "091836ccff2ac870f22245b3e4395bd94035263bb811eed7f6831170462f4c3c",
+      "candidatePngSha256": "42b7079875cbe739f08edac20dd5e31bfcf1e8a70c2ba465cc002bad3ef0ffc0",
+      "changedPixels": 700
+    },
+    {
+      "name": "rock",
+      "oldId": "0ea42091-ebe",
+      "x": 352,
+      "y": 286,
+      "width": 40,
+      "height": 32,
+      "anchor": [
+        20,
+        25
+      ],
+      "baseline": "sample/native-quality/rock/candidate.sfasset.zip",
+      "project": "sample/critic-refinement/height-normal/height-study.spriteforge",
+      "candidateName": "Optional authored height relief",
+      "candidatePng": "sample/critic-refinement/height-normal/rock-relief.png",
+      "basePng": "d29357fa0cb083acb846e5d7fcd2faca48b626514ced6bc44e027c673ec9a587",
+      "candidatePngSha256": "cc9375ad720d70ebcfb02ae34f150f22d9c7ca2fe0bac96ea877f0589c296b8f",
+      "changedPixels": 63
+    }
+  ],
+  "newSwatches": [
+    "#4e8159",
+    "#8a9e57"
+  ],
+  "originalUnchanged": true,
+  "collisionAndTerrainUnchanged": true,
+  "portableExact": true
+}
