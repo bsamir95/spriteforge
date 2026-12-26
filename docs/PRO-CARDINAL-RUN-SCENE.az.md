@@ -16,3 +16,18 @@ Mərhələ D, baza `405f7c3`. Əvvəlki seçim yalnız səkkiz istiqamət üçü
 - `CHROMIUM=/tmp/chromium node tests/fixtures/scene-cardinal-run-engine.mjs` hər iki mühərrik üzrə təkrarlana bilən testdir; diaqnostik olaraq `SF_RUN_COUNTS=4` və ya `8`, `SF_RUN_PHASER_ONLY=1` seçilə bilər. Mexaniki marker fixture bədii personaj keyfiyyətinin sübutu deyil.
 
 Bu yalnız native authored Run-u scene playback-a çatdıran funksional uyğunluq düzəlişidir. Səkkiz istiqamət tələb edən carry/field, avtomatik diaqonallar və personajın anatomiyası ayrıca mövzudur.
+
+## Əlavə faktiki legacy səkkiz istiqamət sübutu
+
+Eyni səkkiz görünüşlü editable fixture əvvəlki `dfe8639` (405f7c3 ilə əlaqəli scene core fayllarında diff yoxdur) və yeni `8d3994d` checkout-da ixrac edildi. Bütün dörd tam ZIP **bayt səviyyəsində eyni** oldu:
+
+| Hədəf | Run | SHA-256 |
+|---|---|---|
+| Godot | söndürülmüş | `4ee3ded952acbac37cc030896051b3e24e8062906e6bdfed26cb11c5c5e92c44` |
+| Phaser | söndürülmüş | `c9f5357fa0b9736b00270a77c8512fb9366b81232ede0fde6d12e84bd9d16b8b` |
+| Godot | aktiv | `4d2e1c575658f8f97db118c540822f4c3184e24be2d4511d8dc65a10b9c8cc83` |
+| Phaser | aktiv | `177a56da97837eeaa6b494753b0c8e8eae2c7df27a85edf9bee92af6a9f76940` |
+
+Həqiqi Godot 4.8 + Phaser Chromium legacy Run runtime sağ və aşağı-sağ istiqamətlərində əlavə keçdi. Phaser sağ Walk6/Run12, aşağı-sağ Walk(4.24264,2.12132)/Run(8.48528,4.24264), düzgün Y proyeksiya, authored frame order `0,1,2,0`, Shift və Idle/collision. Godot 60 physics tick-də analoji nəticə, Shift keçidində bir yeriş tick-i, x≈5.0006-da blok, Idle. Sınaq 8 istiqamətin hamısı üçün actual runtime iddiası deyil (8 istiqamətin klip və arxiv pariteti fokus testində yoxlanıb).
+
+Mərhələ D-nin birləşmiş real 384×320 səhnə sübutu ayrıca `sample/pro-reference-environment-combined/runtime-REPORT.az.md` sənədində, təkrar icra skriptləri `scripts/pro-reference-environment-combined/` daxilində saxlanıb.

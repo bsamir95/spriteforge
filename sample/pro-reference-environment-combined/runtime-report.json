@@ -1,0 +1,549 @@
+{
+  "inputSha256": "df222d882340521b7062d98be4636990f1d6224ca35b32cdfe558374dc946ac2",
+  "sourceCommit": "6ca352b",
+  "scope": "Actual editable scene with existing native compact player and wind grass; no new art.",
+  "export": {
+    "oldAssetsRawExact": 32,
+    "playerFrameOccurrences": 60,
+    "grassFrameOccurrences": 80,
+    "terrainAndPropsUnchanged": true,
+    "sourceUnchanged": true,
+    "nativeExportExact": true,
+    "sceneId": "2dfa5429-199"
+  },
+  "godot": {
+    "blockedClip": "left_idle",
+    "blockedX": 5.00239849090576,
+    "grass": [
+      {
+        "frame": 4,
+        "hash": "479989a83396368e819ea47496d277e4fbc7d676e3cdae76afb3fbf8d2f46fe0",
+        "index": 10
+      },
+      {
+        "frame": 6,
+        "hash": "1532d4a23d2222844d290e7023ba5cce776122a99224cc33b88051a158226f39",
+        "index": 11
+      },
+      {
+        "frame": 0,
+        "hash": "e6f984ab635d17e8141a19f9fe50c9ab753d2cd3a3aeb0cf835b6bff7b4d120a",
+        "index": 12
+      },
+      {
+        "frame": 5,
+        "hash": "f9a32e1c831d26592244dba1b2b94e6d5551df20507194b9c7ff249a744142a9",
+        "index": 13
+      },
+      {
+        "frame": 7,
+        "hash": "1ee5bf33035a8997bd656fedb06b5bb8e71b0b56792f4148c07638e1e069d858",
+        "index": 14
+      },
+      {
+        "frame": 0,
+        "hash": "5d62cbfe55caa40bb2a0610c7a0e89433929eccdb5984f726a2fe16ad9cdb7c4",
+        "index": 15
+      },
+      {
+        "frame": 5,
+        "hash": "7e4a14a18e20a9c42bf2ab1430bb8fe17073ee5f9a720f6f76dc1c89bbcc09e9",
+        "index": 16
+      },
+      {
+        "frame": 7,
+        "hash": "b7e1411027bd82432b9dd045b5779549447811163caeb884e4c93e05ad91a6f4",
+        "index": 17
+      },
+      {
+        "frame": 1,
+        "hash": "6984e5b932b316b11502926c4343feed8a94498be249a17556c6b7019384b39b",
+        "index": 18
+      },
+      {
+        "frame": 3,
+        "hash": "f359f701ee7622dac4fe7236ed3eb7efa69911541b8d4f25e9bc7efe186e5471",
+        "index": 19
+      }
+    ],
+    "grassChanged": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "rows": [
+      {
+        "frames": {
+          "0": "ccfff8b9543c1479e363e307c49056edb38c0fb4733ce5a9c1cbef6d33dcba7a",
+          "1": "cf79693d41c13ee47c1804eb9d92433ed914648d4f1677157684486585708b60",
+          "2": "054896ee081e203bb11da3f03917f198f1ae949113cd685e4e63c7dbc81940e4",
+          "3": "45f980ea6ea5d7bb7ab1401de3379586d7aa7c75e9e646b0a877b35f45ebf530",
+          "4": "8d8377693506f589b770e7853000480cfd67878d2cdef1e6dc482643aae813cc",
+          "5": "5d1593fd29928e534677b406853d47f1b5ba25215aa04ee4b2c3090d9df56116"
+        },
+        "released": "right_idle",
+        "run": [
+          18.7333984375,
+          0
+        ],
+        "runClip": "right_run",
+        "shift": true,
+        "walk": [
+          4.99992370605469,
+          0
+        ],
+        "walkClip": "right_walk",
+        "walkFrame": 2,
+        "walkHash": "b683a4114d1a72fdf8580e070fbadffcfd1990dc4c7bdad101d5399bdbd6d044"
+      },
+      {
+        "frames": {
+          "0": "ac92f5ad3abc476db659a8720139dfdcc2fe399a32e093ef303aaf014b446213",
+          "1": "35211e96cbe26e16ffe6dd0e4a68e64c79be185f2850f72ac87a5bdc9010a021",
+          "2": "68ac1c71f7278f091ba7e046e77a1d02998df1a6a83a3fc85df28b0cdb54d1d8",
+          "3": "2497af8924563d3fe266011549accceac649a57f695f9513aacfc7b293bd474a",
+          "4": "8033c4c3b0792b15204ee79f4cd58dbd4df2d756fddd7242e1c755ae16267549",
+          "5": "ef99cd8ab078df7a84eab87cbbe83d00aba7b016505912465905ee3d1e978013"
+        },
+        "released": "down_idle",
+        "run": [
+          0,
+          18.7333984375
+        ],
+        "runClip": "down_run",
+        "shift": true,
+        "walk": [
+          0,
+          4.99992370605469
+        ],
+        "walkClip": "down_walk",
+        "walkFrame": 2,
+        "walkHash": "8fba11f7424a868b3d74d7a72849bc0255d86ccb4dc0f67cab06cf6d4e91762f"
+      },
+      {
+        "frames": {
+          "0": "083aa7b176bc06d365d19fda154879b2248c9b83f7b0b96fd2633e88a50f99f1",
+          "1": "0edbabc2abd0fbcbacdbd3876f755857ec312928a1ff4e279a421650757bd67d",
+          "2": "7654b71c320538845f55531cf32d57f61e48c4fb4afa54c705f2a65cd9f4793d",
+          "3": "4073d0b4c2122ad3784e6c93eb16982272b6a913c080bb28b00d5e9c3b66489b",
+          "4": "2aeda50735312577a90e022b5db04c8acbcdc0435a433f611eaf74ed9408f428",
+          "5": "6f6025da37d19ff3d12e5cf7613d5bba4577ea684d97eb132858ce8fefe23e40"
+        },
+        "released": "left_idle",
+        "run": [
+          -18.7333984375,
+          0
+        ],
+        "runClip": "left_run",
+        "shift": true,
+        "walk": [
+          -4.99992370605469,
+          0
+        ],
+        "walkClip": "left_walk",
+        "walkFrame": 2,
+        "walkHash": "6e4d7e02e0408c9f01fdfa0e71698eb0137bb6d1350e1aed8394b100e1725dbe"
+      },
+      {
+        "frames": {
+          "0": "5c36852b7ec94dbda98c8c47a76e8d5a3b1e081ee7806efb734fe73b38bb8112",
+          "1": "f59e0fc63fc2e029ab288084b7089620234247b79b3f84ba3f72d84febf04680",
+          "2": "ea490d45553b9fe8b760f9681f9fb45b7f5fa95fcad0f5091bd423a8b567f9f1",
+          "3": "66626a3f401109f016379c4d82264616f7ec45e7c6a8ebc1f2e27d4cfea7306c",
+          "4": "016ea14706f30b2b90685f5f87d25fe7bd3290ca759af07be60928b12314753b",
+          "5": "22934316b39cba6e56b0ab7d1093414eff7c4c4db9b9652567c6f461400ce2b2"
+        },
+        "released": "up_idle",
+        "run": [
+          0,
+          -18.7333984375
+        ],
+        "runClip": "up_run",
+        "shift": true,
+        "walk": [
+          0,
+          -4.99992370605469
+        ],
+        "walkClip": "up_walk",
+        "walkFrame": 2,
+        "walkHash": "d09d34dcfce56ff5e8d54572677d825128a8b7ec904447fdc78e5971e298eff2"
+      }
+    ],
+    "importDiagnostics": [
+      {
+        "name": "player-33.png",
+        "hash": "b683a4114d1a72fdf8580e070fbadffcfd1990dc4c7bdad101d5399bdbd6d044",
+        "rawExportHash": "c0caae7999e883ea1b3690f6418a21d544873c6552abbd6efca77fee09c12bf8",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 358
+      },
+      {
+        "name": "player-39.png",
+        "hash": "ccfff8b9543c1479e363e307c49056edb38c0fb4733ce5a9c1cbef6d33dcba7a",
+        "rawExportHash": "e156eb3cdfb16a363403a132f4bb8b3bebe5314b37ef36f2d22cecc8069cd381",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 462
+      },
+      {
+        "name": "player-40.png",
+        "hash": "cf79693d41c13ee47c1804eb9d92433ed914648d4f1677157684486585708b60",
+        "rawExportHash": "2de149bd948914a595e35b17502cdc17305045049f35fa709c38fc64c38b2bcc",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 396
+      },
+      {
+        "name": "player-41.png",
+        "hash": "054896ee081e203bb11da3f03917f198f1ae949113cd685e4e63c7dbc81940e4",
+        "rawExportHash": "096658b192e6e9357b4c86aeb84fb1ef93d5c7e0b8ddee3c162004f24966afb3",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 389
+      },
+      {
+        "name": "player-42.png",
+        "hash": "45f980ea6ea5d7bb7ab1401de3379586d7aa7c75e9e646b0a877b35f45ebf530",
+        "rawExportHash": "1f087f751405d23b2a7804aaa45262e674724d4519466f5993d156a9c9d7edea",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 486
+      },
+      {
+        "name": "player-43.png",
+        "hash": "8d8377693506f589b770e7853000480cfd67878d2cdef1e6dc482643aae813cc",
+        "rawExportHash": "aeef3cd48e9bed86c937ef577aba8e7f082099057a5fea4db9eca124db851a9e",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 393
+      },
+      {
+        "name": "player-44.png",
+        "hash": "5d1593fd29928e534677b406853d47f1b5ba25215aa04ee4b2c3090d9df56116",
+        "rawExportHash": "d587c35e23c9c1c45d13419dcccb2fa2ed22f90b6158ee0c3d8c7fad76d64325",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 401
+      },
+      {
+        "name": "player-3.png",
+        "hash": "8fba11f7424a868b3d74d7a72849bc0255d86ccb4dc0f67cab06cf6d4e91762f",
+        "rawExportHash": "a83214815619dc8901f3032b5a09bc26e3ed1c5c034b70f8e43a85ff96769078",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 398
+      },
+      {
+        "name": "player-9.png",
+        "hash": "ac92f5ad3abc476db659a8720139dfdcc2fe399a32e093ef303aaf014b446213",
+        "rawExportHash": "ef0a1a643f1553ebe044ea844fd873ba50b0cee0103569e9df8b89940df24ee4",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 413
+      },
+      {
+        "name": "player-10.png",
+        "hash": "35211e96cbe26e16ffe6dd0e4a68e64c79be185f2850f72ac87a5bdc9010a021",
+        "rawExportHash": "89b04d3160787fd1d485d6bef90dfd62311023ee46bc3cd8f257f688df8ce19e",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 395
+      },
+      {
+        "name": "player-11.png",
+        "hash": "68ac1c71f7278f091ba7e046e77a1d02998df1a6a83a3fc85df28b0cdb54d1d8",
+        "rawExportHash": "782278ac38065829d128977fd9d745b3d27ab2c828651f875b952e3338fa6482",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 407
+      },
+      {
+        "name": "player-12.png",
+        "hash": "2497af8924563d3fe266011549accceac649a57f695f9513aacfc7b293bd474a",
+        "rawExportHash": "98f5b526f797c937572f7392739242a56033a85faf4392498eb8bb5bade4b33d",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 408
+      },
+      {
+        "name": "player-13.png",
+        "hash": "8033c4c3b0792b15204ee79f4cd58dbd4df2d756fddd7242e1c755ae16267549",
+        "rawExportHash": "7468cea7cfb5692ca14916665e27c5e534639e0d2aa187c3adcc27bcca17ff9f",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 396
+      },
+      {
+        "name": "player-14.png",
+        "hash": "ef99cd8ab078df7a84eab87cbbe83d00aba7b016505912465905ee3d1e978013",
+        "rawExportHash": "9e7fff90b696c80a1e16faf0049f41a0f38afcf314747c25f90900b679508d2a",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 412
+      },
+      {
+        "name": "player-18.png",
+        "hash": "6e4d7e02e0408c9f01fdfa0e71698eb0137bb6d1350e1aed8394b100e1725dbe",
+        "rawExportHash": "78d1efe03e1fbf9ca2597a86be1c9c58d91481f111c422e7c15a237e612c9e3a",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 358
+      },
+      {
+        "name": "player-24.png",
+        "hash": "083aa7b176bc06d365d19fda154879b2248c9b83f7b0b96fd2633e88a50f99f1",
+        "rawExportHash": "56457f64986e2a195507794e0fc5d2630f3b24a782cdf3619dfe17c0f9c34f6c",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 462
+      },
+      {
+        "name": "player-25.png",
+        "hash": "0edbabc2abd0fbcbacdbd3876f755857ec312928a1ff4e279a421650757bd67d",
+        "rawExportHash": "e6d4d3a1a6d7bcd55de6a452a072cb5e83ed2ff0ebb5c637bf0f45fa9ed390de",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 396
+      },
+      {
+        "name": "player-26.png",
+        "hash": "7654b71c320538845f55531cf32d57f61e48c4fb4afa54c705f2a65cd9f4793d",
+        "rawExportHash": "bbd91ff246a6cf6cf52b81f1c5fbd94aadf47f204d759c2a502bb350606b7d8c",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 389
+      },
+      {
+        "name": "player-27.png",
+        "hash": "4073d0b4c2122ad3784e6c93eb16982272b6a913c080bb28b00d5e9c3b66489b",
+        "rawExportHash": "d001dd7142b475e2d7815912414da7f6096b83b46274b4a1856ff5163e7bf239",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 486
+      },
+      {
+        "name": "player-28.png",
+        "hash": "2aeda50735312577a90e022b5db04c8acbcdc0435a433f611eaf74ed9408f428",
+        "rawExportHash": "5dfee962b9cff7e15446e91e620bec29f433b64bdf0918031643b641984a8baa",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 393
+      },
+      {
+        "name": "player-29.png",
+        "hash": "6f6025da37d19ff3d12e5cf7613d5bba4577ea684d97eb132858ce8fefe23e40",
+        "rawExportHash": "1f1214b295aaa8cc66bc8fd4154204430c8c75d03f2b9ec85748f8a14fc5ef52",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 401
+      },
+      {
+        "name": "player-48.png",
+        "hash": "d09d34dcfce56ff5e8d54572677d825128a8b7ec904447fdc78e5971e298eff2",
+        "rawExportHash": "b683e741c2c9d6ee25fa928cf5d4cf51867158b31b7aa58006740ca8acf56a17",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 397
+      },
+      {
+        "name": "player-54.png",
+        "hash": "5c36852b7ec94dbda98c8c47a76e8d5a3b1e081ee7806efb734fe73b38bb8112",
+        "rawExportHash": "4aec6b9dbd08aca7c10c26e4553988b5cdfcba78c31848468a079ae0a48fc41e",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 409
+      },
+      {
+        "name": "player-55.png",
+        "hash": "f59e0fc63fc2e029ab288084b7089620234247b79b3f84ba3f72d84febf04680",
+        "rawExportHash": "d21d6ebb937925ca51bc2ffef0870e15b300b741cb4b4437a17a272f77c87ff9",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 405
+      },
+      {
+        "name": "player-56.png",
+        "hash": "ea490d45553b9fe8b760f9681f9fb45b7f5fa95fcad0f5091bd423a8b567f9f1",
+        "rawExportHash": "68128309bf042ab3444016b63a03227302b550fe4b3d7029ac14aa1567956f02",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 401
+      },
+      {
+        "name": "player-57.png",
+        "hash": "66626a3f401109f016379c4d82264616f7ec45e7c6a8ebc1f2e27d4cfea7306c",
+        "rawExportHash": "674e23d0a2dd49d2478cd5a65344369c7b5c5a337d146772a0ea4ac3edd0afd8",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 412
+      },
+      {
+        "name": "player-58.png",
+        "hash": "016ea14706f30b2b90685f5f87d25fe7bd3290ca759af07be60928b12314753b",
+        "rawExportHash": "107cb76de194de5a0efa820c6c39a351ae583b72c01c2f3396781e264e72d61f",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 404
+      },
+      {
+        "name": "player-59.png",
+        "hash": "22934316b39cba6e56b0ab7d1093414eff7c4c4db9b9652567c6f461400ce2b2",
+        "rawExportHash": "8aea5d43f44f5d375201ba4f6a5c6b74b6c879cd6c81bac7f37bc0695adeb122",
+        "changedVisible": 0,
+        "changedAlpha": 0,
+        "changedHiddenRGB": 398
+      }
+    ]
+  },
+  "phaser": {
+    "rows": [
+      {
+        "facing": "right",
+        "walkVelocity": [
+          20.00000000000057,
+          0
+        ],
+        "runVelocity": [
+          48.00000000000068,
+          0
+        ],
+        "walkSampleFrames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "runSampleFrames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "facing": "down",
+        "walkVelocity": [
+          0,
+          20.00000000000057
+        ],
+        "runVelocity": [
+          0,
+          48.00000000000068
+        ],
+        "walkSampleFrames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "runSampleFrames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "facing": "left",
+        "walkVelocity": [
+          -20.00000000000057,
+          0
+        ],
+        "runVelocity": [
+          -48.00000000000068,
+          0
+        ],
+        "walkSampleFrames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "runSampleFrames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "facing": "up",
+        "walkVelocity": [
+          0,
+          -20.00000000000057
+        ],
+        "runVelocity": [
+          0,
+          -48.00000000000068
+        ],
+        "walkSampleFrames": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "runSampleFrames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "blockedX": 5,
+    "blockedClip": "idle",
+    "grassChanged": 2,
+    "nativeScreenshot": [
+      384,
+      320
+    ],
+    "actualCaptureFrames": 17,
+    "captureIntervalsMs": [
+      112,
+      106,
+      115,
+      106,
+      110,
+      117,
+      105,
+      107,
+      115,
+      108,
+      106,
+      105,
+      101,
+      110,
+      102,
+      112,
+      120
+    ],
+    "nativeGrassFramebufferSamples": 27,
+    "fullLoopsNotClaimed": true,
+    "errors": []
+  },
+  "capture": {
+    "captureFrames": 17,
+    "encodedFrameCount": 17,
+    "paletteColors": 123,
+    "gifDecodedRgbExact": true,
+    "durationMs": 1870,
+    "loop": false,
+    "note": "Actual sampled canvas capture; no continuous or seamless loop claim. Capture intervals rounded to GIF 10ms."
+  }
+}
