@@ -1,0 +1,200 @@
+{
+  "assets": [
+    {
+      "slug": "roadside-shrine",
+      "assetId": "71a3a64b-ee8",
+      "width": 66,
+      "height": 76,
+      "anchor": [
+        0.4696969696969697,
+        0.8947368421052632
+      ],
+      "anchorPixels": [
+        31,
+        68
+      ],
+      "collision": {
+        "x": 14,
+        "y": 59,
+        "width": 34,
+        "height": 10
+      },
+      "layers": [
+        {
+          "name": "Ground contact",
+          "id": "0ac0d350-6ed",
+          "strokes": 2,
+          "sha256": "83768dc0da21344530f4e3c831e53bb569a5004005663dcfbcc66b5f55a94379"
+        },
+        {
+          "name": "Foundation · slab planes",
+          "id": "1660ad06-da8",
+          "strokes": 11,
+          "sha256": "19fde3f5f15f31f0c528f49da1c89ce062de7e7224bd2ec71365fe29b266d752"
+        },
+        {
+          "name": "Ashlar body · stepped arch enclosure",
+          "id": "9d05a285-4ae",
+          "strokes": 17,
+          "sha256": "1eed432a0472d8455bf72ecaf2b2b6a3de09452396c5a1d879a056e9ca70dfdb"
+        },
+        {
+          "name": "Carved stone sill and brass offering lantern",
+          "id": "ee62e905-e58",
+          "strokes": 9,
+          "sha256": "0dcb80cfc6af76ea75c22987c5e4e1c165890b561f7e000b9d2693323cbb9504"
+        },
+        {
+          "name": "Timber knee brackets · under eaves",
+          "id": "3cf68c2b-ada",
+          "strokes": 4,
+          "sha256": "40821413e49ef1fafa86d6af3c6187d6a38419dcf9d3da705ae79d27cb1d721c"
+        },
+        {
+          "name": "Hipped slate roof · left and right planes",
+          "id": "38f47ec7-1ae",
+          "strokes": 14,
+          "sha256": "6b5d734d5727dbdcecefb0ff599d8a40ab8f773d85d5b44e353b0168803ece8e"
+        },
+        {
+          "name": "Weather and moss · restrained clusters",
+          "id": "ae5eacd7-292",
+          "strokes": 8,
+          "sha256": "82ebd3aaba2aaa08fd147a6908b097526ffef173630ee20c62923a5c461dba38"
+        }
+      ],
+      "sha256": "7195af7af2fe1a34088f8882c34106afecfc7954ef49a460017372a487444ff8",
+      "opaque": 2389,
+      "bounds": [
+        5,
+        8,
+        59,
+        72
+      ],
+      "colors": 21
+    },
+    {
+      "slug": "rift-basalt",
+      "assetId": "3ec1ef9f-a0b",
+      "width": 66,
+      "height": 62,
+      "anchor": [
+        0.5,
+        0.8870967741935484
+      ],
+      "anchorPixels": [
+        33,
+        55
+      ],
+      "collision": {
+        "x": 10,
+        "y": 44,
+        "width": 47,
+        "height": 11
+      },
+      "layers": [
+        {
+          "name": "Ground contact",
+          "id": "66206d07-ece",
+          "strokes": 2,
+          "sha256": "9ae2e64f4058fc043535969e140aac92a63458533d07b746eb61a3444d1ce2aa"
+        },
+        {
+          "name": "High rear columns · fractured planar crowns",
+          "id": "30479aed-52b",
+          "strokes": 13,
+          "sha256": "865a367e713acfbcbbbd2020124c11fcf2fc8b57a6f67c4d32f856ceb41d396b"
+        },
+        {
+          "name": "Broken western spire · stepped fracture",
+          "id": "b73dd561-0e6",
+          "strokes": 8,
+          "sha256": "e8187edd49cdae3320af7be652c103d0b973e3ee571458e48ce2153ab54a41af"
+        },
+        {
+          "name": "Dominant foreground column · asymmetric hex cap",
+          "id": "ffb1e401-f52",
+          "strokes": 12,
+          "sha256": "19c99d05309fdfd96ea7cc3fad526a9a233390106fde8bc86e217da244f90db7"
+        },
+        {
+          "name": "Short eastern column · detached cap wedge",
+          "id": "105672a8-0dc",
+          "strokes": 7,
+          "sha256": "1166d756d0306a660c9b989508bb73ee42a8348b2339619878f8cff529f6282b"
+        },
+        {
+          "name": "Lichen · low density site-specific clusters",
+          "id": "0d6a233f-f4b",
+          "strokes": 11,
+          "sha256": "85d80705d46fea7f4559be6db84bb64d8ffe8678b2fb46d30c5b96f1965c966a"
+        }
+      ],
+      "sha256": "091e7661c1c0008413d7bfa7a03ce6708ecf3ebe74edc783b7861ed1ccad154c",
+      "opaque": 2261,
+      "bounds": [
+        5,
+        4,
+        62,
+        59
+      ],
+      "colors": 12
+    }
+  ],
+  "palette": [
+    "#393d3c",
+    "#828768",
+    "#676f53",
+    "#454e50",
+    "#596263",
+    "#737c77",
+    "#93998c",
+    "#b1b4a0",
+    "#d0cdb0",
+    "#576648",
+    "#6f8053",
+    "#8d985d",
+    "#b0b575",
+    "#5a4238",
+    "#7a5946",
+    "#aa7e58",
+    "#c99b6a",
+    "#444f54",
+    "#596970",
+    "#78888a",
+    "#9da7a0",
+    "#3d4543",
+    "#99733e",
+    "#dcb46e",
+    "#f1d89b"
+  ],
+  "project": "mossgate.spriteforge",
+  "archiveSha256": "60db5791fb8c4d6e9019c3a862423d7f6bd3794f51ad202ff6b4de5a12afe0ed",
+  "calls": {
+    "project.create": 1,
+    "workspace.inspect": 1,
+    "style.update": 1,
+    "asset.create": 2,
+    "render.preview": 37,
+    "layer.update": 2,
+    "workflow.batch": 13,
+    "layer.create": 11,
+    "asset.update": 2,
+    "project.export_file": 1,
+    "project.import_file": 1,
+    "asset.inspect": 2,
+    "style.get": 1,
+    "draw.stroke": 1,
+    "history.undo": 1
+  },
+  "strokeCount": 118,
+  "roundTrip": {
+    "assets": 2,
+    "layers": 13,
+    "pixelExact": true
+  },
+  "styleLocked": true,
+  "undoPixelExact": true,
+  "nativeScale": 1,
+  "tileSize": 32
+}
