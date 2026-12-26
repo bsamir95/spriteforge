@@ -1,0 +1,154 @@
+{
+  "reference": "Original generated AI source, not a native sprite grid; user-guided visible parts only",
+  "sourceSha256": "95c663b47f1940f0a918067ba419bf3c3cd97426573fc53834b98312bd99afb1",
+  "sourceImage": [
+    1261,
+    1247
+  ],
+  "grid": {
+    "exact": {
+      "status": "abstain",
+      "reason": "no-exact-grid"
+    },
+    "approx": {
+      "status": "abstain",
+      "reason": "no-high-confidence-approximate-grid"
+    }
+  },
+  "preparation": {
+    "input": {
+      "width": 1261,
+      "height": 1247
+    },
+    "output": {
+      "width": 48,
+      "height": 48
+    },
+    "inputFormat": "png",
+    "inputOrientation": 1,
+    "bounds": {
+      "x": 8,
+      "y": 2,
+      "w": 31,
+      "h": 44
+    },
+    "paletteUsed": [
+      "#232932",
+      "#aaac9c",
+      "#64798a",
+      "#373b40",
+      "#7b8080",
+      "#52575c",
+      "#e3cea0",
+      "#514036",
+      "#302b2b",
+      "#79563f",
+      "#49633b",
+      "#638044",
+      "#67804a",
+      "#4d556c",
+      "#4e3336",
+      "#794441",
+      "#9c543b",
+      "#ac6550",
+      "#ad7950",
+      "#b57557",
+      "#cf874a",
+      "#d18a65",
+      "#d2a36a"
+    ],
+    "thresholdedPixels": 16061,
+    "recoloredPixels": 798,
+    "backgroundRemovedPixels": 0,
+    "backgroundColor": null,
+    "layerMode": "single",
+    "layerCount": 1,
+    "layerColors": []
+  },
+  "ids": {
+    "source": "d32ffcab-dd3",
+    "split": "2fbebdde-546",
+    "candidate": "969b4e64-169"
+  },
+  "metadata": {
+    "visibleBounds": {
+      "x": 8,
+      "y": 2,
+      "w": 31,
+      "h": 44
+    },
+    "anchor": [
+      24,
+      44
+    ],
+    "collision": {
+      "x": 12,
+      "y": 40,
+      "width": 24,
+      "height": 4
+    }
+  },
+  "separation": {
+    "selected": 481,
+    "residual": 317,
+    "parts": [
+      {
+        "name": "Slate cap and roof",
+        "source": "mask",
+        "maskSha256": "c5aa365c17e18faef6a30a9d2c214f58c10dc7282a1b8a582b462454f3277d34",
+        "pixels": 343,
+        "bounds": {
+          "x": 8,
+          "y": 2,
+          "w": 31,
+          "h": 20
+        },
+        "layerId": "2d71748a-bb7"
+      },
+      {
+        "name": "Stone plinth",
+        "source": "mask",
+        "maskSha256": "e0a91e08641e1b0f0a46575018ec39290e7ee02e10fc4edee1899e0815532a07",
+        "pixels": 102,
+        "bounds": {
+          "x": 12,
+          "y": 39,
+          "w": 22,
+          "h": 7
+        },
+        "layerId": "0549f734-7ae"
+      },
+      {
+        "name": "Golden opening",
+        "source": "mask",
+        "maskSha256": "fec7349201d790333d0b0a23739c8feb965a41fdebde07310e0e9bd048ea9ba8",
+        "pixels": 36,
+        "bounds": {
+          "x": 20,
+          "y": 28,
+          "w": 9,
+          "h": 4
+        },
+        "layerId": "5c0e42c2-40b"
+      }
+    ],
+    "compositeExact": true,
+    "layerCount": 4
+  },
+  "adaptation": {
+    "changed": 250,
+    "collapsedEdges": 149,
+    "reversedEdges": 1,
+    "collapseFraction": 0.2517,
+    "warnings": [
+      "high-adjacent-contrast-collapse",
+      "adjacent-lightness-reversal"
+    ],
+    "outsideProjectPalettePixels": 0
+  },
+  "nativeExactAfterReopen": {
+    "composites": 3,
+    "layers": 9
+  },
+  "sourceUnmodified": true
+}

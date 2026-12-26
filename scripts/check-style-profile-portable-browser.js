@@ -11,6 +11,7 @@ import { studio } from '../sdk.js'
 import { testServer } from './test-server.js'
 
 const out=process.argv[2]
+const inputProfile=process.argv[3]?JSON.parse(await readFile(process.argv[3],'utf8')):null
 if(out)await mkdir(out,{recursive:true})
 const dir=await mkdtemp(join(tmpdir(),'spriteforge-portable-style-'))
 const database=join(dir,'proof.sqlite')
@@ -95,18 +96,22 @@ try{
   const metals=['#392936','#765240','#bc8857','#f5d59d']
   const woods=['#362a29','#704d36','#a6764a','#d6a870']
   const lockedPalette=[...new Set([...base.palette,...metals,...woods])]
-  await api('style.update',{patch:{name:'Warm Workshop',pixelScale:2,lighting:'Upper right',
+  const sourcePatch=inputProfile?{...inputProfile.style,notes:'Private fixture note; never copied.'}:{name:'Warm Workshop',pixelScale:2,lighting:'Upper right',
     perspective:'Three-quarter',palette:lockedPalette,locked:true,outline:1,outlineColor:base.palette[0],
-    materials:{metal:metals,wood:woods},notes:'Private fixture note; never copied.'}})
+    materials:{metal:metals,wood:woods},notes:'Private fixture note; never copied.'}
+  await api('style.update',{patch:sourcePatch})
   await page.reload()
   const master=await generate()
   let panel=await portable()
   const downloaded=await download(panel,'Export style profile')
   const profile=JSON.parse(downloaded)
   assert.equal(profile.style.notes,undefined)
-  assert.deepEqual(profile.style.materials,{metal:metals,wood:woods})
-  assert.equal(profile.style.pixelScale,2)
-  assert.equal(profile.style.lighting,'Upper right')
+  if(inputProfile)assert.deepEqual(profile,inputProfile)
+  else {
+    assert.deepEqual(profile.style.materials,{metal:metals,wood:woods})
+    assert.equal(profile.style.pixelScale,2)
+    assert.equal(profile.style.lighting,'Upper right')
+  }
   await b(panel,'Close').click()
 
   const dest=await newBlank('Unrelated blank project')
@@ -115,7 +120,7 @@ try{
   const before=(await api('style_profile.export')).result.profile
   assert.notDeepEqual(before,profile)
   panel=await portable()
-  await panel.getByLabel('Choose style profile JSON').setInputFiles({name:'Warm-Workshop.style.json',mimeType:'application/json',buffer:downloaded})
+  await panel.getByLabel('Choose style profile JSON').setInputFiles({name:inputProfile?'Misli-Mese.style.json':'Warm-Workshop.style.json',mimeType:'application/json',buffer:downloaded})
   await panel.getByRole('table').waitFor()
   assert.equal((await api('workspace.inspect')).version,virgin,'Review cannot write')
   assert.equal((await api('workspace.inspect')).result.assets.length,0)
@@ -136,8 +141,8 @@ try{
   assert.deepEqual(regenerated.metadata,master.metadata)
   assert.equal(regenerated.metadata.palette.outsidePalettePixels,0)
   assert.deepEqual(regenerated.metadata.camera,{yaw:26,pitch:32,projection:'orthographic'})
-  assert.deepEqual(regenerated.metadata.pivot,[32,50])
-  assert.equal(regenerated.metadata.pixelGrid.step,2)
+  assert.deepEqual(regenerated.metadata.pivot,[16*profile.style.pixelScale,25*profile.style.pixelScale])
+  assert.equal(regenerated.metadata.pixelGrid.step,profile.style.pixelScale)
 
   const request=regenerated.args, tool='generator.preview'
   const cli=JSON.parse(execFileSync(process.execPath,['cli.js',tool,JSON.stringify({projectId,...request})],{env,encoding:'utf8'}))
@@ -151,7 +156,7 @@ try{
   assert.deepEqual(mcp.structuredContent.result.geometry,cli.result.geometry)
   assert.deepEqual(errors,[])
   if(out){
-    await writeFile(join(out,'Warm-Workshop.style.json'),downloaded)
+    await writeFile(join(out,inputProfile?'Misli-Mese.style.json':'Warm-Workshop.style.json'),downloaded)
     await writeFile(join(out,'Portable-Lantern.zip'),regenerated.pack)
     await writeFile(join(out,'browser-acceptance.json'),JSON.stringify({
       equivalence:['browser','CLI','SDK','REST','compact MCP'],

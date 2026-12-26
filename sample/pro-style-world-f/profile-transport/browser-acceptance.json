@@ -1,0 +1,48 @@
+{
+  "equivalence": [
+    "browser",
+    "CLI",
+    "SDK",
+    "REST",
+    "compact MCP"
+  ],
+  "request": {
+    "kind": "lantern",
+    "style": "pixel",
+    "seed": 193,
+    "season": "summer",
+    "light": "left",
+    "mood": "day",
+    "shadow": true,
+    "detail": 1,
+    "projection": "item-kit",
+    "geometrySource": "project"
+  },
+  "sha256": {
+    "png": "df773bdb2b31a831b1e41ac24c967ec8f0f09ff413c4f2ccb897c1a1a2d8c1b7",
+    "rgba": "4ad3fa35ef384ede2074eaa3bcc50399c02dc9d31592869d67b9676035516224"
+  },
+  "camera": {
+    "yaw": 26,
+    "pitch": 32,
+    "projection": "orthographic"
+  },
+  "pivot": [
+    16,
+    25
+  ],
+  "pixelGrid": {
+    "step": 1,
+    "span": [
+      32,
+      32
+    ],
+    "origin": [
+      0,
+      0
+    ],
+    "aligned": true
+  },
+  "importRevisions": 1,
+  "assetCountAfterImport": 0
+}
