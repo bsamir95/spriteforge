@@ -40,6 +40,10 @@ Layihə menyusundan **Redaktə edilən layihəni saxla** seçərək `.spriteforg
 
 Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlanır. npm arxivindən quraşdırılmış versiya istifadəçinin ev qovluğunda `.spriteforge/studio.sqlite` faylından istifadə edir. Tarixçəni köçürmək üçün bütün yazan prosesləri dayandırın, bazanın yerləşdiyi qovluğu kopyalayın və `SPRITEFORGE_DB` dəyişənini yeni faylın tam yoluna yönəldin.
 
+## Layihədə vahid üslub
+
+[Misli Meşə profili](../sample/pro-style-world-f/style-profile.json) seçimli, orijinal nümunədir. **Palitra seçimləri → Daşına bilən üslub profili** bölməsində JSON-u seç, önizləməyə bax, **Yoxlanmış profili tətbiq et**. Eyni 42 rəng, 18 material tonu, 32px tile, native 1× piksel və yuxarı-sol işıq yeni resurslar üçün ortaq başlanğıcdır. Mövcud rəsmlər avtomatik dəyişmir; görünən material hissələrini Reference Studio-da seçib ayrıca redaktə etmək olar. [Üslub müqaviləsi və qəbul meyarları](PRO-STYLE-WORLD-F.az.md) · [Material diaqnostikasının faktiki nəticələri](STYLE-WORLD-F-MATERIAL-AUDIT.az.md).
+
 ## İlk resurs
 
 1. **Yarat → Müqayisə et** seçin. Eyni obyekt və toxum üçün altı üsluba baxın.

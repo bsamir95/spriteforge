@@ -58,6 +58,8 @@ Use the **Generator Lab** to choose a subject, preview a seeded result, and save
 
 Bring the ZIP into another project with **Asset Library → Import → Import reusable asset ZIP**. The imported frame opens as one editable raster layer. Use **Duplicate** for a variant that leaves the imported original intact. Use a `.spriteforge` project file when layers or animation cels must travel with the art.
 
+**Use one art direction across a project:** import the optional [Misli Meşe style profile](sample/pro-style-world-f/style-profile.json) from **Palette options → Portable style profile**, review changes, then apply. It specifies 42 colors, 18 material ramps, 32px tiles, 1px native density and a consistent lighting direction. It constrains subsequent authoring but does not redraw or automatically reproject existing art. The [independent material audit (AZ)](docs/STYLE-WORLD-F-MATERIAL-AUDIT.az.md) distinguishes shared palette membership from explicitly reviewed material roles.
+
 For several assets, use the **Export reusable asset pack ZIP** button in the Asset Library to choose up to 12. In the destination, use **Import reusable asset pack ZIP**. The entire pack is validated before any asset is saved; one undo removes the whole import.
 
 Bring your own PNG or JPEG into [Reference Studio](#reference-studio).
