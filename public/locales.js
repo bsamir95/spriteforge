@@ -1,5 +1,15 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Copy artwork to selected frames": ["Rəsmi seçilmiş kadrlara köçür", "Копировать рисунок в выбранные кадры"],
+  "Raster layer": ["Rastr qatı", "Растровый слой"],
+  "Frame {index}": ["Kadr {index}", "Кадр {index}"],
+  "Replaces the selected cels’ artwork on this layer only. Their timing, events, poses and layer keys stay unchanged. Each copied cel is independent.": ["Yalnız bu qatın seçilmiş kadrlarındakı rəsm əvəzlənir. Vaxt, hadisə, poza və qat açarları dəyişmir. Hər surət müstəqildir.", "Заменяет рисунок выбранных кадров только в этом слое. Время, события, позы и ключи слоя сохраняются. Каждая копия независима."],
+  "{count} target frames · one Undo": ["{count} hədəf kadr · bir əməliyyatla geri qaytarılır", "{count} целевых кадров · одна отмена"],
+  "Choose an unlocked editable raster layer.": ["Kilidsiz redaktə olunan rastr qatı seçin.", "Выберите разблокированный редактируемый растровый слой."],
+  "Choose a source frame outside the target selection.": ["Hədəf seçimindən kənar mənbə kadr seçin.", "Выберите исходный кадр вне целевой выборки."],
+  "{count} target frames maximum for one artwork copy": ["Bir əməliyyatda maksimum {count} hədəf kadr", "Не более {count} целевых кадров за одну операцию"],
+  "Too many target frames for one atomic artwork copy.": ["Bir əməliyyatda rəsm köçürmək üçün hədəf kadr sayı çoxdur.", "Слишком много целевых кадров для одной операции копирования."],
+
   "Graph scene source recipe or routing changed. Choose and review a new world scene.": ["Qraf səhnəsinin mənbə resepti və ya marşrutu dəyişib. Yeni dünya səhnəsini seçib yoxlayın.", "Рецепт или маршрут сцены изменился. Выберите и проверьте новую сцену мира."],
   "Saved graph scene preview is stale or edited. Reopen and review the scene before export.": ["Saxlanmış qraf səhnəsinin önbaxışı köhnəlib və ya dəyişdirilib. İxracdan əvvəl səhnəni açıb yoxlayın.", "Предпросмотр сцены устарел или изменен. Откройте и проверьте его перед экспортом."],
   "Projected Terrain World scene": ["Proyeksiyalı Terrain World səhnəsi", "Сцена проекционного мира"],

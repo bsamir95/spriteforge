@@ -1,4 +1,5 @@
 import { projectFileLimit } from './project-file-limits.js'
+import { frameArtworkCopyPlan } from './frame-artwork-copy.js'
 import {openMaterialBrushStudio,supportsMaterialBrushStudio} from './material-brush-studio.js'
 import { openNativePath,supportsNativePath,supportsEditableNativeContour } from './native-path-panel.js'
 import { openBuildingConstructor } from './building-constructor-panel.js'
@@ -2651,7 +2652,10 @@ export async function panelAction(key, v, el) {
     case 'editSelected': {
       const indices = [...s.frameSelection].sort((x, y) => x - y)
       if (!indices.length) return
-      const version = s.version
+      const version = s.version, projectId = s.projectId
+      const artworkLayers=a.layers.filter(l=>!a.approved&&!a.styleFamily&&!l.locked&&!l.vector)
+      const artworkSources=a.frames.map((_,i)=>i).filter(i=>!indices.includes(i))
+      const artworkAvailable=artworkLayers.length>0&&artworkSources.length>0
       const rigged=!!(a.skeleton||a.rigs?.length)
       const bones=a.skeleton?.bones??[],chains=a.skeleton?.chains??[],rigs=a.rigs??[]
       const scopeList=(items,prefix)=>items.map((item,i)=>'<label class="toggle"><input name="'+prefix+i+'" type="checkbox">'+esc(item.id)+'</label>').join('')
@@ -2666,16 +2670,30 @@ export async function panelAction(key, v, el) {
       dialog('Edit selected frames', 'layers',
         info(t('{count} frames selected', { count: indices.length })) +
         opts('operation', 'Operation', [['update', 'Set frame timing or tag'], ['duplicate', 'Duplicate selected frames'],
+          ...(artworkAvailable?[['copy-artwork','Copy artwork to selected frames']]:[]),
           ...(rigged?[['apply-pose', 'Copy pose to selected frames'],['reset-pose','Reset selected poses']]:[]), ['delete', 'Delete selected frames']], 'update') +
         '<fieldset data-select-op="update">' + tick('setDuration', 'Set duration', true) +
           num('duration', 'Duration (ms)', a.frames[s.frame].duration, 10, 10000) +
           tick('setTag', 'Set tag', false) + field('tag', 'Tag', a.frames[s.frame].tag || '', 'text', 'maxlength="64"') + '</fieldset>' +
+        (artworkAvailable?'<fieldset data-select-op="copy-artwork" hidden disabled>'+
+          opts('artworkLayer','Raster layer',artworkLayers.map(l=>[l.id,l.name]),artworkLayers.find(l=>l.id===s.layer)?.id??artworkLayers[0].id,(label)=>label)+
+          opts('artworkSource','Source frame',artworkSources.map(i=>[String(i),t('Frame {index}',{index:i+1})]),String(artworkSources[0]),(label)=>label)+
+          info('Replaces the selected cels’ artwork on this layer only. Their timing, events, poses and layer keys stay unchanged. Each copied cel is independent.')+
+          '<p data-artwork-copy-count aria-live="polite"></p></fieldset>':'')+
         '<fieldset data-select-op="apply-pose" hidden disabled>' +
           num('source', 'Source frame', s.frame + 1, 1, a.frames.length) + info('Copies only the pose, not timing or artwork.') + '</fieldset>' +
         '<p data-select-op="reset-pose" hidden>'+esc(t('Reset selected pose keys to the rest pose; drawings, timing and events stay unchanged.'))+'</p>'+
         scopeControls+
         '<p data-select-op="delete" class="danger" hidden>' + esc(t('Deletes these frames. One Undo restores the entire selection.')) + '</p>',
         'Apply to selection', async (f) => {
+          if(f.operation==='copy-artwork'){
+            if(s.projectId!==projectId||s.id!==a.id)throw Error(t('Project changed'))
+            const plan=frameArtworkCopyPlan(a,f.artworkLayer,Number(f.artworkSource),indices)
+            await change('workflow.batch',{expectedVersion:version,steps:plan.steps})
+            s.frameSelection=new Set(plan.indices)
+            setFrame(plan.indices[0])
+            return
+          }
           const poseOp=['apply-pose','reset-pose'].includes(f.operation)
           let poseScope
           if(poseOp&&f.scopeEnabled){
@@ -2702,6 +2720,15 @@ export async function panelAction(key, v, el) {
         }
         form.elements.duration.disabled = !form.elements.setDuration.checked
         form.elements.tag.disabled = !form.elements.setTag.checked
+        const artwork=form.querySelector('[data-artwork-copy-count]')
+        const submit=form.querySelector('.actions .primary')
+        if(artwork&&form.elements.operation.value==='copy-artwork'){
+          try{
+            const plan=frameArtworkCopyPlan(a,form.elements.artworkLayer.value,Number(form.elements.artworkSource.value),indices)
+            artwork.textContent=t('{count} target frames · one Undo',{count:plan.indices.length})
+            submit.disabled=false
+          }catch(error){artwork.textContent=error.limit?t('{count} target frames maximum for one artwork copy',{count:error.limit}):t(error.message);submit.disabled=true}
+        }else submit.disabled=false
         const scope=form.querySelector('[data-select-scope]')
         if(scope){scope.hidden=!['apply-pose','reset-pose'].includes(form.elements.operation.value);scope.disabled=scope.hidden
           const choices=scope.querySelector('[data-scope-choices]');choices.hidden=!form.elements.scopeEnabled.checked}
