@@ -152,7 +152,7 @@ function narrowJoin(queue, membership, w, h) {
   return suspect(cols,xEdges)||suspect(rows,yEdges)
 }
 
-const anchor={...asset,layerId:id,x:coord,y:coord,useExamples:z.boolean().default(false),
+const anchor={...asset,layerId:id,x:coord,y:coord,useExamples:z.boolean().default(false),connectivity:z.literal('silhouette').optional(),
   withinSelection:z.boolean().default(false),exclude:point.optional(),boundary:z.array(point).min(2).max(32).optional(),
   additionalAnchors:z.array(point).max(5).optional(),addColors:z.array(rgb).max(8).optional(),brushCorrections:z.array(z.strictObject({mode:z.enum(['add','subtract']),points:z.array(point).min(1).max(64)})).max(8).optional(),corrections:z.array(z.strictObject({mode:z.enum(['add','subtract']),points:z.array(point).min(3).max(64)})).max(8).optional()}
 const anchorExample={assetId:'drawing',layerId:'ink',x:13,y:7}
@@ -249,7 +249,7 @@ function refinePart(initial,operations,scope,brush=false,colorDraft=null) {
 function singleAnchor(c,o,prepared,needScope=false){
   const {p,store}=c
   const {a,layer,raster,composite,without,keys:rawKeys,unsafe:rawUnsafe,material,evidence,visiblePixels}=
-    prepared??rasterKeys(c,{...o,mode:'color-family',strictAnchor:true})
+    prepared??rasterKeys(c,{...o,mode:o.connectivity==='silhouette'?'connected':'color-family',strictAnchor:true})
   const keys=prepared?rawKeys.slice():rawKeys,unsafe=prepared?rawUnsafe.slice():rawUnsafe
   const {w,h,data}=raster
   const protection=protectedRasterMask(store,a)
@@ -282,10 +282,11 @@ function singleAnchor(c,o,prepared,needScope=false){
       else{
         mask=bitmap(w,h)
         for(const i of queue)mask.data.writeUInt32BE(0xffffffff,i*4)
-        const examples=o.useExamples&&material==='unknown'&&queue.length>=8 ? sampleCandidates(p,a,layer):[]
+        const examples=o.connectivity!=='silhouette'&&o.useExamples&&material==='unknown'&&queue.length>=8 ? sampleCandidates(p,a,layer):[]
         const found=examples.length ? matchMaterial(materialFeatures(raster,queue,bounds),examples,surroundingColors(raster,queue)):null
         candidate={id:'anchor-'+start,pixels:queue.length,bounds,material,evidence,
           colorFamily:colorFamily(key),sampleColor:hex(data.subarray(start*4,start*4+3)),...found}
+        if(o.connectivity==='silhouette')candidate={...candidate,colorFamily:null,material:'unknown',evidence:'none'}
         if(o.corrections?.length){
           const scope=o.corrections.some(op=>op.mode==='add')
             ?refinementScope(keys,w,h,start,negative,barrier,protection,without):null
@@ -312,7 +313,7 @@ function singleAnchor(c,o,prepared,needScope=false){
   }
   const fingerprint=createHash('sha256')
     .update(JSON.stringify([a.id,layer.id,a.selection,o.x,o.y,o.useExamples,reason,candidate,
-      ...(o.withinSelection?['within-selection']:[]),
+      ...(o.withinSelection?['within-selection']:[]),...(o.connectivity?['silhouette-connectivity-v1']:[]),
       ...(o.exclude||o.boundary?[{exclude:o.exclude,boundary:o.boundary}]:[]),
       ...(o.corrections?.length?[{corrections:o.corrections,refinement}]:[])]))
     .update(raster.data).update(composite.data).update(without.data)
@@ -321,6 +322,11 @@ function singleAnchor(c,o,prepared,needScope=false){
 }
 
 function anchoredPart(c,o){
+  if(o.connectivity==='silhouette'){
+    check(o.withinSelection,'Silhouette connectivity requires an explicit current canvas region')
+    check(!o.useExamples&&!o.additionalAnchors?.length&&!o.addColors?.length&&!o.brushCorrections?.length,'Silhouette connectivity uses one shape seed, not color examples or additional color marks')
+    return singleAnchor(c,o)
+  }
   const brush=o.brushCorrections?.length?o.brushCorrections:null
   const swatches=o.addColors?.length?o.addColors.map(value=>value.toLowerCase()):null
   if(!o.additionalAnchors?.length&&!brush&&!swatches)return singleAnchor(c,o)
@@ -384,7 +390,7 @@ function anchoredPart(c,o){
 }
 
 register('reference_part.preview',
-  'Preview one user-anchored, four-connected color family on a static raster layer. Set withinSelection to use the current canvas mask. Optional exclude [x,y] vetoes a connected neighbor; with exclude, boundary is a nonpainting 2–32-point separator. Abstains on blank, protected, broad or ambiguous boundaries. Optional additionalAnchors unions up to five independently safe, distinct islands with one review; cannot combine with a traced boundary or polygon corrections; optional brushCorrections refine only this multi-anchor preview. addColors adds exact opaque swatches connected to a reviewed island inside the existing withinSelection mask. An excluded seed inside that mask blocks color additions. Optional corrections apply ordered add/subtract polygons in preview only. Material is unknown without evidence. No writes or external calls.',
+  'Preview one user-anchored, four-connected color family on a static raster layer. Set withinSelection to use the current canvas mask. Optional connectivity: silhouette requires that explicit region; grows safe opaque 4-connected pixels without RGB grouping, no material inference or color-example/multiple-anchor modes. Optional exclude [x,y] vetoes a connected neighbor; with exclude, boundary is a nonpainting 2–32-point separator. Abstains on blank, protected, broad or ambiguous boundaries. Optional additionalAnchors unions up to five independently safe, distinct islands with one review; cannot combine with a traced boundary or polygon corrections; optional brushCorrections refine only this multi-anchor preview. addColors adds exact opaque swatches connected to a reviewed island inside the existing withinSelection mask. An excluded seed inside that mask blocks color additions. Optional corrections apply ordered add/subtract polygons in preview only. Material is unknown without evidence. No writes or external calls.',
   anchor,anchorExample,(c,o)=>{
     const {composite,candidate,region,mask,fingerprint,reason,refinement,anchors,failedAnchor}=anchoredPart(c,o)
     const data=candidate?renderOverlay(composite,[region],region.id):png(composite).toString('base64')
@@ -394,7 +400,7 @@ register('reference_part.preview',
   },'read')
 
 register('reference_part.select',
-  'Keep the reviewed single or multi-anchor candidate as the new canvas selection, without changing art or training material examples. Optional reviewedMaterial records the human choice in this operation only. Requires preview fingerprint and project version.',
+  'Keep the reviewed single or multi-anchor or explicitly ROI-constrained silhouette candidate as the new canvas selection, without changing art or training material examples. Optional reviewedMaterial records the human choice in this operation only. Requires preview fingerprint and project version.',
   {...anchor,fingerprint:z.string().regex(/^[a-f0-9]{64}$/),reviewedMaterial:z.enum(supportedVisionMaterials).optional()},
   {...anchorExample,reviewedMaterial:'unknown'},(c,o)=>{
     check(o.expectedVersion!==undefined,'Preview the proposed part before selecting it')

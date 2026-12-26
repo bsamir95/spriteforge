@@ -240,6 +240,7 @@ const rectangularGridAdditions={
  'pixel_refinement.grid_create_copy':'1688886e042ebe317582861e1a921066e2f0f60863a1f463101ed432131ff557',
 }
 const rectangularGridGrowth=40+2*53
+const partSilhouetteGrowth=2*54+227
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
  if(Object.hasOwn(rectangularGridAdditions,x.name)){
@@ -416,6 +417,15 @@ const entry=x=>{
     rootScale:{default:1,type:'number',minimum:.125,maximum:8}},required:['boneMap'],additionalProperties:false})
   assert.ok(!schema.required?.includes('retarget'))
   delete schema.properties.retarget
+ }
+ if(x.name==='reference_part.preview'||x.name==='reference_part.select'){
+  const shapeInputs={'reference_part.preview':'3b0d193035c31d48451b6eca304a9a5928da70eec48fb31435b2dfa9e550b867','reference_part.select':'e8aaa73a0ce3d7131c626ac7b203236bfd6aac0615036ffce4991ca2e70ac6b6'}
+  assert.equal(hash(schema),shapeInputs[x.name],x.name+' reviewed ROI silhouette input')
+  assert.deepEqual(schema.properties.connectivity,{type:'string',const:'silhouette'})
+  assert.ok(!schema.required?.includes('connectivity'))
+  const bytes=Buffer.byteLength(JSON.stringify(schema))
+  delete schema.properties.connectivity
+  assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),54)
  }
  if(x.name==='reference_plane.preview'||x.name==='reference_plane.apply'){
   const silhouetteInputs={'reference_plane.preview':'c5316a8173f842dab8b0eb59cbbbe04a07c60d21559e85a4cf8eb40b61de8aa0','reference_plane.apply':'432b38b9d210c0ae474c3ae1a08cc107f13084701d96b14ea497ca03697840ab'}
@@ -629,7 +639,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth+silhouetteGrowth+rectangularGridGrowth),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth+silhouetteGrowth+rectangularGridGrowth+partSilhouetteGrowth),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
