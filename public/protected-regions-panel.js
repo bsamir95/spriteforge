@@ -1,6 +1,6 @@
 import { t as translate } from './i18n.js'
 
-export function openProtectedRegions({asset,api,change,sameProject,t=translate}) {
+export function openProtectedRegions({asset,api,change,sameProject,sameTarget,selectOnCanvas,t=translate}) {
   const el=(tag,key)=>{
     const node=document.createElement(tag)
     if(key)node.textContent=t(key)
@@ -16,7 +16,8 @@ export function openProtectedRegions({asset,api,change,sameProject,t=translate})
   modal.style.cssText='width:min(515px,94vw);max-height:85vh;overflow:auto;padding:16px'
   controls.className='row';controls.style.cssText='gap:8px;flex-wrap:wrap'
   status.setAttribute('role','status')
-  const name=el('input'), regions=el('select'), preview=el('img'), summary=el('p')
+  const name=el('input'), regions=el('select'), preview=el('img'), summary=el('p'), nextArea=el('p')
+  nextArea.hidden=true
   name.type='text';name.maxLength=48;name.autocomplete='off';name.placeholder=t('For example: Roof')
   preview.alt=t('Protected area preview')
   preview.style.cssText='display:block;max-width:100%;image-rendering:pixelated;background:#454b49'
@@ -28,6 +29,10 @@ export function openProtectedRegions({asset,api,change,sameProject,t=translate})
   }
   const updateButtons=()=>{
     save.disabled=!asset.hasSelection||!name.value.trim()
+    // The global primary style has dark text; without its colored
+    // background a disabled primary label disappears in dark mode.
+    save.classList.toggle('primary',!save.disabled)
+    save.classList.toggle('outline',save.disabled)
     remove.disabled=!regions.value
     name.disabled=!asset.hasSelection
   }
@@ -67,6 +72,7 @@ export function openProtectedRegions({asset,api,change,sameProject,t=translate})
     name.value=''
     await refresh()
     status.textContent=t('Protected area saved.')
+    nextArea.hidden=false
   }))
   const remove=button('Remove selected protection',()=>run(async()=>{
     if(!regions.value)return
@@ -74,13 +80,23 @@ export function openProtectedRegions({asset,api,change,sameProject,t=translate})
     await refresh()
     status.textContent=t('Protection removed. Artwork unchanged.')
   }))
-  save.className='primary';save.disabled=true;remove.disabled=true
+  save.className='outline';save.disabled=true;remove.disabled=true
+  save.style.cssText='min-height:44px;max-width:100%;white-space:normal'
   name.addEventListener('input',updateButtons)
   regions.addEventListener('change',()=>{updateButtons();void run(setPreview)})
-  controls.append(save,remove,button('Close',()=>modal.close()))
+  const select=button(asset.hasSelection?'Select another area on canvas':'Select on canvas',()=>{
+    if(busy||!modal.open)return
+    if(!sameTarget()){status.textContent=t('The current sprite changed. Reopen Protected areas.');return}
+    modal.close()
+    selectOnCanvas()
+  })
+  select.className='outline'
+  select.style.cssText='min-height:44px;max-width:100%;white-space:normal'
+  nextArea.textContent=t('Saved protection stays in place. You can select another area and continue editing.')
+  controls.append(save,select,remove,button('Close',()=>modal.close()))
   work.append(caption('Protected area name',name),controls,
     ...(asset.hasSelection?[]:[el('p','Draw a canvas selection first to save a new area.')]),
-    caption('Saved protected areas',regions),summary,preview,status)
+    caption('Saved protected areas',regions),summary,preview,status,nextArea)
   modal.append(el('h2','Protected areas'),
     el('p','Saved areas are skipped by Detail contrast, Material tones and Material finish. This is not a global drawing lock.'),work)
   modal.addEventListener('close',()=>modal.remove(),{once:true})

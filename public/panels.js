@@ -3687,8 +3687,10 @@ export async function panelAction(key, v, el) {
     }
     case 'protectedRegions': {
       if(!supportsDetailContrast(a,l)||a.approved)return
-      const projectId=s.projectId
-      return openProtectedRegions({asset:a,api,change,t,sameProject:()=>s.projectId===projectId})
+      const projectId=s.projectId,assetId=a.id,layerId=l.id
+      return openProtectedRegions({asset:a,api,change,t,sameProject:()=>s.projectId===projectId,
+        sameTarget:()=>s.projectId===projectId&&s.id===assetId&&s.layer===layerId,
+        selectOnCanvas:()=>run(action('referenceSelect'))})
     }
     case 'detailContrast': {
       if(!supportsDetailContrast(a,l))return
