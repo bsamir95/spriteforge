@@ -4,6 +4,7 @@ import {decodeReference} from './reference-decode.js'
 import {check,png} from './raster.js'
 import {digest,findAsset} from './store.js'
 import {frameGameMetadata,gameFrameSchema} from './game-metadata.js'
+import {protectedRasterMask} from './protected-regions.js'
 import {DIAGNOSTIC_FLAGS as F,diagnosePixelRefinement,cleanupPixelSelection} from './pixel-refinement-diagnostics.js'
 const data=z.string().min(4).max(12000000).regex(/^[A-Za-z0-9+/]+={0,2}$/)
 const sha=z.string().regex(/^[a-f0-9]{64}$/)
@@ -20,6 +21,7 @@ const simpleAssetKeys = new Set([
  'id','name','category','width','height','description','tags','favorite','projectId','styleId','styleVersion',
  'pixelScale','tileSize','worldScale','perspective','created','modified','version','source','license','provenance',
  'references','anchor','pivot','frames','layers','status','approved','validation','collision','nineSlice','gameSockets',
+ 'protectedRegions','selection',
 ])
 const simpleLayerKeys = new Set(['id','name','pixels','x','y','visible','locked','opacity','blend'])
 const simpleFrameKeys = new Set(['duration','tag','overrides','event','sfx','gameplay'])
@@ -40,7 +42,7 @@ function sourceAsset(c,o,image,format){
  const {duration,tag,event,sfx}=f
  const frame=structuredClone({duration,tag,overrides:{},...(event!==undefined?{event}:{}),...(sfx?{sfx}:{}),...(gameplay?{gameplay}:{})})
  const meta={}
- for(const k of ['pivot','anchor','collision','nineSlice','pixelScale','tileSize','worldScale','perspective','styleId','styleVersion','license','tags'])
+ for(const k of ['pivot','anchor','collision','nineSlice','pixelScale','tileSize','worldScale','perspective','styleId','styleVersion','license','tags','protectedRegions','selection'])
    if(a[k]!==undefined)meta[k]=structuredClone(a[k])
  return {category:a.category,meta,frame,id:a.id,version:a.version,sourceProvenanceSha256:digest(a.provenance??'')}
 }
@@ -53,7 +55,15 @@ function read(c,o){
  const protectedMask=new Uint8Array(n)
  for(const i of protectedIndices)protectedMask[i]=1
  const asset=sourceAsset(c,o,image,format)
- return {image,asset,protectedIndices,options:{smallComponentMax:o.smallComponentMax,protectedMask},
+ // Saved masks are trusted project-owned geometry, not caller-supplied
+ // indices. Merge them with temporary protection without expanding a large
+ // named region into the bounded request/response index list.
+ const named=asset?.meta.protectedRegions?.length?protectedRasterMask(c.store,findAsset(c.p,asset.id)):null
+ let savedProtectedPixels=0,totalProtectedPixels=protectedIndices.length
+ if(named)for(let i=0;i<n;i++)if(named.data[i*4+3]){if(!protectedMask[i])totalProtectedPixels++;protectedMask[i]=1;savedProtectedPixels++}
+ const savedProtection=asset?{...(named?{savedProtectedPixels,savedProtectedRegions:asset.meta.protectedRegions.length}:{}),
+   ...(asset.meta.selection?{selectionPreserved:true}:{})}:{}
+ return {image,asset,protectedIndices,totalProtectedPixels,savedProtection,options:{smallComponentMax:o.smallComponentMax,protectedMask},
    inputFormat:format,inputOrientation:orientation,sourceSha256:digest(bytes)}
 }
 function review(c,o){
@@ -69,14 +79,14 @@ function review(c,o){
  }
  const metadata={width:r.image.w,height:r.image.h,inputFormat:src.inputFormat,inputOrientation:src.inputOrientation,
    sourceSha256:src.sourceSha256,outputSha256:digest(r.image.data),action:o.action,changedPixels:r.changedPixels,
-   smallComponentMax:o.smallComponentMax,protectedPixels:src.protectedIndices.length,hiddenRgbPixels,
+   smallComponentMax:o.smallComponentMax,protectedPixels:src.totalProtectedPixels,hiddenRgbPixels,...src.savedProtection,
    paletteLocked:!!c.p.style.locked,outsideProjectPalettePixels,
    ...(src.asset?{sourceAssetId:src.asset.id,sourceAssetVersion:src.asset.version,sourceProvenanceSha256:src.asset.sourceProvenanceSha256,sourceMetadataPreserved:true}:{})}
  const fingerprint=createHash('sha256').update(JSON.stringify(['pixel-diagnostic-v1',c.p.id,c.row.version,metadata,selected,src.protectedIndices,src.asset])).digest('hex')
  return {image:r.image,metadata,fingerprint,asset:src.asset}
 }
 register('pixel_refinement.diagnostic_inspect',
- 'Read-only native pixel diagnostics: exact partial alpha and isolated 4/8-connected small regions, heuristic coherent opaque blend/mixel candidates and local grid compatibility. Candidates are not proven artistic errors. Marked PNG is a diagnostic overlay; no pixels are changed.',
+ 'Read-only native pixel diagnostics: exact partial alpha and isolated 4/8-connected small regions, heuristic coherent opaque blend/mixel candidates and local grid compatibility. Candidates are not proven artistic errors. Named source protection is automatically included; marked PNG is a diagnostic overlay; no pixels are changed.',
  {...input,candidateLimit:int(0,4096).default(256)},example,(c,o)=>{
  const src=read(c,o),d=diagnosePixelRefinement(src.image,src.options),{mask,...metrics}=d
  const marked={w:src.image.w,h:src.image.h,data:Buffer.from(src.image.data)}
@@ -104,19 +114,19 @@ register('pixel_refinement.diagnostic_inspect',
  const groups=metrics.grid.groups
  if(groups.length>32){metrics.grid.groups=groups.slice(0,32);metrics.grid.groupsTruncated=true}
  return {...metrics,inputFormat:src.inputFormat,inputOrientation:src.inputOrientation,sourceSha256:src.sourceSha256,
-   ...(src.asset?{sourceAssetId:src.asset.id,sourceAssetVersion:src.asset.version,sourceMetadataPreserved:true}:{}),
+   ...(src.asset?{sourceAssetId:src.asset.id,sourceAssetVersion:src.asset.version,sourceMetadataPreserved:true,...src.savedProtection}:{}),
    legend,candidateLimit:o.candidateLimit,candidateIndices,candidateIndicesTruncated,fileName:'pixel-diagnostics.png',mimeType:'image/png',
    data:png(marked).toString('base64')}
 },'read')
 register('pixel_refinement.diagnostic_preview',
- 'Preview a selected partial-alpha removal/opacity edit or small 8-connected component cleanup. Explicit native row-major indices only; protected/noncandidate pixels reject the whole selection. Blend/mixel diagnosis remains manual. No writes.',
+ 'Preview a selected partial-alpha removal/opacity edit or small 8-connected component cleanup. Explicit native row-major indices only; named/temporary protected and noncandidate pixels reject the whole selection. Blend/mixel diagnosis remains manual. No writes.',
  reviewed,reviewExample,(c,o)=>{
  const r=review(c,o)
  return {...r.metadata,fingerprint:r.fingerprint,mimeType:'image/png',fileName:'pixel-cleanup-preview.png',
    data:png(r.image).toString('base64')}
 },'read')
 register('pixel_refinement.diagnostic_create_copy',
- 'Create a fresh editable raster draft from a reviewed explicit cleanup selection. One Undo. Source unchanged; raw native RGBA outside selected indices remains exact, hidden RGB included. Requires project version and reviewed fingerprint.',
+ 'Create a fresh editable raster draft from a reviewed explicit cleanup selection. One Undo. Source unchanged; native named protected regions and canvas selection retained; raw native RGBA outside selected indices remains exact, hidden RGB included. Requires project version and reviewed fingerprint.',
  {...reviewed,name:label.default('Reviewed pixel cleanup'),fingerprint:sha},{...reviewExample,fingerprint:'0'.repeat(64)},(c,o)=>{
  const r=review(c,o)
  check(r.fingerprint===o.fingerprint,'Pixel cleanup review changed; preview again','CONFLICT')
