@@ -1,6 +1,6 @@
 # SpriteForge
 
-[English](../README.md) · [Hazır imkanlar və limitlər](ROADMAP.md) · [0.6.0-rc.1 yekun auditi](RELEASE-0.6.0-RC.1.az.md)
+[English](../README.md) · [Hazır imkanlar və limitlər](ROADMAP.md) · [0.6.0-rc.1 yekun auditi](RELEASE-0.6.0-RC.1.az.md) · [Arxitektura və ölçü auditi](ARCHITECTURE-SIZE-AUDIT.az.md)
 
 SpriteForge lokal 2D oyun resursları studiyasıdır. Brauzerdə piksel rəsmi çək, qatları redaktə et, animasiya hazırla, modullardan obyekt yığ, xəritə qur və oyun mühərriki üçün ixrac et. Eyni mühərrik CLI, JavaScript SDK, REST və MCP vasitəsilə işləyir.
 

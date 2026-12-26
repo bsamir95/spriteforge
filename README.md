@@ -2,7 +2,7 @@
 
 **A local 2D game asset studio.** Draw and animate editable pixel-art sprites, assemble modular assets, refine reference images, build tile maps and export playable scenes. The browser editor, CLI, JavaScript SDK, REST and MCP share the same local engine.
 
-[Quick start](#quick-start) · [Character & animation](#character--animation-studio) · [Terrain & scenes](#tileset-creator--scene-editor) · [Reference Studio](#reference-studio) · [Automation](#use-in-a-build-pipeline) · [Roadmap](docs/ROADMAP.md) · [Azərbaycanca](docs/README.az.md)
+[Quick start](#quick-start) · [Character & animation](#character--animation-studio) · [Terrain & scenes](#tileset-creator--scene-editor) · [Reference Studio](#reference-studio) · [Automation](#use-in-a-build-pipeline) · [Roadmap](docs/ROADMAP.md) · [Architecture audit (AZ)](docs/ARCHITECTURE-SIZE-AUDIT.az.md) · [Azərbaycanca](docs/README.az.md)
 
 > **Development status:** 0.6.0-rc.1 is a local release candidate, not a published release. The latest integrated structural-variation branch adds the new gallery below; the frozen candidate remains separate. No API key is required for the local tools.
 
