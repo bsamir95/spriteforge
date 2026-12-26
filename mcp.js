@@ -14,6 +14,7 @@ import {
 } from '@modelcontextprotocol/sdk/types.js'
 import { Engine, list } from './core/index.js'
 import { leanMcpResponse, responseProfileKey } from './core/mcp-response.js'
+import { takeMcpMedia } from './core/mcp-media.js'
 import { projectRequestLimit } from './core/project-file-limits.js'
 import pkg from './package.json' with { type: 'json' }
 const engine = new Engine()
@@ -103,69 +104,8 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
   const { name, arguments: args = {}, _meta } = req.params
   if (compact && !shortlist.has(name)) invalid('Compact mode: use system.invoke for this tool')
   const r = await engine.execute(name, args, 'mcp')
-  const content = [],
+  const content = takeMcpMedia(r, name),
     out = r.result
-  if (out?.mimeType === 'image/png' && typeof out.data === 'string') {
-    content.push({ type: 'image', mimeType: 'image/png', data: out.data })
-    delete out.data
-  }
-  if (['editable_asset.export','editable_kit.export'].includes(r.tool) && out?.mimeType === 'application/zip' && typeof out.data === 'string') {
-    content.push({type:'resource',resource:{
-      uri:'urn:spriteforge:'+r.tool.split('.')[0].replace('_','-')+':'+out.archiveSha256,
-      mimeType:out.mimeType,blob:out.data,
-    }})
-    delete out.data
-  }
-  if (r.tool === 'pixel_refinement.palette_preview' && typeof out?.before === 'string') {
-    content.push({type:'image',mimeType:'image/png',data:out.before})
-    delete out.before
-  }
-  if (r.tool === 'native_contour.preview' && typeof out?.layerData === 'string') {
-    content.push({type:'image',mimeType:'image/png',data:out.layerData})
-    delete out.layerData
-  }
-  if (['reference_part.preview','reference_guided.preview','material_masks.preview','material_masks.update_preview'].includes(r.tool) && typeof out?.mask === 'string') {
-    content.push({type:'image',mimeType:'image/png',data:out.mask})
-    delete out.mask
-  }
-  if (['material_brush.preview','material_brush_preset.preview','material_relief.preview','material_brush_preset.remap_preview'].includes(r.tool) && out) {
-    for (const key of ['before','after','changedMask']) if (typeof out[key] === 'string') {
-      content.push({type:'image',mimeType:'image/png',data:out[key]})
-      delete out[key]
-    }
-  }
-  if (['reference_style.adapt_preview','reference_repair.preview','reference_plane.preview','reference_multiface.preview','reference_rectify.preview'].includes(r.tool) && out) {
-    for(const key of ['before','after','changedMask','sourceMask','lostMask']) if(typeof out[key]==='string'){
-      content.push({type:'image',mimeType:'image/png',data:out[key]});delete out[key]
-    }
-  }
-  if (['pixel_effect.preview','material_finish.preview','detail_contrast.preview','material_ramp.preview','reference_style.preview','component_reshape.preview','component_assembly.preview'].includes(r.tool) && out) {
-    for (const key of ['before', 'after']) if (typeof out[key] === 'string') {
-      content.push({ type: 'image', mimeType: 'image/png', data: out[key] })
-      delete out[key]
-    }
-  }
-  if (['reference_component.preview','reference_component.reshape_preview'].includes(r.tool) && out) {
-    for (const key of ['before', 'component', 'rest', 'after']) if (typeof out[key] === 'string') {
-      content.push({ type: 'image', mimeType: 'image/png', data: out[key] })
-      delete out[key]
-    }
-  }
-  if (['detail_contrast.preview','material_ramp.preview'].includes(r.tool) && out) { delete out.detailBefore; delete out.detailAfter }
-  if (out?.mimeType === 'audio/wav') {
-    content.push({ type: 'audio', mimeType: 'audio/wav', data: out.data })
-    delete out.data
-  }
-  if (name==='scene.stage.compare_styles'||r.tool==='scene.stage.compare_styles') {
-    for (const item of out?.items??[]) {
-      content.push({type:'image',mimeType:'image/png',data:item.data})
-      delete item.data
-    }
-  }
-  if (out?.contactSheet) {
-    content.push({ type: 'image', mimeType: 'image/png', data: out.contactSheet })
-    delete out.contactSheet
-  }
   if (out?.preview && !content.length && r.tool.startsWith('generator.')) {
     const image = engine.call(
       'render.preview',
