@@ -1,0 +1,50 @@
+Final SDK native build (V2)
+{"results":[{"slug":"stone-water-trough","changed":120,"lightened":66,"darkened":54,"protected":2,"normalKnown":94,"visible":1310,"shadowPartial":295,"strokes":42,"layers":8},{"slug":"seedling-coldframe","changed":80,"lightened":22,"darkened":58,"protected":2,"normalKnown":78,"visible":1705,"shadowPartial":303,"strokes":57,"layers":8}],"sourceReopenExact":true}
+
+Actual Willow Scene Editor exact context
+{"changedScenePixels":200,"originalSceneAndStyleExact":true,"portableReopenExact":true,"maskProof":2}
+
+Independent Python/Pillow native QA
+{
+  "scope": "Independent Pillow QA of native authored visual results; no art acceptance or dynamic lighting claim",
+  "assets": [
+    {
+      "slug": "stone-water-trough",
+      "bodyVisible": 1310,
+      "reliefChanged": 120,
+      "lighter": 66,
+      "darker": 54,
+      "protectedPixelsExact": 2,
+      "knownNormalPixels": 94,
+      "flatUnknownNormalPixels": 1216,
+      "shadowOnlyPartialAlphaPixels": 295,
+      "southeastShadowExtent": true,
+      "alphaExact": true,
+      "nativePaletteExact": true,
+      "changedMaskExact": true
+    },
+    {
+      "slug": "seedling-coldframe",
+      "bodyVisible": 1705,
+      "reliefChanged": 80,
+      "lighter": 22,
+      "darker": 58,
+      "protectedPixelsExact": 2,
+      "knownNormalPixels": 78,
+      "flatUnknownNormalPixels": 1627,
+      "shadowOnlyPartialAlphaPixels": 303,
+      "southeastShadowExtent": true,
+      "alphaExact": true,
+      "nativePaletteExact": true,
+      "changedMaskExact": true
+    }
+  ],
+  "context": {
+    "changedPixels": 200,
+    "outsideExplicitMasks": 0,
+    "actualNativeSize": [
+      384,
+      320
+    ]
+  }
+}
