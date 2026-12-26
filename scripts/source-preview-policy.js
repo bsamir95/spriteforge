@@ -17,6 +17,8 @@ export const sourcePreviewSamples = Object.freeze([
   'sample/PROMPTS.md',
   'sample/cottage.png',
   'sample/woodland.png',
+  // Small original opt-in style example; no large proof archives.
+  'sample/pro-style-world-f/style-profile.json',
   // The existing README scene screenshot depicts adapted CC0 references;
   // keep its attribution link and source record, not the external rasters.
   'sample/reference-to-game-holdouts/README.az.md',
