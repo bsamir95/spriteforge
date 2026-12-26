@@ -1,0 +1,753 @@
+{
+  "schema": "h-independent-holdout-evaluation-v1",
+  "fixtureCommit": "76a4834",
+  "manifestHash": "019ace185327c777e45ab930615b6210477483a0b5195785f291817be15fbb89",
+  "revision": "76a4834b4b4c93c9e95ee0e3b065a9d843340643",
+  "fixtures": [
+    {
+      "slug": "rope-winch",
+      "sharedPixels": 2221,
+      "preparation": {
+        "nativeExact": true,
+        "originalTopology": {
+          "fg": 1,
+          "bgHoles": 13,
+          "opaque": 2277
+        },
+        "reducedSize": [
+          48,
+          48
+        ],
+        "reducedTopology": {
+          "fg": 1,
+          "bgHoles": 11,
+          "opaque": 1230
+        },
+        "lostColors": []
+      },
+      "singlePart": [
+        {
+          "part": "frame",
+          "status": "abstain",
+          "reason": "ambiguous-neighbor",
+          "target": 1458,
+          "selected": 0,
+          "truePositive": 0,
+          "wrongPart": 0,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": null,
+          "coveragePct": 0,
+          "residual": 1458
+        },
+        {
+          "part": "wheel",
+          "status": "candidate",
+          "target": 629,
+          "selected": 908,
+          "truePositive": 509,
+          "wrongPart": 399,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": 56.06,
+          "coveragePct": 80.92,
+          "residual": 120
+        },
+        {
+          "part": "axle",
+          "status": "candidate",
+          "target": 93,
+          "selected": 3,
+          "truePositive": 3,
+          "wrongPart": 0,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": 100,
+          "coveragePct": 3.23,
+          "residual": 90
+        },
+        {
+          "part": "rope",
+          "status": "abstain",
+          "reason": "ambiguous-neighbor",
+          "target": 55,
+          "selected": 0,
+          "truePositive": 0,
+          "wrongPart": 0,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": null,
+          "coveragePct": 0,
+          "residual": 55
+        },
+        {
+          "part": "hook",
+          "status": "candidate",
+          "target": 41,
+          "selected": 20,
+          "truePositive": 20,
+          "wrongPart": 0,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": 100,
+          "coveragePct": 48.78,
+          "residual": 21
+        }
+      ],
+      "segment": [
+        {
+          "policy": "seed-only",
+          "status": "ready",
+          "counts": [
+            {
+              "label": "frame",
+              "target": 1458,
+              "selected": 168,
+              "truePositive": 168,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 11.52,
+              "residual": 1290
+            },
+            {
+              "label": "wheel",
+              "target": 629,
+              "selected": 1563,
+              "truePositive": 580,
+              "wrongPart": 983,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 37.11,
+              "coveragePct": 92.21,
+              "residual": 49
+            },
+            {
+              "label": "axle",
+              "target": 93,
+              "selected": 14,
+              "truePositive": 14,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 15.05,
+              "residual": 79
+            },
+            {
+              "label": "rope",
+              "target": 55,
+              "selected": 36,
+              "truePositive": 36,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 65.45,
+              "residual": 19
+            },
+            {
+              "label": "hook",
+              "target": 41,
+              "selected": 48,
+              "truePositive": 41,
+              "wrongPart": 7,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 85.42,
+              "coveragePct": 100,
+              "residual": 0
+            }
+          ],
+          "eligible": 2276,
+          "selected": 1829,
+          "correct": 839,
+          "wrong": 990,
+          "protectedAccepted": 0,
+          "precisionPct": 45.87,
+          "coveragePct": 80.36,
+          "correctCoveragePct": 36.86,
+          "residual": 447,
+          "metrics": {
+            "sourcePixels": 2277,
+            "safePixels": 2276,
+            "assignedPixels": 1829,
+            "residualPixels": 448,
+            "protectedPixels": 1,
+            "overlapPixels": 0,
+            "partialAlphaPixels": 0,
+            "nonContributingPixels": 0,
+            "excludedPixels": 0,
+            "colorRestrictedPixels": 0,
+            "unseededPixels": 0,
+            "ambiguousPixels": 447
+          }
+        },
+        {
+          "policy": "swatches-local",
+          "status": "ready",
+          "counts": [
+            {
+              "label": "frame",
+              "target": 1458,
+              "selected": 168,
+              "truePositive": 168,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 11.52,
+              "residual": 1290
+            },
+            {
+              "label": "wheel",
+              "target": 629,
+              "selected": 1541,
+              "truePositive": 616,
+              "wrongPart": 925,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 39.97,
+              "coveragePct": 97.93,
+              "residual": 13
+            },
+            {
+              "label": "axle",
+              "target": 93,
+              "selected": 93,
+              "truePositive": 93,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 100,
+              "residual": 0
+            },
+            {
+              "label": "rope",
+              "target": 55,
+              "selected": 54,
+              "truePositive": 54,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 98.18,
+              "residual": 1
+            },
+            {
+              "label": "hook",
+              "target": 41,
+              "selected": 41,
+              "truePositive": 41,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 100,
+              "residual": 0
+            }
+          ],
+          "eligible": 2276,
+          "selected": 1897,
+          "correct": 972,
+          "wrong": 925,
+          "protectedAccepted": 0,
+          "precisionPct": 51.24,
+          "coveragePct": 83.35,
+          "correctCoveragePct": 42.71,
+          "residual": 379,
+          "metrics": {
+            "sourcePixels": 2277,
+            "safePixels": 2276,
+            "assignedPixels": 1897,
+            "residualPixels": 380,
+            "protectedPixels": 1,
+            "overlapPixels": 0,
+            "partialAlphaPixels": 0,
+            "nonContributingPixels": 0,
+            "excludedPixels": 0,
+            "colorRestrictedPixels": 0,
+            "unseededPixels": 4,
+            "ambiguousPixels": 375
+          }
+        },
+        {
+          "policy": "swatches-residual",
+          "status": "reject",
+          "reason": "Seed RGB is shared between declared parts; choose an unambiguous material swatch"
+        }
+      ],
+      "rectangleCapture": {
+        "status": "ready",
+        "omittedTransparentPixels": 214,
+        "target": 629,
+        "selected": 1073,
+        "truePositive": 629,
+        "wrongPart": 444,
+        "transparentAccepted": 0,
+        "protectedAccepted": 0,
+        "precisionPct": 58.62,
+        "coveragePct": 100,
+        "residual": 0
+      },
+      "authorMaskApply": {
+        "exactComposite": true,
+        "layers": 5,
+        "exactPixels": 2276,
+        "residualPixels": 1,
+        "undoSourceExact": true,
+        "premiumOrRecognitionClaim": false
+      }
+    },
+    {
+      "slug": "corner-apothecary",
+      "sharedPixels": 3153,
+      "preparation": {
+        "nativeExact": true,
+        "originalTopology": {
+          "fg": 1,
+          "bgHoles": 0,
+          "opaque": 4834
+        },
+        "reducedSize": [
+          64,
+          64
+        ],
+        "reducedTopology": {
+          "fg": 1,
+          "bgHoles": 0,
+          "opaque": 2350
+        },
+        "lostColors": [
+          "#d6a571"
+        ]
+      },
+      "singlePart": [
+        {
+          "part": "roof",
+          "status": "candidate",
+          "target": 1995,
+          "selected": 166,
+          "truePositive": 166,
+          "wrongPart": 0,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": 100,
+          "coveragePct": 8.32,
+          "residual": 1829
+        },
+        {
+          "part": "wall",
+          "status": "candidate",
+          "target": 1385,
+          "selected": 138,
+          "truePositive": 138,
+          "wrongPart": 0,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": 100,
+          "coveragePct": 9.96,
+          "residual": 1247
+        },
+        {
+          "part": "trim",
+          "status": "candidate",
+          "target": 509,
+          "selected": 364,
+          "truePositive": 364,
+          "wrongPart": 0,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": 100,
+          "coveragePct": 71.51,
+          "residual": 145
+        },
+        {
+          "part": "door",
+          "status": "abstain",
+          "reason": "protected-boundary",
+          "target": 394,
+          "selected": 0,
+          "truePositive": 0,
+          "wrongPart": 0,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": null,
+          "coveragePct": 0,
+          "residual": 394
+        },
+        {
+          "part": "window",
+          "status": "abstain",
+          "reason": "ambiguous-neighbor",
+          "target": 324,
+          "selected": 0,
+          "truePositive": 0,
+          "wrongPart": 0,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": null,
+          "coveragePct": 0,
+          "residual": 324
+        },
+        {
+          "part": "awning",
+          "status": "candidate",
+          "target": 226,
+          "selected": 20,
+          "truePositive": 20,
+          "wrongPart": 0,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": 100,
+          "coveragePct": 8.85,
+          "residual": 206
+        }
+      ],
+      "segment": [
+        {
+          "policy": "seed-only",
+          "status": "ready",
+          "counts": [
+            {
+              "label": "roof",
+              "target": 1995,
+              "selected": 649,
+              "truePositive": 649,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 32.53,
+              "residual": 1346
+            },
+            {
+              "label": "wall",
+              "target": 1385,
+              "selected": 142,
+              "truePositive": 142,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 10.25,
+              "residual": 1243
+            },
+            {
+              "label": "trim",
+              "target": 509,
+              "selected": 646,
+              "truePositive": 504,
+              "wrongPart": 142,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 78.02,
+              "coveragePct": 99.02,
+              "residual": 5
+            },
+            {
+              "label": "door",
+              "target": 394,
+              "selected": 278,
+              "truePositive": 278,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 70.56,
+              "residual": 116
+            },
+            {
+              "label": "window",
+              "target": 324,
+              "selected": 652,
+              "truePositive": 198,
+              "wrongPart": 454,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 30.37,
+              "coveragePct": 61.11,
+              "residual": 126
+            },
+            {
+              "label": "awning",
+              "target": 226,
+              "selected": 43,
+              "truePositive": 43,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 19.03,
+              "residual": 183
+            }
+          ],
+          "eligible": 4833,
+          "selected": 2410,
+          "correct": 1814,
+          "wrong": 596,
+          "protectedAccepted": 0,
+          "precisionPct": 75.27,
+          "coveragePct": 49.87,
+          "correctCoveragePct": 37.53,
+          "residual": 2423,
+          "metrics": {
+            "sourcePixels": 4834,
+            "safePixels": 4833,
+            "assignedPixels": 2410,
+            "residualPixels": 2424,
+            "protectedPixels": 1,
+            "overlapPixels": 0,
+            "partialAlphaPixels": 0,
+            "nonContributingPixels": 0,
+            "excludedPixels": 0,
+            "colorRestrictedPixels": 0,
+            "unseededPixels": 0,
+            "ambiguousPixels": 2423
+          }
+        },
+        {
+          "policy": "swatches-local",
+          "status": "ready",
+          "counts": [
+            {
+              "label": "roof",
+              "target": 1995,
+              "selected": 1609,
+              "truePositive": 1609,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 80.65,
+              "residual": 386
+            },
+            {
+              "label": "wall",
+              "target": 1385,
+              "selected": 378,
+              "truePositive": 378,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 27.29,
+              "residual": 1007
+            },
+            {
+              "label": "trim",
+              "target": 509,
+              "selected": 509,
+              "truePositive": 509,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 100,
+              "residual": 0
+            },
+            {
+              "label": "door",
+              "target": 394,
+              "selected": 278,
+              "truePositive": 278,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 70.56,
+              "residual": 116
+            },
+            {
+              "label": "window",
+              "target": 324,
+              "selected": 198,
+              "truePositive": 198,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 61.11,
+              "residual": 126
+            },
+            {
+              "label": "awning",
+              "target": 226,
+              "selected": 80,
+              "truePositive": 80,
+              "wrongPart": 0,
+              "transparentAccepted": 0,
+              "protectedAccepted": 0,
+              "precisionPct": 100,
+              "coveragePct": 35.4,
+              "residual": 146
+            }
+          ],
+          "eligible": 4833,
+          "selected": 3052,
+          "correct": 3052,
+          "wrong": 0,
+          "protectedAccepted": 0,
+          "precisionPct": 100,
+          "coveragePct": 63.15,
+          "correctCoveragePct": 63.15,
+          "residual": 1781,
+          "metrics": {
+            "sourcePixels": 4834,
+            "safePixels": 4833,
+            "assignedPixels": 3052,
+            "residualPixels": 1782,
+            "protectedPixels": 1,
+            "overlapPixels": 0,
+            "partialAlphaPixels": 0,
+            "nonContributingPixels": 0,
+            "excludedPixels": 0,
+            "colorRestrictedPixels": 0,
+            "unseededPixels": 48,
+            "ambiguousPixels": 1733
+          }
+        },
+        {
+          "policy": "swatches-residual",
+          "status": "reject",
+          "reason": "Seed RGB is shared between declared parts; choose an unambiguous material swatch"
+        }
+      ],
+      "rectangleCapture": {
+        "status": "reject",
+        "reason": "A selected region intersects saved protection; choose a different region"
+      },
+      "authorMaskApply": {
+        "exactComposite": true,
+        "layers": 6,
+        "exactPixels": 4833,
+        "residualPixels": 1,
+        "undoSourceExact": true,
+        "premiumOrRecognitionClaim": false
+      }
+    },
+    {
+      "slug": "climbing-trellis",
+      "sharedPixels": 603,
+      "preparation": {
+        "nativeExact": true,
+        "originalTopology": {
+          "fg": 1,
+          "bgHoles": 18,
+          "opaque": 1452
+        },
+        "reducedSize": [
+          32,
+          48
+        ],
+        "reducedTopology": {
+          "fg": 1,
+          "bgHoles": 15,
+          "opaque": 965
+        },
+        "lostColors": [
+          "#d6a571"
+        ]
+      },
+      "singlePart": [
+        {
+          "part": "trellis",
+          "status": "candidate",
+          "target": 466,
+          "selected": 170,
+          "truePositive": 170,
+          "wrongPart": 0,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": 100,
+          "coveragePct": 36.48,
+          "residual": 296
+        },
+        {
+          "part": "stem",
+          "status": "candidate",
+          "target": 38,
+          "selected": 3,
+          "truePositive": 3,
+          "wrongPart": 0,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": 100,
+          "coveragePct": 7.89,
+          "residual": 35
+        },
+        {
+          "part": "foliage",
+          "status": "candidate",
+          "target": 462,
+          "selected": 68,
+          "truePositive": 68,
+          "wrongPart": 0,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": 100,
+          "coveragePct": 14.72,
+          "residual": 394
+        },
+        {
+          "part": "pot",
+          "status": "candidate",
+          "target": 434,
+          "selected": 127,
+          "truePositive": 127,
+          "wrongPart": 0,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": 100,
+          "coveragePct": 29.26,
+          "residual": 307
+        },
+        {
+          "part": "flower",
+          "status": "abstain",
+          "reason": "protected-boundary",
+          "target": 51,
+          "selected": 0,
+          "truePositive": 0,
+          "wrongPart": 0,
+          "transparentAccepted": 0,
+          "protectedAccepted": 0,
+          "precisionPct": null,
+          "coveragePct": 0,
+          "residual": 51
+        }
+      ],
+      "segment": [
+        {
+          "policy": "seed-only",
+          "status": "reject",
+          "reason": "A selected region intersects saved protection; choose a different region"
+        },
+        {
+          "policy": "swatches-local",
+          "status": "reject",
+          "reason": "A selected region intersects saved protection; choose a different region"
+        },
+        {
+          "policy": "swatches-residual",
+          "status": "reject",
+          "reason": "Seed RGB is shared between declared parts; choose an unambiguous material swatch"
+        }
+      ],
+      "rectangleCapture": {
+        "status": "reject",
+        "reason": "A selected region intersects saved protection; choose a different region"
+      },
+      "authorMaskApply": {
+        "exactComposite": true,
+        "layers": 5,
+        "exactPixels": 1451,
+        "residualPixels": 1,
+        "undoSourceExact": true,
+        "premiumOrRecognitionClaim": false
+      }
+    }
+  ]
+}
