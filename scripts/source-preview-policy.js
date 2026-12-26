@@ -7,6 +7,7 @@ import assert from 'node:assert/strict'
 export const sourcePreviewProfile = 'curated-source-preview'
 export const sourcePreviewTests = Object.freeze([
   'tests/base-tile-atlas.test.js',
+  'tests/asset-search.test.js',
   'tests/terrain-variety.test.js',
   'tests/style-family-production.test.js',
   'tests/reference-formats.test.js',

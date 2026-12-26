@@ -454,6 +454,10 @@ aside {
   width: 15px;
   height: 15px;
 }
+#asset-search-count { flex: none; margin: -4px 15px 7px; font-size: 11px; }
+.asset-picker-list { display: grid; gap: 5px; min-width: 0; max-height: min(245px, 33vh); overflow: auto; }
+.asset-picker-row { display: flex; gap: 8px; align-items: center; min-height: 34px; overflow-wrap: anywhere; }
+.asset-picker-row[hidden] { display: none; }
 #assets {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

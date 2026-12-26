@@ -1,3 +1,4 @@
+import {assetMatches} from './library-search.js'
 import { setCelPixels } from './cels.js'
 import { assertAssetUnreferenced } from './project-dependencies.js'
 import {
@@ -184,7 +185,7 @@ register(
         (a) =>
           (!o.category || a.category === o.category) &&
           (!o.favorites || a.favorite) &&
-          [a.name, ...a.tags].join(' ').toLowerCase().includes(o.query.toLowerCase()),
+          assetMatches(a, o.query),
       )
       .map(describe),
   }),

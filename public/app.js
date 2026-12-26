@@ -1,3 +1,4 @@
+import { assetMatches } from './asset-search.js'
 import {supportsMaterialBrushStudio} from './material-brush-studio.js'
 import { supportsModularSpan } from './modular-span-panel.js'
 import { openReferenceWindow } from './reference-window.js'
@@ -273,17 +274,18 @@ function renderAssets() {
   let p = s.p
   $('#filter').innerHTML =
     `<button data-do="filter"><span class="cut">${esc(t(s.filter))}</span>${I('chevron-down')}</button>${grow}${B('thumbs', 'layout-grid', 'Grid view', s.list ? '' : 'selected')}${B('list', 'list', 'List view', s.list ? 'selected' : '')}`
-  let items = p.assets.filter(
+  const inScope = p.assets.filter(
     (a) =>
-      (s.filter === 'All assets'
+      s.filter === 'All assets'
         ? a.status !== 'Archived'
         : s.filter === 'Favorites'
           ? a.favorite
           : s.filter === 'Archived'
             ? a.status === 'Archived'
-            : a.category === s.filter) &&
-      [a.name, a.category, ...a.tags].join(' ').toLowerCase().includes(s.query.toLowerCase()),
+            : a.category === s.filter,
   )
+  const items = inScope.filter(a => assetMatches(a, s.query, t(a.category)))
+  $('#asset-search-count').textContent = t('{visible} of {total} assets', {visible:items.length,total:inScope.length})
   $('#assets').className = s.list ? 'list' : ''
   $('#assets').innerHTML =
     items

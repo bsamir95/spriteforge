@@ -1,3 +1,4 @@
+import { bindAssetPickerSearch } from './asset-search.js'
 import {rasterClipboardLayer,decodeBytes,selectionAlpha,selectedArtwork,targetPlacement,artworkPasteSteps} from './raster-clipboard.js'
 import { projectFileLimit } from './project-file-limits.js'
 import { frameArtworkCopyPlan } from './frame-artwork-copy.js'
@@ -3813,8 +3814,10 @@ export async function panelAction(key, v, el) {
         'package',
         info(t('Select up to {limit} assets to include in the pack.', { limit })) +
           info('Each asset contributes only its first frame. Layers and animation stay in the editable project.') +
-          '<fieldset><legend>' + esc(t('Assets to export')) + '</legend>' +
-          p.assets.map(({ id, name }) => '<label class="toggle"><input type="checkbox" name="asset_' + esc(id) + '">' + esc(name) + '</label>').join('') +
+          field('assetSearch', 'Search assets', '', 'search', 'autocomplete="off"') +
+          '<p class="muted" id="pack-search-count" role="status"></p>' +
+          '<fieldset class="asset-picker-list"><legend>' + esc(t('Assets to export')) + '</legend>' +
+          p.assets.map(({ id, name }) => '<label class="toggle asset-picker-row"><input type="checkbox" name="asset_' + esc(id) + '">' + esc(name) + '</label>').join('') +
           '</fieldset><p id="pack-selection-count" role="status"></p>',
         'Download pack ZIP',
         async (values) => {
@@ -3828,11 +3831,17 @@ export async function panelAction(key, v, el) {
       )
       const form = $('dialog form')
       const boxes = [...form.querySelectorAll('input[type=checkbox]')]
+      const refreshSearch = bindAssetPickerSearch({
+        input:form.elements.assetSearch,status:form.querySelector('#pack-search-count'),
+        list:form.querySelector('.asset-picker-list'),t,
+        items:boxes.map((box,i)=>({asset:p.assets[i],row:box.closest('label'),box}))
+      })
       const sync = () => {
         const count = boxes.filter(box => box.checked).length
         form.querySelector('#pack-selection-count').textContent = t('Selected assets: {count}', { count })
         form.querySelector('.primary').disabled = count === 0
         for (const box of boxes) box.disabled = !box.checked && count >= limit
+        refreshSearch()
       }
       form.addEventListener('change', sync)
       sync()

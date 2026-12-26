@@ -3662,6 +3662,8 @@ export const translations = {
     "Resursları axtar...",
     "Поиск ресурсов…"
   ],
+  "{visible} of {total} assets": ["{total} resursdan {visible} göstərilir", "Показано ресурсов: {visible} из {total}"],
+  "Selected outside search: {count}": ["Axtarışdan kənar seçilmiş: {count}", "Выбрано вне поиска: {count}"],
   "Search assets": [
     "Resursları axtar",
     "Поиск ресурсов"
