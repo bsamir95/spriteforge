@@ -1,8 +1,6 @@
-// Offline playable scene export. Phaser is a pinned package dependency so
-// our repository never has to carry a copy of the distribution.
+// Offline playable scene export uses the exact reviewed upstream browser build.
 import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
-import { dirname, join } from 'node:path'
+import { phaserVendor } from './phaser-runtime-vendor.js'
 import { extendedFootprints } from './building-scene-placement.js'
 import { jsonFile } from './pack.js'
 import { decode } from './raster.js'
@@ -13,16 +11,15 @@ import { applyCarryRuntime, applyThreeCarryRuntime, carryClipTags, validateCarry
 import { applyCultivationRuntime, cultivationClipTags, validateCultivationContract, validateCultivationRasters } from './phaser-scene/cultivation-patch.js'
 import { applyFieldRuntime, fieldClipTags, validateFieldContract, validateThreeFieldContract, validateFieldRasters } from './phaser-scene/field-patch.js'
 
-const require = createRequire(import.meta.url)
 const runtimeFiles = ['README.md', 'index.html', 'game.js', 'serve.mjs']
 let runtime
 function projectBoilerplate() {
   if (runtime) return runtime
-  const phaserRoot = dirname(require.resolve('phaser/package.json'))
+  const { script, license } = phaserVendor()
   runtime = {
     ...Object.fromEntries(runtimeFiles.map(file => [file, readFileSync(new URL('./phaser-scene/' + file, import.meta.url))])),
-    'vendor/phaser.min.js': readFileSync(join(phaserRoot, 'dist', 'phaser.min.js')),
-    'vendor/PHASER-LICENSE.md': readFileSync(join(phaserRoot, 'LICENSE.md')),
+    'vendor/phaser.min.js': script,
+    'vendor/PHASER-LICENSE.md': license,
   }
   return runtime
 }

@@ -1,8 +1,6 @@
 import {png,get,check} from './raster.js'
 import {jsonFile} from './pack.js'
-import {readFileSync} from 'node:fs'
-import {createRequire} from 'node:module'
-const require=createRequire(import.meta.url)
+import {phaserVendor} from './phaser-runtime-vendor.js'
 const key=(x,y)=>x+','+y
 const int=n=>Number.isInteger(n)
 function worldRoute(routing,[x,y]) {
@@ -313,7 +311,10 @@ export function worldEngineFiles(world,target='godot',scene){
  const files={'world.png':png(world.image),'routing-mask.png':png(world.routing),'runtime.json':jsonFile(data),
    ...(scene?{'scene-overlay.png':png(scene.overlay)}:{})}
  if(target==='godot')return {...files,...godotFiles(data,!!scene)}
- if(target==='phaser')return {...files,'index.html':'<!doctype html><meta charset="utf-8"><p>Arrow keys: graph steps. B: enter bridge route from connected graph anchor; right/down advances, up/left reverses.</p><script src="phaser.js"></script><script type="module" src="world.js"></script>','world.js':phaserScript(!!scene),'phaser.js':readFileSync(require.resolve('phaser').replace(/phaser\.js$/, 'phaser.min.js')),'PHASER-LICENSE.md':readFileSync(require.resolve('phaser').replace(/dist\/phaser\.js$/, 'LICENSE.md'))}
+ if(target==='phaser'){
+  const {script,license}=phaserVendor()
+  return {...files,'index.html':'<!doctype html><meta charset="utf-8"><p>Arrow keys: graph steps. B: enter bridge route from connected graph anchor; right/down advances, up/left reverses.</p><script src="phaser.js"></script><script type="module" src="world.js"></script>','world.js':phaserScript(!!scene),'phaser.js':script,'PHASER-LICENSE.md':license}
+ }
  check(target==='tiled','Unknown world engine target')
  return {...files,'world.tmj':jsonFile(tiledFile(data))}
 }

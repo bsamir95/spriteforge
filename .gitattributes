@@ -1,3 +1,7 @@
 * text=auto eol=lf
 *.png binary
 *.woff2 binary
+
+# Pinned upstream distributions and licenses must keep original bytes.
+core/vendor/**/LICENSE.md -text whitespace=cr-at-eol
+core/vendor/**/*.min.js binary

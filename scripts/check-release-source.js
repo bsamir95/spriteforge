@@ -44,6 +44,9 @@ try {
     : ['npm', [], { shell:process.platform === 'win32' }]
   const npmArgs = args => [...npm[1], ...args]
   run(npm[0], npmArgs(['ci', '--no-audit', '--no-fund']), npm[2])
+  // The curated ZIP must contain the same unmodified upstream browser
+  // scripts and complete licenses as the verified source checkout.
+  run(process.execPath, ['scripts/vendor-runtime.js'])
   // A preview cannot pass the complete Git regression because most historical
   // editable/pilot/research archives are intentionally not distributed here.
   const full = spawnSync(npm[0], npmArgs(['test']), {

@@ -103,7 +103,7 @@ const files = {
   '/style-svg-import.js': ['public/style-svg-import.js', 'text/javascript'],
   '/mesh-panel.js': ['public/mesh-panel.js', 'text/javascript'],
   '/workspace-recovery-panel.js': ['public/workspace-recovery-panel.js', 'text/javascript'],
-  '/icons.js': [import.meta.resolve('lucide/dist/umd/lucide.min.js'), 'text/javascript'],
+  '/icons.js': ['core/vendor/lucide/lucide.min.js', 'text/javascript'],
   '/inter.woff2': [
     import.meta.resolve('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'),
     'font/woff2',
