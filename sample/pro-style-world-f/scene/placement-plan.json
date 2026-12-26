@@ -1,0 +1,80 @@
+{
+  "dimensions": [
+    640,
+    448
+  ],
+  "coordinatePolicy": "Native world pixel anchors; envelopes are proposed reservations, not assets or collisions. Verify actual source dimensions/anchors and intersection before placement.",
+  "building": [
+    {
+      "label": "Cottage",
+      "x": 116,
+      "y": 172,
+      "maxWidth": 145,
+      "maxHeight": 135
+    },
+    {
+      "label": "Workshop",
+      "x": 312,
+      "y": 172,
+      "maxWidth": 145,
+      "maxHeight": 135
+    },
+    {
+      "label": "Barn/store",
+      "x": 512,
+      "y": 172,
+      "maxWidth": 145,
+      "maxHeight": 135
+    }
+  ],
+  "trees": [
+    {
+      "label": "Broadleaf",
+      "x": 83,
+      "y": 390,
+      "maxWidth": 110,
+      "maxHeight": 110
+    },
+    {
+      "label": "Conifer",
+      "x": 561,
+      "y": 396,
+      "maxWidth": 95,
+      "maxHeight": 130
+    }
+  ],
+  "props": [
+    {
+      "label": "Well/fountain",
+      "x": 210,
+      "y": 324,
+      "maxWidth": 64,
+      "maxHeight": 70
+    },
+    {
+      "label": "Wood/stone prop",
+      "x": 470,
+      "y": 321,
+      "maxWidth": 64,
+      "maxHeight": 65
+    },
+    {
+      "label": "Small bench/container",
+      "x": 87,
+      "y": 312,
+      "maxWidth": 54,
+      "maxHeight": 46
+    },
+    {
+      "label": "Small cart/container",
+      "x": 286,
+      "y": 397,
+      "maxWidth": 65,
+      "maxHeight": 50
+    }
+  ],
+  "spawn": [
+    9,
+    7
+  ]
+}

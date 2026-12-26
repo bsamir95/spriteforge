@@ -1,0 +1,14 @@
+# Misli Meşə — yeni native kənd xəritəsi əsası
+
+Yeni **640×448** oyun sahəsi (20×14 native 32px xana). Mövcud Willow səhnəsinin rəngini dəyişmədik. 3 çəmən və 3 torpaq teksturası ayrıca boş 32×32 raster kətanlarda SpriteForge `asset.create`, `draw.stroke`, `workflow.batch` ilə çəkilib. Bütün altı material native və editable; eyni əl ilə qoyulmuş border rəngi qüsursuz tikiş üçün saxlanılır. Birinci baxışdakı xırda müntəzəm nöqtələr azaldıldı; son variant isti torpaq və sakit çəmən, nadir daha iri topa istifadə edir. Quiet distribution [8,7,2] actual 280 hüceyrədə 115/144/21 variant seçib. Çəmən qəsdən sakitdir, hələ ağac və evlər qoyulmayıb; bədii premium iddiası yoxdur.
+
+- 42 rənglik Misli Meşə profilinin `style_profile.preview/apply` ilə explicit locked tətbiqi. Mövcud procedural `grass-soil-organic` project preview də test olunub: 10 rəng, **0** palitra xarici rəng, binary alpha, `Passed`. Yekun üçün bu rəsmə uyğun əl çəkilmiş quiet texture seçildi.
+- Authored Blob47 256 mask → 47 variant, 420 qonşu edge check, **0 seam**. Native grass map 280 hüceyrə; xəritə və atlasın PNG-si kilidli palitra daxilində.
+- Mərkəzi qıvrım yol, üç tikiliyə dar giriş, aşağıya şaxə, nəzarət nöqtələrində fərqli en. 5 əlaqəli path, 22 nöqtə, 42 954 torpaq pikseli, 1 bağlı komponent; native edge düzəlişi 1132 px, topologiya qorunub. Bu, `terrain.path.save` tərəfindən yaradılan canlı şəffaf raster overlay-dir, tilemap-i flatten etmir. Torpaq xətti ayrıca editable saxlanır; semantik path collision və avtomatik mövsüm yoxdur.
+- Son native preview 286 720 opaque pixel, **7 rəng**, 0 palitra xarici və 0 partial alpha. Actual Godot/Phaser ZIP-də manifest, atlas, map metadata və path PNG eyni; Godot preview native exact. Portable reopen və altı qaynaq PNG exact. Bu mərhələdə runtime, personaj və binalar hələ yerləşdirilməyib.
+
+`placement-plan.json` üç ev, iki ağac, dörd prop, 28px oyunçu üçün başlanğıc ankerləri və maksimum envelope ölçüləridir. Bunlar rəssamların faktiki asset ölçüləri ilə yoxlandıqdan sonra uyğunlaşdırılacaq. Hər yeni obyektin real anchor/footprint-i yoxlanmadan collision uydurulmayacaq; kölgə həndəsəsi collision-a çevrilməyəcək.
+
+`village-base.spriteforge` bilavasitə SpriteForge-də açılır. Əvvəlki source-lar istifadə edilməyib. Reproduksiya: `node scripts/pro-style-world-f/scene/build.mjs /tmp/misli-village-base`. Təzə ID-lər dəyişir; native rəsm və tile/path geometry deterministic, archive byte identity iddia olunmur.
+
+Növbəti: mövcud `selectProjectAssets` + `exportProjectFile` source proof yolu ilə müstəqil asset layihələrinin dependency closure-sunu eyni yeni kontekstə əlavə etmək, source raw metadata və bütün frame/layer RGBA exact; scene export native/static/animation frame metadata; sonra Godot/Phaser actual oyunçu hərəkəti, dayanma və fiziki toqquşma, canlı grass/leaf motion varsa phase test. Heç bir yeni ümumi import aləti və ya generator tələb olunmur.

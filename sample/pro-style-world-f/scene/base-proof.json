@@ -1,0 +1,391 @@
+{
+  "scope": "New original native village terrain and live curved path overlay. Proposed asset envelopes are not yet placements. No runtime/collision test or art score.",
+  "styleName": "Misli Meşə",
+  "paletteLocked": true,
+  "projectPaletteColors": 42,
+  "proceduralProbe": {
+    "status": "Passed",
+    "map": {
+      "width": 128,
+      "height": 128,
+      "opaque": 16384,
+      "partial": 0,
+      "transparent": 0,
+      "colors": [
+        "#334b36",
+        "#405d3b",
+        "#49633b",
+        "#514036",
+        "#638044",
+        "#67804a",
+        "#79563f",
+        "#8c9d59",
+        "#9c543b",
+        "#ad7950"
+      ],
+      "outside": [],
+      "rgbaSha256": "67b0b87bb2ce8e158165c4a5ad86dfb7a13d76600e9de9ef6163d09587d5c5fd"
+    },
+    "atlas": {
+      "width": 256,
+      "height": 288,
+      "opaque": 65536,
+      "partial": 0,
+      "transparent": 8192,
+      "colors": [
+        "#334b36",
+        "#405d3b",
+        "#49633b",
+        "#514036",
+        "#638044",
+        "#67804a",
+        "#79563f",
+        "#8c9d59",
+        "#9c543b",
+        "#ad7950"
+      ],
+      "outside": [],
+      "rgbaSha256": "669865aa4a993fce97f4e9f4bfb5dba30784a8e807072358df7cdc29306faf07"
+    },
+    "reason": "Procedural preview only; selected authored quiet base tiles for final scene."
+  },
+  "sourceAssets": [
+    {
+      "role": "grass",
+      "assetId": "911b5305-eb1",
+      "file": "grass-1.png",
+      "stats": {
+        "width": 32,
+        "height": 32,
+        "opaque": 1024,
+        "partial": 0,
+        "transparent": 0,
+        "colors": [
+          "#334b36",
+          "#49633b",
+          "#67804a"
+        ],
+        "outside": [],
+        "rgbaSha256": "a8641382f1c60dcf2fedaecbda0c0d8778abc9461146bc3b2a5d146de7a069e7"
+      },
+      "strokes": 8
+    },
+    {
+      "role": "grass",
+      "assetId": "ca1e97d6-c66",
+      "file": "grass-2.png",
+      "stats": {
+        "width": 32,
+        "height": 32,
+        "opaque": 1024,
+        "partial": 0,
+        "transparent": 0,
+        "colors": [
+          "#334b36",
+          "#49633b",
+          "#67804a"
+        ],
+        "outside": [],
+        "rgbaSha256": "7f693b559a1382a54e55fcbdf0d97e8d87f0dc0dc41e190c45c321c15e423d92"
+      },
+      "strokes": 9
+    },
+    {
+      "role": "grass",
+      "assetId": "6de36493-09f",
+      "file": "grass-3.png",
+      "stats": {
+        "width": 32,
+        "height": 32,
+        "opaque": 1024,
+        "partial": 0,
+        "transparent": 0,
+        "colors": [
+          "#334b36",
+          "#49633b",
+          "#67804a",
+          "#8c9d59"
+        ],
+        "outside": [],
+        "rgbaSha256": "545df06b748ecf2dd22234b33252a44b51944d37901cc69ceaf75abd07883ce1"
+      },
+      "strokes": 16
+    },
+    {
+      "role": "soil",
+      "assetId": "7059faba-b39",
+      "file": "soil-1.png",
+      "stats": {
+        "width": 32,
+        "height": 32,
+        "opaque": 1024,
+        "partial": 0,
+        "transparent": 0,
+        "colors": [
+          "#514036",
+          "#79563f",
+          "#ad7950"
+        ],
+        "outside": [],
+        "rgbaSha256": "44058d6c11a5fb8bf685237011b259d7a56fbd9761f9afde12532d9cf8b38647"
+      },
+      "strokes": 8
+    },
+    {
+      "role": "soil",
+      "assetId": "9cb09c66-42e",
+      "file": "soil-2.png",
+      "stats": {
+        "width": 32,
+        "height": 32,
+        "opaque": 1024,
+        "partial": 0,
+        "transparent": 0,
+        "colors": [
+          "#514036",
+          "#79563f",
+          "#ad7950"
+        ],
+        "outside": [],
+        "rgbaSha256": "3f2669109e4e0d41b386d1bd0713f7e007c7955e540a62b105d5d024157151fc"
+      },
+      "strokes": 9
+    },
+    {
+      "role": "soil",
+      "assetId": "22196bb0-0c3",
+      "file": "soil-3.png",
+      "stats": {
+        "width": 32,
+        "height": 32,
+        "opaque": 1024,
+        "partial": 0,
+        "transparent": 0,
+        "colors": [
+          "#514036",
+          "#79563f",
+          "#ad7950"
+        ],
+        "outside": [],
+        "rgbaSha256": "b3178521cb21031f2dab2f0c5b107986f2dc5e18e6083f5d9b04a0c2919ed5a4"
+      },
+      "strokes": 10
+    }
+  ],
+  "mapId": "c8b86ea0-178",
+  "pathAssetId": "f9b1dac3-306",
+  "sceneId": "432e334c-43b",
+  "rasterStats": {
+    "map": {
+      "width": 640,
+      "height": 448,
+      "opaque": 286720,
+      "partial": 0,
+      "transparent": 0,
+      "colors": [
+        "#334b36",
+        "#49633b",
+        "#67804a",
+        "#8c9d59"
+      ],
+      "outside": [],
+      "rgbaSha256": "4773dd8d8050c56baf093e67d728ddf75ebe29d65933a5b282e888e981e3a233"
+    },
+    "atlas": {
+      "width": 256,
+      "height": 224,
+      "opaque": 56320,
+      "partial": 0,
+      "transparent": 1024,
+      "colors": [
+        "#334b36",
+        "#49633b",
+        "#514036",
+        "#67804a",
+        "#79563f",
+        "#8c9d59",
+        "#ad7950"
+      ],
+      "outside": [],
+      "rgbaSha256": "5dc680c42efae9a97d845a4073236bebbda6f51c0d9eb58813a64e0beec6ea38"
+    },
+    "path": {
+      "width": 640,
+      "height": 448,
+      "opaque": 42954,
+      "partial": 0,
+      "transparent": 243766,
+      "colors": [
+        "#514036",
+        "#79563f",
+        "#ad7950"
+      ],
+      "outside": [],
+      "rgbaSha256": "155d6d5d754fc8365c13d1e390209af6ebf282d5965bb8af3745d941d0628fc0"
+    },
+    "scene": {
+      "width": 640,
+      "height": 448,
+      "opaque": 286720,
+      "partial": 0,
+      "transparent": 0,
+      "colors": [
+        "#334b36",
+        "#49633b",
+        "#514036",
+        "#67804a",
+        "#79563f",
+        "#8c9d59",
+        "#ad7950"
+      ],
+      "outside": [],
+      "rgbaSha256": "756ee51339d0bd83239271d04c125cbd18247d1afee8b6b7c87c07c7a8070c14"
+    }
+  },
+  "mapValidation": {
+    "status": "Passed",
+    "combinations": 256,
+    "unique": 47,
+    "empty": [],
+    "pairsChecked": 420,
+    "seams": 0,
+    "examples": [],
+    "errors": [],
+    "foregroundSeams": 0,
+    "backgroundSeams": 0,
+    "repeatSeams": 0,
+    "backgroundExamples": [],
+    "repeatExamples": [],
+    "palette": [
+      "#334b36",
+      "#49633b",
+      "#514036",
+      "#67804a",
+      "#79563f",
+      "#8c9d59",
+      "#ad7950"
+    ]
+  },
+  "pathValidation": {
+    "rendererRevision": 1,
+    "tileSize": 32,
+    "pixelScale": 1,
+    "paths": 5,
+    "controlPoints": 22,
+    "paintedPixels": 42954,
+    "contactPixels": 435,
+    "components": 1,
+    "edgeStrengthApplied": 2,
+    "edgeAdjustedPixels": 1132,
+    "topologyFilteredPixels": 0,
+    "projectedSamples": 463942,
+    "projectionBudget": 32000000,
+    "topologyPreserved": true,
+    "nativeTileMap": false,
+    "collisionGenerated": false,
+    "colors": [
+      "#334b36",
+      "#49633b",
+      "#514036",
+      "#67804a",
+      "#79563f",
+      "#8c9d59",
+      "#ad7950"
+    ]
+  },
+  "uniqueTileIds": 3,
+  "tileCounts": {
+    "48": 115,
+    "49": 144,
+    "50": 21
+  },
+  "enginePackageParity": true,
+  "basePreviewExact": true,
+  "portableReopenExact": true,
+  "portableSha256": "812e133c955a0e2198a30116b034235911df9d6c5a003e0f00a61f2a52901900",
+  "versionAfter": 23,
+  "layout": {
+    "dimensions": [
+      640,
+      448
+    ],
+    "coordinatePolicy": "Native world pixel anchors; envelopes are proposed reservations, not assets or collisions. Verify actual source dimensions/anchors and intersection before placement.",
+    "building": [
+      {
+        "label": "Cottage",
+        "x": 116,
+        "y": 172,
+        "maxWidth": 145,
+        "maxHeight": 135
+      },
+      {
+        "label": "Workshop",
+        "x": 312,
+        "y": 172,
+        "maxWidth": 145,
+        "maxHeight": 135
+      },
+      {
+        "label": "Barn/store",
+        "x": 512,
+        "y": 172,
+        "maxWidth": 145,
+        "maxHeight": 135
+      }
+    ],
+    "trees": [
+      {
+        "label": "Broadleaf",
+        "x": 83,
+        "y": 390,
+        "maxWidth": 110,
+        "maxHeight": 110
+      },
+      {
+        "label": "Conifer",
+        "x": 561,
+        "y": 396,
+        "maxWidth": 95,
+        "maxHeight": 130
+      }
+    ],
+    "props": [
+      {
+        "label": "Well/fountain",
+        "x": 210,
+        "y": 324,
+        "maxWidth": 64,
+        "maxHeight": 70
+      },
+      {
+        "label": "Wood/stone prop",
+        "x": 470,
+        "y": 321,
+        "maxWidth": 64,
+        "maxHeight": 65
+      },
+      {
+        "label": "Small bench/container",
+        "x": 87,
+        "y": 312,
+        "maxWidth": 54,
+        "maxHeight": 46
+      },
+      {
+        "label": "Small cart/container",
+        "x": 286,
+        "y": 397,
+        "maxWidth": 65,
+        "maxHeight": 50
+      }
+    ],
+    "spawn": [
+      9,
+      7
+    ]
+  },
+  "limitations": [
+    "Continuous road is editable raster overlay over native 32px tilemap; it is not a semantic per-cell collision/autotile map. All current cells passable.",
+    "No automatic seasonal terrain changes. Terrain texture uses explicitly authored palette-role clusters, not automatic material inference."
+  ]
+}
