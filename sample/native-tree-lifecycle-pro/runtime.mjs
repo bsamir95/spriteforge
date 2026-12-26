@@ -68,7 +68,7 @@ try{
    assert.ok(at.x>p.x-22)
    assert.deepEqual(errors,[]);assert.ok([...requests].every(u=>u.startsWith(url)))
    results[state]={godot:g.trim(),phaser:{version:initial.version,sourceOpaqueChecks,nativeCropChecks:nativeChecks,actualCropDifferences:diffs,rootCollision:true,stop:[at.x,at.y],hit,origin:tree.origin,depth:tree.depth,allRequestsLocal:true,errors}}
-  }finally{await page?.close();await cleanupSceneProof({stopServer})}
+  }finally{await page?.close();await stopServer()}
  }
  assert.deepEqual(results.summer.phaser.hit,results.broken.phaser.hit)
  assert.deepEqual(results.summer.phaser.origin,results.broken.phaser.origin)
