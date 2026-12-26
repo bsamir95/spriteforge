@@ -1,5 +1,5 @@
 import { t, errorText } from './i18n.js'
-import { rasterLine, terrainStamp, terrainFill } from './draw-geometry.js'
+import { rasterLine, terrainStamp, terrainFill, captureTerrainMotif, terrainMotifPoints } from './draw-geometry.js'
 
 export function openTilesetCreator({ dialog, esc, api, change, download, s, selectedAsset, openScene }) {
   const label = key => esc(t(key))
@@ -103,6 +103,13 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     '<select name="authoredRole" aria-label="' + label('Tile role') + '"></select></label>' +
     button('authoredRole', 'Assign selected cell') + button('authoredExit', 'Use generated atlas') + '</div></div></details>' +
     '<div class="terrain-workbench"><section><h3>' + label('Map layout') + '</h3>' +
+    '<details id="terrain-motif-panel"><summary>'+label('Terrain motif stamp')+'</summary>'+
+    '<p class="muted">'+label('Open a saved 32 px tilemap up to 512 px per side. Capture a rectangle, choose destinations and review one atomic edit. 1 paints, 0 erases, . skips.')+'</p>'+
+    '<label class="toggle"><input type="checkbox" name="motifTransparent" checked>'+label('Capture background as transparent')+'</label>'+
+    '<div class="row terrain-actions">'+button('motifCapture','Capture motif corners')+button('motifDestinations','Choose motif destinations')+button('motifCancel','Clear motif picks')+'</div>'+
+    '<label class="control">'+label('Reusable motif rows')+'<textarea name="motifRows" rows="4" maxlength="272" spellcheck="false" placeholder="..1..&#10;.111."></textarea></label>'+
+    '<div class="row terrain-actions">'+button('motifPreview','Preview motif stamp')+button('motifApply','Apply reviewed motif','primary')+'</div>'+
+    '<p id="motif-status" role="status"></p><div id="motif-preview"></div></details>'+
     '<p class="muted">' + label('Draw or erase with a diamond brush. Fill affects one connected region. Inspect reports the automatically selected atlas tile.') + '</p>' +
     '<div class="row terrain-actions"><label class="control">' + label('Map brush') +
     '<select name="terrainBrush" aria-label="' + label('Map brush') + '"><option value="toggle">' + label('Toggle cells') +
@@ -128,7 +135,8 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   const map = $('#terrain-map')
   const { terrainPair, terrainSystem, terrainEdge, terrainSurface, terrainPreset } = form.elements
   const { syncAtlas, syncFrom, syncTo, syncSlot } = form.elements
-  let reviewedSync
+  let reviewedSync, motifMode, motifReview
+  let motifCorners=[],motifOrigins=[]
   function populateSync() {
     const atlases = linkedAtlases()
     const selected = syncAtlas.value || selectedAsset?.atlasId || selectedAsset?.id
@@ -145,6 +153,101 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   function canContinue() {
     return Boolean(savedMap && accepted?.version === s.version && accepted?.mapKey === savedMap.key &&
       projectCurrent() && s.p.assets.some(asset => asset.id === savedMap.id) && typeof openScene === 'function')
+  }
+  const motifRows = form.elements.motifRows
+  const motifStatus = (message,params) => { $('#motif-status').textContent=t(message,params) }
+  function motifSource() {
+    const a=s.p.assets.find(a=>a.id===source)
+    if(!a?.atlasId||!s.p.assets.find(asset=>asset.id===a.atlasId)?.tileset?.renderProfile||a.tileSize!==32||a.width>512||a.height>512||a.approved||!accepted||accepted.version!==s.version||
+       accepted.args.assetId!==source||JSON.stringify(draft)!==JSON.stringify(a.grid)||
+       JSON.stringify(variantOverrides??[])!==JSON.stringify(a.variantOverrides??[]))return null
+    return a
+  }
+  function clearMotifReview(){
+    motifReview=undefined
+    $('#motif-preview').replaceChildren()
+  }
+  function markMotif(){
+    for(const cell of map.querySelectorAll('[data-terrain-cell]')){
+      const [x,y]=cell.dataset.terrainCell.split(',').map(Number)
+      const captured=motifCorners.length===2&&x>=Math.min(motifCorners[0][0],motifCorners[1][0])&&
+        x<=Math.max(motifCorners[0][0],motifCorners[1][0])&&y>=Math.min(motifCorners[0][1],motifCorners[1][1])&&
+        y<=Math.max(motifCorners[0][1],motifCorners[1][1])
+      const picked=captured||[...motifCorners,...motifOrigins].some(([u,v])=>u===x&&v===y)
+      if(picked)cell.dataset.motifPick='true';else delete cell.dataset.motifPick
+    }
+  }
+  function resetMotifPicks(){
+    motifMode=undefined;motifCorners=[];motifOrigins=[]
+    clearMotifReview();markMotif()
+  }
+  function motifControls(){
+    const a=motifSource()
+    const noMap=!a
+    for(const name of ['motifCapture','motifDestinations','motifPreview','motifApply'])$('[data-terrain='+name+']').disabled=
+      busy||noMap||name==='motifDestinations'&&!motifRows.value.trim()||name==='motifPreview'&&(!motifOrigins.length||!motifRows.value.trim())||
+      name==='motifApply'&&(!motifReview||motifReview.version!==s.version)
+    if(noMap&&!busy)motifStatus('Use the selected saved tilemap layout (32 px tiles, at most 512 px per side) before stamping.')
+  }
+  function motifPick(position){
+    if(!motifSource())return resetMotifPicks()
+    const p=position.split(',').map(Number)
+    clearMotifReview()
+    try{
+      if(motifMode==='capture'){
+        motifCorners.push(p)
+        if(motifCorners.length===2){
+          motifRows.value=captureTerrainMotif(draft,...motifCorners,form.elements.motifTransparent.checked).join('\n')
+          motifMode=undefined
+          motifStatus('Motif captured. Choose destinations.')
+        }else motifStatus('Choose the second motif corner.')
+      }else if(motifMode==='destination'){
+        const next=[...motifOrigins,p],motif=motifRows.value.trim().split(/\s+/)
+        terrainMotifPoints(draft,motif,next,()=>{})
+        motifOrigins=next
+        motifStatus('{count} motif destinations selected.',{count:motifOrigins.length})
+      }
+    }catch(e){
+      if(motifMode==='capture'){motifMode=undefined;motifCorners=[]}
+      $('#motif-status').textContent=errorText(e)
+    }
+    markMotif();controls()
+  }
+  async function motifAction(apply){
+    const a=motifSource()
+    if(!a)return
+    const version=s.version
+    let refresh=false
+    busy=true;controls()
+    try{
+      if(apply){
+        if(!motifReview||motifReview.version!==version||motifReview.assetId!==a.id)return
+        await change('workflow.batch',{steps:motifReview.steps,reviewToken:motifReview.token,expectedVersion:version})
+        if(!form.isConnected||!projectCurrent())return
+        resetMotifPicks();rows.value='';variantOverrides=undefined;draft=undefined;undo.length=0
+        refresh=true
+      }else{
+        clearMotifReview()
+        const motif=motifRows.value.trim().split(/\s+/)
+        let changed=0
+        terrainMotifPoints(draft,motif,motifOrigins,(x,y,bit)=>{if(Number(draft[y][x])!==bit)changed++})
+        if(!changed)throw Error(t('The motif does not change any terrain cells.'))
+        const steps=[{tool:'tilemap.paint',args:{assetId:a.id,points:motifOrigins,terrain:{motif}},as:'motif'}]
+        motifMode=undefined
+        motifStatus('Reviewing terrain motif…')
+        const {result}=await api('workflow.preview',{steps,expectedVersion:version})
+        if(!form.isConnected||!projectCurrent()||version!==s.version)return
+        $('#motif-preview').replaceChildren(image(result.data,'Reviewed terrain motif'))
+        if(!result.reviewToken)throw Error((result.validation?.errors??[]).join('; ')||t('Terrain motif validation failed.'))
+        motifReview={steps,version,assetId:a.id,token:result.reviewToken}
+        motifStatus('Reviewed motif: {count} terrain cells will change.',{count:changed})
+      }
+    }catch(e){if(form.isConnected)$('#motif-status').textContent=errorText(e)}
+    finally{busy=false;if(form.isConnected)controls()}
+    if(refresh){
+      await preview()
+      if(form.isConnected&&accepted){savedMap={id:a.id,key:accepted.mapKey};motifStatus('Motif applied to the saved map. One Undo restores it.');controls()}
+    }
   }
   function controls() {
     const fresh = accepted && accepted.version === s.version && projectCurrent()
@@ -197,9 +300,11 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
     for(const input of $('#base-contact-profile').querySelectorAll('input,select'))input.disabled=busy||!profile
     const detach = $('[data-terrain=detach]')
     if (detach) detach.hidden = !source || !!authoredData
+    motifControls()
   }
   function quietWeights(count){return count===1?[1]:[3,3,1,1].slice(0,count)}
   function invalidate() {
+    resetMotifPicks()
     accepted = undefined
     tileDiagnostic = undefined
     $('#terrain-inspection').textContent = ''
@@ -264,6 +369,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       }
     }
     map.append(fragment)
+    markMotif()
   }
   function image(data, key) {
     const img = document.createElement('img')
@@ -869,7 +975,7 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   }
   map.addEventListener('pointerdown', event => {
     const cell = event.target.closest('[data-terrain-cell]')
-    if (!cell || !draft || busy || stroke || event.button !== 0 || !dragBrush()) return
+    if (!cell || !draft || busy || stroke || motifMode || event.button !== 0 || !dragBrush()) return
     stroke = { before: snapshot(), id: event.pointerId, changed: false, last: cell.dataset.terrainCell }
     map.setPointerCapture(event.pointerId)
     paintAt(...stroke.last.split(',').map(Number))
@@ -891,6 +997,9 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
   map.addEventListener('pointercancel', finishStroke)
   map.addEventListener('lostpointercapture', finishStroke)
   form.addEventListener('input', event => {
+    if(event.target.name==='motifRows'||event.target.name==='motifTransparent'){
+      resetMotifPicks();motifStatus('Choose motif corners or destinations.');controls();return
+    }
     if (/^(baseDistribution|baseForegroundWeights|baseBackgroundWeights|baseProfile|baseContactSide)/.test(event.target.name)) {
       $('#base-option-notice').textContent=t('These settings apply only when you generate a new atlas.');controls();return
     }
@@ -974,7 +1083,16 @@ export function openTilesetCreator({ dialog, esc, api, change, download, s, sele
       clearAuthored()
       return preview()
     }
+    if (key==='motifCapture'){
+      resetMotifPicks();motifMode='capture';motifStatus('Choose the first motif corner.');controls();return
+    }
+    if(key==='motifDestinations'){
+      resetMotifPicks();motifMode='destination';motifStatus('Choose motif destinations on the map.');controls();return
+    }
+    if(key==='motifCancel'){resetMotifPicks();motifStatus('Motif picks cleared.');controls();return}
+    if(key==='motifPreview'||key==='motifApply')return motifAction(key==='motifApply')
     if (position) {
+      if(motifMode)return motifPick(position)
       if (brush.value === 'inspect') return inspectCell(position)
       if (dragBrush() && event.detail !== 0) return
       if (!draft) return

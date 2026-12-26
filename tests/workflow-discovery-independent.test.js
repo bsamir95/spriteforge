@@ -202,8 +202,20 @@ const mixedFlowSchemaGrowth=16*58
 // Group palette review extends only the existing read preview. The copy
 // command and frozen historical default contract are still exact.
 const groupPaletteSchemaGrowth=325
+const terrainMotifSchemaGrowth=199,terrainMotifDescriptionGrowth=113
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(x.name==='tilemap.paint'){
+  const legacyDescription='Paint cells in a scene or linked tilemap and retile their immediate neighbors. Optional diamond radius 0–2 or four-connected fill of one seed.'
+  assert.ok(x.description.startsWith(legacyDescription))
+  assert.equal(Buffer.byteLength(x.description)-Buffer.byteLength(legacyDescription),terrainMotifDescriptionGrowth)
+  assert.equal(hash(schema),'dbc7e913802f45071b24b62247e0b910c4b1288c71b601e854afc67206001922','reviewed terrain motif union')
+  const legacyTerrain={type:'integer',minimum:0,maximum:1}
+  assert.deepEqual(schema.properties.terrain,{anyOf:[legacyTerrain,{type:'object',properties:{motif:{minItems:1,maxItems:16,type:'array',items:{type:'string',pattern:'^[01.]{1,16}$'}}},required:['motif'],additionalProperties:false}]})
+  assert.ok(schema.required.includes('terrain'))
+  schema.properties.terrain=legacyTerrain
+  assert.equal(Buffer.byteLength(JSON.stringify(x.inputSchema))-Buffer.byteLength(JSON.stringify(schema)),terrainMotifSchemaGrowth)
+ }
  if(x.name==='pixel_refinement.palette_preview'){
   assert.equal(hash(schema),'db66f3aba24c65ee318274dc5081c4e9cba68b0bbfb323b2c0bcb64e7ed8e86c','reviewed group palette preview input')
   assert.deepEqual(schema.properties.companionAssetIds,{description:'Read-only group review with 1–7 distinct extra static standalone raster assets. Only the active asset before/after images and per-asset metrics are returned; cannot save a group copy.',minItems:1,maxItems:7,type:'array',items:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}})
@@ -550,7 +562,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
