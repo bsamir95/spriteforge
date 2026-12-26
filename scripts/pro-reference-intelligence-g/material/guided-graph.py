@@ -23,7 +23,7 @@ POLICY={'markBudget':'two simulated labeled positive marks/class and two explici
         'acceptance':'color nearest positive (distance and margin); graph variant additionally requires same nearest geodesic positive and max geodesic distance',
         'safetyGate':{'knownAcceptedPrecisionMin':.90,'knownUnsupportedFalseAcceptMax':.10,'mixedUnsupportedFalseAcceptMax':.10,'unassessedAcceptedFractionMax':.15},
         'coverageTarget':.40,'selection':'largest validation material coverage among safety-pass thresholds per method; tie-break fewer unassessed/unsupported accepts then smaller thresholds; if none, abstain all',
-        'testPolicy':'frozen thresholds, no tuning; report each author and class including absent classes. Incomplete hints drop largest material on mixed inputs only.'}
+        'testPolicy':'frozen thresholds, no tuning; report each author and class including absent classes. Incomplete hints drop largest material on mixed inputs only. Report unsafe color-only control at graph-selected color thresholds, diagnostic only.'}
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def ratio(a,b):return None if b==0 else float(a/b)
 def load(e):
@@ -161,8 +161,9 @@ def main():
         (args.out/'validation-grid.json').write_text(json.dumps(report,indent=2)+'\n')
         print(json.dumps(picked,indent=2));return
     results={}
+    methods.append('color-control-at-same-threshold')
     for m in methods:
-        chosen=selected['selected'][m];params=chosen['params'] if chosen else None
+        chosen=selected['selected']['graph-consensus' if m=='color-control-at-same-threshold' else m];params=chosen['params'] if chosen else None
         preds=[predict(s,m,params) for s in states]
         measures=[metrics(s,p) for s,p in zip(states,preds)]
         authors={d:aggregate([r for e,r in zip(rows,measures) if e['authorDomain']==d]) for d in sorted(set(e['authorDomain'] for e in rows))}
