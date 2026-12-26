@@ -9,7 +9,7 @@ import {protectedRasterMask} from './protected-regions.js'
 
 const edge=int(0,256),point=z.tuple([edge,edge])
 const shape={...asset,layerId:id,planar:z.literal(true),sourceRect:z.strictObject({x:int(0,255),y:int(0,255),width:int(2,256),height:int(2,256)}),
- target:z.tuple([point,point,point]),preserveColumns:z.array(int(0,255)).min(1).max(256).optional()}
+ target:z.tuple([point,point,point]),preserveColumns:z.array(int(0,255)).min(1).max(256).optional(),preserveSilhouette:z.literal(true).optional()}
 const fingerprint=z.string().regex(/^[a-f0-9]{64}$/)
 const example={assetId:'plaque',layerId:'face',planar:true,sourceRect:{x:5,y:7,width:24,height:18},target:[[6,11],[28,6],[6,29]]}
 const enc=im=>png(im).toString('base64')
@@ -52,6 +52,43 @@ function columnPlan(x,width,targetWidth,pins){
  check(i===targetWidth&&pins.every(v=>retainedColumns.includes(v)),'Required source column sampling failed')
  return {preserveColumns:[...pins],retainedColumns,droppedColumns,preservedColumnCount:pins.length}
 }
+// Label native foreground with 8-connectivity and background with 4-connectivity.
+// Enclosed holes have positive labels, exterior background is zero. The
+// source→target texel bijection must preserve these component partitions.
+function topology(mask,w,h){
+ const fg=new Int32Array(mask.length),bg=new Int32Array(mask.length),visited=new Uint8Array(mask.length)
+ let components=0,holes=0
+ const offsets4=[[-1,0],[1,0],[0,-1],[0,1]],offsets8=[...offsets4,[-1,-1],[-1,1],[1,-1],[1,1]]
+ for(let i=0;i<mask.length;i++){
+  if(visited[i])continue
+  const solid=!!mask[i],queue=[i],offsets=solid?offsets8:offsets4
+  visited[i]=1;let border=false
+  for(let k=0;k<queue.length;k++){
+   const j=queue[k],x=j%w,y=Math.floor(j/w)
+   if(x===0||y===0||x===w-1||y===h-1)border=true
+   for(const [dx,dy]of offsets){
+    const nx=x+dx,ny=y+dy,n=ny*w+nx
+    if(nx>=0&&nx<w&&ny>=0&&ny<h&&!visited[n]&&!!mask[n]===solid){visited[n]=1;queue.push(n)}
+   }
+  }
+  const label=solid?++components:border?0:++holes,dst=solid?fg:bg
+  for(const j of queue)dst[j]=label
+ }
+ return {fg,bg,components,holes}
+}
+function exactTopology(source,target,mapping,w,h){
+ const a=topology(source,w,h),b=topology(target,w,h),forward=new Map(),reverse=new Map()
+ check(a.components===b.components&&a.holes===b.holes,'Projected silhouette would change connected components or enclosed holes')
+ for(const [i,j] of mapping){
+  const solid=!!source[i],x=solid?a.fg[i]:a.bg[i],y=solid?b.fg[j]:b.bg[j]
+  check(solid===!!target[j]&&(x===0)===(y===0),'Projected silhouette would change connected components or enclosed holes')
+  const sx=(solid?'f':'b')+x,sy=(solid?'f':'b')+y
+  check((!forward.has(sx)||forward.get(sx)===sy)&&(!reverse.has(sy)||reverse.get(sy)===sx),
+   'Projected silhouette would split or merge a reviewed component or hole')
+  forward.set(sx,sy);reverse.set(sy,sx)
+ }
+ return {sourceComponents:a.components,projectedComponents:b.components,sourceEnclosedHoles:a.holes,projectedEnclosedHoles:b.holes}
+}
 function plan(c,o){
  check(o.expectedVersion!==undefined,'Review the visible plane at its current project version')
  const {a,layer}=materialRasterTarget(c.p,o)
@@ -59,19 +96,32 @@ function plan(c,o){
   layer.opacity===1&&layer.blend==='normal','Choose an unapproved standalone normal-blend native raster face without linked geometry')
  const raw=c.store.pixels(a,layer.pixels),{w,h}=raw,rect=o.sourceRect,{x,y,width,height}=rect
  const g=geometry(rect,o.target,w,h),{tx,ty,ux,uy,vy}=g
+ const silhouetteMode=o.preserveSilhouette===true
+ if(silhouetteMode)check(ux===width,'Silhouette preservation requires original native width without compression')
  const structure=columnPlan(x,width,ux,o.preserveColumns)
+ const sourceSilhouette=silhouetteMode?new Uint8Array(w*h):null,targetSilhouette=silhouetteMode?new Uint8Array(w*h):null
+ const mapping=silhouetteMode?[]:null
+ let sourceOpaque=0,projectedOpaque=0
  const before=c.store.render(a),others=c.store.render(a,0,undefined,new Map([[layer.id,bitmap(w,h)]]))
  const guard=protectedRasterMask(c.store,a),replacement={...raw,data:Buffer.from(raw.data)},changed=bitmap(w,h)
  const allowed=c.p.style.locked?new Set(c.p.style.palette.map(s=>s.toLowerCase())):null
  const sourceMask=new Uint8Array(w*h),sampled=new Uint8Array(w*h),sourceColors=new Map(),projectedColors=new Map()
  for(let v=y;v<y+height;v++)for(let u=x;u<x+width;u++){
   const i=v*w+u,at=i*4,n=raw.data.readUInt32BE(at)
-  check((n&255)===255&&before.data.readUInt32BE(at)===n&&!others.data[at+3],
+  if(silhouetteMode){
+   check((n===0||(n&255)===255)&&before.data.readUInt32BE(at)===n&&!others.data[at+3],
+    'Silhouette source must contain only isolated opaque pixels or genuinely empty transparent pixels')
+  }else check((n&255)===255&&before.data.readUInt32BE(at)===n&&!others.data[at+3],
    'Source plane must be fully opaque, visible and isolated for every rectangular texel')
   check(!guard?.data[at+3],'Source plane intersects protected artwork')
-  check(!allowed||allowed.has(rgbHex(n)),'Source plane contains a color outside the locked project palette')
-  sourceMask[i]=1;sourceColors.set(n,(sourceColors.get(n)||0)+1);replacement.data.fill(0,at,at+4)
+  if((n&255)===255){
+   check(!allowed||allowed.has(rgbHex(n)),'Source plane contains a color outside the locked project palette')
+   sourceColors.set(n,(sourceColors.get(n)||0)+1);sourceOpaque++
+   if(silhouetteMode)sourceSilhouette[i]=1
+  }
+  sourceMask[i]=1;replacement.data.fill(0,at,at+4)
  }
+ if(silhouetteMode)check(sourceOpaque>0&&sourceOpaque<width*height,'Silhouette preservation requires both opaque artwork and genuinely transparent pixels')
  let projectedTexels=0,distinctSampled=0
  // Target/source pixel edges are integers; evaluate each target pixel center
  // with doubled integer numerators to avoid floating boundary instability.
@@ -80,14 +130,23 @@ function plan(c,o){
   if(r<0||r>=2*ux*height)continue
   const i=v*w+u,at=i*4
   check(!guard?.data[at+3]&&!others.data[at+3],'Projected face would overlap protected or other visible artwork')
-  check(sourceMask[i]||!raw.data[at+3],'Projected face would overwrite artwork outside the selected source rectangle')
+  check(sourceMask[i]||(silhouetteMode?raw.data.readUInt32BE(at)===0:!raw.data[at+3]),'Projected face would overwrite artwork outside the selected source rectangle')
   const sx=structure?structure.retainedColumns[u-tx]:x+Math.floor(q*width/(2*ux)),sy=y+Math.floor(r/(2*ux)),j=sy*w+sx
   const rgba=raw.data.readUInt32BE(j*4)
-  check(sourceMask[j]&&(rgba&255)===255,'Projection encountered a missing source texel')
-  replacement.data.writeUInt32BE(rgba,at);projectedColors.set(rgba,(projectedColors.get(rgba)||0)+1)
+  check(sourceMask[j]&&((rgba&255)===255||(silhouetteMode&&rgba===0)),'Projection encountered a missing source texel')
+  replacement.data.writeUInt32BE(rgba,at)
+  if((rgba&255)===255){projectedColors.set(rgba,(projectedColors.get(rgba)||0)+1);projectedOpaque++;if(silhouetteMode)targetSilhouette[i]=1}
+  if(silhouetteMode)mapping.push([j,i])
   projectedTexels++;if(!sampled[j]){sampled[j]=1;distinctSampled++}
  }
  check(projectedTexels===ux*height,'Projection does not fill the reviewed target plane')
+ let silhouette
+ if(silhouetteMode){
+  check(distinctSampled===width*height&&projectedOpaque===sourceOpaque,'Silhouette projection must preserve every reviewed native texel exactly')
+  silhouette={sourceOpaqueTexels:sourceOpaque,projectedOpaqueTexels:projectedOpaque,
+   sourceTransparentTexels:width*height-sourceOpaque,projectedTransparentTexels:projectedTexels-projectedOpaque,
+   ...exactTopology(sourceSilhouette,targetSilhouette,mapping,w,h)}
+ }
  if(structure){
   let preservedTexelCount=0
   for(const sx of structure.preserveColumns)for(let sy=y;sy<y+height;sy++)preservedTexelCount+=sampled[sy*w+sx]
@@ -118,13 +177,13 @@ function plan(c,o){
   lostSourceBounds:bounds(lostMask),changedPixels,changedBounds:bounds(changed)}
  const metadata={sourceRect:rect,target:o.target,fourth:g.fourth,metadataNeedsReview:true,projection:'visible-upright-planar-face',selectionScope:'explicit-source-rectangle',
   existingSelectionUnchanged:!!a.selection,
-  metrics,outputSha256:digest(after.data),...(structure?{structure}:{})}
+  metrics,outputSha256:digest(after.data),...(structure?{structure}:{}),...(silhouette?{silhouette}:{})}
  const fp=createHash('sha256').update(JSON.stringify(['reference-plane-v1',a.id,layer.id,c.row.version,metadata,a.protectedRegions]))
   .update(raw.data).update(before.data).update(others.data).update(replacement.data).update(after.data).digest('hex')
  return {a,layer,replacement,before,after,changed,lostMask,metadata,fingerprint:fp}
 }
 register('reference_plane.preview',
- 'Review a user-declared upright flat rectangular visible face using three integer target edge anchors. Native nearest-neighbor inverse sampling preserves exact existing colors, upright height and 80–100% width, with bounded horizontal shear. Rejects transparent source, hidden/overlapping/protected artwork, clipping, total source color loss and unchanged results. The explicit source rectangle defines scope independently of any active selection, which stays unchanged. Reports discarded texels and mandatory spatial metadata review. Optional preserveColumns pins explicitly selected absolute native X columns to prevent structural detail loss; reports retained/dropped columns and actual retained pinned texels. No automatic feature detection. No hidden face or full object perspective inference. Optional includeLostMask returns the exact binary discarded-source-pixel mask in original canvas coordinates.',
+ 'Review a user-declared upright flat rectangular visible face using three integer target edge anchors. Native nearest-neighbor inverse sampling preserves exact existing colors, upright height and 80–100% width, with bounded horizontal shear. Rejects transparent source by default, hidden/overlapping/protected artwork, clipping, total source color loss and unchanged results. The explicit source rectangle defines scope independently of any active selection, which stays unchanged. Reports discarded texels and mandatory spatial metadata review. Optional preserveColumns pins explicitly selected absolute native X columns to prevent structural detail loss; reports retained/dropped columns and actual retained pinned texels. Opt-in preserveSilhouette:true preserves explicit isolated opaque and genuinely empty transparent texels at original native width, including each connected component and enclosed hole; partial alpha, compression and topology changes reject. No automatic feature detection. No hidden face or full object perspective inference. Optional includeLostMask returns the exact binary discarded-source-pixel mask in original canvas coordinates.',
  {...shape,includeLostMask:z.boolean().optional()},example,(c,o)=>{
  const r=plan(c,o);return {mimeType:'image/png',before:enc(r.before),after:enc(r.after),changedMask:enc(r.changed),
   ...(o.includeLostMask?{lostMask:enc(r.lostMask)}:{}),...r.metadata,fingerprint:r.fingerprint,reviewedVersion:c.row.version}
