@@ -69,7 +69,9 @@ Yeni sadə giriş: **Hazırla → Seç → Redaktə et → Yoxla → İxrac et**
 **Seç → Saxlanmış material maskaları** yolu mövcud maska studiyasının birbaşa girişidir. İşarələnmiş material hissələrində ortaq RGB sahəsi yalnız istifadəçinin açıq təsdiqi ilə aid edilir; qarışıq sahəni naməlum saxla. İzolyasiya edilmiş açıq qəfəs, tağ, pəncərə çərçivəsi kimi görünən yastı səthdə **Silueti və şəffaf boşluqları dəqiq saxla (sıxılma yoxdur)** rejimi bütün native texelləri və boşluqları qoruyur. Gizli və əyri həndəsə çıxarmır. [Ortaq sahə auditi](REFERENCE-SHARED-ISLAND-REVIEW-G.az.md) · [Siluet proyeksiyası](REFERENCE-PLANE-SILHOUETTE-G.az.md) · [Material tanıma sınağının limitləri](PRO-REFERENCE-MATERIAL-GENERALIZATION-G.az.md).
 
 
-**Piksel təsvirini təkmilləşdir:** dəqiq/təxmini grid bərpası, seçilən piksel qüsurlarının diaqnostikası və təmizlənməsi, bütün kadrlar üçün vahid adaptiv palitra (2–64 rəng). Əvvəl/sonra görüntüsü və RGBA/rəng fərqlərini yoxla, yalnız təsdiqlənmiş ayrıca redaktə olunan nüsxəni saxla. Orijinal dəyişmir, API açarı tələb olunmur. Bu alətlər semantik AI rəssamı deyil; qeyri-müəyyən grid-də imtina edilir. [İş axını və sınaqlar](PIXEL-ART-REFINEMENT.az.md).
+**Nəzarətli forma seçimi:** cari əl seçiminin içində rəng ailəsindən asılı olmayan əlaqəli görünən formanı seçmək mümkündür; sərhədi istifadəçi yoxlayır. Tutulmuş hissəni yeni seçimlə əvəz etdikdə uğursuz düzəliş əvvəlki maskanı silmir. [Sınaq və məhdudiyyətlər](REFERENCE-ROI-SILHOUETTE-H.az.md).
+
+**Piksel təsvirini təkmilləşdir:** dəqiq/təxmini grid bərpası (fərqli tam ədəd X/Y böyütməsini ayrıca yoxla), seçilən piksel qüsurlarının diaqnostikası və təmizlənməsi, bütün kadrlar üçün vahid adaptiv palitra (2–64 rəng). Əvvəl/sonra görüntüsü və RGBA/rəng fərqlərini yoxla, yalnız təsdiqlənmiş ayrıca redaktə olunan nüsxəni saxla. Orijinal dəyişmir, API açarı tələb olunmur. Bu alətlər semantik AI rəssamı deyil; qeyri-müəyyən grid-də imtina edilir. [İş axını və sınaqlar](PIXEL-ART-REFINEMENT.az.md).
 
 ![Əczaxana rəfi, yoxlanmış taxta və şüşə qatları](images/native/reference-material-parts.png)
 
