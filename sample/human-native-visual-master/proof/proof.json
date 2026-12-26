@@ -1,0 +1,312 @@
+{
+  "scope": "original native adult body 4 neutral views and authored frontal hand signal, separate scale profile",
+  "sourceSha": "951fcabbc5d5c0313e69a7c116a7164b6affdc9990c140a1c22bfca68eeca921",
+  "oldSourceFrames": 36,
+  "oldSourceUntouched": true,
+  "canvas": [
+    32,
+    48
+  ],
+  "groundAnchor": [
+    16,
+    44
+  ],
+  "visualHeight": 40,
+  "tileSize": 16,
+  "bones": 17,
+  "layers": 16,
+  "frames": 11,
+  "clips": 5,
+  "group": {
+    "down": "058db373-8ce",
+    "left": "a8e5c826-25d",
+    "right": "723d7da8-8c6",
+    "up": "0e26b67e-575"
+  },
+  "facts": {
+    "down": [
+      {
+        "phase": "idle",
+        "index": 0,
+        "bounds": {
+          "x": 7,
+          "y": 5,
+          "w": 17,
+          "h": 40
+        },
+        "visible": {
+          "Far boot": 29,
+          "Near boot": 32,
+          "Far hand": 19,
+          "Near hand": 20,
+          "Head": 57,
+          "Hair": 68,
+          "Torso": 107
+        },
+        "components": [
+          482
+        ],
+        "hash": "76e9e382e9f99e9476b91ef52025d692d1f9b1ee3250961f65bbbfef9c53cb12",
+        "ms": 500
+      },
+      {
+        "phase": "neutral",
+        "index": 1,
+        "bounds": {
+          "x": 7,
+          "y": 5,
+          "w": 17,
+          "h": 40
+        },
+        "visible": {
+          "Far boot": 29,
+          "Near boot": 32,
+          "Far hand": 19,
+          "Near hand": 20,
+          "Head": 57,
+          "Hair": 68,
+          "Torso": 107
+        },
+        "components": [
+          482
+        ],
+        "hash": "76e9e382e9f99e9476b91ef52025d692d1f9b1ee3250961f65bbbfef9c53cb12",
+        "ms": 180
+      },
+      {
+        "phase": "prepare",
+        "index": 2,
+        "bounds": {
+          "x": 7,
+          "y": 5,
+          "w": 22,
+          "h": 40
+        },
+        "visible": {
+          "Far boot": 29,
+          "Near boot": 32,
+          "Far hand": 19,
+          "Near hand": 20,
+          "Head": 57,
+          "Hair": 68,
+          "Torso": 107
+        },
+        "components": [
+          490
+        ],
+        "hash": "2540c7856186729b21f8ae2c6c41b380ec1c4d5d18a32e4f4e8ac9171fbcc185",
+        "ms": 110
+      },
+      {
+        "phase": "raised palm",
+        "index": 3,
+        "bounds": {
+          "x": 7,
+          "y": 5,
+          "w": 22,
+          "h": 40
+        },
+        "visible": {
+          "Far boot": 29,
+          "Near boot": 32,
+          "Far hand": 19,
+          "Near hand": 20,
+          "Head": 57,
+          "Hair": 68,
+          "Torso": 107
+        },
+        "components": [
+          496
+        ],
+        "hash": "dca535fe15b51f3413b1f3e27e2c7c2dd82eb4adef9ff437c572242e5a76cb15",
+        "ms": 145
+      },
+      {
+        "phase": "wave",
+        "index": 4,
+        "bounds": {
+          "x": 7,
+          "y": 5,
+          "w": 24,
+          "h": 40
+        },
+        "visible": {
+          "Far boot": 29,
+          "Near boot": 32,
+          "Far hand": 19,
+          "Near hand": 21,
+          "Head": 57,
+          "Hair": 68,
+          "Torso": 107
+        },
+        "components": [
+          497
+        ],
+        "hash": "58abcd76ba68e1672d228c1d7753f031744b2a69bfef6fd12eb357923c8cd05e",
+        "ms": 110
+      },
+      {
+        "phase": "return palm",
+        "index": 5,
+        "bounds": {
+          "x": 7,
+          "y": 5,
+          "w": 22,
+          "h": 40
+        },
+        "visible": {
+          "Far boot": 29,
+          "Near boot": 32,
+          "Far hand": 19,
+          "Near hand": 20,
+          "Head": 57,
+          "Hair": 68,
+          "Torso": 107
+        },
+        "components": [
+          496
+        ],
+        "hash": "dca535fe15b51f3413b1f3e27e2c7c2dd82eb4adef9ff437c572242e5a76cb15",
+        "ms": 170
+      },
+      {
+        "phase": "lower",
+        "index": 6,
+        "bounds": {
+          "x": 7,
+          "y": 5,
+          "w": 22,
+          "h": 40
+        },
+        "visible": {
+          "Far boot": 29,
+          "Near boot": 32,
+          "Far hand": 19,
+          "Near hand": 20,
+          "Head": 57,
+          "Hair": 68,
+          "Torso": 107
+        },
+        "components": [
+          490
+        ],
+        "hash": "2540c7856186729b21f8ae2c6c41b380ec1c4d5d18a32e4f4e8ac9171fbcc185",
+        "ms": 120
+      },
+      {
+        "phase": "settled",
+        "index": 7,
+        "bounds": {
+          "x": 7,
+          "y": 5,
+          "w": 17,
+          "h": 40
+        },
+        "visible": {
+          "Far boot": 29,
+          "Near boot": 32,
+          "Far hand": 19,
+          "Near hand": 20,
+          "Head": 57,
+          "Hair": 68,
+          "Torso": 107
+        },
+        "components": [
+          482
+        ],
+        "hash": "76e9e382e9f99e9476b91ef52025d692d1f9b1ee3250961f65bbbfef9c53cb12",
+        "ms": 180
+      }
+    ],
+    "left": [
+      {
+        "phase": "idle",
+        "index": 0,
+        "bounds": {
+          "x": 9,
+          "y": 5,
+          "w": 14,
+          "h": 40
+        },
+        "visible": {
+          "Far boot": 24,
+          "Near boot": 35,
+          "Far hand": 17,
+          "Near hand": 20,
+          "Head": 49,
+          "Hair": 78,
+          "Torso": 50
+        },
+        "components": [
+          389
+        ],
+        "hash": "9cd7d6f237e98e180c6d5ef5234ccede8402baddc2ab04675299dcbfda1c461a",
+        "ms": 500
+      }
+    ],
+    "right": [
+      {
+        "phase": "idle",
+        "index": 0,
+        "bounds": {
+          "x": 9,
+          "y": 5,
+          "w": 14,
+          "h": 40
+        },
+        "visible": {
+          "Far boot": 24,
+          "Near boot": 35,
+          "Far hand": 17,
+          "Near hand": 20,
+          "Head": 49,
+          "Hair": 78,
+          "Torso": 50
+        },
+        "components": [
+          389
+        ],
+        "hash": "e9c304d1907bc5d5295521a576545ca2610b568c0f11452610ebc136b5d0ff65",
+        "ms": 500
+      }
+    ],
+    "up": [
+      {
+        "phase": "idle",
+        "index": 0,
+        "bounds": {
+          "x": 7,
+          "y": 5,
+          "w": 18,
+          "h": 40
+        },
+        "visible": {
+          "Far boot": 32,
+          "Near boot": 29,
+          "Far hand": 20,
+          "Near hand": 19,
+          "Head": 16,
+          "Hair": 105,
+          "Torso": 116
+        },
+        "components": [
+          490
+        ],
+        "hash": "af6923e8410517f393a32098c6cabb86e782debf78e52db7e7b78d9122b09a64",
+        "ms": 500
+      }
+    ]
+  },
+  "portableExact": true,
+  "sdkFrames": 11,
+  "exports": {
+    "godot": {
+      "clips": 5,
+      "frames": 11
+    },
+    "phaser": {
+      "clips": 5,
+      "frames": 11
+    }
+  }
+}

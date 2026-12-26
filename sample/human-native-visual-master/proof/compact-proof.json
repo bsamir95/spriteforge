@@ -1,0 +1,90 @@
+{
+  "scope": "4 original editable neutral compact views; no animation transfer or replacement",
+  "canvas": [
+    32,
+    32
+  ],
+  "visibleHeight": 28,
+  "ground": [
+    16,
+    29
+  ],
+  "tileSize": 16,
+  "pixelScale": 1,
+  "frames": 4,
+  "bonesPerView": 17,
+  "layersPerView": 16,
+  "old36FramesUnchanged": true,
+  "tall11FramesUnchanged": true,
+  "portableExact": true,
+  "sdkExact": true,
+  "directionalAtlasExact": 4,
+  "group": {
+    "down": "d2eee6c6-4d5",
+    "left": "fc72c8e0-d30",
+    "right": "56cefaa5-157",
+    "up": "ec5b989a-62d"
+  },
+  "facts": {
+    "down": {
+      "bounds": {
+        "x": 7,
+        "y": 2,
+        "w": 17,
+        "h": 28
+      },
+      "visible": {
+        "Far hand": 15,
+        "Near hand": 15,
+        "Far boot": 16,
+        "Near boot": 16
+      },
+      "hash": "3141589222db9ccf3903478a02d044f28c37c6f016c8cc5b2649fa80807737e7"
+    },
+    "left": {
+      "bounds": {
+        "x": 9,
+        "y": 2,
+        "w": 13,
+        "h": 28
+      },
+      "visible": {
+        "Far hand": 13,
+        "Near hand": 15,
+        "Far boot": 16,
+        "Near boot": 19
+      },
+      "hash": "1341647f4444ba42db2cae48463a97f1b593bbbc328e0a1f0547cd653bec0ec2"
+    },
+    "right": {
+      "bounds": {
+        "x": 10,
+        "y": 2,
+        "w": 13,
+        "h": 28
+      },
+      "visible": {
+        "Far hand": 13,
+        "Near hand": 15,
+        "Far boot": 16,
+        "Near boot": 19
+      },
+      "hash": "73a206e8279ae40ae436236383c7019df26156b353a92e15b8562209a667e608"
+    },
+    "up": {
+      "bounds": {
+        "x": 7,
+        "y": 2,
+        "w": 17,
+        "h": 28
+      },
+      "visible": {
+        "Far hand": 15,
+        "Near hand": 15,
+        "Far boot": 16,
+        "Near boot": 16
+      },
+      "hash": "cb836e80be6a6071ad2d4f8c25770c1194f6dea80b9afe46fdd4d55f6d31ef3e"
+    }
+  }
+}
