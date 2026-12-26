@@ -1,0 +1,115 @@
+{
+  "palette": [
+    "#334b36",
+    "#49633b",
+    "#67804a",
+    "#8c9d59",
+    "#283f36",
+    "#405d3b",
+    "#638044",
+    "#90a35a",
+    "#302b2b",
+    "#514036",
+    "#79563f",
+    "#ad7950",
+    "#d2a36a",
+    "#373b40",
+    "#52575c",
+    "#7b8080",
+    "#aaac9c",
+    "#4e3336",
+    "#794441",
+    "#ac6550",
+    "#d18a65",
+    "#e3cea0",
+    "#294a57",
+    "#3c7080",
+    "#6a9ba0",
+    "#b2d1c2",
+    "#33374b",
+    "#4d556c",
+    "#6c8390",
+    "#adc3c1",
+    "#64798a",
+    "#92a9b1",
+    "#c0d4d0",
+    "#eef0df",
+    "#232932",
+    "#9c543b",
+    "#cf874a",
+    "#e2b765",
+    "#b57557",
+    "#db9c73",
+    "#f1cba0",
+    "#f1e1bf"
+  ],
+  "inputs": [
+    {
+      "name": "spinning-wheel",
+      "path": "sample/pro-reference-intelligence-g/source/spinning-wheel.png",
+      "width": 56,
+      "height": 56,
+      "detailColors": [
+        "#e3cea0",
+        "#f1e1bf"
+      ]
+    },
+    {
+      "name": "greenhouse",
+      "path": "sample/pro-reference-intelligence-g/source/greenhouse.png",
+      "width": 80,
+      "height": 72,
+      "detailColors": [
+        "#c0d4d0",
+        "#eef0df"
+      ]
+    },
+    {
+      "name": "survey-gauge",
+      "path": "sample/pro-reference-intelligence-g/holdout/survey-gauge/source.png",
+      "width": 32,
+      "height": 32,
+      "detailColors": [
+        "#e3c264",
+        "#cf6786"
+      ],
+      "palette": [
+        "#294a57",
+        "#30353c",
+        "#3e7182",
+        "#45382e",
+        "#45464a",
+        "#565b62",
+        "#77a5ad",
+        "#79563c",
+        "#8b9194",
+        "#ad7950",
+        "#cf6786",
+        "#d2e1d4",
+        "#d3ab72",
+        "#e3c264"
+      ]
+    },
+    {
+      "name": "apiary",
+      "path": "sample/pro-style-world-f/reference-fit/apiary-source.png",
+      "width": 48,
+      "height": 48,
+      "detailColors": [
+        "#cf874a",
+        "#e2b765",
+        "#f1cba0"
+      ]
+    },
+    {
+      "name": "clock",
+      "path": "sample/pro-reference-intelligence-g/resample/clock-source.png",
+      "width": 48,
+      "height": 64,
+      "detailColors": [
+        "#232932",
+        "#e2b765"
+      ]
+    }
+  ]
+}
