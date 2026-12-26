@@ -233,6 +233,7 @@ const rootedAnimationAdditions={
 }
 const rootedAnimationGrowth=7*55
 const sharedIslandGrowth=2*257+134
+const silhouetteGrowth=2*53+252
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
  if(Object.hasOwn(rootedAnimationAdditions,x.name)){
@@ -404,6 +405,16 @@ const entry=x=>{
     rootScale:{default:1,type:'number',minimum:.125,maximum:8}},required:['boneMap'],additionalProperties:false})
   assert.ok(!schema.required?.includes('retarget'))
   delete schema.properties.retarget
+ }
+ if(x.name==='reference_plane.preview'||x.name==='reference_plane.apply'){
+  const silhouetteInputs={'reference_plane.preview':'c5316a8173f842dab8b0eb59cbbbe04a07c60d21559e85a4cf8eb40b61de8aa0','reference_plane.apply':'432b38b9d210c0ae474c3ae1a08cc107f13084701d96b14ea497ca03697840ab'}
+  assert.equal(hash(schema),silhouetteInputs[x.name],x.name+' reviewed opt-in silhouette input')
+  assert.deepEqual(schema.properties.preserveSilhouette,{type:'boolean',const:true})
+  assert.ok(!schema.required?.includes('preserveSilhouette'))
+  const bytes=Buffer.byteLength(JSON.stringify(schema))
+  delete schema.properties.preserveSilhouette
+  assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),53)
+  if(x.name==='reference_plane.apply')assert.equal(hash(schema),'705ee3fef77d7bfe3d7b232f0619646ebcf1d742ae54368785ba656161626717')
  }
  if(x.name==='reference_plane.preview'){
   assert.equal(hash(schema),'86ff34560280f4d15016f667bdb5c00b20162b728560d80eb7f3503d57786df0','reviewed lost-source diagnostic input')
@@ -607,7 +618,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth+silhouetteGrowth),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
