@@ -4078,6 +4078,8 @@ export const translations = {
     "Dövr yarat",
     "Создать цикл"
   ],
+  "Buffering animation frame…": ["Animasiya kadrı yüklənir…", "Загрузка кадра анимации…"],
+  "Animation frame preview failed. Playback stopped.": ["Animasiya kadrı yüklənmədi. Oynatma dayandırıldı.", "Не удалось загрузить кадр анимации. Воспроизведение остановлено."],
   "Play / pause": [
     "Oynat / dayandır",
     "Воспроизведение / пауза"

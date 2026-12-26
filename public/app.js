@@ -170,6 +170,7 @@ export async function load() {
   let ticket = ++loading
   let r = await api('workspace.inspect')
   if (ticket !== loading) return
+  if (playing && (r.version !== s.version || r.result.id !== s.projectId)) stop()
   s.p = r.result
   s.version = r.version
   s.tabs = s.tabs.filter((id) => s.p.assets.some((a) => a.id === id))
@@ -181,6 +182,7 @@ export async function load() {
   drawUI()
 }
 export async function switchProject(id) {
+  stop()
   if (params.has('project') || params.has('compare')) {
     history.replaceState(null, '', location.pathname)
     for (const k of ['project', 'asset', 'compare', 'kind']) params.delete(k)
@@ -442,7 +444,7 @@ function dock() {
   $('#dock').className = s.fold ? 'folded' : ''
   if (s.mode === 'animation') {
     $('#dock').innerHTML =
-      `<div class="row">${B('play', playing ? 'pause' : 'play', 'Play / pause', 'accent')}<strong>${esc(t('Timeline'))}</strong>${B('prev', 'skip-back', 'Previous frame')}<span id="frameNo">${s.frame + 1} / ${a.frames.length}</span>${B('next', 'skip-forward', 'Next frame')}${B('time', 'timer', 'Frame settings', '', a.frames[s.frame].duration + ' ms')}${grow}${B('directionBoard', 'grid-2x2', 'Animation preview board')}${B('onion', 'layers', 'Onion skin', s.onion ? 'active' : '')}${B('onionSettings', 'settings-2', 'Onion skin settings')}${B('tracks', 'rows-3', 'Layer tracks', s.tracks ? 'active' : '')}${B('keyframe', 'diamond', 'Edit keyframe')}${B('timelineMenu', 'ellipsis', 'Timeline tools')}${B('ping', 'repeat', 'Ping-pong', s.ping ? 'active' : '')}${B('loop', 'wand-sparkles', 'Create loop', '', 'Loop')}${B('delFrame', 'trash-2', 'Delete frame')}</div>
+      `<div class="row">${B('play', playing ? 'pause' : 'play', 'Play / pause', 'accent')}<strong>${esc(t('Timeline'))}</strong>${B('prev', 'skip-back', 'Previous frame')}<span id="frameNo">${playing?.noVisible ? '—' : s.frame + 1} / ${a.frames.length}</span><span id="playbackStatus" role="status">${playing?.waiting ? esc(t('Buffering animation frame…')) : ''}</span>${B('next', 'skip-forward', 'Next frame')}${B('time', 'timer', 'Frame settings', '', a.frames[s.frame].duration + ' ms')}${grow}${B('directionBoard', 'grid-2x2', 'Animation preview board')}${B('onion', 'layers', 'Onion skin', s.onion ? 'active' : '')}${B('onionSettings', 'settings-2', 'Onion skin settings')}${B('tracks', 'rows-3', 'Layer tracks', s.tracks ? 'active' : '')}${B('keyframe', 'diamond', 'Edit keyframe')}${B('timelineMenu', 'ellipsis', 'Timeline tools')}${B('ping', 'repeat', 'Ping-pong', s.ping ? 'active' : '')}${B('loop', 'wand-sparkles', 'Create loop', '', 'Loop')}${B('delFrame', 'trash-2', 'Delete frame')}</div>
     <div class="row timeline-selection-controls">
       <label class="timeline-rate">${esc(t('Preview speed'))}
         <select id="playbackRate" aria-label="${esc(t('Preview speed'))}">${playbackRates.map((rate) =>
@@ -620,7 +622,7 @@ function showImage(url, canvas, alpha = 1) {
     const ctx = canvas.getContext('2d')
     ctx.globalAlpha = alpha
     ctx.drawImage(img, 0, 0)
-    canvas.dataset.ready = url
+    canvas.dataset.ready = canvas.dataset.presented = url
   }
   img.onerror = () => {
     if (pendingPreview.get(canvas) === img) pendingPreview.delete(canvas)
@@ -796,11 +798,24 @@ function renderImage() {
 }
 
 function stop() {
-  clearTimeout(playing)
-  playing = null
+  clearTimeout(playbackTimer?.id)
   playbackTimer = null
+  if (playing?.pending?.image) {
+    const { image } = playing.pending
+    image.onload = image.onerror = null
+    if (playing.pending.state === 'loading') image.removeAttribute('src')
+  }
+  playing = null
+  const status = $('#playbackStatus')
+  if (status) status.textContent = ''
 }
 export function setFrame(i, refresh = true, position = null) {
+  stop()
+  return setVisibleFrame(i, refresh, position)
+}
+// A playback caller may update the timeline only after its frame raster has
+// been drawn. Manual navigation still requests its own preview as before.
+function setVisibleFrame(i, refresh = true, position = null) {
   if (drag?.tool === 'rig-joint') cancelCanvasDrag()
   let a = asset()
   s.frame = (i + a.frames.length) % a.frames.length
@@ -836,8 +851,13 @@ function clipPosition(frames) {
 }
 function queuePlayback(callback, remaining) {
   const rate = s.playbackRate
-  playbackTimer = { callback, remaining, started: performance.now(), rate }
-  playing = setTimeout(callback, Math.max(1, remaining / rate))
+  const timer = { callback, remaining, started: performance.now(), rate, id: null }
+  playbackTimer = timer
+  timer.id = setTimeout(() => {
+    if (playbackTimer !== timer || !playing) return
+    playbackTimer = null
+    callback()
+  }, Math.max(1, remaining / rate))
 }
 function updatePlaybackRate(rate) {
   if (!playbackRates.includes(rate)) return
@@ -845,7 +865,7 @@ function updatePlaybackRate(rate) {
   remember('spriteforge.playbackRate', String(rate))
   if (playbackTimer) {
     const { callback, remaining, started, rate: previous } = playbackTimer
-    clearTimeout(playing)
+    clearTimeout(playbackTimer.id)
     queuePlayback(callback, Math.max(0, remaining - (performance.now() - started) * previous))
   }
 }
@@ -868,10 +888,35 @@ function chooseFrame(index, event, focus = false) {
   setFrame(index)
   if (focus) $(`[data-do="frame:${index}"]`)?.focus({ preventScroll: true })
 }
+// One image ahead, no atlas-sized preload. An image is prepared without
+// touching canvas or timeline; at its turn both become visible together.
+function preparePlaybackImage(url) {
+  const image = new Image()
+  const pending = { url, image, state: 'loading', complete: null }
+  function finish(state) {
+    if (pending.state !== 'loading') return
+    pending.state = state
+    image.onload = image.onerror = null
+    pending.complete?.()
+  }
+  image.onload = () => finish('ready')
+  image.onerror = () => finish('failed')
+  image.src = url
+  if (image.complete && image.naturalWidth) finish('ready')
+  return pending
+}
+function showPlaybackImage(pending, canvas) {
+  // Cancel any ordinary preview that was still in flight for this canvas.
+  pendingPreview.delete(canvas)
+  canvas.width = pending.image.naturalWidth
+  canvas.height = pending.image.naturalHeight
+  const ctx = canvas.getContext('2d')
+  ctx.drawImage(pending.image, 0, 0)
+  canvas.dataset.url = canvas.dataset.ready = canvas.dataset.presented = pending.url
+}
 function play() {
   if (drag?.tool === 'rig-joint') cancelCanvasDrag()
   if (playing) {
-    stop()
     setFrame(s.frame, true, s.clipPosition)
     return
   }
@@ -881,24 +926,96 @@ function play() {
   const frames = clipFrames()
   if (a.frames.length === 1 && frames.length === 1 && loop) return action('loop')
   if (frames.length < 2 && loop) return
-  let dir = 1, index = loop ? Math.max(0, clipPosition(frames)) : 0
-  if (s.frame !== frames[index]) setFrame(frames[index], false, index)
-  function tick() {
+  const solo = s.solo ? s.layer : ''
+  const session = { project: s.projectId, asset: a.id, version: s.version,
+    previewKey: a.previewKey, mode: s.mode, solo, pending: null, waiting: false }
+  const valid = () => playing === session && s.projectId === session.project &&
+    s.id === session.asset && s.version === session.version && asset()?.previewKey === session.previewKey &&
+    s.mode === session.mode && (s.solo ? s.layer : '') === session.solo
+  const waiting = value => {
+    session.waiting = value
+    const status = $('#playbackStatus')
+    if (status) status.textContent = value ? t('Buffering animation frame…') : ''
+  }
+  function failed() {
+    if (playing !== session) return
+    stop()
+    setFrame(s.frame, true, s.clipPosition)
+    toast('Animation frame preview failed. Playback stopped.')
+  }
+  function nextAt(index, dir) {
+    if (loop && s.ping && (index === frames.length - 1 || index === 0)) dir = index ? -1 : 1
+    return { index: (index + dir + frames.length) % frames.length, dir }
+  }
+  function imageFor(index) {
+    const url = preview(a.id, frames[index], solo)
+    if ($('#canvas').dataset.ready === url)
+      return { url, state: 'visible' }
+    return preparePlaybackImage(url)
+  }
+  function hold(index, dir) {
+    if (!valid()) return
     if (!loop && index === frames.length - 1) {
-      stop()
-      setFrame(frames[index], true, index)
+      queuePlayback(() => { if (valid()) setFrame(frames[index], true, index) }, a.frames[frames[index]].duration)
       return
     }
-    if (loop && s.ping && (index === frames.length - 1 || index === 0)) dir = index ? -1 : 1
-    index = (index + dir + frames.length) % frames.length
-    setFrame(frames[index], false, index)
-    queuePlayback(tick, asset().frames[s.frame].duration)
+    const next = nextAt(index, dir)
+    session.pending = imageFor(next.index)
+    queuePlayback(() => commit(next.index, next.dir), a.frames[frames[index]].duration)
   }
-  queuePlayback(tick, asset().frames[s.frame].duration)
+  function commit(index, dir) {
+    if (!valid()) return
+    let pending = session.pending
+    if (pending.state === 'visible' && $('#canvas').dataset.ready !== pending.url) {
+      pending = session.pending = preparePlaybackImage(pending.url)
+    }
+    if (pending.state === 'loading') {
+      waiting(true)
+      pending.complete = () => commit(index, dir)
+      return
+    }
+    if (pending.state === 'failed') return failed()
+    try {
+      if (pending.state !== 'visible') showPlaybackImage(pending, $('#canvas'))
+      session.pending = null
+      session.noVisible = false
+      waiting(false)
+      setVisibleFrame(frames[index], false, index)
+    } catch { return failed() }
+    hold(index, dir)
+  }
+  const index = loop ? Math.max(0, clipPosition(frames)) : 0
+  // A user can press Play immediately after clicking a still-loading frame.
+  // Do not let that ordinary image callback race the playback timeline.
+  const canvas = $('#canvas'), requested = preview(a.id, frames[index], solo)
+  if (canvas.dataset.ready !== requested) {
+    const shown = canvas.dataset.presented
+    const visibleIndex = shown ? Number(new URL(shown, location.origin).searchParams.get('frame')) : -1
+    pendingPreview.delete(canvas)
+    if (Number.isInteger(visibleIndex) && a.frames[visibleIndex] && preview(a.id, visibleIndex, solo) === shown) {
+      canvas.dataset.url = canvas.dataset.ready = shown
+      s.frame = visibleIndex
+      // This is the previously displayed image, not an occurrence of the
+      // new playback run yet.
+      s.clipPosition = null
+    } else {
+      // An image belonging to a previous asset/layer/revision is not a
+      // usable initial frame. Wait on blank rather than mislabel old pixels.
+      canvas.width = a.width
+      canvas.height = a.height
+      delete canvas.dataset.presented
+      delete canvas.dataset.ready
+      canvas.dataset.url = ''
+      session.noVisible = true
+    }
+  }
+  playing = session
   renderOnion(a)
   mirrorGuides.render()
   dock()
   icons()
+  session.pending = imageFor(index)
+  commit(index, 1)
 }
 function zoom(delta) {
   s.zoom = Math.min(64, Math.max(0.04, s.actual * (delta > 0 ? 1.25 : 0.8)))
@@ -1890,7 +2007,6 @@ run(
 setInterval(async () => {
   if (
     drag ||
-    playing ||
     !s.p ||
     $('dialog').open ||
     document.hidden ||
@@ -1898,7 +2014,9 @@ setInterval(async () => {
   )
     return
   try {
-    const { version } = await (await fetch('/api/version?projectId=' + s.projectId)).json()
+    const project = s.projectId, checkedVersion = s.version
+    const { version } = await (await fetch('/api/version?projectId=' + project)).json()
+    if (project !== s.projectId || checkedVersion !== s.version) return
     if (version !== s.version) {
       stop()
       s.frameSelection.clear()

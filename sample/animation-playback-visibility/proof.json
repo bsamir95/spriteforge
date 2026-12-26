@@ -1,0 +1,161 @@
+{
+  "slow": {
+    "delayed": 5,
+    "events": [
+      {
+        "frame": 0,
+        "position": 0,
+        "label": "1 / 4",
+        "pixel": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "t": 0,
+        "buffering": false
+      },
+      {
+        "frame": 1,
+        "position": 1,
+        "label": "2 / 4",
+        "pixel": [
+          0,
+          255,
+          0,
+          255
+        ],
+        "t": 308,
+        "buffering": false
+      },
+      {
+        "frame": 2,
+        "position": 2,
+        "label": "3 / 4",
+        "pixel": [
+          0,
+          0,
+          255,
+          255
+        ],
+        "t": 417,
+        "buffering": false
+      },
+      {
+        "frame": 3,
+        "position": 3,
+        "label": "4 / 4",
+        "pixel": [
+          255,
+          255,
+          0,
+          255
+        ],
+        "t": 521,
+        "buffering": false
+      },
+      {
+        "frame": 0,
+        "position": 0,
+        "label": "1 / 4",
+        "pixel": [
+          255,
+          0,
+          0,
+          255
+        ],
+        "t": 625,
+        "buffering": false
+      }
+    ],
+    "samples": 84
+  },
+  "rapidStart": true,
+  "pause": {
+    "frame": 0,
+    "pixel": [
+      255,
+      0,
+      0,
+      255
+    ],
+    "lateUnchanged": true
+  },
+  "scrub": {
+    "frame": 3,
+    "pixel": [
+      255,
+      255,
+      0,
+      255
+    ],
+    "lateUnchanged": true
+  },
+  "asset": {
+    "frame": 0,
+    "pixel": [
+      170,
+      34,
+      187,
+      255
+    ],
+    "lateUnchanged": true
+  },
+  "solo": {
+    "frame": 0,
+    "pixel": [
+      255,
+      0,
+      0,
+      255
+    ],
+    "lateUnchanged": true
+  },
+  "version": {
+    "frame": 0,
+    "pixel": [
+      170,
+      34,
+      187,
+      255
+    ],
+    "lateUnchanged": true
+  },
+  "failure": true,
+  "rate1": {
+    "intervals": [
+      95,
+      103,
+      103,
+      104,
+      104,
+      104,
+      105,
+      105
+    ],
+    "median": 103.95000000018626
+  },
+  "rate2": {
+    "intervals": [
+      48,
+      49,
+      56,
+      56,
+      56,
+      56,
+      62,
+      76
+    ],
+    "median": 56.10000000009313
+  },
+  "speedRatio": 1.8529411764708323,
+  "pingpong": true,
+  "held": true,
+  "once": true,
+  "timelineWorkbench": "PASS",
+  "focusedTests": {
+    "pass": 9,
+    "fail": 0,
+    "skip": 0
+  }
+}
