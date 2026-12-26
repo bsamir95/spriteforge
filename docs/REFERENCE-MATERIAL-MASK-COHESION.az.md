@@ -72,4 +72,6 @@ node --test tests/reference-style-adapt-parity.test.js tests/workflow-discovery-
 CHROMIUM=/usr/bin/chromium node scripts/check-reference-style-mask-browser.js
 ```
 
-Üç synthetic core sınağı ayrı session-larda və faktiki iki real reference scene replay keçib (same RGB/disjoint roles, protected/unmapped exact, overlap/stale/unknown, partial alpha/overlap və locked/offset guard). Frozen descriptor, SDK/CLI/REST/MCP parity və actual browser test nəticələri ayrıca integration yoxlanışında tamamlanmalıdır. Main/push/release yoxdur.
+**Yekun fokus test:** 13/13 keçdi, 0 fail/skip/cancelled, 22,074 s. Üç synthetic core guard sınağı, yeni scoped SDK/CLI/REST/compact lean MCP preview/apply parity, əvvəlki maskasız full-tone adaptation/parity və frozen registry/discovery sınaqları yaşıl. Faktiki iki real reference scene replay də uğurludur.
+
+**Actual Chromium 158, EN 1440px və AZ 390px:** 2/2 keçdi (390px touch-enabled viewport, fiziki telefon deyil). Real dəmirçi source-də eyni layer-də iki saved mask: dam 1 547 px (4 qorunan), qapı 228 px; 1 771 dəyişən px. Bütöv layer 64 source swatch, dam scope 24; UI scope dəyişəndə əvvəlki preview invalid, təkrar eyni mask rədd, exact preview-copy, source/maska toxunulmaz, bir Undo və 0 overflow/page error. [Brauzer dəlili](../sample/pro-reference-material-mask-cohesion/browser/). Əvvəlki sistem wrapperinin binary-si cloud suspension-dan sonra əlçatan deyildi; faktiki Chromium yenidən ayrıca quraşdırılıb və sınaq keçirilib. Bu mərhələdə tam release reqressiyası iddia edilmir. Main/push/release yoxdur.

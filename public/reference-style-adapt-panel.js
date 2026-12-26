@@ -24,7 +24,7 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
  // mapping algorithm in UI. Show only exactly four valid allowed swatches.
  const ramps=Object.entries(style.materials??{}).filter(([,v])=>Array.isArray(v)&&v.length===4&&v.every(c=>hex.test(c)&&(!style.locked||allowed.has(c.toLowerCase()))))
  let parts=[],review=null,busy=false,initialVersion=null,ready=false,namedMasks=[]
- const maxParts=()=>Math.min(6,eligible.length+(namedMasks.length||0))
+ const maxParts=()=>Math.min(6,eligible.length+Math.max(0,namedMasks.length-1))
  const button=(key,fn)=>{const n=el('button',key);n.type='button';n.style.minHeight='44px';n.onclick=fn;return n}
  const field=(key,n)=>{const l=el('label',key);l.className='control';l.style.cssText='min-width:0;max-width:100%';n.setAttribute('aria-label',t(key));l.append(n);return l}
  const select=(items,value,fn)=>{
