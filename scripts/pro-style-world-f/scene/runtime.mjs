@@ -11,7 +11,7 @@ import {chromium} from 'playwright'
 import {studio} from '../../../sdk.js'
 import {decode} from '../../../core/raster.js'
 import {watchProofServer} from '../../scene-proof-cleanup.js'
-const [source='sample/pro-style-world-f/scene/village-integrated.spriteforge',outArg='output/misli-world-runtime']=process.argv.slice(2)
+const [source='sample/pro-style-world-f/scene/village-integrated.spriteforge',outArg='output/misli-world-runtime',sceneName='Misli Meşə · village integrated']=process.argv.slice(2)
 const out=resolve(outArg);await mkdir(out,{recursive:true})
 const sha=b=>createHash('sha256').update(b).digest('hex'),bytes=r=>Buffer.from(r.data,'base64'),original=await readFile(source)
 const work=await mkdtemp(join(tmpdir(),'sf-misli-runtime-')),app=studio({database:':memory:'})
@@ -21,7 +21,7 @@ const report={scope:'Actual native Misli Meşə scene gameplay probe; no new art
 try{
  const projectId=(await app.call('project.import_file',{data:original.toString('base64')})).result.id
  const go=async(tool,args={})=>(await app.call(tool,{projectId,...args})).result
- const assets=(await go('workspace.inspect')).assets,sceneId=assets.find(a=>a.name==='Misli Meşə · village integrated')?.id;assert.ok(sceneId)
+ const assets=(await go('workspace.inspect')).assets,sceneId=assets.find(a=>a.name===sceneName)?.id;assert.ok(sceneId)
  const before=(await go('project.export_file')).data,exports={},paths={}
  for(const target of ['godot','phaser']){
   const data=bytes(await go('scene.stage.export',{assetId:sceneId,target})),files=exports[target]=unzipSync(data),path=paths[target]=join(work,target)
@@ -33,6 +33,9 @@ try{
  assert.deepEqual(m,JSON.parse(Buffer.from(pf['assets/scene.json'])))
  assert.equal(m.width,640);assert.equal(m.height,448);assert.equal(m.player.walkSpeed,20);assert.deepEqual(m.player.anchor,[16,29])
  const treeProps=m.props.filter(p=>p.animation);assert.equal(treeProps.length,3)
+ const rooted=treeProps.every(p=>p.animation.collisionMode==='fixed-root')
+ const collisionProbes=[[312,185,177],[480,320,312]]
+ if(rooted){for(const p of treeProps){assert.equal(p.collisionFootprints.length,1);const b=p.collisionFootprints[0],x=p.x+b.dx,y=p.y+b.dy+b.height/2+5;collisionProbes.push([x,Math.min(y+15,443),y])}}
  const expected={}
  for(const v of Object.values(m.player.views))for(const clip of Object.values(v))for(const f of clip){const b=Buffer.from(gf[f.image]);assert.deepEqual(b,Buffer.from(pf['assets/'+f.image]));expected[f.image]=decode(b).data}
  for(const p of treeProps)for(const f of p.animation.frames){const b=Buffer.from(gf[f.image]);assert.deepEqual(b,Buffer.from(pf['assets/'+f.image]));expected[f.image]=decode(b).data}
@@ -90,7 +93,7 @@ func run() -> void:
             await physics_frame
         rows.append({"delta":[delta.x,delta.y],"clip":animation,"frames":frames,"released":String(stage.player_sprite.animation)})
     var collisions := []
-    for info: Array in [[312,185,177],[480,320,312]]:
+    for info: Array in ${JSON.stringify(collisionProbes)}:
         stage.player.position = Vector2(info[0],info[1])
         await physics_frame
         Input.action_press(&"ui_up")
@@ -126,7 +129,7 @@ func run() -> void:
   for(const [i,h] of Object.entries(values))await verifyTexture(p.animation.frames[i].image,h)
  }
  for(const c of g.collisions){assert.ok(Math.abs(c.y-c.expectedY)<.08,JSON.stringify(c));assert.equal(c.clip,'up_idle')}
- report.godot={...g,textureDiagnostics:diagnostics,hiddenRGBNote:'Godot imported Fix Alpha Border may change RGB underneath zero alpha; visible RGB and every alpha byte checked.'}
+ report.godot={...g,rooted,textureDiagnostics:diagnostics,hiddenRGBNote:'Godot imported Fix Alpha Border may change RGB underneath zero alpha; visible RGB and every alpha byte checked.'}
  await writeFile(join(out,'godot-report.json'),JSON.stringify(report,null,2)+'\n')
  console.log('Godot actual four walk loops, three animated trees, collisions PASS',diagnostics.length,'texture samples')
  const child=spawn(process.execPath,['serve.mjs'],{cwd:paths.phaser,env:{...process.env,PORT:'0'},stdio:['ignore','pipe','inherit']});stopServer=watchProofServer(child)
@@ -173,7 +176,7 @@ func run() -> void:
  for(const [k,v] of Object.entries(grassSeen)){assert.equal(Object.keys(v).length,m.props[k].animation.frames.length);assert.ok(grassWrap[k]);for(const [i,image] of Object.entries(v))assert.equal(image,m.props[k].animation.frames[i].image)}
  assert.equal(Object.keys(grassSeen).length,3)
  const collisions=[]
- for(const [x,y,expectedY] of [[312,185,177],[480,320,312]]){
+ for(const [x,y,expectedY] of collisionProbes){
   await page.evaluate(([x,y])=>window.spriteforgeProof.place(x,y),[x,y]);await page.keyboard.down('ArrowUp');await page.waitForTimeout(850)
   const hit=await sample();await page.keyboard.up('ArrowUp');assert.ok(Math.abs(hit.y-expectedY)<.12,JSON.stringify(hit));assert.equal(hit.player.clip,'idle')
   collisions.push({x:hit.x,y:hit.y,clip:hit.player.clip})
@@ -188,7 +191,16 @@ func run() -> void:
  for(const p of treeProps)for(const f of p.animation.frames){const b=decode(Buffer.from(gf[f.image])),points=[];for(let y=0;y<b.h&&points.length<24;y++)for(let x=0;x<b.w&&points.length<24;x++){const at=(y*b.w+x)*4;if(b.data[at+3]===255)points.push({x,y,rgba:[...b.data.subarray(at,at+4)]})}candidates[f.image]=points}
  const readback=await page.evaluate(({candidates,props})=>window.spriteforgeProof.sample().animations.map(a=>({index:a.index,frame:a.frame,points:candidates[a.image].map(p=>({...p,actual:window.spriteforgeProof.pixel(props[a.index].x-props[a.index].anchor[0]+p.x,props[a.index].y-props[a.index].anchor[1]+p.y)}))})),{candidates,props:m.props})
  let pixels=0;for(const r of readback)for(const p of r.points){assert.deepEqual(p.actual,p.rgba);pixels++}
- report.phaser={rows,treeFrames:grassSeen,treeWraps:grassWrap,collisions,nativeScreenshot:[screen.w,screen.h],treeFramebufferOpaqueSamples:pixels,pageErrors:errors}
+ report.phaser={rows,rooted,treeFrames:grassSeen,treeWraps:grassWrap,collisions,nativeScreenshot:[screen.w,screen.h],treeFramebufferOpaqueSamples:pixels,pageErrors:errors}
+ // Optional short real gameplay capture, using native canvas and measured intervals.
+ if(process.env.SF_CAPTURE_GAMEPLAY==='1'){
+  const framesDir=join(out,'gameplay-frames');await mkdir(framesDir,{recursive:true})
+  await page.evaluate(()=>window.spriteforgeProof.place(275,240));await page.keyboard.down('ArrowRight')
+  const timestamps=[]
+  for(let j=0;j<20;j++){if(j===16)await page.keyboard.up('ArrowRight');timestamps.push(performance.now());await capture(join(framesDir,String(j).padStart(2,'0')+'.png'));await page.waitForTimeout(90)}
+  report.phaser.captureFrames=timestamps.length
+  report.phaser.captureIntervalsMs=timestamps.map((v,i)=>i+1<timestamps.length?Math.round(timestamps[i+1]-v):120)
+ }
  assert.equal(sha(await readFile(source)),report.sourceSha256)
  await writeFile(join(out,'runtime-report.json'),JSON.stringify(report,null,2)+'\n')
  console.log('Phaser actual four walk loops, three animated trees, collision, native framebuffer PASS')
