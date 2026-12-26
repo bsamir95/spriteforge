@@ -15,6 +15,7 @@ const files = {
   '/locales.js': ['public/locales.js', 'text/javascript'],
   '/i18n.js': ['public/i18n.js', 'text/javascript'],
   '/asset-search.js': ['public/asset-search.js', 'text/javascript'],
+  '/asset-library.js': ['public/asset-library.js', 'text/javascript'],
   '/core/library-search.js': ['core/library-search.js', 'text/javascript'],
   '/preferences.js': ['public/preferences.js', 'text/javascript'],
   '/guidance.js': ['public/guidance.js', 'text/javascript'],

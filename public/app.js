@@ -1,4 +1,5 @@
 import { assetMatches } from './asset-search.js'
+import { renderAssetCards } from './asset-library.js'
 import {supportsMaterialBrushStudio} from './material-brush-studio.js'
 import { supportsModularSpan } from './modular-span-panel.js'
 import { openReferenceWindow } from './reference-window.js'
@@ -270,10 +271,18 @@ export function drawUI() {
     <button data-do="history">${I('cloud-check')}${esc(t('Saved locally'))}</button>${line}${B('toggleright', 'panel-right', 'Toggle inspector')}`
   icons()
 }
+let assetFilterMarkup
 function renderAssets() {
   let p = s.p
-  $('#filter').innerHTML =
+  const filter = $('#filter')
+  const filterMarkup =
     `<button data-do="filter"><span class="cut">${esc(t(s.filter))}</span>${I('chevron-down')}</button>${grow}${B('thumbs', 'layout-grid', 'Grid view', s.list ? '' : 'selected')}${B('list', 'list', 'List view', s.list ? 'selected' : '')}`
+  if (filterMarkup !== assetFilterMarkup) {
+    const focused = filter.contains(document.activeElement) ? document.activeElement.dataset.do : null
+    filter.innerHTML = filterMarkup
+    assetFilterMarkup = filterMarkup
+    if (focused) [...filter.querySelectorAll('button')].find(button => button.dataset.do === focused)?.focus({ preventScroll:true })
+  }
   const inScope = p.assets.filter(
     (a) =>
       s.filter === 'All assets'
@@ -285,15 +294,15 @@ function renderAssets() {
             : a.category === s.filter,
   )
   const items = inScope.filter(a => assetMatches(a, s.query, t(a.category)))
-  $('#asset-search-count').textContent = t('{visible} of {total} assets', {visible:items.length,total:inScope.length})
-  $('#assets').className = s.list ? 'list' : ''
-  $('#assets').innerHTML =
-    items
-      .map(
-        (a) =>
-          `<div class="asset ${a.id === s.id ? 'selected' : ''}" draggable="true" tabindex="0" data-id="${a.id}" data-do="open:${a.id}" title="${esc(a.name)} · ${a.width} × ${a.height}"><div class="thumb"><img loading="lazy" draggable="false" src="${preview(a.id)}" alt="">${B('favorite:' + a.id, 'star', 'Favorite', 'tiny star ' + (a.favorite ? 'on' : ''))}</div><span class="cut">${esc(a.name)}</span></div>`,
-      )
-      .join('') || `<small style="grid-column:1/-1;text-align:center">${esc(t('No assets found'))}</small>`
+  const count = t('{visible} of {total} assets', {visible:items.length,total:inScope.length})
+  if ($('#asset-search-count').textContent !== count) $('#asset-search-count').textContent = count
+  const container = $('#assets')
+  if (container.classList.contains('list') !== !!s.list) container.classList.toggle('list', !!s.list)
+  renderAssetCards(container, {
+    projectId: p.id, assets: p.assets, items, selectedId: s.id, preview,
+    favoriteLabel: t('Favorite'), emptyLabel: t('No assets found'),
+    makeStar: () => lucide.createElement(lucide.Star, { class:'lucide lucide-star', 'aria-hidden':'true' }),
+  })
 }
 const inkLabels={normal:'Normal ink', 'alpha-lock':'Alpha-lock ink', 'shade-ramp':'Shade-ramp ink'}
 function options() {
