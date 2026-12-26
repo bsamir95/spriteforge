@@ -1,0 +1,31 @@
+{
+  "samples": [
+    {
+      "tool": "reference_component.capture_selection",
+      "sdk": true,
+      "cli": true,
+      "mcpCompactLeanOneImage": true,
+      "metadataExact": true,
+      "noWrites": true
+    },
+    {
+      "tool": "reference_component.capture_selection",
+      "sdk": true,
+      "cli": true,
+      "mcpCompactLeanOneImage": true,
+      "metadataExact": true,
+      "noWrites": true
+    },
+    {
+      "tool": "reference_component.multi_preview",
+      "sdk": true,
+      "cli": true,
+      "mcpCompactLeanOneImage": true,
+      "metadataExact": true,
+      "noWrites": true
+    }
+  ],
+  "selected": 701,
+  "residual": 776,
+  "sourceUnchanged": true
+}

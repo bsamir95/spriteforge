@@ -1,0 +1,15 @@
+✔ reviewed 3-part extraction makes one exact editable copy, preserves unknown residual, protection and one Undo (2109.172488ms)
+✔ editable archive round-trip keeps separate parts and subsequent edits do not alter source or siblings (525.565456ms)
+✔ invalid groups, stale packet or names, protection/overlap and entire extraction fail atomically (612.205643ms)
+✔ SDK and compact/lean stdio MCP return the exact one PNG contact sheet without binary duplication (3853.505606ms)
+✔ capture two lasso/rectangle selections without intermediate copies, exact mask extraction fills gaps across color families (415.082099ms)
+✔ mixed region and mask groups work; unsafe explicit masks and stale captured artwork are rejected (679.561151ms)
+✔ manual capture omits only truly empty unguarded padding, rejects blank source over siblings or protection (327.949532ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12073.031925

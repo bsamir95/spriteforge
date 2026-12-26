@@ -30,23 +30,36 @@ export function openManualMultipart({projectId,asset,layer,api,change,sameTarget
    const row=el('div');row.className='row';row.style.cssText='gap:8px;flex-wrap:wrap;margin:6px 0'
    const im=el('img');im.src='data:image/png;base64,'+p.mask;im.alt=t('Captured selection mask');im.style.cssText='width:48px;height:auto;image-rendering:pixelated;background:#45414c'
    const n=el('span');n.textContent=p.name+' · '+t('{count} pixels',{count:p.pixels})
-   row.append(im,n,button('Remove part',()=>{items.splice(i,1);invalidate();redraw()}));list.append(row)
+   // A corrected selection replaces only this captured draft after the
+   // core validates it. Never discard a valid mask before a retry succeeds.
+   const replace=button('Replace with current selection',()=>run(async()=>{
+    invalidate()
+    await captureMask(p.name,i)
+   }))
+   replace.disabled=!asset.hasSelection
+   replace.setAttribute('aria-label',t('Replace captured part: {name}',{name:p.name}))
+   row.append(im,n,replace,button('Remove part',()=>{items.splice(i,1);invalidate();redraw()}));list.append(row)
   }
   capture.disabled=!asset.hasSelection||items.length>=6;compare.disabled=items.length<2;clear.disabled=!items.length
+ }
+ async function captureMask(name,index=null){
+  // A read-only inspection gets current version even after multiple lasso edits.
+  const {version}=await api('asset.inspect',{assetId:asset.id})
+  const {result}=await api('reference_component.capture_selection',{assetId:asset.id,layerId:layer.id,expectedVersion:version})
+  if(!modal.open||!sameTarget())return
+  if(items.some(p=>p.sourceFingerprint!==result.sourceFingerprint))throw Error(t('The source artwork changed. Clear captured parts and start again.'))
+  const captured={name,mask:result.data,pixels:result.pixels,sourceFingerprint:result.sourceFingerprint}
+  if(index===null){items.push(captured);input.value=''}else items[index]=captured
+  redraw()
+  status.textContent=index===null?t('{count} pixels captured. No artwork changed.',{count:result.pixels}):
+    t('{name}: {count} captured pixels replaced. No artwork changed.',{name,count:result.pixels})
  }
  const capture=button('Capture current canvas selection',()=>run(async()=>{
   invalidate()
   if(!input.reportValidity()||!input.value.trim())return
   const name=input.value.trim()
   if(items.some(p=>p.name.normalize('NFC').toLowerCase()===name.normalize('NFC').toLowerCase()))throw Error(t('Part names must be unique'))
-  // A read-only inspection gets current version even after multiple lasso edits.
-  const {version}=await api('asset.inspect',{assetId:asset.id})
-  const {result}=await api('reference_component.capture_selection',{assetId:asset.id,layerId:layer.id,expectedVersion:version})
-  if(!modal.open||!sameTarget())return
-  if(items.some(p=>p.sourceFingerprint!==result.sourceFingerprint))throw Error(t('The source artwork changed. Clear captured parts and start again.'))
-  items.push({name,mask:result.data,pixels:result.pixels,sourceFingerprint:result.sourceFingerprint})
-  input.value='';redraw()
-  status.textContent=t('{count} pixels captured. No artwork changed.',{count:result.pixels})
+  await captureMask(name)
  }))
  const details=el('ol')
  const compare=button('Preview separated parts',()=>run(async()=>{
