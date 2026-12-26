@@ -6,6 +6,52 @@
   "assetStateFrameCount": 41,
   "candidateLayerFrameCount": 371,
   "paletteCount": 42,
+  "elmFoliageOpaquePerFrame": {
+    "elm-summer": [
+      2855,
+      2823,
+      2791,
+      2782,
+      2806,
+      2823,
+      2843,
+      2852
+    ],
+    "elm-late-autumn": [
+      1607,
+      1595,
+      1598,
+      1606,
+      1616,
+      1614,
+      1605,
+      1606
+    ],
+    "elm-winter-bare": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "elm-broken": [
+      0
+    ]
+  },
+  "pineNeedleRGBAAcrossSeasonsExact": true,
+  "movingSnowNeedleContactChecks": [
+    179,
+    186,
+    183,
+    186,
+    181,
+    181,
+    179,
+    180
+  ],
   "assets": {
     "elm-summer": {
       "frames": 8,
@@ -14,7 +60,7 @@
       "connectedPerFrame": true,
       "groundAndBaseRGBAExact": true,
       "motionMaskConfined": true,
-      "loopSeamNativePixelChanges": 205
+      "loopSeamNativePixelChanges": 214
     },
     "elm-late-autumn": {
       "frames": 8,
@@ -23,7 +69,7 @@
       "connectedPerFrame": true,
       "groundAndBaseRGBAExact": true,
       "motionMaskConfined": true,
-      "loopSeamNativePixelChanges": 60,
+      "loopSeamNativePixelChanges": 69,
       "fallingLeafYCentroids": [
         [
           48.0,
@@ -74,7 +120,7 @@
       "connectedPerFrame": true,
       "groundAndBaseRGBAExact": true,
       "motionMaskConfined": true,
-      "loopSeamNativePixelChanges": 78
+      "loopSeamNativePixelChanges": 74
     },
     "pine-snowy": {
       "frames": 8,
@@ -83,7 +129,7 @@
       "connectedPerFrame": true,
       "groundAndBaseRGBAExact": true,
       "motionMaskConfined": true,
-      "loopSeamNativePixelChanges": 90
+      "loopSeamNativePixelChanges": 88
     }
   },
   "scope": "Independent exact native geometry/alpha/palette/role/loop motion proof, no aesthetic rating."

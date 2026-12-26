@@ -1,0 +1,75 @@
+{
+  "results": {
+    "elm-summer": {
+      "sourceSDKExport": {
+        "encodedFrames": 8,
+        "nativeOccurrences": 8,
+        "durationMs": 1300,
+        "visibleRGBADifferences": 707
+      },
+      "presentationFromExactNativeFrames": {
+        "encodedFrames": 8,
+        "nativeOccurrences": 8,
+        "durationMs": 1300,
+        "visibleRGBADifferences": 0
+      }
+    },
+    "elm-late-autumn": {
+      "sourceSDKExport": {
+        "encodedFrames": 8,
+        "nativeOccurrences": 8,
+        "durationMs": 1300,
+        "visibleRGBADifferences": 283
+      },
+      "presentationFromExactNativeFrames": {
+        "encodedFrames": 8,
+        "nativeOccurrences": 8,
+        "durationMs": 1300,
+        "visibleRGBADifferences": 0
+      }
+    },
+    "elm-winter-bare": {
+      "sourceSDKExport": {
+        "encodedFrames": 8,
+        "nativeOccurrences": 8,
+        "durationMs": 1300,
+        "visibleRGBADifferences": 32
+      },
+      "presentationFromExactNativeFrames": {
+        "encodedFrames": 5,
+        "nativeOccurrences": 8,
+        "durationMs": 1300,
+        "visibleRGBADifferences": 0
+      }
+    },
+    "pine-summer": {
+      "sourceSDKExport": {
+        "encodedFrames": 8,
+        "nativeOccurrences": 8,
+        "durationMs": 1300,
+        "visibleRGBADifferences": 2102
+      },
+      "presentationFromExactNativeFrames": {
+        "encodedFrames": 8,
+        "nativeOccurrences": 8,
+        "durationMs": 1300,
+        "visibleRGBADifferences": 0
+      }
+    },
+    "pine-snowy": {
+      "sourceSDKExport": {
+        "encodedFrames": 8,
+        "nativeOccurrences": 8,
+        "durationMs": 1300,
+        "visibleRGBADifferences": 525
+      },
+      "presentationFromExactNativeFrames": {
+        "encodedFrames": 8,
+        "nativeOccurrences": 8,
+        "durationMs": 1300,
+        "visibleRGBADifferences": 0
+      }
+    }
+  },
+  "scope": "Exact native presentation GIF. Source SDK GIF buffer bug is separate; no changes to native artwork."
+}

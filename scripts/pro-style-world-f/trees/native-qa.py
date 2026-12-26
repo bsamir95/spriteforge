@@ -30,7 +30,7 @@ def strip_frames(path,w,h,n):
     im=Image.open(path).convert('RGBA')
     assert im.size==(w*n,h)
     return [im.crop((i*w,0,(i+1)*w,h)) for i in range(n)]
-records={};total_layers=0;root_hashes={}
+records={};total_layers=0;root_hashes={};foliageCounts={};pineNeedleHashes={};snowOverhangChecks=[]
 for a in p['assets']:
     key=a['key']+'-'+a['state'];w,h=a['width'],a['height'];n=len(a['frameHashes'])
     frames=strip_frames(out/(key+'-frames-native.png'),w,h,n)
@@ -68,6 +68,16 @@ for a in p['assets']:
         assert d==sum(a['durationMs'])
         assert actual_transition[-1]<=max(actual_transition[:-1])
     d={'frames':n,'distinct':len(set(map(sha,frames))),'layerFrames':n*len(layers),'connectedPerFrame':True,'groundAndBaseRGBAExact':True,'motionMaskConfined':True,'loopSeamNativePixelChanges':actual_transition[-1]}
+    if a['key']=='elm':
+        foliageCounts[key]=[len(set().union(*(alpha(layers[name][i]) for name in layers if ('crown' in name or 'Wind leaf tips' in name) and a['layerReports'][name]['visible']))) for i in range(n)]
+    if a['key']=='pine':
+        pineNeedleHashes[key]=[a['layerReports'][name]['frameHashes'] for name in ('Needle tiers · leaves','Wind needle tips · leaves')]
+    if key=='pine-snowy':
+        for snow,needle in zip(layers['Wind snow tips · snow'],layers['Wind needle tips · leaves']):
+            points=alpha(needle);cover=alpha(snow)
+            gap=sum(not any((x+dx,y+dy) in points for dx in (-1,0,1) for dy in (-1,0,1)) for x,y in cover)
+            assert gap==0,'Moving snow should rest on corresponding needle fringe'
+            snowOverhangChecks.append(len(cover))
     if key=='elm-late-autumn':
         track=layers['Falling leaves · autumn'];assert not alpha(track[0]) and not alpha(track[-1])
         # Three lane-specific leaf trajectories genuinely move down when visible;
@@ -87,6 +97,9 @@ for a in p['assets']:
     records[key]=d
 assert all(len(s)==1 for s in root_hashes.values())
 assert profile['locked'] and len(palette)==42
-result={'sharedNativeRootHashes':{k:list(v)[0] for k,v in root_hashes.items()},'assetStateFrameCount':sum(r['frames'] for r in records.values()),'candidateLayerFrameCount':total_layers,'paletteCount':len(palette),'assets':records,'scope':'Independent exact native geometry/alpha/palette/role/loop motion proof, no aesthetic rating.'}
+assert max(foliageCounts['elm-late-autumn'])<min(foliageCounts['elm-summer'])
+assert not any(foliageCounts['elm-winter-bare']) and not any(foliageCounts['elm-broken'])
+assert pineNeedleHashes['pine-summer']==pineNeedleHashes['pine-snowy']
+result={'sharedNativeRootHashes':{k:list(v)[0] for k,v in root_hashes.items()},'assetStateFrameCount':sum(r['frames'] for r in records.values()),'candidateLayerFrameCount':total_layers,'paletteCount':len(palette),'elmFoliageOpaquePerFrame':foliageCounts,'pineNeedleRGBAAcrossSeasonsExact':True,'movingSnowNeedleContactChecks':snowOverhangChecks,'assets':records,'scope':'Independent exact native geometry/alpha/palette/role/loop motion proof, no aesthetic rating.'}
 (out/'python-qa.json').write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result))
