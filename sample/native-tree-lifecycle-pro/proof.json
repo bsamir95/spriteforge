@@ -1,0 +1,477 @@
+{
+  "scope": "Original native editable tree state forks; explicit saved scene replacements, not global calendar or generated hidden reconstruction",
+  "sourceFile": "sample/asset-production-pro/pilot2/willow-market.spriteforge",
+  "sourceHash": "e2eec2b7935c331bfa6e8fb8162d7e9792227e4697a2d89ac33ffd0f39f825aa",
+  "sourceAssetsUnchanged": 13,
+  "anchor": [
+    38,
+    76
+  ],
+  "collision": {
+    "width": 10,
+    "height": 12
+  },
+  "dimensions": [
+    76,
+    82
+  ],
+  "palette": [
+    "#342A32",
+    "#503C42",
+    "#694936",
+    "#896047",
+    "#B47B52",
+    "#D9A36A",
+    "#EAC58A",
+    "#51505B",
+    "#6B6870",
+    "#8A8580",
+    "#ADA49A",
+    "#D1C5B0",
+    "#28483D",
+    "#3E6548",
+    "#58804D",
+    "#79A15A",
+    "#A9BC72",
+    "#633E49",
+    "#94534D",
+    "#BD7459",
+    "#DE9B70",
+    "#31535A",
+    "#47777C",
+    "#70A2A0",
+    "#A4C7B8",
+    "#B18B52",
+    "#E0B969",
+    "#F1D79A"
+  ],
+  "states": {
+    "summer": {
+      "assetId": "6dddf89d-e79",
+      "visible": 3504,
+      "bounds": {
+        "x": 2,
+        "y": 3,
+        "w": 73,
+        "h": 76
+      },
+      "layerHashes": {
+        "Cast shadow": "45fbdcf4832fa9fe106e367d6bfa884a9a39c2674e82a8de9e763072ebcf1903",
+        "Contact roots and lower trunk": "498d81b26da2e4f24315f52f7b993aef3e1e4875a8965a8b1e0a9566180fca2e",
+        "Rear crown": "757ff2e340d10894adbfa7e9e67caeb95a15dd825e6c0a911439c5eaab40064a",
+        "Left lateral branch": "f0a5aa03762f9d81b1dae156053e463c5ae70ba1239f207b1f425ba4aa34617a",
+        "Right lateral branch": "0cb79030f2746a9a99b7203aad153e87e526c17dea9b115a7e3d499ca841cf1f",
+        "Central leaders": "9cd3467b20d9d71de14a7ac41cabaf5a9175eacf1e048d46e6c0e892528529f4",
+        "Fine terminal twigs": "e83fc7678f2343ed565ef60e0f77899a1b52924e6f1e0b2c9e12923159e75d5f",
+        "Front crown": "9497c4e6327ff9d88c65bb395eb5d72c1bb173d45307faaad7d4538be9b0506f",
+        "Season material and fracture": "a847864b70eff50b50a83bc949cebaca5081c743fe73ff011bdce6846cb935f5"
+      },
+      "hidden": [],
+      "rasterSha256": "ebcae9ead8da58021ce9e432ab8a1ca862a17511a9728d8aeb002f6e591ee9af",
+      "anchor": [
+        0.5,
+        0.926829268292683
+      ],
+      "pixelScale": 1,
+      "tileSize": 32,
+      "localCollision": {
+        "x": 33,
+        "y": 70,
+        "width": 10,
+        "height": 12
+      }
+    },
+    "autumn": {
+      "assetId": "485e615e-733",
+      "visible": 2547,
+      "bounds": {
+        "x": 3,
+        "y": 4,
+        "w": 71,
+        "h": 75
+      },
+      "layerHashes": {
+        "Cast shadow": "2fc9df1a954233f53a18dea200ffd89b2d97f7ba6152672072d2b57fa0ae658b",
+        "Contact roots and lower trunk": "498d81b26da2e4f24315f52f7b993aef3e1e4875a8965a8b1e0a9566180fca2e",
+        "Rear crown": "757bcfedfa79bc20eb088d122eeac04bec27d87b8db651247e71d87a1cc2b06a",
+        "Left lateral branch": "f0a5aa03762f9d81b1dae156053e463c5ae70ba1239f207b1f425ba4aa34617a",
+        "Right lateral branch": "0cb79030f2746a9a99b7203aad153e87e526c17dea9b115a7e3d499ca841cf1f",
+        "Central leaders": "9cd3467b20d9d71de14a7ac41cabaf5a9175eacf1e048d46e6c0e892528529f4",
+        "Fine terminal twigs": "e83fc7678f2343ed565ef60e0f77899a1b52924e6f1e0b2c9e12923159e75d5f",
+        "Front crown": "868fe1b59d1a13e25f1bba910a8f10d357475c193453c4d1348f95dc99c24cb9",
+        "Season material and fracture": "bf2694193976b23841eb6273ae1a9c11e3290b592e622e5475ba4147765be188"
+      },
+      "hidden": [],
+      "rasterSha256": "4d75a9b56ee1756c9bb2130eb07681c67b794ecfd8bdda45851fec633dafc3da",
+      "anchor": [
+        0.5,
+        0.926829268292683
+      ],
+      "pixelScale": 1,
+      "tileSize": 32,
+      "localCollision": {
+        "x": 33,
+        "y": 70,
+        "width": 10,
+        "height": 12
+      },
+      "vsSummer": {
+        "removed": 960,
+        "added": 3,
+        "changed": 2917,
+        "intersection": 2544,
+        "union": 3507,
+        "iou": 0.7254063301967494
+      }
+    },
+    "winter": {
+      "assetId": "4d416725-a8f",
+      "visible": 1759,
+      "bounds": {
+        "x": 3,
+        "y": 5,
+        "w": 71,
+        "h": 74
+      },
+      "layerHashes": {
+        "Cast shadow": "23b791d8707a55d7245ce1ae549df641cabe54699eb85c2866bc603fcd46656a",
+        "Contact roots and lower trunk": "498d81b26da2e4f24315f52f7b993aef3e1e4875a8965a8b1e0a9566180fca2e",
+        "Rear crown": "a847864b70eff50b50a83bc949cebaca5081c743fe73ff011bdce6846cb935f5",
+        "Left lateral branch": "f0a5aa03762f9d81b1dae156053e463c5ae70ba1239f207b1f425ba4aa34617a",
+        "Right lateral branch": "0cb79030f2746a9a99b7203aad153e87e526c17dea9b115a7e3d499ca841cf1f",
+        "Central leaders": "9cd3467b20d9d71de14a7ac41cabaf5a9175eacf1e048d46e6c0e892528529f4",
+        "Fine terminal twigs": "e83fc7678f2343ed565ef60e0f77899a1b52924e6f1e0b2c9e12923159e75d5f",
+        "Front crown": "a847864b70eff50b50a83bc949cebaca5081c743fe73ff011bdce6846cb935f5",
+        "Season material and fracture": "f5470202d2002f302b9fcb845bf304bda8c69b80a53db7f0ad08ea6589617c2e"
+      },
+      "hidden": [],
+      "rasterSha256": "0630e57f12934f5fd8e59b67ae9138b249ee13381f350d4aca15ff476caca6fa",
+      "anchor": [
+        0.5,
+        0.926829268292683
+      ],
+      "pixelScale": 1,
+      "tileSize": 32,
+      "localCollision": {
+        "x": 33,
+        "y": 70,
+        "width": 10,
+        "height": 12
+      },
+      "vsSummer": {
+        "removed": 1745,
+        "added": 0,
+        "changed": 3022,
+        "intersection": 1759,
+        "union": 3504,
+        "iou": 0.5019977168949772
+      }
+    },
+    "dead": {
+      "assetId": "821466d8-463",
+      "visible": 1467,
+      "bounds": {
+        "x": 3,
+        "y": 13,
+        "w": 70,
+        "h": 66
+      },
+      "layerHashes": {
+        "Cast shadow": "45ca21b1ebb0ed4b68b362bd255c851f42a4355103578ff897c93b7e4e7627e2",
+        "Contact roots and lower trunk": "498d81b26da2e4f24315f52f7b993aef3e1e4875a8965a8b1e0a9566180fca2e",
+        "Rear crown": "a847864b70eff50b50a83bc949cebaca5081c743fe73ff011bdce6846cb935f5",
+        "Left lateral branch": "f0a5aa03762f9d81b1dae156053e463c5ae70ba1239f207b1f425ba4aa34617a",
+        "Right lateral branch": "0cb79030f2746a9a99b7203aad153e87e526c17dea9b115a7e3d499ca841cf1f",
+        "Central leaders": "9cd3467b20d9d71de14a7ac41cabaf5a9175eacf1e048d46e6c0e892528529f4",
+        "Fine terminal twigs": "e83fc7678f2343ed565ef60e0f77899a1b52924e6f1e0b2c9e12923159e75d5f",
+        "Front crown": "a847864b70eff50b50a83bc949cebaca5081c743fe73ff011bdce6846cb935f5",
+        "Season material and fracture": "bc434f371c279d8bb98257fcf7ad5a3901d1dbddac280fdb97f22d9b9be75a15"
+      },
+      "hidden": [
+        "Central leaders",
+        "Fine terminal twigs"
+      ],
+      "rasterSha256": "36f0d8d58f083b34c04438216d32b2f5e8b43bf40f462853feb46ecea805ad9f",
+      "anchor": [
+        0.5,
+        0.926829268292683
+      ],
+      "pixelScale": 1,
+      "tileSize": 32,
+      "localCollision": {
+        "x": 33,
+        "y": 70,
+        "width": 10,
+        "height": 12
+      },
+      "vsSummer": {
+        "removed": 2037,
+        "added": 0,
+        "changed": 3094,
+        "intersection": 1467,
+        "union": 3504,
+        "iou": 0.4186643835616438
+      },
+      "vsWinterStructure": {
+        "removed": 427,
+        "added": 0,
+        "changed": 498,
+        "intersection": 1311,
+        "union": 1738,
+        "iou": 0.7543153049482163
+      }
+    },
+    "broken": {
+      "assetId": "7a848bd5-819",
+      "visible": 633,
+      "bounds": {
+        "x": 20,
+        "y": 31,
+        "w": 37,
+        "h": 48
+      },
+      "layerHashes": {
+        "Cast shadow": "491808f8994557ab416db3143168fe6555595795746f7e87b08f257dc86bdd79",
+        "Contact roots and lower trunk": "498d81b26da2e4f24315f52f7b993aef3e1e4875a8965a8b1e0a9566180fca2e",
+        "Rear crown": "a847864b70eff50b50a83bc949cebaca5081c743fe73ff011bdce6846cb935f5",
+        "Left lateral branch": "f0a5aa03762f9d81b1dae156053e463c5ae70ba1239f207b1f425ba4aa34617a",
+        "Right lateral branch": "0cb79030f2746a9a99b7203aad153e87e526c17dea9b115a7e3d499ca841cf1f",
+        "Central leaders": "9cd3467b20d9d71de14a7ac41cabaf5a9175eacf1e048d46e6c0e892528529f4",
+        "Fine terminal twigs": "e83fc7678f2343ed565ef60e0f77899a1b52924e6f1e0b2c9e12923159e75d5f",
+        "Front crown": "a847864b70eff50b50a83bc949cebaca5081c743fe73ff011bdce6846cb935f5",
+        "Season material and fracture": "3c1d2660bb8880ab69524cd480660c827ff2f4bc6e2d0691866eb8a661e0b0f1"
+      },
+      "hidden": [
+        "Left lateral branch",
+        "Right lateral branch",
+        "Central leaders",
+        "Fine terminal twigs"
+      ],
+      "rasterSha256": "d8c25e30c1d980a92bd762e1dd5b03e301152a4650b76dfbd346296bc98ee598",
+      "anchor": [
+        0.5,
+        0.926829268292683
+      ],
+      "pixelScale": 1,
+      "tileSize": 32,
+      "localCollision": {
+        "x": 33,
+        "y": 70,
+        "width": 10,
+        "height": 12
+      },
+      "vsSummer": {
+        "removed": 2872,
+        "added": 1,
+        "changed": 3104,
+        "intersection": 632,
+        "union": 3505,
+        "iou": 0.1803138373751783
+      },
+      "vsWinterStructure": {
+        "removed": 1196,
+        "added": 0,
+        "changed": 1327,
+        "intersection": 542,
+        "union": 1738,
+        "iou": 0.31185270425776757
+      }
+    }
+  },
+  "scenes": {
+    "summer": {
+      "assetId": "82e745c2-98d",
+      "changedNativePixels": 2962,
+      "outsideTargetMask": 0,
+      "nativeSceneHash": "747df290f0578277ede25ca58e72df7430179141bc0b5b10973b091705b7ec9f",
+      "engineExports": {
+        "godot": {
+          "exactPNG": true,
+          "terrainExact": true,
+          "otherPropsExact": true,
+          "anchor": [
+            38,
+            76
+          ],
+          "collision": {
+            "width": 10,
+            "height": 12
+          }
+        },
+        "phaser": {
+          "exactPNG": true,
+          "terrainExact": true,
+          "otherPropsExact": true,
+          "anchor": [
+            38,
+            76
+          ],
+          "collision": {
+            "width": 10,
+            "height": 12
+          }
+        }
+      }
+    },
+    "autumn": {
+      "assetId": "3111bb93-191",
+      "changedNativePixels": 2905,
+      "outsideTargetMask": 0,
+      "nativeSceneHash": "080cfedb4267aea4409f5f7cc3ec8be5ef141a215a5128fc4e3229f6db857c5a",
+      "engineExports": {
+        "godot": {
+          "exactPNG": true,
+          "terrainExact": true,
+          "otherPropsExact": true,
+          "anchor": [
+            38,
+            76
+          ],
+          "collision": {
+            "width": 10,
+            "height": 12
+          }
+        },
+        "phaser": {
+          "exactPNG": true,
+          "terrainExact": true,
+          "otherPropsExact": true,
+          "anchor": [
+            38,
+            76
+          ],
+          "collision": {
+            "width": 10,
+            "height": 12
+          }
+        }
+      }
+    },
+    "winter": {
+      "assetId": "619856b7-649",
+      "changedNativePixels": 2573,
+      "outsideTargetMask": 0,
+      "nativeSceneHash": "5a86881f978340007629ddcb694d63936bc35a637c2d75bd5a5ffea696a147e3",
+      "engineExports": {
+        "godot": {
+          "exactPNG": true,
+          "terrainExact": true,
+          "otherPropsExact": true,
+          "anchor": [
+            38,
+            76
+          ],
+          "collision": {
+            "width": 10,
+            "height": 12
+          }
+        },
+        "phaser": {
+          "exactPNG": true,
+          "terrainExact": true,
+          "otherPropsExact": true,
+          "anchor": [
+            38,
+            76
+          ],
+          "collision": {
+            "width": 10,
+            "height": 12
+          }
+        }
+      }
+    },
+    "dead": {
+      "assetId": "662bb392-227",
+      "changedNativePixels": 2424,
+      "outsideTargetMask": 0,
+      "nativeSceneHash": "072b7d282597e3157364fcbae6af2cc4fdd02dcb2b69f4da920783eab412ea53",
+      "engineExports": {
+        "godot": {
+          "exactPNG": true,
+          "terrainExact": true,
+          "otherPropsExact": true,
+          "anchor": [
+            38,
+            76
+          ],
+          "collision": {
+            "width": 10,
+            "height": 12
+          }
+        },
+        "phaser": {
+          "exactPNG": true,
+          "terrainExact": true,
+          "otherPropsExact": true,
+          "anchor": [
+            38,
+            76
+          ],
+          "collision": {
+            "width": 10,
+            "height": 12
+          }
+        }
+      }
+    },
+    "broken": {
+      "assetId": "8de51132-97a",
+      "changedNativePixels": 2129,
+      "outsideTargetMask": 0,
+      "nativeSceneHash": "6d1d8c11d06cca2cbde18b0a1e8ff43302e666e4d56ae40bc229d12bcfedbcf3",
+      "engineExports": {
+        "godot": {
+          "exactPNG": true,
+          "terrainExact": true,
+          "otherPropsExact": true,
+          "anchor": [
+            38,
+            76
+          ],
+          "collision": {
+            "width": 10,
+            "height": 12
+          }
+        },
+        "phaser": {
+          "exactPNG": true,
+          "terrainExact": true,
+          "otherPropsExact": true,
+          "anchor": [
+            38,
+            76
+          ],
+          "collision": {
+            "width": 10,
+            "height": 12
+          }
+        }
+      }
+    }
+  },
+  "commonLayerHashes": {
+    "Contact roots and lower trunk": "498d81b26da2e4f24315f52f7b993aef3e1e4875a8965a8b1e0a9566180fca2e",
+    "Left lateral branch": "f0a5aa03762f9d81b1dae156053e463c5ae70ba1239f207b1f425ba4aa34617a",
+    "Right lateral branch": "0cb79030f2746a9a99b7203aad153e87e526c17dea9b115a7e3d499ca841cf1f",
+    "Central leaders": "9cd3467b20d9d71de14a7ac41cabaf5a9175eacf1e048d46e6c0e892528529f4",
+    "Fine terminal twigs": "e83fc7678f2343ed565ef60e0f77899a1b52924e6f1e0b2c9e12923159e75d5f"
+  },
+  "comparisonOrder": [
+    "old native",
+    "Stage D reference",
+    "summer",
+    "autumn",
+    "winter",
+    "dead",
+    "broken"
+  ],
+  "portableExact": true,
+  "sourceUnchanged": true,
+  "terrainExact": true,
+  "sceneSize": [
+    384,
+    320
+  ],
+  "nativeEngineRuntime": "not executed by source replay"
+}
