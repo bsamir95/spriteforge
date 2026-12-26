@@ -410,7 +410,7 @@ export function openSceneEditor(args) {
     const actor = byId(f.stageActor.value)
     const actorEight=actor?scenePlayerViews(actor,byId,'eight'):null
     const wantsEight=scene?.player?.directionMode==='eight'
-    const actorRun=actor&&wantsEight?scenePlayerViews(actor,byId,'eight',true):null
+    const actorRun=actor?scenePlayerViews(actor,byId,scene?.player?.directionMode,true):null
     $('#stage-run-control').hidden=!scene?.player||(!actorRun&&scene.player.runSpeed===undefined)
     f.stageRunSpeed.disabled=busy||!scene?.player||(!actorRun&&scene.player.runSpeed===undefined)
     const carryReadyFor=d=>actorEight?.[d]?.asset?.layers?.some(l=>l.name==='Wooden floor crate')&&['floor-pickup','floor-putdown','carry-idle','carry-walk'].every(tag=>actorEight[d].asset.clips?.some(c=>c.tag===tag))
@@ -721,9 +721,9 @@ export function openSceneEditor(args) {
       error(Error(t('Enter a run speed from 1 to 512 px/s, or leave it blank.')))
       return
     }
-    if(scene.player?.runSpeed!==undefined&&(!Number.isFinite(scene.player.walkSpeed)||scene.player.runSpeed<=scene.player.walkSpeed||scene.player.directionMode!=='eight')){
+    if(scene.player?.runSpeed!==undefined&&(!Number.isFinite(scene.player.walkSpeed)||scene.player.runSpeed<=scene.player.walkSpeed)){
       status('')
-      error(Error(t('Running requires eight directions and a run speed greater than an explicit walk speed.')))
+      error(Error(t('Running requires a run speed greater than an explicit walk speed.')))
       return
     }
     if(scene.player&&!f.stageWalkProjectionY.checkValidity()){

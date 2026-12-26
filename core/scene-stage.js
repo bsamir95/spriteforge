@@ -59,11 +59,11 @@ function preparePlayer(ctx, player) {
   if (!player) return undefined
   check(player.walkProjectionY===undefined||player.walkSpeed!==undefined, 'Walk projection Y requires an explicit walk speed')
   const runEnabled = player.runSpeed !== undefined
-  check(!runEnabled || player.directionMode==='eight' && player.walkSpeed!==undefined && player.runSpeed>player.walkSpeed,
-    'Run requires eight directions, an explicit walk speed and a faster run speed')
+  check(!runEnabled || player.walkSpeed!==undefined && player.runSpeed>player.walkSpeed,
+    'Run requires an explicit walk speed and a faster run speed')
   const selected = findAsset(ctx.p, player.assetId)
   const views = scenePlayerViews(selected, id => ctx.p.assets[id], player.directionMode, runEnabled)
-  check(!runEnabled || views, 'Run requires a complete eight-direction set with valid looping Run clips in every view')
+  check(!runEnabled || views, 'Run requires a complete linked four- or eight-direction set with aligned anchors and valid looping Run clips in every view')
   check(player.directionMode!=='eight'||views,
     'Eight-direction playback requires eight distinct linked Idle and Walk views with identical native canvas and integer anchor')
   const asset = views?.down.asset ?? selected

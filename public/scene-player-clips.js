@@ -49,7 +49,7 @@ function oneShotOrder(member, tag) {
       member.frames[index].duration >= 10 && member.frames[index].duration <= 60000) ? frames : null
 }
 
-// Run is explicitly enabled only on eight linked authored loop clips.
+// Run is explicitly enabled only on a complete linked set of authored loop clips.
 // Use identical validation to locomotion, plus explicit loop/direction metadata.
 function runOrder(member, direction) {
   const tagged = member.frames.flatMap((f,index) =>
@@ -70,10 +70,10 @@ function runOrder(member, direction) {
 // remains usable as a single view instead of breaking existing saved scenes.
 export function scenePlayerViews(selected, getAsset, directionMode, runEnabled = false) {
   const eight = directionMode === 'eight', directions = eight ? eightScenePlayerDirections : cardinalViews
-  if (runEnabled && !eight) return null
+  if (runEnabled && !eight && directionMode !== undefined) return null
   const set = selected?.directionSet
   if (!set || !directions.some(direction => set.members?.[direction] === selected.id)) return null
-  if (eight && (typeof set.id !== 'string' || !set.id || Object.keys(set.members).length !== directions.length)) return null
+  if ((eight || runEnabled) && (typeof set.id !== 'string' || !set.id || Object.keys(set.members).length !== directions.length)) return null
   const views = {}
   for (const direction of directions) {
     const memberId = set.members[direction]
@@ -82,7 +82,7 @@ export function scenePlayerViews(selected, getAsset, directionMode, runEnabled =
     if (!order || member.directionSet?.id !== set.id ||
         !directions.every(name => member.directionSet.members?.[name] === set.members[name]) ||
         member.width !== selected.width || member.height !== selected.height) return null
-    if (eight && (member.id !== memberId || Object.keys(member.directionSet.members).length !== directions.length ||
+    if ((eight || runEnabled) && (member.id !== memberId || Object.keys(member.directionSet.members).length !== directions.length ||
         !alignedAnchor(member, selected))) return null
     const dig = oneShotOrder(member, 'dig')
     if (dig) order.dig = dig

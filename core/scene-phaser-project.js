@@ -109,10 +109,11 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
   }
   if(manifest.player?.runSpeed!==undefined){
     const {runSpeed,walkSpeed,directionMode,views}=manifest.player
-    if(directionMode!=='eight'||!Number.isFinite(walkSpeed)||walkSpeed<1||walkSpeed>512||
+    const runDirections=directionMode==='eight'?eightScenePlayerDirections:['down','left','right','up']
+    if((directionMode!==undefined&&directionMode!=='eight')||!Number.isFinite(walkSpeed)||walkSpeed<1||walkSpeed>512||
        !Number.isFinite(runSpeed)||runSpeed<=walkSpeed||runSpeed>512||
-       !views||eightScenePlayerDirections.some(d=>!Array.isArray(views[d]?.run)||views[d].run.length<2||views[d].run.length>32))
-      throw new Error('Run requires a faster explicit speed and looping frames in all eight directions')
+       !views||Object.keys(views).length!==runDirections.length||runDirections.some(d=>!Array.isArray(views[d]?.run)||views[d].run.length<2||views[d].run.length>32))
+      throw new Error('Run requires a faster explicit speed and looping frames in every linked direction')
     output['game.js']=Buffer.from(output['game.js'].toString('utf8')
       .replace('    const views = playerArt?.views',`    const runSpeed = playerArt?.runSpeed
     requireFit(Number.isFinite(runSpeed) && runSpeed>walkSpeed && runSpeed<=512,'Invalid player Run speed.')
@@ -123,6 +124,12 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
       .replace('motion.normalize().scale(walkSpeed)','motion.normalize().scale(arrows.shift.isDown ? runSpeed : walkSpeed)')
       .replace("const next = motion.lengthSq() > 0 && sinceMove < 40 ? 'walk' : 'idle'",
         "const next = motion.lengthSq() > 0 && sinceMove < 40 ? (arrows.shift.isDown ? 'run' : 'walk') : 'idle'"))
+    // Cardinal opt-in needs its own runtime manifest guard and low-speed motion epsilon;
+    // the existing eight-direction output already includes both.
+    if(directionMode===undefined)output['game.js']=Buffer.from(output['game.js'].toString('utf8')
+      .replace('    const views = playerArt?.views',`    const views = playerArt?.views
+    requireFit(views && Object.keys(views).length===4 && ['down','left','right','up'].every(direction=>Object.hasOwn(views,direction)),'Invalid four-direction Run player views.')`)
+      .replace('(oldX-foot.x)**2+(oldY-foot.y)**2 > 0.0225','(oldX-foot.x)**2+(oldY-foot.y)**2 > 0.00000001'))
   }
   if (manifest.props.some(prop => prop.anchor)) {
     const legacy = "return this.add.image(prop.x, prop.y, 'prop-' + index).setOrigin(.5, 1).setDepth(prop.y)"

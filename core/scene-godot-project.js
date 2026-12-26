@@ -1873,11 +1873,16 @@ export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = fa
     // Eight-way authoring may also use a reviewed low speed without projection.
     .replace('player.position.distance_squared_to(last) > 0.0225','player.position.distance_squared_to(last) > 0.00000001')
     :projectedRuntime
-  // Explicit native Run uses the same measured movement, projection, eight-view
+  // Explicit native Run uses the same measured movement, projection, linked-view
   // facing and action lock as Walk. Prior exports are unchanged when omitted.
-  if(explicitRunSpeed&&(!explicitWalkSpeed||!eightDirections||!animatedPlayer))
-    throw new Error('Run requires an explicit walk speed and an eight-direction library player')
-  const runRuntime=explicitRunSpeed?runtime
+  if(explicitRunSpeed&&(!explicitWalkSpeed||!animatedPlayer))
+    throw new Error('Run requires an explicit walk speed and a linked directional library player')
+  const runSource=explicitRunSpeed&&!eightDirections?runtime
+    .replace('    if player_directional and (not views is Dictionary or views.size() != 4):',
+      '    if not player_directional or not views is Dictionary or views.size() != 4:')
+    .replace('player.position.distance_squared_to(last) > 0.0225','player.position.distance_squared_to(last) > 0.00000001')
+    :runtime
+  const runRuntime=explicitRunSpeed?runSource
     .replace('var walk_speed := SPEED','var walk_speed := SPEED\nvar run_speed := SPEED')
     .replace('    walk_speed = float(configured_speed)',`    walk_speed = float(configured_speed)
     var configured_run_speed: Variant = spec.get("runSpeed")
