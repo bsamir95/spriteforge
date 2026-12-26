@@ -60,3 +60,20 @@ Təqribən 2.90→12.98 MB DB səhifəsi; +10.08 MB, yeni raster olmadan. Bu, 64
 - Godot project template-də 52, Phaser project-də 23 raw replace çağırışı. Risk feature kombinasiya artanda anchor drift; yeni patch-lərdə strict/replaceOnce və engine playback müqavilələri. Köhnə frozen rejimlər səbəbindən birdəfəlik template rewrite bu branch-a daxil deyil.
 - 89 explicit server route / 76 yerli import; bu auditdə çatışmayan route tapılmadı. Static allowlist saxlanılır.
 - 374/377 alət və 19 compact discovery saxlanır; yeni audit yeni funksiyalar əlavə etmir. Hər alətin bütün parametr kombinasiyalarını, real istifadəçi ilk istifadəsini, Windows/macOS və canlı provider-i tam test etdiyimiz iddia edilmir.
+
+## Yekun inteqrasiya — README, paket və arxitektura
+
+- İngilis və Azərbaycan README-ləri yeniləndi. 15 yeni real native media (variasiya səhnəsi, üç bina, dörd ağac, iki bədən, dörd istiqamətli yeriş, balıq atışı və ağac kəsmə, sahil, qış tüstüsü, material/terrain, actual UI/runtime), 191 lokal keçid/anchor, 26 embedded şəkil; köhnə 11 PNG-nin RGBA/ölçüsü exact, 4 köhnə GIF byte-exact. Qalereya 1 113 216 → 815 262 B (−297 954 B, −26.77%). Mənbə və provenance: [GALLERY.md](images/native/GALLERY.md).
+- İkon və Phaser vendor qatında tam runtime dependency əvəzinə yalnız eyni upstream browser distribution + bütöv lisenziyalar. Tam npm development versiyaları pinlənib; `scripts/vendor-runtime.js` exact source hash və lock integrity yoxlayır. Heç bir tarixi sample silinməyib; `git diff 4000f257 -- sample` boşdur. [Paketi ayrıca ölçən audit](PACKAGE-SIZE-AUDIT.az.md).
+- **İnteqrasiya code tree `dd6b3f769d852d27d641a5e486a33c4e953b37a6`: 1032/1032 full regressiya, 0 fail/skip/cancelled, 452 592 ms.** Node v24.24.0, optional Python və həqiqi tileset route flag aktiv. Real package browser sınağı və mənbə ZIP testi ayrıca.
+- Yekun təmiz npm consumer: **124 841 017 → 37 953 886 B** (−86 887 131 B, **−69.60%**). Baza pinli eyni Lucide/Phaser versiyasıdır. Bu rəqəm quraşdırılan regular file-ların məntiqi ölçüsüdür, full Git checkout, development `npm ci`, RAM və ya açılış sürəti deyil.
+- Yekun tarball: **6 962 719 B packed / 12 379 805 B unpacked, 561 fayl**; mövcud 8/16 MiB budget daxilində. Təmiz quraşdırılan CLI, SDK, compact lean MCP, HTTP, actual Chromium EN desktop/mobile/AZ, optional Python analytics, hər iki Phaser ZIP-də exact vendor və Godot scene ZIP keçdi.
+- Yekun source preview: **15 701 442 B, 1 849 entries**, SHA256 `5d9f74980cf95c28ba2c76c24415e42ca85156fe91cea6d2cf2cb7c8561b0b40`. Təmiz çıxarışda 17/17, full-scope guard, vendor pinlər, MCP Godot/Phaser ixracı, HTTP və byte-identical repack keçdi. Bu source ZIP yalnız `dd6b3f76` tree-sinə aiddir; son audit mətninin əlavə edilməsi release deyil.
+- Tam `npm audit` (vendor dev pins daxil) cari advisory nəticəsi: 0 məlum zəiflik. Yeni report yalnız sənəddir; heç bir tool ID, təsdiqlənmiş raster, köhnə layihə, versiya, main və ya tag dəyişdirilməyib.
+- Test loglarının SHA256-ları:
+  - `sf-audit-full.log` — `c3e7de574ad9091813d79aab268f982acb4381b03a84b03d705108bb38d51126`
+  - `sf-audit-final-package.log` — `d0699d577dd7c163b3777c9ba0a4f6ec2e4b03c25840362c33d8b6c6c781b976`
+  - `sf-audit-final-source.log` — `ab895bc8d16cee73cfae9a034df2208062d872fc6f7d024af4df632f9fe5c91f`
+  - `sf-audit-final-npm.json` — `06462a8fe597e1c603320130b56d3734626381139b015c5de0ef67fa02713bb2`
+
+**Yekun qərar:** bu branch stabil lokal namizəddir. Remote CI, Windows/macOS və canlı provider qəbul yoxlaması hələ açıqdır. Tarixi DB revision optimallaşdırması, UI domain modularizasiyası və engine template sərtliyi növbəti real işlərdir. Release/publish və main merge bu auditin səlahiyyətinə daxil deyil.
