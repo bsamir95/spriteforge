@@ -1,0 +1,268 @@
+{
+  "source": {
+    "kind": "GPT ImageGen original reference (not native pixel art)",
+    "sha256": "4180a896e6e5dcfd8c1c389342aadcacf25b885e1a89816ea9faf5df06e99cd6",
+    "dimensions": [
+      2172,
+      724
+    ]
+  },
+  "policy": {
+    "ratio": "aspect preserved",
+    "alphaThreshold": 128,
+    "width": 24,
+    "height": 32,
+    "padding": 2,
+    "manualFourPanelCrop": true,
+    "referenceDerivedSharedPalette": [
+      "#190f0e",
+      "#221f25",
+      "#291818",
+      "#2b2831",
+      "#321b1d",
+      "#352a1f",
+      "#37343c",
+      "#411e22",
+      "#433821",
+      "#4a444e",
+      "#534526",
+      "#552a1e",
+      "#58252b",
+      "#60522a",
+      "#743a27",
+      "#7c5e45",
+      "#883630",
+      "#8a472b",
+      "#8d6b4d",
+      "#987554",
+      "#9d572e",
+      "#a07e5e",
+      "#b45f3d",
+      "#bc9b78",
+      "#cc8f70",
+      "#cf714a",
+      "#e99367",
+      "#ecceac",
+      "#f3eae7",
+      "#f7ddba",
+      "#f8b78a",
+      "#fcfaf8"
+    ],
+    "gridRecovery": "read-only diagnosis, not asserted"
+  },
+  "views": [
+    {
+      "view": "down",
+      "crop": {
+        "x": 187,
+        "y": 58,
+        "w": 279,
+        "h": 612
+      },
+      "cropSha256": "2b0b7fe5652a936a061e816ab010e2fe2030e97d18b9396141847979f94e3115",
+      "preparedSha256": "cc66d8d4e0c9efcf53ff34b348dfcef1d15568f3eb9665cf6d0d35a4a4e369bf",
+      "nativeMetrics": {
+        "bounds": {
+          "x": 5,
+          "y": 2,
+          "w": 13,
+          "h": 28
+        },
+        "visible": 246,
+        "changed": 233,
+        "alphaDelta": 0,
+        "colors": 29,
+        "meanDeltaE": 1.111,
+        "sameBounds": true
+      },
+      "defaultPaletteMetrics": {
+        "bounds": {
+          "x": 5,
+          "y": 2,
+          "w": 13,
+          "h": 28
+        },
+        "visible": 246,
+        "changed": 246,
+        "alphaDelta": 0,
+        "colors": 20,
+        "meanDeltaE": 6.298,
+        "sameBounds": true
+      },
+      "grid": {
+        "exact": {
+          "status": "abstain",
+          "reason": "no-exact-grid",
+          "candidates": 0
+        },
+        "approx": {
+          "status": "abstain",
+          "reason": "no-high-confidence-approximate-grid",
+          "candidates": 0
+        }
+      },
+      "assetId": "00013870-aa1"
+    },
+    {
+      "view": "up",
+      "crop": {
+        "x": 712,
+        "y": 58,
+        "w": 268,
+        "h": 611
+      },
+      "cropSha256": "795dc646f8194fb08cd1ffad0767ed8fba5e3a50c8d9dcf7079746c1bf16c645",
+      "preparedSha256": "e6358a5fbd68008e8825718f3f152f5a27c608b6ed465f741133251e81cf2b7c",
+      "nativeMetrics": {
+        "bounds": {
+          "x": 6,
+          "y": 2,
+          "w": 12,
+          "h": 28
+        },
+        "visible": 238,
+        "changed": 229,
+        "alphaDelta": 0,
+        "colors": 23,
+        "meanDeltaE": 1.108,
+        "sameBounds": true
+      },
+      "defaultPaletteMetrics": {
+        "bounds": {
+          "x": 6,
+          "y": 2,
+          "w": 12,
+          "h": 28
+        },
+        "visible": 238,
+        "changed": 238,
+        "alphaDelta": 0,
+        "colors": 13,
+        "meanDeltaE": 5.864,
+        "sameBounds": true
+      },
+      "grid": {
+        "exact": {
+          "status": "abstain",
+          "reason": "no-exact-grid",
+          "candidates": 0
+        },
+        "approx": {
+          "status": "abstain",
+          "reason": "no-high-confidence-approximate-grid",
+          "candidates": 0
+        }
+      },
+      "assetId": "869e410e-dec"
+    },
+    {
+      "view": "right",
+      "crop": {
+        "x": 1231,
+        "y": 58,
+        "w": 266,
+        "h": 611
+      },
+      "cropSha256": "9b90798424611590460d87971b79b8ab57f2d582120e71af2810e452723da26a",
+      "preparedSha256": "8bb17affc21428f457b12712860c94fa9f01817673be79dd2270b27f067e08af",
+      "nativeMetrics": {
+        "bounds": {
+          "x": 6,
+          "y": 2,
+          "w": 12,
+          "h": 28
+        },
+        "visible": 181,
+        "changed": 174,
+        "alphaDelta": 0,
+        "colors": 27,
+        "meanDeltaE": 1.252,
+        "sameBounds": true
+      },
+      "defaultPaletteMetrics": {
+        "bounds": {
+          "x": 6,
+          "y": 2,
+          "w": 12,
+          "h": 28
+        },
+        "visible": 181,
+        "changed": 181,
+        "alphaDelta": 0,
+        "colors": 16,
+        "meanDeltaE": 5.834,
+        "sameBounds": true
+      },
+      "grid": {
+        "exact": {
+          "status": "abstain",
+          "reason": "no-exact-grid",
+          "candidates": 0
+        },
+        "approx": {
+          "status": "abstain",
+          "reason": "no-high-confidence-approximate-grid",
+          "candidates": 0
+        }
+      },
+      "assetId": "cbd78334-5bb"
+    },
+    {
+      "view": "left",
+      "crop": {
+        "x": 1751,
+        "y": 58,
+        "w": 270,
+        "h": 611
+      },
+      "cropSha256": "2ad6fa0899f29cce4183a1e826a93371557c40411f55b2ef87295b159b6719b2",
+      "preparedSha256": "66c3a1bfdc2dc7d689f308a9383662f0098fea1365a7c0b2b7dedac23664f77b",
+      "nativeMetrics": {
+        "bounds": {
+          "x": 6,
+          "y": 2,
+          "w": 12,
+          "h": 28
+        },
+        "visible": 183,
+        "changed": 175,
+        "alphaDelta": 0,
+        "colors": 27,
+        "meanDeltaE": 1.104,
+        "sameBounds": true
+      },
+      "defaultPaletteMetrics": {
+        "bounds": {
+          "x": 6,
+          "y": 2,
+          "w": 12,
+          "h": 28
+        },
+        "visible": 183,
+        "changed": 183,
+        "alphaDelta": 0,
+        "colors": 14,
+        "meanDeltaE": 5.702,
+        "sameBounds": true
+      },
+      "grid": {
+        "exact": {
+          "status": "abstain",
+          "reason": "no-exact-grid",
+          "candidates": 0
+        },
+        "approx": {
+          "status": "abstain",
+          "reason": "no-high-confidence-approximate-grid",
+          "candidates": 0
+        }
+      },
+      "assetId": "2618652d-a45"
+    }
+  ],
+  "portable": {
+    "exactReopenViews": 4,
+    "sha256": "6e19b2bf9b5af001e3c415381c7f891afa6ceaaaacd00adafcfb39302b022f3b"
+  },
+  "originalUnchanged": true
+}
