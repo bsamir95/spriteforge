@@ -1,0 +1,1589 @@
+{
+  "schema": "spriteforge-guided-material-research-g",
+  "policy": "No trained model. Validate threshold on prior validation, previously unused Pixel-boy intake and already exposed Idylwild mixed diagnostic (calibration only; not a new holdout). Test previously unscored but curator-visible Alex intake plus internal authored scene; no blind human acceptance. Test masks only supply fixed simulated user marks and metrics after selection; no fitting.",
+  "labels": [
+    "wood",
+    "stone",
+    "vegetation",
+    "cloth",
+    "metal",
+    "ceramic",
+    "out-of-scope"
+  ],
+  "colors": [
+    [
+      184,
+      122,
+      66
+    ],
+    [
+      125,
+      145,
+      166
+    ],
+    [
+      75,
+      184,
+      89
+    ],
+    [
+      208,
+      105,
+      152
+    ],
+    [
+      97,
+      178,
+      216
+    ],
+    [
+      232,
+      164,
+      88
+    ],
+    [
+      91,
+      94,
+      105
+    ]
+  ],
+  "sources": [
+    {
+      "path": "sample/material-learning-quality-pro/manifest.json",
+      "sha256": "99af03153eff1efa29e12e147055c834fc74904d261e6a427b0da38525df5fb9",
+      "split": "validation",
+      "domains": {
+        "idylwild": {
+          "author": "Idylwild",
+          "split": "train",
+          "license": "CC0-1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "pages": [
+            "https://opengameart.org/content/idylwilds-inventory",
+            "https://opengameart.org/content/idylwilds-armory"
+          ]
+        },
+        "zwonky": {
+          "author": "zwonky",
+          "split": "train",
+          "license": "CC0-1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "pages": [
+            "https://opengameart.org/content/various-containers"
+          ]
+        },
+        "wareya": {
+          "author": "wareya",
+          "split": "validation",
+          "license": "CC0-1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "pages": [
+            "https://opengameart.org/content/versatile-255-tile-pixel-art-pack"
+          ]
+        },
+        "clodo": {
+          "author": "Clodo",
+          "split": "test",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "pages": [
+            "https://opengameart.org/content/free-ceramic-jars"
+          ]
+        },
+        "netty": {
+          "author": "NettySvit",
+          "split": "test",
+          "license": "CC0-1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "pages": [
+            "https://opengameart.org/content/mushroom-village-tileset"
+          ]
+        },
+        "stealthix": {
+          "author": "stealthix",
+          "split": "test",
+          "license": "CC0-1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "pages": [
+            "https://opengameart.org/content/16x16-rpg-icon-pack"
+          ]
+        },
+        "pixelandbeans": {
+          "author": "Pixelandbeans",
+          "split": "test",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "pages": [
+            "https://opengameart.org/content/cottage-core-bedroom-furniture-set"
+          ]
+        }
+      }
+    },
+    {
+      "path": "sample/material-validation-intake-dec25/manifest.json",
+      "sha256": "9b819c8cbf0086ded16c337c56d4c3ba5f395fd1d998e5ece75a49e65d862b11",
+      "split": "validation",
+      "domains": {
+        "pixel-boy-sparklin": {
+          "author": "Pixel-boy / Sparklin Labs",
+          "split": "validation",
+          "license": "CC0-1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "pages": [
+            "https://github.com/sparklinlabs/superpowers-asset-packs",
+            "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/ninja-adventure/README.md",
+            "https://github.com/sparklinlabs/superpowers-asset-packs/blob/e8674a03ab4456802f71f848c4df79eccca23f7a/LICENSE.txt"
+          ]
+        }
+      }
+    },
+    {
+      "path": "sample/material-learning-quality-pro/diagnostics/manifest.json",
+      "sha256": "9c6eca1631af702f8ea15e3172b1705f396876fba8f0a5f63d1b0c5f280e3f53",
+      "split": "validation",
+      "domains": {}
+    },
+    {
+      "path": "sample/material-test-intake-dec25/manifest.json",
+      "sha256": "a00abbae68cf82fa66c63b1fdef13db3bf58d73efc22169f12693f1b2ff3a16f",
+      "split": "test",
+      "domains": {
+        "alexs-assets": {
+          "author": "Alex's Assets",
+          "split": "test",
+          "license": "CC0-1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "pages": [
+            "https://alexs-assets.itch.io/16x16-rpg-item-pack"
+          ]
+        }
+      }
+    },
+    {
+      "path": "sample/pro-reference-intelligence-g/material/scene-holdout/manifest.json",
+      "sha256": "32b4d64b9242d70cc59be87dca5c3b090361cb87717de90e4d157210f36d6377",
+      "split": "test",
+      "domains": {}
+    }
+  ],
+  "examples": [
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        208,
+        0,
+        16,
+        16
+      ],
+      "id": "wareya-bed",
+      "family": "wareya/bed",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": [
+            [
+              0,
+              6,
+              12,
+              11
+            ]
+          ],
+          "method": "reviewed-rectangles"
+        }
+      ],
+      "reviewNote": "Visible textile blanket/pillow region; wooden frame and boundaries left unknown.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-bed.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-bed.png",
+      "pngSha256": "5d16cc800390fb68d04cc332ecd6ad0e4bc93640bf767fafb77f18a23f72d7bf",
+      "rgbaSha256": "65369a29064b5bf18a81fb9eef039f110608f2c2058a8b4e7644f8fac9ad7aad",
+      "maskSha256": "e2090977fd6b2bd430e1049b474cb6a7c6516e247279112bf33770eac8b7733f",
+      "labelsSha256": "09db13ca30b45d8c8a95dd26e41b73f9caffe7dfc94223460c26dd4317209e9c",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 55,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 128,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        32,
+        192,
+        16,
+        16
+      ],
+      "id": "wareya-carpet",
+      "family": "wareya/carpet",
+      "annotations": [
+        {
+          "material": "cloth",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Author describes carpets; whole patterned textile interior.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-carpet.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-carpet.png",
+      "pngSha256": "061e808960230c6b09c16ea6cb8afff6b46789f1d5c16fd695800d5e85cbbfb1",
+      "rgbaSha256": "88632a2947ad2e04b85042fa764d53bd5e809f4b7729cbfc7da24a27f6fcc152",
+      "maskSha256": "228ce581122d2baf31f1af87a6f298928b17291a7a529e3f7e4d1754829762d9",
+      "labelsSha256": "a155dbe95c77f75d85491e9c40ec9b6e4e8d022089735c841ef13d53f12a83e5",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 196,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 60,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        160,
+        0,
+        16,
+        16
+      ],
+      "id": "wareya-armor",
+      "family": "wareya/armor",
+      "annotations": [
+        {
+          "material": "metal",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Visually metallic plate cuirass, limb outlines excluded.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-armor.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-armor.png",
+      "pngSha256": "befdbc78ec933584a64e2e28788621dcc99e901b13c871301e73abe1203cfcfb",
+      "rgbaSha256": "e6385be4964f76a1dc7c7ae9d294c45e90f11b6045e36bd49c2da2b26d73cfd8",
+      "maskSha256": "3a13ea5db96cc849b5096b32956e721e207f84b7b7dfa5cb6cc6bb860fcf7116",
+      "labelsSha256": "5dcb53f3107a6f085a9c75420ced71da7d4388cac0111cb530eecd387b38e963",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 74,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 44,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        224,
+        48,
+        16,
+        16
+      ],
+      "id": "wareya-chest",
+      "family": "wareya/chest",
+      "annotations": [
+        {
+          "material": "wood",
+          "regions": [
+            [
+              3,
+              6,
+              13,
+              10
+            ]
+          ],
+          "method": "reviewed-rectangles"
+        }
+      ],
+      "reviewNote": "Chest plank panels only, clasp and outer edge omitted.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-chest.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-chest.png",
+      "pngSha256": "b977fe759bcf2940722637099fbc9d4d14d7e1c57d978a58aee6e054ba829019",
+      "rgbaSha256": "2af140f45014e8e47a24c89c962fafbdb167d6e7c4711f3aefd8414806da1346",
+      "maskSha256": "cd847ee1d1d6a5287c7d52369afacc1378689624d39e3efa20638481d4685009",
+      "labelsSha256": "cb6931a15dbc80ccca985dc7c2d844b4729107a7b7da7ca5ef48ce46bff1c424",
+      "counts": {
+        "wood": 40,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 114,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        208,
+        32,
+        16,
+        16
+      ],
+      "id": "wareya-door",
+      "family": "wareya/door",
+      "annotations": [
+        {
+          "material": "wood",
+          "regions": [
+            [
+              2,
+              1,
+              11,
+              14
+            ]
+          ],
+          "method": "reviewed-rectangles"
+        }
+      ],
+      "reviewNote": "Wooden paneled door, knob omitted.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-door.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-door.png",
+      "pngSha256": "3f9c6896447d8414e008590fa450c424802ab5c27c2055700321f0de56a0f91f",
+      "rgbaSha256": "8a9025006e12332465382ab1fa8f573c7ed18bd043fc2ccefc244751dd2c93ca",
+      "maskSha256": "b5d692e9d98449f9fc45ef6e83de95772d01becb867bbc9ab4fc21c8e70a15d6",
+      "labelsSha256": "532b429d7d9331cc42487923106457ba18e5ddb876f3fdc034b2692a34a43ed4",
+      "counts": {
+        "wood": 117,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 91,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        96,
+        192,
+        16,
+        16
+      ],
+      "id": "wareya-rock",
+      "family": "wareya/rock",
+      "annotations": [
+        {
+          "material": "stone",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Distinct stone boulder interior.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-rock.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-rock.png",
+      "pngSha256": "c3d253b88c6de2f385dc227a4ad8b21f898f198f7d124a44202a2dacceedf3d8",
+      "rgbaSha256": "9058b7ef5d77fa9ddac32095112ea1f55b7b2936a48593cbc42b25cd0582187b",
+      "maskSha256": "e57e7858101c13322c891ad59c2f714a9b8d5c6e7bce57feafef63af8688720b",
+      "labelsSha256": "25a9dcc000678821ed80eb7353aa43e08e564341c66c62696c0df565e6798f2e",
+      "counts": {
+        "wood": 0,
+        "stone": 59,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 27,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        224,
+        0,
+        16,
+        16
+      ],
+      "id": "wareya-leaves",
+      "family": "wareya/leaf",
+      "annotations": [
+        {
+          "material": "vegetation",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Green leaf clump interior.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-leaves.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-leaves.png",
+      "pngSha256": "b42f8a3c2f2bcc62c503650301de151905d9f2d5acdcc67b46f457542722b54a",
+      "rgbaSha256": "8e455e28e494f29ddffe2368a34cefef5993f7d6239fc98e9bfa92926f0f1fa5",
+      "maskSha256": "1fabd68cd2ce1e23ba5648f7ae2a2cfa9845ed6769c72f6b738531463d7e5ae0",
+      "labelsSha256": "5f5e89b227309dbd8e379c373db09538f0f2a833640bcd0912ec36f780eb7d05",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 16,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 36,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "file": "wareya-tiles.png",
+      "member": null,
+      "cropXYWH": [
+        64,
+        176,
+        16,
+        16
+      ],
+      "id": "wareya-water",
+      "family": "wareya/water",
+      "annotations": [
+        {
+          "material": "out-of-scope",
+          "regions": null,
+          "method": "opaque-interior"
+        }
+      ],
+      "reviewNote": "Blue water surface, outside six materials.",
+      "authorDomain": "wareya",
+      "split": "validation",
+      "sourceMemberSha256": "2bf4bde7d57bcda8607c0f5c2e02979d7d9d9e5eec4ccc73e8126b3e1cd934b6",
+      "image": "sample/material-learning-quality-pro/examples/wareya-water.png",
+      "reviewMask": "sample/material-learning-quality-pro/review-masks/wareya-water.png",
+      "pngSha256": "d113747611bf9c96effd9a6d49e0f454d9f5fa31613f3d9eb4120fcc3e15ce8a",
+      "rgbaSha256": "cf8b6a29f8133ea242e2472a29f11649eee45b321bf2804c2d3001a728f59317",
+      "maskSha256": "f950b3584757195e0c35e92f221f536b7c375eb860b11ef90a93361aeca41708",
+      "labelsSha256": "97b898f32e35f44eb3eb1b9fc8994f82f65534138f3847722ff4a25543f9baf9",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 117
+      },
+      "unassessedOpaque": 40,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "id": "pixel-boy-rock-stack",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        193,
+        163,
+        31,
+        29
+      ],
+      "family": "pixel-boy-sparklin/rock-stack",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-rock-stack.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-rock-stack.png",
+      "pngSha256": "62d0dfde0c95334e5a9236d2365a94bbcaf0c840f8898051571fa47acdbcbe26",
+      "rgbaSha256": "ad3b204621800f1f7c9f64f71a371dce9e19cd1dd46cf7a0ff431e97e0de47ba",
+      "maskSha256": "2aa51206d09bca6f2021a6779da784c87d037fc0f44b005eea06f2eeaf787fff",
+      "labelsSha256": "4bf86acb5af87c584b0e46eb06623d4ac4710018b54d8da70c34f38772036b05",
+      "counts": {
+        "wood": 0,
+        "stone": 617,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 68,
+      "width": 31,
+      "height": 29,
+      "reviewNote": "Rock visible top and uneven vertical faces; outline unknown.",
+      "annotations": [
+        {
+          "material": "stone",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              189,
+              121,
+              89
+            ],
+            [
+              125,
+              62,
+              36
+            ],
+            [
+              210,
+              179,
+              125
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-masonry-wall",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        306,
+        63,
+        44,
+        30
+      ],
+      "family": "pixel-boy-sparklin/masonry-wall",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-masonry-wall.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-masonry-wall.png",
+      "pngSha256": "db560b2c88664693a4273d2cfbabd6d57eb4ea25e8bfd71728a14c16a634001d",
+      "rgbaSha256": "f353af9d90baf0766c71e2adb0351869b5b2b77457ecf53fee42655bbec86431",
+      "maskSha256": "3f09fc4d17d69b29b289a6ea0ed0a0995cf0e99a7e88fe6be01af1cfa89f24e4",
+      "labelsSha256": "4f33d4ec2fec9e7c94caddf4d974aec34fff975fd502cdd8ba7f590de030a992",
+      "counts": {
+        "wood": 0,
+        "stone": 745,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 198,
+      "width": 44,
+      "height": 30,
+      "reviewNote": "Masonry face and capped blocks; outline/red edge unknown; adjacent individual wall variants grouped.",
+      "annotations": [
+        {
+          "material": "stone",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              189,
+              121,
+              89
+            ],
+            [
+              255,
+              216,
+              150
+            ],
+            [
+              210,
+              179,
+              125
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-blue-shirt",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        127,
+        70,
+        14,
+        18
+      ],
+      "family": "pixel-boy-sparklin/hanging-shirt",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-blue-shirt.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-blue-shirt.png",
+      "pngSha256": "913f0c3bf115f2bcf1bdfe5f189a36e63397127345f7d0139b4e0901d92b911a",
+      "rgbaSha256": "04e4d8bcac8ea22e223f40c06907cdb79d6aa1d271214b97279f88b9a92d9fef",
+      "maskSha256": "a114e4b342a846aa7018f899f073fe6cb12bc7d01f554f4d50aefbfcad61fb33",
+      "labelsSha256": "40c1db4c183ec372ad8c3eac6afa72268b23d8dfbbb4f3f0c18db7d7abaa943c",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 85,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 92,
+      "width": 14,
+      "height": 18,
+      "reviewNote": "Blue dyed textile only; white upper edging and line support unknown.",
+      "annotations": [
+        {
+          "material": "cloth",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              67,
+              177,
+              222
+            ],
+            [
+              37,
+              110,
+              184
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-red-shirt",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        143,
+        70,
+        18,
+        18
+      ],
+      "family": "pixel-boy-sparklin/hanging-shirt",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-red-shirt.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-red-shirt.png",
+      "pngSha256": "3c88c98f178b36022abdda1a1bc3da625302d412fc68c60d0514f7127b23c149",
+      "rgbaSha256": "34343e0e50c6f755d29d31b364324fdf393f12645b35d18824c5d7a0ec108382",
+      "maskSha256": "73c15a21b77f70bb4ec09076fc65f7d7845306998f3731a2b6c173f821f02363",
+      "labelsSha256": "3898f947cb6b707050efad2e10f79a5d2b441edf61780b3814a310c70abfcebb",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 100,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 97,
+      "width": 18,
+      "height": 18,
+      "reviewNote": "Red textile body; white support/outline excluded; same shirt-line family.",
+      "annotations": [
+        {
+          "material": "cloth",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              219,
+              48,
+              36
+            ],
+            [
+              245,
+              95,
+              42
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-terracotta-pot",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        128,
+        290,
+        16,
+        13
+      ],
+      "family": "pixel-boy-sparklin/terracotta-pot",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-terracotta-pot.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-terracotta-pot.png",
+      "pngSha256": "16bc3b62ed1a886715aff932153bf1e25f5a372cfecbda45f9a7df6e98f50df3",
+      "rgbaSha256": "915c110f3d38d75c0aba8a95d1bb5646b04fe666765801fada165cc90bd7a782",
+      "maskSha256": "355072d7435c793fc73d677f2d185561280b89d1e6206588b816f2674ece0212",
+      "labelsSha256": "6412e5bd26babba741e8ffaf23126eaa7236f252c69bde6680239b6c2af925bd",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 146,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 56,
+      "width": 16,
+      "height": 13,
+      "reviewNote": "Unambiguous orange clay vessel walls and lip; void/outline unknown.",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              193,
+              73,
+              43
+            ],
+            [
+              203,
+              121,
+              76
+            ],
+            [
+              98,
+              38,
+              23
+            ],
+            [
+              74,
+              41,
+              35
+            ],
+            [
+              217,
+              155,
+              109
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-snow-terracotta-pot",
+      "file": "pixel-boy-ninja-adventure_background-elements_tileset.png",
+      "member": null,
+      "cropXYWH": [
+        160,
+        321,
+        16,
+        13
+      ],
+      "family": "pixel-boy-sparklin/terracotta-pot",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "aa2708aa07cabda86f02d65bf2095a6b53b96fdfd43cf191931689f517f284a4",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-snow-terracotta-pot.png",
+      "reviewMask": "sample/pro-reference-intelligence-g/material/pixel-boy-snow-terracotta-pot-reviewed-negative-mask.png",
+      "pngSha256": "699a488b1954d30b2c6aae03b2408a91a2f7fb3ed4adff4b8ee60a217d35493e",
+      "rgbaSha256": "11a1abf4478cc56b74c75be0908a5d1fc0f16905658ba6f6394e425ac8f5e3e3",
+      "maskSha256": "0a5716b6f38dbb51f281c6ace034724cdcdb6d38676ed014a84889890bea5d5f",
+      "labelsSha256": "ffbbd9b33edab0404be8df91ab2869294622e7f9c478379046e7b629cb33cb60",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 99,
+        "out-of-scope": 23
+      },
+      "unassessedOpaque": 48,
+      "width": 16,
+      "height": 13,
+      "reviewNote": "Pot material only, snow and adjacent border unknown; grouped with similar pot.",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              193,
+              73,
+              43
+            ],
+            [
+              203,
+              121,
+              76
+            ],
+            [
+              98,
+              38,
+              23
+            ]
+          ]
+        }
+      ],
+      "supplementalKnownUnsupported": {
+        "pixels": 23,
+        "rgb": [
+          [
+            231,
+            244,
+            255
+          ],
+          [
+            137,
+            196,
+            203
+          ]
+        ],
+        "note": "Visually reviewed snow under pot; not ceramic. No black outline.",
+        "baseMaskSha256": "66d6ff1594813264dc18247179f54ae0a545863cb86672400464705082c76251"
+      }
+    },
+    {
+      "id": "pixel-boy-intact-jar",
+      "file": "pixel-boy-jar.png",
+      "member": null,
+      "cropXYWH": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "family": "pixel-boy-sparklin/intact-jar",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "78205a288d125962e989893496a65eb410c9f3a67b1980f847220b82946dbe09",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-intact-jar.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-intact-jar.png",
+      "pngSha256": "922a78e6bba00af0976cab6239901a03dd883971a8569aa635800e86de3d6574",
+      "rgbaSha256": "6dcdd90409b78a1b1308dd0f7d33d3641457b3946e94f22217f6e2cb64bfb6db",
+      "maskSha256": "a11b21f56b9d73e873c95c6491449411cb99994437ccdf1e800f09882751833e",
+      "labelsSha256": "39f3e6798c165cdbb27869691cb93f3fb053f35ad75d4567acc66be327754f63",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 92,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 32,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Intact earthenware vessel first frame, broken-frame shards not separate families.",
+      "annotations": [
+        {
+          "material": "ceramic",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              192,
+              58,
+              36
+            ],
+            [
+              233,
+              125,
+              55
+            ],
+            [
+              104,
+              31,
+              20
+            ],
+            [
+              250,
+              182,
+              100
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-gold-key",
+      "file": "pixel-boy-gold-key.png",
+      "member": null,
+      "cropXYWH": null,
+      "family": "pixel-boy-sparklin/key",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "598322c461a4854ad965733580a8359afae279068531300dc2745dc424695668",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-gold-key.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-gold-key.png",
+      "pngSha256": "7d1e2dd9a8c551824edd6efd1584daa4003a4d3447b9b5e32395de3ce0e8c6c2",
+      "rgbaSha256": "da5ad7c59fa0f5903bfb15ad677c8f5470fa1854d770b19c8530f2c5c2b0bc53",
+      "maskSha256": "6d9cef29a2ac1bdc115e7e107c3ef3a3ce4ec5e8f6fd6e6860c32291e9baa561",
+      "labelsSha256": "f56350c96e3dfb8accbe722312ec865d7e545a531df45d5f704fccfd7b5e0eaf",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 42,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 30,
+      "width": 12,
+      "height": 8,
+      "reviewNote": "Key metal body and bright specular highlight; dark outline unknown.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              230,
+              119,
+              50
+            ],
+            [
+              255,
+              173,
+              85
+            ],
+            [
+              196,
+              64,
+              36
+            ],
+            [
+              227,
+              241,
+              245
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pixel-boy-gold-cup",
+      "file": "pixel-boy-gold-cup.png",
+      "member": null,
+      "cropXYWH": null,
+      "family": "pixel-boy-sparklin/goblet",
+      "authorDomain": "pixel-boy-sparklin",
+      "split": "validation",
+      "sourceMemberSha256": "c7f882dfb297f5f02dc522846b69e60e40b976ab9ba609d07ef67317e4763555",
+      "image": "sample/material-validation-intake-dec25/examples/pixel-boy-gold-cup.png",
+      "reviewMask": "sample/material-validation-intake-dec25/masks/pixel-boy-gold-cup.png",
+      "pngSha256": "c92d5b67cbc85277701987f7ec93c9d980af78f9ebd1acf4798b013c0410463a",
+      "rgbaSha256": "1f14c6b8d4fe99b463f53966576fd10466f17d08791515f48811b47cf757e675",
+      "maskSha256": "c3ec4260819be986d57a9e706d0dd960735831a8b9249bc13b0f6c00b0054bbb",
+      "labelsSha256": "f665a883fc22c90c7ea98aa6550dc8dfcf74ae8eb9050469a938c8e1c266a96c",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 44,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 31,
+      "width": 9,
+      "height": 11,
+      "reviewNote": "Gold metal cup body and highlight; transparent background/outline excluded.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "manually-reviewed-local-crop-and-exact-colors",
+          "colors": [
+            [
+              255,
+              173,
+              85
+            ],
+            [
+              227,
+              241,
+              245
+            ],
+            [
+              230,
+              119,
+              50
+            ],
+            [
+              180,
+              67,
+              79
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "author": "Idylwild",
+      "license": "CC0-1.0",
+      "licensePage": "https://opengameart.org/content/idylwilds-inventory",
+      "sourceArchive": "sample/material-learning-quality-pro/originals/idylwild-inventory.zip",
+      "sourceArchiveSha256": "ecf73c5d795eb94e409dc361fad51c78b5c640fe44eb44b13e55e572eecca5de",
+      "sourceMember": "iron_pickaxe.png",
+      "reviewNote": "Author names iron tool. Visually confirmed brown wooden shaft and gray metal blade; common black outline left unknown.",
+      "id": "idylwild-pickaxe",
+      "image": "sample/material-learning-quality-pro/diagnostics/idylwild-pickaxe.png",
+      "reviewMask": "sample/material-learning-quality-pro/diagnostics/idylwild-pickaxe-mask.png",
+      "sourceSha256": "950540eb5c6aba72e3fbcac4c1e0b6cbf4790eee317db69d1cb2e66d2192095d",
+      "pngSha256": "ffa1db955127f9e0b188ed623f8e429638f32f8a8842d02f993e3e7e12cc626f",
+      "maskSha256": "8e3081cd92e0477700eb0ed8339e74eafff58d1bd083358b816c6d34af79b72c",
+      "rgbaSha256": "b7a80069bfdb319e6abeb5c37a1ef3b9f4231155cca189269d0171ca8d085f0a",
+      "counts": {
+        "wood": 50,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 50,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 82,
+      "role": "diagnostic-only-excluded-from-all-ML-splits",
+      "split": "validation",
+      "authorDomain": "idylwild-calibration",
+      "family": "idylwild/pickaxe-exposed-guided-diagnostic"
+    },
+    {
+      "id": "alexs-assets-steel-shield",
+      "file": "alex-rpg-item-pack.zip",
+      "member": "16x16 RPG Item Pack/Item__25.png",
+      "cropXYWH": null,
+      "family": "alexs-assets/shield",
+      "authorDomain": "alexs-assets",
+      "split": "test",
+      "sourceMemberSha256": "f6d16b02e25fcf3c5130d8666a424d4303a1804993013fc80e1c38105ca0345e",
+      "image": "sample/material-test-intake-dec25/examples/alexs-assets-steel-shield.png",
+      "reviewMask": "sample/material-test-intake-dec25/masks/alexs-assets-steel-shield.png",
+      "pngSha256": "35941a14651dafdf0034842ca2787948b4fa2a4f47b99e0646ae3d4e66c10731",
+      "rgbaSha256": "bb776c27f0083495947771f81e98d0ae267335f3e323ed0d5b893794190c95f6",
+      "maskSha256": "7bad0bc882eaae710c04df3f20e90dd8020753c46947cf0855b1ae7ac0ca2271",
+      "labelsSha256": "2a2302406858d62d8fca91140f2d36eb5dee9325cde1efdb1d0d67a4a440cc07",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 148,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 44,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Metal shield face, bevel and glints, not black outline.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "reviewed local exact RGB body",
+          "colors": [
+            [
+              203,
+              219,
+              252
+            ],
+            [
+              155,
+              173,
+              183
+            ],
+            [
+              132,
+              126,
+              135
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alexs-assets-steel-helmet",
+      "file": "alex-rpg-item-pack.zip",
+      "member": "16x16 RPG Item Pack/Item__44.png",
+      "cropXYWH": null,
+      "family": "alexs-assets/helmet",
+      "authorDomain": "alexs-assets",
+      "split": "test",
+      "sourceMemberSha256": "f95d8837b3cc2fc9683322d009340913bab0f8ad48be8c044cbd7fea564c6329",
+      "image": "sample/material-test-intake-dec25/examples/alexs-assets-steel-helmet.png",
+      "reviewMask": "sample/material-test-intake-dec25/masks/alexs-assets-steel-helmet.png",
+      "pngSha256": "2785fba73a48c8cf941ac259fb8a96072197bfd8eefd0992a54705f77b5220d9",
+      "rgbaSha256": "29a0e2fb6808ac20527f6fb9ae944029da5e26f282cdf19179a640f6c74a10ba",
+      "maskSha256": "feab268008d6bdd6de10cee68f6cb9e63f12f117ec026c60d89770e7aab051f7",
+      "labelsSha256": "6629ae6c2a2157008a28b9c85ac79446569f13f2d5986ae052770ef4b7fcf3a8",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 116,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 76,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Helmet shell and distinct metal shading; black eye opening and outer contour unknown.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "reviewed local exact RGB body",
+          "colors": [
+            [
+              155,
+              173,
+              183
+            ],
+            [
+              132,
+              126,
+              135
+            ],
+            [
+              89,
+              86,
+              82
+            ],
+            [
+              105,
+              106,
+              106
+            ],
+            [
+              203,
+              219,
+              252
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alexs-assets-steel-boot",
+      "file": "alex-rpg-item-pack.zip",
+      "member": "16x16 RPG Item Pack/Item__49.png",
+      "cropXYWH": null,
+      "family": "alexs-assets/armored-boot",
+      "authorDomain": "alexs-assets",
+      "split": "test",
+      "sourceMemberSha256": "e6e5444b46bf8a3f08ad0aa6afb6e08ed393ca131adc3e96680ab689d5028efb",
+      "image": "sample/material-test-intake-dec25/examples/alexs-assets-steel-boot.png",
+      "reviewMask": "sample/material-test-intake-dec25/masks/alexs-assets-steel-boot.png",
+      "pngSha256": "bfd8db10aaf4bb9939e286be9900a4a295851f1e89f4dddaa2d17c80c89d8a43",
+      "rgbaSha256": "c048a396a4235c3f14b05d903d3acbbfaa9eeb582f954bdf5b1a1f31aa9e5c93",
+      "maskSha256": "1bdcdef6650e5ed899b3f5d5652931c66de138b17b9329fec7bd375cdc208328",
+      "labelsSha256": "7b134f70db06bd8a3522114e111f5bfa57ae01408bba69cc3fbe9e42909e4b26",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 97,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 46,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Steel armor plates on boot; darkest sole/detail ambiguous.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "reviewed local exact RGB body",
+          "colors": [
+            [
+              155,
+              173,
+              183
+            ],
+            [
+              203,
+              219,
+              252
+            ],
+            [
+              132,
+              126,
+              135
+            ],
+            [
+              89,
+              86,
+              82
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alexs-assets-steel-cuirass",
+      "file": "alex-rpg-item-pack.zip",
+      "member": "16x16 RPG Item Pack/Item__57.png",
+      "cropXYWH": null,
+      "family": "alexs-assets/cuirass",
+      "authorDomain": "alexs-assets",
+      "split": "test",
+      "sourceMemberSha256": "f42e2cc783f50513ec17d6eba29fdf0ee71a4aa7acc8024a135017b1385255e0",
+      "image": "sample/material-test-intake-dec25/examples/alexs-assets-steel-cuirass.png",
+      "reviewMask": "sample/material-test-intake-dec25/masks/alexs-assets-steel-cuirass.png",
+      "pngSha256": "d96cf0a63265c70ecaf361f4cdeabac9c0930529a0aa5fe53b174064faa8e356",
+      "rgbaSha256": "812bf22e025d72dbac01c86ca3bec8c1281ef73eb3aad8f1e0b88663256f775b",
+      "maskSha256": "dc6b5d773032c6c8c8590724c18a4a6b463c2dfcad078fcea8ead881b543241c",
+      "labelsSha256": "7e8121004590798a67d2c9247c8dc2591d18b29fd97d4344811d1a5631a83f3f",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 78,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 50,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Plate armor breastplate and shoulder plates; black boundary unknown.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "reviewed local exact RGB body",
+          "colors": [
+            [
+              155,
+              173,
+              183
+            ],
+            [
+              203,
+              219,
+              252
+            ],
+            [
+              105,
+              106,
+              106
+            ],
+            [
+              132,
+              126,
+              135
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alexs-assets-steel-key",
+      "file": "alex-rpg-item-pack.zip",
+      "member": "16x16 RPG Item Pack/Item__69.png",
+      "cropXYWH": null,
+      "family": "alexs-assets/key",
+      "authorDomain": "alexs-assets",
+      "split": "test",
+      "sourceMemberSha256": "817ab3cd5fa0b2d5f2ff65b61d1ff89afb5de874557f635ef2085b1a53d97e3d",
+      "image": "sample/material-test-intake-dec25/examples/alexs-assets-steel-key.png",
+      "reviewMask": "sample/material-test-intake-dec25/masks/alexs-assets-steel-key.png",
+      "pngSha256": "3fbfd018b2216b2a3b9d7ab950493e18d12722a539710fd965955b2b68cc75b8",
+      "rgbaSha256": "570f7a4235e79f6f36aaa69ab594c562ff7a892d91f5cbf46b5fb3831e8a97f1",
+      "maskSha256": "3dc7fd29dc2eae9d9af33c778514862401707f1ffd7b44d1bd2752bd7733cef1",
+      "labelsSha256": "2bda222cb6f50e3a13f84723c0f1721f80b197dbd0e471b407697e58e9db3acb",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 0,
+        "metal": 53,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 42,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Metal key body; hole and contour unknown.",
+      "annotations": [
+        {
+          "material": "metal",
+          "method": "reviewed local exact RGB body",
+          "colors": [
+            [
+              155,
+              173,
+              183
+            ],
+            [
+              203,
+              219,
+              252
+            ],
+            [
+              132,
+              126,
+              135
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alexs-assets-blue-scroll-ribbon",
+      "file": "alex-rpg-item-pack.zip",
+      "member": "16x16 RPG Item Pack/Item__36.png",
+      "cropXYWH": null,
+      "family": "alexs-assets/scroll-ribbon",
+      "authorDomain": "alexs-assets",
+      "split": "test",
+      "sourceMemberSha256": "9ecab92168be183e9614794b2459323c1439a944a030645a34951a8421db5b65",
+      "image": "sample/material-test-intake-dec25/examples/alexs-assets-blue-scroll-ribbon.png",
+      "reviewMask": "sample/pro-reference-intelligence-g/material/alexs-assets-blue-scroll-ribbon-reviewed-negative-mask.png",
+      "pngSha256": "0c681512ca547a276d1fca52ac2ed258480509e787d21f064901657d095c2296",
+      "rgbaSha256": "aeeb52cf3ded0e45a6e8f23bc8b1dda1646cb450513bf33410e173594081e411",
+      "maskSha256": "43e7ed0ece9b7c937643ac61a6b68ee2c60d625cf1e344fad365085c7f027b39",
+      "labelsSha256": "7702c4da3fc8496e6f590ba0ca482ee7ad8d04b836dfe1297b017bf61202c1f6",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 24,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 67
+      },
+      "unassessedOpaque": 47,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Ribbon tying parchment only; paper, outline and ends are unassessed.",
+      "annotations": [
+        {
+          "material": "cloth",
+          "method": "reviewed local exact RGB body",
+          "colors": [
+            [
+              99,
+              155,
+              255
+            ],
+            [
+              91,
+              110,
+              225
+            ],
+            [
+              63,
+              63,
+              116
+            ]
+          ]
+        }
+      ],
+      "supplementalKnownUnsupported": {
+        "pixels": 67,
+        "rgb": [
+          [
+            217,
+            160,
+            102
+          ],
+          [
+            238,
+            195,
+            154
+          ]
+        ],
+        "note": "Reviewed unrolled parchment is out of six material classes; ribbon remains cloth. No rolled-end ambiguity.",
+        "baseMaskSha256": "003e9e297ffba2f5c6ee51cc92cc139c28c4bc86b8a22f1d37ca421e62b9eb3a"
+      }
+    },
+    {
+      "id": "alexs-assets-red-scroll-ribbon",
+      "file": "alex-rpg-item-pack.zip",
+      "member": "16x16 RPG Item Pack/Item__37.png",
+      "cropXYWH": null,
+      "family": "alexs-assets/scroll-ribbon",
+      "authorDomain": "alexs-assets",
+      "split": "test",
+      "sourceMemberSha256": "d65839434a96a800e386fbed8ec3e62cdbfe810b4a9a663a81bfd8b2cb3eb9e7",
+      "image": "sample/material-test-intake-dec25/examples/alexs-assets-red-scroll-ribbon.png",
+      "reviewMask": "sample/pro-reference-intelligence-g/material/alexs-assets-red-scroll-ribbon-reviewed-negative-mask.png",
+      "pngSha256": "493c0685e0f147b8cd8dc0e5176313ba7be092bffc8902e23de08532ce862603",
+      "rgbaSha256": "be8ea0dff6402cb2e6f4a6641935c87fb1a758dfbef598ce74792f5782188c3b",
+      "maskSha256": "43e7ed0ece9b7c937643ac61a6b68ee2c60d625cf1e344fad365085c7f027b39",
+      "labelsSha256": "7702c4da3fc8496e6f590ba0ca482ee7ad8d04b836dfe1297b017bf61202c1f6",
+      "counts": {
+        "wood": 0,
+        "stone": 0,
+        "vegetation": 0,
+        "cloth": 24,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 67
+      },
+      "unassessedOpaque": 47,
+      "width": 16,
+      "height": 16,
+      "reviewNote": "Ribbon tying parchment only; same family and shape variant as blue ribbon.",
+      "annotations": [
+        {
+          "material": "cloth",
+          "method": "reviewed local exact RGB body",
+          "colors": [
+            [
+              217,
+              87,
+              99
+            ],
+            [
+              172,
+              50,
+              50
+            ],
+            [
+              118,
+              66,
+              138
+            ]
+          ]
+        }
+      ],
+      "supplementalKnownUnsupported": {
+        "pixels": 67,
+        "rgb": [
+          [
+            217,
+            160,
+            102
+          ],
+          [
+            238,
+            195,
+            154
+          ]
+        ],
+        "note": "Same exact parchment motif, same family; no black outlines.",
+        "baseMaskSha256": "003e9e297ffba2f5c6ee51cc92cc139c28c4bc86b8a22f1d37ca421e62b9eb3a"
+      }
+    },
+    {
+      "id": "scene-forge-lantern",
+      "image": "sample/pro-reference-intelligence-g/material/scene-holdout/scene-forge-lantern.png",
+      "reviewMask": "sample/pro-reference-intelligence-g/material/scene-holdout/scene-forge-lantern-mask.png",
+      "split": "test",
+      "authorDomain": "spriteforge-f-internal-scene",
+      "family": "spriteforge-f-village",
+      "rect": [
+        180,
+        50,
+        240,
+        165
+      ],
+      "pngSha256": "3a08e21dff93e52cd4f53fa4ecf86f3f83d937a4512930ddb9d3cdde70415e52",
+      "maskSha256": "d7d57ca571bd6b12bb12093ae411c2a89af1a176c356c7df12f52d444b92f632",
+      "rgbaSha256": "827bc542ffac337494dcce787611548f0dd9ff83c26363d0d1d1774d0e18351a",
+      "counts": {
+        "wood": 444,
+        "stone": 3131,
+        "vegetation": 24,
+        "cloth": 0,
+        "metal": 317,
+        "ceramic": 0,
+        "out-of-scope": 2896
+      },
+      "unassessedOpaque": 32788
+    },
+    {
+      "id": "scene-tree-bank",
+      "image": "sample/pro-reference-intelligence-g/material/scene-holdout/scene-tree-bank.png",
+      "reviewMask": "sample/pro-reference-intelligence-g/material/scene-holdout/scene-tree-bank-mask.png",
+      "split": "test",
+      "authorDomain": "spriteforge-f-internal-scene",
+      "family": "spriteforge-f-village",
+      "rect": [
+        22,
+        270,
+        176,
+        170
+      ],
+      "pngSha256": "bbdeeb9140139494f16e66aced813f2309ead4d42dfd7ca9cbe403f35edcdbb1",
+      "maskSha256": "3847a851b59208ccdaa81ea7bbd11f1e645389cb651d906367bad7ecbeae3a69",
+      "rgbaSha256": "5ab844f01906a59f75f1034b91b14ca0944de35f7582e49d636db5ba1bb0316d",
+      "counts": {
+        "wood": 1273,
+        "stone": 0,
+        "vegetation": 4281,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 24366
+    },
+    {
+      "id": "scene-cart-gate",
+      "image": "sample/pro-reference-intelligence-g/material/scene-holdout/scene-cart-gate.png",
+      "reviewMask": "sample/pro-reference-intelligence-g/material/scene-holdout/scene-cart-gate-mask.png",
+      "split": "test",
+      "authorDomain": "spriteforge-f-internal-scene",
+      "family": "spriteforge-f-village",
+      "rect": [
+        415,
+        246,
+        203,
+        108
+      ],
+      "pngSha256": "4f2e2279115daf1db69e6f97b957879821e772f989310a01d5e3dce13ab3d6c9",
+      "maskSha256": "1d694554d691f79b0f4c462570f25944b6d1ec1b9a0803c7a5698dedcc6811a6",
+      "rgbaSha256": "97cdf843e715c419b0e737b434124ac99953dc5fefa61b2df72806f453e9b0c8",
+      "counts": {
+        "wood": 1718,
+        "stone": 0,
+        "vegetation": 302,
+        "cloth": 0,
+        "metal": 127,
+        "ceramic": 0,
+        "out-of-scope": 3316
+      },
+      "unassessedOpaque": 16461
+    }
+  ]
+}
