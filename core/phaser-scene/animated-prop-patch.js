@@ -81,7 +81,22 @@ export function applyAnimatedPropRuntime(code){
             const texture = this.textures.get(frame.image).getSourceImage()
             requireFit(texture.width===animation.width && texture.height===animation.height,'Animated prop frame dimensions changed.')
           }
-          return {...animation,sprite:props[animation.index],time:animation.phaseMs,frame:-1}
+          const sprite=props[animation.index]
+          // Phaser 4 Canvas batchSprite expands destination width/height by
+          // half a pixel with roundPixels enabled. It duplicates edge-touch
+          // texels at 1×. These decorative positions and origins are native
+          // integer pixels, so no positional rounding is necessary.
+          const renderCanvas=sprite.renderCanvas
+          sprite.renderCanvas=function(renderer,source,camera,parentMatrix){
+            if(!camera.roundPixels || camera.zoom!==1 || camera.rotation!==0 ||
+              ![camera.x,camera.y,camera.scrollX,camera.scrollY,source.x,source.y,source.displayOriginX,source.displayOriginY].every(Number.isInteger) ||
+              source.scaleX!==1 || source.scaleY!==1 || source.rotation!==0 || parentMatrix)
+              return renderCanvas.call(this,renderer,source,camera,parentMatrix)
+            camera.roundPixels=false
+            try{return renderCanvas.call(this,renderer,source,camera,parentMatrix)}
+            finally{camera.roundPixels=true}
+          }
+          return {...animation,sprite,time:animation.phaseMs,frame:-1}
         })
         const selectLiveFrame = item => {
           let remaining=item.time, index=0
