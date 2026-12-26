@@ -1606,7 +1606,7 @@ export async function panelAction(key, v, el) {
     }
     case 'adaptivePalette': {
       const projectId=s.projectId,assetId=a?.id
-      return openAdaptivePalette({asset:a,style:p.style,api,change,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId,t})
+      return openAdaptivePalette({asset:a,assets:p.assets,style:p.style,api,change,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId,t})
     }
     case 'approxGrid': {
       const projectId=s.projectId

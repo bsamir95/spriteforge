@@ -199,8 +199,18 @@ const mixedFlowAdditions={
  'terrain.world.engine_export':'f98c78d031d7942b7d0346635b709fdadec4b76642be33782058b8f345b73d88',
 }
 const mixedFlowSchemaGrowth=16*58
+// Group palette review extends only the existing read preview. The copy
+// command and frozen historical default contract are still exact.
+const groupPaletteSchemaGrowth=325
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(x.name==='pixel_refinement.palette_preview'){
+  assert.equal(hash(schema),'db66f3aba24c65ee318274dc5081c4e9cba68b0bbfb323b2c0bcb64e7ed8e86c','reviewed group palette preview input')
+  assert.deepEqual(schema.properties.companionAssetIds,{description:'Read-only group review with 1–7 distinct extra static standalone raster assets. Only the active asset before/after images and per-asset metrics are returned; cannot save a group copy.',minItems:1,maxItems:7,type:'array',items:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}})
+  assert.ok(!schema.required.includes('companionAssetIds'))
+  delete schema.properties.companionAssetIds
+  assert.equal(Buffer.byteLength(JSON.stringify(x.inputSchema))-Buffer.byteLength(JSON.stringify(schema)),groupPaletteSchemaGrowth)
+ }
  if(Object.hasOwn(mixedFlowAdditions,x.name)){
   assert.equal(hash(schema),mixedFlowAdditions[x.name],x.name+' reviewed optional mixed-flow input')
   const recipe=schema.properties.recipe
@@ -540,7 +550,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
