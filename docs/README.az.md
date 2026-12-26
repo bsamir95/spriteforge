@@ -66,6 +66,9 @@ Yeni sadə giriş: **Hazırla → Seç → Redaktə et → Yoxla → İxrac et**
 
 **Resurs kitabxanası → Reference Studio** bölməsində PNG/JPEG-i aç, ölçünü və layihənin palitrasını seç. İstədiyin hissəni kətanda əl ilə seç, lazım gələrsə rəngə görə daralt və **Material tonları** ilə üç tonu dəyiş. Nəticəni önizlə, redaktə olunan surəti saxla və PNG + JSON ixrac et. Orijinal yerində qalır.
 
+**Seç → Saxlanmış material maskaları** yolu mövcud maska studiyasının birbaşa girişidir. İşarələnmiş material hissələrində ortaq RGB sahəsi yalnız istifadəçinin açıq təsdiqi ilə aid edilir; qarışıq sahəni naməlum saxla. İzolyasiya edilmiş açıq qəfəs, tağ, pəncərə çərçivəsi kimi görünən yastı səthdə **Silueti və şəffaf boşluqları dəqiq saxla (sıxılma yoxdur)** rejimi bütün native texelləri və boşluqları qoruyur. Gizli və əyri həndəsə çıxarmır. [Ortaq sahə auditi](REFERENCE-SHARED-ISLAND-REVIEW-G.az.md) · [Siluet proyeksiyası](REFERENCE-PLANE-SILHOUETTE-G.az.md) · [Material tanıma sınağının limitləri](PRO-REFERENCE-MATERIAL-GENERALIZATION-G.az.md).
+
+
 **Piksel təsvirini təkmilləşdir:** dəqiq/təxmini grid bərpası, seçilən piksel qüsurlarının diaqnostikası və təmizlənməsi, bütün kadrlar üçün vahid adaptiv palitra (2–64 rəng). Əvvəl/sonra görüntüsü və RGBA/rəng fərqlərini yoxla, yalnız təsdiqlənmiş ayrıca redaktə olunan nüsxəni saxla. Orijinal dəyişmir, API açarı tələb olunmur. Bu alətlər semantik AI rəssamı deyil; qeyri-müəyyən grid-də imtina edilir. [İş axını və sınaqlar](PIXEL-ART-REFINEMENT.az.md).
 
 ![Əczaxana rəfi, yoxlanmış taxta və şüşə qatları](images/native/reference-material-parts.png)

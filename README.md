@@ -78,6 +78,8 @@ The five-stage Reference Studio landing shows up to three contextual suggested a
 2. Select the area with the freehand lasso or rectangle. Refine it with add/subtract, **Keep selected colors**, or **Trim transparent from selection**. Save protected areas to skip them in supported adjustments.
 3. Open **Material tones** to map shadow, midtone, and highlight. Pick explicit colors or use a named project material ramp. The project ramp can map all four authored source shades when you opt in. Preview, save an editable copy, then export PNG + JSON or the editable project. The source stays intact.
 
+**Reviewed reference components:** use **Select → Saved material masks** to enter the existing mask studio directly (also discoverable through search). Seeded part separation can show shared-color islands for explicit, individual ownership review; ambiguous or mixed-material regions remain unassigned. Visible planar projection has an optional **Preserve exact silhouette and transparent gaps (no compression)** mode for isolated openwork flat faces. It preserves every native texel and enclosed opening, rejects partial alpha and topology changes, and does not infer unseen faces. [Guided segmentation evidence (AZ)](docs/REFERENCE-SHARED-ISLAND-REVIEW-G.az.md) · [Openwork projection (AZ)](docs/REFERENCE-PLANE-SILHOUETTE-G.az.md).
+
 ### Pixel Art Refinement (local, no API key)
 
 - **Recover native pixel grid** restores exact integer nearest-neighbor enlargement without changing visible RGBA. **Review approximate pixel grid** is a separate, explicitly lossy option for a strongly supported grid with sparse errors; it reports pixel and alpha changes and refuses weak evidence.
