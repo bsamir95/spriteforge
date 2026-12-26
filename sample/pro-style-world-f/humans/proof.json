@@ -1,0 +1,2201 @@
+{
+  "scope": "original broad smith shape and hooded traveler; existing compact articulated phase geometry reused; traveler neutral only; native 1×, no runtime playback claim",
+  "styleProfileSha256": "41349e24b3552549bf630ba275242c16e8df4dfa79097fb648b802dcb035cc99",
+  "profileLocked": true,
+  "nativeCanvas": [
+    32,
+    32
+  ],
+  "tileSize": 32,
+  "anchor": [
+    16,
+    29
+  ],
+  "bonesPerView": 17,
+  "layersPerView": 16,
+  "sourceUnchanged": true,
+  "totalFrames": 40,
+  "totalLayers": 640,
+  "sdkFrames": 40,
+  "directionalAtlasExact": 36,
+  "exports": {
+    "godot": {
+      "clips": 8,
+      "frames": 36
+    },
+    "phaser": {
+      "clips": 8,
+      "frames": 36
+    }
+  },
+  "groups": {
+    "smith": {
+      "down": "659d2289-07c",
+      "left": "e829e6aa-42b",
+      "right": "b2c61080-8af",
+      "up": "b7bacb41-dab"
+    },
+    "traveler": {
+      "down": "e87fc1ce-029",
+      "left": "fc775a62-019",
+      "right": "0350df04-d76",
+      "up": "e032a825-41e"
+    }
+  },
+  "facts": {
+    "smith": {
+      "down": {
+        "frames": [
+          {
+            "index": 0,
+            "ms": 500,
+            "hash": "2fa2b810d74ffc8cc7a1197f23a2368d5eec419db68d4867f600d57e069bbe84",
+            "bounds": {
+              "x": 7,
+              "y": 2,
+              "w": 17,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "d682fc7d1ff9f5e9284489f0e626ed80f9a35e652435611ad807a940763d96a6",
+              "Far shin": "9809a0a3ec71d5ca9118b7eafd96d2bb58e4284cd33a33aa3537c4ac8a43579c",
+              "Far boot": "ff287fe1cd358ffcce9eff5e4595212a0f54ea3a40581f66bfe34980a41d3155",
+              "Near thigh": "fd81e4b903b9edeb5b54626d334d63d2ff31ef6cd1c5d015dfeae840019daa67",
+              "Near shin": "26c6849d3eafc60b2993a6a4cc629d67004c25148cd4a6abc1d5b66e1bb3952f",
+              "Near boot": "c81678e7081affb7ad73fc0137b08dc2718d753baef1065ac4e9747bf2d22193",
+              "Far upper sleeve": "5b23984cfae52e9bba31d1b45e0b7ff70a7006136b89d618a0ab9d00d3350c1e",
+              "Far forearm": "3dd418c3e1057e1a7262a305c4cabe43c9548ab33dd136ab31dde8b66ca84be6",
+              "Far hand": "548d827138d9e2ebd3dc3997a94e9f4784214f67fed5e42f5fdbe4feb570b963",
+              "Torso": "503a48f7d7783eadf7b6c8d3801d915df51c9be0294ac947836521a98dcffd63",
+              "Neck": "d8b519fce0d2b585bff49d7052f8fc6f5777fb2d911cf5adc05c0fb888bafe11",
+              "Head": "9538d97a759e3436b8ef03a89b58c43bb609b2db9d45daf9639bbd5627049d09",
+              "Hair": "b281d702944b91b15bd2e54333c2d8f57eba3d516ee7861f54dbb4f3c77f325b",
+              "Near upper sleeve": "b3e462a30f78fb538582c55d26b03ab838775ce11c2c1919d7a9e9c6941e8c11",
+              "Near forearm": "e2c6b20ac42338c461e4a2eeb03ba613d48915306b2a74dfb6b65bb40833dd66",
+              "Near hand": "15a92610c0dc25dc44664d3a7eedace6881c2f65e113bf02487095e99c378ccb"
+            },
+            "contacts": [],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 1,
+            "ms": 90,
+            "hash": "4ee67da11661a614a8a39915a3a6ae88749debf24aa2285d13986e5a4d535cc5",
+            "bounds": {
+              "x": 6,
+              "y": 2,
+              "w": 19,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "43e3a5ab7143806c67b43505b6b1b231fb613f1dab02bb0c8c7344f93770a855",
+              "Far shin": "4a57f4d9e9387bc7978d86263f9cd726ea53b6a4a3f293f89095e84b0d75abd4",
+              "Far boot": "6472fc4927cc80e01ff5ff70fe2eddc5d8479f510c64dcfcdb1aaee2da06af87",
+              "Near thigh": "46b36b504a58e3c169561f8cc7e9b6faace3423c3635bbef9fa2b0b5fd18599b",
+              "Near shin": "ff29ba868793caa31559911e6cf2796ee934df52d877bbc62f72e9de487be4a3",
+              "Near boot": "972d89b20272339873d4c960c1a0a9f5a707feae7373469ceeb96c9ec5ef18f6",
+              "Far upper sleeve": "9d7928edcb746bc4481c695ae884fb6a5105a2bdb44acf9a9421773ca1ac7668",
+              "Far forearm": "920994cc6742f1a97b56d91ae95edac75f2c2966b1a5db7fbf39db5fa1fdac33",
+              "Far hand": "26e03383adecce75ab89088aad8b0316ccf778b78adbb232f2cc544592b05be3",
+              "Torso": "503a48f7d7783eadf7b6c8d3801d915df51c9be0294ac947836521a98dcffd63",
+              "Neck": "d8b519fce0d2b585bff49d7052f8fc6f5777fb2d911cf5adc05c0fb888bafe11",
+              "Head": "9538d97a759e3436b8ef03a89b58c43bb609b2db9d45daf9639bbd5627049d09",
+              "Hair": "b281d702944b91b15bd2e54333c2d8f57eba3d516ee7861f54dbb4f3c77f325b",
+              "Near upper sleeve": "860290d3664e231d34efaa8c5875ad0ac50bece9961e1047fa59e06704fb8ca7",
+              "Near forearm": "1375d168374712d77fc4099064de502f9183aa33f89e3268c924e5d619a9e5f8",
+              "Near hand": "6a69f7f17607a40eb723a8ced9acb8d8734d35c72417323391d55b67e76b1ec3"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 0,
+                "sole": [
+                  18,
+                  29
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 2,
+            "ms": 110,
+            "hash": "f2ea6584000496e496f340ad3d6b7557db2c7f0f46e18f17777f7ef5398703ab",
+            "bounds": {
+              "x": 7,
+              "y": 3,
+              "w": 17,
+              "h": 25
+            },
+            "layerHashes": {
+              "Far thigh": "a6e500a933a22847e44b9dc2a1d6912971b6edbf9078432cd2aa089e77251f90",
+              "Far shin": "57f117892fb71775000dab3b63ee457b7f6600308b7aa45b34e6aec3add084ea",
+              "Far boot": "9436e4abcacc9d4dc981b1f4f481a2fac155dbcaf7ee71f4f113b8753982fe29",
+              "Near thigh": "ec5b1ac145d05f398fd193cef35295200a2723098c3e6555de4dacc01cf88bbc",
+              "Near shin": "638ef46db5a9a76d74f95671ed6fd9d6e574b6aa3f9614e1a1290c0a14f30368",
+              "Near boot": "8eaca9aad813f5ad0abd472723b3c668b32a87484edec73450bfd9b152eecc66",
+              "Far upper sleeve": "f79fd9cd6df8a03ae5921c2be958eb4448a1317e4f4335a3f124c3517149892f",
+              "Far forearm": "657ca952d9cb0fe7fcafa97fa7d60440a713856fb046fe89884ffbc09022078a",
+              "Far hand": "b6dd4ff32150b6e5f9d376926cb460b7a5c056f781a2d746c5d7253c50d9de92",
+              "Torso": "fedf50a538bd49391bc758ba7ebc6ac927a4013c1b9b2e99ab9029cc985dff92",
+              "Neck": "2627c4e9164656a3547b55bea85f0fd8a54a7a7222b8a4f746d5eeb7f14c70c6",
+              "Head": "bcba59ef8903c7f3aa063fa30b0ad703a60082b18b907b83be8917341aa4f47e",
+              "Hair": "ad83ca5944bfc4b7512e12cb954472fdd2f2300f375322be985bfd238dea982f",
+              "Near upper sleeve": "38a97cdddb6a0e3cc4bbb495b46e01a8467161cd8af148ca601a8713ed75eca2",
+              "Near forearm": "3b9dd16b40d244c351058e5ccb2dd7ce25f7bcca7772b78a93629d369a8af75f",
+              "Near hand": "15a92610c0dc25dc44664d3a7eedace6881c2f65e113bf02487095e99c378ccb"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 1,
+                "sole": [
+                  18,
+                  27
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 3,
+            "ms": 90,
+            "hash": "95e23ba69aec532f1aa933a01d210fb627075d939af553366cc0f59daeaf27f1",
+            "bounds": {
+              "x": 7,
+              "y": 2,
+              "w": 17,
+              "h": 26
+            },
+            "layerHashes": {
+              "Far thigh": "060587b4f1c94105cc8f3a2c0e12f645ba25e94a69b1a77913d8e0388683b98c",
+              "Far shin": "069909b264ca04b9e3b0af1326a2376eb5a9c2c28f52d19fc22d9b511a6f91c8",
+              "Far boot": "dab00b16cf78b09ef45806909ba4b4cae7f2611d293e955e0fb7b2b9fa5b93f2",
+              "Near thigh": "3b43734b72a5c6063d72c7c8e2f71cbfbd6c1c79e23911c23332013d9ee7da27",
+              "Near shin": "a8f5719f6f922e92199e5bf41f3701655d6df84053787024fbe6b65fd90769f4",
+              "Near boot": "0b5a576579b1aae70d4c585a1d4a42afd22d9bb7e3180aa4f595cf5bdbb47d26",
+              "Far upper sleeve": "6deb61ffc2d1918ecba8209e7af39f8c223af3646882c628eba2b80e7a622539",
+              "Far forearm": "ca8afba0ea9fa16610ac1a90b2fb1212d6d2cd4f5545b26455ed4462855fabd7",
+              "Far hand": "cd9512f8f34705bf3ad9ff5fe142a305820a54f46be79e7b06ce61d536e6728b",
+              "Torso": "503a48f7d7783eadf7b6c8d3801d915df51c9be0294ac947836521a98dcffd63",
+              "Neck": "d8b519fce0d2b585bff49d7052f8fc6f5777fb2d911cf5adc05c0fb888bafe11",
+              "Head": "9538d97a759e3436b8ef03a89b58c43bb609b2db9d45daf9639bbd5627049d09",
+              "Hair": "b281d702944b91b15bd2e54333c2d8f57eba3d516ee7861f54dbb4f3c77f325b",
+              "Near upper sleeve": "71ea65066ebf539b347fd14b68a07cbd2ac672c2e0b34e19864398d3c508493d",
+              "Near forearm": "3b9dd16b40d244c351058e5ccb2dd7ce25f7bcca7772b78a93629d369a8af75f",
+              "Near hand": "15a92610c0dc25dc44664d3a7eedace6881c2f65e113bf02487095e99c378ccb"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 2,
+                "sole": [
+                  18,
+                  25
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 4,
+            "ms": 110,
+            "hash": "4ffdf5beaeef6dc92be2ce4108da9cbc1c80db619cff77f77f8ba4f997970322",
+            "bounds": {
+              "x": 7,
+              "y": 1,
+              "w": 17,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "2d680adcd99e20cd044a3786be3d7441672d4a8a5968abf7c06aed494fa45b4b",
+              "Far shin": "e7f38bd6403b55efdb02bc04ea2b182f9238835c282155b0656c69dfe126fc16",
+              "Far boot": "9aa2bb5174dd082af4517b5b03d121b738bc8929cccfcfb77cf0902653deba28",
+              "Near thigh": "6a19440e6d4d37448a3280c8b27e66730fddd99a0b78642412403682e3fcdca7",
+              "Near shin": "3b43734b72a5c6063d72c7c8e2f71cbfbd6c1c79e23911c23332013d9ee7da27",
+              "Near boot": "82083b9cb9a3bf8f61eedd977babe4f52d2abc5d4f931175ac9cfd174ab0eb70",
+              "Far upper sleeve": "230f541ea5924b0d1ee97d7e07d4c358c919127c50b69c56d695809e5f8197d0",
+              "Far forearm": "f9fc6cabc84e70fefc11671660122802f87860aecd497b1237295b91b8af36b8",
+              "Far hand": "921f68ee6975a622340178dd5db177200ecbdf5ffadd8abf299aaf9001dfd672",
+              "Torso": "fbff1f400e90ed2a2541cfd9d62380635a1a0f8f67f7be70764fe2f3f6b91e68",
+              "Neck": "3e9b92010e51c8e1613393657e0d7c6e1bad2285eca6c0ac8840af53ef0619f8",
+              "Head": "07dcf05f318e0b5c13673464b9f7b16fdab54949d5ec1260f07d27fc2d43d4c1",
+              "Hair": "f3113b425f886ec25fe0d5781c7863ea8f20a36a7d2aae929485047f7d3272f6",
+              "Near upper sleeve": "b277bd91951a4c704f0dac5ae38247e5509ba061be828fa96a9fe0b4058d1a57",
+              "Near forearm": "3b9dd16b40d244c351058e5ccb2dd7ce25f7bcca7772b78a93629d369a8af75f",
+              "Near hand": "15a92610c0dc25dc44664d3a7eedace6881c2f65e113bf02487095e99c378ccb"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 3,
+                "sole": [
+                  18,
+                  23
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 5,
+            "ms": 90,
+            "hash": "2117c56721a0ed55a523592cf3389a4299c3abec026287d9a62e766296400d96",
+            "bounds": {
+              "x": 6,
+              "y": 2,
+              "w": 19,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "ab165e5def09e7232e1121711f6aad0bdcceae3dbc027f150ab6867f47f2ab4f",
+              "Far shin": "769f41399c6ec1d37f6b1fb72038ff9fe4f3cba983353f21b679eb9d84b371c9",
+              "Far boot": "814c6b6b6d40209c4cb62a50c30aced55e1d141e3cbe90f28bfd1e228ed037c1",
+              "Near thigh": "3b43734b72a5c6063d72c7c8e2f71cbfbd6c1c79e23911c23332013d9ee7da27",
+              "Near shin": "67b7e94fa8ee4a13a051115227c4a08ebe381ba08bea7d2398a6340b7b268d62",
+              "Near boot": "aa1bd64439cbcc14f95d6edeb75967a3c55a04bc748be14800f75e1d73049fff",
+              "Far upper sleeve": "710a8bbacacc8bd1afd1138b6ea44739a7482a25187ee9771d024ec0ac87fbcd",
+              "Far forearm": "32c3a31eec4182420e71d3407f0280c1c14c18a67935178c0e58a90093568f35",
+              "Far hand": "4e6d10a6bf241e4554bde05fd3c32ddf724293cf06d6c2161c5ed61be3591c76",
+              "Torso": "503a48f7d7783eadf7b6c8d3801d915df51c9be0294ac947836521a98dcffd63",
+              "Neck": "d8b519fce0d2b585bff49d7052f8fc6f5777fb2d911cf5adc05c0fb888bafe11",
+              "Head": "9538d97a759e3436b8ef03a89b58c43bb609b2db9d45daf9639bbd5627049d09",
+              "Hair": "b281d702944b91b15bd2e54333c2d8f57eba3d516ee7861f54dbb4f3c77f325b",
+              "Near upper sleeve": "bf106e580e758caebfbce3ce70f29b90ab89b27df9c2d0e7d4ce376d26f9c78a",
+              "Near forearm": "de58a03c80bf360f9bdafa926f6fb8ac0b57f2c103741cd737d00486a3550f31",
+              "Near hand": "3989cd354ec5e5697ef5c2405cdda9e453ec1cc4826a940ac3df231c799e4bf4"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 0,
+                "sole": [
+                  12,
+                  29
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 6,
+            "ms": 110,
+            "hash": "c73fc4644c0e0a07fa8d3d214384fbc8069fbb3875ae1c4cd54d9cb19db328d8",
+            "bounds": {
+              "x": 7,
+              "y": 3,
+              "w": 17,
+              "h": 25
+            },
+            "layerHashes": {
+              "Far thigh": "ac2bfecf6fca8ef8a3c1332a1e1779840696aeca75ca7005eaefdf97f8e16f05",
+              "Far shin": "fa4d245616e6a9202e5b8e343b7340aa3f8d2c9f5180fd7cda39bf1ba362360a",
+              "Far boot": "5b61cd1a2f5bf4ebd64b53284194c1f6c7f2196aea182557afa588d24944c3d7",
+              "Near thigh": "67b7e94fa8ee4a13a051115227c4a08ebe381ba08bea7d2398a6340b7b268d62",
+              "Near shin": "ff75e4678cefd6f87fdcec5f6fa6aa2897f406d21531a3117376e8da5edca67d",
+              "Near boot": "8090ae3ce7d79669e7e2083ec34f168b839dc61276d8a0010baf43d8f1d0b6e5",
+              "Far upper sleeve": "a1c66b4cec68c6e659724f59a61ad7499cc289ba912fc9713e78126994322966",
+              "Far forearm": "9f2e1c3b0fe0bfbbfb246b76516268b59baa115c72b0475ece2402b606ac78be",
+              "Far hand": "548d827138d9e2ebd3dc3997a94e9f4784214f67fed5e42f5fdbe4feb570b963",
+              "Torso": "fedf50a538bd49391bc758ba7ebc6ac927a4013c1b9b2e99ab9029cc985dff92",
+              "Neck": "2627c4e9164656a3547b55bea85f0fd8a54a7a7222b8a4f746d5eeb7f14c70c6",
+              "Head": "bcba59ef8903c7f3aa063fa30b0ad703a60082b18b907b83be8917341aa4f47e",
+              "Hair": "ad83ca5944bfc4b7512e12cb954472fdd2f2300f375322be985bfd238dea982f",
+              "Near upper sleeve": "8fd863341cfadd8e9692fac71df983474edb0082c49fc46d2e3a0c36a06af14a",
+              "Near forearm": "4904e5c20cc884239f7aa4b2ccc921779a81c17b5e59f36d4b381a8e04629d37",
+              "Near hand": "af276b16dbb3ac663626210d2ed618e246d8115dada7d0ba6ebb60367786500c"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 1,
+                "sole": [
+                  12,
+                  27
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 7,
+            "ms": 90,
+            "hash": "1923cedc2d5febe08bfa3cc185c1adba8a47782e5e10b6e26e44142439a95530",
+            "bounds": {
+              "x": 7,
+              "y": 2,
+              "w": 17,
+              "h": 26
+            },
+            "layerHashes": {
+              "Far thigh": "43e3a5ab7143806c67b43505b6b1b231fb613f1dab02bb0c8c7344f93770a855",
+              "Far shin": "0535783c890c581584ddd045dca2bf03298eb118017ecd05a22d2f73e5913ec2",
+              "Far boot": "812a18e35c527c08996cc008ae9f3dabe3d80981294e41b8128b5e1ff8e85212",
+              "Near thigh": "ba2d0be0bc0c18c78829a24f28131c7101713e5e5824a86e34f3449eb44619d3",
+              "Near shin": "30faf0ad738069765004c31a4602db41a92653fe6a2e97061bf0262b9c38dc21",
+              "Near boot": "280f5641b3c6d86fc803b1f73fc44aee8776f715bbd28838c76cf68fa3e43c55",
+              "Far upper sleeve": "df6edcace118e05586fe3e2898d1ff8bdb4e2b7b38b566b130fc527ba2c19de7",
+              "Far forearm": "9f2e1c3b0fe0bfbbfb246b76516268b59baa115c72b0475ece2402b606ac78be",
+              "Far hand": "548d827138d9e2ebd3dc3997a94e9f4784214f67fed5e42f5fdbe4feb570b963",
+              "Torso": "503a48f7d7783eadf7b6c8d3801d915df51c9be0294ac947836521a98dcffd63",
+              "Neck": "d8b519fce0d2b585bff49d7052f8fc6f5777fb2d911cf5adc05c0fb888bafe11",
+              "Head": "9538d97a759e3436b8ef03a89b58c43bb609b2db9d45daf9639bbd5627049d09",
+              "Hair": "b281d702944b91b15bd2e54333c2d8f57eba3d516ee7861f54dbb4f3c77f325b",
+              "Near upper sleeve": "1920970436ec144f61176890e57ec84c5cc6b147bd485c7e17dc7f7e37994f5e",
+              "Near forearm": "4adbfd324b5a6b5d68bfc139728127138a0c2851e3ca3eb457e0ee101efa5705",
+              "Near hand": "7b20e9df615aecb412fd3c77cb7251becdb2a578751cd576f94ed82278e57125"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 2,
+                "sole": [
+                  12,
+                  25
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 8,
+            "ms": 110,
+            "hash": "86fcf38d37cf5f9de2898ae10ccd07eb2408d7adc9ba89f2919ba0fcaade9e7e",
+            "bounds": {
+              "x": 7,
+              "y": 1,
+              "w": 17,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "47cdeddc7ab65ae3b88ca189abca657c5abbfc8b8a98a4aa46a13d5d6a7fda5f",
+              "Far shin": "a2b0cbef60034938311496af449e739ffc38bafea2b370507837a0f62c1e6fcf",
+              "Far boot": "65a1013971b55ed0c3df9e44213f8c92c3a11a6d6a45e379d099441d4fc98846",
+              "Near thigh": "21252d6ebe0b7dfbecdf0fd4467c5453be2df921e5998e8582ce963101b2da2d",
+              "Near shin": "3b27227e841a112087460b2a1ac6387b0ba7f680d39b22542c675dacfbc6989a",
+              "Near boot": "92dc4d587ab3db96e62de4049640da7b2072d226246701e2d74cc780428b4b12",
+              "Far upper sleeve": "d5f2b59db291b7e70a80dbf3fc7e7fc3b16e27886c4987c236893869521ed792",
+              "Far forearm": "9f2e1c3b0fe0bfbbfb246b76516268b59baa115c72b0475ece2402b606ac78be",
+              "Far hand": "548d827138d9e2ebd3dc3997a94e9f4784214f67fed5e42f5fdbe4feb570b963",
+              "Torso": "fbff1f400e90ed2a2541cfd9d62380635a1a0f8f67f7be70764fe2f3f6b91e68",
+              "Neck": "3e9b92010e51c8e1613393657e0d7c6e1bad2285eca6c0ac8840af53ef0619f8",
+              "Head": "07dcf05f318e0b5c13673464b9f7b16fdab54949d5ec1260f07d27fc2d43d4c1",
+              "Hair": "f3113b425f886ec25fe0d5781c7863ea8f20a36a7d2aae929485047f7d3272f6",
+              "Near upper sleeve": "2332fa0aa640e53a0103a74c941a4fd605a2002971cb3796a27d9df40816708b",
+              "Near forearm": "b9b6cf9fee36991e6bbe8cf434fdd175d55572fe3733f0f699f56df47b41ae4e",
+              "Near hand": "05d6970f2d0abb83687786cf1166e4fe9803463696338396d63f5eccae9fc271"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 3,
+                "sole": [
+                  12,
+                  23
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0"
+            ]
+          }
+        ]
+      },
+      "left": {
+        "frames": [
+          {
+            "index": 0,
+            "ms": 500,
+            "hash": "45a4b7627c390d29229a07b3624c807cf048c8231d855ced27541618b5cc0d3c",
+            "bounds": {
+              "x": 9,
+              "y": 2,
+              "w": 12,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "6fe9ca334ac328888bc778132c55c872b260c70c29f4dc0c36de9314883096e1",
+              "Far shin": "5c6342b3531b5a3447d3f79772e55bed0d57c514100953a427b2bcab1ec8255d",
+              "Far boot": "fae2a54e2ca88b61494a4e74095df12f3eb5ca4357d5cb37535e1dbc65c56998",
+              "Far upper sleeve": "8690e7843d4c0089938b37c76c28004405447ef8ed5f4e814f32b4c62ceef4d5",
+              "Far forearm": "22bbe2bd3b8393d228f2a35980f65d83469c0af57367ac0d1892a969d59414eb",
+              "Far hand": "0962ed58c85e1d3dc20347d13df942949f1a62e35d2be514fe503f2b8a348cf1",
+              "Near thigh": "70d2d0b7b7ced7af9acdc0976f2b8cdb2cd0c02a30648da90e7c725c557e1928",
+              "Near shin": "2d5163bb6c6015ce1854eb9d4d0c4cbd23b71caf5a6b2fef0b142d715592bde6",
+              "Near boot": "790959b639d83d7f46180ca0cc7e3cc536df0c6555deb8723f15ddd34c767f24",
+              "Torso": "1d5516e25087d0f34a0a4b95753d55964847f2a7fa2d8686773d3f8a4fce0405",
+              "Neck": "53fabaaafb0def5d0d48d3db7a3d099790a0457320b081b95e2f01da61baa77f",
+              "Head": "17ee1093ccfe8db1156750db93ed2651eed1e05e676b0ba0982dcacd105010f4",
+              "Hair": "f16d0549f664f1d2af885cb22893423b63a5029bc72922f462386747e61765d8",
+              "Near upper sleeve": "33b66069ba3c63b3dbfaa102d452a0fb96a4229b8674f444f55198a9d09c8cb8",
+              "Near forearm": "781b81711497f006824a950cc58381665897f60fce0b76fa4939219e0c46eb29",
+              "Near hand": "fb7678aaed701e5bf2487f5f3b91bf56db334b81a0c66afcd412f633899d023f"
+            },
+            "contacts": [],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 1,
+            "ms": 90,
+            "hash": "8e1faaf03ffd64d4122519e9680068c49fc76d60d91c65dd8a3edf02c82dcb24",
+            "bounds": {
+              "x": 7,
+              "y": 2,
+              "w": 17,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "bb94b3e561eff2f5ac4232f9d10c49fd2a713fc47852eb56aa14f9b8f649a58a",
+              "Far shin": "56b3bca71994a49e1ff316e88fa16b8fec34864e6c3568f04bdf2e02f63cba41",
+              "Far boot": "96a15225209f5869b1c85ede096e37ed4870a47b5fc83fc4bfbe493d314250e8",
+              "Far upper sleeve": "409facd1c72a1063a6304aa2de22530fcc3964d0f8624eb8db8137324d1df6c7",
+              "Far forearm": "9327ae1958034e75abf1e256e11dfb1eceb677bfd43638b32d29fd8f26682a82",
+              "Far hand": "1c6d1669ee487403b50f78bf8df3f2fdd7d1199e84b5012e6464d641e165af65",
+              "Near thigh": "5bbc466d4175e3429225b45f19d0e4e7e3e9b70b1ae9871ca0f0c5f2b14a1d1f",
+              "Near shin": "f31d766926ad8862402e1c6c3a00b0309cfaeb32fc049a391a106c43b61ef773",
+              "Near boot": "1ddb2595522f841b7ee4862a386ce270fd22b84b8c281eaef7bd589e3053b1c0",
+              "Torso": "1d5516e25087d0f34a0a4b95753d55964847f2a7fa2d8686773d3f8a4fce0405",
+              "Neck": "53fabaaafb0def5d0d48d3db7a3d099790a0457320b081b95e2f01da61baa77f",
+              "Head": "17ee1093ccfe8db1156750db93ed2651eed1e05e676b0ba0982dcacd105010f4",
+              "Hair": "f16d0549f664f1d2af885cb22893423b63a5029bc72922f462386747e61765d8",
+              "Near upper sleeve": "74b0d56146640fd78514485807cd66eba570e98dc94dac185ab223aeb68bf80c",
+              "Near forearm": "d587d45e562500d4599b2fd1af677894355bdd394d28f4252df3265b2f36a952",
+              "Near hand": "4340d48159c9c3af06cab977f93350e904fbc4165a99b355e7dbc8b0826d3d4b"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 0,
+                "sole": [
+                  12.5,
+                  29
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 2,
+            "ms": 110,
+            "hash": "b85e11843163b66f33a59fbfe8b093d015501433313cf08ebd75be2f4d0db331",
+            "bounds": {
+              "x": 8,
+              "y": 3,
+              "w": 14,
+              "h": 27
+            },
+            "layerHashes": {
+              "Far thigh": "cf2fae0649e2a8ab735f2273f629ac59fb9ae385e18c5ea98286d93db945b838",
+              "Far shin": "e66d3439c5a5dada2bd7e649bdeb3c5c284485854df806f20f1942fdc67a7770",
+              "Far boot": "ec2db4be507e65fe08e626b59ae9952c8d2f5ef05b9c336fdc390087292f3d2d",
+              "Far upper sleeve": "5464b247e68469b0efbeacde848827b0befb19137e29bded17647e7043384edb",
+              "Far forearm": "8130e824a695d669002006ccdaced582124b370011207154b4b09aa7f1ab5f18",
+              "Far hand": "30a5ff66ec139dae3b85ad73755e864e71062dfc5dbb6cb55a89d1cea55a4099",
+              "Near thigh": "45f2d1d3125f0870828993fbec7bed2d4d2efed6241f9e0150445c89705cb612",
+              "Near shin": "83c65f3e6eab57943be5acb0a4dc9f1f78bf9323adbc5c75f17b7e6563c3d898",
+              "Near boot": "46626179fa366a1047cf1bc9becefaf9121a7e6755264b3fb33be025410bd4e3",
+              "Torso": "8c0dc8c421b711131b18926566a7a04aec80ebde70c56876e4acc98901c7882e",
+              "Neck": "d0f86b6ae3450c4c0afcf36139e7a1fdd4b472d7eb737c608f7a74837f09ded7",
+              "Head": "47b6e835ac30f8547d123b880947c40b8dd6200b43b9b3c4c6f5dc0abf7e4519",
+              "Hair": "e7d8c247af76bfe66f0ff70cf0b10a271c900acd59e2b5c1a307953a975f8001",
+              "Near upper sleeve": "f4f7529c6479e3554955e52b9fc60dcb78aa9ecdd093d9be441717c2cfeb03ec",
+              "Near forearm": "b25c889a10a870389c281e2c0eb2ac2638d669ef2684084dd8a98286cec5ced1",
+              "Near hand": "1437f1ff387dfacd4f63d87f69302e816a74fa93760e0619900db352e37df0d4"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 1,
+                "sole": [
+                  14.5,
+                  29
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 3,
+            "ms": 90,
+            "hash": "9f2e2eb81297478d4d4cff1cc7207294d29a61009fe4e8cc2ed370f0d0642d3a",
+            "bounds": {
+              "x": 10,
+              "y": 2,
+              "w": 11,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "e39ebf477f7cf98fb397132043d226befed79c1d7040e9f027d23618acad18cd",
+              "Far shin": "0d141d7a06ad49cb2cf27022eee800ce6ebf2aabff08590b532c199d668521d3",
+              "Far boot": "66275717b56135607146b6bf8db061f3a6166ff0d5cb3408c16adfa347f5c4d3",
+              "Far upper sleeve": "b364f974dd8025f40c81c29a8a4e1a031d20196fd982751bc2bbfdd6a4d76033",
+              "Far forearm": "95e3a2913b9149cc9c20f652768805e9eaf2d05af57e20d2efa5349efffaecc6",
+              "Far hand": "66fe2ad3babcb3529e4c2e16a28b15819e9deba4e676065384f3402de585dd7a",
+              "Near thigh": "70d2d0b7b7ced7af9acdc0976f2b8cdb2cd0c02a30648da90e7c725c557e1928",
+              "Near shin": "6fa001a82006ce3af5c49e3167571a6dc57ad7f4515fa08bb290c9b08ef0a60f",
+              "Near boot": "bc4888233db512b64f28b0a154c36cd67607dbfe5f0d46f1b34c6596dd59eae2",
+              "Torso": "1d5516e25087d0f34a0a4b95753d55964847f2a7fa2d8686773d3f8a4fce0405",
+              "Neck": "53fabaaafb0def5d0d48d3db7a3d099790a0457320b081b95e2f01da61baa77f",
+              "Head": "17ee1093ccfe8db1156750db93ed2651eed1e05e676b0ba0982dcacd105010f4",
+              "Hair": "f16d0549f664f1d2af885cb22893423b63a5029bc72922f462386747e61765d8",
+              "Near upper sleeve": "04b6402fa3dc6cd5c08918e6ec489871c0108abf5762b8679b0ba421c7caf9b0",
+              "Near forearm": "454482db1a8322fb4301b9d22eed9ef98dfd42491e4bd141f841ca6b185a8d03",
+              "Near hand": "fb7678aaed701e5bf2487f5f3b91bf56db334b81a0c66afcd412f633899d023f"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 2,
+                "sole": [
+                  16.5,
+                  29
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 4,
+            "ms": 110,
+            "hash": "f46022a83c24dd2ae0bcf7ef9d5285f02ab8612ed51c74b25bcc0733cbd3a7fe",
+            "bounds": {
+              "x": 9,
+              "y": 1,
+              "w": 13,
+              "h": 29
+            },
+            "layerHashes": {
+              "Far thigh": "94feb02f067a5d7387e7d052c69c0e40ff9daf637090ab6cb8677a00a67ede8d",
+              "Far shin": "d76ee8e60c1514f5f9a4f035cac576006733d732ce082153bb53d4976196be4e",
+              "Far boot": "1991dd8f82048fbabc8488fc577b373c6ce6efad4a2099bc9f1244af9e4b5fc6",
+              "Far upper sleeve": "3c223e9d76dd9caa290b68dda44ee787b199b6aa39b105593476deb97f3de905",
+              "Far forearm": "3c248a327b63d6bf633cdc8b75527c32dbd3c80050d83aa17490962e84974a52",
+              "Far hand": "f9ad47d08b9c382a6330bf7b943d8396cdcea9e32d28f7218e64cc3276515d22",
+              "Near thigh": "c1098c40dd617f5ed8e521a86eb9a5824902b32ff68edb0111c6dd3bc2d3c5bd",
+              "Near shin": "3b27227e841a112087460b2a1ac6387b0ba7f680d39b22542c675dacfbc6989a",
+              "Near boot": "4437206b5dcbbc68938082185e81b69f8175f9a9738ac66c7c50d6ecf404c67e",
+              "Torso": "c2346fb832c07ebb6277837ceae24eab455868921b1badb6b4d1abadbbfb2fe9",
+              "Neck": "7021cb8c010245a9243c2dcf7bb1a4b6ec7ac7d8cd80920730ee8eae851bac4b",
+              "Head": "952334c586df0a213c9d852a3908497ca51e408dec02ecd77ad4425eca65b9ae",
+              "Hair": "3229064372550ddf6a9b2f95ded14a5fe6c94254b3e91f6ad53ae131cc14e4b7",
+              "Near upper sleeve": "18bb6774c19750c47f2c37237e0523a5c69a6a03c6da8e8f95e3cf220655d3b8",
+              "Near forearm": "f9884ebe000836bcc47d235cdbb872d5fd2c80ec9b498975ae7f3ceb09dfc88d",
+              "Near hand": "5528960b975e56d876572fc70a021ad54d02fd280fc6262e5a1b3542ec3b0055"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 3,
+                "sole": [
+                  18.5,
+                  29
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 5,
+            "ms": 90,
+            "hash": "df206d02afae491234529398a1abb88e8941f6fea0869a78add8a4001525ce66",
+            "bounds": {
+              "x": 8,
+              "y": 2,
+              "w": 16,
+              "h": 27
+            },
+            "layerHashes": {
+              "Far thigh": "6e8eab32eb5f9f3347c203d48a1deba21952c61b3084255366a4113e4f547258",
+              "Far shin": "618214409920bf44d9979e6dedb779eea211ddbe6f295615f07d1414b28bb28b",
+              "Far boot": "9fee080390d435862357fdb08c221d14d6d39feb3cda15dae5772f36f27b9bb4",
+              "Far upper sleeve": "ec9c2188e78b4bc9235147f11475dfb4160ed034aa1923e60281bf8cc5c01200",
+              "Far forearm": "6e64b9c6bbc677c422649595230b5989b4deb498c43bf655222f1f78d20a4448",
+              "Far hand": "80ea568123ada1b8f64f7afe025355accd44245c77da6e2cec4a614f146a951e",
+              "Near thigh": "b6432da5e708082ddc4b4ebb42e5580c864cd9d442829add4416ca263a33d3c7",
+              "Near shin": "da33a738b51b9d2d7bf2e2ca744fbb51b926b5b3484e2b1bf92281ebdfe1070f",
+              "Near boot": "2f4df1e131be92dad256c7dec899180d47fbe73f7283f129855204cd1fc1bf64",
+              "Torso": "1d5516e25087d0f34a0a4b95753d55964847f2a7fa2d8686773d3f8a4fce0405",
+              "Neck": "53fabaaafb0def5d0d48d3db7a3d099790a0457320b081b95e2f01da61baa77f",
+              "Head": "17ee1093ccfe8db1156750db93ed2651eed1e05e676b0ba0982dcacd105010f4",
+              "Hair": "f16d0549f664f1d2af885cb22893423b63a5029bc72922f462386747e61765d8",
+              "Near upper sleeve": "b70bafc6b28e22928cbb54472605897c4ac6299c4d379b8003b36a928d8f24c6",
+              "Near forearm": "9c085283212b1fbfa5e8a58f63b483a1035f31959878d2efa0679bb4442d650b",
+              "Near hand": "66fe2ad3babcb3529e4c2e16a28b15819e9deba4e676065384f3402de585dd7a"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 0,
+                "sole": [
+                  10.5,
+                  28
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 6,
+            "ms": 110,
+            "hash": "d4a1ed7bb22341be98e0f8028a766de8df00708e8a3a1a90714f200f3533714c",
+            "bounds": {
+              "x": 10,
+              "y": 3,
+              "w": 12,
+              "h": 26
+            },
+            "layerHashes": {
+              "Far thigh": "71efea98d3a37ef2ec1b075f6aacdcab735d47df4960cb1c19ab1504e1c30c07",
+              "Far shin": "444877247c89a2298cddf2b8797504d6c502533fc738d7d5aa389055119b9ac2",
+              "Far boot": "f24e11b307ac6c79d13baee2f9824d81e475089e5c1eb56d3cba79d638b53a1c",
+              "Far upper sleeve": "110a2d3d388b2d8d312e868973aeff47e6c994ab0f9b1e6fba6ded5e09efe92a",
+              "Far forearm": "f92ee697ff804d39ed9bf2edad7d666ae055742ef54910f23ca52584478689be",
+              "Far hand": "101f4623646d5c0b8703ca9cc597b65f761e472dce7a4524a307d01fb1c613b6",
+              "Near thigh": "09f3f348306ca177a19e0ba7db2a5ab97179d129e2b5620fdab54a54c3aeeebd",
+              "Near shin": "1c00ae9268dd6caf43b761e074e5d3b487438c995d130917425cbaa89c4ba5f1",
+              "Near boot": "145cd2292d945cd14fc0f4ff2adf8067ad16c67caf0b79daf8f4a14d9c2169fd",
+              "Torso": "8c0dc8c421b711131b18926566a7a04aec80ebde70c56876e4acc98901c7882e",
+              "Neck": "d0f86b6ae3450c4c0afcf36139e7a1fdd4b472d7eb737c608f7a74837f09ded7",
+              "Head": "47b6e835ac30f8547d123b880947c40b8dd6200b43b9b3c4c6f5dc0abf7e4519",
+              "Hair": "e7d8c247af76bfe66f0ff70cf0b10a271c900acd59e2b5c1a307953a975f8001",
+              "Near upper sleeve": "b633b1d11b492cd728ea75785cc75d1f20fe7164588fde069703e475a3073037",
+              "Near forearm": "2cfb842ab416098a8f07656c0105551d75af9b76133bf862315cf0294aa4394a",
+              "Near hand": "9578f8d03a1082c50d12674d0f715120e16aac2f29967e41cde92e03e7302d34"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 1,
+                "sole": [
+                  12.5,
+                  28
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 7,
+            "ms": 90,
+            "hash": "0e45e31e8023525d53b1a31d04058e7e482e79b0d5676f9c0eb45100a2b81e73",
+            "bounds": {
+              "x": 11,
+              "y": 2,
+              "w": 10,
+              "h": 27
+            },
+            "layerHashes": {
+              "Far thigh": "a176a1ca01f86a2e6d837c05e4ea73a249e96f17946d2b9755d86a619239618f",
+              "Far shin": "fd58764f2dc8c2ae068809bbbcd7f313395c9b579420dbd8abc249cc4d20b3d5",
+              "Far boot": "e8aa7c85caa702f9b5ca6373cb094800816437caa8699583efa7598905bedaae",
+              "Far upper sleeve": "b364f974dd8025f40c81c29a8a4e1a031d20196fd982751bc2bbfdd6a4d76033",
+              "Far forearm": "9e0359f309d6b4e6ec154ab5a14715fde5540b4a8d554d2f83b62b8b7e3a1730",
+              "Far hand": "c47b50f428e189ab83352eb8a9e8e71242fcb26944179e1ee5ff1476ddbf6cdc",
+              "Near thigh": "c22f3ded724384c2a120b16e4f5a9cfbe6df42b90a20ef1b7eb45a3ce2ea606b",
+              "Near shin": "52eeac61e0b3665cd15acc30f48b5e1f1332fb86ff488f8bb3dca3bf5ac2328f",
+              "Near boot": "dca678cb9936ceda6d3a49fe8a8a9df5f7769942dbad3e2c236008d64cf416a1",
+              "Torso": "1d5516e25087d0f34a0a4b95753d55964847f2a7fa2d8686773d3f8a4fce0405",
+              "Neck": "53fabaaafb0def5d0d48d3db7a3d099790a0457320b081b95e2f01da61baa77f",
+              "Head": "17ee1093ccfe8db1156750db93ed2651eed1e05e676b0ba0982dcacd105010f4",
+              "Hair": "f16d0549f664f1d2af885cb22893423b63a5029bc72922f462386747e61765d8",
+              "Near upper sleeve": "04b6402fa3dc6cd5c08918e6ec489871c0108abf5762b8679b0ba421c7caf9b0",
+              "Near forearm": "e8c7faf285a25123567e1409dee2c13e208f3462af9c080d1b5de9d1eef09e81",
+              "Near hand": "85f81bacaacb55ebf2181c24ad1357ea437a1ccf381c799968178c53f3020b4b"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 2,
+                "sole": [
+                  14.5,
+                  28
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 8,
+            "ms": 110,
+            "hash": "e3e1cdf8af2320536a084dc819d3c2b230d7b066fac6132ec7e1cd54d6b8454f",
+            "bounds": {
+              "x": 9,
+              "y": 1,
+              "w": 14,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "a5b3dae4b33a3d33bfe43932be69ade9bacd76f30e2980e737cc50a018706377",
+              "Far shin": "43c5bca34a3a1aa13fc3379d3d33f190955b3dea3e125ee077516202d1f2aad0",
+              "Far boot": "65d7234616c4bf5798f730026d44351a55b797ea90c35919455992ad3a657cf1",
+              "Far upper sleeve": "0076c722557eafe7b5a918630b74c656aec1b7cf52e7d11ad1ac56b13cb27903",
+              "Far forearm": "60d0d51b6fb73cdbc1f227ef6536fd7643ca76fa3e4a2d691b3b82c912cdecce",
+              "Far hand": "964735836cd21564f80e94daede2bb91a941bdd0590d0935fede48a7b320c838",
+              "Near thigh": "61a571fa6bf13ef5b200cbaa0aa6725e1d010c08bcde009439bb7074b96fd8e7",
+              "Near shin": "b5c46fc32a6a0aa9422bd713fb406b3462addd620fb32616a0c5bfcef0735885",
+              "Near boot": "397231ca181ae5cd46b3ef8b5fad7aa645c36dacde0671e8dfa0233b3ad2e8db",
+              "Torso": "c2346fb832c07ebb6277837ceae24eab455868921b1badb6b4d1abadbbfb2fe9",
+              "Neck": "7021cb8c010245a9243c2dcf7bb1a4b6ec7ac7d8cd80920730ee8eae851bac4b",
+              "Head": "952334c586df0a213c9d852a3908497ca51e408dec02ecd77ad4425eca65b9ae",
+              "Hair": "3229064372550ddf6a9b2f95ded14a5fe6c94254b3e91f6ad53ae131cc14e4b7",
+              "Near upper sleeve": "532b8f26e1942f7fbd66d678e610b5dd753912e1c7fce4e3de3cb5be8d3d01c8",
+              "Near forearm": "3fd7a4cc891bb5a4b465a9bf1300b8e1451b88a58d6ea1afd7b505afaa463bf7",
+              "Near hand": "7b2ab001eb2b21506e17f89eeb1f002b3e87b7d1a02459089d680f072d94f150"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 3,
+                "sole": [
+                  16.5,
+                  28
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          }
+        ]
+      },
+      "right": {
+        "frames": [
+          {
+            "index": 0,
+            "ms": 500,
+            "hash": "6f29a05140621bc8378cc50ada145d75f2f03debcf33bb02c6f43861ab7885d9",
+            "bounds": {
+              "x": 11,
+              "y": 2,
+              "w": 12,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "88272c2335047da67bd7c5f0a165460cd13b7276e48d9b474049162b20c29873",
+              "Far shin": "2d5163bb6c6015ce1854eb9d4d0c4cbd23b71caf5a6b2fef0b142d715592bde6",
+              "Far boot": "8535db8ca08de7bb9174f2daea9ea41427640703ef2ee66ee1acfa7fe210ef8e",
+              "Far upper sleeve": "9db1500ccb938e9f94276b2d6f59184147ece2aebf83976b8b31ae1e7d65e53e",
+              "Far forearm": "72a70c2f657b44905e6ab4e101fee5452ff714de6fa43b4b8d3ecb5a3bb95beb",
+              "Far hand": "d3c5a8f4bb1a1f0dfa868b6f55ffbcaa084c77d5e2894b816107f4f47fa0ef87",
+              "Near thigh": "0a7c8b6ab3e197d74b753be705068164e23b3571324632491e5d42f61ff4f741",
+              "Near shin": "5c6342b3531b5a3447d3f79772e55bed0d57c514100953a427b2bcab1ec8255d",
+              "Near boot": "f2b8c9ddf6abb55ad5cc1c4364af72e2d7f4db6dd2fec90a81de5b485b14bb2e",
+              "Torso": "5f9c696ecb6a6ac3f11feb7f0ee077d577f1c43b058c99e2e3f36398bba13f60",
+              "Neck": "682fce97dd47b954bf6c1902598fd57627c27fbbfcff2ff8283b3c1dc842f583",
+              "Head": "52cb0b2d1a874edcaef3bc876fd66defe41eaba16c8a6ccbb6810176b067f4e6",
+              "Hair": "b384d0c20f1796c09866dfe206bb3096a0045e28f76576a992f107c56f125db6",
+              "Near upper sleeve": "ba8e7586c947c924b8f682df0e5ff331b44b379b5c4fdccb90f4cc0787e7baa1",
+              "Near forearm": "933cffd11c5aa56bbf0dcd1394c0e09deb1b8324454e3526de0281dd398eb1c8",
+              "Near hand": "6cd4ed587152a203eed2d641ea2fde2477e179ed7bae1a569a7bfbd04cbefc6b"
+            },
+            "contacts": [],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 1,
+            "ms": 90,
+            "hash": "061ee9d93179cb023b5648ea50e3ed9d130b10e0f874e062b2797ae3c1a1dbfa",
+            "bounds": {
+              "x": 8,
+              "y": 2,
+              "w": 17,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "c758c304afb5ceee08a205c5e5176e43f62fd2536beddd95dd2f9bd96d2d10f9",
+              "Far shin": "95571f9a3d510fe7961401e899bcf09aa343df4d51921ebc71749d4120e2e0f7",
+              "Far boot": "1abad502ec4b97e92f4cc770d3f3b2699be5310030db83344bccd2a8ca96e609",
+              "Far upper sleeve": "c9eeeec4e8def6c1e47b48eb0156230e50d793fe2e187eb4e909f437230a2f1a",
+              "Far forearm": "9769a66335e7dba7bec068dbc9d80bdd17938e00ad3cef120de5f28a7cea2dd8",
+              "Far hand": "6a69f7f17607a40eb723a8ced9acb8d8734d35c72417323391d55b67e76b1ec3",
+              "Near thigh": "3658288a496059e311fe350d54871bb13979d99de0eec488e89a33c6b0383a04",
+              "Near shin": "c5ee2bf869927642bd32ce1414a349ecaca66c968db3cf8bbeb4abd2554ebc4a",
+              "Near boot": "f49c1f1167fcc2e04442529b39d679b1268ffbbde21bbb00ab8b30e01c275f93",
+              "Torso": "5f9c696ecb6a6ac3f11feb7f0ee077d577f1c43b058c99e2e3f36398bba13f60",
+              "Neck": "682fce97dd47b954bf6c1902598fd57627c27fbbfcff2ff8283b3c1dc842f583",
+              "Head": "52cb0b2d1a874edcaef3bc876fd66defe41eaba16c8a6ccbb6810176b067f4e6",
+              "Hair": "b384d0c20f1796c09866dfe206bb3096a0045e28f76576a992f107c56f125db6",
+              "Near upper sleeve": "bdab2a45d4ab952d3ab017348b9a70037e6fca6644ac87c9074d816e6237e39a",
+              "Near forearm": "35beb75f1e3f5481bee99596c09ae85a689c8d8688ef83c22b3c5158900b13bf",
+              "Near hand": "f7704079f0e96acbd1a8ef064d1bec2eb2b403b2275111aa45e15482a058b4f9"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 0,
+                "sole": [
+                  18.5,
+                  29
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 2,
+            "ms": 110,
+            "hash": "15ac449228106cc3da23addfacaeaa0833ac2a108e206f86d41f8058e7033f3c",
+            "bounds": {
+              "x": 10,
+              "y": 3,
+              "w": 14,
+              "h": 27
+            },
+            "layerHashes": {
+              "Far thigh": "1193e1c8823d3dbdf26b065c314a3d66314e672b5aae1c52de8e497a30abeba9",
+              "Far shin": "947afb1056e0909509d5000cae9338ffcec0adeffc13b733b2b43d40634cf11a",
+              "Far boot": "a29d6f4c93e166892222cc5580c4d12caf727fe8ae9e76eb08582adf1310124a",
+              "Far upper sleeve": "42c082a7d3d9343ef09123d7e95e5f549cd6c86e1b7ef4f4e39726a00c0a3851",
+              "Far forearm": "fb4a4efc77e60ceb070a075ea7697c958c5d6bb311b311ec490b803ecc87cf39",
+              "Far hand": "7b20e9df615aecb412fd3c77cb7251becdb2a578751cd576f94ed82278e57125",
+              "Near thigh": "a38c540d7a17fcc2bf2f841173bd8023f4de61d1da327847c93f4ebf00a6de46",
+              "Near shin": "2c54eba9a9024405e3260ec062e8e4fa166dacc077bcb02914934be40659e003",
+              "Near boot": "f1820e641768c7c487608bbf3cd9eaafe3d8fb449201035dc8072f46243c58be",
+              "Torso": "21d3ac59391f3875323a32bdc99bce8e41098c4b7717885b1dbb8cc9a00f849b",
+              "Neck": "9bb340d1775952ef57e6c0bdb265ac506fc978c0dfd43c88e39bdefe5d244444",
+              "Head": "315b1f6b5b9fa7ca60da6aef947cfb8ef1579dce688496316bfe62706c35d32e",
+              "Hair": "305676857f2e7a6c42c47700f081043d2e80e085b7790791d3d24dff9f67df96",
+              "Near upper sleeve": "e3322b48098490bd15abe168a52625ed3953cd0f0671a99bf16264e32a70bfa8",
+              "Near forearm": "e079d1ad853b9cc55209ea2ffa55c94f87caf68797efaae9b7a1099bbd7703c6",
+              "Near hand": "e9e2a73c811c1384104b999a9ccf387b1300d86d21095abbd140cf0d73663268"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 1,
+                "sole": [
+                  16.5,
+                  29
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 3,
+            "ms": 90,
+            "hash": "594d7a9ccc3ed4accb8927987fb83bef75ab1052944cbe49f1a24d4ffc44f446",
+            "bounds": {
+              "x": 11,
+              "y": 2,
+              "w": 11,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "46e53669e65a68ee362bd4d0054b381b5219afc35a9eb9dc9a0c40613158734e",
+              "Far shin": "a097128b93b6aee67c8ac368e325b4157c7e15b0e6b70e9b9b8977bcb52f0ff1",
+              "Far boot": "17128c75f139fca1180156f968f9f432bfa4d41dc2f9ea14036d74eda6a516d9",
+              "Far upper sleeve": "97e43630068dd58d9847f353aa0b429a5b9103472e56d2b921c4db146f254cc1",
+              "Far forearm": "1e1225859d4822bd711f72538e455d6cca30c336d5e978783fc46372bb7dee01",
+              "Far hand": "a0d7d00d8dfacdd168888619f1c393b13ad886389c56cb8a97b79bc157a41e33",
+              "Near thigh": "0a7c8b6ab3e197d74b753be705068164e23b3571324632491e5d42f61ff4f741",
+              "Near shin": "0a834943c9543d6eb0fa1a587d27f26e8275bf48a216443d2196faecdaa44dbc",
+              "Near boot": "0d81f28a47815d35375bda16800a8fd7075d9541b4c0481c3c329635920dfba0",
+              "Torso": "5f9c696ecb6a6ac3f11feb7f0ee077d577f1c43b058c99e2e3f36398bba13f60",
+              "Neck": "682fce97dd47b954bf6c1902598fd57627c27fbbfcff2ff8283b3c1dc842f583",
+              "Head": "52cb0b2d1a874edcaef3bc876fd66defe41eaba16c8a6ccbb6810176b067f4e6",
+              "Hair": "b384d0c20f1796c09866dfe206bb3096a0045e28f76576a992f107c56f125db6",
+              "Near upper sleeve": "27e7b0250ce882392ab6559e1aa59f7bc91ee0db64cb1f6a0659c0b8f020229f",
+              "Near forearm": "32ac512bfc6f2cdc0e8d8915f83f58fe46e7c3c34273f2ae182a61048e724e57",
+              "Near hand": "6cd4ed587152a203eed2d641ea2fde2477e179ed7bae1a569a7bfbd04cbefc6b"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 2,
+                "sole": [
+                  14.5,
+                  29
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 4,
+            "ms": 110,
+            "hash": "4661d6290e0e1b6cc67da7200bfc6229edbf2da508db87db14b6b93b9a3ae30f",
+            "bounds": {
+              "x": 10,
+              "y": 1,
+              "w": 13,
+              "h": 29
+            },
+            "layerHashes": {
+              "Far thigh": "c88a1d5c84c8d40a6f30338e5e23a0910c70979fe6daefb073a2aa86e74bff17",
+              "Far shin": "f423fa2f1a6fdc9b12435e51617551f11ab7074478d920fc3ac6802b1924a808",
+              "Far boot": "b28f0acd145590ebc450ddc5f0c45c65bed479fd460c1abcbcdeca9c07036906",
+              "Far upper sleeve": "690e5dff4419a7cd11464ba79c8821547744eb340a2bfcecccb03108e65ffc17",
+              "Far forearm": "d0b9dae2f9acd37ea9310d7cf323b73ffd66eceae72feede5d4e92cce984ac0a",
+              "Far hand": "010550eade3fb4367b569dedd6168aec939a45e4b32e2b8ffa9fd2c26c6b08ac",
+              "Near thigh": "3a431ad4de067370b669c97aa2e3d890dcaaaffc5130fae6c00802836bd0ff44",
+              "Near shin": "a4fc4b7e250603653d158d3f52f618e047628e719e8bf9ff86e662c0d751648b",
+              "Near boot": "aed340e2222c80db1adbe9454385f38a24407e04e315ad3e561cef2490b0ed1e",
+              "Torso": "884722970668bb6d7a18def2b192a96b654d02276d4d140e4f5e8f688db26413",
+              "Neck": "c6cdf9143b1fc137fd365e4bc467c314e125eff1205e955233abfb1bf56e8cc0",
+              "Head": "b55ae89f5d577b39a5cd3e7dfc4317f839f438ad6b71f0e0fe58034cd1da35d4",
+              "Hair": "91bf26bbe448e1d5d622e302857ed181599c2900590a0b4b4b1c3a863fa45568",
+              "Near upper sleeve": "e6522210414368a7fa40e95c8673f64ec35a2c5fb59f7b10f3c15802669a25db",
+              "Near forearm": "929634e51e71e521fa3b93a62af3ac7e63c3f557337149ebbc9612f671adb3f4",
+              "Near hand": "9c2d50ac20f7f96b1d4d4982bb957e738f032baa807fcf5d1b6a719be583e070"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 3,
+                "sole": [
+                  12.5,
+                  29
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 5,
+            "ms": 90,
+            "hash": "41777b45dc8b3de31ada765f70f80e8b7eaeb8c5d8c52cd33498be28a54f781e",
+            "bounds": {
+              "x": 8,
+              "y": 2,
+              "w": 16,
+              "h": 27
+            },
+            "layerHashes": {
+              "Far thigh": "b57a6b996ba33217e5bba26276f6fc169a64b6e4744406048238d3000c23a9b6",
+              "Far shin": "c7d8c12d2a3eaf825710a1fed1953e9d0e1dcb8dfac2ad241d74b5e722b2b678",
+              "Far boot": "1b0b8f74f171a824a1d942be9b3fbaee5dd363b2485539a054ca0918ddc7353e",
+              "Far upper sleeve": "ac6aebfe336982b2f1a15a9f9b2d451eabb8543cdd174813924becd7ea800874",
+              "Far forearm": "658e38ca562ccdf99241d05589fcdb5c3c9c988f21ce322490508519275aa73c",
+              "Far hand": "f494c7f3ddc3db38fa764af6b52f4d21afd8570232365c19f9d5080124092a9b",
+              "Near thigh": "29887f3e37bf21d1ad95c4acb270acc243e198a1e08bf593bc0fa38bfae18ba4",
+              "Near shin": "dda351a32890c35685ad3b1df3fe99a144725d59a31705ac47e96c632238d278",
+              "Near boot": "de2599bf8946e23afb3adb70ca123ffe76e113b681ce272a2902cf1db83b7840",
+              "Torso": "5f9c696ecb6a6ac3f11feb7f0ee077d577f1c43b058c99e2e3f36398bba13f60",
+              "Neck": "682fce97dd47b954bf6c1902598fd57627c27fbbfcff2ff8283b3c1dc842f583",
+              "Head": "52cb0b2d1a874edcaef3bc876fd66defe41eaba16c8a6ccbb6810176b067f4e6",
+              "Hair": "b384d0c20f1796c09866dfe206bb3096a0045e28f76576a992f107c56f125db6",
+              "Near upper sleeve": "65c9edc7cbbf722faac99fb2dba6fd9a521c6a304270b3acec2a419534ccbc13",
+              "Near forearm": "341900fb8c72d8db9125d46dfef7c1f5f347879bd1f1ba9281d81f726fadece1",
+              "Near hand": "a0d7d00d8dfacdd168888619f1c393b13ad886389c56cb8a97b79bc157a41e33"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 0,
+                "sole": [
+                  20.5,
+                  28
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 6,
+            "ms": 110,
+            "hash": "783f8f8bddf5a44e1f43f11766f5554b234d1fd5e39c9f7bf3f28843f153bb4f",
+            "bounds": {
+              "x": 10,
+              "y": 3,
+              "w": 12,
+              "h": 26
+            },
+            "layerHashes": {
+              "Far thigh": "670a3f178a4344cd43cf2baaee4409cf77612980ea8476accfc92e1f36027e53",
+              "Far shin": "24dfbbc6a1799c38d6eb395b3aa6a3bfbeb6e5d728060059e812b4944168047b",
+              "Far boot": "440aecb75244630fbaa7677bd0462fde4e15e3c1c441e73a9b6e8fe862601697",
+              "Far upper sleeve": "e9fec621f27b7cd39e09708e61ae9eec1a7a83ff5da9c36bb7ea58173ba33414",
+              "Far forearm": "b5989a99c7ba6539ff6b8bb4f26c453a9fb093055bc90e4913d790cbff3e52a3",
+              "Far hand": "09e3132441149e5a64ea5b682e3bd316925912f02a2e19589c769d3a84b6ffc5",
+              "Near thigh": "d2aa8b7cbacec219f0bbb03ccebed75c1e51c36bdae637649f3253e2c25515fa",
+              "Near shin": "6867002a20295b83cd589646973616ff5d32c9e3841886ae3f9bf63a32e583d1",
+              "Near boot": "d0e3d826d9f7fc1fc741497e8f15dfc281d0690fe307d7957e30af64c914057c",
+              "Torso": "21d3ac59391f3875323a32bdc99bce8e41098c4b7717885b1dbb8cc9a00f849b",
+              "Neck": "9bb340d1775952ef57e6c0bdb265ac506fc978c0dfd43c88e39bdefe5d244444",
+              "Head": "315b1f6b5b9fa7ca60da6aef947cfb8ef1579dce688496316bfe62706c35d32e",
+              "Hair": "305676857f2e7a6c42c47700f081043d2e80e085b7790791d3d24dff9f67df96",
+              "Near upper sleeve": "4a43ed07d325e1b16a51752869bfbaa5fe91dbfedfdd0300ad49b5bd8d34e570",
+              "Near forearm": "1db8f8aa594584d0bd559abe024e4c3592d5e5bbeb30fb6b0b3d17072bf7ac6b",
+              "Near hand": "76550619c616e4c9ad0fc641df8fd26d43e3969a46d1b021c04e7442e8f8ce32"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 1,
+                "sole": [
+                  18.5,
+                  28
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 7,
+            "ms": 90,
+            "hash": "093ebf367b388316e97a709026ca02089897cc81789e07fcd653d7269903a45a",
+            "bounds": {
+              "x": 11,
+              "y": 2,
+              "w": 10,
+              "h": 27
+            },
+            "layerHashes": {
+              "Far thigh": "d8219076602681b2d0b51f02e48095947ec6037b8f3039fdeb3557b205fac7f3",
+              "Far shin": "30faf0ad738069765004c31a4602db41a92653fe6a2e97061bf0262b9c38dc21",
+              "Far boot": "239296a8866075682ca98026ba7e1538492bba9989bbc5f310f414659b302520",
+              "Far upper sleeve": "97e43630068dd58d9847f353aa0b429a5b9103472e56d2b921c4db146f254cc1",
+              "Far forearm": "a536cf8682ff76a64323c56d850c991a4db600502c2f1d53dde4632c82e0aeb8",
+              "Far hand": "ab734b8c1d019e30da64bd3ccf8cb9063be72fc04646a03104ae541b1ca3f7fe",
+              "Near thigh": "b592d4ef42f6dd1f4382b0736187675007866bec8be664963630a5235554d14a",
+              "Near shin": "d7e528a371ab984af0d25925987e5dc0e317e2cefc0e75783c7b0d152449a1a1",
+              "Near boot": "139fff20df3edb4b5c7991aa474c1415c74bd61a2fc5c9c193113ab63b4300ec",
+              "Torso": "5f9c696ecb6a6ac3f11feb7f0ee077d577f1c43b058c99e2e3f36398bba13f60",
+              "Neck": "682fce97dd47b954bf6c1902598fd57627c27fbbfcff2ff8283b3c1dc842f583",
+              "Head": "52cb0b2d1a874edcaef3bc876fd66defe41eaba16c8a6ccbb6810176b067f4e6",
+              "Hair": "b384d0c20f1796c09866dfe206bb3096a0045e28f76576a992f107c56f125db6",
+              "Near upper sleeve": "27e7b0250ce882392ab6559e1aa59f7bc91ee0db64cb1f6a0659c0b8f020229f",
+              "Near forearm": "e12e5c82790e7e54b5b81f85fad55f75730ed8d0fa706351e909aa6808019c50",
+              "Near hand": "4042a9f819f1992768f8a14bb6c6f48396d7f72337bdf0efd863d8d9b0761c83"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 2,
+                "sole": [
+                  16.5,
+                  28
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          },
+          {
+            "index": 8,
+            "ms": 110,
+            "hash": "213d2046db8960b3390ec5c317fa536f72797cd02a06e3e2d01f30221b26f80c",
+            "bounds": {
+              "x": 9,
+              "y": 1,
+              "w": 14,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "3c77061d9c2c36590896956617cb3461b100530591393f19f0f08df10443bd01",
+              "Far shin": "de65ce043cdfce696fc75153b98df565781d6898132e3893ac53db95af0cdeb7",
+              "Far boot": "07f81a07c35015e7a8c5c072ba8008869f0fd3c4f41b2b3503fef80e1e84780a",
+              "Far upper sleeve": "e4ef1fc71399ad00d3cb8342f05a468f4611027a6abc4cec3963707f6ba662c5",
+              "Far forearm": "e273de6b85a7d6c8729ba5494c0acf786e34bad413fffbcfb0669daa3276b737",
+              "Far hand": "bb987ab5c19b1c7f664596fa16f1d743ddf390926aeda73cca51c607ad676b55",
+              "Near thigh": "f51967b46c11ea4c7e903b17f0f15a3f7f25babd9b0e701f90cfb4e8b837060f",
+              "Near shin": "a337453380a7c0640624267ddb820303043c6c0b50c215021331cc2806c4b3da",
+              "Near boot": "f7f6277bf9334d348b2d59ef649d3f4cf0001a6c95d51ad103a8f6fd3104df21",
+              "Torso": "884722970668bb6d7a18def2b192a96b654d02276d4d140e4f5e8f688db26413",
+              "Neck": "c6cdf9143b1fc137fd365e4bc467c314e125eff1205e955233abfb1bf56e8cc0",
+              "Head": "b55ae89f5d577b39a5cd3e7dfc4317f839f438ad6b71f0e0fe58034cd1da35d4",
+              "Hair": "91bf26bbe448e1d5d622e302857ed181599c2900590a0b4b4b1c3a863fa45568",
+              "Near upper sleeve": "513c83a52f4f938c08d932478ea90439ae62dd8ef6407226bfbc6586ed37cee1",
+              "Near forearm": "5429f361a84026a2938bf5d9af934f4e091cd6a4e830c356e159864fecf4614a",
+              "Near hand": "0e67d85146fda59fe9173a4bc407edd46989e8554ab866e8f7f6ec66f134f6e5"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 3,
+                "sole": [
+                  14.5,
+                  28
+                ]
+              }
+            ],
+            "colors": [
+              "#232932",
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#e2b765",
+              "#f1cba0",
+              "#f1e1bf"
+            ]
+          }
+        ]
+      },
+      "up": {
+        "frames": [
+          {
+            "index": 0,
+            "ms": 500,
+            "hash": "407cd3019f9cc5f8abb0e38ac3e512c5ffee07d16f8d8d499797cd2b255d6cce",
+            "bounds": {
+              "x": 7,
+              "y": 2,
+              "w": 17,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "fd81e4b903b9edeb5b54626d334d63d2ff31ef6cd1c5d015dfeae840019daa67",
+              "Far shin": "26c6849d3eafc60b2993a6a4cc629d67004c25148cd4a6abc1d5b66e1bb3952f",
+              "Far boot": "2535fb7b6bf77489ac5571affbd837bf0e5b1058cae57c9281aa0701bdd4a084",
+              "Near thigh": "d682fc7d1ff9f5e9284489f0e626ed80f9a35e652435611ad807a940763d96a6",
+              "Near shin": "9809a0a3ec71d5ca9118b7eafd96d2bb58e4284cd33a33aa3537c4ac8a43579c",
+              "Near boot": "7d45dcf600a7d9b6b61d4e7130f1df0f5f5bd32f27a88d01c349a63cca7939fe",
+              "Far upper sleeve": "03ef0bd8d49048dca3bacf737d1760a1b25aa175a82ca237597e07aae1a84913",
+              "Far forearm": "e2c6b20ac42338c461e4a2eeb03ba613d48915306b2a74dfb6b65bb40833dd66",
+              "Far hand": "15a92610c0dc25dc44664d3a7eedace6881c2f65e113bf02487095e99c378ccb",
+              "Near upper sleeve": "caf540a2df809cc59ac0dd3638523be99f8b977b727f7df225e65ba02607fdf4",
+              "Near forearm": "3dd418c3e1057e1a7262a305c4cabe43c9548ab33dd136ab31dde8b66ca84be6",
+              "Near hand": "548d827138d9e2ebd3dc3997a94e9f4784214f67fed5e42f5fdbe4feb570b963",
+              "Torso": "dcd5c1452d41a7ce19bd995848b7e8df4033d7e22bb4f8715d8dc7a8747ae2d3",
+              "Neck": "cf6add6e9514813d69c492b7cfc9d81dffc0543d0a41e69cf692df3b78d19184",
+              "Head": "98eb91883bd6521b3e248f0617a7c306e0d83795e24cb2d784b118029a86f2d0",
+              "Hair": "253bac3f3e3c1342452161131596dc2821558033a5186692a8d466cef8ab4da5"
+            },
+            "contacts": [],
+            "colors": [
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 1,
+            "ms": 90,
+            "hash": "61ee5e513e458ba6626c128e506d510b75be80bdbf18ff4db18d8eed5c600c68",
+            "bounds": {
+              "x": 6,
+              "y": 2,
+              "w": 19,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "46b36b504a58e3c169561f8cc7e9b6faace3423c3635bbef9fa2b0b5fd18599b",
+              "Far shin": "ff29ba868793caa31559911e6cf2796ee934df52d877bbc62f72e9de487be4a3",
+              "Far boot": "2535fb7b6bf77489ac5571affbd837bf0e5b1058cae57c9281aa0701bdd4a084",
+              "Near thigh": "43e3a5ab7143806c67b43505b6b1b231fb613f1dab02bb0c8c7344f93770a855",
+              "Near shin": "4a57f4d9e9387bc7978d86263f9cd726ea53b6a4a3f293f89095e84b0d75abd4",
+              "Near boot": "6552a38ec1b08b0b7fd981d67523bf5bd57541bf602df943c5cccad592de5398",
+              "Far upper sleeve": "b5550da2084592f70ae4e03329aca587227d98e4309482400ac0cde55158e775",
+              "Far forearm": "1375d168374712d77fc4099064de502f9183aa33f89e3268c924e5d619a9e5f8",
+              "Far hand": "6a69f7f17607a40eb723a8ced9acb8d8734d35c72417323391d55b67e76b1ec3",
+              "Near upper sleeve": "85aa0955079b3968d33aacb229f527d9901c17f1ef1657a0fcca56c0da04dd4b",
+              "Near forearm": "920994cc6742f1a97b56d91ae95edac75f2c2966b1a5db7fbf39db5fa1fdac33",
+              "Near hand": "26e03383adecce75ab89088aad8b0316ccf778b78adbb232f2cc544592b05be3",
+              "Torso": "dcd5c1452d41a7ce19bd995848b7e8df4033d7e22bb4f8715d8dc7a8747ae2d3",
+              "Neck": "cf6add6e9514813d69c492b7cfc9d81dffc0543d0a41e69cf692df3b78d19184",
+              "Head": "98eb91883bd6521b3e248f0617a7c306e0d83795e24cb2d784b118029a86f2d0",
+              "Hair": "253bac3f3e3c1342452161131596dc2821558033a5186692a8d466cef8ab4da5"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 0,
+                "sole": [
+                  12,
+                  24
+                ]
+              }
+            ],
+            "colors": [
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#7b8080",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 2,
+            "ms": 110,
+            "hash": "e4849b3291a635351673820049430c9b554695e86f55dafc44cb1976292845f4",
+            "bounds": {
+              "x": 7,
+              "y": 3,
+              "w": 17,
+              "h": 26
+            },
+            "layerHashes": {
+              "Far thigh": "ec5b1ac145d05f398fd193cef35295200a2723098c3e6555de4dacc01cf88bbc",
+              "Far shin": "2d5163bb6c6015ce1854eb9d4d0c4cbd23b71caf5a6b2fef0b142d715592bde6",
+              "Far boot": "80764e1332f7241f9e65b71412369cf12f6509c0c09b86d423d6a71e84871fe0",
+              "Near thigh": "a6e500a933a22847e44b9dc2a1d6912971b6edbf9078432cd2aa089e77251f90",
+              "Near shin": "b6a85a22499a0ad18d0c1038d8bdf6c3c66c77b9744886c8626a70b05eb4613c",
+              "Near boot": "76a9fbacf19e89bb310e64032b996778301fb254620e0e35c8207177d2809ae1",
+              "Far upper sleeve": "8cc3c421127a6215870ff072969d5b629f3abb5fda299bc0873567a705840ede",
+              "Far forearm": "3b9dd16b40d244c351058e5ccb2dd7ce25f7bcca7772b78a93629d369a8af75f",
+              "Far hand": "15a92610c0dc25dc44664d3a7eedace6881c2f65e113bf02487095e99c378ccb",
+              "Near upper sleeve": "6cb565d95df59060e07cf4700ff8806fbe9d0d11c8a2de8bb06282439aa8b8c7",
+              "Near forearm": "657ca952d9cb0fe7fcafa97fa7d60440a713856fb046fe89884ffbc09022078a",
+              "Near hand": "b6dd4ff32150b6e5f9d376926cb460b7a5c056f781a2d746c5d7253c50d9de92",
+              "Torso": "d34b3d37c32888443bae126f84fef5a6a90bb526677fcb1e907903ea2987c297",
+              "Neck": "189a3ca140c500c37709e5bcf4d21968d090ac3b51ac20cb9bf005345c2f7525",
+              "Head": "b55b4fe0750b873433aa432f0972f6da4e7e3d8580a73bea937d5180de532e53",
+              "Hair": "6211aa5bab9146047a1b24a8f0b75389715190f5f4f17382cae17baaf261204a"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 1,
+                "sole": [
+                  12,
+                  26
+                ]
+              }
+            ],
+            "colors": [
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 3,
+            "ms": 90,
+            "hash": "5885d7686aef3b478f7754b7307bbd6568c8fea8495e041ab820ce2cd7e93a93",
+            "bounds": {
+              "x": 7,
+              "y": 2,
+              "w": 17,
+              "h": 27
+            },
+            "layerHashes": {
+              "Far thigh": "ba2d0be0bc0c18c78829a24f28131c7101713e5e5824a86e34f3449eb44619d3",
+              "Far shin": "7ede8065318336b6020f0c0d8178bff5805ef03d3ef52e330258021096bc25b2",
+              "Far boot": "3b45e064e379a8bd8dd00a5e2992265c0af0063cdc56845d463a50eac2a911fe",
+              "Near thigh": "d682fc7d1ff9f5e9284489f0e626ed80f9a35e652435611ad807a940763d96a6",
+              "Near shin": "9809a0a3ec71d5ca9118b7eafd96d2bb58e4284cd33a33aa3537c4ac8a43579c",
+              "Near boot": "475d11e285b5fbc9fc49f498db5b02ddc2bc5bd0f6af74ca28bee066e298b4a8",
+              "Far upper sleeve": "2ee4db573e12cbf7b2330ac495ac1616a527ffa76a894e03b26d2be6b5d63b18",
+              "Far forearm": "3b9dd16b40d244c351058e5ccb2dd7ce25f7bcca7772b78a93629d369a8af75f",
+              "Far hand": "15a92610c0dc25dc44664d3a7eedace6881c2f65e113bf02487095e99c378ccb",
+              "Near upper sleeve": "852139a290fc86d7739d9eb0f2dc8a6183b2d48ca4181a5a9e0fd270370adb72",
+              "Near forearm": "ca8afba0ea9fa16610ac1a90b2fb1212d6d2cd4f5545b26455ed4462855fabd7",
+              "Near hand": "cd9512f8f34705bf3ad9ff5fe142a305820a54f46be79e7b06ce61d536e6728b",
+              "Torso": "dcd5c1452d41a7ce19bd995848b7e8df4033d7e22bb4f8715d8dc7a8747ae2d3",
+              "Neck": "cf6add6e9514813d69c492b7cfc9d81dffc0543d0a41e69cf692df3b78d19184",
+              "Head": "98eb91883bd6521b3e248f0617a7c306e0d83795e24cb2d784b118029a86f2d0",
+              "Hair": "253bac3f3e3c1342452161131596dc2821558033a5186692a8d466cef8ab4da5"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 2,
+                "sole": [
+                  12,
+                  28
+                ]
+              }
+            ],
+            "colors": [
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 4,
+            "ms": 110,
+            "hash": "be455ea3d85022e45fd46f65e0f544f3fd5401063200ad05b9433bce46f31d79",
+            "bounds": {
+              "x": 7,
+              "y": 1,
+              "w": 17,
+              "h": 29
+            },
+            "layerHashes": {
+              "Far thigh": "bb364458193cd5e1d4d58718ee4e0816157a917302a43b7aa97538309cda5160",
+              "Far shin": "a8f5719f6f922e92199e5bf41f3701655d6df84053787024fbe6b65fd90769f4",
+              "Far boot": "f6ec79dcb47331242846019cf85c8e8837252e515d9d9b98e3ab8ea07fc52e2b",
+              "Near thigh": "2d680adcd99e20cd044a3786be3d7441672d4a8a5968abf7c06aed494fa45b4b",
+              "Near shin": "e7f38bd6403b55efdb02bc04ea2b182f9238835c282155b0656c69dfe126fc16",
+              "Near boot": "0a05af287b9afd6d3c5144eae6b04b8a319e3fbfc367d0d17612530bd784581b",
+              "Far upper sleeve": "f719d8afc5f31332b1538fd0e9af3186161a441cecc10800d593fb08c966f034",
+              "Far forearm": "3b9dd16b40d244c351058e5ccb2dd7ce25f7bcca7772b78a93629d369a8af75f",
+              "Far hand": "15a92610c0dc25dc44664d3a7eedace6881c2f65e113bf02487095e99c378ccb",
+              "Near upper sleeve": "e21ecd86e723ad144f9a9ada1fccbdbe94938cb20ba3ee288aba7ab0eb9219ac",
+              "Near forearm": "f9fc6cabc84e70fefc11671660122802f87860aecd497b1237295b91b8af36b8",
+              "Near hand": "921f68ee6975a622340178dd5db177200ecbdf5ffadd8abf299aaf9001dfd672",
+              "Torso": "7d0e7caaad6d38bbf19e20577cfca8a99fdd390a68502781de4b76fd68eb85c9",
+              "Neck": "60aef6d049ab25da0b2b5644e3684b69ee08e2675283e82e96b09eebd71f3700",
+              "Head": "8d54128b25b92efcbc63d83a5eb80ef32a62e8bf0848eb2c70af27915e8fa7fd",
+              "Hair": "422375e538ec22daadba2f25970e4b063de6f4c2ad6d43e44de2fa705000d69e"
+            },
+            "contacts": [
+              {
+                "role": "near",
+                "phase": 3,
+                "sole": [
+                  12,
+                  29
+                ]
+              }
+            ],
+            "colors": [
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 5,
+            "ms": 90,
+            "hash": "c0f510af2861f1ba2c4e61afcf35649d4539a9293a4e8553caef80236611a7cb",
+            "bounds": {
+              "x": 6,
+              "y": 2,
+              "w": 19,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "3b43734b72a5c6063d72c7c8e2f71cbfbd6c1c79e23911c23332013d9ee7da27",
+              "Far shin": "67b7e94fa8ee4a13a051115227c4a08ebe381ba08bea7d2398a6340b7b268d62",
+              "Far boot": "6874a5ced92c1709f0574e2ef1fa558aec1e3c0583249272bd92259fbe72518d",
+              "Near thigh": "ab165e5def09e7232e1121711f6aad0bdcceae3dbc027f150ab6867f47f2ab4f",
+              "Near shin": "769f41399c6ec1d37f6b1fb72038ff9fe4f3cba983353f21b679eb9d84b371c9",
+              "Near boot": "0a05af287b9afd6d3c5144eae6b04b8a319e3fbfc367d0d17612530bd784581b",
+              "Far upper sleeve": "c7b599e8fae7fe29dd8313068ade45d3785d86b45f877a5d0ddf81083a319367",
+              "Far forearm": "de58a03c80bf360f9bdafa926f6fb8ac0b57f2c103741cd737d00486a3550f31",
+              "Far hand": "3989cd354ec5e5697ef5c2405cdda9e453ec1cc4826a940ac3df231c799e4bf4",
+              "Near upper sleeve": "21297822856c40fcd09a43f62185e154c5ef708078abdc82850ac850a2c17c4e",
+              "Near forearm": "32c3a31eec4182420e71d3407f0280c1c14c18a67935178c0e58a90093568f35",
+              "Near hand": "4e6d10a6bf241e4554bde05fd3c32ddf724293cf06d6c2161c5ed61be3591c76",
+              "Torso": "dcd5c1452d41a7ce19bd995848b7e8df4033d7e22bb4f8715d8dc7a8747ae2d3",
+              "Neck": "cf6add6e9514813d69c492b7cfc9d81dffc0543d0a41e69cf692df3b78d19184",
+              "Head": "98eb91883bd6521b3e248f0617a7c306e0d83795e24cb2d784b118029a86f2d0",
+              "Hair": "253bac3f3e3c1342452161131596dc2821558033a5186692a8d466cef8ab4da5"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 0,
+                "sole": [
+                  18,
+                  24
+                ]
+              }
+            ],
+            "colors": [
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 6,
+            "ms": 110,
+            "hash": "609e2d8d660dc396eb94091c743e43b17d6b8c7ba05b29f6c3fdf214feb058de",
+            "bounds": {
+              "x": 7,
+              "y": 3,
+              "w": 17,
+              "h": 26
+            },
+            "layerHashes": {
+              "Far thigh": "67b7e94fa8ee4a13a051115227c4a08ebe381ba08bea7d2398a6340b7b268d62",
+              "Far shin": "c642ab0781784babd804fcd41f593b5406872ddae5c8a3def119282a80f36776",
+              "Far boot": "93545fe646c56276aedbc49ad21c5696bb709ab2c8b70ed7ad15c0cce58031e4",
+              "Near thigh": "ac2bfecf6fca8ef8a3c1332a1e1779840696aeca75ca7005eaefdf97f8e16f05",
+              "Near shin": "36bf0b9544c4a28ae2b4d52b25c14e218f31dd31f7755133feadacc566a1a40a",
+              "Near boot": "27250472e2daf7b36fe45652759d65ff00daf2ed72de833faa140b9500da18be",
+              "Far upper sleeve": "7bb5d1dcc70ca61fa42220a2e4ef0ea53adf0b55083f6b9ef90a889e3ddbf1b4",
+              "Far forearm": "4904e5c20cc884239f7aa4b2ccc921779a81c17b5e59f36d4b381a8e04629d37",
+              "Far hand": "af276b16dbb3ac663626210d2ed618e246d8115dada7d0ba6ebb60367786500c",
+              "Near upper sleeve": "7320aaaf1c9494286b4a98bffe3463494706d95fd8b92a4e68452a7b918b00a6",
+              "Near forearm": "9f2e1c3b0fe0bfbbfb246b76516268b59baa115c72b0475ece2402b606ac78be",
+              "Near hand": "548d827138d9e2ebd3dc3997a94e9f4784214f67fed5e42f5fdbe4feb570b963",
+              "Torso": "d34b3d37c32888443bae126f84fef5a6a90bb526677fcb1e907903ea2987c297",
+              "Neck": "189a3ca140c500c37709e5bcf4d21968d090ac3b51ac20cb9bf005345c2f7525",
+              "Head": "b55b4fe0750b873433aa432f0972f6da4e7e3d8580a73bea937d5180de532e53",
+              "Hair": "6211aa5bab9146047a1b24a8f0b75389715190f5f4f17382cae17baaf261204a"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 1,
+                "sole": [
+                  18,
+                  26
+                ]
+              }
+            ],
+            "colors": [
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 7,
+            "ms": 90,
+            "hash": "a6cf6e946e098afb339a2a4a115c5e923bde9a54f1bc739764c4b3f54982d813",
+            "bounds": {
+              "x": 7,
+              "y": 2,
+              "w": 17,
+              "h": 27
+            },
+            "layerHashes": {
+              "Far thigh": "46b36b504a58e3c169561f8cc7e9b6faace3423c3635bbef9fa2b0b5fd18599b",
+              "Far shin": "26c6849d3eafc60b2993a6a4cc629d67004c25148cd4a6abc1d5b66e1bb3952f",
+              "Far boot": "50e10618e97014f53878cb3470f709417c2c429b5843fd0325b99b4b7045e65a",
+              "Near thigh": "060587b4f1c94105cc8f3a2c0e12f645ba25e94a69b1a77913d8e0388683b98c",
+              "Near shin": "dc802fa726c09efdd02a300674375295d1fb8efe9c9a2fb35f7ee9c8b1b51ef1",
+              "Near boot": "de7da8ec6f6645921954a5bf5d1fd85999d25dabd1a908889b91fe66a9466fab",
+              "Far upper sleeve": "fc82e0014c4a94767a97c15ab2930dd9f628763441d40f92fe7ee90bb80bb4c9",
+              "Far forearm": "4adbfd324b5a6b5d68bfc139728127138a0c2851e3ca3eb457e0ee101efa5705",
+              "Far hand": "7b20e9df615aecb412fd3c77cb7251becdb2a578751cd576f94ed82278e57125",
+              "Near upper sleeve": "c4e1897849dbb7efe4e430cfcda43214e530d3aaba8b6b13247a9d7863b0b547",
+              "Near forearm": "9f2e1c3b0fe0bfbbfb246b76516268b59baa115c72b0475ece2402b606ac78be",
+              "Near hand": "548d827138d9e2ebd3dc3997a94e9f4784214f67fed5e42f5fdbe4feb570b963",
+              "Torso": "dcd5c1452d41a7ce19bd995848b7e8df4033d7e22bb4f8715d8dc7a8747ae2d3",
+              "Neck": "cf6add6e9514813d69c492b7cfc9d81dffc0543d0a41e69cf692df3b78d19184",
+              "Head": "98eb91883bd6521b3e248f0617a7c306e0d83795e24cb2d784b118029a86f2d0",
+              "Hair": "253bac3f3e3c1342452161131596dc2821558033a5186692a8d466cef8ab4da5"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 2,
+                "sole": [
+                  18,
+                  28
+                ]
+              }
+            ],
+            "colors": [
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0"
+            ]
+          },
+          {
+            "index": 8,
+            "ms": 110,
+            "hash": "3e64850482644685f6c3014537700e183e9e428f3b2aa71cc0a535d5f872efb1",
+            "bounds": {
+              "x": 7,
+              "y": 1,
+              "w": 17,
+              "h": 29
+            },
+            "layerHashes": {
+              "Far thigh": "21252d6ebe0b7dfbecdf0fd4467c5453be2df921e5998e8582ce963101b2da2d",
+              "Far shin": "3b27227e841a112087460b2a1ac6387b0ba7f680d39b22542c675dacfbc6989a",
+              "Far boot": "2535fb7b6bf77489ac5571affbd837bf0e5b1058cae57c9281aa0701bdd4a084",
+              "Near thigh": "3bdbf941b2016aed532a850da525467935eaba20c76116d1ef33baf3e5eb091f",
+              "Near shin": "0535783c890c581584ddd045dca2bf03298eb118017ecd05a22d2f73e5913ec2",
+              "Near boot": "77073c3f95b3e7dc67e20f1cea4965b9a8b17dc89c80771eb726e858fc90dc28",
+              "Far upper sleeve": "b8bea10d69ee0aabb3b40216bd4e2fc0007a88be34cdf7a3f8ce133be958ae0d",
+              "Far forearm": "b9b6cf9fee36991e6bbe8cf434fdd175d55572fe3733f0f699f56df47b41ae4e",
+              "Far hand": "05d6970f2d0abb83687786cf1166e4fe9803463696338396d63f5eccae9fc271",
+              "Near upper sleeve": "d2222843687d5bedbaaf804b5c8183a3d5dd989b08e9e18593ac95f2fe45d39b",
+              "Near forearm": "9f2e1c3b0fe0bfbbfb246b76516268b59baa115c72b0475ece2402b606ac78be",
+              "Near hand": "548d827138d9e2ebd3dc3997a94e9f4784214f67fed5e42f5fdbe4feb570b963",
+              "Torso": "7d0e7caaad6d38bbf19e20577cfca8a99fdd390a68502781de4b76fd68eb85c9",
+              "Neck": "60aef6d049ab25da0b2b5644e3684b69ee08e2675283e82e96b09eebd71f3700",
+              "Head": "8d54128b25b92efcbc63d83a5eb80ef32a62e8bf0848eb2c70af27915e8fa7fd",
+              "Hair": "422375e538ec22daadba2f25970e4b063de6f4c2ad6d43e44de2fa705000d69e"
+            },
+            "contacts": [
+              {
+                "role": "far",
+                "phase": 3,
+                "sole": [
+                  18,
+                  29
+                ]
+              }
+            ],
+            "colors": [
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#52575c",
+              "#6c8390",
+              "#79563f",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0"
+            ]
+          }
+        ]
+      }
+    },
+    "traveler": {
+      "down": {
+        "frames": [
+          {
+            "index": 0,
+            "ms": 500,
+            "hash": "2b38cfe11ff24617c9f6018530b614f66148977b86e86b661786c06355a0647f",
+            "bounds": {
+              "x": 8,
+              "y": 2,
+              "w": 15,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "d682fc7d1ff9f5e9284489f0e626ed80f9a35e652435611ad807a940763d96a6",
+              "Far shin": "9809a0a3ec71d5ca9118b7eafd96d2bb58e4284cd33a33aa3537c4ac8a43579c",
+              "Far boot": "ff287fe1cd358ffcce9eff5e4595212a0f54ea3a40581f66bfe34980a41d3155",
+              "Near thigh": "fd81e4b903b9edeb5b54626d334d63d2ff31ef6cd1c5d015dfeae840019daa67",
+              "Near shin": "26c6849d3eafc60b2993a6a4cc629d67004c25148cd4a6abc1d5b66e1bb3952f",
+              "Near boot": "c81678e7081affb7ad73fc0137b08dc2718d753baef1065ac4e9747bf2d22193",
+              "Far upper sleeve": "d1a3a77bfeda50a96c6a91fb34eec1e07a6ae560131d284c9aaf4037fcc5c432",
+              "Far forearm": "9831b07a8ae178e7f4d1d895f16111f735ff6f9979af1eaff82b4681fcc20a91",
+              "Far hand": "512a9346cc48ccaec9016921615c19be27201718093d33c06381781f2cff0079",
+              "Torso": "9639a462021e5bdaf774845374110424b6da59be8b630ddde9730b2343ba153e",
+              "Neck": "9136af19f7a9f25157235aad2100254b366d6a6fa6ed9092434548778a172228",
+              "Head": "87f4ea5afd80410b265cbf65a0f45fc7d3dc51bcb40808e60cd4c0ff2394344d",
+              "Hair": "085d0603725d8aabda4c5f8c8382635953ea4fea2a8dbb8392c7b1368a127c73",
+              "Near upper sleeve": "1402ea844600e42b9b64a74fc67e5656b7499e7e3a375b606df01f2ddd1fcb47",
+              "Near forearm": "4ab7ae2bd8d315b22482f15f2a1251eff76c849b6b3bde2e0902e85aa193016b",
+              "Near hand": "d3c5a8f4bb1a1f0dfa868b6f55ffbcaa084c77d5e2894b816107f4f47fa0ef87"
+            },
+            "contacts": [],
+            "colors": [
+              "#302b2b",
+              "#33374b",
+              "#405d3b",
+              "#4d556c",
+              "#514036",
+              "#638044",
+              "#6c8390",
+              "#79563f",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0"
+            ]
+          }
+        ]
+      },
+      "left": {
+        "frames": [
+          {
+            "index": 0,
+            "ms": 500,
+            "hash": "61d1ae5f7c523cc2fec653d3117d60140769306276b400076b2da94a4209c809",
+            "bounds": {
+              "x": 9,
+              "y": 2,
+              "w": 13,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "6fe9ca334ac328888bc778132c55c872b260c70c29f4dc0c36de9314883096e1",
+              "Far shin": "5c6342b3531b5a3447d3f79772e55bed0d57c514100953a427b2bcab1ec8255d",
+              "Far boot": "fae2a54e2ca88b61494a4e74095df12f3eb5ca4357d5cb37535e1dbc65c56998",
+              "Far upper sleeve": "4bf23123cd1d3359f8bac70a8fac4d99e1c21a22f8d2fcb4b6044cdf5136774e",
+              "Far forearm": "288db0bff8b029453bbc1cfd1f993057148479c90bb6114ce70c7bd07be456ce",
+              "Far hand": "0962ed58c85e1d3dc20347d13df942949f1a62e35d2be514fe503f2b8a348cf1",
+              "Near thigh": "70d2d0b7b7ced7af9acdc0976f2b8cdb2cd0c02a30648da90e7c725c557e1928",
+              "Near shin": "2d5163bb6c6015ce1854eb9d4d0c4cbd23b71caf5a6b2fef0b142d715592bde6",
+              "Near boot": "790959b639d83d7f46180ca0cc7e3cc536df0c6555deb8723f15ddd34c767f24",
+              "Torso": "9a37e906abb5c45fe145590c9689ecb49686feeeaf5c288bca4745090d8cd957",
+              "Neck": "9136af19f7a9f25157235aad2100254b366d6a6fa6ed9092434548778a172228",
+              "Head": "dfa990e1ac362740ce7dec1facf1aa6658e09a6a5d848d3cdda7a2a92ceddc54",
+              "Hair": "cc0f97617008cd7806ffccaebc3e904a915566e831f7e7b57f91237f6aa0ee92",
+              "Near upper sleeve": "a795a5e776afaacdd3c6751bb46e4c0dd28a0125d1b8e9223ec660ffc09c64cc",
+              "Near forearm": "ac54d78e75d38032122cb8b46145bf317e3c80094f6ed1f540b9f6d3776a6c74",
+              "Near hand": "fb7678aaed701e5bf2487f5f3b91bf56db334b81a0c66afcd412f633899d023f"
+            },
+            "contacts": [],
+            "colors": [
+              "#302b2b",
+              "#33374b",
+              "#405d3b",
+              "#4d556c",
+              "#514036",
+              "#638044",
+              "#6c8390",
+              "#79563f",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0"
+            ]
+          }
+        ]
+      },
+      "right": {
+        "frames": [
+          {
+            "index": 0,
+            "ms": 500,
+            "hash": "ae284de3e597f46ff0d963c28e204d09dc7e62af9b364d98b6b47336a3b669bb",
+            "bounds": {
+              "x": 10,
+              "y": 2,
+              "w": 13,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "88272c2335047da67bd7c5f0a165460cd13b7276e48d9b474049162b20c29873",
+              "Far shin": "2d5163bb6c6015ce1854eb9d4d0c4cbd23b71caf5a6b2fef0b142d715592bde6",
+              "Far boot": "8535db8ca08de7bb9174f2daea9ea41427640703ef2ee66ee1acfa7fe210ef8e",
+              "Far upper sleeve": "b7502ee48c85b20324ea17b5461ff48239950861cd22f7e54b377123bfc6a659",
+              "Far forearm": "4dea91cf3c6037129d2e02ac9dfe503f0a72f7cfe3b7b1c960a0464c100f8b45",
+              "Far hand": "d3c5a8f4bb1a1f0dfa868b6f55ffbcaa084c77d5e2894b816107f4f47fa0ef87",
+              "Near thigh": "0a7c8b6ab3e197d74b753be705068164e23b3571324632491e5d42f61ff4f741",
+              "Near shin": "5c6342b3531b5a3447d3f79772e55bed0d57c514100953a427b2bcab1ec8255d",
+              "Near boot": "f2b8c9ddf6abb55ad5cc1c4364af72e2d7f4db6dd2fec90a81de5b485b14bb2e",
+              "Torso": "2d21ab4441227bbb489267f96825f03325bc0ee2218cde7592d06c3a4d7aff71",
+              "Neck": "dd85e86948b62ec4ade6bbb5b245196fef04e34b154d03f8daa444e87ba9bd43",
+              "Head": "9bc9e7031bff00ee7c5f6a7a7b6c9c4564004c8f70fd053ef8d28866f2d0b59a",
+              "Hair": "6c4fbbcf5d32f5dfce4e89dee881cc9ba51800e2d9647500a7dd92938407aecb",
+              "Near upper sleeve": "dcc4491b407bd203d55934e669abf6a081cec26d6c088154aee3a5f9cb154e98",
+              "Near forearm": "b86b8fe518a70aa22a8ffbf019959ed7c8e894f0919f7123b411bd99266817ff",
+              "Near hand": "6cd4ed587152a203eed2d641ea2fde2477e179ed7bae1a569a7bfbd04cbefc6b"
+            },
+            "contacts": [],
+            "colors": [
+              "#302b2b",
+              "#33374b",
+              "#405d3b",
+              "#4d556c",
+              "#514036",
+              "#638044",
+              "#6c8390",
+              "#79563f",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0"
+            ]
+          }
+        ]
+      },
+      "up": {
+        "frames": [
+          {
+            "index": 0,
+            "ms": 500,
+            "hash": "bfaf18748db29da1bd3293d6de295a861619dc6f592136b533c19622894b543f",
+            "bounds": {
+              "x": 8,
+              "y": 2,
+              "w": 15,
+              "h": 28
+            },
+            "layerHashes": {
+              "Far thigh": "fd81e4b903b9edeb5b54626d334d63d2ff31ef6cd1c5d015dfeae840019daa67",
+              "Far shin": "26c6849d3eafc60b2993a6a4cc629d67004c25148cd4a6abc1d5b66e1bb3952f",
+              "Far boot": "2535fb7b6bf77489ac5571affbd837bf0e5b1058cae57c9281aa0701bdd4a084",
+              "Near thigh": "d682fc7d1ff9f5e9284489f0e626ed80f9a35e652435611ad807a940763d96a6",
+              "Near shin": "9809a0a3ec71d5ca9118b7eafd96d2bb58e4284cd33a33aa3537c4ac8a43579c",
+              "Near boot": "7d45dcf600a7d9b6b61d4e7130f1df0f5f5bd32f27a88d01c349a63cca7939fe",
+              "Far upper sleeve": "1402ea844600e42b9b64a74fc67e5656b7499e7e3a375b606df01f2ddd1fcb47",
+              "Far forearm": "4ab7ae2bd8d315b22482f15f2a1251eff76c849b6b3bde2e0902e85aa193016b",
+              "Far hand": "d3c5a8f4bb1a1f0dfa868b6f55ffbcaa084c77d5e2894b816107f4f47fa0ef87",
+              "Near upper sleeve": "d1a3a77bfeda50a96c6a91fb34eec1e07a6ae560131d284c9aaf4037fcc5c432",
+              "Near forearm": "9831b07a8ae178e7f4d1d895f16111f735ff6f9979af1eaff82b4681fcc20a91",
+              "Near hand": "512a9346cc48ccaec9016921615c19be27201718093d33c06381781f2cff0079",
+              "Torso": "2311266242e588d1183bae90843bdfdb3f1cd0c10881ce18356d620470b48c48",
+              "Neck": "9136af19f7a9f25157235aad2100254b366d6a6fa6ed9092434548778a172228",
+              "Head": "2a7b7b289b7ecf78d0901a6f1360cd13c296075313707e5b94654adea69bdca4",
+              "Hair": "dea9423d4cf862d844388af53f44c0529d437367cc2c3c83b1dc0aa54b507cb0"
+            },
+            "contacts": [],
+            "colors": [
+              "#302b2b",
+              "#33374b",
+              "#4d556c",
+              "#514036",
+              "#6c8390",
+              "#79563f",
+              "#ad7950",
+              "#adc3c1",
+              "#b57557",
+              "#db9c73",
+              "#f1cba0"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "walkTiming": [
+    90,
+    110,
+    90,
+    110,
+    90,
+    110,
+    90,
+    110
+  ],
+  "nominalWalkSpeed": 20
+}

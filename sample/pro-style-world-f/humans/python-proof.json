@@ -1,0 +1,58 @@
+{
+  "gifFramesExact": 32,
+  "neutralPngsExact": 8,
+  "nearest4xExact": true,
+  "durationExact": true,
+  "paletteAndAlphaExact": true,
+  "nominalSupportTrajectory": [
+    {
+      "direction": "down",
+      "role": "near",
+      "authoredSupportFrames": 4,
+      "nominalProjectedDriftPx": 0.2
+    },
+    {
+      "direction": "down",
+      "role": "far",
+      "authoredSupportFrames": 4,
+      "nominalProjectedDriftPx": 0.2
+    },
+    {
+      "direction": "left",
+      "role": "near",
+      "authoredSupportFrames": 4,
+      "nominalProjectedDriftPx": 0.2
+    },
+    {
+      "direction": "left",
+      "role": "far",
+      "authoredSupportFrames": 4,
+      "nominalProjectedDriftPx": 0.2
+    },
+    {
+      "direction": "right",
+      "role": "near",
+      "authoredSupportFrames": 4,
+      "nominalProjectedDriftPx": 0.2
+    },
+    {
+      "direction": "right",
+      "role": "far",
+      "authoredSupportFrames": 4,
+      "nominalProjectedDriftPx": 0.2
+    },
+    {
+      "direction": "up",
+      "role": "near",
+      "authoredSupportFrames": 4,
+      "nominalProjectedDriftPx": 0.8
+    },
+    {
+      "direction": "up",
+      "role": "far",
+      "authoredSupportFrames": 4,
+      "nominalProjectedDriftPx": 0.8
+    }
+  ],
+  "scope": "Isolated authored sole trajectory at 20 px/s, not visible occlusion or actual engine travel. Rear projected drift 0.8 px exceeds 0.5 target; no sliding-free claim."
+}
