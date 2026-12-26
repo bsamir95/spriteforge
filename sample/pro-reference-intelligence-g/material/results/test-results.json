@@ -1,0 +1,3142 @@
+{
+  "manifestSha256": "11278c61a3929f20ffcdcf5d34ad2e3707474afe5f716548de5cc6bb28cfe940",
+  "selectionSha256": "0f8a5c7ce2d8f6f21b62c5ebeb38eeaeaac7736796b3aa54b33b77056c1c3b8b",
+  "programSha256": "2a7a504f6e30048f108b05927589745191625289b5daa2e8a7cbd913d0aed207",
+  "testImages": 10,
+  "results": {
+    "color-only": {
+      "params": null,
+      "aggregate": {
+        "material": 12125,
+        "unsupported": 6338,
+        "unassessed": 73967,
+        "correct": 0,
+        "incorrectMaterial": 0,
+        "falseUnsupported": 0,
+        "acceptedUnassessed": 0,
+        "marks": 40,
+        "precision": null,
+        "coverage": 0.0,
+        "correctCoverage": 0.0,
+        "knownUnsupportedFalseAccept": 0.0,
+        "unassessedAcceptedFraction": 0.0,
+        "conservativeAcceptedPrecisionFloor": null,
+        "mixedUnsupportedFalseAccept": 0.0,
+        "classes": [
+          {
+            "class": "wood",
+            "n": 3429,
+            "recall": 0.0
+          },
+          {
+            "class": "stone",
+            "n": 3129,
+            "recall": 0.0
+          },
+          {
+            "class": "vegetation",
+            "n": 4601,
+            "recall": 0.0
+          },
+          {
+            "class": "cloth",
+            "n": 44,
+            "recall": 0.0
+          },
+          {
+            "class": "metal",
+            "n": 922,
+            "recall": 0.0
+          },
+          {
+            "class": "ceramic",
+            "n": 0,
+            "recall": null
+          }
+        ]
+      },
+      "perAuthor": {
+        "alexs-assets": {
+          "material": 526,
+          "unsupported": 130,
+          "unassessed": 352,
+          "correct": 0,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 18,
+          "precision": null,
+          "coverage": 0.0,
+          "correctCoverage": 0.0,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.0,
+          "conservativeAcceptedPrecisionFloor": null,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 0,
+              "recall": null
+            },
+            {
+              "class": "stone",
+              "n": 0,
+              "recall": null
+            },
+            {
+              "class": "vegetation",
+              "n": 0,
+              "recall": null
+            },
+            {
+              "class": "cloth",
+              "n": 44,
+              "recall": 0.0
+            },
+            {
+              "class": "metal",
+              "n": 482,
+              "recall": 0.0
+            },
+            {
+              "class": "ceramic",
+              "n": 0,
+              "recall": null
+            }
+          ]
+        },
+        "spriteforge-f-internal-scene": {
+          "material": 11599,
+          "unsupported": 6208,
+          "unassessed": 73615,
+          "correct": 0,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 22,
+          "precision": null,
+          "coverage": 0.0,
+          "correctCoverage": 0.0,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.0,
+          "conservativeAcceptedPrecisionFloor": null,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 3429,
+              "recall": 0.0
+            },
+            {
+              "class": "stone",
+              "n": 3129,
+              "recall": 0.0
+            },
+            {
+              "class": "vegetation",
+              "n": 4601,
+              "recall": 0.0
+            },
+            {
+              "class": "cloth",
+              "n": 0,
+              "recall": null
+            },
+            {
+              "class": "metal",
+              "n": 440,
+              "recall": 0.0
+            },
+            {
+              "class": "ceramic",
+              "n": 0,
+              "recall": null
+            }
+          ]
+        }
+      },
+      "perImage": [
+        {
+          "material": 146,
+          "unsupported": 0,
+          "unassessed": 44,
+          "correct": 0,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 146,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-steel-shield",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/shield",
+          "marksByClass": {
+            "metal": [
+              [
+                7,
+                6
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "material": 114,
+          "unsupported": 0,
+          "unassessed": 76,
+          "correct": 0,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 114,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-steel-helmet",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/helmet",
+          "marksByClass": {
+            "metal": [
+              [
+                7,
+                4
+              ],
+              [
+                3,
+                10
+              ]
+            ]
+          }
+        },
+        {
+          "material": 95,
+          "unsupported": 0,
+          "unassessed": 46,
+          "correct": 0,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 95,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-steel-boot",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/armored-boot",
+          "marksByClass": {
+            "metal": [
+              [
+                9,
+                8
+              ],
+              [
+                9,
+                10
+              ]
+            ]
+          }
+        },
+        {
+          "material": 76,
+          "unsupported": 0,
+          "unassessed": 50,
+          "correct": 0,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 76,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-steel-cuirass",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/cuirass",
+          "marksByClass": {
+            "metal": [
+              [
+                7,
+                8
+              ],
+              [
+                10,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "material": 51,
+          "unsupported": 0,
+          "unassessed": 42,
+          "correct": 0,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 51,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-steel-key",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/key",
+          "marksByClass": {
+            "metal": [
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "material": 22,
+          "unsupported": 65,
+          "unassessed": 47,
+          "correct": 0,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 4,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 22,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-blue-scroll-ribbon",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/scroll-ribbon",
+          "marksByClass": {
+            "cloth": [
+              [
+                7,
+                6
+              ],
+              [
+                5,
+                10
+              ]
+            ],
+            "out-of-scope": [
+              [
+                3,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "material": 22,
+          "unsupported": 65,
+          "unassessed": 47,
+          "correct": 0,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 4,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 22,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-red-scroll-ribbon",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/scroll-ribbon",
+          "marksByClass": {
+            "cloth": [
+              [
+                7,
+                6
+              ],
+              [
+                5,
+                10
+              ]
+            ],
+            "out-of-scope": [
+              [
+                3,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "material": 3908,
+          "unsupported": 2894,
+          "unassessed": 32788,
+          "correct": 0,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 10,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 442,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 3129,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 22,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 315,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-forge-lantern",
+          "authorDomain": "spriteforge-f-internal-scene",
+          "family": "spriteforge-f-village",
+          "marksByClass": {
+            "wood": [
+              [
+                131,
+                114
+              ],
+              [
+                127,
+                102
+              ]
+            ],
+            "stone": [
+              [
+                111,
+                113
+              ],
+              [
+                168,
+                107
+              ]
+            ],
+            "vegetation": [
+              [
+                88,
+                118
+              ],
+              [
+                89,
+                118
+              ]
+            ],
+            "metal": [
+              [
+                41,
+                107
+              ],
+              [
+                40,
+                106
+              ]
+            ],
+            "out-of-scope": [
+              [
+                120,
+                148
+              ],
+              [
+                149,
+                97
+              ]
+            ]
+          }
+        },
+        {
+          "material": 5550,
+          "unsupported": 0,
+          "unassessed": 24366,
+          "correct": 0,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 4,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 1271,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 4279,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-tree-bank",
+          "authorDomain": "spriteforge-f-internal-scene",
+          "family": "spriteforge-f-village",
+          "marksByClass": {
+            "wood": [
+              [
+                55,
+                68
+              ],
+              [
+                54,
+                74
+              ]
+            ],
+            "vegetation": [
+              [
+                34,
+                45
+              ],
+              [
+                33,
+                46
+              ]
+            ]
+          }
+        },
+        {
+          "material": 2141,
+          "unsupported": 3314,
+          "unassessed": 16461,
+          "correct": 0,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 8,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 1716,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 300,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 125,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-cart-gate",
+          "authorDomain": "spriteforge-f-internal-scene",
+          "family": "spriteforge-f-village",
+          "marksByClass": {
+            "wood": [
+              [
+                134,
+                54
+              ],
+              [
+                134,
+                55
+              ]
+            ],
+            "vegetation": [
+              [
+                175,
+                100
+              ],
+              [
+                177,
+                85
+              ]
+            ],
+            "metal": [
+              [
+                52,
+                54
+              ],
+              [
+                52,
+                53
+              ]
+            ],
+            "out-of-scope": [
+              [
+                186,
+                13
+              ],
+              [
+                167,
+                17
+              ]
+            ]
+          }
+        }
+      ],
+      "incompleteHints": [
+        {
+          "material": 3910,
+          "unsupported": 2894,
+          "unassessed": 32788,
+          "correct": 0,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 8,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 442,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 3131,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 22,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 315,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-forge-lantern",
+          "omittedClass": "stone",
+          "omittedPixels": 3131,
+          "omittedFalseAccepted": 0
+        },
+        {
+          "material": 5552,
+          "unsupported": 0,
+          "unassessed": 24366,
+          "correct": 0,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 1271,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 4281,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-tree-bank",
+          "omittedClass": "vegetation",
+          "omittedPixels": 4281,
+          "omittedFalseAccepted": 0
+        },
+        {
+          "material": 2143,
+          "unsupported": 3314,
+          "unassessed": 16461,
+          "correct": 0,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 6,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 1718,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 300,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 125,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-cart-gate",
+          "omittedClass": "wood",
+          "omittedPixels": 1718,
+          "omittedFalseAccepted": 0
+        }
+      ]
+    },
+    "graph-consensus": {
+      "params": [
+        6,
+        1e-05,
+        50
+      ],
+      "aggregate": {
+        "material": 12125,
+        "unsupported": 6338,
+        "unassessed": 73967,
+        "correct": 2713,
+        "incorrectMaterial": 0,
+        "falseUnsupported": 35,
+        "acceptedUnassessed": 2804,
+        "marks": 40,
+        "precision": 0.9872634643377002,
+        "coverage": 0.22375257731958764,
+        "correctCoverage": 0.22375257731958764,
+        "knownUnsupportedFalseAccept": 0.0055222467655411805,
+        "unassessedAcceptedFraction": 0.037908797166303895,
+        "conservativeAcceptedPrecisionFloor": 0.4886527377521614,
+        "mixedUnsupportedFalseAccept": 0.0055222467655411805,
+        "classes": [
+          {
+            "class": "wood",
+            "n": 3429,
+            "recall": 0.18343540390784485
+          },
+          {
+            "class": "stone",
+            "n": 3129,
+            "recall": 0.21284755512943432
+          },
+          {
+            "class": "vegetation",
+            "n": 4601,
+            "recall": 0.20843294935883502
+          },
+          {
+            "class": "cloth",
+            "n": 44,
+            "recall": 0.5454545454545454
+          },
+          {
+            "class": "metal",
+            "n": 922,
+            "recall": 0.4718004338394794
+          },
+          {
+            "class": "ceramic",
+            "n": 0,
+            "recall": null
+          }
+        ]
+      },
+      "perAuthor": {
+        "alexs-assets": {
+          "material": 526,
+          "unsupported": 130,
+          "unassessed": 352,
+          "correct": 315,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 18,
+          "precision": 1.0,
+          "coverage": 0.5988593155893536,
+          "correctCoverage": 0.5988593155893536,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.0,
+          "conservativeAcceptedPrecisionFloor": 1.0,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 0,
+              "recall": null
+            },
+            {
+              "class": "stone",
+              "n": 0,
+              "recall": null
+            },
+            {
+              "class": "vegetation",
+              "n": 0,
+              "recall": null
+            },
+            {
+              "class": "cloth",
+              "n": 44,
+              "recall": 0.5454545454545454
+            },
+            {
+              "class": "metal",
+              "n": 482,
+              "recall": 0.6037344398340249
+            },
+            {
+              "class": "ceramic",
+              "n": 0,
+              "recall": null
+            }
+          ]
+        },
+        "spriteforge-f-internal-scene": {
+          "material": 11599,
+          "unsupported": 6208,
+          "unassessed": 73615,
+          "correct": 2398,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 35,
+          "acceptedUnassessed": 2804,
+          "marks": 22,
+          "precision": 0.9856144677353063,
+          "coverage": 0.2067419605138374,
+          "correctCoverage": 0.2067419605138374,
+          "knownUnsupportedFalseAccept": 0.005637886597938144,
+          "unassessedAcceptedFraction": 0.038090063166474224,
+          "conservativeAcceptedPrecisionFloor": 0.45789574183692955,
+          "mixedUnsupportedFalseAccept": 0.005637886597938144,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 3429,
+              "recall": 0.18343540390784485
+            },
+            {
+              "class": "stone",
+              "n": 3129,
+              "recall": 0.21284755512943432
+            },
+            {
+              "class": "vegetation",
+              "n": 4601,
+              "recall": 0.20843294935883502
+            },
+            {
+              "class": "cloth",
+              "n": 0,
+              "recall": null
+            },
+            {
+              "class": "metal",
+              "n": 440,
+              "recall": 0.32727272727272727
+            },
+            {
+              "class": "ceramic",
+              "n": 0,
+              "recall": null
+            }
+          ]
+        }
+      },
+      "perImage": [
+        {
+          "material": 146,
+          "unsupported": 0,
+          "unassessed": 44,
+          "correct": 91,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 146,
+              "correct": 91,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-steel-shield",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/shield",
+          "marksByClass": {
+            "metal": [
+              [
+                7,
+                6
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "material": 114,
+          "unsupported": 0,
+          "unassessed": 76,
+          "correct": 71,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 114,
+              "correct": 71,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-steel-helmet",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/helmet",
+          "marksByClass": {
+            "metal": [
+              [
+                7,
+                4
+              ],
+              [
+                3,
+                10
+              ]
+            ]
+          }
+        },
+        {
+          "material": 95,
+          "unsupported": 0,
+          "unassessed": 46,
+          "correct": 36,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 95,
+              "correct": 36,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-steel-boot",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/armored-boot",
+          "marksByClass": {
+            "metal": [
+              [
+                9,
+                8
+              ],
+              [
+                9,
+                10
+              ]
+            ]
+          }
+        },
+        {
+          "material": 76,
+          "unsupported": 0,
+          "unassessed": 50,
+          "correct": 53,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 76,
+              "correct": 53,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-steel-cuirass",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/cuirass",
+          "marksByClass": {
+            "metal": [
+              [
+                7,
+                8
+              ],
+              [
+                10,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "material": 51,
+          "unsupported": 0,
+          "unassessed": 42,
+          "correct": 40,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 51,
+              "correct": 40,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-steel-key",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/key",
+          "marksByClass": {
+            "metal": [
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "material": 22,
+          "unsupported": 65,
+          "unassessed": 47,
+          "correct": 12,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 4,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 22,
+              "correct": 12,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-blue-scroll-ribbon",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/scroll-ribbon",
+          "marksByClass": {
+            "cloth": [
+              [
+                7,
+                6
+              ],
+              [
+                5,
+                10
+              ]
+            ],
+            "out-of-scope": [
+              [
+                3,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "material": 22,
+          "unsupported": 65,
+          "unassessed": 47,
+          "correct": 12,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 4,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 22,
+              "correct": 12,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-red-scroll-ribbon",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/scroll-ribbon",
+          "marksByClass": {
+            "cloth": [
+              [
+                7,
+                6
+              ],
+              [
+                5,
+                10
+              ]
+            ],
+            "out-of-scope": [
+              [
+                3,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "material": 3908,
+          "unsupported": 2894,
+          "unassessed": 32788,
+          "correct": 882,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 35,
+          "acceptedUnassessed": 1830,
+          "marks": 10,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 442,
+              "correct": 94,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 3129,
+              "correct": 666,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 22,
+              "correct": 11,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 315,
+              "correct": 111,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-forge-lantern",
+          "authorDomain": "spriteforge-f-internal-scene",
+          "family": "spriteforge-f-village",
+          "marksByClass": {
+            "wood": [
+              [
+                131,
+                114
+              ],
+              [
+                127,
+                102
+              ]
+            ],
+            "stone": [
+              [
+                111,
+                113
+              ],
+              [
+                168,
+                107
+              ]
+            ],
+            "vegetation": [
+              [
+                88,
+                118
+              ],
+              [
+                89,
+                118
+              ]
+            ],
+            "metal": [
+              [
+                41,
+                107
+              ],
+              [
+                40,
+                106
+              ]
+            ],
+            "out-of-scope": [
+              [
+                120,
+                148
+              ],
+              [
+                149,
+                97
+              ]
+            ]
+          }
+        },
+        {
+          "material": 5550,
+          "unsupported": 0,
+          "unassessed": 24366,
+          "correct": 1127,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 816,
+          "marks": 4,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 1271,
+              "correct": 331,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 4279,
+              "correct": 796,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-tree-bank",
+          "authorDomain": "spriteforge-f-internal-scene",
+          "family": "spriteforge-f-village",
+          "marksByClass": {
+            "wood": [
+              [
+                55,
+                68
+              ],
+              [
+                54,
+                74
+              ]
+            ],
+            "vegetation": [
+              [
+                34,
+                45
+              ],
+              [
+                33,
+                46
+              ]
+            ]
+          }
+        },
+        {
+          "material": 2141,
+          "unsupported": 3314,
+          "unassessed": 16461,
+          "correct": 389,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 158,
+          "marks": 8,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 1716,
+              "correct": 204,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 300,
+              "correct": 152,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 125,
+              "correct": 33,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-cart-gate",
+          "authorDomain": "spriteforge-f-internal-scene",
+          "family": "spriteforge-f-village",
+          "marksByClass": {
+            "wood": [
+              [
+                134,
+                54
+              ],
+              [
+                134,
+                55
+              ]
+            ],
+            "vegetation": [
+              [
+                175,
+                100
+              ],
+              [
+                177,
+                85
+              ]
+            ],
+            "metal": [
+              [
+                52,
+                54
+              ],
+              [
+                52,
+                53
+              ]
+            ],
+            "out-of-scope": [
+              [
+                186,
+                13
+              ],
+              [
+                167,
+                17
+              ]
+            ]
+          }
+        }
+      ],
+      "incompleteHints": [
+        {
+          "material": 3910,
+          "unsupported": 2894,
+          "unassessed": 32788,
+          "correct": 246,
+          "incorrectMaterial": 329,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 1480,
+          "marks": 8,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 442,
+              "correct": 94,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 3131,
+              "correct": 0,
+              "incorrect": 329
+            },
+            {
+              "class": "vegetation",
+              "material": 22,
+              "correct": 11,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 315,
+              "correct": 141,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-forge-lantern",
+          "omittedClass": "stone",
+          "omittedPixels": 3131,
+          "omittedFalseAccepted": 329
+        },
+        {
+          "material": 5552,
+          "unsupported": 0,
+          "unassessed": 24366,
+          "correct": 332,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 1271,
+              "correct": 332,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 4281,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-tree-bank",
+          "omittedClass": "vegetation",
+          "omittedPixels": 4281,
+          "omittedFalseAccepted": 0
+        },
+        {
+          "material": 2143,
+          "unsupported": 3314,
+          "unassessed": 16461,
+          "correct": 185,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 176,
+          "marks": 6,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 1718,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 300,
+              "correct": 152,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 125,
+              "correct": 33,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-cart-gate",
+          "omittedClass": "wood",
+          "omittedPixels": 1718,
+          "omittedFalseAccepted": 0
+        }
+      ]
+    },
+    "color-control-at-same-threshold": {
+      "params": [
+        6,
+        1e-05,
+        50
+      ],
+      "aggregate": {
+        "material": 12125,
+        "unsupported": 6338,
+        "unassessed": 73967,
+        "correct": 5509,
+        "incorrectMaterial": 872,
+        "falseUnsupported": 237,
+        "acceptedUnassessed": 55817,
+        "marks": 40,
+        "precision": 0.8324267150196434,
+        "coverage": 0.5262680412371133,
+        "correctCoverage": 0.4543505154639175,
+        "knownUnsupportedFalseAccept": 0.03739349952666456,
+        "unassessedAcceptedFraction": 0.7546203036489245,
+        "conservativeAcceptedPrecisionFloor": 0.08823576519580363,
+        "mixedUnsupportedFalseAccept": 0.03739349952666456,
+        "classes": [
+          {
+            "class": "wood",
+            "n": 3429,
+            "recall": 0.4304461942257218
+          },
+          {
+            "class": "stone",
+            "n": 3129,
+            "recall": 0.36593160754234577
+          },
+          {
+            "class": "vegetation",
+            "n": 4601,
+            "recall": 0.5227124538143881
+          },
+          {
+            "class": "cloth",
+            "n": 44,
+            "recall": 0.5454545454545454
+          },
+          {
+            "class": "metal",
+            "n": 922,
+            "recall": 0.49783080260303686
+          },
+          {
+            "class": "ceramic",
+            "n": 0,
+            "recall": null
+          }
+        ]
+      },
+      "perAuthor": {
+        "alexs-assets": {
+          "material": 526,
+          "unsupported": 130,
+          "unassessed": 352,
+          "correct": 315,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 18,
+          "precision": 1.0,
+          "coverage": 0.5988593155893536,
+          "correctCoverage": 0.5988593155893536,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.0,
+          "conservativeAcceptedPrecisionFloor": 1.0,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 0,
+              "recall": null
+            },
+            {
+              "class": "stone",
+              "n": 0,
+              "recall": null
+            },
+            {
+              "class": "vegetation",
+              "n": 0,
+              "recall": null
+            },
+            {
+              "class": "cloth",
+              "n": 44,
+              "recall": 0.5454545454545454
+            },
+            {
+              "class": "metal",
+              "n": 482,
+              "recall": 0.6037344398340249
+            },
+            {
+              "class": "ceramic",
+              "n": 0,
+              "recall": null
+            }
+          ]
+        },
+        "spriteforge-f-internal-scene": {
+          "material": 11599,
+          "unsupported": 6208,
+          "unassessed": 73615,
+          "correct": 5194,
+          "incorrectMaterial": 872,
+          "falseUnsupported": 237,
+          "acceptedUnassessed": 55817,
+          "marks": 22,
+          "precision": 0.8240520387117246,
+          "coverage": 0.5229761186309164,
+          "correctCoverage": 0.44779722389861193,
+          "knownUnsupportedFalseAccept": 0.03817654639175258,
+          "unassessedAcceptedFraction": 0.7582286218841269,
+          "conservativeAcceptedPrecisionFloor": 0.08361236316806181,
+          "mixedUnsupportedFalseAccept": 0.03817654639175258,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 3429,
+              "recall": 0.4304461942257218
+            },
+            {
+              "class": "stone",
+              "n": 3129,
+              "recall": 0.36593160754234577
+            },
+            {
+              "class": "vegetation",
+              "n": 4601,
+              "recall": 0.5227124538143881
+            },
+            {
+              "class": "cloth",
+              "n": 0,
+              "recall": null
+            },
+            {
+              "class": "metal",
+              "n": 440,
+              "recall": 0.38181818181818183
+            },
+            {
+              "class": "ceramic",
+              "n": 0,
+              "recall": null
+            }
+          ]
+        }
+      },
+      "perImage": [
+        {
+          "material": 146,
+          "unsupported": 0,
+          "unassessed": 44,
+          "correct": 91,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 146,
+              "correct": 91,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-steel-shield",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/shield",
+          "marksByClass": {
+            "metal": [
+              [
+                7,
+                6
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "material": 114,
+          "unsupported": 0,
+          "unassessed": 76,
+          "correct": 71,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 114,
+              "correct": 71,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-steel-helmet",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/helmet",
+          "marksByClass": {
+            "metal": [
+              [
+                7,
+                4
+              ],
+              [
+                3,
+                10
+              ]
+            ]
+          }
+        },
+        {
+          "material": 95,
+          "unsupported": 0,
+          "unassessed": 46,
+          "correct": 36,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 95,
+              "correct": 36,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-steel-boot",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/armored-boot",
+          "marksByClass": {
+            "metal": [
+              [
+                9,
+                8
+              ],
+              [
+                9,
+                10
+              ]
+            ]
+          }
+        },
+        {
+          "material": 76,
+          "unsupported": 0,
+          "unassessed": 50,
+          "correct": 53,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 76,
+              "correct": 53,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-steel-cuirass",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/cuirass",
+          "marksByClass": {
+            "metal": [
+              [
+                7,
+                8
+              ],
+              [
+                10,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "material": 51,
+          "unsupported": 0,
+          "unassessed": 42,
+          "correct": 40,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 51,
+              "correct": 40,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-steel-key",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/key",
+          "marksByClass": {
+            "metal": [
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "material": 22,
+          "unsupported": 65,
+          "unassessed": 47,
+          "correct": 12,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 4,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 22,
+              "correct": 12,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-blue-scroll-ribbon",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/scroll-ribbon",
+          "marksByClass": {
+            "cloth": [
+              [
+                7,
+                6
+              ],
+              [
+                5,
+                10
+              ]
+            ],
+            "out-of-scope": [
+              [
+                3,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "material": 22,
+          "unsupported": 65,
+          "unassessed": 47,
+          "correct": 12,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 4,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 22,
+              "correct": 12,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "alexs-assets-red-scroll-ribbon",
+          "authorDomain": "alexs-assets",
+          "family": "alexs-assets/scroll-ribbon",
+          "marksByClass": {
+            "cloth": [
+              [
+                7,
+                6
+              ],
+              [
+                5,
+                10
+              ]
+            ],
+            "out-of-scope": [
+              [
+                3,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "material": 3908,
+          "unsupported": 2894,
+          "unassessed": 32788,
+          "correct": 1548,
+          "incorrectMaterial": 823,
+          "falseUnsupported": 154,
+          "acceptedUnassessed": 30859,
+          "marks": 10,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 442,
+              "correct": 260,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 3129,
+              "correct": 1145,
+              "incorrect": 749
+            },
+            {
+              "class": "vegetation",
+              "material": 22,
+              "correct": 22,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 315,
+              "correct": 121,
+              "incorrect": 74
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-forge-lantern",
+          "authorDomain": "spriteforge-f-internal-scene",
+          "family": "spriteforge-f-village",
+          "marksByClass": {
+            "wood": [
+              [
+                131,
+                114
+              ],
+              [
+                127,
+                102
+              ]
+            ],
+            "stone": [
+              [
+                111,
+                113
+              ],
+              [
+                168,
+                107
+              ]
+            ],
+            "vegetation": [
+              [
+                88,
+                118
+              ],
+              [
+                89,
+                118
+              ]
+            ],
+            "metal": [
+              [
+                41,
+                107
+              ],
+              [
+                40,
+                106
+              ]
+            ],
+            "out-of-scope": [
+              [
+                120,
+                148
+              ],
+              [
+                149,
+                97
+              ]
+            ]
+          }
+        },
+        {
+          "material": 5550,
+          "unsupported": 0,
+          "unassessed": 24366,
+          "correct": 2807,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 24161,
+          "marks": 4,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 1271,
+              "correct": 576,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 4279,
+              "correct": 2231,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-tree-bank",
+          "authorDomain": "spriteforge-f-internal-scene",
+          "family": "spriteforge-f-village",
+          "marksByClass": {
+            "wood": [
+              [
+                55,
+                68
+              ],
+              [
+                54,
+                74
+              ]
+            ],
+            "vegetation": [
+              [
+                34,
+                45
+              ],
+              [
+                33,
+                46
+              ]
+            ]
+          }
+        },
+        {
+          "material": 2141,
+          "unsupported": 3314,
+          "unassessed": 16461,
+          "correct": 839,
+          "incorrectMaterial": 49,
+          "falseUnsupported": 83,
+          "acceptedUnassessed": 797,
+          "marks": 8,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 1716,
+              "correct": 640,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 300,
+              "correct": 152,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 125,
+              "correct": 47,
+              "incorrect": 49
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-cart-gate",
+          "authorDomain": "spriteforge-f-internal-scene",
+          "family": "spriteforge-f-village",
+          "marksByClass": {
+            "wood": [
+              [
+                134,
+                54
+              ],
+              [
+                134,
+                55
+              ]
+            ],
+            "vegetation": [
+              [
+                175,
+                100
+              ],
+              [
+                177,
+                85
+              ]
+            ],
+            "metal": [
+              [
+                52,
+                54
+              ],
+              [
+                52,
+                53
+              ]
+            ],
+            "out-of-scope": [
+              [
+                186,
+                13
+              ],
+              [
+                167,
+                17
+              ]
+            ]
+          }
+        }
+      ],
+      "incompleteHints": [
+        {
+          "material": 3910,
+          "unsupported": 2894,
+          "unassessed": 32788,
+          "correct": 454,
+          "incorrectMaterial": 2194,
+          "falseUnsupported": 62,
+          "acceptedUnassessed": 28960,
+          "marks": 8,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 442,
+              "correct": 260,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 3131,
+              "correct": 0,
+              "incorrect": 2120
+            },
+            {
+              "class": "vegetation",
+              "material": 22,
+              "correct": 22,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 315,
+              "correct": 172,
+              "incorrect": 74
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-forge-lantern",
+          "omittedClass": "stone",
+          "omittedPixels": 3131,
+          "omittedFalseAccepted": 2120
+        },
+        {
+          "material": 5552,
+          "unsupported": 0,
+          "unassessed": 24366,
+          "correct": 576,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 0,
+          "marks": 2,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 1271,
+              "correct": 576,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 4281,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-tree-bank",
+          "omittedClass": "vegetation",
+          "omittedPixels": 4281,
+          "omittedFalseAccepted": 0
+        },
+        {
+          "material": 2143,
+          "unsupported": 3314,
+          "unassessed": 16461,
+          "correct": 199,
+          "incorrectMaterial": 49,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 728,
+          "marks": 6,
+          "classes": [
+            {
+              "class": "wood",
+              "material": 1718,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "stone",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "vegetation",
+              "material": 300,
+              "correct": 152,
+              "incorrect": 0
+            },
+            {
+              "class": "cloth",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            },
+            {
+              "class": "metal",
+              "material": 125,
+              "correct": 47,
+              "incorrect": 49
+            },
+            {
+              "class": "ceramic",
+              "material": 0,
+              "correct": 0,
+              "incorrect": 0
+            }
+          ],
+          "id": "scene-cart-gate",
+          "omittedClass": "wood",
+          "omittedPixels": 1718,
+          "omittedFalseAccepted": 0
+        }
+      ]
+    }
+  }
+}
