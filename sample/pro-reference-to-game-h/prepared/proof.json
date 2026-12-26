@@ -1,0 +1,216 @@
+{
+  "report": [
+    {
+      "key": "winnower",
+      "sourceSha256": "399735fc6a90785a24c7eebeb5eb6bde29b935ce3c7fe8f6c61451c303cc4371",
+      "sourceSize": [
+        724,
+        724
+      ],
+      "assetId": "8e1ab2a4-77c",
+      "hash": "88016630472ef9a292876304d162f2d0881cd260c475f4dab74ae3950d608e3b",
+      "size": [
+        64,
+        64
+      ],
+      "chosenThreshold": 230,
+      "grid": {
+        "exact": "abstain",
+        "approx": "abstain"
+      },
+      "trials": [
+        {
+          "alphaThreshold": 128,
+          "bounds": {
+            "x": 2,
+            "y": 2,
+            "w": 60,
+            "h": 60
+          },
+          "opaque": 2859,
+          "palette": 29,
+          "thresholded": 111708
+        },
+        {
+          "alphaThreshold": 190,
+          "bounds": {
+            "x": 2,
+            "y": 4,
+            "w": 60,
+            "h": 55
+          },
+          "opaque": 2054,
+          "palette": 27,
+          "thresholded": 239669
+        },
+        {
+          "alphaThreshold": 210,
+          "bounds": {
+            "x": 2,
+            "y": 4,
+            "w": 60,
+            "h": 55
+          },
+          "opaque": 2017,
+          "palette": 28,
+          "thresholded": 247503
+        },
+        {
+          "alphaThreshold": 230,
+          "bounds": {
+            "x": 2,
+            "y": 4,
+            "w": 60,
+            "h": 55
+          },
+          "opaque": 1989,
+          "palette": 26,
+          "thresholded": 256516
+        }
+      ],
+      "noExactGridClaim": true
+    },
+    {
+      "key": "smokehouse",
+      "sourceSha256": "9ad781526630c1037f21c2aff14ee57e07b9ebe1040338dff6ba395589899f91",
+      "sourceSize": [
+        720,
+        724
+      ],
+      "assetId": "c9f81230-7cd",
+      "hash": "4eb6ad0bb61726221913f02157ad261d9192509bd0d3e0dfa2472a6ca1c9e9d6",
+      "size": [
+        96,
+        96
+      ],
+      "chosenThreshold": 230,
+      "grid": {
+        "exact": "abstain",
+        "approx": "abstain"
+      },
+      "trials": [
+        {
+          "alphaThreshold": 128,
+          "bounds": {
+            "x": 2,
+            "y": 2,
+            "w": 91,
+            "h": 92
+          },
+          "opaque": 7462,
+          "palette": 30,
+          "thresholded": 56317
+        },
+        {
+          "alphaThreshold": 190,
+          "bounds": {
+            "x": 2,
+            "y": 2,
+            "w": 91,
+            "h": 92
+          },
+          "opaque": 5907,
+          "palette": 31,
+          "thresholded": 172720
+        },
+        {
+          "alphaThreshold": 210,
+          "bounds": {
+            "x": 2,
+            "y": 2,
+            "w": 91,
+            "h": 92
+          },
+          "opaque": 5901,
+          "palette": 31,
+          "thresholded": 177671
+        },
+        {
+          "alphaThreshold": 230,
+          "bounds": {
+            "x": 2,
+            "y": 2,
+            "w": 91,
+            "h": 92
+          },
+          "opaque": 5882,
+          "palette": 29,
+          "thresholded": 183645
+        }
+      ],
+      "noExactGridClaim": true
+    },
+    {
+      "key": "pear-trellis",
+      "sourceSha256": "7dbad7a13637a9b044107c5943dd98b6e210e6f4d76fac958b3d86b9f238d247",
+      "sourceSize": [
+        728,
+        724
+      ],
+      "assetId": "ad060ab7-66d",
+      "hash": "f2492abc56b002e4e5dffa9d38d6c62cf8c62695851b5d60e45a80a195291139",
+      "size": [
+        80,
+        80
+      ],
+      "chosenThreshold": 230,
+      "grid": {
+        "exact": "abstain",
+        "approx": "abstain"
+      },
+      "trials": [
+        {
+          "alphaThreshold": 128,
+          "bounds": {
+            "x": 2,
+            "y": 2,
+            "w": 76,
+            "h": 76
+          },
+          "opaque": 5233,
+          "palette": 33,
+          "thresholded": 49981
+        },
+        {
+          "alphaThreshold": 190,
+          "bounds": {
+            "x": 2,
+            "y": 3,
+            "w": 76,
+            "h": 73
+          },
+          "opaque": 3641,
+          "palette": 33,
+          "thresholded": 207903
+        },
+        {
+          "alphaThreshold": 210,
+          "bounds": {
+            "x": 2,
+            "y": 3,
+            "w": 76,
+            "h": 73
+          },
+          "opaque": 3420,
+          "palette": 34,
+          "thresholded": 231057
+        },
+        {
+          "alphaThreshold": 230,
+          "bounds": {
+            "x": 2,
+            "y": 3,
+            "w": 76,
+            "h": 74
+          },
+          "opaque": 3140,
+          "palette": 33,
+          "thresholded": 262513
+        }
+      ],
+      "noExactGridClaim": true
+    }
+  ],
+  "portableExact": 3,
+  "sourceSheetSha256": "0df726faf77cb798901ee6610bc81dfd1aef5db6e64274b389ec925162af4894"
+}

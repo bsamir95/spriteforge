@@ -1,0 +1,160 @@
+{
+  "report": [
+    {
+      "key": "winnower",
+      "sourceId": "8e1ab2a4-77c",
+      "copyId": "c4ccfafe-002",
+      "sourceUnchanged": true,
+      "rgba": "88016630472ef9a292876304d162f2d0881cd260c475f4dab74ae3950d608e3b",
+      "selected": 707,
+      "residual": 1282,
+      "parts": [
+        {
+          "name": "Visible hopper",
+          "pixels": 404,
+          "bounds": {
+            "x": 8,
+            "y": 4,
+            "w": 36,
+            "h": 18
+          }
+        },
+        {
+          "name": "Visible wheel face",
+          "pixels": 303,
+          "bounds": {
+            "x": 40,
+            "y": 17,
+            "w": 18,
+            "h": 24
+          }
+        }
+      ],
+      "layers": 3,
+      "anchor": [
+        32,
+        59
+      ],
+      "collision": {
+        "x": 12,
+        "y": 48,
+        "width": 42,
+        "height": 9
+      },
+      "exportMeta": {
+        "paletteOutside": 0,
+        "partial": 0
+      },
+      "semanticOwnership": false,
+      "hiddenGeometry": false
+    },
+    {
+      "key": "smokehouse",
+      "sourceId": "c9f81230-7cd",
+      "copyId": "cdcd6149-c20",
+      "sourceUnchanged": true,
+      "rgba": "4eb6ad0bb61726221913f02157ad261d9192509bd0d3e0dfa2472a6ca1c9e9d6",
+      "selected": 2138,
+      "residual": 3744,
+      "parts": [
+        {
+          "name": "Visible chimney",
+          "pixels": 277,
+          "bounds": {
+            "x": 61,
+            "y": 2,
+            "w": 15,
+            "h": 23
+          }
+        },
+        {
+          "name": "Visible door panel",
+          "pixels": 641,
+          "bounds": {
+            "x": 16,
+            "y": 53,
+            "w": 21,
+            "h": 33
+          }
+        },
+        {
+          "name": "Visible sloping roof surface",
+          "pixels": 1220,
+          "bounds": {
+            "x": 26,
+            "y": 10,
+            "w": 57,
+            "h": 40
+          }
+        }
+      ],
+      "layers": 4,
+      "anchor": [
+        48,
+        94
+      ],
+      "collision": {
+        "x": 10,
+        "y": 76,
+        "width": 76,
+        "height": 14
+      },
+      "exportMeta": {
+        "paletteOutside": 0,
+        "partial": 0
+      },
+      "semanticOwnership": false,
+      "hiddenGeometry": false
+    },
+    {
+      "key": "pear-trellis",
+      "sourceId": "ad060ab7-66d",
+      "copyId": "a66b1b83-0a0",
+      "sourceUnchanged": true,
+      "rgba": "f2492abc56b002e4e5dffa9d38d6c62cf8c62695851b5d60e45a80a195291139",
+      "selected": 795,
+      "residual": 2345,
+      "parts": [
+        {
+          "name": "Upper visible fruit and foliage",
+          "pixels": 325,
+          "bounds": {
+            "x": 44,
+            "y": 3,
+            "w": 24,
+            "h": 20
+          }
+        },
+        {
+          "name": "Left visible foliage branch",
+          "pixels": 470,
+          "bounds": {
+            "x": 2,
+            "y": 12,
+            "w": 31,
+            "h": 23
+          }
+        }
+      ],
+      "layers": 3,
+      "anchor": [
+        40,
+        77
+      ],
+      "collision": {
+        "x": 31,
+        "y": 68,
+        "width": 16,
+        "height": 8
+      },
+      "exportMeta": {
+        "paletteOutside": 0,
+        "partial": 0
+      },
+      "semanticOwnership": false,
+      "hiddenGeometry": false
+    }
+  ],
+  "portableExact": 6,
+  "exactLayers": 13
+}
