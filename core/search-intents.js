@@ -47,6 +47,27 @@ const intents = [
     tools:['material_masks.preview','material_masks.save','material_regions.preview','reference_part.preview','selection.color'],
   },
   {
+    // Explicitly saving a named protection is metadata write, not a palette
+    // replacement or a selection edit. The overlay remains discoverable.
+    aliases:['protect selected region','protect selected pixels','protect selected area',
+      'protect current selection','save selected region as protected',
+      'seçilən sahəni qoru','seçilmiş sahəni qoru','seçilən pikselləri qoru','cari seçimi qoru'],
+    tools:['protected_regions.save','protected_regions.preview','protected_regions.list'],
+  },
+  {
+    // Keep the existing multi-layer tonal preview first; expose its paired
+    // reviewed commit and the single-selection alternative. Descriptions
+    // identify the different input scopes instead of guessing the asset.
+    aliases:['change material tones','adjust material tones','remap material tones',
+      'material tonlarını dəyiş','material çalarlarını dəyiş','material tonlarını uyğunlaşdır'],
+    tools:['reference_style.preview','material_ramp.preview','reference_style.apply','material_ramp.apply'],
+  },
+  {
+    aliases:['change selected material tones','adjust material tones in selection',
+      'seçilən material tonlarını dəyiş','seçimdə material tonlarını dəyiş'],
+    tools:['material_ramp.preview','material_ramp.apply'],
+  },
+  {
     aliases:['select pixels','select area','make selection','create selection','canvas selection','select a shape',
       'piksel seç','pikselləri seç','sahəni seç','seçim yarat','formanı seç'],
     tools:['selection.create_mask','selection.polygon','selection.paint_mask'],

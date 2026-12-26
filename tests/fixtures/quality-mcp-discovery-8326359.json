@@ -1,0 +1,183 @@
+{
+  "base": "8326359",
+  "rows": [
+    {
+      "query": "protect selected region",
+      "total": 1,
+      "tools": [
+        [
+          "palette.map_layers",
+          "write"
+        ]
+      ],
+      "bytes": 1124
+    },
+    {
+      "query": "protect selected pixels",
+      "total": 8,
+      "tools": [
+        [
+          "pixel_refinement.diagnostic_preview",
+          "read"
+        ],
+        [
+          "material_relief.preview",
+          "read"
+        ],
+        [
+          "reference_component.capture_selection",
+          "read"
+        ],
+        [
+          "reference_segmentation.preview",
+          "read"
+        ],
+        [
+          "reference_repair.preview",
+          "read"
+        ],
+        [
+          "draw.material_courses",
+          "write"
+        ],
+        [
+          "draw.foliage_clusters",
+          "write"
+        ],
+        [
+          "draw.stone_facets",
+          "write"
+        ]
+      ],
+      "bytes": 5111
+    },
+    {
+      "query": "seçilən sahəni qoru",
+      "total": 0,
+      "tools": [],
+      "bytes": 438
+    },
+    {
+      "query": "change material tones",
+      "total": 1,
+      "tools": [
+        [
+          "reference_style.preview",
+          "read"
+        ]
+      ],
+      "bytes": 1218
+    },
+    {
+      "query": "material tonlarını dəyiş",
+      "total": 0,
+      "tools": [],
+      "bytes": 438
+    },
+    {
+      "query": "remove selected region",
+      "total": 0,
+      "tools": [],
+      "bytes": 438
+    },
+    {
+      "query": "protect entire database",
+      "total": 0,
+      "tools": [],
+      "bytes": 438
+    },
+    {
+      "query": "material tones",
+      "total": 2,
+      "tools": [
+        [
+          "reference_style.preview",
+          "read"
+        ],
+        [
+          "reference_style.adapt_preview",
+          "read"
+        ]
+      ],
+      "bytes": 3054
+    },
+    {
+      "query": "change project material tones",
+      "total": 1,
+      "tools": [
+        [
+          "reference_style.preview",
+          "read"
+        ]
+      ],
+      "bytes": 1218
+    },
+    {
+      "query": "protected_regions.save",
+      "total": 3,
+      "tools": [
+        [
+          "protected_regions.save",
+          "write"
+        ],
+        [
+          "draw.stroke",
+          "write"
+        ],
+        [
+          "palette.map_layers",
+          "write"
+        ]
+      ],
+      "bytes": 2284
+    },
+    {
+      "query": "reference_style.apply",
+      "total": 3,
+      "tools": [
+        [
+          "reference_style.apply",
+          "write"
+        ],
+        [
+          "reference_style.adapt_apply",
+          "write"
+        ],
+        [
+          "style_profile.apply",
+          "write"
+        ]
+      ],
+      "bytes": 1932
+    },
+    {
+      "query": "material match",
+      "total": 4,
+      "tools": [
+        [
+          "reference_style.adapt_preview",
+          "read"
+        ],
+        [
+          "reference_style.fit",
+          "read"
+        ],
+        [
+          "reference_style.adapt_apply",
+          "write"
+        ],
+        [
+          "material_regions.preview",
+          "read"
+        ]
+      ],
+      "bytes": 4310
+    },
+    {
+      "query": "qwerty_something_impossible",
+      "total": 0,
+      "tools": [],
+      "bytes": 438
+    }
+  ]
+}
