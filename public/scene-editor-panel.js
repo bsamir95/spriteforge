@@ -1,6 +1,6 @@
 import { t, errorText } from './i18n.js'
 import { scenePlayerClips, scenePlayerViews } from './scene-player-clips.js'
-import { scenePropAnimationClips, scenePropAnimationPlan } from './scene-prop-animation.js'
+import { scenePropAnimationClips, scenePropAnimationPlan, scenePropRootFootprint } from './scene-prop-animation.js'
 import { sceneEffectiveBlocked } from './scene-terrain-collision.js'
 import {openWorldSceneEditor} from './scene-world-panel.js'
 
@@ -98,6 +98,7 @@ export function openSceneEditor(args) {
     '<select name="stageAnimatedProp" aria-label="'+label('Animated decor asset')+'">'+choices(animatedProps)+'</select></label>'+
     '<label class="control">'+label('Loop clip')+'<select name="stageAnimatedClip" aria-label="'+label('Loop clip')+'"></select></label></div>'+
     '<label class="control">'+label('Start phase (ms)')+'<input type="number" name="stageAnimatedPhase" min="0" step="1" value="0"></label>'+
+    '<label class="toggle" id="stage-rooted-choice" hidden><input type="checkbox" name="stageFixedRoot">'+label('Use authored fixed root collision')+'</label>'+
     '<p class="muted" id="stage-animated-hint" role="status"></p></section>'+
 
     '<label class="control">' + label('Scene player') + '<select name="stageActor" aria-label="' + label('Scene player') +
@@ -512,7 +513,11 @@ export function openSceneEditor(args) {
     const activeClip=clipOptions.find(c=>c.tag===f.stageAnimatedClip.value)
     f.stageAnimatedPhase.max=String(Math.max(0,(activeClip?.totalMs??1)-1))
     f.stageAnimatedClip.disabled=f.stageAnimatedPhase.disabled=busy||!animating||!activeClip
-    $('#stage-animated-hint').textContent=t('Loop duration: {ms} ms. Preview shows the chosen phase; exported engines play independently. Decorative clips do not collide.',{ms:activeClip?.totalMs??0})
+    const rooted=scenePropRootFootprint(byId(f.stageAnimatedProp.value))
+    $('#stage-rooted-choice').hidden=!rooted
+    f.stageFixedRoot.disabled=busy||!animating||!activeClip||!rooted
+    if(!rooted)f.stageFixedRoot.checked=false
+    $('#stage-animated-hint').textContent=t(f.stageFixedRoot.checked?'Loop duration: {ms} ms. The authored footprint stays fixed as the artwork moves.':'Loop duration: {ms} ms. Preview shows the chosen phase; exported engines play independently. Decorative clips do not collide.',{ms:activeClip?.totalMs??0})
     f.stageCollision.disabled = busy || !props.length || animating
     const construction=props.find(a=>a.id===f.stageProp.value)?.buildingConstruction
     $('#stage-building-collision-hint').hidden=!construction||animating
@@ -527,7 +532,7 @@ export function openSceneEditor(args) {
     const selectedAnimation=selected?.animation
     const selectedClip=selectedAnimation&&scenePropAnimationClips(byId(selected.assetId)).find(c=>c.tag===selectedAnimation.tag)
     $('#stage-selected-animation').hidden=!selectedAnimation
-    $('#stage-selected-animation-info').textContent=selectedAnimation?t('Loop: {tag}. This decoration has no collision.',{tag:selectedAnimation.tag}):''
+    $('#stage-selected-animation-info').textContent=selectedAnimation?t(selectedAnimation.collisionMode==='fixed-root'?'Loop: {tag}. The authored root collision stays fixed.':'Loop: {tag}. This decoration has no collision.',{tag:selectedAnimation.tag}):''
     f.stageSelectedAnimationPhase.max=String(Math.max(0,(selectedClip?.totalMs??1)-1))
     f.stageSelectedAnimationPhase.disabled=$('[data-stage=animationPhase]').disabled=busy||!selectedClip
     if(selectedAnimation)$('#stage-footprint').hidden=true
@@ -843,11 +848,13 @@ export function openSceneEditor(args) {
       if(scene.props.length>=32)return error(Error(t('A scene can contain up to 32 props.')))
       const asset=(s.p?.assets??project.assets).find(a=>a.id===f.stageAnimatedProp.value)
       if(f.stageAnimatedPhase.value===''||!f.stageAnimatedPhase.reportValidity())return
-      const animation={tag:f.stageAnimatedClip.value,phaseMs:Number(f.stageAnimatedPhase.value)}
+      const root=f.stageFixedRoot.checked?scenePropRootFootprint(asset):null
+      if(f.stageFixedRoot.checked&&!root)return error(Error(t('Choose a prop with an authored integer root footprint.')))
+      const animation={tag:f.stageAnimatedClip.value,phaseMs:Number(f.stageAnimatedPhase.value),...(root?{collisionMode:'fixed-root'}:{})}
       if(!scenePropAnimationPlan(asset,animation))return error(Error(t('Choose a supported animated decor loop and phase.')))
       const sourceAnchor=asset.anchor??asset.pivot??[.5,1]
       const anchor=[Math.round(sourceAnchor[0]*asset.width),Math.round(sourceAnchor[1]*asset.height)]
-      nextSelected=scene.props.push({assetId:asset.id,...point,anchor,animation})-1
+      nextSelected=scene.props.push({assetId:asset.id,...point,anchor:root?.anchor??anchor,animation,...(root?{collisionFootprints:[root.box]}:{})})-1
     } else if (mode === 'move' && f.placedProp.value !== '') {
       nextSelected = Number(f.placedProp.value)
       Object.assign(scene.props[nextSelected], point)
@@ -870,7 +877,8 @@ export function openSceneEditor(args) {
   })
   form.addEventListener('change', event => {
     if(event.target===f.stageAnimatedProp||event.target===f.stageAnimatedClip)f.stageAnimatedPhase.value='0'
-    if(event.target===f.stageMode||event.target===f.stageProp||event.target===f.stageCollision||event.target===f.stageAnimatedProp||event.target===f.stageAnimatedClip){controls()}
+    if(event.target===f.stageAnimatedProp||event.target===f.stageAnimatedClip||event.target===f.stageMode)f.stageFixedRoot.checked=false
+    if(event.target===f.stageMode||event.target===f.stageProp||event.target===f.stageCollision||event.target===f.stageAnimatedProp||event.target===f.stageAnimatedClip||event.target===f.stageFixedRoot){controls()}
     if(event.target===f.brushLibraryAsset||event.target===f.brushPreset)controls()
     if (event.target === f.stageMap) chooseMap(f.stageMap.value)
     if(event.target===f.stageTerrainClass&&scene){

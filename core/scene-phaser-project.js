@@ -212,7 +212,7 @@ export function scenePhaserProjectFiles({ manifest, tileset, map, atlas, props =
     if(manifest.player?.carry!==undefined||manifest.player?.field!==undefined)
       throw new Error('Animated decorations are not supported with specialized carry/field scenes')
     for(const [name,data] of animatedPropFiles(manifest,props))output['assets/'+name]=data
-    output['game.js']=Buffer.from(applyAnimatedPropRuntime(output['game.js'].toString('utf8')))
+    output['game.js']=Buffer.from(applyAnimatedPropRuntime(output['game.js'].toString('utf8'),manifest.props.some(p=>p.animation?.collisionMode==='fixed-root')))
   }
   if (threeCarry) {
     for (const direction of ['left','right']) {

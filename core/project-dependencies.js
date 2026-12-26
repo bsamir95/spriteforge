@@ -3,7 +3,7 @@
 // JSON key names, no fetching historical external origins, and no automatic
 // deletion or rewrite of source data.
 import {check} from './raster.js'
-import {scenePropAnimationPlan,scenePropAnimationMaxPixels} from '../public/scene-prop-animation.js'
+import {scenePropAnimationPlan,scenePropAnimationMaxPixels,validScenePropAnimationCollision} from '../public/scene-prop-animation.js'
 import {sceneEffectiveBlocked} from '../public/scene-terrain-collision.js'
 
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)
@@ -138,7 +138,7 @@ export function assetDependencies(p,a,key=a?.id){
           if(!Array.isArray(prop.anchor)||prop.anchor.length!==2||!prop.anchor.every(Number.isInteger)||
              prop.anchor.some((v,i)=>v<0||asset&&v>[asset.width,asset.height][i]))
             issue('scene.prop-animation-anchor:'+index,prop.assetId,'INVALID','Animated decorative props require an explicit native anchor')
-          if(prop.style!==undefined||prop.collision!==undefined||prop.collisionFootprints!==undefined||s.player?.carry!==undefined||s.player?.field!==undefined)
+          if(prop.style!==undefined||!validScenePropAnimationCollision(asset,prop)||s.player?.carry!==undefined||s.player?.field!==undefined)
             issue('scene.prop-animation-mode:'+index,prop.assetId,'INVALID','Animated decorative props do not support style, collision, carry or field overrides')
           if(!Array.isArray(a.references)||!a.references.includes(prop.assetId))
             issue('scene.prop-animation-reference:'+index,prop.assetId,'MISSING_EXPLICIT','Missing explicit saved animated decorative prop reference')

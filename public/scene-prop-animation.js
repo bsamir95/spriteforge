@@ -32,7 +32,8 @@ export function scenePropAnimationClips(asset) {
 
 export function scenePropAnimationPlan(asset, animation) {
   if (!animation || typeof animation !== 'object' || Array.isArray(animation) ||
-      !Object.keys(animation).every(key=>key==='tag'||key==='phaseMs')) return null
+      !Object.keys(animation).every(key=>key==='tag'||key==='phaseMs'||key==='collisionMode')) return null
+  if (animation.collisionMode!==undefined && animation.collisionMode!=='fixed-root') return null
   const clip = scenePropAnimationClips(asset).find(item=>item.tag===animation.tag)
   const phaseMs = animation.phaseMs === undefined ? 0 : animation.phaseMs
   if (!clip || !Number.isInteger(phaseMs) || phaseMs < 0 || phaseMs >= clip.totalMs) return null
@@ -41,5 +42,33 @@ export function scenePropAnimationPlan(asset, animation) {
     elapsed -= asset.frames[clip.order[initialIndex]].duration
     initialIndex++
   }
-  return {...clip,phaseMs,initialIndex}
+  return {...clip,phaseMs,initialIndex,...(animation.collisionMode==='fixed-root'?{collisionMode:'fixed-root'}:{})}
+}
+
+
+// Explicit source-owned root footprint. The source collision rectangle is
+// top-left native coordinates; scene footprints are center-relative.
+// Reject fractional anchors/offsets and out-of-bounds source metadata.
+export function scenePropRootFootprint(asset) {
+  const a=asset?.anchor,c=asset?.collision,w=asset?.width,h=asset?.height
+  if(!Array.isArray(a)||a.length!==2||!a.every(v=>Number.isFinite(v)&&v>=0&&v<=1)||
+     !Number.isInteger(w)||!Number.isInteger(h)||!c||
+     ![c.x,c.y,c.width,c.height].every(Number.isInteger)||
+     c.x<0||c.y<0||c.width<1||c.height<1||c.width>64||c.height>64||
+     c.x+c.width>w||c.y+c.height>h)return null
+  const pixel=a.map((v,i)=>v*[w,h][i])
+  if(!pixel.every(v=>Math.abs(v-Math.round(v))<=1e-8))return null
+  const anchor=pixel.map(Math.round)
+  const box={dx:c.x+c.width/2-anchor[0],dy:c.y+c.height/2-anchor[1],width:c.width,height:c.height}
+  if(!Number.isInteger(box.dx)||!Number.isInteger(box.dy))return null
+  return {anchor,box}
+}
+
+export function validScenePropAnimationCollision(asset,prop) {
+  if(prop.animation?.collisionMode!=='fixed-root')return prop.collision===undefined&&prop.collisionFootprints===undefined
+  const root=scenePropRootFootprint(asset),box=prop.collisionFootprints?.[0]
+  return !!root&&prop.collision===undefined&&Array.isArray(prop.anchor)&&prop.anchor.length===2&&
+    prop.anchor.every((v,i)=>v===root.anchor[i])&&
+    Array.isArray(prop.collisionFootprints)&&prop.collisionFootprints.length===1&&box&&
+    Object.keys(root.box).every(k=>box[k]===root.box[k])&&Object.keys(box).length===4
 }

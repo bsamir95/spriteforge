@@ -221,8 +221,28 @@ function normalizeMaterialMaskScope(name,schema){
  delete scope.properties.materialMaskId
  assert.equal(before-Buffer.byteLength(JSON.stringify(schema)),157)
 }
+// Fixed root is one explicit optional literal on the existing scene animation.
+const rootedAnimationAdditions={
+ 'scene.stage.preview':'93fcc8a7c249dfac85e5cbc8ed0a49aa5fe36a6cc486a7735877054bc1a38872',
+ 'scene.stage.compare_styles':'654925dc19329af0b7d64e6dfb85e5b57baf06238f83d31c3039e2a27eaf498f',
+ 'scene.stage.save':'0cf1d6fc3ef0dee7a1cba0cc5625e8a411943a57c4ae458e5cdd07eefa070311',
+ 'scene.stage.export':'169d1bb885eb061181011f1c7fc2fb3e4381d3aaedc5ccf8160a353c39ccf5c4',
+ 'scene.prop_variants.preview':'77c82d0d5ab9048dd15e9f6dbb5f8b6f286cf362818cc229e1319e0d9843990d',
+ 'scene.prop_brush.preview':'c94255f587e1ca2eb779d1c9091da3c063b3d40dedf1e7e77d0d80746cff035f',
+ 'scene.prop_brush_preset.preview':'4a042991a1bb5e64f5df94482fdf0ca2bfcfc7c8a9d9ec8f19e3b68b11d7b44f',
+}
+const rootedAnimationGrowth=7*55
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(rootedAnimationAdditions,x.name)){
+  assert.equal(hash(schema),rootedAnimationAdditions[x.name])
+  const anim=schema.properties.scene.properties.props.items.properties.animation
+  assert.deepEqual(anim.properties.collisionMode,{type:'string',const:'fixed-root'})
+  assert.ok(!anim.required.includes('collisionMode'))
+  const bytes=Buffer.byteLength(JSON.stringify(schema))
+  delete anim.properties.collisionMode
+  assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),55)
+ }
  normalizeMaterialMaskScope(x.name,schema)
  if(x.name==='tilemap.paint'){
   const legacyDescription='Paint cells in a scene or linked tilemap and retile their immediate neighbors. Optional diamond radius 0–2 or four-connected fill of one seed.'
@@ -581,7 +601,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
