@@ -1,20 +1,58 @@
-# Spriteforge
+# SpriteForge
 
-**A local 2D game asset studio.** Draw and animate sprites, build tile maps, and export playable scenes for Godot or Phaser. The editor, CLI, SDK, REST, and MCP share the same engine.
+**A local 2D game asset studio.** Draw and animate editable pixel-art sprites, assemble modular assets, refine reference images, build tile maps and export playable scenes. The browser editor, CLI, JavaScript SDK, REST and MCP share the same local engine.
 
-[Quick start](#quick-start) · [What works today & roadmap](docs/ROADMAP.md) · [0.6.0-rc.1 final local audit (AZ)](docs/RELEASE-0.6.0-RC.1.az.md) · [Azərbaycanca](docs/README.az.md) · [MIT License](LICENSE)
+[Quick start](#quick-start) · [Character & animation](#character--animation-studio) · [Terrain & scenes](#tileset-creator--scene-editor) · [Reference Studio](#reference-studio) · [Automation](#use-in-a-build-pipeline) · [Roadmap](docs/ROADMAP.md) · [Azərbaycanca](docs/README.az.md)
 
-![Caspian Fish Market with the handmade quay bell, playable dock, and layered props](docs/images/native/caspian-market.png)
+> **Development status:** 0.6.0-rc.1 is a local release candidate, not a published release. The latest integrated structural-variation branch adds the new gallery below; the frozen candidate remains separate. No API key is required for the local tools.
 
-**Caspian Fish Market** is a Spriteforge Scene Editor export at 2× nearest-neighbor scale. The bell was drawn point by point on a blank Spriteforge canvas. The other market props are original sample artwork brought into the editor; the terrain, placements, and export are assembled in Spriteforge. None of the gallery uses the bundled AI starter art.
+![Variation Garden: original modular buildings, differently shaped trees, two human silhouettes and curved native paths](docs/images/native/variation-garden.png)
 
-![Winter Hearth: original snowy pines, wood lodge and shed, curved tracks, chimney smoke and a winter traveler](docs/images/native/winter-hearth.png)
+**Variation Garden · 768×544 native scene (1×).** Three modular buildings, four structurally different tree forms, two independently authored human body profiles and linked paths. Both body profiles were tried as the controlled actor in separate actual Godot/Phaser scene runs. [Full source evidence and remaining limits (AZ)](docs/NIGHT-VARIATION-REPORT.az.md) · [Actual Phaser runtime screenshot](docs/images/native/variation-runtime.png).
 
-**Winter Hearth — 0.6 practical pilot.** Original native layered sprites and animated chimney smoke were authored using SpriteForge tools and assembled in an editable 512×384 scene. The 12-frame smoke loop and four-direction winter traveler were tested in actual Godot and Phaser playback. [Evidence, source workflow and artistic limits (AZ)](docs/WINTER-HEARTH-PILOT-06.az.md). This is a verified practical pilot, not an assertion of premium artwork or universal generation.
+| Studio | What it does |
+| --- | --- |
+| Pixel editor | Draw on the native grid, edit layers/cels, selections, paths, shading, palettes and material brushes. |
+| Asset constructor | Assemble reusable edited components, sockets, structural roofs/walls, and guarded local raster joins. |
+| Reference Studio | Import, recover a pixel grid, reduce a shared palette, review material masks and visible surface edits. |
+| Character & animation | Author directional artwork, time frame-by-frame or rigged clips, edit FK/IK channels, sockets, events and hitboxes. |
+| Terrain & scenes | Paint native tile maps, build branching curved paths, preview projected Terrain World graphs, place props and author collision. |
+| Pipeline | Editable projects, PNG/JSON, atlases, engine packages, optional local Python diagnostics and reviewed batch calls. |
+
+The previews are real SpriteForge outputs or named runtime screenshots, not concept mockups. They demonstrate specific workflows and technical evidence, not premium art quality or universal content generation. [Gallery provenance](docs/images/native/GALLERY.md).
+
+## Quick start
+
+Use Node.js 24 with npm and a modern desktop browser. Download and extract the source ZIP or clone the repository. Open a terminal in the directory containing `package.json`. The same commands work in PowerShell on Windows and in a terminal on macOS or Linux.
+
+```sh
+npm ci
+npm start
+```
+
+Open [http://127.0.0.1:4173](http://127.0.0.1:4173) and try the bundled **Woodland Tales** project. The top-bar **Help** button opens the interactive Quick Start. Choose **Draw a vector prop**, **Build a playable map**, **Make a playable character**, or **Prepare a reference sprite** for a three-step guide. Use **Draw pixel art** to open a blank raster canvas, or **Reference Studio** to work from an existing image. For two ground textures, choose **Start with your own PNGs** in Tileset Creator; each tile must be 32×32 px. In **Settings → General**, choose English, Azərbaycanca, or Русский. English is the default. Language, theme, and canvas preferences are saved in the browser.
+
+![SpriteForge Quick Start in Chromium, showing separate pixel, reference, vector, map, and character entry points](docs/images/native/quick-start-desktop.png)
+
+If that port is busy, set `PORT` to `0` and open the URL printed in the terminal. Stop the server with **Ctrl+C**. For a fixed alternative port, use `$env:PORT=4190` in PowerShell or `export PORT=4190` in Bash or Zsh before starting the server. Preferences belong to each browser origin, including its port.
+
+The editor runs on a local Node.js server. GitHub Pages alone cannot run the SQLite engine. The UI adapts to narrow screens, though a keyboard and a larger canvas are recommended for detailed drawing. Local command parsing, MCP descriptions and some diagnostics use English.
+
+Open the project menu and choose **Save editable project** to download a `.spriteforge` file. On another installation, choose **Open editable project** to create a separate copy with layers, cels, vectors, tiles, and asset references intact. The file stores the current project state. Undo history and snapshots remain in the original database. Small archives remain byte-compatible with version 1 (12 MB raw / 18 MB JSON). Larger projects automatically use version 2, with per-blob lossless raw DEFLATE and hash validation, bounded to 48 MiB decoded content and 24 MiB JSON. A native 2048×2048 RGBA layer (16 MiB) can be saved without downsampling. Version 2 requires an updated SpriteForge installation.
+
+For a smaller editable handoff, choose **Export selected asset and dependencies** (or call `project.export_file {assetIds: [assetId]}` for 1–64 distinct roots). The complete known dependency closure is preserved, including linked directional views and map/atlas/scene references. Over-budget, unknown or ambiguous dependency selections are rejected rather than silently dropping assets. Use the UI, SDK file-save path, or CLI stdin (`-`) for large imports; for large binary MCP responses configure a 34 MiB stdio buffer. [Verified selection export and limits (AZ)](docs/SCENE-EDITABLE-CLOSURE-PRO.az.md).
+
+| To do this | Open |
+| --- | --- |
+| Preview a subject in six styles using the same seed | **Create → Compare** |
+| Draw, refine a selection, or retouch colors | **Studio → Layers**, then use the canvas tools |
+| Create a loop or set individual poses | **Animation → Loop** or the keyframe diamond |
+| Inspect an asset and check technical issues | **Properties → Quality Lab** |
+| Deliver sprites to a game | **Export → Sprite sheet**, **Project atlas**, **Phaser**, or **Godot 4** |
 
 ## Procedural Asset Generator
 
-![Six 32 px Spriteforge inventory items in a shared 3/4 view](docs/images/native/field-kit.png)
+![Six 32 px SpriteForge inventory items in a shared 3/4 view](docs/images/native/field-kit.png)
 
 Use the **Generator Lab** to choose a subject, preview a seeded result, and save it as editable layers. **Export → Reusable asset · PNG + JSON** writes a single full-canvas image, its pixel-space pivot, recipe, bounds, palette and hashes. The optional design note is saved as metadata; it does not prompt an external model.
 
@@ -32,7 +70,7 @@ Bring your own PNG or JPEG into [Reference Studio](#reference-studio).
 
 The five-stage Reference Studio landing shows up to three contextual suggested actions; all existing tools are accessible in the workflow stages or the searchable **All Reference Studio tools** catalog. [Measured simplification study (AZ)](docs/WORKFLOW-SIMPLIFICATION-PRO.az.md).
 
-![The same 48 px wooden lantern before and after changing only its metal tones in Spriteforge, with actual-size 1× previews](docs/images/native/reference-studio-lantern.png)
+![The same 48 px wooden lantern before and after changing only its metal tones in SpriteForge, with actual-size 1× previews](docs/images/native/reference-studio-lantern.png)
 
 1. Open **Asset Library → Reference Studio → Prepare reference image**. Preview PNG or JPEG cropping, pixel-size fitting, and palette mapping. Use a transparent PNG or remove a nearly uniform edge-connected background. Save one editable raster layer or split by palette color.
 2. Select the area with the freehand lasso or rectangle. Refine it with add/subtract, **Keep selected colors**, or **Trim transparent from selection**. Save protected areas to skip them in supported adjustments.
@@ -50,7 +88,14 @@ Each reviewed change creates a separate editable draft and one Undo. Existing as
 
 ### Reference-to-game asset study
 
-**Separate marked material parts** uses 2–6 explicitly named native point groups with optional exact-color limits and barriers. Unknown or unsafe pixels remain in an editable residual layer; the source composite stays exact. In shared-color safety mode, optionally review disconnected exclusive-color regions individually; no automatic assignment, and unreviewed regions remain residual. **Adapt full material tones** reviews one to six isolated layers against named project ramps, preserves explicit pins and warns about collapsed or reversed contrasts. Optional **Preserve material detail** selects 5–12 approved project-palette tones, including all four material anchors, and compares retained strong adjacent contrast against the original four-tone mapping. [Material study (AZ)](docs/MATERIAL-SHAPE-RECONSTRUCTION.az.md). For a single isolated detail-mapped part, optional **Preserve strong fixed contacts** constrains the existing monotonic mapper against unchanged opaque neighboring material pixels and refuses infeasible or internally regressive assignments. [Contact contrast study (AZ)](docs/MATERIAL-CONTRAST-PRO.az.md). Optional **restore ordered contrast** expands surviving 3–12 discrete low-contrast source tones to an explicitly chosen, equal-size approved palette; uncertain, flat, or already broad ranges are refused. It never creates missing geometry. [Controlled reconstruction study (AZ)](docs/INTELLIGENT-RECONSTRUCTION-PRO.az.md). **Guided donor repair** copies exact native donor pixels into explicitly selected transparent damage only when surviving context matches. **Visible plane projection** adapts a declared rectangular flat face using three target anchors and reports lost texels; no hidden-side generation. Optional reviewed absolute source columns retain thin structural lines through compression; unchanged default when absent. **Three visible faces** assembles explicitly authored front, right and top rectangles with shared integer edge ownership and independent editable raster layers. No hidden side or automatic lighting inference; [multiface workflow (AZ)](docs/REFERENCE-MULTIFACE-PRO.az.md). [Guided shape study (AZ)](docs/GUIDED-SHAPE-RECONSTRUCTION-PRO.az.md). **Rectify one visible flat face** extracts a user-annotated affine planar surface to an independent editable native rectangle; it reports lost, duplicated, rare-color and palette texels and rejects unsafe surfaces. Named material masks accept up to 256 reviewed exact RGB values independently of the 16-color stamp/relief input. Neither workflow infers hidden geometry or semantic material identity. [Visible-surface and organic-material study (AZ)](docs/REFERENCE-VISIBLE-SURFACE-PRO.az.md). **Inspect project style fit** measures actual palette membership, native bounds, possible integer grid factors and scale against another asset or a selected animation frame. Perspective and lighting are explicit observations, never inferred from copied metadata.
+- **Separate marked material parts:** use 2–6 explicitly named native point groups, exact-color limits and barriers. In shared-color safety mode, review disconnected exclusive-color regions individually. Unknown and unreviewed pixels stay in an editable residual layer; the composite remains exact. [Reviewed regions and workflow evidence (AZ)](docs/REFERENCE-06-WORKFLOW-PRO.az.md).
+- **Adapt full material tones:** target named project ramps, preserve explicit pins and review collapsed/reversed contrast. Optional detail mapping selects 5–12 approved tones; optional fixed-contact constraints protect strong neighboring contrast or refuse infeasible assignments. Ordered contrast restoration expands surviving 3–12 discrete tones but cannot create missing geometry. [Material shape (AZ)](docs/MATERIAL-SHAPE-RECONSTRUCTION.az.md) · [Contact contrast (AZ)](docs/MATERIAL-CONTRAST-PRO.az.md) · [Controlled reconstruction (AZ)](docs/INTELLIGENT-RECONSTRUCTION-PRO.az.md).
+- **Repair and project visible geometry:** copy exact donor pixels into declared transparent damage with surviving-context checks. Project or rectify an annotated flat face using three integer anchors; review lost/duplicated texels and optionally pin thin source columns. Assemble explicitly authored front/right/top rectangles into independent layers. This does not infer hidden sides, lighting or semantic material identity. [Guided repair (AZ)](docs/GUIDED-SHAPE-RECONSTRUCTION-PRO.az.md) · [Visible surface (AZ)](docs/REFERENCE-VISIBLE-SURFACE-PRO.az.md) · [Three-face workflow (AZ)](docs/REFERENCE-MULTIFACE-PRO.az.md).
+- **Inspect project style fit:** measure actual palette membership, bounds, possible integer grid factors and scale against another asset or animation frame. Camera and lighting remain explicit observations, not inferred from copied metadata. [Project Style DNA and cross-asset review (AZ)](docs/STYLE-DNA-PACK-PRO.az.md). Named material masks accept up to 256 reviewed exact RGB values; stamp/relief still has its separate 16-color input limit.
+
+![Original authored apothecary shelf, reviewed wood layer and reviewed glass layer](docs/images/native/reference-material-parts.png)
+
+**Reviewed material separation (3× nearest-neighbor):** an original 71×44 reference, isolated wood and isolated glass; unselected ink and other detail remain in the residual layer. The editable composite stays exact. The six-fixture study demonstrates controlled user-reviewed selection, not independent semantic material recognition.
 
 ![Original and adapted external sapling and stone shown in the same authored Willow Market scene](docs/images/native/reference-scene-ab-native.png)
 
@@ -58,7 +103,7 @@ The scene is a limited, attributed [external-reference QA study](sample/referenc
 
 **Use manual selection as the default.** **Suggest a sprite part** is experimental: it may refuse a suggestion when adjoining materials share ink. It doesn't recognize arbitrary objects, recreate source layers, or automatically repaint proportions or camera angles. Style profiles are opt-in; not every tool uses every profile field.
 
-**Optional Vision AI (experimental).** The configured Vision service can propose parts from a local evidence packet after an explicit send confirmation. SpriteForge checks the returned JSON, native masks, current project version and protected pixels locally; a separate approval is required to save an editable copy. One optional, explicitly confirmed second-pass request uses the exact previous review evidence. The manual PNG/JSON workflow works without credentials. Optional research material models are not production features: the source-only material audit has 93 native samples across 12 author domains and still reports 31 admission blockers. No new model was fitted or deployed. See [independent material intake (AZ)](docs/MATERIAL-INDEPENDENT-INTAKE.az.md). The provider adapters and review workflow are exercised with loopback/fixture tests; live model accounts and semantic recognition quality require separate verification. [Vision provider configuration](docs/VISION-PROVIDER.az.md).
+**Optional Vision AI (experimental):** send a local evidence packet only after explicit confirmation; SpriteForge validates returned JSON/masks/version/protected pixels locally, with separate approval before saving an editable copy. A second reviewed pass is optional. Fixture/loopback tests are not live provider tests. Research material models are not production features; the source-only material intake still reports admission blockers and no new deployed model. [Provider configuration](docs/VISION-PROVIDER.az.md) · [Independent material intake (AZ)](docs/MATERIAL-INDEPENDENT-INTAKE.az.md).
 
 The lantern test changed **189 metal-tone pixels** and left all **805 wood and glass pixels** unchanged after palette preparation. The exported PNG matched the Chromium preview byte for byte. Godot 4.8 checked the dimensions and pivot in headless mode. [Reference import guide](docs/REFERENCE-PNG-PILOT.md) · [Style profile limits](docs/STYLE-PROFILE-ACCEPTANCE.md)
 
@@ -68,7 +113,15 @@ The lantern test changed **189 metal-tone pixels** and left all **805 wood and g
 
 Build an editable pixel-art character, give it a set of game actions, and export it without flattening your source project.
 
-![Four native character variants: orchard keeper, harbor knight, Ashridge runner, and lamplight courier](docs/images/native/character-cast.png)
+![Two original native human bodies, each shown front, left, right and back at 3×](docs/images/native/body-forms.png)
+
+**Two new body profiles:** broad/short and slim/tall silhouettes on 32×32 px canvases, four facings each, 17 separate editable raster layers, 17 bones and four chains per view. The 104 frames / 24 clips (idle, walk and gesture) have native replay and actual Godot clip evidence. Phaser also ran both four-direction walk sets in the playable Variation Garden, separately. These bodies are independent artwork, not resized/recolored copies; the earlier 36- and 350-frame source sets remain intact. [Body anatomy, verified scope and remaining motion issues (AZ)](docs/NIGHT-CHARACTER-VARIATIONS.az.md).
+
+| Broad/short — four facings | Slim/tall — four facings |
+| --- | --- |
+| ![Eight actual stout walk frames across front, left, right and back](docs/images/native/stout-walk-four-way.gif) | ![Eight actual tall walk frames across front, left, right and back](docs/images/native/tall-walk-four-way.gif) |
+
+The side-by-side loops use authored native PNG frames at 3× nearest-neighbor, not generated video. The optional link-basis FK retarget supports compatible differently directed rest links; active IK is refused in that new mode. The standard FK/IK workflow remains available. The front/rear walk and gesture still need artistic refinement. [Actual motion-pack review dialog](docs/images/native/motion-pack-ui.png).
 
 ### Start with a template or draw your own
 
@@ -80,15 +133,23 @@ Build an editable pixel-art character, give it a set of game actions, and export
 
 ### Manual rig and reusable motion packs
 
-In **Animation → Canvas rig edit**, select a joint on the canvas or in the bone list; drag a joint to adjust its FK offset, or use the precise pose/IK dialog. One completed drag creates one undoable edit. **Rig → Reuse skeleton** supports explicit artwork-layer mapping and clip selection. **Rig → Append motion pack** previews and appends missing authored clips to a compatible neutral, already-rigged character; it retains the destination art and existing clips and warns when source raster cels or equipment details are not copied. Different compatible proportions can also be retargeted using explicit one-to-one bone/IK mappings, a reviewed native preview and preserved destination art; mismatched anatomy or facing is rejected. A flat or unbound asset cannot silently reuse motion: neutral rig preparation is an explicit alternative. When event-bearing source artwork is incompletely mapped, motion-pack application refuses the transfer or allows a separately reviewed strip-affected-event policy. [Safe rig reuse (AZ)](docs/SKELETON-REUSE-GUARD.az.md) · [Motion event contract (AZ)](docs/MOTION-PACK-EVENT-CONTRACT.az.md). It is not automatic image-to-video or arbitrary rig retargeting. [Proportion-only retargeting and verification (AZ)](docs/MOTION-RETARGET-PRO.az.md). [Manual authoring, real human/animal runtime evidence and package workflow (AZ)](docs/MANUAL-ANIMATION-WORKFLOW-PRO.az.md). Canvas FK rotation and IK target drag, selected-frame pose-channel copy/reset, and explicit frame-local artwork substitution are available without changing other cels or clips. [Human hybrid roadmap and verification (AZ)](docs/HUMAN-HYBRID-ANIMATION-PLAN.az.md). The Godot editable FK project is an isolated pilot; production export remains baked PNG/JSON. The optional native boot-sole audit distinguishes visual contact drift from joint drift and abstains on occluded pixels; a separate live IK Godot pilot and four-view human action package are documented in [Cardinal motion and contact QA (AZ)](docs/HUMAN-CARDINAL-MOTION-PRO.az.md).
+- **Canvas rig edit:** drag a joint or IK target, select bones and use the precise pose dialog. Completed drags are undoable; copy/reset selected-frame pose channels, substitute a frame-local cel, or compare and restore base artwork without changing other clips. [Hybrid authoring and verification (AZ)](docs/HUMAN-HYBRID-ANIMATION-PLAN.az.md).
+- **Reuse skeleton / append motion pack:** explicitly map artwork layers and select clips; preview before appending to a compatible neutral rig. Existing destination art and clips stay intact. Unbound assets and incompatible topology/facing are refused. Non-collinear link-basis FK is optional; active IK is not supported by that new mode. Review incomplete source cels/equipment/event mappings before applying. [Safe rig reuse (AZ)](docs/SKELETON-REUSE-GUARD.az.md) · [Event contract (AZ)](docs/MOTION-PACK-EVENT-CONTRACT.az.md) · [Retargeting (AZ)](docs/MOTION-RETARGET-PRO.az.md).
+- **Runtime & foot-contact verification:** native boot-sole QA checks visual contact separately from joint drift and abstains when pixels are occluded. The Godot editable FK and live-IK projects are isolated pilots; production export remains baked PNG/JSON. [Manual human/animal workflow (AZ)](docs/MANUAL-ANIMATION-WORKFLOW-PRO.az.md) · [Cardinal motion and QA (AZ)](docs/HUMAN-CARDINAL-MOTION-PRO.az.md). No automatic image-to-video or arbitrary rig retargeting.
 
 ### Animation gallery
+
+![Four existing editable template variants: orchard keeper, harbor knight, Ashridge runner and lamplight courier](docs/images/native/character-cast.png)
 
 | Mining | Guard | Dodge | Carry |
 | --- | --- | --- | --- |
 | ![Keeper mining](docs/images/native/mining.gif) | ![Knight raising a guard](docs/images/native/guard.gif) | ![Orc dodging](docs/images/native/dodge.gif) | ![Courier walking with a load](docs/images/native/carry.gif) |
 
-These are actual Spriteforge animation frames. GIFs loop for inspection; one-shot clips still export as one-shots. [Watch all 37 clips](docs/ANIMATION-GALLERY.md) for fishing, watering, harvesting and more.
+| Native fishing cast | Native tree chop |
+| --- | --- |
+| ![Actual side-view fishing cast](docs/images/native/fish-cast-native.gif) | ![Actual side-view tree chop](docs/images/native/chop-native.gif) |
+
+These are actual SpriteForge animation frames. GIFs loop for inspection; one-shot clips still export as one-shots. [Watch all 37 extended template clips](docs/ANIMATION-GALLERY.md) in the full Git checkout (movement, combat, tools, farming and interactions). Custom rigs and authored clips remain separate from template availability; clip previews are not full gameplay mechanics.
 
 ### Edit motion without repainting every frame
 
@@ -115,9 +176,26 @@ A separate [new 32 px human pilot (AZ)](docs/HUMAN-NATURAL-ANATOMY-PRO.az.md) ha
 
 Build a map of up to 32×32 cells using 32 px painted or imported tiles. For connected terrain, generate or assign the transitions, check compatible seams, then paint on the map. In **Scene Editor**, place props, edit collision footprints, and choose a library character or a test avatar.
 
-**Modular Asset Construction:** reviewed native multi-source component recipes, manually registered compatible attachment sockets, independent editable output layers and same-project recipe replay. Six original building pilots and fence kit; no automatic scaling, material recognition or procedural dimensions claimed. [Modular Asset Construction (AZ)](docs/MODULAR-ASSET-CONSTRUCTION.az.md) · [Repeatable native spans and grounded art study (AZ)](docs/ASSET-PRODUCTION-PILOT14.az.md) · [Footprint-based Building Constructor (AZ)](docs/ASSET-PRODUCTION-PILOT15.az.md)
+### Structural asset variations
 
-**Building Constructor pilot:** author connected rectangular rooms and open extensions as a footprint, generate five roof forms and three native façades, review and save a layered non-destructive draft. Browser, SDK, CLI, REST and MCP share the renderer; existing modular assembly still works. Scene placement can reuse reviewed original collision geometry. This is a bounded three-quarter projection pilot, not arbitrary architectural generation.
+![Three original building forms with native clearance: wooden gambrel barn, stone chapel, vaulted workshop](docs/images/native/building-forms.png)
+
+**Building Constructor:** author connected rectangular rooms and open extensions as a footprint, choose from nine roof geometries (including gambrel and barrel axes), per-room roof and façade materials, five window and three door forms. Preview and save a layered non-destructive draft and optionally validate projected doorway clearance against a body size. The illustrated barn, chapel and workshop are original structural studies; door clearance is visible façade geometry, not physical interior traversal. Hidden complete components and construction-stage authoring are still separate work. [Modular buildings (AZ)](docs/NIGHT-MODULAR-BUILDING-VARIATIONS.az.md) · [Doorway clearance and previous fixture preservation (AZ)](docs/NIGHT-BUILDING-CLEARANCE.az.md) · [Earlier footprint pilot (AZ)](docs/ASSET-PRODUCTION-PILOT15.az.md).
+
+<details>
+<summary>Building Constructor — actual Chromium review dialog</summary>
+
+![Building Constructor showing roof/window/door choices and visible opening clearance](docs/images/native/building-clearance-ui.png)
+
+Real desktop browser proof; cropped around the scrollable dialog for readability.
+
+</details>
+
+![Four original trees: willow, narrow poplar, storm snag, wind-shaped poplar, enlarged 2×](docs/images/native/tree-forms.png)
+
+**Modular Asset Construction:** compose native multi-source components using explicit compatible sockets and independent editable output layers. The four tree silhouettes use 12 reusable modules and an optional local parent–child opaque-pixel contact guard. The guard checks selected artwork near a declared joint; it does not automatically identify branches, infer anatomy or animate wind. Previous unguarded recipes remain compatible. [Vegetation structure and tests (AZ)](docs/VEGETATION-STRUCTURAL-VARIATIONS.az.md) · [Native spans and modular assembly (AZ)](docs/MODULAR-ASSET-CONSTRUCTION.az.md) · [Earlier grounded art study (AZ)](docs/ASSET-PRODUCTION-PILOT14.az.md).
+
+### Terrain paths, water and playable exports
 
 **Curve Path Studio (separate raster workflow):** create pixel-perfect variable-width branching paths from your own seamless 32 px texture families, save editable ground and transparent path layers, or export PNG/JSON with pinned source textures. Link the transparent path layer into a same-size Scene Editor map above native tiles and below props, then export it separately to Godot or Phaser. It does not replace the native TileMap editor and does not automatically generate collision. [Curve Path Studio (AZ)](docs/CURVE-PATH-STUDIO.az.md) · [Scene layer + manual terrain variants (Pilot11, AZ)](docs/ASSET-PRODUCTION-PILOT11.az.md) · [Quiet distribution, material contact and prop brush (Pilot12, AZ)](docs/ASSET-PRODUCTION-PILOT12.az.md)
 
@@ -125,36 +203,21 @@ Build a map of up to 32×32 cells using 32 px painted or imported tiles. For con
 
 **Terrain World graph scenes (separate):** open a reviewed saved Terrain World, select a connected spawn and place static non-colliding props on clear level-zero anchors. The original projected map, paths, elevation, routing and source recipe stay intact. Export Godot graph scenes with optional animated water, or static Phaser graph scenes. This path is not a native TileMap, freely moving custom actor, general physics collision, elevation occlusion or animated-Phaser-water workflow. [Graph-scene workflow and limits (AZ)](docs/TERRAIN-SCENE-BRIDGE-PRO.az.md).
 
-The market above exports a native Godot TileMapLayer and an offline Phaser project. The quay, pier, water boundaries and props remain separate from the player. A linked character plays four cardinal views; with a non-looping Dig clip in each view, **E** plays the action and emits its authored events. [Tileset Creator](docs/TILESET-CREATOR.md) · [Scene Editor](docs/SCENE-EDITOR.md) · [Reusable prop brush presets (AZ)](docs/SCENE-PROP-PRESETS.az.md)
+The earlier [Caspian Fish Market scene](docs/images/native/caspian-market.png) exports a native Godot TileMapLayer and an offline Phaser project. The quay, pier, water boundaries and props remain separate from the player. A linked character plays four cardinal views; with a non-looping Dig clip in each view, **E** plays the action and emits its authored events. [Tileset Creator](docs/TILESET-CREATOR.md) · [Scene Editor](docs/SCENE-EDITOR.md) · [Reusable prop brush presets (AZ)](docs/SCENE-PROP-PRESETS.az.md)
 
-## Quick start
+![Projected Terrain World: curved river, bridge, lake, elevated ground and connected path](docs/images/native/terrain-world.png)
 
-Use Node.js 24 with npm and a modern desktop browser. Download and extract the source ZIP or clone the repository. Open a terminal in the directory containing `package.json`. The same commands work in PowerShell on Windows and in a terminal on macOS or Linux.
+**Projected Terrain World graph pilot (1×).** Actual source projection preserved; route, bridge and level-zero décor checks are documented separately from native tilemap physics. The six-frame water animation was checked in Godot, while the graph-scene Phaser version is static.
 
-```sh
-npm ci
-npm start
-```
+![Winter Hearth with original snowy pines, wood lodge, shed, curved tracks and traveler](docs/images/native/winter-hearth.png)
 
-Open [http://127.0.0.1:4173](http://127.0.0.1:4173) and try the bundled **Woodland Tales** project. The top-bar **Help** button opens the interactive Quick Start. Choose **Draw a vector prop**, **Build a playable map**, **Make a playable character**, or **Prepare a reference sprite** for a three-step guide. Use **Draw pixel art** to open a blank raster canvas, or **Reference Studio** to work from an existing image. For two ground textures, choose **Start with your own PNGs** in Tileset Creator; each tile must be 32×32 px. In **Settings → General**, choose English, Azərbaycanca, or Русский. English is the default. Language, theme, and canvas preferences are saved in the browser.
+**Winter Hearth — 0.6 practical pilot (512×384, 1×).** Original native layered sprites, four conifer silhouettes, two buildings, curved paths and a winter traveler. The 12-frame chimney smoke loop and four-direction winter traveler were tested in real Godot and Phaser playback. [Winter evidence and artistic limits (AZ)](docs/WINTER-HEARTH-PILOT-06.az.md).
 
-![SpriteForge Quick Start in Chromium, showing separate pixel, reference, vector, map, and character entry points](docs/images/native/quick-start-desktop.png)
-
-If that port is busy, set `PORT` to `0` and open the URL printed in the terminal. Stop the server with **Ctrl+C**. For a fixed alternative port, use `$env:PORT=4190` in PowerShell or `export PORT=4190` in Bash or Zsh before starting the server. Preferences belong to each browser origin, including its port.
-
-The editor runs on a local Node.js server. GitHub Pages alone cannot run the SQLite engine. The UI adapts to narrow screens, though a keyboard and a larger canvas are recommended for detailed drawing. Local command parsing, MCP descriptions and some diagnostics use English.
-
-Open the project menu and choose **Save editable project** to download a `.spriteforge` file. On another installation, choose **Open editable project** to create a separate copy with layers, cels, vectors, tiles, and asset references intact. The file stores the current project state. Undo history and snapshots remain in the original database. Small archives remain byte-compatible with version 1 (12 MB raw / 18 MB JSON). Larger projects automatically use version 2, with per-blob lossless raw DEFLATE and hash validation, bounded to 48 MiB decoded content and 24 MiB JSON. A native 2048×2048 RGBA layer (16 MiB) can be saved without downsampling. Version 2 requires an updated Spriteforge installation.
-
-For a smaller editable handoff, choose **Export selected asset and dependencies** from the project menu, prepare the archive, review which assets and presets are retained, then download. The selected asset's complete known dependency closure (including linked directional views, referenced map/atlas, scene props and project style references) is preserved. The original project is not modified. This is also available as `project.export_file {assetIds: [assetId]}` (1–64 distinct roots); no argument still saves the entire project. The same version 1/version 2 limits apply. If an export exceeds its budget, export smaller dependency-closed selections or preserve the complete database with Backup & recovery; no assets are silently dropped. Unknown or ambiguous dependency metadata is rejected rather than silently discarded. Large binary MCP responses may exceed a client's default stdio buffer; use the UI, SDK file-save path, CLI stdin with `-` for imports (do not pass large JSON in an OS command-line argument), or an MCP client configured with a 34 MiB stdio buffer. [Verified scene and actor selection export (AZ)](docs/SCENE-EDITABLE-CLOSURE-PRO.az.md).
-
-| To do this | Open |
+| Chimney smoke | Shoreline wave study |
 | --- | --- |
-| Preview a subject in six styles using the same seed | **Create → Compare** |
-| Draw, refine a selection, or retouch colors | **Studio → Layers**, then use the canvas tools |
-| Create a loop or set individual poses | **Animation → Loop** or the keyframe diamond |
-| Inspect an asset and check technical issues | **Properties → Quality Lab** |
-| Deliver sprites to a game | **Export → Sprite sheet**, **Project atlas**, **Phaser**, or **Godot 4** |
+| ![Actual twelve-frame chimney smoke preview](docs/images/native/winter-smoke.gif) | ![Original native shoreline animation benchmark enlarged 4×](docs/images/native/shoreline-wave.gif) |
+
+The shoreline animation is a separately authored visual study. It should not be confused with the projected Terrain World runtime's six-frame water loop.
 
 ## Drawing tools
 
@@ -174,7 +237,7 @@ Turn a static sprite into a resizable dialog or menu frame with [9-Slice](docs/N
 
 ## Compare styles before committing an asset
 
-![The same quay bell in Flat, Cartoon, Color Wash, Ink, and Neon, rendered from linked geometry in Spriteforge](docs/images/native/quay-bell-styles.png)
+![The same quay bell in Flat, Cartoon, Color Wash, Ink, and Neon, rendered from linked geometry in SpriteForge](docs/images/native/quay-bell-styles.png)
 
 **From a blank canvas:** open **Layer actions → Draw vector shape**, click the corners, close the shape and save the layer. **Link styles from this drawing** keeps the original and creates a linked copy. Change one contour to update five looks. In Scene Editor, select the look for the scene or override a single prop. The preview and exported prop pixels match.
 
@@ -195,7 +258,7 @@ A generator pack includes individual PNGs, eligible SVGs, an atlas, and a manife
 
 ### JavaScript SDK
 
-For a separate Node.js project, run `npm pack` in the Spriteforge source directory. In the consuming project, run `npm install /path/to/generated-spriteforge.tgz`, replacing the path with the generated archive. Use `npx spriteforge serve` to launch the installed editor. The same import works from the source directory. The npm tarball is a lean runtime package (editor, CLI, MCP, SDK, documentation text, curated README visuals and bundled Woodland artwork); the full Git checkout retains visual examples and reproducible QA evidence. The source ZIP remains a separately scoped source preview, not the same installed-package artifact. It excludes bulky editable research archives and other proof files. Links to source-only evidence under `sample/` require the full Git checkout. [Runtime package checks](docs/RUNTIME-PACKAGE.md).
+For a separate Node.js project, run `npm pack` in the SpriteForge source directory. In the consuming project, run `npm install /path/to/generated-spriteforge.tgz`, replacing the path with the generated archive. Use `npx spriteforge serve` to launch the installed editor. The same import works from the source directory. The npm tarball is a lean runtime package (editor, CLI, MCP, SDK, documentation text, curated README visuals and bundled Woodland artwork); the full Git checkout retains visual examples and reproducible QA evidence. The source ZIP remains a separately scoped source preview, not the same installed-package artifact. It excludes bulky editable research archives and other proof files. Links to source-only evidence under `sample/` require the full Git checkout. [Runtime package checks](docs/RUNTIME-PACKAGE.md).
 
 ```js
 import { writeFile } from 'node:fs/promises'
@@ -265,8 +328,8 @@ This source is a **local 0.6.0-rc.1 release candidate**, not a published release
 
 In a complete Git checkout, run `npm test` for engine, renderer, and transport tests with their tracked fixtures. In a curated source-preview extraction, use `npm run test:source` for its supported representative fixture suite instead. GitHub Actions is configured for Windows, macOS, and Linux with Node.js 24, plus a Chromium editor check on Linux. See [Contributing](CONTRIBUTING.md) for browser tests and packaging.
 
-Latest integrated baseline (2026-12-25, code tree `a18079a7`): 1003/1003 automated Node tests passed, including optional Python and Tileset route; zero failures, skips or cancellations. Actual new human and world-graph engine checks were verified separately, not counted again. [Third milestone evidence (AZ)](docs/HUMAN-TERRAIN-THIRD-MILESTONE.az.md). The [final readiness audit (AZ)](docs/RELEASE-06-FINAL-READINESS.az.md) keeps package installation, scripted browser workflows, tool inventory, user acceptance and engine/runtime scope separate. Independent real-user first use, fresh Windows/macOS candidate testing and new remote CI have not been verified. No live-provider or learned-model generalization is claimed.
+Latest integrated structural variation baseline (2026-12-26, runtime code tree `6ce452f2`): **1,023/1,023** automated Node tests passed, with optional Python and Tileset transport enabled; zero failures, skips or cancellations. The later evidence-only `4000f257` also verified both authored body profiles as the controlled actor in separate actual Godot/Phaser scene runs. These checks are not added to the test count. [Structural variation report (AZ)](docs/NIGHT-VARIATION-REPORT.az.md). The earlier **1,008/1,008** release candidate remains separately frozen. The [final readiness audit (AZ)](docs/RELEASE-06-FINAL-READINESS.az.md) keeps package installation, scripted browser workflows, tool inventory, user acceptance and engine/runtime scope separate. Independent real-user first use, fresh Windows/macOS candidate testing and new remote CI have not been verified. No live-provider or learned-model generalization is claimed.
 
 ## License
 
-Spriteforge code and documentation are available under the [MIT License](LICENSE). Third-party dependencies and explicitly attributed external sample artwork retain their own licenses; the MIT license does not relicense them. Research samples and model data are not npm runtime contents. See the [sample artwork notes](sample/PROMPTS.md) for the origin of the bundled demo images.
+SpriteForge code and documentation are available under the [MIT License](LICENSE). Third-party dependencies and explicitly attributed external sample artwork retain their own licenses; the MIT license does not relicense them. Research samples and model data are not npm runtime contents. See the [sample artwork notes](sample/PROMPTS.md) for the origin of the bundled demo images.

@@ -1,16 +1,25 @@
-# Spriteforge
+# SpriteForge
 
-[English](../README.md) · [0.5.0 yenilikləri](RELEASE-0.5.0.md) · [Hazır imkanlar və limitlər](ROADMAP.md) · [0.6.0-rc.1 yekun auditi](RELEASE-0.6.0-RC.1.az.md)
+[English](../README.md) · [Hazır imkanlar və limitlər](ROADMAP.md) · [0.6.0-rc.1 yekun auditi](RELEASE-0.6.0-RC.1.az.md)
 
-Spriteforge lokal 2D resurs studiyasıdır. Brauzerdə resurs yaradın, qatları redaktə edin, animasiya hazırlayın və oyun üçün ixrac edin. Eyni mühərrik CLI, JavaScript SDK, REST və MCP ilə işləyir.
+SpriteForge lokal 2D oyun resursları studiyasıdır. Brauzerdə piksel rəsmi çək, qatları redaktə et, animasiya hazırla, modullardan obyekt yığ, xəritə qur və oyun mühərriki üçün ixrac et. Eyni mühərrik CLI, JavaScript SDK, REST və MCP vasitəsilə işləyir.
 
-![Xəzər balıq bazarı və boş kətandan çəkilmiş liman zəngi](images/native/caspian-market.png)
+**Cari vəziyyət:** 0.6.0-rc.1 lokal buraxılış namizədidir, rəsmi yayımlanmayıb. Yeni struktur variasiyaları ayrıca iş branch-indədir. Lokal alətlər API açarı tələb etmir.
 
-Bazar səhnəsi Spriteforge-dan ixrac edilib. Zəng proqramın kətanında çəkilib; başqa dekorlar orijinal nümunə qrafikası kimi redaktora gətirilib.
+![Variation Garden: müxtəlif tikililər, ağaclar, iki insan forması və əyri yollar](images/native/variation-garden.png)
 
-![Qarlı ağaclar, taxta ev, odunluq, əyri cığırlar, baca tüstüsü və qış personajı](images/native/winter-hearth.png)
+**Variation Garden — 768×544 native səhnə (1×).** Üç modul tikili, dörd fərqli ağac anatomiyası və iki müstəqil çəkilmiş personaj forması. Hər iki personaj ayrıca real Godot/Phaser səhnəsində idarə olunan oyunçu kimi yoxlanıb. [Faktiki sınaqlar və texniki sərhədlər](NIGHT-VARIATION-REPORT.az.md) · [Real Phaser görüntüsü](images/native/variation-runtime.png).
 
-**Winter Hearth — 0.6 praktiki pilotu:** SpriteForge-un mövcud native alətləri ilə çəkilən orijinal, redaktə olunan qatlar və qış xəritəsi. 12 tüstü kadrı və dörd istiqamətli personaj real Godot/Phaser oynatmasında yoxlanıb. [Sınaq, mənbə iş axını və bədii sərhədlər](WINTER-HEARTH-PILOT-06.az.md). Premium keyfiyyət və universal generator iddiası deyil.
+| Bölmə | Nə edə bilir |
+| --- | --- |
+| Piksel redaktoru | Boş kətan, qat/kadr, seçim, kontur, palitra, kölgə və material fırçaları. |
+| Modul konstruksiya | Bağlantı nöqtələri, müxtəlif dam/fasad formaları, native hissələr və lokal piksel təması. |
+| Reference Studio | Şəkil idxalı, grid bərpası, ortaq palitra, material maskası, görünən səthin nəzarətli emalı. |
+| Personaj və animasiya | İstiqamətli kadrlar, FK/IK, rig, kadr müddəti, hadisə, hitbox və socket. |
+| Terrain və səhnə | Tayl xəritəsi, əyri yollar, Terrain World qrafı, prop, toqquşma və ixrac. |
+| Avtomatlaşdırma | PNG/JSON, atlas, redaktə olunan layihə, CLI/SDK/MCP və seçimli Python diaqnostikası. |
+
+Qalereya faktiki SpriteForge nəticələrini göstərir. Premium bədii keyfiyyət və universal generasiya iddiası deyil. [Şəkil və animasiya mənbələri (EN)](images/native/GALLERY.md).
 
 ## Quraşdırma
 
@@ -27,7 +36,7 @@ npm start
 
 Eyni əmrlər Windows, macOS və Linux üçün nəzərdə tutulub. Port tutulubsa, PowerShell-də `$env:PORT=0`, Bash və Zsh-də `export PORT=0` yazıb serveri yenidən başladın. Terminalda göstərilən ünvanı açın. Bu versiya lokal Node.js serveri tələb edir.
 
-Layihə menyusundan **Redaktə edilən layihəni saxla** seçərək `.spriteforge` faylı yaradın. Digər kompüterdə **Redaktə edilən layihəni aç** ilə qatları, kadrları, vektorları və əlaqələri yeni layihə kimi bərpa edə bilərsiniz. Fayl layihənin hazırkı vəziyyətini saxlayır. Undo tarixçəsi və snapshot-lar orijinal bazada qalır. Kiçik arxivlər əvvəlki v1 formatında bitə-bit saxlanır (12 MB açılmış/18 MB JSON). Böyük layihələr avtomatik v2 formatında, itkisiz DEFLATE sıxılması və heş yoxlaması ilə saxlanır: 48 MiB açılmış məlumat və 24 MiB JSON həddi. 2048×2048 RGBA qat (16 MiB) kiçildilmədən saxlanılır. V2-ni açmaq üçün Spriteforge-un yenilənmiş versiyası lazımdır. Hədd aşıldıqda daha kiçik asılılıq-qapalı seçimlər ixrac edin və ya bütün bazanı ehtiyat nüsxədə qoruyun; resurslar gizlicə silinmir.
+Layihə menyusundan **Redaktə edilən layihəni saxla** seçərək `.spriteforge` faylı yaradın. Digər kompüterdə **Redaktə edilən layihəni aç** ilə qatları, kadrları, vektorları və əlaqələri yeni layihə kimi bərpa edə bilərsiniz. Fayl layihənin hazırkı vəziyyətini saxlayır. Undo tarixçəsi və snapshot-lar orijinal bazada qalır. Kiçik arxivlər əvvəlki v1 formatında bitə-bit saxlanır (12 MB açılmış/18 MB JSON). Böyük layihələr avtomatik v2 formatında, itkisiz DEFLATE sıxılması və heş yoxlaması ilə saxlanır: 48 MiB açılmış məlumat və 24 MiB JSON həddi. 2048×2048 RGBA qat (16 MiB) kiçildilmədən saxlanılır. V2-ni açmaq üçün SpriteForge-un yenilənmiş versiyası lazımdır. Hədd aşıldıqda daha kiçik asılılıq-qapalı seçimlər ixrac edin və ya bütün bazanı ehtiyat nüsxədə qoruyun; resurslar gizlicə silinmir.
 
 Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlanır. npm arxivindən quraşdırılmış versiya istifadəçinin ev qovluğunda `.spriteforge/studio.sqlite` faylından istifadə edir. Tarixçəni köçürmək üçün bütün yazan prosesləri dayandırın, bazanın yerləşdiyi qovluğu kopyalayın və `SPRITEFORGE_DB` dəyişənini yeni faylın tam yoluna yönəldin.
 
@@ -55,6 +64,10 @@ Yeni sadə giriş: **Hazırla → Seç → Redaktə et → Yoxla → İxrac et**
 
 **Piksel təsvirini təkmilləşdir:** dəqiq/təxmini grid bərpası, seçilən piksel qüsurlarının diaqnostikası və təmizlənməsi, bütün kadrlar üçün vahid adaptiv palitra (2–64 rəng). Əvvəl/sonra görüntüsü və RGBA/rəng fərqlərini yoxla, yalnız təsdiqlənmiş ayrıca redaktə olunan nüsxəni saxla. Orijinal dəyişmir, API açarı tələb olunmur. Bu alətlər semantik AI rəssamı deyil; qeyri-müəyyən grid-də imtina edilir. [İş axını və sınaqlar](PIXEL-ART-REFINEMENT.az.md).
 
+![Əczaxana rəfi, yoxlanmış taxta və şüşə qatları](images/native/reference-material-parts.png)
+
+**Faktiki material ayırma (3×):** 71×44 native orijinal, ayrıca təsdiqlənmiş taxta və şüşə qatları. Seçilməyən kontur və qalan detallar ayrıca qatda saxlanır; kompozit dəyişmir. Bu, avtomatik semantik tanıma deyil.
+
 **Reference-to-Game Asset:** açıq native işarələr və dəqiq rəng məhdudiyyətləri ilə bir neçə material hissəsini ayır, qeyri-müəyyən pikselləri residual qatda saxla, seçilmiş material qatlarını layihə rampaları ilə uyğunlaşdır və native ölçü/palitra/actor müqayisəsini yoxla. Əlavə 5–12 təsdiqli layihə çaları seçib dörd tonlu bazaya nisbətən qonşu kontrastı müqayisə etmək mümkündür. [Material və forma sınağı](MATERIAL-SHAPE-RECONSTRUCTION.az.md). Bir izolyasiya edilmiş detal qatında **dəyişməyən piksellərlə güclü sərhədləri qoru** seçimi mövcuddur; eyni palitradan daxili detalları pisləşdirmədən uyğun ton tapılır, mümkün deyilsə imtina edilir. [Material kontrastı sınağı](MATERIAL-CONTRAST-PRO.az.md). Zəif fərqlənən, lakin ayrı qalmış 3–12 material tonunu eyni sayda təsdiqli layihə çaları ilə açıq seçim əsasında genişləndirmək mümkündür; yastı və qeyri-müəyyən mənbə rədd edilir. [Nəzarətli rekonstruksiya sınağı](INTELLIGENT-RECONSTRUCTION-PRO.az.md). İtmiş şəffaf piksel sahəsi üçün exact donor yoxlaması və görünən düz səthin 3 anchor ilə native proyeksiyası mövcuddur. Explicit source sütunlarını seçməklə incə çərçivələri sıxılmada saxlamaq olur. Ayrı müəllif çəkdiyi ön, sağ və üst səthi ortaq kənarda birləşdirmək olar. [Çoxsəthli workflow](REFERENCE-MULTIFACE-PRO.az.md). [Guided shape sınağı](GUIDED-SHAPE-RECONSTRUCTION-PRO.az.md). Perspektiv və işıq barədə avtomatik semantik iddia yoxdur. [Actual workflow və Godot/Phaser sınağı](REFERENCE-TO-GAME-ASSET.az.md).
 
 
@@ -65,13 +78,23 @@ Yeni sadə giriş: **Hazırla → Seç → Redaktə et → Yoxla → İxrac et**
 
 Avtomatik hissə təklifi sınaq mərhələsindədir. Fənərdə metalın konturu taxta və şüşə ilə eyni rəngi paylaşdığı üçün avtomatik seçim nəticə vermədi. Əl ilə seçim və rəng filtri palitra hazırlığından sonra **189 metal pikselini** dəyişdi, taxta ilə şüşənin **805 pikseli** isə olduğu kimi qaldı.
 
-Bu mənbə **0.6.0-rc.1 lokal buraxılış namizədidir**, dəqiq paket versiyası `package.json`-dadır; son yayımlanmış mənbə versiyası **0.4.0** olaraq qalır. 25 dekabrda `a18079a7` kod ağacında Python və Tileset opt-in yolları daxil olmaqla **1003/1003 Node testi keçdi**, 0 fail/skip/cancelled. [Əvvəlki birləşdirilmiş sübut](HUMAN-TERRAIN-THIRD-MILESTONE.az.md). Son lokal 0.6.0-rc.1 namizədində ayrıca tam **1008/1008 test keçdi**, 0 fail/skip/cancelled. [Yekun audit](RELEASE-0.6.0-RC.1.az.md). Əlavə engine sınaqları bu saya yenidən toplanmır. İlk müstəqil istifadəçi, yeni Windows/macOS və remote CI namizəd sınağı hələ aparılmayıb. [Paket və buraxılış sərhədləri](RELEASE-06-FINAL-READINESS.az.md).
+**Yoxlanmış əvvəlki baza:** 26 dekabrda birləşdirilmiş struktur variasiyalarının 6ce452f2 runtime kod ağacında Python və Tileset opt-in yolları ilə **1023/1023 Node testi**, 0 fail/skip/cancelled. 4000f257 sübut-yönümlü sonrakı commit hər iki personajı ayrıca real Godot/Phaser səhnəsində yoxladı, runtime core dəyişmədi. [Struktur variasiyaları hesabatı](NIGHT-VARIATION-REPORT.az.md). Dondurulmuş 0.6.0-rc.1 namizədinin ayrıca **1008/1008** nəticəsi var. [Yekun RC auditi](RELEASE-0.6.0-RC.1.az.md). Son yayımlanan mənbə versiyası 0.4.0 olaraq qalır; ilk müstəqil istifadəçi, yeni Windows/macOS və remote CI namizəd sınağı hələ aparılmayıb. [Buraxılış sərhədləri](RELEASE-06-FINAL-READINESS.az.md).
 
 ## Personaj və animasiya studiyası
 
 [Orijinal dörd istiqamətli native personaj pilotu](CHARACTER-ANIMATION-ORIGINAL-PRO.az.md): ayrıca layer art, rig motion, explicit oyun sürəti/anchor, Godot/Phaser actual, 85/85 əlaqəli test.
 
-![Spriteforge-da yaradılmış dörd redaktə olunan personaj](images/native/character-cast.png)
+![İki fərqli native insan forması: ön, sol, sağ və arxa (3×)](images/native/body-forms.png)
+
+**Yeni personaj formaları:** enli/qısa və arıq/uzun, hər biri 32×32 kətanda müstəqil çəkilib, hər istiqamətdə 17 editable raster qat və 17 sümük. 104 kadr / 24 klip (idle, walk, gesture) native replay və real Godot oynatma ilə yoxlanıb. Phaser-də ayrıca hər iki dörd istiqamətli yeriş dəsti real səhnədə işlədilib. [Bədən nisbəti, hərəkət, sınaqlar və limitlər](NIGHT-CHARACTER-VARIATIONS.az.md).
+
+| Enli/qısa — dörd istiqamət | Arıq/uzun — dörd istiqamət |
+| --- | --- |
+| ![Enli bədənin səkkiz həqiqi yeriş kadrı](images/native/stout-walk-four-way.gif) | ![Arıq bədənin səkkiz həqiqi yeriş kadrı](images/native/tall-walk-four-way.gif) |
+
+GIF-lər faktiki native kadrların 3× nearest-neighbor görüntüsüdür. Link-basis FK variantı uyğun fərqli rest-link istiqamətlərində hərəkəti köçürür, amma həmin yeni rejim aktiv IK ilə işləmir. Əvvəlki FK/IK redaktoru qalır. Ön/arxa yeriş və jestlər bədii olaraq hələ təkmilləşdirilməlidir. [Real motion-pack önizləmə dialoqu](images/native/motion-pack-ui.png).
+
+![Əvvəlki dörd redaktə olunan şablon personaj](images/native/character-cast.png)
 
 1. **Kömək → Personaj qurucusunu aç** seç. Hazır şablonla başla və ya öz 4/8 görünüşünü layihədən, PNG-dən, yaxud boş kətandan yığ. Diaqonal görünüşləri özün çəkirsən. Təkqatlı PNG avtomatik hissələrə bölünmür.
 2. **Animasiya** bölməsində bir kadrın surətini yarat, ikinci pozanı dəyiş və kadr müddətini yaz. İstiqamətli sprite sheet üçün bütün görünüşlərdə eyni klip etiketlərindən istifadə et. İlk dəfə hazır personajla başlamaq istəyirsənsə, dörd istiqamətli modul şablonun standart 24 və ya geniş 37 kliplik dəstini seç.
@@ -82,7 +105,23 @@ Bu mənbə **0.6.0-rc.1 lokal buraxılış namizədidir**, dəqiq paket versiyas
 | --- | --- | --- | --- |
 | ![Külünglə mədən işi](images/native/mining.gif) | ![Cəngavərin müdafiəsi](images/native/guard.gif) | ![Orkun yayınması](images/native/dodge.gif) | ![Kuryerin yük daşıması](images/native/carry.gif) |
 
-Nümunələr Spriteforge-un öz animasiya kadrlarıdır. [Bütün 37 klipə bax](ANIMATION-GALLERY.md). Godot-da oxutma sınağı keçib. Unity paketi yoxlanılıb, amma Unity Editor-da işə salınmayıb. [Yeni native insan pilotu](HUMAN-NATURAL-ANATOMY-PRO.az.md): dörd istiqamət, 36 native rəsm / 8 klip, real Godot/Phaser səhnəsi. Əvvəlki 350 rəsm və 60 klip qorunub. Yeni yeriş ön/arxada bir qədər sərtdir, premium qəbul olunmayıb. [Sümük rolları və nisbət](HUMANOID-BODY-ROLES.az.md), [Rig reuse qoruması](SKELETON-REUSE-GUARD.az.md), [Motion event müqaviləsi](MOTION-PACK-EVENT-CONTRACT.az.md).
+| Balıq tutma — qarmağı atma | Ağac kəsmə |
+| --- | --- |
+| ![Yandan balıq tutmanın faktiki kadrları](images/native/fish-cast-native.gif) | ![Yandan ağac kəsmənin faktiki kadrları](images/native/chop-native.gif) |
+
+Nümunələr SpriteForge-un öz animasiya kadrlarıdır. Bunlar tam oyun mexanikası deyil; bir dəfə oynanan animasiya ixracda bir dəfəlik qalır. [Bütün 37 klipə bax](ANIMATION-GALLERY.md) (tam Git repozitoriyasında). Godot-da oxutma sınağı keçib. Unity paketi yoxlanılıb, amma Unity Editor-da işə salınmayıb. [Yeni native insan pilotu](HUMAN-NATURAL-ANATOMY-PRO.az.md): dörd istiqamət, 36 native rəsm / 8 klip, real Godot/Phaser səhnəsi. Əvvəlki 350 rəsm və 60 klip qorunub. Yeni yeriş ön/arxada bir qədər sərtdir, premium qəbul olunmayıb. [Sümük rolları və nisbət](HUMANOID-BODY-ROLES.az.md), [Rig reuse qoruması](SKELETON-REUSE-GUARD.az.md), [Motion event müqaviləsi](MOTION-PACK-EVENT-CONTRACT.az.md).
+
+## Modul tikililər və ağaclar
+
+![Taxta anbar, daş qotik tikili və tağlı emalatxana](images/native/building-forms.png)
+
+**Building Constructor:** 9 dam həndəsəsi (gambrel və barrel istiqamətləri daxil), otağa görə dam/fasad materialı, 5 pəncərə, 3 qapı forması, qoşulmuş düzbucaqlı otaqlar. Seçimli qapı boşluğu native bədən ölçüsünə görə görünən fasadı yoxlayır; binaya faktiki giriş və örtülən tam arxa komponentlər hələ ayrıca işdir. [Modul memarlıq](NIGHT-MODULAR-BUILDING-VARIATIONS.az.md) · [Qapı boşluğu və ölçü sınağı](NIGHT-BUILDING-CLEARANCE.az.md).
+
+[Building Constructor-un real desktop dialoqu](images/native/building-clearance-ui.png) — oxunaqlıq üçün yalnız dialoq sahəsi kəsilib.
+
+![Söyüd, dar qovaq, sınmış quru ağac, külək yönlü qovaq (2×)](images/native/tree-forms.png)
+
+**Modul ağac formaları:** 12 reusable hissədən dörd fərqli siluet, ayrı native qatlar və seçilmiş parent–child piksellərinin lokal təmasını yoxlayan contactGuard. Köhnə reseptlər qorunur. Avtomatik budaq tanıma və yeni külək animasiyası deyil. [Ağac strukturu və testlər](VEGETATION-STRUCTURAL-VARIATIONS.az.md).
 
 ## Xəritə
 
@@ -94,6 +133,20 @@ node cli.js make oak,pine,tower --style cartoon --out woodland.zip
 ```
 
 Native tilemap səhnəsində manual bloklarla yanaşı açıq seçilmiş ikili terrain sinfinin kolliziyası və keçilə bilən körpü xanaları mümkündür. [Toqquşma sınağı](SCENE-TERRAIN-COLLISION.az.md). Ayrı **Terrain World qraf səhnəsi** orijinal yüksəklik, resept və proyeksiyalı marşrutu saxlayaraq bağlı doğulma nöqtəsi, sıfır səviyyədə statik, toqquşmasız dekor, Godot-da seçimli su animasiyası və statik Phaser ixracını dəstəkləyir. Bu, sərbəst custom personajlı native TileMap və ya fiziki kolliziya deyil; yüksəklikdə dekor, dinamik prop və Phaser su animasiyası yoxdur. [Qraf səhnəsinin real sınağı](TERRAIN-SCENE-BRIDGE-PRO.az.md).
+
+![Proyeksiyalı Terrain World — əyri çay, körpü, göl və yüksəklik](images/native/terrain-world.png)
+
+Terrain World graph pilotunun orijinal native proyeksiyasıdır (1×). Godot-da altı su kadrı yoxlanıb; qraf səhnəsinin Phaser ixracı statikdir.
+
+![Winter Hearth — qarlı ağaclar, ev, odunluq, əyri cığırlar və personaj](images/native/winter-hearth.png)
+
+**Winter Hearth — 512×384 (1×).** Dörd qarlı conifer forması və iki tikili, orijinal native qatlar, 12 tüstü kadrı və dörd istiqamətli qış personajı real Godot/Phaser oynatmasında yoxlanıb. [Qış pilotunun sınaqları və bədii sərhədləri](WINTER-HEARTH-PILOT-06.az.md).
+
+| Baca tüstüsü | Sahil dalğası |
+| --- | --- |
+| ![Baca tüstüsünün 12 actual kadrı](images/native/winter-smoke.gif) | ![Native sahil dalğası sınağı (4×)](images/native/shoreline-wave.gif) |
+
+Sahil dalğası ayrıca çəkilmiş vizual nümunədir; Terrain World-un altı kadr su animasiyası ilə eyni funksiya deyil.
 
 Ətraflı CLI, SDK və MCP nümunələri üçün [ingiliscə README](../README.md#use-in-a-build-pipeline), provayderlər üçün isə [quraşdırma bələdçisi](PROVIDERS.md) mövcuddur. [Qalan işlər](ROADMAP.md) və [MIT lisenziyası](../LICENSE) repozitoriyadadır.
 
