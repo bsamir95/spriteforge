@@ -28,7 +28,7 @@ Map 16×16 / 512×512, 32px native grid. Köhnə 2-pixel edge uyğunluqlu quiet 
 
 - `map-before-after-native.png`, `scene-before-after-native.png`: solda əvvəl, sağda sonra, iki 512×512 native frame. Lossless PNG sıxılması; Pillow ilə RGBA bütün baytları dəqiq yoxlanılıb, board hash `proof.json`-da. Engine pack ZIP-lər və portable project replay ilə yaranır, repo-ya əlavə edilmir.
 - `proof.json`, `godot-proof.txt`, `phaser-proof.json`, `browser-proof.json`: faktiki nəticə.
-- Vizual qiymətləndirmə: yolun qovşaqları və şaxəsi aydın oxunur, 0 seam, sakit rənglər. Lakin pilləli 90° grid yolları, təkrarlanan tekstura ləkələri və seyrək/sadə kompozisiya mövcuddur. Bu, sürətli **map authoring** aləti sınağıdır, premium art deyil; SpriteForge-un mövcud sub-tile qıvrım yol motorunu dəyişdirmir və onun əvəzi deyil. Reward yoxdur.
+- Vizual qiymətləndirmə: yolun qovşaqları və şaxəsi aydın oxunur, 0 seam, sakit rənglər. Lakin pilləli 90° grid yolları, təkrarlanan tekstura ləkələri və seyrək/sadə kompozisiya mövcuddur. Müstəqil lead səhnə baxışı: **6,6/10** (eyni en, kvadratlaşmış yol və sadə kompozisiya). Bu, sürətli strukturlaşdırılmış **map authoring** aləti sınağıdır, premium art deyil; SpriteForge-un mövcud sub-tile qıvrım yol motorunu dəyişdirmir və onun əvəzi deyil. Reward yoxdur.
 
 ## Sınaqlar və reproduksiya
 
