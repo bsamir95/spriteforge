@@ -1,0 +1,51 @@
+Focused suites (20 total)
+✔ deterministic weighted shared OKLab medoids use exact source/locked RGB, pins, alpha and bounded errors (109.608511ms)
+✔ actual SDK, CLI and compact lean MCP preview/create parity, two native images and no base64 duplicates (10942.559426ms)
+✔ five actual differently sized authored layered assets share one read-only palette, native previews and per-asset metrics without changing source or layers (4661.82502ms)
+✔ mixed-size protection, explicit pins, alpha, locked palette and invalid group inputs fail closed (1011.037629ms)
+✔ existing group preview SDK, CLI and compact MCP agree, emit only two active images and keep project untouched (6025.86171ms)
+✔ actual mixed native PNG imports use complete shared palette mapping (not RGB normalize), atomic duplicate/map, originals and style untouched (4549.411328ms)
+✔ hard and partial alpha protected pixels, exact pins and locked profile are retained in copied editable assets (1090.629759ms)
+✔ layered, locked, archived, unchanged or over-256 changed-color groups remain review only; failed batch rolls back all copies (807.82771ms)
+✔ actual local SDK workflow saves only reviewed flat copies without inventing a new tool or changing project style (825.671167ms)
+✔ adversarial adaptive palette: shared visible palette, exact partial alpha, rare pin, metadata, source and reversible portable copy (5312.976912ms)
+✔ locked project adaptive palette rejects impossible pins, stale version/profile; original pixels remain untouched (1950.540302ms)
+✔ deterministic tie, unchanged small palette and transparent/empty handling remain honest (1512.633826ms)
+✔ real CLI, SDK and compact lean MCP share before/after preview and reviewed raster copy (34223.35578ms)
+✔ asset protection pins exact original visible RGB and persists geometry, rejects impossible budgets (6028.911275ms)
+✔ linked terrain atlases and out-of-budget unique colors fail closed instead of dropping metadata (6276.929878ms)
+✔ long escaped source provenance remains digest-pinned valid copy JSON (2703.058137ms)
+✔ e9f24c2 baseline plus reviewed optional fields: every prior registered ID, schema, annotation, effect and full/compact startup retained (86975.264491ms)
+✔ legacy exact, filter, keyword, pagination and no-match responses stay unchanged (9468.52538ms)
+✔ curated workflow intent returns actual exact tools, filters and pages without unrelated fallback (2372.768645ms)
+✔ agent intent discovery parity: actual SDK, CLI, REST, compact lean MCP; read-only project state (24289.350756ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 156895.843079
+
+New suite incl Approved source (4 total; overlaps focused)
+✔ actual mixed native PNG imports use complete shared palette mapping (not RGB normalize), atomic duplicate/map, originals and style untouched (9677.178631ms)
+✔ hard and partial alpha protected pixels, exact pins and locked profile are retained in copied editable assets (5410.090182ms)
+✔ layered, locked, archived, unchanged or over-256 changed-color groups remain review only; failed batch rolls back all copies (3697.630964ms)
+✔ actual local SDK workflow saves only reviewed flat copies without inventing a new tool or changing project style (2416.796351ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30179.998029
+
+Actual four GPT-prepared PNG imports
+PASS 1440 EN 4 flat raster imports 255 → 32 one atomic copy/undo/redo
+PASS 390 AZ 4 flat raster imports 255 → 32 one atomic copy/undo/redo
+
+Existing layered regression
+PASS 1440 EN 5 layered assets, pinned palette, group review read-only, invalidated on change
+PASS 390 AZ 5 layered assets, pinned palette, group review read-only, invalidated on change

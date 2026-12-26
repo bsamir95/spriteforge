@@ -4,7 +4,7 @@ import {findAsset,digest} from './store.js'
 import {check,png} from './raster.js'
 import {frameGameMetadata,gameFrameSchema} from './game-metadata.js'
 import {protectedRasterMask} from './protected-regions.js'
-import {adaptivePalette,adaptivePaletteImageMetrics,applyAdaptivePalette} from './adaptive-palette.js'
+import {adaptivePalette,adaptivePaletteImageMetrics,applyAdaptivePalette,rgbHex} from './adaptive-palette.js'
 
 const shape={...asset,maxColors:int(2,64),pinnedColors:z.array(rgb).max(64).default([]),
  previewFrame:frameIndex.default(0),acknowledgeRasterBake:z.boolean().default(false)}
@@ -78,7 +78,25 @@ function prepareGroup(c,o){
  const groupReview={readOnly:true,activeAssetId:ids[0],totalCanvasPixels,weighting:'alpha-weighted-pixels',assets:rows}
  const fingerprint=createHash('sha256').update(JSON.stringify(['adaptive-palette-group-review-v1',c.p.id,c.row.version,
   assets.map((a,i)=>[a.id,digest(before[i].data),a.protectedRegions]),groupReview,metrics,q.palette,[...q.mapping].sort((a,b)=>a[0]-b[0])])).digest('hex')
- return {...summary({q,metrics,fingerprint}),groupReview,mimeType:'image/png',fileName:'adaptive-palette-group-preview.png',
+ // Reuse existing atomic duplicate + exact layer mapping only for flat
+ // imports/native single-layer sprites. The preview itself always stays read
+ // only; no palette/style mutation and no implicit layer bake. One complete
+ // bounded mapping, never the truncated 16-color display summary.
+ const canCopy=metrics.changedPixels>0&&metrics.changedSourceColors<=256&&assets.every((a,i)=>
+  !requiresRasterBake[i]&&!a.layers[0].locked&&!a.clips?.length&&a.status!=='Archived')
+ let groupCopyPlan
+ if(canCopy){
+  const mapping=[...q.mapping].filter(([from,to])=>from!==to).sort((a,b)=>a[0]-b[0])
+   .map(([from,to])=>({from:rgbHex(from),to:rgbHex(to)}))
+  const targets=assets.map((a,i)=>({assetId:a.id,layerId:a.layers[0].id,name:a.name,
+   changedPixels:rows[i].changedPixels,beforeRgbaSha256:digest(before[i].data),
+   afterRgbaSha256:digest(applyAdaptivePalette(before[i],q.mapping).data)}))
+   .sort((a,b)=>a.assetId.localeCompare(b.assetId))
+  const planFingerprint=digest(JSON.stringify(['adaptive-palette-group-copy-plan-v1',c.p.id,c.row.version,q.palette,mapping,targets]))
+  groupCopyPlan={expectedVersion:c.row.version,fingerprint:planFingerprint,mapping,targets}
+ }
+ return {...summary({q,metrics,fingerprint}),groupReview,...(groupCopyPlan?{groupCopyPlan}:{}),
+  mimeType:'image/png',fileName:'adaptive-palette-group-preview.png',
   before:png(before[0]).toString('base64'),data:png(applyAdaptivePalette(before[0],q.mapping)).toString('base64')}
 }
 

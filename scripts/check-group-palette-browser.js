@@ -81,6 +81,7 @@ try{
    await d.getByText(await t('Review with other sprites'),{exact:true}).click()
    for(const id of ids.slice(1))await d.locator('[data-companion-asset-id="'+id+'"]').check()
    assert.ok(!await (await btn('Save reduced palette copy',d)).isVisible())
+   assert.ok(!await (await btn('Save shared palette copies',d)).isVisible())
    assert.ok(!await d.getByLabel(await t('Allow raster copy'),{exact:true}).isVisible())
    await d.getByLabel(await t('Maximum shared colors'),{exact:true}).fill('16')
    // The second pin is not in the active willow; it occurs in the lodge.
@@ -106,6 +107,7 @@ try{
    await page.screenshot({path:join(out,'group-metrics-'+width+'.png')})
    assert.ok(await d.evaluate(el=>el.scrollWidth<=el.clientWidth+1))
    assert.ok(!await (await btn('Save reduced palette copy',d)).isVisible())
+   assert.ok(!await (await btn('Save shared palette copies',d)).isVisible())
    await d.getByLabel(await t('Maximum shared colors'),{exact:true}).fill('15')
    assert.equal(await rows.count(),0,'settings invalidate old review')
    for(const id of ids.slice(1))await d.locator('[data-companion-asset-id="'+id+'"]').uncheck()

@@ -38,6 +38,7 @@ test('five actual differently sized authored layered assets share one read-only 
   const groupResults=ids.map((assetId,i)=>go(e,preview,{...args,assetId,companionAssetIds:ids.filter(id=>id!==assetId)}).result)
   const q=groupResults[0],groupPalette=new Set(),mapping=benchmark.mapping
   assert.equal(q.groupReview.readOnly,true)
+  assert.equal(q.groupCopyPlan,undefined,'layered group remains review only')
   assert.equal(q.groupReview.assets.length,5)
   assert.equal(q.groupReview.totalCanvasPixels,images.reduce((sum,b)=>sum+b.w*b.h,0))
   assert.deepEqual(q.palette,benchmark.palette)
@@ -150,6 +151,8 @@ test('existing group preview SDK, CLI and compact MCP agree, emit only two activ
   assert.ok(m.structuredContent.ok,JSON.stringify(m.structuredContent.error))
   assert.equal(m.structuredContent.result.fingerprint,p.result.fingerprint)
   assert.deepEqual(m.structuredContent.result.groupReview,p.result.groupReview)
+  assert.deepEqual(m.structuredContent.result.groupCopyPlan,p.result.groupCopyPlan)
+  assert.ok(JSON.stringify(p.result.groupCopyPlan).length<16000,'bounded complete mapping and target hashes only')
   const images=m.content.filter(c=>c.type==='image').map(c=>c.data)
   assert.equal(images.length,2);assert.deepEqual(new Set(images),new Set([p.result.before,p.result.data]))
   const text=m.content.filter(c=>c.type==='text').map(c=>c.text).join('')

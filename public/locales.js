@@ -1,5 +1,13 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Group preview is read-only. Larger images may dominate the alpha-weighted color fit. Eligible flat raster groups can save separate copies after every native preview; other groups show active sprite pixels and per-asset errors only.": ["Qrup önizləməsi yalnız oxuma üçündür. Böyük şəkillər alpha çəkili rəng uyğunluğuna daha çox təsir edə bilər. Uyğun birqatlı rastr qruplarında bütün native önizləmələrdən sonra ayrı surətlər saxlanıla bilər; digər qruplarda yalnız aktiv sprite-ın pikselləri və hər aktivin fərqləri göstərilir.", "Групповой предпросмотр не изменяет данные. Большие изображения сильнее влияют на взвешенный подбор цветов. Для подходящих однослойных растров после всех предпросмотров можно сохранить отдельные копии; другие группы показывают пиксели активного спрайта и ошибки каждого."],
+  "Group copy review changed; preview again.": ["Qrup surətlərinin baxışı dəyişib; yenidən önizləyin.", "План копирования изменился; повторите предпросмотр."],
+  "All native previews are ready. Save separate copies only if the shared palette suits every sprite.": ["Bütün native önizləmələr hazırdır. Ortaq palitra hər sprite-a uyğundursa ayrı surətləri saxlayın.", "Все исходные предпросмотры готовы. Сохраните отдельные копии, только если общая палитра подходит каждому спрайту."],
+  "Group palette reviewed without saving. This group has no supported flat-raster copy plan.": ["Qrup palitrasına dəyişiklik etmədən baxıldı. Bu qrup üçün dəstəklənən birqatlı rastr surət planı yoxdur.", "Групповая палитра проверена без сохранения. Для этой группы нет поддерживаемого плана однослойных копий."],
+  "Save shared palette copies": ["Ortaq palitralı surətləri saxla", "Сохранить копии с общей палитрой"],
+  "Separate shared-palette copies saved. One Undo restores the whole group.": ["Ortaq palitralı ayrı surətlər saxlanıldı. Bir Undo bütün qrupu geri qaytarır.", "Отдельные копии с общей палитрой сохранены. Одна отмена восстанавливает всю группу."],
+  "No supported group copy plan.": ["Dəstəklənən qrup surət planı yoxdur.", "Нет поддерживаемого плана копирования группы."],
+
   "Copy selected pixels": ["Seçilən pikselləri köçür", "Копировать выбранные пиксели"],
   "Paste copied pixels": ["Köçürülən pikselləri yapışdır", "Вставить скопированные пиксели"],
   "Choose an aligned static raster layer and select its pixels.": ["Düzülüşü dəyişməyən statik rastr qatı və onun piksellərini seçin.", "Выберите статический растровый слой без преобразований и выделите пиксели."],
