@@ -1,0 +1,66 @@
+PASS actual native [
+  {
+    facing: 'right',
+    diagonalYSpeed: null,
+    seen: [
+      0, 1, 2, 3,
+      4, 5, 6, 7
+    ],
+    expectedFrames: 8,
+    expectedSpeed: 20,
+    physicsFps: 60,
+    minimumMeasuredStep: 0.3333333333333428,
+    measuredSpeed: 20.00000000000057,
+    walkPixels: { frame: 2, image: 'player-21.png', opaquePixelsVerified: 236 },
+    idlePixels: { frame: 0, image: 'player-18.png', opaquePixelsVerified: 264 },
+    walkDistance: 36.00000000000102
+  },
+  {
+    facing: 'left',
+    diagonalYSpeed: null,
+    seen: [
+      0, 1, 2, 3,
+      4, 5, 6, 7
+    ],
+    expectedFrames: 8,
+    expectedSpeed: 20,
+    physicsFps: 60,
+    minimumMeasuredStep: 0.3333333333333144,
+    measuredSpeed: 19.999999999998863,
+    walkPixels: { frame: 1, image: 'player-11.png', opaquePixelsVerified: 248 },
+    idlePixels: { frame: 0, image: 'player-9.png', opaquePixelsVerified: 264 },
+    walkDistance: 35.66666666666464
+  },
+  {
+    facing: 'down',
+    diagonalYSpeed: null,
+    seen: [
+      0, 1, 2, 3,
+      4, 5, 6, 7
+    ],
+    expectedFrames: 8,
+    expectedSpeed: 20,
+    physicsFps: 60,
+    minimumMeasuredStep: 0.3333333333333428,
+    measuredSpeed: 20.00000000000057,
+    walkPixels: { frame: 1, image: 'player-2.png', opaquePixelsVerified: 281 },
+    idlePixels: { frame: 0, image: 'player-0.png', opaquePixelsVerified: 311 },
+    walkDistance: 35.33333333333434
+  },
+  {
+    facing: 'up',
+    diagonalYSpeed: null,
+    seen: [
+      0, 1, 2, 3,
+      4, 5, 6, 7
+    ],
+    expectedFrames: 8,
+    expectedSpeed: 20,
+    physicsFps: 60,
+    minimumMeasuredStep: 0.3333333333333144,
+    measuredSpeed: 19.999999999998863,
+    walkPixels: { frame: 1, image: 'player-29.png', opaquePixelsVerified: 287 },
+    idlePixels: { frame: 0, image: 'player-27.png', opaquePixelsVerified: 311 },
+    walkDistance: 35.333333333332604
+  }
+]

@@ -1,0 +1,50 @@
+✔ anatomy and explicit sole are reviewed optional additions to the existing read-only animation tool (85.255182ms)
+✔ authored role minimums distinguish actual occlusion, hidden artwork, empty cel and offscreen placed art (7252.084841ms)
+✔ partial alpha and non-normal layers abstain, and disconnected fragments are review candidates only (2205.227776ms)
+✔ same-shape A-B-A color changes compare actual ordered clip positions, never separate color variants (3920.210295ms)
+✔ real frozen V2 worker reproduces critical audit with explicit expectations, not an inferred art score (92241.08753ms)
+✔ real frozen V3 worker: all 104 frames meet explicit layer expectations and source stays unchanged (23647.614474ms)
+✔ anatomy review native PNG and full evidence agree in SDK, CLI, REST and compact lean MCP (11631.778326ms)
+✖ declared Run phases compare disjoint native transitions instead of unrelated phase medians (83045.147878ms)
+✔ read-only Python temporal alpha evidence, loop seam, and actual visible boot contact replay (100058.637597ms)
+✔ fresh four authored directions preserve repeated walk entries, optional native speed, source and project reopen (39651.375009ms)
+✔ held entries require all distinct drawings and cap total playback entries; mixed tags reject (36.134396ms)
+✔ portable import preserves authored chains with shared end-effector role and zero FK marker offset (7437.094565ms)
+✔ portable rig import rejects malformed roots, shared IK drivers, zero rest segments and dangling references before writing project or blob (7312.079897ms)
+✔ representative shipped 16px, 32px, woman and knight editable archives still import and render exact PNGs (93893.525349ms)
+✔ skeletal traveler keeps planted feet in world space and waters with the same rig (31904.037229ms)
+✔ tool study keeps both grips on the axe through chop and changes tools cleanly (13454.778153ms)
+✔ Orchard Keeper reuses the humanoid with independent braid and coat animation (31484.508482ms)
+✔ custom artwork can reuse a template and author a skeleton from its own layers (3167.622801ms)
+✔ farming study hands off a basket without slipping or changing poses across clips (20760.662335ms)
+✔ plant and harvest hand off crop artwork on their game event frames (6653.676998ms)
+✔ side-facing farm rigs reflect artwork and keep the hoe grip on contact (28803.320318ms)
+✔ rear Orchard Keeper boots remain visible in every walk and run frame (8030.420481ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 151584.753825
+
+✖ failing tests:
+
+test at tests/python-motion-phase.test.js:6:1
+✖ declared Run phases compare disjoint native transitions instead of unrelated phase medians (83045.147878ms)
+  AssertionError [ERR_ASSERTION]: Error: spawnSync /tmp/sf-d-python/bin/python ETIMEDOUT
+  
+  null !== 0
+  
+      at phaseProof (file:///workspace/scratch/b68c645bfaee/sf-q-human-art/scripts/python-nightly/motion-phase-proof.js:94:16)
+      at async TestContext.<anonymous> (file:///workspace/scratch/b68c645bfaee/sf-q-human-art/tests/python-motion-phase.test.js:7:15)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
