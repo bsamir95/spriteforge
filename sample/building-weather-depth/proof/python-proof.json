@@ -1,0 +1,29 @@
+{
+  "binaryWeatherLayers": 5,
+  "sourceRoofPixels": 1597,
+  "roofSnowPixels": 1156,
+  "ridgeOverhangOnly": [
+    [
+      60,
+      3
+    ],
+    [
+      61,
+      3
+    ],
+    [
+      62,
+      3
+    ],
+    [
+      63,
+      4
+    ]
+  ],
+  "leeShadeOnSnowOnly": true,
+  "doorApproachClear": true,
+  "changedHousePixels": 1397,
+  "changedActualScenePixels": 1374,
+  "outsideWeatherOrSceneHouse": 0,
+  "scope": "independent actual PNG geometry/alpha verification, not artistic quality"
+}

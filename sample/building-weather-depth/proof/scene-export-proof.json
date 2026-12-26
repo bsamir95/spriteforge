@@ -1,0 +1,53 @@
+{
+  "scope": "actual SDK Godot and Phaser exported native packages, no runtime claim",
+  "states": [
+    {
+      "state": "dry",
+      "godotZipBytes": 132382,
+      "phaserZipBytes": 459953,
+      "house": {
+        "x": 83,
+        "y": 112,
+        "collision": {
+          "width": 64,
+          "height": 32
+        },
+        "anchor": [
+          42,
+          84
+        ],
+        "image": "prop-0.png",
+        "width": 96,
+        "height": 96,
+        "sha256": "6815835cc806eb0e1f7cf54aef4dc1e4b7851973086ec4b70a56749549916a24"
+      }
+    },
+    {
+      "state": "snow",
+      "godotZipBytes": 133989,
+      "phaserZipBytes": 460816,
+      "house": {
+        "x": 83,
+        "y": 112,
+        "collision": {
+          "width": 64,
+          "height": 32
+        },
+        "anchor": [
+          42,
+          84
+        ],
+        "image": "prop-0.png",
+        "width": 96,
+        "height": 96,
+        "sha256": "6617cb6e1ed37ec0b9a9bc7cf368276720183a6b695e579e01920349b844ab97"
+      }
+    }
+  ],
+  "sameTerrainAtlasMapTileset": true,
+  "sameManifestExceptHouseHash": true,
+  "all13PropsEngineParity": true,
+  "other12PropsUnchanged": true,
+  "nativeHousePngExact": true,
+  "godotPreviewExact": true
+}
