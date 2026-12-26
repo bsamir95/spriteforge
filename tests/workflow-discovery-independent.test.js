@@ -232,6 +232,7 @@ const rootedAnimationAdditions={
  'scene.prop_brush_preset.preview':'4a042991a1bb5e64f5df94482fdf0ca2bfcfc7c8a9d9ec8f19e3b68b11d7b44f',
 }
 const rootedAnimationGrowth=7*55
+const sharedIslandGrowth=2*257+134
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
  if(Object.hasOwn(rootedAnimationAdditions,x.name)){
@@ -411,6 +412,11 @@ const entry=x=>{
   delete schema.properties.includeLostMask
  }
  if(Object.hasOwn(disconnectedReviewAdditions,x.name)){
+  const sharedReviewed={'reference_segmentation.preview':'3ba47db719411a0a4edb03cb2f2329d320b9dbf0282bfec6ed86d80559adfee3','reference_segmentation.apply':'fc1f4007054c68139f0cd16f5d3f19db40e360f8c7a0e52dad305731cb51c45b'}
+  assert.equal(hash(schema),sharedReviewed[x.name],x.name+' reviewed shared RGB island input')
+  assert.deepEqual(schema.properties.disconnectedReview.properties.sharedAssignments,{maxItems:128,type:'array',items:{type:'object',properties:{id:{type:'string',pattern:'^[a-f0-9]{64}$'},partIndex:{type:'integer',minimum:0,maximum:5}},required:['id','partIndex'],additionalProperties:false}})
+  assert.ok(!schema.properties.disconnectedReview.required?.includes('sharedAssignments'))
+  delete schema.properties.disconnectedReview.properties.sharedAssignments
   assert.equal(hash(schema),disconnectedReviewAdditions[x.name],x.name+' reviewed disconnected region input')
   assert.deepEqual(schema.properties.disconnectedReview,{type:'object',properties:{selectedIds:{maxItems:128,type:'array',items:{type:'string',pattern:'^[a-f0-9]{64}$'}}},additionalProperties:false})
   assert.ok(!schema.required?.includes('disconnectedReview'))
@@ -601,7 +607,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

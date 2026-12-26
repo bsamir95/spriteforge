@@ -1,0 +1,289 @@
+{
+  "scope": "manual shared island review, no semantic inference; original source untouched",
+  "rows": [
+    {
+      "name": "lantern",
+      "sourceSha256": "8448be147b5ef8819da915683c18b03295ccf9874bfc9b308170c86906da2179",
+      "dimensions": [
+        40,
+        66
+      ],
+      "parts": [
+        {
+          "name": "Iron",
+          "seeds": [
+            {
+              "x": 16,
+              "y": 22
+            }
+          ],
+          "allowedColors": [
+            "#aaac9c",
+            "#52575c",
+            "#232932",
+            "#7b8080",
+            "#373b40"
+          ]
+        },
+        {
+          "name": "Glass",
+          "seeds": [
+            {
+              "x": 25,
+              "y": 31
+            }
+          ],
+          "allowedColors": [
+            "#9c543b",
+            "#cf874a",
+            "#e2b765",
+            "#f1e1bf",
+            "#7b8080",
+            "#aaac9c",
+            "#52575c"
+          ]
+        }
+      ],
+      "manualShared": [
+        {
+          "anchor": {
+            "x": 15,
+            "y": 13
+          },
+          "partIndex": 0
+        },
+        {
+          "anchor": {
+            "x": 14,
+            "y": 9
+          },
+          "partIndex": 0
+        },
+        {
+          "anchor": {
+            "x": 20,
+            "y": 9
+          },
+          "partIndex": 0
+        },
+        {
+          "anchor": {
+            "x": 28,
+            "y": 28
+          },
+          "partIndex": 1
+        },
+        {
+          "anchor": {
+            "x": 24,
+            "y": 26
+          },
+          "partIndex": 1
+        },
+        {
+          "anchor": {
+            "x": 25,
+            "y": 38
+          },
+          "partIndex": 1
+        }
+      ],
+      "manualExclusive": [
+        {
+          "anchor": {
+            "x": 29,
+            "y": 28
+          },
+          "partIndex": 1
+        }
+      ],
+      "baseline": {
+        "sourcePixels": 894,
+        "safePixels": 894,
+        "assignedPixels": 334,
+        "residualPixels": 560,
+        "protectedPixels": 0,
+        "overlapPixels": 0,
+        "partialAlphaPixels": 0,
+        "nonContributingPixels": 0,
+        "excludedPixels": 0,
+        "colorRestrictedPixels": 84,
+        "unseededPixels": 172,
+        "ambiguousPixels": 0,
+        "sharedColorPixels": 304
+      },
+      "reviewed": {
+        "sourcePixels": 894,
+        "safePixels": 894,
+        "assignedPixels": 475,
+        "residualPixels": 419,
+        "protectedPixels": 0,
+        "overlapPixels": 0,
+        "partialAlphaPixels": 0,
+        "nonContributingPixels": 0,
+        "excludedPixels": 0,
+        "colorRestrictedPixels": 84,
+        "unseededPixels": 132,
+        "ambiguousPixels": 0,
+        "sharedColorPixels": 203
+      },
+      "candidates": 54,
+      "omitted": 0,
+      "selectedSharedPixels": 101,
+      "selectedPixels": 141,
+      "readOnly": true,
+      "semanticGroundTruth": "Separate automated test uses original visible authored layer truth",
+      "editableCopyOneRevisionExact": true,
+      "portableReopenExact": true,
+      "authoredTruth": {
+        "before": [
+          {
+            "tp": 298,
+            "fp": 2,
+            "fn": 288,
+            "precision": 0.9933333333333333,
+            "coverage": 0.5085324232081911
+          },
+          {
+            "tp": 34,
+            "fp": 0,
+            "fn": 74,
+            "precision": 1,
+            "coverage": 0.3148148148148148
+          }
+        ],
+        "after": [
+          {
+            "tp": 381,
+            "fp": 2,
+            "fn": 205,
+            "precision": 0.9947780678851175,
+            "coverage": 0.6501706484641638
+          },
+          {
+            "tp": 92,
+            "fp": 0,
+            "fn": 16,
+            "precision": 1,
+            "coverage": 0.8518518518518519
+          }
+        ],
+        "verification": "Measured from withheld authored visible layer ownership; no hidden geometry"
+      }
+    },
+    {
+      "name": "greenhouse",
+      "sourceSha256": "967ad90550b3900c97738c11c0fbdd2827514ea2cae8aadefa3b41da30a15d84",
+      "dimensions": [
+        80,
+        72
+      ],
+      "parts": [
+        {
+          "name": "Frame hypothesis",
+          "seeds": [
+            {
+              "x": 52,
+              "y": 9
+            }
+          ],
+          "allowedColors": [
+            "#79563f",
+            "#514036",
+            "#9c543b",
+            "#794441",
+            "#ac6550",
+            "#ad7950",
+            "#4e3336",
+            "#b57557",
+            "#d18a65",
+            "#db9c73",
+            "#d2a36a",
+            "#302b2b",
+            "#52575c",
+            "#373b40",
+            "#232932",
+            "#7b8080"
+          ]
+        },
+        {
+          "name": "Pane hypothesis",
+          "seeds": [
+            {
+              "x": 52,
+              "y": 12
+            }
+          ],
+          "allowedColors": [
+            "#64798a",
+            "#6a9ba0",
+            "#92a9b1",
+            "#3c7080",
+            "#6c8390",
+            "#c0d4d0",
+            "#b2d1c2",
+            "#adc3c1",
+            "#302b2b",
+            "#52575c",
+            "#373b40",
+            "#232932",
+            "#7b8080"
+          ]
+        }
+      ],
+      "manualShared": [
+        {
+          "anchor": {
+            "x": 48,
+            "y": 38
+          },
+          "partIndex": 0
+        },
+        {
+          "anchor": {
+            "x": 49,
+            "y": 40
+          },
+          "partIndex": 0
+        }
+      ],
+      "manualExclusive": [],
+      "baseline": {
+        "sourcePixels": 3086,
+        "safePixels": 3086,
+        "assignedPixels": 130,
+        "residualPixels": 2956,
+        "protectedPixels": 0,
+        "overlapPixels": 0,
+        "partialAlphaPixels": 0,
+        "nonContributingPixels": 0,
+        "excludedPixels": 0,
+        "colorRestrictedPixels": 149,
+        "unseededPixels": 1891,
+        "ambiguousPixels": 0,
+        "sharedColorPixels": 916
+      },
+      "reviewed": {
+        "sourcePixels": 3086,
+        "safePixels": 3086,
+        "assignedPixels": 162,
+        "residualPixels": 2924,
+        "protectedPixels": 0,
+        "overlapPixels": 0,
+        "partialAlphaPixels": 0,
+        "nonContributingPixels": 0,
+        "excludedPixels": 0,
+        "colorRestrictedPixels": 149,
+        "unseededPixels": 1891,
+        "ambiguousPixels": 0,
+        "sharedColorPixels": 884
+      },
+      "candidates": 600,
+      "omitted": 472,
+      "selectedSharedPixels": 32,
+      "selectedPixels": 32,
+      "readOnly": true,
+      "semanticGroundTruth": "None; experimental visual marks, no apply or quality score"
+    }
+  ]
+}
