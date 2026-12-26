@@ -10,4 +10,3 @@ PASS: scene uses native editable Terrain TileMapLayer (80 cells), with no flatte
 PASS: active CharacterBody2D walks from spawn and stops against 3 prop anchors, 2 blocked terrain tiles, 4 world edges (9 total).
 PASS: 22 props plus player share Godot Y-sort and bottom/foot anchors.
 PASS: CharacterBody2D walked 47+ px through the visible canopy region behind an anchored prop without collision.
-
