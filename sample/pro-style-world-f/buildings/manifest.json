@@ -173,7 +173,7 @@
       ]
     }
   },
-  "artifactSha256": "1aeae3034b737aaf562d575a068cc64f3aedb5551f86a67a287e21b01eefa512",
+  "artifactSha256": "e96b672894cb21cdff304af4e54f569b3cc90e531d5a0bbffc0d22796ca2212f",
   "report": [
     {
       "slug": "slate-smithy",
@@ -202,7 +202,7 @@
         "width": 19,
         "height": 28
       },
-      "rgbaSha256": "5a38611cca14c751623b6ecdb05fa430b628210c8717e9f4db82cee9df48f032",
+      "rgbaSha256": "59c1df980d66251c7f8bb9a29ede621c2e284e7bfc62bb9992f53e37571a3e19",
       "layers": [
         {
           "id": "4f0b71d9-f72",
@@ -288,15 +288,17 @@
         {
           "id": "b4d6f7fa-dde",
           "name": "Roof · deep slate planes and staggered courses",
-          "sha256": "3d112a3c304096b4fd7e8e85f4ff191e7d40d5c911e584ae9d4fa964ddfb5733",
-          "strokes": 69,
+          "sha256": "47a91a685ecad33616a5af780912a5e8363fa055b70f7938b0077935e0bc8800",
+          "strokes": 81,
           "allowedColors": [
             "#33374b",
+            "#373b40",
             "#4d556c",
             "#514036",
             "#52575c",
             "#6c8390",
             "#79563f",
+            "#7b8080",
             "#adc3c1"
           ]
         },
@@ -341,7 +343,7 @@
           ]
         }
       ],
-      "visible": 10364,
+      "visible": 10609,
       "partialShadowPixels": 1252,
       "palette": [
         "#283f36",
@@ -398,7 +400,7 @@
         "width": 36,
         "height": 27
       },
-      "rgbaSha256": "9336afc9d7310ed0622927b13b261205de258a58302c7999a62be32ed8dfd44b",
+      "rgbaSha256": "b946330f6440fc6119b328e496a9eaa25c887cad617732e83a68878bed40c1df",
       "layers": [
         {
           "id": "56c9f5a2-297",
@@ -475,8 +477,8 @@
         {
           "id": "b827e2af-49e",
           "name": "Roof · low oxidised copper / ceramic tiles and end gable",
-          "sha256": "1d21e7fb43d4260ea62449219e416924aaf0017b6ecd19853138e4366328ae1a",
-          "strokes": 65,
+          "sha256": "1bc585e2de0797143c6da51042b31fb8ddcdf0e5ed6a511cb80249f1fde1f3c7",
+          "strokes": 75,
           "allowedColors": [
             "#4e3336",
             "#514036",
@@ -515,7 +517,7 @@
           ]
         }
       ],
-      "visible": 10541,
+      "visible": 10319,
       "partialShadowPixels": 1350,
       "palette": [
         "#283f36",
@@ -704,5 +706,28 @@
       ]
     }
   ],
-  "reopenExact": true
+  "reopenExact": true,
+  "roofCorrection": {
+    "sourceArtifactSha256": "1aeae3034b737aaf562d575a068cc64f3aedb5551f86a67a287e21b01eefa512",
+    "originalIdsPreserved": true,
+    "other26LayersExact": true,
+    "diffs": [
+      {
+        "assetId": "49c5ccd8-c27",
+        "slug": "slate-smithy",
+        "layerId": "b4d6f7fa-dde",
+        "beforeSha256": "3d112a3c304096b4fd7e8e85f4ff191e7d40d5c911e584ae9d4fa964ddfb5733",
+        "afterSha256": "47a91a685ecad33616a5af780912a5e8363fa055b70f7938b0077935e0bc8800",
+        "changedPixels": 2293
+      },
+      {
+        "assetId": "04c7b8e3-173",
+        "slug": "copper-stable",
+        "layerId": "b827e2af-49e",
+        "beforeSha256": "1d21e7fb43d4260ea62449219e416924aaf0017b6ecd19853138e4366328ae1a",
+        "afterSha256": "1bc585e2de0797143c6da51042b31fb8ddcdf0e5ed6a511cb80249f1fde1f3c7",
+        "changedPixels": 1168
+      }
+    ]
+  }
 }
