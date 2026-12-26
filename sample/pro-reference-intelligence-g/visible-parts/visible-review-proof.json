@@ -1,0 +1,270 @@
+{
+  "sourceSha256": "0d15b240a6ba9e153dd475f0a5d3843fbc7224706227e9dc37af927ddbb7e251",
+  "referenceRoles": [
+    {
+      "key": "spinning-wheel",
+      "sourceId": "89ba38d3-81b",
+      "splitId": "e1e8cc4e-ef6",
+      "candidate": "0291e00f-a06",
+      "reviewed": 488,
+      "unassigned": 670,
+      "parts": [
+        {
+          "name": "Reviewed rim and stand timber",
+          "pixels": 460,
+          "layerId": "3260be29-f72"
+        },
+        {
+          "name": "Reviewed visible iron fittings",
+          "pixels": 15,
+          "layerId": "739b4e6f-01c"
+        },
+        {
+          "name": "Visible thread highlights",
+          "pixels": 13,
+          "layerId": "6ab09e86-083"
+        }
+      ],
+      "sourceUnchanged": true,
+      "splitCompositeExact": true,
+      "fourTone": {
+        "changed": 442,
+        "collapsed": 163,
+        "reversed": 9,
+        "collapseFraction": 0.2306,
+        "warnings": [
+          "adjacent-lightness-reversal"
+        ],
+        "partDetails": [
+          {
+            "name": "Reviewed rim and stand timber"
+          },
+          {
+            "name": "Reviewed visible iron fittings"
+          }
+        ]
+      },
+      "detail": {
+        "changed": 257,
+        "collapsed": 19,
+        "reversed": 0,
+        "collapseFraction": 0.0345,
+        "warnings": [],
+        "partDetails": [
+          {
+            "name": "Reviewed rim and stand timber",
+            "detailContrast": {
+              "baseline": {
+                "distinctEdges": 471,
+                "collapsedEdges": 160,
+                "strongEdges": 469,
+                "collapsedStrongEdges": 158,
+                "reversedStrongEdges": 0,
+                "collapsedStrongFraction": 0.3369
+              },
+              "proposed": {
+                "distinctEdges": 471,
+                "collapsedEdges": 19,
+                "strongEdges": 469,
+                "collapsedStrongEdges": 17,
+                "reversedStrongEdges": 0,
+                "collapsedStrongFraction": 0.0362
+              }
+            }
+          },
+          {
+            "name": "Reviewed visible iron fittings",
+            "detailContrast": {
+              "baseline": {
+                "distinctEdges": 6,
+                "collapsedEdges": 2,
+                "strongEdges": 6,
+                "collapsedStrongEdges": 2,
+                "reversedStrongEdges": 0,
+                "collapsedStrongFraction": 0.3333
+              },
+              "proposed": {
+                "distinctEdges": 6,
+                "collapsedEdges": 0,
+                "strongEdges": 6,
+                "collapsedStrongEdges": 0,
+                "reversedStrongEdges": 0,
+                "collapsedStrongFraction": 0
+              }
+            }
+          }
+        ]
+      },
+      "allAlphaPreserved": true,
+      "automaticRecognition": false
+    },
+    {
+      "key": "greenhouse",
+      "sourceId": "c82d2660-d62",
+      "splitId": "be918b14-125",
+      "candidate": "53c66296-4b9",
+      "reviewed": 879,
+      "unassigned": 2207,
+      "parts": [
+        {
+          "name": "Visible cool glass samples",
+          "pixels": 617,
+          "layerId": "3754fd50-b6a"
+        },
+        {
+          "name": "Reviewed front timber door",
+          "pixels": 195,
+          "layerId": "b8acb850-136"
+        },
+        {
+          "name": "Visible terracotta plinth",
+          "pixels": 67,
+          "layerId": "89df25c6-cde"
+        }
+      ],
+      "sourceUnchanged": true,
+      "splitCompositeExact": true,
+      "fourTone": {
+        "changed": 535,
+        "collapsed": 264,
+        "reversed": 8,
+        "collapseFraction": 0.2141,
+        "warnings": [
+          "adjacent-lightness-reversal"
+        ],
+        "partDetails": [
+          {
+            "name": "Visible cool glass samples"
+          },
+          {
+            "name": "Reviewed front timber door"
+          },
+          {
+            "name": "Visible terracotta plinth"
+          }
+        ]
+      },
+      "detail": {
+        "changed": 104,
+        "collapsed": 46,
+        "reversed": 2,
+        "collapseFraction": 0.1373,
+        "warnings": [
+          "adjacent-lightness-reversal"
+        ],
+        "partDetails": [
+          {
+            "name": "Visible cool glass samples",
+            "detailContrast": {
+              "baseline": {
+                "distinctEdges": 571,
+                "collapsedEdges": 169,
+                "strongEdges": 567,
+                "collapsedStrongEdges": 165,
+                "reversedStrongEdges": 0,
+                "collapsedStrongFraction": 0.291
+              },
+              "proposed": {
+                "distinctEdges": 571,
+                "collapsedEdges": 22,
+                "strongEdges": 567,
+                "collapsedStrongEdges": 22,
+                "reversedStrongEdges": 0,
+                "collapsedStrongFraction": 0.0388
+              }
+            }
+          },
+          {
+            "name": "Reviewed front timber door",
+            "detailContrast": {
+              "baseline": {
+                "distinctEdges": 190,
+                "collapsedEdges": 72,
+                "strongEdges": 190,
+                "collapsedStrongEdges": 72,
+                "reversedStrongEdges": 0,
+                "collapsedStrongFraction": 0.3789
+              },
+              "proposed": {
+                "distinctEdges": 190,
+                "collapsedEdges": 21,
+                "strongEdges": 190,
+                "collapsedStrongEdges": 21,
+                "reversedStrongEdges": 0,
+                "collapsedStrongFraction": 0.1105
+              }
+            }
+          },
+          {
+            "name": "Visible terracotta plinth",
+            "detailContrast": {
+              "baseline": {
+                "distinctEdges": 20,
+                "collapsedEdges": 16,
+                "strongEdges": 20,
+                "collapsedStrongEdges": 16,
+                "reversedStrongEdges": 0,
+                "collapsedStrongFraction": 0.8
+              },
+              "proposed": {
+                "distinctEdges": 20,
+                "collapsedEdges": 0,
+                "strongEdges": 20,
+                "collapsedStrongEdges": 0,
+                "reversedStrongEdges": 0,
+                "collapsedStrongFraction": 0
+              }
+            }
+          }
+        ]
+      },
+      "allAlphaPreserved": true,
+      "automaticRecognition": false
+    }
+  ],
+  "threadRepair": {
+    "id": "672a16a1-4af",
+    "changed": [
+      [
+        19,
+        14
+      ],
+      [
+        15,
+        18
+      ],
+      [
+        14,
+        19
+      ]
+    ],
+    "evidence": [
+      {
+        "x": 19,
+        "y": 14,
+        "opaqueCoverage": 0.44008264462809915,
+        "brightCoverage": 0.3925619834710744
+      },
+      {
+        "x": 15,
+        "y": 18,
+        "opaqueCoverage": 0.5,
+        "brightCoverage": 0.38095238095238093
+      },
+      {
+        "x": 14,
+        "y": 19,
+        "opaqueCoverage": 0.3203463203463203,
+        "brightCoverage": 0.22510822510822512
+      }
+    ],
+    "connectedBefore": false,
+    "connectedAfter": true,
+    "sourceUntouched": true,
+    "explicitManualRepair": true
+  },
+  "portable": {
+    "assets": 7,
+    "exactLayers": 23
+  }
+}
