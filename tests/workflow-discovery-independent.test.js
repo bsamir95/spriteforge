@@ -176,8 +176,40 @@ const buildingArchitectureAdditions={
  'building_constructor.apply':'597d78ab6806bdf2dc8c61693bdcb2c14bceb849fde74fd8734505bbaf262a0d',
 }
 const buildingSchemaGrowth=2*1104
+// One explicit optional mixed pond/creek motion profile extends only the
+// 16 shared waterway/world recipe descriptors. Prove the exact revised
+// inputs AND reconstruct the immutable historical inputs below. No new
+// tool, effect, output schema or compact startup descriptor is allowed.
+const mixedFlowAdditions={
+ 'terrain.waterway.preview':'9538c8fed0edfe9e8b1be8ff3cc023cb3df5e94c9a811f529cda4f7168c3cea6',
+ 'terrain.waterway.export':'9538c8fed0edfe9e8b1be8ff3cc023cb3df5e94c9a811f529cda4f7168c3cea6',
+ 'terrain.waterway.motion_preview':'864ede44a043e72919baf35eaa74e68ed45e0cfb470e9e85c1e97c99977263f4',
+ 'terrain.waterway.motion_export':'9538c8fed0edfe9e8b1be8ff3cc023cb3df5e94c9a811f529cda4f7168c3cea6',
+ 'terrain.world.preview':'4a625079c12b6446c1da4f92f1603fac4e48f73c5fb92470f4f26ae831b84d1e',
+ 'terrain.world.stroke':'ca49355e30d35ef4a1450689001af69c1672ce6accac9e68a7f49dbc2e565903',
+ 'terrain.world.material_stroke':'fe6e9e4e0d55d9bdc0c1f0440d4c35d355c43f3969446730143b9adb7eb5d9be',
+ 'terrain.world.save':'7111b9e322006b7f964696a99ec29353bef76fb67a22f67b6663e8d601bdbd95',
+ 'terrain.world.export':'4a625079c12b6446c1da4f92f1603fac4e48f73c5fb92470f4f26ae831b84d1e',
+ 'terrain.world.motion_preview':'ef1389861568fc22494ea85c99479fa92b5f567f8051b3d026b52f2acdd9ccd3',
+ 'terrain.world.motion_atlas_preview':'4a625079c12b6446c1da4f92f1603fac4e48f73c5fb92470f4f26ae831b84d1e',
+ 'terrain.world.motion_export':'4a625079c12b6446c1da4f92f1603fac4e48f73c5fb92470f4f26ae831b84d1e',
+ 'terrain.world.motion_godot_export':'4a625079c12b6446c1da4f92f1603fac4e48f73c5fb92470f4f26ae831b84d1e',
+ 'terrain.elevation.waterfall_preview':'75d51a3b1cb24965b0a627588e299fd4f3bb3cf58c5709b1634626e8d7a7c822',
+ 'terrain.elevation.waterfall_export':'1160e1e5205d7cf3e41c96d7e3e3d86eeb25f8c3ff9de9086a8f06f3befa17a9',
+ 'terrain.world.engine_export':'f98c78d031d7942b7d0346635b709fdadec4b76642be33782058b8f345b73d88',
+}
+const mixedFlowSchemaGrowth=16*58
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(mixedFlowAdditions,x.name)){
+  assert.equal(hash(schema),mixedFlowAdditions[x.name],x.name+' reviewed optional mixed-flow input')
+  const recipe=schema.properties.recipe
+  const parent=x.name.startsWith('terrain.waterway.')?recipe:recipe.properties.water
+  assert.deepEqual(parent.properties.motionProfile,{type:'string',const:'mixed-flow-v1'})
+  assert.ok(!parent.required?.includes('motionProfile'))
+  delete parent.properties.motionProfile
+  assert.equal(Buffer.byteLength(JSON.stringify(x.inputSchema))-Buffer.byteLength(JSON.stringify(schema)),58,'Water profile schema growth is exact')
+ }
  if(Object.hasOwn(buildingArchitectureAdditions,x.name)){
   assert.equal(hash(schema),buildingArchitectureAdditions[x.name],x.name+' reviewed architecture and character-clearance opt-ins')
   const recipe=schema.properties.recipe.properties,room=recipe.plan.properties.rooms.items,appearance=recipe.appearance
@@ -508,7 +540,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
