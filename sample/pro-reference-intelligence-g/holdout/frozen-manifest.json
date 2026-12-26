@@ -1,0 +1,380 @@
+{
+  "schema": "spriteforge-independent-holdout-g-v1",
+  "license": "Original benchmark fixtures authored for this repository; no third-party art, model output or external asset. Repository license applies.",
+  "labelLegend": {
+    "wood": "#ed6f45",
+    "glass": "#41c1db",
+    "metal": "#9ba0b2",
+    "ceramic": "#dc8caa",
+    "fabric": "#976cd5",
+    "other": "#f4e36c"
+  },
+  "sharedColorPolicy": "All exact RGBs used by >1 author-owned visible classes are ambiguous without explicit part evidence; shared pixels are expected residual for strict swatches, and unknown classes should not be automatically accepted.",
+  "fixtures": [
+    {
+      "slug": "survey-gauge",
+      "name": "Wood-cased field survey gauge",
+      "w": 48,
+      "h": 44,
+      "source": "Independent original synthetic pixel artwork; authored for this QA, not third-party asset or model",
+      "sourceHash": "be12f2a51ae669d2c1a0e236e582d20df63a903e71dc75a83e1d9810da925fc3",
+      "truthHash": "76f20b26221f4feca77952b260ed7b91e80d61d662c8f787cdf69409c7ddad33",
+      "sharedHash": "b5c63f750777910256e6aafa24cf739d0e627923d658e4b726de7f25fa0408b9",
+      "sharedPixels": 54,
+      "protectedPoint": {
+        "x": 15,
+        "y": 16
+      },
+      "occluder": null,
+      "classes": {
+        "wood": {
+          "pixels": 654,
+          "maskHash": "0fe39ea90b02f6066d02e68ec5368243ecdbacacf3d78c67ab87dd5379dd68cb"
+        },
+        "glass": {
+          "pixels": 238,
+          "maskHash": "0affb9fa711293088954593c4a760fa0ccd33ae09dde057c4289b039faefb165"
+        },
+        "metal": {
+          "pixels": 246,
+          "maskHash": "402200fab0593cf124ffa1fd186def05bba9669b248dc2257e94114d9065811c"
+        },
+        "other": {
+          "pixels": 2,
+          "maskHash": "030877c14930bb9db417d313a96cfe3f691f2e922dd2861bd98cce679575c223"
+        }
+      },
+      "parts": [
+        {
+          "name": "wood",
+          "seeds": [
+            {
+              "x": 7,
+              "y": 11
+            }
+          ],
+          "allowedColors": [
+            "#45382e",
+            "#45464a",
+            "#79563c",
+            "#ad7950",
+            "#d3ab72"
+          ]
+        },
+        {
+          "name": "glass",
+          "seeds": [
+            {
+              "x": 19,
+              "y": 18
+            }
+          ],
+          "allowedColors": [
+            "#294a57",
+            "#3e7182",
+            "#77a5ad",
+            "#d2e1d4"
+          ]
+        },
+        {
+          "name": "metal",
+          "seeds": [
+            {
+              "x": 12,
+              "y": 13
+            },
+            {
+              "x": 37,
+              "y": 18
+            }
+          ],
+          "allowedColors": [
+            "#30353c",
+            "#45464a",
+            "#565b62",
+            "#8b9194"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "brew-kettle",
+      "name": "Ceramic brewing kettle with metal lid and wooden handle",
+      "w": 48,
+      "h": 44,
+      "source": "Independent original synthetic pixel artwork; authored for this QA, not third-party asset or model",
+      "sourceHash": "30241105615512eeb8b4d58b85bff9a5925fbf5787de7f5f70cc64e3373e2ca0",
+      "truthHash": "2f9e31140a60f8b9a57f7412a89c1b3f1e3c70b746e5d969d7b41bb2a0be48a9",
+      "sharedHash": "ba1219dd5a8cad50d9cc80907a5f26afee15d12d9fcdb6fcaa2e0df6abde1b0a",
+      "sharedPixels": 20,
+      "protectedPoint": {
+        "x": 13,
+        "y": 21
+      },
+      "occluder": {
+        "x": 24,
+        "y": 23,
+        "width": 3,
+        "height": 4,
+        "color": "#222f33"
+      },
+      "classes": {
+        "wood": {
+          "pixels": 87,
+          "maskHash": "39cba49d45824c14020f5cd9f9a888c68b1ba0b8ea393c92daf8f2f610300939"
+        },
+        "metal": {
+          "pixels": 136,
+          "maskHash": "b6999780535d017edd7e6a65788915bd770866df92b67078686bf918b0ec4215"
+        },
+        "ceramic": {
+          "pixels": 577,
+          "maskHash": "cbb9e65168d86ca2cbbec35105c8b578395ea717ff054f40a4874d7caaefae5f"
+        },
+        "other": {
+          "pixels": 2,
+          "maskHash": "05d207d0eb0dcf66cc3489909233200008ff7a38fa3628b4c573c21bfd27f2fb"
+        }
+      },
+      "parts": [
+        {
+          "name": "ceramic",
+          "seeds": [
+            {
+              "x": 19,
+              "y": 25
+            }
+          ],
+          "allowedColors": [
+            "#45464a",
+            "#593638",
+            "#8f5749",
+            "#d18a65",
+            "#e6c2a0"
+          ]
+        },
+        {
+          "name": "metal",
+          "seeds": [
+            {
+              "x": 18,
+              "y": 12
+            }
+          ],
+          "allowedColors": [
+            "#30353c",
+            "#45464a",
+            "#565b62",
+            "#8b9194",
+            "#bfc4bb"
+          ]
+        },
+        {
+          "name": "wood",
+          "seeds": [
+            {
+              "x": 40,
+              "y": 19
+            }
+          ],
+          "allowedColors": [
+            "#45382e",
+            "#ad7950"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "field-satchel",
+      "name": "Canvas messenger satchel with iron buckle and timber ruler",
+      "w": 48,
+      "h": 44,
+      "source": "Independent original synthetic pixel artwork; authored for this QA, not third-party asset or model",
+      "sourceHash": "c71defa4f064d218265127983df5a7dca4235496812530ad27c62216889d7280",
+      "truthHash": "a9cc9d0ef83a884786a520b2ea0214791181fca2e8f9e447d77e8df5f1ea75c1",
+      "sharedHash": "9f81496321513dd5f3b9200f7ba18941d3ec703e82725e60d2fb63be62c9947d",
+      "sharedPixels": 33,
+      "protectedPoint": {
+        "x": 28,
+        "y": 30
+      },
+      "occluder": null,
+      "classes": {
+        "wood": {
+          "pixels": 94,
+          "maskHash": "522ec16c9ed46f85af1ec088782d6f00a83caa9c0b196e7efb6d2006ee72e50c"
+        },
+        "metal": {
+          "pixels": 73,
+          "maskHash": "13369702661fbf44f6f29b703f9a6ed56fe2a4d8781ba9242beec0046449a74c"
+        },
+        "fabric": {
+          "pixels": 713,
+          "maskHash": "5e236439cc66cf3d67c9f2ef4b314114dfad0fe057dec623114bea72fc58e2c2"
+        },
+        "other": {
+          "pixels": 2,
+          "maskHash": "9e5459c08f744f782c97701ea3f8dbdf4aced4acf005db35cb626de6731c63f1"
+        }
+      },
+      "parts": [
+        {
+          "name": "fabric",
+          "seeds": [
+            {
+              "x": 13,
+              "y": 21
+            },
+            {
+              "x": 20,
+              "y": 7
+            }
+          ],
+          "allowedColors": [
+            "#35455a",
+            "#45464a",
+            "#586680",
+            "#8795a3"
+          ]
+        },
+        {
+          "name": "metal",
+          "seeds": [
+            {
+              "x": 24,
+              "y": 27
+            }
+          ],
+          "allowedColors": [
+            "#30353c",
+            "#45464a",
+            "#8b9194",
+            "#bfc4bb"
+          ]
+        },
+        {
+          "name": "wood",
+          "seeds": [
+            {
+              "x": 38,
+              "y": 15
+            }
+          ],
+          "allowedColors": [
+            "#45382e",
+            "#79563c",
+            "#d3ab72"
+          ]
+        }
+      ]
+    }
+  ],
+  "control": {
+    "slug": "ironwork-lattice",
+    "sourceHash": "d6184f91128aafe7118935bbd181bfd336e07da962464b1ac4253e4d6b6fc929",
+    "oracleHash": "f1a6ca2922bb95ebdf939fac8b99e342640fae72ef69b719429affdc4e3df0ca",
+    "sourceRect": {
+      "x": 5,
+      "y": 8,
+      "width": 24,
+      "height": 24
+    },
+    "target": [
+      [
+        34,
+        11
+      ],
+      [
+        58,
+        16
+      ],
+      [
+        34,
+        35
+      ]
+    ],
+    "oracle": "Forward scatter: each exact source column retains every native texel, translated by its center shear rounding. No hidden geometry or filling apertures.",
+    "negativeTarget": [
+      [
+        34,
+        11
+      ],
+      [
+        56,
+        16
+      ],
+      [
+        34,
+        35
+      ]
+    ]
+  },
+  "training": [
+    {
+      "slug": "training/wood-0.png",
+      "material": "wood",
+      "sourceHash": "88e95c63a18c0b81586e89a42672fc5efa0d31aa00022d1f13c40e16f40ac223",
+      "sample": {
+        "x": 4,
+        "y": 4,
+        "width": 6,
+        "height": 6
+      }
+    },
+    {
+      "slug": "training/wood-1.png",
+      "material": "wood",
+      "sourceHash": "079dc123863d5ea57819bc7eb0c38a501d149c01fcf4aa1442ff23dfcc62bd3e",
+      "sample": {
+        "x": 5,
+        "y": 4,
+        "width": 6,
+        "height": 6
+      }
+    },
+    {
+      "slug": "training/glass-0.png",
+      "material": "glass",
+      "sourceHash": "69d74437205cc2f5e07c320dd11e51cbf1a757ece1d479557166912812ba2919",
+      "sample": {
+        "x": 4,
+        "y": 4,
+        "width": 6,
+        "height": 6
+      }
+    },
+    {
+      "slug": "training/glass-1.png",
+      "material": "glass",
+      "sourceHash": "8de9e04e315add820fb212f20e1573250703f8e06f5104a445cc76a960b80864",
+      "sample": {
+        "x": 5,
+        "y": 4,
+        "width": 6,
+        "height": 6
+      }
+    },
+    {
+      "slug": "training/metal-0.png",
+      "material": "metal",
+      "sourceHash": "69c39c3bd9abeee6ce269d14c87278776ee06625ab2f760518f5c2bb9a6ee54d",
+      "sample": {
+        "x": 4,
+        "y": 4,
+        "width": 6,
+        "height": 6
+      }
+    },
+    {
+      "slug": "training/metal-1.png",
+      "material": "metal",
+      "sourceHash": "5e733f35812f74c883ef4ad7570d6b3c03250ca3c0041224af0c8a1333014ad7",
+      "sample": {
+        "x": 5,
+        "y": 4,
+        "width": 6,
+        "height": 6
+      }
+    }
+  ]
+}
