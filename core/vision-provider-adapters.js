@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { PNG } from 'pngjs'
+import { readProviderJson } from './provider-response.js'
 
 // The production adapter reads its own startup-only configuration. Explicit
 // env/fetch injections are for trusted server-side integration tests, not API
@@ -90,24 +91,7 @@ function requestBody(provider,model,image,text){
 async function boundedResponse(response){
  require(response&&typeof response.status==='number'&&!response.redirected&&response.status>=200&&response.status<300,
   'PROVIDER_ERROR','Vision provider rejected the request')
- const declared=response.headers?.get('content-length')
- require(!declared||(/^[0-9]+$/.test(declared)&&Number(declared)<=LIMITS.maxResponseBytes),'PROVIDER_ERROR','Vision provider response exceeded the size limit')
- require(response.body&&typeof response.body.getReader==='function','PROVIDER_ERROR','Vision provider response was empty')
- const reader=response.body.getReader(),chunks=[]
- let size=0
- try{
-  for(;;){
-   const {value,done}=await reader.read()
-   if(done)break
-   size+=value.byteLength
-   if(size>LIMITS.maxResponseBytes){
-    void reader.cancel().catch(()=>{})
-    throw fail('PROVIDER_ERROR','Vision provider response exceeded the size limit')
-   }
-   chunks.push(Buffer.from(value))
-  }
- }finally{reader.releaseLock()}
- try{return JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{throw fail('PROVIDER_ERROR','Vision provider did not return valid JSON')}
+ return readProviderJson(response,LIMITS.maxResponseBytes)
 }
 function outputText(provider,body){
  require(body&&typeof body==='object'&&!body.error,'PROVIDER_ERROR','Vision provider returned an invalid response')

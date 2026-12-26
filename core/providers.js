@@ -3,10 +3,16 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { register, result, z, id, label, int, size, tools } from './registry.js'
 import { findAsset, uid, now } from './store.js'
 import { metadataText,metadataLimits,projectMetadataUsage } from './metadata-budget.js'
+import { readProviderBody, readProviderJson } from './provider-response.js'
 import { get, check, decode, png, region, resize, bounds, nearest, map, bitmap, blit } from './raster.js'
 
 // Only trusted startup configuration chooses endpoints, credentials and workflows.
 const providers = new Map()
+// Preserve the existing strict <26,000,000-byte decoded image import limit.
+// A base64 response also contains its JSON envelope and optional usage fields.
+const imageResponseLimit = 25_999_999
+const encodedImageLimit = 4 * Math.ceil(imageResponseLimit / 3)
+const imageJsonLimit = encodedImageLimit + 256 * 1024
 export function registerProvider(config) {
   check(!providers.has(config.id), 'Provider already registered')
   providers.set(config.id, config)
@@ -44,9 +50,11 @@ export function imagesApi(id, name, endpoint, model, key, enabled) {
         signal,
         headers: { 'Content-Type': 'application/json', ...(key ? { Authorization: 'Bearer ' + key } : {}) },
       })
-      const out = await res.json()
-      check(out.data?.[0]?.b64_json, 'Expected base64 PNG from Images API')
-      return { bytes: Buffer.from(out.data[0].b64_json, 'base64'), usage: out.usage }
+      const out = await readProviderJson(res, imageJsonLimit)
+      const encoded = out?.data?.[0]?.b64_json
+      check(typeof encoded === 'string' && encoded.length > 0, 'Expected base64 PNG from Images API')
+      check(encoded.length <= encodedImageLimit, 'Image exceeds import limit', 'PROVIDER_ERROR')
+      return { bytes: Buffer.from(encoded, 'base64'), usage: out.usage }
     },
   }
 }
@@ -82,7 +90,7 @@ registerProvider({
     const input = readFileSync(env.SPRITEFORGE_COMFY_WORKFLOW, 'utf8')
     check(input.includes('__PROMPT__'), 'Add __PROMPT__ to your ComfyUI API workflow')
     const graph = JSON.parse(input, (_, v) => (v === '__PROMPT__' ? prompt : v === '__SEED__' ? seed : v))
-    const json = async (path, opts) => (await request(root + path, { ...opts, signal })).json()
+    const json = async (path, opts) => readProviderJson(await request(root + path, { ...opts, signal }), imageJsonLimit)
     let job = await json('/prompt', {
       method: 'POST',
       body: JSON.stringify({ prompt: graph }),
@@ -99,7 +107,7 @@ registerProvider({
         .find((img) => img.type === 'output')
       check(img, 'No saved image in workflow')
       let res = await request(root + '/view?' + new URLSearchParams(img), { signal })
-      return { bytes: Buffer.from(await res.arrayBuffer()), jobId: job.prompt_id }
+      return { bytes: await readProviderBody(res, imageResponseLimit), jobId: job.prompt_id }
     }
   },
 })
@@ -236,6 +244,6 @@ export async function prepare(engine, o) {
   } else check(!o.useSelection, 'A mask needs a reference asset')
   const input = { prompt: fullPrompt, seed: o.seed, source, mask, signal: AbortSignal.timeout(240000) }
   const data = await adapter.run(input)
-  check(data.bytes.length < 26000000, 'Image exceeds import limit')
+  check(data.bytes.length <= imageResponseLimit, 'Image exceeds import limit')
   return { ...data, fullPrompt, version: row.version }
 }
