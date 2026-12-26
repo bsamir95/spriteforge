@@ -559,24 +559,24 @@
     "reviewedVersion": 18,
     "coverage": [
       {
-        "assetId": "f2fff443-499",
-        "layerId": "669597b6-102",
+        "assetId": "156d3eaf-c82",
+        "layerId": "c8358cc5-863",
         "frames": [
           0
         ],
         "totalFrames": 1
       },
       {
-        "assetId": "f2fff443-499",
-        "layerId": "714730b0-e08",
+        "assetId": "156d3eaf-c82",
+        "layerId": "8174b422-89c",
         "frames": [
           0
         ],
         "totalFrames": 1
       },
       {
-        "assetId": "f2fff443-499",
-        "layerId": "99bf6310-1a0",
+        "assetId": "156d3eaf-c82",
+        "layerId": "e3214541-051",
         "frames": [
           0
         ],
@@ -596,21 +596,33 @@
       "outsideGlobal": 1,
       "mismatchRows": 2,
       "emptyRows": 0,
-      "hiddenLayerRows": 1
+      "hiddenLayerRows": 1,
+      "authoredFrameHashExact": 0,
+      "authoredRecipeRows": 0,
+      "outsideAuthored": 0,
+      "explicitEffectRows": 0,
+      "explicitSpecialRoleRows": 0,
+      "materialBodyRows": 3,
+      "materialBodyVisible": 11,
+      "materialBodyOutsideRole": 2,
+      "effectVisible": 0
     },
     "rows": [
       {
-        "assetId": "f2fff443-499",
+        "assetId": "156d3eaf-c82",
         "assetName": "Controlled material assignment",
-        "layerId": "669597b6-102",
+        "layerId": "c8358cc5-863",
         "layerName": "Stone roof",
         "frame": 0,
         "layerVisible": true,
+        "layerOpacity": 1,
+        "frameOpacity": 1,
         "declaredRoles": [
           "stone"
         ],
         "declaredAccents": [],
         "scope": "isolated placed layer PNG, masks/pose applied; visibility and opacity ignored by renderer; not raw source or composite",
+        "pngSha256": "22c1c06494bfa610bf4c50101cbcf7cebc2c0e4af27e6f6a3d526eeaa6a5057f",
         "rgbaSha256": "f4e029fe5ba0d973af68fe96852e6885a83a11aaddcbee124f57b919eea17b19",
         "visible": 4,
         "opaque": 4,
@@ -624,12 +636,14 @@
         "verdict": "role-match"
       },
       {
-        "assetId": "f2fff443-499",
+        "assetId": "156d3eaf-c82",
         "assetName": "Controlled material assignment",
-        "layerId": "714730b0-e08",
+        "layerId": "8174b422-89c",
         "layerName": "Snow role",
         "frame": 0,
         "layerVisible": true,
+        "layerOpacity": 1,
+        "frameOpacity": 1,
         "declaredRoles": [
           "snow"
         ],
@@ -637,6 +651,7 @@
           "#232932"
         ],
         "scope": "isolated placed layer PNG, masks/pose applied; visibility and opacity ignored by renderer; not raw source or composite",
+        "pngSha256": "e8cfff1145ef560744f003a3d088a7c5641ac1b4ccddf27e29dc4aef53773f55",
         "rgbaSha256": "12954a7d1dfe926c60e57a420fef29b1b10063a138eca334689a6751b203992a",
         "visible": 6,
         "opaque": 6,
@@ -655,17 +670,20 @@
         "verdict": "role-mismatch"
       },
       {
-        "assetId": "f2fff443-499",
+        "assetId": "156d3eaf-c82",
         "assetName": "Controlled material assignment",
-        "layerId": "99bf6310-1a0",
+        "layerId": "e3214541-051",
         "layerName": "Old hidden guide",
         "frame": 0,
         "layerVisible": false,
+        "layerOpacity": 1,
+        "frameOpacity": 1,
         "declaredRoles": [
           "wood"
         ],
         "declaredAccents": [],
         "scope": "isolated placed layer PNG, masks/pose applied; visibility and opacity ignored by renderer; not raw source or composite",
+        "pngSha256": "8aa4e18d6855701b8e53550cdc62690c605d8724593bb77a485d5b4e236a8b2d",
         "rgbaSha256": "e049baaa791f434acdc28026c256e2b5b2a9fb706fecb742fa71a1caa986b48e",
         "visible": 1,
         "opaque": 1,

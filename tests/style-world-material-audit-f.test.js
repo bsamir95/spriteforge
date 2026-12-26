@@ -58,6 +58,9 @@ test('public SDK, CLI and compact lean MCP show whole-palette pass despite mater
   assert.equal(role.rows[0].outsideRole,0)
   assert.deepEqual(role.rows[1].outsideRoleColors,[{color:profile.style.materials.wood[2],pixels:1}])
   assert.deepEqual(role.rows[2].outsideRoleColors,[{color:'#ff00ff',pixels:1}]);assert.equal(role.rows[2].layerVisible,false)
+  const effect=await auditMaterialLayers(app,{projectId,profile,entries:[{assetId,layerId:roof,materials:[],effect:'Controlled effect test',accents:profile.style.materials.stone,authoredColors:profile.style.materials.stone,expectedFrameSha256:{0:{rgba:role.rows[0].rgbaSha256}}}]})
+  assert.equal(effect.summary.explicitEffectRows,1);assert.equal(effect.summary.materialBodyRows,0)
+  assert.equal(effect.summary.authoredFrameHashExact,1);assert.equal(effect.rows[0].verdict,'explicit-effect-match')
   const env={...process.env,SPRITEFORGE_DB:database}
   const cli=(tool,args)=>{const r=spawnSync(process.execPath,['cli.js',tool,JSON.stringify({projectId,...args})],{env,encoding:'utf8',maxBuffer:8_000_000});assert.equal(r.status,0,r.stderr||r.stdout);return JSON.parse(r.stdout).result}
   assert.deepEqual(cli('style_profile.export',{}).profile,style)
@@ -68,7 +71,7 @@ test('public SDK, CLI and compact lean MCP show whole-palette pass despite mater
   const rp=await invoke('quality.review_style_pack',{items,detail:'rows'});assert.equal(rp.structuredContent.ok,true,JSON.stringify(rp.structuredContent.error));assert.deepEqual(rp.structuredContent.result,global)
   const png=await invoke('render.preview',{assetId,layerId:guide,frame:0,scale:1});assert.equal(png.structuredContent.ok,true,JSON.stringify(png.structuredContent.error));assert.equal(png.content.filter(c=>c.type==='image')[0].data,beforeImages[3])
   assert.equal((await go('workspace.inspect')).version,v)
-  for(const entries of [[{assetId,layerId:snow,materials:['unknown']}],[{assetId,layerId:'wrong',materials:['snow']}],[{assetId,layerId:snow,materials:['snow'],accents:['#ff00ff']}],[explicit[1],explicit[1]]]){
+  for(const entries of [[{assetId,layerId:snow,materials:['unknown']}],[{assetId,layerId:'wrong',materials:['snow']}],[{assetId,layerId:snow,materials:['snow'],accents:['#ff00ff']}],[explicit[1],explicit[1]],[{...explicit[0],expectedFrameSha256:{0:{rgba:'0'.repeat(64)}}}]]){
    await assert.rejects(auditMaterialLayers(app,{projectId,profile,entries}))
    assert.equal((await go('workspace.inspect')).version,v)
   }

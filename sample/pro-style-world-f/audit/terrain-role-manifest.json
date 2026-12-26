@@ -1,0 +1,122 @@
+{
+  "project": "sample/pro-style-world-f/scene/village-base.spriteforge",
+  "profile": "sample/pro-style-world-f/style-profile.json",
+  "entries": [
+    {
+      "assetName": "Misli Meşə grass tile 1",
+      "layerName": "Layer 1",
+      "materials": [
+        "grass"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#334b36",
+        "#49633b",
+        "#67804a"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "a8641382f1c60dcf2fedaecbda0c0d8778abc9461146bc3b2a5d146de7a069e7"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə grass tile 2",
+      "layerName": "Layer 1",
+      "materials": [
+        "grass"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#334b36",
+        "#49633b",
+        "#67804a"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "7f693b559a1382a54e55fcbdf0d97e8d87f0dc0dc41e190c45c321c15e423d92"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə grass tile 3",
+      "layerName": "Layer 1",
+      "materials": [
+        "grass"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#334b36",
+        "#49633b",
+        "#67804a",
+        "#8c9d59"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "545df06b748ecf2dd22234b33252a44b51944d37901cc69ceaf75abd07883ce1"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə soil tile 1",
+      "layerName": "Layer 1",
+      "materials": [
+        "soil"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#514036",
+        "#79563f",
+        "#ad7950"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "44058d6c11a5fb8bf685237011b259d7a56fbd9761f9afde12532d9cf8b38647"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə soil tile 2",
+      "layerName": "Layer 1",
+      "materials": [
+        "soil"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#514036",
+        "#79563f",
+        "#ad7950"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "3f2669109e4e0d41b386d1bd0713f7e007c7955e540a62b105d5d024157151fc"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə soil tile 3",
+      "layerName": "Layer 1",
+      "materials": [
+        "soil"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#514036",
+        "#79563f",
+        "#ad7950"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "b3178521cb21031f2dab2f0c5b107986f2dc5e18e6083f5d9b04a0c2919ed5a4"
+        }
+      }
+    }
+  ],
+  "notes": "Six authored native grass/soil source tiles only. Atlas/terrain/continuous path are mixed render outputs, not individual semantic material layers; overall palette review separately provided in base proof."
+}

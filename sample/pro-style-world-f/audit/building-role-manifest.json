@@ -1,0 +1,642 @@
+{
+  "project": "sample/pro-style-world-f/buildings/misli-woodland-buildings.spriteforge",
+  "profile": "sample/pro-style-world-f/style-profile.json",
+  "entries": [
+    {
+      "assetName": "Misli Meşə · daş dəmirçixana",
+      "layerName": "Cast shadow · southeast ground",
+      "materials": [],
+      "accents": [
+        "#283f36"
+      ],
+      "authoredColors": [
+        "#283f36"
+      ],
+      "allFrames": true,
+      "effect": "Southeast cast shadow",
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "e5934db4c7c3f90de45d1fec15d972bc10c37d39670189fdc2543431447a89f9"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · daş dəmirçixana",
+      "layerName": "Contact shadow · masonry footprint",
+      "materials": [],
+      "accents": [
+        "#283f36"
+      ],
+      "authoredColors": [
+        "#283f36"
+      ],
+      "allFrames": true,
+      "effect": "Masonry contact shadow",
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "5204d287d3ccfed15bc959091fa24cdd2c5022f8da5f702f40a13abbc2726971"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · daş dəmirçixana",
+      "layerName": "Foundation · plinth",
+      "materials": [
+        "stone"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#373b40",
+        "#52575c",
+        "#7b8080"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "33a39efe9d0fb6581663ba44d4655265b5e25f45d2071f9737bb2b415d2046c2"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · daş dəmirçixana",
+      "layerName": "Side wall · receding masonry",
+      "materials": [
+        "stone",
+        "glass",
+        "wood"
+      ],
+      "accents": [
+        "#302b2b"
+      ],
+      "authoredColors": [
+        "#294a57",
+        "#302b2b",
+        "#373b40",
+        "#3c7080",
+        "#514036",
+        "#52575c",
+        "#7b8080"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "8d04680d9f7a65ccfc3678cfbb7c3a1a49f2a0765daafbb9c36c80f326c2d829"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · daş dəmirçixana",
+      "layerName": "Front wall · lime worn stone",
+      "materials": [
+        "stone",
+        "wood"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#373b40",
+        "#514036",
+        "#52575c",
+        "#79563f",
+        "#7b8080",
+        "#aaac9c"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "546e6bc677a9bc4b287fc1c052700af065c3ab31daac77128ac87cff5fa18337"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · daş dəmirçixana",
+      "layerName": "Door and forge window · recessed arch and ember",
+      "materials": [
+        "glass",
+        "stone",
+        "wood",
+        "brick"
+      ],
+      "accents": [
+        "#302b2b",
+        "#9c543b",
+        "#cf874a",
+        "#e2b765"
+      ],
+      "authoredColors": [
+        "#294a57",
+        "#302b2b",
+        "#373b40",
+        "#3c7080",
+        "#514036",
+        "#52575c",
+        "#6a9ba0",
+        "#794441",
+        "#79563f",
+        "#7b8080",
+        "#9c543b",
+        "#aaac9c",
+        "#ad7950",
+        "#cf874a",
+        "#e2b765"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "ba6a768fef1d95da88d357d64b950c707ac1b2cb29d5c3d03053f0ee0be3197b"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · daş dəmirçixana",
+      "layerName": "Roof · deep slate planes and staggered courses",
+      "materials": [
+        "fabric",
+        "stone",
+        "wood"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#33374b",
+        "#373b40",
+        "#4d556c",
+        "#514036",
+        "#52575c",
+        "#6c8390",
+        "#79563f",
+        "#7b8080",
+        "#adc3c1"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "47a91a685ecad33616a5af780912a5e8363fa055b70f7938b0077935e0bc8800"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · daş dəmirçixana",
+      "layerName": "Chimney stack · roof penetration and copper flashing",
+      "materials": [
+        "brick",
+        "stone"
+      ],
+      "accents": [
+        "#33374b"
+      ],
+      "authoredColors": [
+        "#33374b",
+        "#4e3336",
+        "#52575c",
+        "#794441",
+        "#ac6550"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "49f958a1c1246643b01aded78e25a3f373976c986f4f229ee1825902876b7b01"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · daş dəmirçixana",
+      "layerName": "Chimney cap · masonry lip and fire soot",
+      "materials": [
+        "brick"
+      ],
+      "accents": [
+        "#302b2b"
+      ],
+      "authoredColors": [
+        "#302b2b",
+        "#4e3336",
+        "#794441",
+        "#ac6550",
+        "#d18a65"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "bc8c7d94e9b89bc17ffe1d77bac977b6c439e15786c1603009d90d28309f60c8"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · daş dəmirçixana",
+      "layerName": "Wear · quiet foot moss and forged sign",
+      "materials": [
+        "leaves",
+        "stone",
+        "wood"
+      ],
+      "accents": [
+        "#302b2b"
+      ],
+      "authoredColors": [
+        "#302b2b",
+        "#405d3b",
+        "#514036",
+        "#638044",
+        "#7b8080",
+        "#aaac9c"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "f355ef97a349a3135b639643d521853f9470f3eeb51a0c45828cfba3836cfc0d"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · geniş mis damlı tövlə",
+      "layerName": "Cast shadow · broad southeast ground",
+      "materials": [],
+      "accents": [
+        "#283f36"
+      ],
+      "authoredColors": [
+        "#283f36"
+      ],
+      "allFrames": true,
+      "effect": "Southeast cast shadow",
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "923b440673941aad6300a38cc85db1c1d3b156b69f709423d4da16edf46d5750"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · geniş mis damlı tövlə",
+      "layerName": "Contact shadow · footing",
+      "materials": [],
+      "accents": [
+        "#283f36"
+      ],
+      "authoredColors": [
+        "#283f36"
+      ],
+      "allFrames": true,
+      "effect": "Ground contact shadow",
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "666b49b72c41fa872e0db1174ff6572d22d008d5b66e733141896b1a21812f85"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · geniş mis damlı tövlə",
+      "layerName": "Foundation · low stone foot",
+      "materials": [
+        "stone"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#373b40",
+        "#52575c",
+        "#aaac9c"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "cfa10399474f68d07c4135f3074cb0face7474e28a0c48f5cd6a4a86c65ffaf2"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · geniş mis damlı tövlə",
+      "layerName": "Side wall · darker timber plank return",
+      "materials": [
+        "wood",
+        "glass"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#294a57",
+        "#3c7080",
+        "#514036",
+        "#79563f",
+        "#ad7950"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "fc1ff672cb349a6207fac9092cc90d00dacf1c2f417b892b1541d9fb9addbee1"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · geniş mis damlı tövlə",
+      "layerName": "Front wall · lime infill and wide oak framing",
+      "materials": [
+        "wood",
+        "sand"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#514036",
+        "#79563f",
+        "#ad7950",
+        "#d2a36a",
+        "#e3cea0"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "5eeca0dd26269fe20db46e6f77ab9dee09ba4494d0255901f817a85555f20402"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · geniş mis damlı tövlə",
+      "layerName": "Stable bay · dark interior and open doors",
+      "materials": [
+        "wood",
+        "stone",
+        "glass"
+      ],
+      "accents": [
+        "#302b2b"
+      ],
+      "authoredColors": [
+        "#294a57",
+        "#302b2b",
+        "#373b40",
+        "#514036",
+        "#6a9ba0",
+        "#79563f",
+        "#7b8080",
+        "#ad7950",
+        "#d2a36a"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "ac2f939112f74c6093e04463e9ec2b9a0b70cef6c6e08e810e871ac4c9ed7297"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · geniş mis damlı tövlə",
+      "layerName": "Roof · low oxidised copper / ceramic tiles and end gable",
+      "materials": [
+        "brick",
+        "wood"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#4e3336",
+        "#514036",
+        "#794441",
+        "#79563f",
+        "#ac6550",
+        "#ad7950",
+        "#d18a65"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "1bc585e2de0797143c6da51042b31fb8ddcdf0e5ed6a511cb80249f1fde1f3c7"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · geniş mis damlı tövlə",
+      "layerName": "Lean-to wing · offset small shed roof and posts",
+      "materials": [
+        "brick",
+        "wood"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#4e3336",
+        "#514036",
+        "#794441",
+        "#79563f",
+        "#ac6550",
+        "#ad7950",
+        "#d18a65"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "68f3fb92857cd46faebcea26a44363b198f3b9b3587224dd50f512b84da8da15"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · geniş mis damlı tövlə",
+      "layerName": "Wear · selected straw and moss on base",
+      "materials": [
+        "leaves",
+        "wood"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#405d3b",
+        "#638044",
+        "#ad7950",
+        "#d2a36a"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "2c0d9c3ffeef25886d135b681e1e48d5f3490bcade73c0a823ea1765e859909c"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · meşə gözətçi qülləsi",
+      "layerName": "Cast shadow · high tower southeast footprint",
+      "materials": [],
+      "accents": [
+        "#283f36"
+      ],
+      "authoredColors": [
+        "#283f36"
+      ],
+      "allFrames": true,
+      "effect": "Southeast cast shadow",
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "a6b86c486f01b33adbc01e8e3771127b321e8258add39cb2999e428b6cb9b2fe"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · meşə gözətçi qülləsi",
+      "layerName": "Contact shadow · foundation",
+      "materials": [],
+      "accents": [
+        "#283f36"
+      ],
+      "authoredColors": [
+        "#283f36"
+      ],
+      "allFrames": true,
+      "effect": "Ground contact shadow",
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "e63ea734f54168897ff4686cc4b183e91dd277ea17b1bf135ef924b1faa938c3"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · meşə gözətçi qülləsi",
+      "layerName": "Foundation · old stone plinth",
+      "materials": [
+        "stone"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#373b40",
+        "#52575c",
+        "#7b8080",
+        "#aaac9c"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "f4bbc355473da7db4d1adb5793a492ddba5b6c38df337c278fca90362fc864fb"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · meşə gözətçi qülləsi",
+      "layerName": "Side wall · narrow stone return",
+      "materials": [
+        "stone",
+        "wood",
+        "glass"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#294a57",
+        "#373b40",
+        "#514036",
+        "#52575c",
+        "#7b8080"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "938e3b18bf178d0586a0920f942215d28d4b907ee5bca3afa6491292f9749aee"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · meşə gözətçi qülləsi",
+      "layerName": "Front wall · compact tall masonry",
+      "materials": [
+        "stone",
+        "wood",
+        "sand"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#373b40",
+        "#514036",
+        "#52575c",
+        "#79563f",
+        "#7b8080",
+        "#aaac9c",
+        "#ad7950",
+        "#e3cea0"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "946ae80969591e1db336bc648d53b68177c99bd54c23c528c0c6c1f7c13bbb38"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · meşə gözətçi qülləsi",
+      "layerName": "Door and watch openings · recessed native details",
+      "materials": [
+        "stone",
+        "wood",
+        "glass"
+      ],
+      "accents": [
+        "#302b2b"
+      ],
+      "authoredColors": [
+        "#294a57",
+        "#302b2b",
+        "#373b40",
+        "#3c7080",
+        "#514036",
+        "#6a9ba0",
+        "#79563f",
+        "#7b8080",
+        "#aaac9c",
+        "#ad7950"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "da5a60f2aa897624097ae52031b61afb95915d71bfb1948ea0e3b27b77f5cfc1"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · meşə gözətçi qülləsi",
+      "layerName": "Balcony · timber supports, useful viewing ledge",
+      "materials": [
+        "wood"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#514036",
+        "#79563f",
+        "#ad7950"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "a12567463c77cc65418213a8389305e749fedc884535e410b7609eccf542bfdb"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · meşə gözətçi qülləsi",
+      "layerName": "Roof · steep four-plane slate cap",
+      "materials": [
+        "fabric",
+        "wood"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#33374b",
+        "#4d556c",
+        "#514036",
+        "#6c8390",
+        "#adc3c1"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "f9364e7f2639e2a39af23103722f7ec6630bc96873aa0e89a3ab617b196cd08f"
+        }
+      }
+    },
+    {
+      "assetName": "Misli Meşə · meşə gözətçi qülləsi",
+      "layerName": "Wear · stone footing moss",
+      "materials": [
+        "leaves"
+      ],
+      "accents": [],
+      "authoredColors": [
+        "#405d3b",
+        "#638044"
+      ],
+      "allFrames": true,
+      "expectedFrameSha256": {
+        "0": {
+          "rgba": "462bebd51ff16c79510f96f97e1057a270f5b1d97af51f6edde013ce8c244507"
+        }
+      }
+    }
+  ],
+  "notes": "Explicit reviewer roles based on author-layer names and disclosed stroke color lists; cool slate uses fabric ramp as authored chromatic ramp (not semantic physical fabric); shadows separate effects; mixed layer union only."
+}

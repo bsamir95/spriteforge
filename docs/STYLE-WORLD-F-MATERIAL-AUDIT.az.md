@@ -59,3 +59,32 @@ Misal manifest format nümunəsidir, həmin asset/layer adının konkret layihə
 5. Animasiya üçün stable root/baseline, dəqiq kadr/time/phase və all-frame native palette/role QA; scene render, actual Godot/Phaser playback və collision ayrı dəlildir. [Slynyrd top-down trees](https://www.slynyrd.com/blog/2023/5/22/pixelblog-44-top-down-trees), [graphical projections](https://www.slynyrd.com/blog/2018/3/14/pixelblog-3-graphical-projections-1) bədii prinsip referanslarıdır, pixel kopyalama deyil.
 
 Bu proof rəng/siluet/məkan harmoniyasının özünü yaratmır. Dəqiq material role mismatch-lərini developer-ə göstərir; normal iş axınında source artın qorunması və user-controlled material düzəlişləri əsasdır. Main/push/release yoxdur.
+
+## Final F actual asset auditi (bədii və texniki dəyərləndirmə ayrıdır)
+
+Mövcud source-only runner beş faktiki müstəqil F native portable layihəsinə tətbiq edildi. Hər birində exact 42 rənglik Misli Meşə profili yoxlanıldı. Hər bir layer üçün ayrıca developer/reviewer tərəfindən qeyd edilən material və ya special/effect rolu, exact müəllif stroke/pose palette siyahısı, həmçinin müəllifin gözlədiyi PNG/RGBA SHA qeyd edildi. **Müəllif hash-lərinə 1068/1068 exact uyğunluq**, heç bir source write yoxdur.
+
+| Dəst | Asset sayı | Layer-frame | Görünən isolated piksel | Material body satırları | Effect satırları | Special role satırları | Boş layer satırları |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 final bina (dam həndəsəsi düzəlişindən sonra) | 3 | 28 | 50 126 | 22 | 6 | 0 | 0 |
+| 4 fərqli prop | 4 | 23 | 9 105 | 19 | 4 | 0 | 0 |
+| Smith 36 walk/idle + traveler 4 neutral | 8 istiqamət aktivi | 640 | 15 684 | 640 | 0 | 264 | 0 |
+| 6 elm/pine mövsüm/sınmış state, 41 kadr | 6 | 371 | 158 113 | 330 | 41 | 74 | 137 |
+| 6 authored native grass/soil source tile | 6 | 6 | 6 144 | 6 | 0 | 0 | 0 |
+| **Cəmi** | **27** | **1068** | **239 172** | **1017** | **51** | **338** | **137** |
+
+**0** isolated RGB ümumi palette-xaricində, **0** explicit role/accent ranges xaricində, **0** authored stroke/pose rəng siyahısından kənar. 192 870 material-ramp pixel və 46 302 açıq icazəli special/accent/effect pixel. 51 shadow/effect layer-frame 20 156 isolated piksel, material-body hesabından ayrıdır. Body isolated 219 016 pixel. Skin/hair və payızın xüsusi isti rəng ailəsi `specialRole` kimi ayrıca ölçülür; bu, onları profilin olmayan material siniflərinə zorla salmır. Boş 137 mövsüm layer-frame **unknown**, bədii match deyil; müəllifin gözlədiyi boş RGBA hash-ı exact saxlanıb.
+
+Müəllifin layer hash-ləri: binada 28 RGBA, proplarda 23 PNG, insanda 640 RGBA, ağaclarda 371 RGBA, terrain source tile-larında 6 RGBA. Role manifest faylları explicit expected frame hash-lərini daşıyır; proof runner fərqlənən source/role/version/hash olduqda fail-closed. Ayrı effekt layer-lərinin opacity metadata-sı ayrıca göstərilir: məsələn binaların cast/contact shadow opacity 0,25–0,43. Isolated renderer layer opacity-ni tətbiq etmədiyi üçün bu sınaqda həmin pixel-lər opaque ola bilər; actual composite alpha/blend əlavə rəng yarada bilər və bunun ümumi palette-dən kənar olması qəsdən icazəli şəffaf shadow-un nəticəsidir. Scene composite-i 42 palette-yə məcbur edilməyib.
+
+Binaların cool slate hissələrində müəllif fabric tonlarını **rəng rampası** kimi məqsədli seçib, şüşəli fənərdə isti emission, məhsul qırmızısı, kontur və qoşa material accent-ləri açıq göstərilib. Bu, fiziki materialın fabric/brick kimi tanınması deyil. Qarışıq material layer-i üçün role union, ayrıca semantik piksel təsnifatı deyil. Təbii həcm, kamera və işıq, material sərhədi, animation motion, real engine playback və bədii qiymət ayrıca yoxlanmalıdır. Bu mərhələ **premium** deyil, exact native source preservation və material contract sübutudur.
+
+Repro (bütün F pilotları inteqrasiya olunduqdan sonra):
+
+```sh
+for k in building prop human tree terrain; do
+  node scripts/style-world-material-audit-f.mjs     sample/pro-style-world-f/audit/$k-role-manifest.json     /tmp/$k-role-proof.json
+done
+```
+
+[Native source manifests və exact proof JSON-ları](../sample/pro-style-world-f/audit/). Source-only hesabatda təkrar böyük portable arxiv yoxdur. 2/2 nəzarətli fokus sınaq, actual SDK/CLI/compact lean MCP; 5 real source run faktiki public SDK vasitəsilə. Main/push/release yoxdur.
