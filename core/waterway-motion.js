@@ -17,10 +17,10 @@ const same=(data,i,c)=>data[i]===c[0]&&data[i+1]===c[1]&&data[i+2]===c[2]&&data[
 
 // Legacy wavelets are horizontal and require eight contiguous eligible
 // pixels. A legal narrow stream may have deep water but not eight pixels
-// across. Only when legacy selection produced none, use short, sparse pulses
+// across. When legacy selection produced none (or mixed flow is requested), use short, sparse pulses
 // travelling along the dominant cardinal direction of the nearest authored
 // river segment. No undeclared flow for tiny lakes; never relax eligibility.
-function shortFlowRipples(recipe,eligible){
+function shortFlowRipples(recipe,eligible,{wideRipples=[],narrowOnly=false}={}){
  const {width:w,height:h,seed}=recipe
  const segments=recipe.rivers.flatMap(path=>path.slice(1).map((end,i)=>{
   const a=path[i],dx=end[0]-a[0],dy=end[1]-a[1],len2=dx*dx+dy*dy
@@ -33,11 +33,17 @@ function shortFlowRipples(recipe,eligible){
    const t=Math.max(0,Math.min(1,((x+.5-s.a[0])*s.dx+(y+.5-s.a[1])*s.dy)/s.len2))
    const d=Math.hypot(x+.5-s.a[0]-s.dx*t,y+.5-s.a[1]-s.dy*t)
    const radius=(s.a[2]+(s.end[2]-s.a[2])*t)/2
-   if(d<=radius&&d<distance){distance=d;best=s.step}
+   if(d<=radius&&d<distance){distance=d;best=narrowOnly&&radius>10?null:s.step}
   }
   return best
  }
  const used=new Set(),result=[]
+ // In mixed mode keep the existing wide ripples and their immediate
+ // surroundings quiet. No new pulse may touch any of their trajectories.
+ for(const r of wideRipples)for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=8;dx++){
+   const x=r.x+dx,y=r.y+dy
+   if(x>=0&&x<w&&y>=0&&y<h)used.add(y*w+x)
+ }
  for(let by=0;by<h;by+=16)for(let bx=0;bx<w;bx+=16){
   let choice=null,rank=Infinity
   for(let y=Math.max(3,by);y<Math.min(h-3,by+16);y++)for(let x=Math.max(3,bx);x<Math.min(w-3,bx+16);x++){
@@ -61,6 +67,10 @@ function shortFlowRipples(recipe,eligible){
 }
 export const waterRippleCandidates=(r,w)=>r.kind==='short-flow'?r.cells:Array.from({length:7},(_,i)=>r.y*w+r.x+i)
 export const shortFlowRippleCount=p=>p.ripples.filter(r=>r.kind==='short-flow').length
+export const waterMotionProfileMetadata=p=>{
+ const short=shortFlowRippleCount(p)
+ return {...(short?{shortFlowRippleCount:short}:{}),...(p.motionProfile?{motionProfile:p.motionProfile}:short?{motionProfile:'narrow-flow-fallback-v1'}:{})}
+}
 
 // A small, temporally coherent pulse changes only existing deep-water base ink.
 // Never alter static shallow bands, original ripples, land, bridge or cast shadow.
@@ -88,7 +98,14 @@ export function prepareWaterMotion(recipe) {
     if((k>>>20)%5===0)continue
     ripples.push({x,y,offset:(k>>>13)%WATER_FRAMES,bright:((k>>>28)&3)===0})
   }
-  return {...world,ripples:ripples.length?ripples:shortFlowRipples(recipe,eligible),eligible,refined}
+  const mixed=recipe.motionProfile==='mixed-flow-v1'
+  // Legacy fallback is deliberately unchanged. Opt-in mixed terrain adds
+  // sparse flow only on authored narrow river segments (16–20px wide),
+  // retaining every existing pond/wide ripple and static water pixel.
+  const selected=ripples.length
+    ? mixed?[...ripples,...shortFlowRipples(recipe,eligible,{wideRipples:ripples,narrowOnly:true})]:ripples
+    : shortFlowRipples(recipe,eligible)
+  return {...world,ripples:selected,eligible,refined,...(mixed?{motionProfile:'mixed-flow-v1'}:{})}
 }
 export function waterMotionFrame(prepared,phase){
   check(Number.isSafeInteger(phase),'Water motion phase must be integer')

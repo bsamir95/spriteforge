@@ -1773,6 +1773,8 @@ export const translations = {
   "Sculpted rock": ["Təbii fasetli qaya", "Фактурная скала"],
   "Natural rock and grades": ["Təbii qaya və yamaclar", "Естественные скалы и склоны"],
   "Trail appearance": ["Cığır görünüşü", "Внешний вид тропы"],
+  "Water motion profile": ["Su animasiyası profili", "Профиль движения воды"],
+  "Mixed pond and stream flow": ["Göl və dar çay axını", "Смешанное движение пруда и ручья"],
   "Natural dirt": ["Təbii torpaq", "Естественная земля"],
   "Granite": ["Qranit", "Гранит"],
   "Sandstone": ["Qumdaşı", "Песчаник"],

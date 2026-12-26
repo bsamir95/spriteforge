@@ -6,7 +6,7 @@ import { waterway } from './waterway-art.js'
 const anchor=z.tuple([int(-128,896),int(-128,896)])
 const riverAnchor=z.tuple([int(-128,896),int(-128,896),int(16,180)])
 const schema=z.strictObject({
-  width:int(128,768),height:int(128,768),seed:int(0,2147483647),artRevision:z.union([z.literal(1),z.literal(2)]).optional(),
+  width:int(128,768),height:int(128,768),seed:int(0,2147483647),artRevision:z.union([z.literal(1),z.literal(2)]).optional(),motionProfile:z.literal('mixed-flow-v1').optional(),
   rivers:z.array(z.array(riverAnchor).min(2).max(16)).max(4),
   lakes:z.array(z.array(anchor).min(3).max(16)).max(3),
   bridges:z.array(z.strictObject({from:anchor,to:anchor,width:int(12,32)})).max(4).optional(),
