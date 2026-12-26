@@ -70,7 +70,9 @@ test('opt-in harmonic inspect/preview agree through actual SDK, CLI and compact 
   const {data,native}=await harmonicFixture(app,fixtures[2]),inspectArgs={data,includeExactAlternatives:true}
   const i=await app.call(prefix+'inspect',inspectArgs)
   await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env}))
-  const cli=(tool,args)=>{const r=spawnSync(process.execPath,['cli.js',tool,JSON.stringify(args)],{encoding:'utf8',env,maxBuffer:4e6});assert.equal(r.status,0,r.stderr||r.stdout);return JSON.parse(r.stdout)}
+  // JSON for native images can exceed Windows' process command-line length.
+  // Exercise the existing bounded stdin transport with the identical payload.
+  const cli=(tool,args)=>{const r=spawnSync(process.execPath,['cli.js',tool,'-'],{input:JSON.stringify(args),encoding:'utf8',env,maxBuffer:4e6});assert.ifError(r.error);assert.equal(r.status,0,r.stderr||r.stdout);return JSON.parse(r.stdout)}
   const mcp=async(tool,args)=>{const {expectedVersion,...rest}=args;const m=await client.callTool({name:'system.invoke',arguments:{tool,args:rest,expectedVersion}});assert.ok(!m.isError,JSON.stringify(m.structuredContent));return m}
   assert.deepEqual(cli(prefix+'inspect',inspectArgs).result,i.result)
   assert.deepEqual((await mcp(prefix+'inspect',inspectArgs)).structuredContent.result,i.result)

@@ -10,8 +10,8 @@ import {Client} from '@modelcontextprotocol/sdk/client/index.js'
 import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js'
 import {testServer} from '../scripts/test-server.js'
 
-function fixture(t,database=':memory:'){
- const e=new Engine(database);t.after(()=>e.store.db.close())
+function fixture(t,database=':memory:',afterClose=()=>{}){
+ const e=new Engine(database);t.after(()=>{e.store.db.close();afterClose()})
  const run=(tool,args={})=>{const r=e.call(tool,args);assert.ok(r.ok,tool+': '+r.error?.message);return r}
  const ver=()=>run('workspace.inspect').version
  const create=(name,x0,y0,x1,y1,kind)=>{
@@ -63,8 +63,10 @@ test('guard checks actual local selected parent/branch raster; edge and overlap 
  fail(recipe({...overlap,layerIds:[unrelated]}),/contact too small/)
 })
 test('SDK, CLI, REST and compact/lean MCP preserve guarded recipe data and exact contact raster preview',async t=>{
- const dir=mkdtempSync(join(tmpdir(),'sf-contact-guard-')),database=join(dir,'art.sqlite');t.after(()=>rmSync(dir,{recursive:true,force:true,maxRetries:5}))
- const {run,ver,touching,recipe}=fixture(t,database)
+ const dir=mkdtempSync(join(tmpdir(),'sf-contact-guard-')),database=join(dir,'art.sqlite')
+ // Windows cannot remove an open SQLite database. Close the fixture engine
+ // first, in the same cleanup hook, after the other transports have stopped.
+ const {run,ver,touching,recipe}=fixture(t,database,()=>rmSync(dir,{recursive:true,force:true,maxRetries:5}))
  const req={recipe:recipe(touching),expectedVersion:ver()},expected=run('modular_assembly.preview',req).result
  const sdk=studio({database}),server=await testServer(database),client=new Client({name:'contact-guard-parity',version:'1'})
  try{
