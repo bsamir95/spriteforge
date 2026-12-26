@@ -6,7 +6,7 @@ const rgb=v=>/^#[0-9a-f]{6}$/i.test(v)
 const parseColors=value=>[...new Set(value.split(/[\s,;]+/).filter(Boolean).map(c=>c.toLowerCase()))]
 const sourceLayer=(a,l)=>Boolean(a&&l&&a.width<=256&&a.height<=256&&a.frames?.length===1&&!a.skeleton&&!a.rigs?.length&&!a.directionSet&&!a.styleFamily&&!a.grid&&!a.tileset&&!a.sceneStage&&!l.vector&&!l.hasMask&&!l.attachment&&l.visible&&l.opacity===1&&l.blend==='normal'&&!l.x&&!l.y&&!Object.keys(a.frames[0].overrides?.[l.id]??{}).length)
 
-export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersion,sameTarget,getAssets=()=>assets,restoreTarget=()=>{},style,t=translate}){
+export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersion,sameTarget,getAssets=()=>assets,restoreTarget=()=>{},style,initialStep,t=translate}){
  if(!supportsMaterialBrushStudio(asset,layer))return
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=t(text);return n}
  const button=(label,fn)=>{const n=el('button',label);n.type='button';n.onclick=fn;return n}
@@ -443,7 +443,7 @@ export function openMaterialBrushStudio({asset,layer,assets,api,change,getVersio
  const header=el('header');header.className='modular-header';header.append(el('h2','Material brush studio'),button('Close',()=>dialog.close()))
  work.append(tabBar,maskStep,brushStep,reliefStep,status);dialog.append(header,el('p',layer.name),work)
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});document.body.append(dialog);dialog.showModal()
- seedInfo.textContent=t('Seed pixels: {count}.',{count:0});pathInfo.textContent=t('Path points: {count}.',{count:0});showStep(activeSelection?'brush':'mask');chooseStampAsset();guideView.outer.hidden=true;updateRampFields();updateReliefControls()
+ seedInfo.textContent=t('Seed pixels: {count}.',{count:0});pathInfo.textContent=t('Path points: {count}.',{count:0});showStep(initialStep==='mask'?'mask':activeSelection?'brush':'mask');chooseStampAsset();guideView.outer.hidden=true;updateRampFields();updateReliefControls()
  safe(async()=>{verify();const {result}=await api('render.preview',{assetId:asset.id});verify();if(!dialog.open)return
    maskView.set(result.data,asset.width,asset.height,Number(maskZoom.z.value));refineView.set(result.data,asset.width,asset.height,Number(refineZoom.z.value));targetView.set(result.data,asset.width,asset.height,Number(targetZoom.z.value))
    await maskView.img.decode();if(!dialog.open)return;sampleCanvas.getContext('2d').drawImage(maskView.img,0,0);await loadStamp();await refreshMasks();await refreshPresets();updateSelectionInfo()

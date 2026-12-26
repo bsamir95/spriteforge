@@ -39,7 +39,7 @@ try{
   let refDialog=page.getByRole('dialog',{name:await t('Reference Studio'),exact:true})
   await refDialog.locator('[data-reference-all]').click()
   const keys=await refDialog.locator('[data-reference-route]').evaluateAll(ns=>ns.map(n=>n.dataset.referenceRoute))
-  assert.equal(keys.length,35);assert.equal(new Set(keys).size,35)
+  assert.equal(keys.length,36);assert.equal(new Set(keys).size,36)
   await refDialog.locator('[data-reference-back]').click()
   await refDialog.locator('[data-reference-stage=edit]').click()
   const shortcut=refDialog.locator('[data-reference-shortcut=materialBrushStudio]')
