@@ -1,0 +1,90 @@
+{
+  "sharedNativeRootHashes": {
+    "elm": "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+    "pine": "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f"
+  },
+  "assetStateFrameCount": 41,
+  "candidateLayerFrameCount": 371,
+  "paletteCount": 42,
+  "assets": {
+    "elm-summer": {
+      "frames": 8,
+      "distinct": 8,
+      "layerFrames": 88,
+      "connectedPerFrame": true,
+      "groundAndBaseRGBAExact": true,
+      "motionMaskConfined": true,
+      "loopSeamNativePixelChanges": 205
+    },
+    "elm-late-autumn": {
+      "frames": 8,
+      "distinct": 8,
+      "layerFrames": 88,
+      "connectedPerFrame": true,
+      "groundAndBaseRGBAExact": true,
+      "motionMaskConfined": true,
+      "loopSeamNativePixelChanges": 60,
+      "fallingLeafYCentroids": [
+        [
+          48.0,
+          52.5,
+          56.5,
+          61.5,
+          66.5,
+          71.0
+        ],
+        [
+          47.0,
+          50.5,
+          54.5,
+          58.0
+        ],
+        [
+          57.0,
+          61.143,
+          65.143,
+          70.143,
+          75.0
+        ]
+      ],
+      "fallingLayerSeparateEmptyAtSeam": true
+    },
+    "elm-winter-bare": {
+      "frames": 8,
+      "distinct": 5,
+      "layerFrames": 88,
+      "connectedPerFrame": true,
+      "groundAndBaseRGBAExact": true,
+      "motionMaskConfined": true,
+      "loopSeamNativePixelChanges": 14
+    },
+    "elm-broken": {
+      "frames": 1,
+      "distinct": 1,
+      "layerFrames": 11,
+      "connectedPerFrame": true,
+      "groundAndBaseRGBAExact": true,
+      "motionMaskConfined": true,
+      "loopSeamNativePixelChanges": 0
+    },
+    "pine-summer": {
+      "frames": 8,
+      "distinct": 8,
+      "layerFrames": 48,
+      "connectedPerFrame": true,
+      "groundAndBaseRGBAExact": true,
+      "motionMaskConfined": true,
+      "loopSeamNativePixelChanges": 78
+    },
+    "pine-snowy": {
+      "frames": 8,
+      "distinct": 8,
+      "layerFrames": 48,
+      "connectedPerFrame": true,
+      "groundAndBaseRGBAExact": true,
+      "motionMaskConfined": true,
+      "loopSeamNativePixelChanges": 90
+    }
+  },
+  "scope": "Independent exact native geometry/alpha/palette/role/loop motion proof, no aesthetic rating."
+}

@@ -1,0 +1,1980 @@
+{
+  "scope": "Original native editable tree family and rooted wind cels, no auto generation; independent foliage and autumn leaves; explicit locked common profile",
+  "profileName": "Misli Meşə",
+  "palette": [
+    "#334b36",
+    "#49633b",
+    "#67804a",
+    "#8c9d59",
+    "#283f36",
+    "#405d3b",
+    "#638044",
+    "#90a35a",
+    "#302b2b",
+    "#514036",
+    "#79563f",
+    "#ad7950",
+    "#d2a36a",
+    "#373b40",
+    "#52575c",
+    "#7b8080",
+    "#aaac9c",
+    "#4e3336",
+    "#794441",
+    "#ac6550",
+    "#d18a65",
+    "#e3cea0",
+    "#294a57",
+    "#3c7080",
+    "#6a9ba0",
+    "#b2d1c2",
+    "#33374b",
+    "#4d556c",
+    "#6c8390",
+    "#adc3c1",
+    "#64798a",
+    "#92a9b1",
+    "#c0d4d0",
+    "#eef0df",
+    "#232932",
+    "#9c543b",
+    "#cf874a",
+    "#e2b765",
+    "#b57557",
+    "#db9c73",
+    "#f1cba0",
+    "#f1e1bf"
+  ],
+  "profileExact": true,
+  "candidates": [
+    "8129719a-4b5",
+    "0f1c9a22-e4f",
+    "c2f170f2-8a8",
+    "5f261863-24f",
+    "85e29d56-445",
+    "1ab3dfd3-f2c"
+  ],
+  "baseIds": [
+    "e62de783-e65",
+    "4d8bd407-1c1"
+  ],
+  "assets": [
+    {
+      "id": "8129719a-4b5",
+      "baseId": "e62de783-e65",
+      "key": "elm",
+      "state": "summer",
+      "name": "Riverbank elm · summer",
+      "width": 86,
+      "height": 94,
+      "anchor": [
+        41,
+        85
+      ],
+      "collision": {
+        "width": 12,
+        "height": 10
+      },
+      "localCollision": {
+        "x": 35,
+        "y": 80,
+        "width": 12,
+        "height": 10
+      },
+      "pixelScale": 1,
+      "tileSize": 32,
+      "clip": "breeze",
+      "durationMs": [
+        190,
+        120,
+        130,
+        150,
+        180,
+        150,
+        150,
+        230
+      ],
+      "frameHashes": [
+        "141b2004f62598a46bc5e8d92b3665b09a96bededb39418b15a79f8fe5bff448",
+        "46aff38751287c96cfda5f863711a57ae0e29268dce172aac879828f74db33ff",
+        "26dd25237d16cba48618c6801d72476f1e72da1eb6c6a23cd29297e2fe47ac45",
+        "6751873b6396d7271ac6ec1a23ffd3d99bf13008e01f2c3381d7cfee414c6363",
+        "9edd7d5b5633ab937b31c5bb23fbca6d6600d998840aeeeffd62023e1537b30e",
+        "ce314eca4ef74786e0dd4958d84090b4dcc6714a93ccf3a3c4463648b4fc5186",
+        "93584e9aca7c6f9ca3cff0bdb3d11072d8a8b582a92366a73b6e35a9772562e5",
+        "e893f0983363ab3120d17b073cdbf23b8f3cd008f734fff1f856493378b2d2a7"
+      ],
+      "uniqueFrames": 8,
+      "transitionPixels": [
+        282,
+        248,
+        174,
+        186,
+        131,
+        140,
+        188,
+        205
+      ],
+      "rootedComponents": [
+        3646,
+        3615,
+        3587,
+        3578,
+        3605,
+        3620,
+        3638,
+        3648
+      ],
+      "rootAndContactStable": true,
+      "alphaPaletteExact": true,
+      "layerReports": {
+        "Cast shadow · grass": {
+          "role": "grass",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#334b36",
+            "#49633b"
+          ],
+          "frameHashes": [
+            "02280b51b96bf77ce5adc0806f5983f87ded31e5b8e97e0f74f98112fdb59de5",
+            "02280b51b96bf77ce5adc0806f5983f87ded31e5b8e97e0f74f98112fdb59de5",
+            "02280b51b96bf77ce5adc0806f5983f87ded31e5b8e97e0f74f98112fdb59de5",
+            "02280b51b96bf77ce5adc0806f5983f87ded31e5b8e97e0f74f98112fdb59de5",
+            "02280b51b96bf77ce5adc0806f5983f87ded31e5b8e97e0f74f98112fdb59de5",
+            "02280b51b96bf77ce5adc0806f5983f87ded31e5b8e97e0f74f98112fdb59de5",
+            "02280b51b96bf77ce5adc0806f5983f87ded31e5b8e97e0f74f98112fdb59de5",
+            "02280b51b96bf77ce5adc0806f5983f87ded31e5b8e97e0f74f98112fdb59de5"
+          ],
+          "framePixelCounts": [
+            284,
+            284,
+            284,
+            284,
+            284,
+            284,
+            284,
+            284
+          ]
+        },
+        "Root and trunk · bark": {
+          "role": "bark",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#302b2b",
+            "#514036",
+            "#79563f",
+            "#ad7950",
+            "#d2a36a"
+          ],
+          "frameHashes": [
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f"
+          ],
+          "framePixelCounts": [
+            675,
+            675,
+            675,
+            675,
+            675,
+            675,
+            675,
+            675
+          ]
+        },
+        "Far crown · leaves": {
+          "role": "leaves",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#283f36",
+            "#405d3b",
+            "#638044",
+            "#90a35a"
+          ],
+          "frameHashes": [
+            "5faf3575e974c8c5e14ccaa979985e436b26cd559c184ccd03615ca139a4f504",
+            "5faf3575e974c8c5e14ccaa979985e436b26cd559c184ccd03615ca139a4f504",
+            "5faf3575e974c8c5e14ccaa979985e436b26cd559c184ccd03615ca139a4f504",
+            "5faf3575e974c8c5e14ccaa979985e436b26cd559c184ccd03615ca139a4f504",
+            "5faf3575e974c8c5e14ccaa979985e436b26cd559c184ccd03615ca139a4f504",
+            "5faf3575e974c8c5e14ccaa979985e436b26cd559c184ccd03615ca139a4f504",
+            "5faf3575e974c8c5e14ccaa979985e436b26cd559c184ccd03615ca139a4f504",
+            "5faf3575e974c8c5e14ccaa979985e436b26cd559c184ccd03615ca139a4f504"
+          ],
+          "framePixelCounts": [
+            1414,
+            1414,
+            1414,
+            1414,
+            1414,
+            1414,
+            1414,
+            1414
+          ]
+        },
+        "Major limbs · bark": {
+          "role": "bark",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#302b2b",
+            "#514036",
+            "#79563f",
+            "#ad7950"
+          ],
+          "frameHashes": [
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1"
+          ],
+          "framePixelCounts": [
+            1093,
+            1093,
+            1093,
+            1093,
+            1093,
+            1093,
+            1093,
+            1093
+          ]
+        },
+        "Near crown · leaves": {
+          "role": "leaves",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#283f36",
+            "#405d3b",
+            "#638044",
+            "#90a35a"
+          ],
+          "frameHashes": [
+            "1bf8eea02300bffd5ce0e42ec41a671ca04b235ba292dd6be86e1939882b2ea8",
+            "1bf8eea02300bffd5ce0e42ec41a671ca04b235ba292dd6be86e1939882b2ea8",
+            "1bf8eea02300bffd5ce0e42ec41a671ca04b235ba292dd6be86e1939882b2ea8",
+            "1bf8eea02300bffd5ce0e42ec41a671ca04b235ba292dd6be86e1939882b2ea8",
+            "1bf8eea02300bffd5ce0e42ec41a671ca04b235ba292dd6be86e1939882b2ea8",
+            "1bf8eea02300bffd5ce0e42ec41a671ca04b235ba292dd6be86e1939882b2ea8",
+            "1bf8eea02300bffd5ce0e42ec41a671ca04b235ba292dd6be86e1939882b2ea8",
+            "1bf8eea02300bffd5ce0e42ec41a671ca04b235ba292dd6be86e1939882b2ea8"
+          ],
+          "framePixelCounts": [
+            2017,
+            2017,
+            2017,
+            2017,
+            2017,
+            2017,
+            2017,
+            2017
+          ]
+        },
+        "Wind leaf tips · leaves": {
+          "role": "leaves",
+          "visible": true,
+          "moving": true,
+          "colors": [
+            "#283f36",
+            "#405d3b",
+            "#638044",
+            "#90a35a"
+          ],
+          "frameHashes": [
+            "c8b0aa597a6ff894b9b73f55f055e825f44ae5648c4c6e36588c23a2f47a9aad",
+            "a962d482359ff06a607e0fc39fa860f15c38f6f32d0d982abd8582f5acfa6e83",
+            "c2baaa317f67a8dddc43a9ac5b5c5058f1c4c54c580c214dcacc4906818642fc",
+            "1c33827129d81ff99bc06dcb5997b4a24e762772dbb4fb632c11c476e745d6cf",
+            "103804b3c38a615e4a4b791a82d0eaa77f8001ad6c3d3db4f40f029dbc997ac3",
+            "396a8ee53b305702a676febb6e9787a12fd4dfdf8a7603ccd05fd6c998723611",
+            "766efd0978c2ee0f27fd91dfae065bb14363b2920070f9a4dfa474d8c19311ca",
+            "de7f585d721c7b1566a911b4233bb161740ca08fd61cb28c7ea852fa086539e0"
+          ],
+          "framePixelCounts": [
+            1079,
+            1058,
+            1053,
+            1053,
+            1074,
+            1080,
+            1086,
+            1081
+          ]
+        },
+        "Bare terminal twigs · bark": {
+          "role": "bark",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "Snow ledges · snow": {
+          "role": "snow",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "Falling leaves · autumn": {
+          "role": "autumn",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "Ground litter · autumn": {
+          "role": "autumn",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "Fracture · wood": {
+          "role": "wood",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "rootHash": "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+      "visibleBounds": {
+        "x": 3,
+        "y": 3,
+        "w": 80,
+        "h": 86
+      }
+    },
+    {
+      "id": "0f1c9a22-e4f",
+      "baseId": "e62de783-e65",
+      "key": "elm",
+      "state": "late-autumn",
+      "name": "Riverbank elm · late-autumn",
+      "width": 86,
+      "height": 94,
+      "anchor": [
+        41,
+        85
+      ],
+      "collision": {
+        "width": 12,
+        "height": 10
+      },
+      "localCollision": {
+        "x": 35,
+        "y": 80,
+        "width": 12,
+        "height": 10
+      },
+      "pixelScale": 1,
+      "tileSize": 32,
+      "clip": "breeze",
+      "durationMs": [
+        190,
+        120,
+        130,
+        150,
+        180,
+        150,
+        150,
+        230
+      ],
+      "frameHashes": [
+        "52a1136307ec76a07b805173852048e8ce7fcabe2388791c7630de62668bfd3d",
+        "009be2a191838cf6c8c3059ab450d6d13ee53866bb9f5507fa0c90c59a98d749",
+        "7e286cf937e88a6fed5ef30c0a21dea6a959c4bcf68e930385f64d7e661ac73b",
+        "a54011995c0bd19d8ec7ab1ddf31c0b4d09bce1ee17bcb194ea59c93dd4db7ff",
+        "1c6d3fa948f9336b72c477135a3caf8a0644d4f87b8c94e1eaece98c115cba34",
+        "5f9d6c25019716817e44241e493a1a965416c62fc846cfc81a731f895eac65bf",
+        "d6907388e64526a3dd344ec7d50173292e33027047e02a7a26eba385c3d55772",
+        "84ff23b9573535299f4dfeb0eb605cf3cdf04590a07efaeb192f34f28cd57208"
+      ],
+      "uniqueFrames": 8,
+      "transitionPixels": [
+        145,
+        94,
+        81,
+        123,
+        75,
+        58,
+        56,
+        60
+      ],
+      "rootedComponents": [
+        2650,
+        2635,
+        2630,
+        2640,
+        2651,
+        2652,
+        2649,
+        2650
+      ],
+      "rootAndContactStable": true,
+      "alphaPaletteExact": true,
+      "layerReports": {
+        "Cast shadow · grass": {
+          "role": "grass",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#334b36",
+            "#49633b"
+          ],
+          "frameHashes": [
+            "677d354adc6afcd77a1d28f4f76b76abee597cbed24137d21b036bb9945688d1",
+            "677d354adc6afcd77a1d28f4f76b76abee597cbed24137d21b036bb9945688d1",
+            "677d354adc6afcd77a1d28f4f76b76abee597cbed24137d21b036bb9945688d1",
+            "677d354adc6afcd77a1d28f4f76b76abee597cbed24137d21b036bb9945688d1",
+            "677d354adc6afcd77a1d28f4f76b76abee597cbed24137d21b036bb9945688d1",
+            "677d354adc6afcd77a1d28f4f76b76abee597cbed24137d21b036bb9945688d1",
+            "677d354adc6afcd77a1d28f4f76b76abee597cbed24137d21b036bb9945688d1",
+            "677d354adc6afcd77a1d28f4f76b76abee597cbed24137d21b036bb9945688d1"
+          ],
+          "framePixelCounts": [
+            194,
+            194,
+            194,
+            194,
+            194,
+            194,
+            194,
+            194
+          ]
+        },
+        "Root and trunk · bark": {
+          "role": "bark",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#302b2b",
+            "#514036",
+            "#79563f",
+            "#ad7950",
+            "#d2a36a"
+          ],
+          "frameHashes": [
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f"
+          ],
+          "framePixelCounts": [
+            675,
+            675,
+            675,
+            675,
+            675,
+            675,
+            675,
+            675
+          ]
+        },
+        "Far crown · autumn": {
+          "role": "autumn",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#794441",
+            "#9c543b",
+            "#ac6550",
+            "#cf874a"
+          ],
+          "frameHashes": [
+            "c95475115029d5cc1c155eb1eb3142bbeda3e7f9269932724f553fe9a327d280",
+            "c95475115029d5cc1c155eb1eb3142bbeda3e7f9269932724f553fe9a327d280",
+            "c95475115029d5cc1c155eb1eb3142bbeda3e7f9269932724f553fe9a327d280",
+            "c95475115029d5cc1c155eb1eb3142bbeda3e7f9269932724f553fe9a327d280",
+            "c95475115029d5cc1c155eb1eb3142bbeda3e7f9269932724f553fe9a327d280",
+            "c95475115029d5cc1c155eb1eb3142bbeda3e7f9269932724f553fe9a327d280",
+            "c95475115029d5cc1c155eb1eb3142bbeda3e7f9269932724f553fe9a327d280",
+            "c95475115029d5cc1c155eb1eb3142bbeda3e7f9269932724f553fe9a327d280"
+          ],
+          "framePixelCounts": [
+            366,
+            366,
+            366,
+            366,
+            366,
+            366,
+            366,
+            366
+          ]
+        },
+        "Major limbs · bark": {
+          "role": "bark",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#302b2b",
+            "#514036",
+            "#79563f",
+            "#ad7950"
+          ],
+          "frameHashes": [
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1"
+          ],
+          "framePixelCounts": [
+            1093,
+            1093,
+            1093,
+            1093,
+            1093,
+            1093,
+            1093,
+            1093
+          ]
+        },
+        "Near crown · autumn": {
+          "role": "autumn",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#794441",
+            "#9c543b",
+            "#ac6550",
+            "#cf874a",
+            "#e2b765"
+          ],
+          "frameHashes": [
+            "497328896a1dd80b9ec2c91f60498b44436d5ea15dd24f77ccea62fbdadf0eb4",
+            "497328896a1dd80b9ec2c91f60498b44436d5ea15dd24f77ccea62fbdadf0eb4",
+            "497328896a1dd80b9ec2c91f60498b44436d5ea15dd24f77ccea62fbdadf0eb4",
+            "497328896a1dd80b9ec2c91f60498b44436d5ea15dd24f77ccea62fbdadf0eb4",
+            "497328896a1dd80b9ec2c91f60498b44436d5ea15dd24f77ccea62fbdadf0eb4",
+            "497328896a1dd80b9ec2c91f60498b44436d5ea15dd24f77ccea62fbdadf0eb4",
+            "497328896a1dd80b9ec2c91f60498b44436d5ea15dd24f77ccea62fbdadf0eb4",
+            "497328896a1dd80b9ec2c91f60498b44436d5ea15dd24f77ccea62fbdadf0eb4"
+          ],
+          "framePixelCounts": [
+            753,
+            753,
+            753,
+            753,
+            753,
+            753,
+            753,
+            753
+          ]
+        },
+        "Wind leaf tips · autumn": {
+          "role": "autumn",
+          "visible": true,
+          "moving": true,
+          "colors": [
+            "#794441",
+            "#9c543b",
+            "#ac6550",
+            "#cf874a",
+            "#e2b765"
+          ],
+          "frameHashes": [
+            "63d564379b7f3f964bc219b9da7b54912f74b3435bedfabd48726eb88e8efc16",
+            "5fbf27fab4aa7b9b3755cb8efa8520a1b7e01f9a573aa10939af17f039a05dc6",
+            "d2461fbf266f3e0f058d59f90d44ce89be399499c3fda8323fb2a6232d43390c",
+            "3db50993d85d4bfeec3a70dd04d5b9f0ed114e38a0c491701b4c635c1f67ea5a",
+            "5fc6214d566886dbc0b38e79226513b65b93052c1f9659fd0b06f4eb86abc225",
+            "577dae56d64584d4da0f8114af2d0b40ab736e0eab9424cfbda06e4c304f6ba4",
+            "6e580cfa42a8f9ab64c4b86a1d0a28e5e2c0884719f85688c6dd193c0f299aec",
+            "11d077c4eccc29dcb6bcbf4a21852ab46f389dcd1caab22b6e2f6e5f44c6fe61"
+          ],
+          "framePixelCounts": [
+            419,
+            416,
+            412,
+            418,
+            425,
+            427,
+            419,
+            416
+          ]
+        },
+        "Bare terminal twigs · bark": {
+          "role": "bark",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "Snow ledges · snow": {
+          "role": "snow",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "Falling leaves · autumn": {
+          "role": "autumn",
+          "visible": true,
+          "moving": true,
+          "colors": [
+            "#794441",
+            "#9c543b",
+            "#ac6550",
+            "#cf874a",
+            "#e2b765"
+          ],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "d538005f357e10ef89b2260eeb156ca8b8174fa5faf4bbb84696c00a91a24e7b",
+            "6b3a5ec0e492d19bdc6bcf9de032a2ef4fc523db0d7c1f8df984e0c89ccdf477",
+            "9096293054139ae04829de6b6f798bd9a82c963dffdc0d094844d21040fa469a",
+            "ca26d62e540d257e3a2bdec79478f8a28cde355499d34266401ace2898e1e8b1",
+            "9644273429978a3c3c40133b75a016715c78cf502ae410ca81bb6b1fd35e58dd",
+            "d04a9ada0db0f98f58989dc5142448a891dd9c2b37831aec5b23541748659994",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0,
+            2,
+            15,
+            21,
+            16,
+            15,
+            2,
+            0
+          ]
+        },
+        "Ground litter · autumn": {
+          "role": "autumn",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#9c543b",
+            "#ac6550",
+            "#cf874a",
+            "#e2b765"
+          ],
+          "frameHashes": [
+            "8194c6a903867d3f9e9325c77def1f5065757230c0508ac760f525e550973e4a",
+            "8194c6a903867d3f9e9325c77def1f5065757230c0508ac760f525e550973e4a",
+            "8194c6a903867d3f9e9325c77def1f5065757230c0508ac760f525e550973e4a",
+            "8194c6a903867d3f9e9325c77def1f5065757230c0508ac760f525e550973e4a",
+            "8194c6a903867d3f9e9325c77def1f5065757230c0508ac760f525e550973e4a",
+            "8194c6a903867d3f9e9325c77def1f5065757230c0508ac760f525e550973e4a",
+            "8194c6a903867d3f9e9325c77def1f5065757230c0508ac760f525e550973e4a",
+            "8194c6a903867d3f9e9325c77def1f5065757230c0508ac760f525e550973e4a"
+          ],
+          "framePixelCounts": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "Fracture · wood": {
+          "role": "wood",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "rootHash": "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+      "visibleBounds": {
+        "x": 4,
+        "y": 5,
+        "w": 78,
+        "h": 84
+      }
+    },
+    {
+      "id": "c2f170f2-8a8",
+      "baseId": "e62de783-e65",
+      "key": "elm",
+      "state": "winter-bare",
+      "name": "Riverbank elm · winter-bare",
+      "width": 86,
+      "height": 94,
+      "anchor": [
+        41,
+        85
+      ],
+      "collision": {
+        "width": 12,
+        "height": 10
+      },
+      "localCollision": {
+        "x": 35,
+        "y": 80,
+        "width": 12,
+        "height": 10
+      },
+      "pixelScale": 1,
+      "tileSize": 32,
+      "clip": "breeze",
+      "durationMs": [
+        190,
+        120,
+        130,
+        150,
+        180,
+        150,
+        150,
+        230
+      ],
+      "frameHashes": [
+        "e0b3e544a9f291604b965a770f5a6b565528ca22d3ee0b05301a5d35ab4482b0",
+        "0277456e28621c1d8f122bc6a27b6cd9619c5a6ccd9015e88f5252e368a48eb2",
+        "b831a654f7d41f9454d7c405f4c75b9420ebc4199b74775d7eaeccc4c3c239da",
+        "6bdf8cc96a2d82b3f912a4220b77636ae7a32917f43acd9ae96901ff03c1a030",
+        "6bdf8cc96a2d82b3f912a4220b77636ae7a32917f43acd9ae96901ff03c1a030",
+        "6bdf8cc96a2d82b3f912a4220b77636ae7a32917f43acd9ae96901ff03c1a030",
+        "6bdf8cc96a2d82b3f912a4220b77636ae7a32917f43acd9ae96901ff03c1a030",
+        "322e99f6c5318eaf810e12e04a5be643a29216afc31439d33c78898931e1661a"
+      ],
+      "uniqueFrames": 5,
+      "transitionPixels": [
+        30,
+        40,
+        17,
+        0,
+        0,
+        0,
+        7,
+        14
+      ],
+      "rootedComponents": [
+        1762,
+        1764,
+        1766,
+        1762,
+        1762,
+        1762,
+        1762,
+        1761
+      ],
+      "rootAndContactStable": true,
+      "alphaPaletteExact": true,
+      "layerReports": {
+        "Cast shadow · grass": {
+          "role": "grass",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#334b36",
+            "#49633b"
+          ],
+          "frameHashes": [
+            "886b7402d7ac1eff6833b5f0a5dab1f773959fa1a5587a89602a8911cc55ede5",
+            "886b7402d7ac1eff6833b5f0a5dab1f773959fa1a5587a89602a8911cc55ede5",
+            "886b7402d7ac1eff6833b5f0a5dab1f773959fa1a5587a89602a8911cc55ede5",
+            "886b7402d7ac1eff6833b5f0a5dab1f773959fa1a5587a89602a8911cc55ede5",
+            "886b7402d7ac1eff6833b5f0a5dab1f773959fa1a5587a89602a8911cc55ede5",
+            "886b7402d7ac1eff6833b5f0a5dab1f773959fa1a5587a89602a8911cc55ede5",
+            "886b7402d7ac1eff6833b5f0a5dab1f773959fa1a5587a89602a8911cc55ede5",
+            "886b7402d7ac1eff6833b5f0a5dab1f773959fa1a5587a89602a8911cc55ede5"
+          ],
+          "framePixelCounts": [
+            149,
+            149,
+            149,
+            149,
+            149,
+            149,
+            149,
+            149
+          ]
+        },
+        "Root and trunk · bark": {
+          "role": "bark",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#302b2b",
+            "#514036",
+            "#79563f",
+            "#ad7950",
+            "#d2a36a"
+          ],
+          "frameHashes": [
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f"
+          ],
+          "framePixelCounts": [
+            675,
+            675,
+            675,
+            675,
+            675,
+            675,
+            675,
+            675
+          ]
+        },
+        "Far crown · leaves": {
+          "role": "leaves",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "Major limbs · bark": {
+          "role": "bark",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#302b2b",
+            "#514036",
+            "#79563f",
+            "#ad7950"
+          ],
+          "frameHashes": [
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1",
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1"
+          ],
+          "framePixelCounts": [
+            1093,
+            1093,
+            1093,
+            1093,
+            1093,
+            1093,
+            1093,
+            1093
+          ]
+        },
+        "Near crown · leaves": {
+          "role": "leaves",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "Wind leaf tips · leaves": {
+          "role": "leaves",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "Bare terminal twigs · bark": {
+          "role": "bark",
+          "visible": true,
+          "moving": true,
+          "colors": [
+            "#302b2b",
+            "#514036",
+            "#79563f"
+          ],
+          "frameHashes": [
+            "3098b22d4e143be2699d8cd439531c30b4e0810375e0da2229aa11edd077cda3",
+            "11b2adf3d9813bd02845e0b991ca5a7bfee0687962defd3f114b57f058ccb90d",
+            "e0bc912950d0f3d016a2a87c7ebea83ec3b6057467eb14c9e622f0d159b101ac",
+            "a26001f0fb9590eda2f11069af0f142336cd418592ace0fa4c4ab549e6090715",
+            "a26001f0fb9590eda2f11069af0f142336cd418592ace0fa4c4ab549e6090715",
+            "a26001f0fb9590eda2f11069af0f142336cd418592ace0fa4c4ab549e6090715",
+            "a26001f0fb9590eda2f11069af0f142336cd418592ace0fa4c4ab549e6090715",
+            "70458fde682032ecd112c9934bb54a288fea3a85344b1eb4987bc6d630a69f82"
+          ],
+          "framePixelCounts": [
+            99,
+            101,
+            103,
+            99,
+            99,
+            99,
+            99,
+            98
+          ]
+        },
+        "Snow ledges · snow": {
+          "role": "snow",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#64798a",
+            "#92a9b1",
+            "#c0d4d0",
+            "#eef0df"
+          ],
+          "frameHashes": [
+            "0e8292592cf8a89546f125d966a8ec37f4d628876c79794bd69865a3f545e3fd",
+            "0e8292592cf8a89546f125d966a8ec37f4d628876c79794bd69865a3f545e3fd",
+            "0e8292592cf8a89546f125d966a8ec37f4d628876c79794bd69865a3f545e3fd",
+            "0e8292592cf8a89546f125d966a8ec37f4d628876c79794bd69865a3f545e3fd",
+            "0e8292592cf8a89546f125d966a8ec37f4d628876c79794bd69865a3f545e3fd",
+            "0e8292592cf8a89546f125d966a8ec37f4d628876c79794bd69865a3f545e3fd",
+            "0e8292592cf8a89546f125d966a8ec37f4d628876c79794bd69865a3f545e3fd",
+            "0e8292592cf8a89546f125d966a8ec37f4d628876c79794bd69865a3f545e3fd"
+          ],
+          "framePixelCounts": [
+            445,
+            445,
+            445,
+            445,
+            445,
+            445,
+            445,
+            445
+          ]
+        },
+        "Falling leaves · autumn": {
+          "role": "autumn",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "Ground litter · autumn": {
+          "role": "autumn",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "Fracture · wood": {
+          "role": "wood",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d",
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "rootHash": "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+      "visibleBounds": {
+        "x": 3,
+        "y": 4,
+        "w": 79,
+        "h": 85
+      }
+    },
+    {
+      "id": "5f261863-24f",
+      "baseId": "e62de783-e65",
+      "key": "elm",
+      "state": "broken",
+      "name": "Riverbank elm · broken",
+      "width": 86,
+      "height": 94,
+      "anchor": [
+        41,
+        85
+      ],
+      "collision": {
+        "width": 12,
+        "height": 10
+      },
+      "localCollision": {
+        "x": 35,
+        "y": 80,
+        "width": 12,
+        "height": 10
+      },
+      "pixelScale": 1,
+      "tileSize": 32,
+      "clip": null,
+      "durationMs": [],
+      "frameHashes": [
+        "6ce64df3f094db4adcadccffb5a27f0c21f418deea5fac5c15dae16e274ec066"
+      ],
+      "uniqueFrames": 1,
+      "transitionPixels": [
+        0
+      ],
+      "rootedComponents": [
+        783
+      ],
+      "rootAndContactStable": true,
+      "alphaPaletteExact": true,
+      "layerReports": {
+        "Cast shadow · grass": {
+          "role": "grass",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#334b36",
+            "#49633b"
+          ],
+          "frameHashes": [
+            "c56baf7659ce91b67346e230a19d8150a68ccbe61660127b044d39cf0bae386c"
+          ],
+          "framePixelCounts": [
+            103
+          ]
+        },
+        "Root and trunk · bark": {
+          "role": "bark",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#302b2b",
+            "#514036",
+            "#79563f",
+            "#ad7950",
+            "#d2a36a"
+          ],
+          "frameHashes": [
+            "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f"
+          ],
+          "framePixelCounts": [
+            675
+          ]
+        },
+        "Far crown · leaves": {
+          "role": "leaves",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0
+          ]
+        },
+        "Major limbs · bark": {
+          "role": "bark",
+          "visible": false,
+          "moving": false,
+          "colors": [
+            "#302b2b",
+            "#514036",
+            "#79563f",
+            "#ad7950"
+          ],
+          "frameHashes": [
+            "170bc40535457ae0b544b699d04e1cfa12332109bbafa5130b8b3857c41896e1"
+          ],
+          "framePixelCounts": [
+            1093
+          ]
+        },
+        "Near crown · leaves": {
+          "role": "leaves",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0
+          ]
+        },
+        "Wind leaf tips · leaves": {
+          "role": "leaves",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0
+          ]
+        },
+        "Bare terminal twigs · bark": {
+          "role": "bark",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0
+          ]
+        },
+        "Snow ledges · snow": {
+          "role": "snow",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0
+          ]
+        },
+        "Falling leaves · autumn": {
+          "role": "autumn",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0
+          ]
+        },
+        "Ground litter · autumn": {
+          "role": "autumn",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "8f9003d5051ea5e387d84c485b65d19f3f1d7e69bc6488272890bd61be7a8c2d"
+          ],
+          "framePixelCounts": [
+            0
+          ]
+        },
+        "Fracture · wood": {
+          "role": "wood",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#302b2b",
+            "#514036",
+            "#ad7950",
+            "#d2a36a",
+            "#f1cba0"
+          ],
+          "frameHashes": [
+            "31dd3a7ecbac273c0a40d8916dbba3da0e33abb058ff981800bd97203c05e669"
+          ],
+          "framePixelCounts": [
+            220
+          ]
+        }
+      },
+      "rootHash": "a73518fcac14493b911be36e577e195edaccbdad30c52f40725e26dcea353b4f",
+      "visibleBounds": {
+        "x": 21,
+        "y": 32,
+        "w": 41,
+        "h": 57
+      }
+    },
+    {
+      "id": "85e29d56-445",
+      "baseId": "4d8bd407-1c1",
+      "key": "pine",
+      "state": "summer",
+      "name": "Windward pine · summer",
+      "width": 52,
+      "height": 102,
+      "anchor": [
+        25,
+        93
+      ],
+      "collision": {
+        "width": 8,
+        "height": 10
+      },
+      "localCollision": {
+        "x": 21,
+        "y": 88,
+        "width": 8,
+        "height": 10
+      },
+      "pixelScale": 1,
+      "tileSize": 32,
+      "clip": "breeze",
+      "durationMs": [
+        190,
+        120,
+        130,
+        150,
+        180,
+        150,
+        150,
+        230
+      ],
+      "frameHashes": [
+        "873a51e0b7c15f33c5b922327f48792ccd23dfadcea185857294206da404757d",
+        "b716c11c877c59fca330bdd4bb5fc569e3382be30523ce945d3843c02e666a94",
+        "67cef4e4ed7059126351bfd341aeb9d01a5822939fdd6897d5ee7098293936b3",
+        "9df8d076ec0d74d4f877a755909c04d39752fac952c25e8ecec0edd49e10c1fa",
+        "90076b4cd5b2152d01ac59a7a1d9a3418ab776bc086477bbfc608d071ccb774e",
+        "76c1adcb7080b252333692ffc7d4336fbb221f415dd2cc2803afc47b779231c5",
+        "ead99418eaad94ecb261f8f96fd42a76f04aa8615ae2f8afb1cb858174d95897",
+        "a17a4f7acfa7fe795903c9527afce74cee3d7fea31d741e1697232fc3bb80b0d"
+      ],
+      "uniqueFrames": 8,
+      "transitionPixels": [
+        137,
+        128,
+        75,
+        82,
+        42,
+        56,
+        70,
+        78
+      ],
+      "rootedComponents": [
+        1771,
+        1788,
+        1780,
+        1782,
+        1783,
+        1781,
+        1780,
+        1780
+      ],
+      "rootAndContactStable": true,
+      "alphaPaletteExact": true,
+      "layerReports": {
+        "Cast shadow · grass": {
+          "role": "grass",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#334b36",
+            "#49633b"
+          ],
+          "frameHashes": [
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9",
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9",
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9",
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9",
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9",
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9",
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9",
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9"
+          ],
+          "framePixelCounts": [
+            135,
+            135,
+            135,
+            135,
+            135,
+            135,
+            135,
+            135
+          ]
+        },
+        "Root and trunk · bark": {
+          "role": "bark",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#302b2b",
+            "#514036",
+            "#79563f",
+            "#ad7950",
+            "#d2a36a"
+          ],
+          "frameHashes": [
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f"
+          ],
+          "framePixelCounts": [
+            814,
+            814,
+            814,
+            814,
+            814,
+            814,
+            814,
+            814
+          ]
+        },
+        "Needle tiers · leaves": {
+          "role": "leaves",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#283f36",
+            "#405d3b",
+            "#638044",
+            "#90a35a"
+          ],
+          "frameHashes": [
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb",
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb",
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb",
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb",
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb",
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb",
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb",
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb"
+          ],
+          "framePixelCounts": [
+            1199,
+            1199,
+            1199,
+            1199,
+            1199,
+            1199,
+            1199,
+            1199
+          ]
+        },
+        "Wind needle tips · leaves": {
+          "role": "leaves",
+          "visible": true,
+          "moving": true,
+          "colors": [
+            "#283f36",
+            "#405d3b",
+            "#638044"
+          ],
+          "frameHashes": [
+            "be6af13d1208b9a71980f3b411672c6b3f268781a5c70987a342feb17305209a",
+            "777de9eeb670e2b7e534eac35198db8401a03e88b8cc397fef742edaeb1bc69e",
+            "1f925e12be7b365b63f1627c51dc462cb472ab7ef2494bfdf85d32c010a380c6",
+            "b8c5515532f3e306c80277b2bbc5e8f1fda89ce4af7694a4a341983a9ccf363e",
+            "bc4d4c436f5919c9922129dc6e6fe4b60faecd99b3028ba9a279fbfe4a1f04b7",
+            "13c84a19b93ad941b84cec8ec789f7c35cc25503e05803f15473b568e8f17ee7",
+            "a82b22eba493872df847743d82533463a2777a85b9a4bca0caa79bcf33fed968",
+            "a6e022601a41f4d9c0ec1e5ea7c31f4572879c44928da75b20fe823af5e50291"
+          ],
+          "framePixelCounts": [
+            557,
+            562,
+            563,
+            555,
+            556,
+            554,
+            555,
+            564
+          ]
+        },
+        "Snow banks · snow": {
+          "role": "snow",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523",
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523",
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523",
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523",
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523",
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523",
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523",
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "Wind snow tips · snow": {
+          "role": "snow",
+          "visible": true,
+          "moving": false,
+          "colors": [],
+          "frameHashes": [
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523",
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523",
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523",
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523",
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523",
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523",
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523",
+            "1e25d6c6cf719dd6f59813f7479ca5890e919f2787ee232ca961f4788a406523"
+          ],
+          "framePixelCounts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "rootHash": "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+      "visibleBounds": {
+        "x": 2,
+        "y": 2,
+        "w": 48,
+        "h": 95
+      }
+    },
+    {
+      "id": "1ab3dfd3-f2c",
+      "baseId": "4d8bd407-1c1",
+      "key": "pine",
+      "state": "snowy",
+      "name": "Windward pine · snowy",
+      "width": 52,
+      "height": 102,
+      "anchor": [
+        25,
+        93
+      ],
+      "collision": {
+        "width": 8,
+        "height": 10
+      },
+      "localCollision": {
+        "x": 21,
+        "y": 88,
+        "width": 8,
+        "height": 10
+      },
+      "pixelScale": 1,
+      "tileSize": 32,
+      "clip": "breeze",
+      "durationMs": [
+        190,
+        120,
+        130,
+        150,
+        180,
+        150,
+        150,
+        230
+      ],
+      "frameHashes": [
+        "390d9ec092d4f574969099fba00502780bd4fcb41a7813ae8c5c6fead6df7121",
+        "ac47d75b3b38cee1e5eb66a254fcc3aaeb6464418a72894ed5cf508494aa3f29",
+        "a527f57e4790bd34d3a22ea9ed8f04995e97957e514049d2db8f572a534fa331",
+        "5139b3c9e97b86be419b53d6a757a7913eb824ff47d61f91e795c3530e6b9992",
+        "fd0c46418c702292bae5ab4cc3da986c3d870dd7d6563a6c3fc7ebb07278e0da",
+        "e078a85806409fa67fc0d933092818a47dea40f32666e86073bc19fe72373ef4",
+        "6b57e6552b06248e5283618bb622ae8bb087c408ceaa763be4e79d3f4dc6e28d",
+        "f83931f6eb0dff18a72fd139f4025e36c6557fd7035844f1970651cc99c355e1"
+      ],
+      "uniqueFrames": 8,
+      "transitionPixels": [
+        148,
+        143,
+        95,
+        94,
+        50,
+        62,
+        78,
+        90
+      ],
+      "rootedComponents": [
+        1786,
+        1803,
+        1795,
+        1797,
+        1798,
+        1796,
+        1795,
+        1795
+      ],
+      "rootAndContactStable": true,
+      "alphaPaletteExact": true,
+      "layerReports": {
+        "Cast shadow · grass": {
+          "role": "grass",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#334b36",
+            "#49633b"
+          ],
+          "frameHashes": [
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9",
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9",
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9",
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9",
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9",
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9",
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9",
+            "998420804c3c2c4dad6d527ae084a7f66f1fa1ea2b39a77665a3dd8bdc3bcdf9"
+          ],
+          "framePixelCounts": [
+            135,
+            135,
+            135,
+            135,
+            135,
+            135,
+            135,
+            135
+          ]
+        },
+        "Root and trunk · bark": {
+          "role": "bark",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#302b2b",
+            "#514036",
+            "#79563f",
+            "#ad7950",
+            "#d2a36a"
+          ],
+          "frameHashes": [
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+            "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f"
+          ],
+          "framePixelCounts": [
+            814,
+            814,
+            814,
+            814,
+            814,
+            814,
+            814,
+            814
+          ]
+        },
+        "Needle tiers · leaves": {
+          "role": "leaves",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#283f36",
+            "#405d3b",
+            "#638044",
+            "#90a35a"
+          ],
+          "frameHashes": [
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb",
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb",
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb",
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb",
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb",
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb",
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb",
+            "a279781ed36181be6197f5358d9a669e17312019bb8f48b180ec4b93f93becbb"
+          ],
+          "framePixelCounts": [
+            1199,
+            1199,
+            1199,
+            1199,
+            1199,
+            1199,
+            1199,
+            1199
+          ]
+        },
+        "Wind needle tips · leaves": {
+          "role": "leaves",
+          "visible": true,
+          "moving": true,
+          "colors": [
+            "#283f36",
+            "#405d3b",
+            "#638044"
+          ],
+          "frameHashes": [
+            "be6af13d1208b9a71980f3b411672c6b3f268781a5c70987a342feb17305209a",
+            "777de9eeb670e2b7e534eac35198db8401a03e88b8cc397fef742edaeb1bc69e",
+            "1f925e12be7b365b63f1627c51dc462cb472ab7ef2494bfdf85d32c010a380c6",
+            "b8c5515532f3e306c80277b2bbc5e8f1fda89ce4af7694a4a341983a9ccf363e",
+            "bc4d4c436f5919c9922129dc6e6fe4b60faecd99b3028ba9a279fbfe4a1f04b7",
+            "13c84a19b93ad941b84cec8ec789f7c35cc25503e05803f15473b568e8f17ee7",
+            "a82b22eba493872df847743d82533463a2777a85b9a4bca0caa79bcf33fed968",
+            "a6e022601a41f4d9c0ec1e5ea7c31f4572879c44928da75b20fe823af5e50291"
+          ],
+          "framePixelCounts": [
+            557,
+            562,
+            563,
+            555,
+            556,
+            554,
+            555,
+            564
+          ]
+        },
+        "Snow banks · snow": {
+          "role": "snow",
+          "visible": true,
+          "moving": false,
+          "colors": [
+            "#64798a",
+            "#92a9b1",
+            "#c0d4d0",
+            "#eef0df"
+          ],
+          "frameHashes": [
+            "dfeb14fe48bb7c1cd7ad24350bbd9524533aa3fca0b6726efb651766587a262d",
+            "dfeb14fe48bb7c1cd7ad24350bbd9524533aa3fca0b6726efb651766587a262d",
+            "dfeb14fe48bb7c1cd7ad24350bbd9524533aa3fca0b6726efb651766587a262d",
+            "dfeb14fe48bb7c1cd7ad24350bbd9524533aa3fca0b6726efb651766587a262d",
+            "dfeb14fe48bb7c1cd7ad24350bbd9524533aa3fca0b6726efb651766587a262d",
+            "dfeb14fe48bb7c1cd7ad24350bbd9524533aa3fca0b6726efb651766587a262d",
+            "dfeb14fe48bb7c1cd7ad24350bbd9524533aa3fca0b6726efb651766587a262d",
+            "dfeb14fe48bb7c1cd7ad24350bbd9524533aa3fca0b6726efb651766587a262d"
+          ],
+          "framePixelCounts": [
+            513,
+            513,
+            513,
+            513,
+            513,
+            513,
+            513,
+            513
+          ]
+        },
+        "Wind snow tips · snow": {
+          "role": "snow",
+          "visible": true,
+          "moving": true,
+          "colors": [
+            "#92a9b1",
+            "#c0d4d0"
+          ],
+          "frameHashes": [
+            "1a9166c182e0f6c58a64d91f424beb5e680d8e12090a80b04c2f1cde59877f89",
+            "9df770e930b962709e24da63414acdb4005894806dd716dd224c2dbcf301556a",
+            "bad3d63af9744e5c8cd4e030fb1bd3d8f0d6f70240ca8ab88ace4e64885fa5dd",
+            "49e4f812e247d269a25511dd01737a01ad5c46c9716fc2e44272487e07bf005d",
+            "50c9c61605f881c2d7c67d025d1b47b0a45955d4d32593f5ceb1c8925a10f8ff",
+            "d86c80e36ec55ddfd5000d269dde1b8581b11bff74513f8715bd8bf40b2fc7e7",
+            "af59cbf744b07e4cc9dbdbe7ba650da6b05a725f2798ca7cfd5983cf07689150",
+            "54ef589ca98de16fe06909d235847fab816a4466be30a5fc161f1566abbaea58"
+          ],
+          "framePixelCounts": [
+            179,
+            186,
+            183,
+            186,
+            181,
+            181,
+            179,
+            180
+          ]
+        }
+      },
+      "rootHash": "ed6478d0ed9e7c8009f1dcd222b48db7c54ed3e132164307b6159e4e7f241c5f",
+      "visibleBounds": {
+        "x": 2,
+        "y": 2,
+        "w": 48,
+        "h": 95
+      }
+    }
+  ],
+  "tools": {
+    "style.update": 1,
+    "asset.create": 2,
+    "asset.update": 8,
+    "layer.update": 6,
+    "layer.create": 15,
+    "asset.inspect": 14,
+    "workflow.batch": 48,
+    "asset.duplicate": 6,
+    "timeline.frame": 75,
+    "timeline.clip": 5,
+    "export.asset": 10,
+    "project.export_file": 1
+  },
+  "portableSha256": "ddb4dab1b065a1f52858aa700acf22f566066d3672b404a955fa571acbadb0bd",
+  "portableFrames": 43,
+  "portableLayerFrames": 388,
+  "portableExact": true,
+  "artRating": null
+}
