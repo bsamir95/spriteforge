@@ -203,8 +203,27 @@ const mixedFlowSchemaGrowth=16*58
 // command and frozen historical default contract are still exact.
 const groupPaletteSchemaGrowth=325
 const terrainMotifSchemaGrowth=199,terrainMotifDescriptionGrowth=113
+// Optional mask scope only on the existing swatch and adaptation tools.
+// Strip exactly the revised property before comparing the immutable oracle.
+const materialMaskScopeAdditions={
+ 'reference_style.swatches':'6e925dc15dcdc06993ce13a9b0693dff6104ebfc7ac288b5f16f45abd36cc3dd',
+ 'reference_style.adapt_preview':'2a7658c216286c0d12274f97e76011d08de2c2438e2344876fea2954928b8c49',
+ 'reference_style.adapt_apply':'58baf7f78032841576e7ebfc19135dad31d61a071cd9add528509b7852881920',
+}
+const materialMaskScopeGrowth=3*157
+function normalizeMaterialMaskScope(name,schema){
+ if(!materialMaskScopeAdditions[name])return
+ assert.equal(hash(schema),materialMaskScopeAdditions[name])
+ const scope=name==='reference_style.swatches'?schema:schema.properties.parts.items
+ assert.deepEqual(scope.properties.materialMaskId,{description:'Optional named material mask ID; only the reviewed canvas scope is used',type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'})
+ assert.ok(!scope.required.includes('materialMaskId'))
+ const before=Buffer.byteLength(JSON.stringify(schema))
+ delete scope.properties.materialMaskId
+ assert.equal(before-Buffer.byteLength(JSON.stringify(schema)),157)
+}
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ normalizeMaterialMaskScope(x.name,schema)
  if(x.name==='tilemap.paint'){
   const legacyDescription='Paint cells in a scene or linked tilemap and retile their immediate neighbors. Optional diamond radius 0–2 or four-connected fill of one seed.'
   assert.ok(x.description.startsWith(legacyDescription))
@@ -562,7 +581,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
@@ -579,7 +598,7 @@ test('legacy exact, filter, keyword, pagination and no-match responses stay unch
   }
   for(const x of ['reference_style.adapt_preview','render.preview']){
    const r=e.call('system.describe',{tool:x});assert.ok(r.ok);assert.equal(r.result.name,x)
-   assert.equal(hash(r.result.inputSchema),frozen.full.find(t=>t.name===x).input)
+   const schema=structuredClone(r.result.inputSchema);normalizeMaterialMaskScope(x,schema);assert.equal(hash(schema),frozen.full.find(t=>t.name===x).input)
   }
  }finally{e.store.db.close()}
 })

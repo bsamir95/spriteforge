@@ -23,7 +23,8 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
  // Server validates actual perceptual lightness order; do not duplicate the
  // mapping algorithm in UI. Show only exactly four valid allowed swatches.
  const ramps=Object.entries(style.materials??{}).filter(([,v])=>Array.isArray(v)&&v.length===4&&v.every(c=>hex.test(c)&&(!style.locked||allowed.has(c.toLowerCase()))))
- let parts=[],review=null,busy=false,initialVersion=null,ready=false
+ let parts=[],review=null,busy=false,initialVersion=null,ready=false,namedMasks=[]
+ const maxParts=()=>Math.min(6,eligible.length+(namedMasks.length||0))
  const button=(key,fn)=>{const n=el('button',key);n.type='button';n.style.minHeight='44px';n.onclick=fn;return n}
  const field=(key,n)=>{const l=el('label',key);l.className='control';l.style.cssText='min-width:0;max-width:100%';n.setAttribute('aria-label',t(key));l.append(n);return l}
  const select=(items,value,fn)=>{
@@ -36,7 +37,7 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
   if(!modal.open||!sameTarget()||await currentVersion()!==initialVersion)throw Error(t('Source changed; reopen full material adaptation.'))
  }
  function sync(){
-  add.disabled=busy||parts.length>=Math.min(6,eligible.length)
+  add.disabled=busy||parts.length>=maxParts()
   compare.disabled=busy||!ready||!ramps.length||parts.some(p=>!p.layerId||!p.projectMaterial)
   save.disabled=busy||!review||!accepted.checked
   for(const [i,p] of parts.entries()){
@@ -52,7 +53,7 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
   try{await fn()}catch(e){if(modal.open){invalidate();status.textContent=errorText(e)}}
   finally{busy=false;work.inert=false;modal.removeAttribute('aria-busy');sync()}
  }
- const newPart=()=>({layerId:'',projectMaterial:'',mode:'auto',swatches:[],uniqueColors:0,pinned:'',outline:'',useDetail:false,detailPalette:'',contrastPalette:'',preserveContacts:false})
+ const newPart=()=>({layerId:'',materialMaskId:'',projectMaterial:'',mode:'auto',swatches:[],uniqueColors:0,pinned:'',outline:'',useDetail:false,detailPalette:'',contrastPalette:'',preserveContacts:false})
  const colorList=value=>value.split(/[\s,;]+/).map(s=>s.trim().toLowerCase()).filter(Boolean)
  function contactEligible(part){
   const shades=colorList(part.detailPalette),anchors=(ramps.find(([k])=>k===part.projectMaterial)?.[1]??[]).map(c=>c.toLowerCase())
@@ -66,23 +67,34 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
   part[key]=[...values].join(', ');invalidate();draw()
  }
  function chip(c){const n=el('span');n.textContent=c;n.style.cssText='background:'+c+';padding:4px 6px;color:white;text-shadow:0 1px 2px black;border:1px solid #716d76';return n}
+ function refreshSwatches(part){
+  part.swatches=[];part.pinned='';part.outline='';part.uniqueColors=0;invalidate();draw()
+  if(!part.layerId)return
+  const layerId=part.layerId,materialMaskId=part.materialMaskId
+  void run(async()=>{
+   await verify()
+   const {result,version}=await api('reference_style.swatches',{assetId:asset.id,layerId,...(materialMaskId?{materialMaskId}:{}),expectedVersion:initialVersion})
+   await verify();if(version!==initialVersion||part.layerId!==layerId||part.materialMaskId!==materialMaskId)return
+   part.swatches=(result.swatches??[]).filter(s=>hex.test(s.color));part.uniqueColors=result.uniqueColors??part.swatches.length;draw()
+  })
+ }
  function draw(){
   list.replaceChildren()
   parts.forEach((part,index)=>{
    const row=el('section');row.style.cssText='border:1px solid #57525f;padding:8px;margin:8px 0;border-radius:6px;min-width:0;overflow-wrap:anywhere'
    row.append(el('strong','Part {number}',{number:index+1}))
    const layerSelect=select([['',t('Choose a layer')],...eligible.map(l=>[l.id,l.name])],part.layerId,id=>{
-    part.layerId=id;part.swatches=[];part.pinned='';part.outline='';part.uniqueColors=0;invalidate();draw()
-    if(id)void run(async()=>{
-     await verify()
-     const {result,version}=await api('reference_style.swatches',{assetId:asset.id,layerId:id,expectedVersion:initialVersion})
-     await verify();if(version!==initialVersion||part.layerId!==id)return
-     part.swatches=(result.swatches??[]).filter(s=>hex.test(s.color));part.uniqueColors=result.uniqueColors??part.swatches.length;draw()
-    })
+    part.layerId=id;part.materialMaskId='';refreshSwatches(part)
    })
    const role=select([['',t('Choose a project material')],...ramps.map(([k,v])=>[k,t(k[0].toUpperCase()+k.slice(1))+' · '+v.join(' ')])],part.projectMaterial,v=>{part.projectMaterial=v;part.useDetail=false;part.detailPalette='';part.contrastPalette='';invalidate();draw()})
    const mode=select([['auto',t('Automatic tone range')],['absolute-lightness',t('Preserve absolute lightness')],['relative-lightness',t('Use full material contrast')],['restore-ordered-contrast',t('Restore compressed ordered tones')]],part.mode,v=>{part.mode=v;invalidate();draw()})
-   row.append(field('Layer',layerSelect),field('Profile material',role),field('Tone mapping mode',mode))
+   row.append(field('Layer',layerSelect))
+   if(namedMasks.length){
+    const scope=select([['',t('Whole isolated layer')],...namedMasks.map(m=>[m.id,m.name+' · '+t('{count} pixels',{count:m.pixels})])],part.materialMaskId,v=>{part.materialMaskId=v;refreshSwatches(part)})
+    scope.disabled=!part.layerId
+    row.append(field('Material mask scope',scope))
+   }
+   row.append(field('Profile material',role),field('Tone mapping mode',mode))
    if(part.projectMaterial){const ramp=el('div');ramp.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin:8px 0';for(const c of ramps.find(([k])=>k===part.projectMaterial)?.[1]??[])ramp.append(chip(c));row.append(ramp)}
    if(part.projectMaterial){
     const restore=part.mode==='restore-ordered-contrast',anchors=(ramps.find(([k])=>k===part.projectMaterial)?.[1]??[]).map(c=>c.toLowerCase())
@@ -139,7 +151,7 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
   })
   sync()
  }
- const add=button('Add another part',()=>{if(parts.length>=Math.min(6,eligible.length))return;parts.push(newPart());invalidate();draw()})
+ const add=button('Add another part',()=>{if(parts.length>=maxParts())return;parts.push(newPart());invalidate();draw()})
  const zoom=select([[1,'1×'],[2,'2×'],[4,'4×']].map(([v,title])=>[String(v),title]),'1',()=>resize())
  const showMask=el('input');showMask.type='checkbox';showMask.checked=false;showMask.onchange=()=>{const node=images.querySelector('[data-mask]');if(node)node.hidden=!showMask.checked}
  const name=el('input');name.type='text';name.maxLength=96;name.value=(asset.name??'').slice(0,70)+' · '+t('Adapted style')
@@ -156,11 +168,16 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
  const compare=button('Preview full material adaptation',()=>void run(async()=>{
   await verify();invalidate()
   if(parts.some(p=>!p.layerId||!p.projectMaterial))throw Error(t('Choose a layer and project material for each part.'))
-  if(new Set(parts.map(p=>p.layerId)).size!==parts.length)throw Error(t('Choose each layer only once.'))
+  const scopes=new Map()
+  for(const p of parts){
+   const prior=scopes.get(p.layerId)??[]
+   if(prior.length&&(!p.materialMaskId||prior.some(q=>!q||q===p.materialMaskId)))throw Error(t(namedMasks.length?'Use disjoint named masks for several roles on one layer.':'Choose each layer only once.'))
+   prior.push(p.materialMaskId);scopes.set(p.layerId,prior)
+  }
   const input=parts.map(p=>{
    const pinnedColors=colorList(p.pinned),outlineColors=colorList(p.outline),all=[...pinnedColors,...outlineColors]
    if(all.some(c=>!hex.test(c))||new Set(all).size!==all.length||pinnedColors.length>32||outlineColors.length>16)throw Error(t('Use distinct #RRGGBB pinned and outline colors.'))
-   const result={layerId:p.layerId,projectMaterial:p.projectMaterial,mode:p.mode,pinnedColors,outlineColors}
+   const result={layerId:p.layerId,...(p.materialMaskId?{materialMaskId:p.materialMaskId}:{}),projectMaterial:p.projectMaterial,mode:p.mode,pinnedColors,outlineColors}
    if(p.mode==='restore-ordered-contrast'){
     const contrastPalette=colorList(p.contrastPalette)
     if(contrastPalette.length<3||contrastPalette.length>12||contrastPalette.some(c=>!hex.test(c)||!allowed.has(c))||new Set(contrastPalette).size!==contrastPalette.length)throw Error(t('Choose 3–12 distinct approved project palette colors.'))
@@ -188,7 +205,7 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
   for(const w of r.warnings??[]){const p=el('p',warnings[w]??w);p.setAttribute('role','alert');p.style.cssText='border-left:3px solid #e9b96d;padding-left:7px';metrics.append(p)}
   for(const part of r.parts??[]){
    const p=el('section'),m=part.metrics??{};p.style.cssText='border:1px solid #57525f;padding:7px;margin:5px 0;overflow-wrap:anywhere'
-   const partName=el('strong');partName.textContent=part.layerName
+   const partName=el('strong');partName.textContent=part.layerName+(part.materialMaskName?' · '+part.materialMaskName:'')
    p.append(partName,el('p','{source} source colors · {mapped} mapped colors · {changes} pixels changed',{source:part.sourceColors,mapped:part.mappedColors,changes:m.changedPixels}),
     el('p','Pinned: {pin} · protected: {protect} · partial alpha: {alpha} · overlapping: {overlap}',{pin:m.pinnedPixels,protect:m.protectedPixels,alpha:m.partialAlphaPixels,overlap:m.nonIsolatedPixels}),
     el('p','Lightness change P95: {value}',{value:m.lightnessP95Delta??0}))
@@ -231,9 +248,18 @@ export function openReferenceStyleAdapt({asset,style,api,change,sameTarget,getVe
  const header=el('div');header.className='modular-header';header.append(el('h2','Adapt full material tones'),button('Close',()=>modal.close()))
  work.append(list,actions,status,field('Pixel comparison zoom',zoom),field('Show changed pixel mask',showMask),images,metrics,confirmation,save)
  modal.append(header,el('p','Assign one to six isolated layers to project material ramps. Review all eligible tones and preserve selected colors. This changes material colors only, not shape, perspective, lighting geometry or pixel density.'))
+ const maskNote=el('p','Named material masks let you assign separate roles on one layer. Overlapping masks are rejected.');maskNote.hidden=true;modal.append(maskNote)
  if(!ramps.length)modal.append(el('p','No valid project ramps for this palette. Open Project material ramps to review them.'),button('Project material ramps',()=>{modal.close();openRamps?.()}))
  else modal.append(work)
  modal.addEventListener('close',()=>modal.remove(),{once:true});document.body.append(modal);modal.showModal()
  parts=[newPart()];draw()
- void run(async()=>{if(!sameTarget())return;initialVersion=await currentVersion();if(!modal.open||!sameTarget())return;ready=true;sync()})
+ void run(async()=>{
+  if(!sameTarget())return;initialVersion=await currentVersion();if(!modal.open||!sameTarget())return
+  if(asset.materialMaskCount){
+   const {result,version}=await api('material_masks.list',{assetId:asset.id,expectedVersion:initialVersion})
+   await verify();if(version!==initialVersion)throw Error(t('Source changed; reopen full material adaptation.'))
+   namedMasks=result.masks??[];maskNote.hidden=!namedMasks.length;draw()
+  }
+  ready=true;sync()
+ })
 }

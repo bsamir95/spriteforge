@@ -5,6 +5,7 @@ import { bitmap, bounds, check, color, png, region } from './raster.js'
 import { findAsset, findLayer } from './store.js'
 import { materialRasterTarget } from './material-samples.js'
 import { protectedRasterMask } from './protected-regions.js'
+import { namedMaterialMask } from './material-mask-validation.js'
 
 const triple=z.tuple([rgb,rgb,rgb])
 const recipeShape=z.strictObject({format:z.literal('spriteforge-material-ramp'),version:z.literal(1),
@@ -46,7 +47,7 @@ function selectedRaster({p,store},o,{wholeLayer=false,isolated=false}={}) {
   check(layer.opacity===1&&layer.blend==='normal','Material ramp needs a fully opaque normal-blend layer')
   check(wholeLayer||a.selection,'Select a material area first')
   const raw=store.pixels(a,layer.pixels), {w,h}=raw
-  const selection=wholeLayer?null:store.pixels(a,a.selection)
+  const selection=o.materialMaskId?namedMaterialMask(store,a,o.materialMaskId).raster:wholeLayer?null:store.pixels(a,a.selection)
   const before=store.render(a)
   const without=store.render(a,0,undefined,new Map([[layer.id,bitmap(w,h)]]))
   const protectedMask=protectedRasterMask(store,a)

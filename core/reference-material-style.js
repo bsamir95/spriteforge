@@ -16,7 +16,7 @@ const encode=image=>png(image).toString('base64')
 const luma=ink=>{const [r,g,b]=color(ink);return .2126*r+.7152*g+.0722*b}
 register('reference_style.swatches',
   'List up to 24 exact isolated editable colors for a reviewed static layer (no canvas selection required), sorted dark to light, and saved project material ramps. No writes, material inference, or auto-labels.',
-  {...asset,layerId:id},{assetId:'workshop',layerId:'frame'},(c,o)=>{
+  {...asset,layerId:id,materialMaskId:id.optional().describe("Optional named material mask ID; only the reviewed canvas scope is used")},{assetId:'workshop',layerId:'frame'},(c,o)=>{
     const result=materialSourceSwatches(c,o,{wholeLayer:true,isolated:true})
     const allowed=new Set(c.p.style.palette.map(v=>v.toLowerCase()))
     const projectMaterials=Object.entries(c.p.style.materials??{}).filter(([name,tones])=>Object.hasOwn(materials,name)&&
