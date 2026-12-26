@@ -1,0 +1,5198 @@
+{
+  "color-only": {
+    "selected": null,
+    "candidates": [
+      {
+        "params": [
+          1e-05,
+          1e-05,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1643,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.6341181011192589,
+          "correctCoverage": 0.6341181011192589,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8953678474114442,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5816254416961131
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4158415841584158
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          1e-05,
+          1,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1643,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.6341181011192589,
+          "correctCoverage": 0.6341181011192589,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8953678474114442,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5816254416961131
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4158415841584158
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          1e-05,
+          3,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1643,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.6341181011192589,
+          "correctCoverage": 0.6341181011192589,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8953678474114442,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5816254416961131
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4158415841584158
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          3,
+          1e-05,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1643,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.6341181011192589,
+          "correctCoverage": 0.6341181011192589,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8953678474114442,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5816254416961131
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4158415841584158
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          3,
+          1,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1643,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.6341181011192589,
+          "correctCoverage": 0.6341181011192589,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8953678474114442,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5816254416961131
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4158415841584158
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          3,
+          3,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1643,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.6341181011192589,
+          "correctCoverage": 0.6341181011192589,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8953678474114442,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5816254416961131
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4158415841584158
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          6,
+          1e-05,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1659,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.6402933230412968,
+          "correctCoverage": 0.6402933230412968,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8962722852512156,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5816254416961131
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4158415841584158
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          6,
+          1,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1659,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.6402933230412968,
+          "correctCoverage": 0.6402933230412968,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8962722852512156,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5816254416961131
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4158415841584158
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          6,
+          3,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1659,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.6402933230412968,
+          "correctCoverage": 0.6402933230412968,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8962722852512156,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5816254416961131
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4158415841584158
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          9,
+          1e-05,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1692,
+          "incorrectMaterial": 18,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 286,
+          "marks": 40,
+          "precision": 0.9894736842105263,
+          "coverage": 0.6599768429177924,
+          "correctCoverage": 0.6530297182554998,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.22448979591836735,
+          "conservativeAcceptedPrecisionFloor": 0.8476953907815631,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5816254416961131
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4158415841584158
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          9,
+          1,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1692,
+          "incorrectMaterial": 18,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 286,
+          "marks": 40,
+          "precision": 0.9894736842105263,
+          "coverage": 0.6599768429177924,
+          "correctCoverage": 0.6530297182554998,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.22448979591836735,
+          "conservativeAcceptedPrecisionFloor": 0.8476953907815631,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5816254416961131
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4158415841584158
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          9,
+          3,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1692,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 286,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.6530297182554998,
+          "correctCoverage": 0.6530297182554998,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.22448979591836735,
+          "conservativeAcceptedPrecisionFloor": 0.8554095045500506,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5816254416961131
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4158415841584158
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          12,
+          1e-05,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1850,
+          "incorrectMaterial": 28,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 371,
+          "marks": 40,
+          "precision": 0.9850905218317358,
+          "coverage": 0.7248166730991895,
+          "correctCoverage": 0.7140100347356233,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.29120879120879123,
+          "conservativeAcceptedPrecisionFloor": 0.82258781680747,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.6084805653710247
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7857142857142857
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9579439252336449
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.5148514851485149
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.8489425981873112
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          12,
+          1,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1850,
+          "incorrectMaterial": 28,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 371,
+          "marks": 40,
+          "precision": 0.9850905218317358,
+          "coverage": 0.7248166730991895,
+          "correctCoverage": 0.7140100347356233,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.29120879120879123,
+          "conservativeAcceptedPrecisionFloor": 0.82258781680747,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.6084805653710247
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7857142857142857
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9579439252336449
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.5148514851485149
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.8489425981873112
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          12,
+          3,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1839,
+          "incorrectMaterial": 10,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 371,
+          "marks": 40,
+          "precision": 0.9945916711736074,
+          "coverage": 0.713624083365496,
+          "correctCoverage": 0.7097645696642223,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.29120879120879123,
+          "conservativeAcceptedPrecisionFloor": 0.8283783783783784,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.6084805653710247
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7857142857142857
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9579439252336449
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4603960396039604
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.8489425981873112
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          18,
+          1e-05,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 2483,
+          "incorrectMaterial": 28,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 421,
+          "marks": 40,
+          "precision": 0.9888490641178813,
+          "coverage": 0.9691238903898108,
+          "correctCoverage": 0.9583172520262447,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.3304552590266876,
+          "conservativeAcceptedPrecisionFloor": 0.846862210095498,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 1.0
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 1.0
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9836448598130841
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.6485148514851485
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.9637462235649547
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          18,
+          1,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 2483,
+          "incorrectMaterial": 28,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 421,
+          "marks": 40,
+          "precision": 0.9888490641178813,
+          "coverage": 0.9691238903898108,
+          "correctCoverage": 0.9583172520262447,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.3304552590266876,
+          "conservativeAcceptedPrecisionFloor": 0.846862210095498,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 1.0
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 1.0
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9836448598130841
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.6485148514851485
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.9637462235649547
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          18,
+          3,
+          null
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 2472,
+          "incorrectMaterial": 10,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 421,
+          "marks": 40,
+          "precision": 0.9959709911361805,
+          "coverage": 0.9579313006561173,
+          "correctCoverage": 0.9540717869548437,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.3304552590266876,
+          "conservativeAcceptedPrecisionFloor": 0.8515328970031002,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 1.0
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 1.0
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9836448598130841
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.594059405940594
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.9637462235649547
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "graph-consensus": {
+    "selected": {
+      "params": [
+        6,
+        1e-05,
+        50
+      ],
+      "safety": true,
+      "metrics": {
+        "material": 2591,
+        "unsupported": 136,
+        "unassessed": 1274,
+        "correct": 1260,
+        "incorrectMaterial": 0,
+        "falseUnsupported": 0,
+        "acceptedUnassessed": 180,
+        "marks": 40,
+        "precision": 1.0,
+        "coverage": 0.4862987263604786,
+        "correctCoverage": 0.4862987263604786,
+        "knownUnsupportedFalseAccept": 0.0,
+        "unassessedAcceptedFraction": 0.141287284144427,
+        "conservativeAcceptedPrecisionFloor": 0.875,
+        "mixedUnsupportedFalseAccept": 0.0,
+        "classes": [
+          {
+            "class": "wood",
+            "n": 201,
+            "recall": 0.6915422885572139
+          },
+          {
+            "class": "stone",
+            "n": 1415,
+            "recall": 0.3137809187279152
+          },
+          {
+            "class": "vegetation",
+            "n": 14,
+            "recall": 0.7142857142857143
+          },
+          {
+            "class": "cloth",
+            "n": 428,
+            "recall": 0.9112149532710281
+          },
+          {
+            "class": "metal",
+            "n": 202,
+            "recall": 0.3712871287128713
+          },
+          {
+            "class": "ceramic",
+            "n": 331,
+            "recall": 0.6102719033232629
+          }
+        ]
+      }
+    },
+    "candidates": [
+      {
+        "params": [
+          1e-05,
+          1e-05,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 704,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 23,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.2717097645696642,
+          "correctCoverage": 0.2717097645696642,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.01805337519623234,
+          "conservativeAcceptedPrecisionFloor": 0.9683631361760661,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.4079601990049751
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.13286219081272085
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.5714285714285714
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6214953271028038
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.1782178217821782
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.37462235649546827
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          1e-05,
+          1e-05,
+          25
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1172,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 109,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.45233500578927055,
+          "correctCoverage": 0.45233500578927055,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.08555729984301413,
+          "conservativeAcceptedPrecisionFloor": 0.9149102263856362,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6517412935323383
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.28975265017667845
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.8644859813084113
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3217821782178218
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          1e-05,
+          1e-05,
+          50
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1244,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 180,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.48012350443844076,
+          "correctCoverage": 0.48012350443844076,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.141287284144427,
+          "conservativeAcceptedPrecisionFloor": 0.8735955056179775,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6915422885572139
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3712871287128713
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          1e-05,
+          1e-05,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1256,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.48475492087996913,
+          "correctCoverage": 0.48475492087996913,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8674033149171271,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.37623762376237624
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          1e-05,
+          1,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 704,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 23,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.2717097645696642,
+          "correctCoverage": 0.2717097645696642,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.01805337519623234,
+          "conservativeAcceptedPrecisionFloor": 0.9683631361760661,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.4079601990049751
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.13286219081272085
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.5714285714285714
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6214953271028038
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.1782178217821782
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.37462235649546827
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          1e-05,
+          1,
+          25
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1172,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 109,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.45233500578927055,
+          "correctCoverage": 0.45233500578927055,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.08555729984301413,
+          "conservativeAcceptedPrecisionFloor": 0.9149102263856362,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6517412935323383
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.28975265017667845
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.8644859813084113
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3217821782178218
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          1e-05,
+          1,
+          50
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1244,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 180,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.48012350443844076,
+          "correctCoverage": 0.48012350443844076,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.141287284144427,
+          "conservativeAcceptedPrecisionFloor": 0.8735955056179775,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6915422885572139
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3712871287128713
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          1e-05,
+          1,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1256,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.48475492087996913,
+          "correctCoverage": 0.48475492087996913,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8674033149171271,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.37623762376237624
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          1e-05,
+          3,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 704,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 23,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.2717097645696642,
+          "correctCoverage": 0.2717097645696642,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.01805337519623234,
+          "conservativeAcceptedPrecisionFloor": 0.9683631361760661,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.4079601990049751
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.13286219081272085
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.5714285714285714
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6214953271028038
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.1782178217821782
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.37462235649546827
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          1e-05,
+          3,
+          25
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1172,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 109,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.45233500578927055,
+          "correctCoverage": 0.45233500578927055,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.08555729984301413,
+          "conservativeAcceptedPrecisionFloor": 0.9149102263856362,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6517412935323383
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.28975265017667845
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.8644859813084113
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3217821782178218
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          1e-05,
+          3,
+          50
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1244,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 180,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.48012350443844076,
+          "correctCoverage": 0.48012350443844076,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.141287284144427,
+          "conservativeAcceptedPrecisionFloor": 0.8735955056179775,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6915422885572139
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3712871287128713
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          1e-05,
+          3,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1256,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.48475492087996913,
+          "correctCoverage": 0.48475492087996913,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8674033149171271,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.37623762376237624
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          3,
+          1e-05,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 704,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 23,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.2717097645696642,
+          "correctCoverage": 0.2717097645696642,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.01805337519623234,
+          "conservativeAcceptedPrecisionFloor": 0.9683631361760661,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.4079601990049751
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.13286219081272085
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.5714285714285714
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6214953271028038
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.1782178217821782
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.37462235649546827
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          3,
+          1e-05,
+          25
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1172,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 109,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.45233500578927055,
+          "correctCoverage": 0.45233500578927055,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.08555729984301413,
+          "conservativeAcceptedPrecisionFloor": 0.9149102263856362,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6517412935323383
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.28975265017667845
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.8644859813084113
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3217821782178218
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          3,
+          1e-05,
+          50
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1244,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 180,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.48012350443844076,
+          "correctCoverage": 0.48012350443844076,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.141287284144427,
+          "conservativeAcceptedPrecisionFloor": 0.8735955056179775,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6915422885572139
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3712871287128713
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          3,
+          1e-05,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1256,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.48475492087996913,
+          "correctCoverage": 0.48475492087996913,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8674033149171271,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.37623762376237624
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          3,
+          1,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 704,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 23,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.2717097645696642,
+          "correctCoverage": 0.2717097645696642,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.01805337519623234,
+          "conservativeAcceptedPrecisionFloor": 0.9683631361760661,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.4079601990049751
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.13286219081272085
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.5714285714285714
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6214953271028038
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.1782178217821782
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.37462235649546827
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          3,
+          1,
+          25
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1172,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 109,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.45233500578927055,
+          "correctCoverage": 0.45233500578927055,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.08555729984301413,
+          "conservativeAcceptedPrecisionFloor": 0.9149102263856362,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6517412935323383
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.28975265017667845
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.8644859813084113
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3217821782178218
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          3,
+          1,
+          50
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1244,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 180,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.48012350443844076,
+          "correctCoverage": 0.48012350443844076,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.141287284144427,
+          "conservativeAcceptedPrecisionFloor": 0.8735955056179775,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6915422885572139
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3712871287128713
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          3,
+          1,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1256,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.48475492087996913,
+          "correctCoverage": 0.48475492087996913,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8674033149171271,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.37623762376237624
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          3,
+          3,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 704,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 23,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.2717097645696642,
+          "correctCoverage": 0.2717097645696642,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.01805337519623234,
+          "conservativeAcceptedPrecisionFloor": 0.9683631361760661,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.4079601990049751
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.13286219081272085
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.5714285714285714
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6214953271028038
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.1782178217821782
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.37462235649546827
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          3,
+          3,
+          25
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1172,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 109,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.45233500578927055,
+          "correctCoverage": 0.45233500578927055,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.08555729984301413,
+          "conservativeAcceptedPrecisionFloor": 0.9149102263856362,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6517412935323383
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.28975265017667845
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.8644859813084113
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3217821782178218
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          3,
+          3,
+          50
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1244,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 180,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.48012350443844076,
+          "correctCoverage": 0.48012350443844076,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.141287284144427,
+          "conservativeAcceptedPrecisionFloor": 0.8735955056179775,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6915422885572139
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3712871287128713
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          3,
+          3,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1256,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.48475492087996913,
+          "correctCoverage": 0.48475492087996913,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8674033149171271,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.37623762376237624
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5619335347432024
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          6,
+          1e-05,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 704,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 23,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.2717097645696642,
+          "correctCoverage": 0.2717097645696642,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.01805337519623234,
+          "conservativeAcceptedPrecisionFloor": 0.9683631361760661,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.4079601990049751
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.13286219081272085
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.5714285714285714
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6214953271028038
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.1782178217821782
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.37462235649546827
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          6,
+          1e-05,
+          25
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1180,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 109,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.45542261675028944,
+          "correctCoverage": 0.45542261675028944,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.08555729984301413,
+          "conservativeAcceptedPrecisionFloor": 0.9154383242823895,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6517412935323383
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.28975265017667845
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.8644859813084113
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3217821782178218
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5861027190332326
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          6,
+          1e-05,
+          50
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1260,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 180,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.4862987263604786,
+          "correctCoverage": 0.4862987263604786,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.141287284144427,
+          "conservativeAcceptedPrecisionFloor": 0.875,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6915422885572139
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3712871287128713
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          6,
+          1e-05,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1272,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.490930142802007,
+          "correctCoverage": 0.490930142802007,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8688524590163934,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.37623762376237624
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          6,
+          1,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 704,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 23,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.2717097645696642,
+          "correctCoverage": 0.2717097645696642,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.01805337519623234,
+          "conservativeAcceptedPrecisionFloor": 0.9683631361760661,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.4079601990049751
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.13286219081272085
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.5714285714285714
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6214953271028038
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.1782178217821782
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.37462235649546827
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          6,
+          1,
+          25
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1180,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 109,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.45542261675028944,
+          "correctCoverage": 0.45542261675028944,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.08555729984301413,
+          "conservativeAcceptedPrecisionFloor": 0.9154383242823895,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6517412935323383
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.28975265017667845
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.8644859813084113
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3217821782178218
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5861027190332326
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          6,
+          1,
+          50
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1260,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 180,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.4862987263604786,
+          "correctCoverage": 0.4862987263604786,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.141287284144427,
+          "conservativeAcceptedPrecisionFloor": 0.875,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6915422885572139
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3712871287128713
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          6,
+          1,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1272,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.490930142802007,
+          "correctCoverage": 0.490930142802007,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8688524590163934,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.37623762376237624
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          6,
+          3,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 704,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 23,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.2717097645696642,
+          "correctCoverage": 0.2717097645696642,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.01805337519623234,
+          "conservativeAcceptedPrecisionFloor": 0.9683631361760661,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.4079601990049751
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.13286219081272085
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.5714285714285714
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6214953271028038
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.1782178217821782
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.37462235649546827
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          6,
+          3,
+          25
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1180,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 109,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.45542261675028944,
+          "correctCoverage": 0.45542261675028944,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.08555729984301413,
+          "conservativeAcceptedPrecisionFloor": 0.9154383242823895,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6517412935323383
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.28975265017667845
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.8644859813084113
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3217821782178218
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5861027190332326
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          6,
+          3,
+          50
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1260,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 180,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.4862987263604786,
+          "correctCoverage": 0.4862987263604786,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.141287284144427,
+          "conservativeAcceptedPrecisionFloor": 0.875,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.6915422885572139
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3712871287128713
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          6,
+          3,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1272,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 192,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.490930142802007,
+          "correctCoverage": 0.490930142802007,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.15070643642072212,
+          "conservativeAcceptedPrecisionFloor": 0.8688524590163934,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.746268656716418
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.37623762376237624
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          9,
+          1e-05,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 720,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 27,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.27788498649170207,
+          "correctCoverage": 0.27788498649170207,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.02119309262166405,
+          "conservativeAcceptedPrecisionFloor": 0.963855421686747,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.48756218905472637
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.13286219081272085
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.5714285714285714
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6214953271028038
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.1782178217821782
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.37462235649546827
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          9,
+          1e-05,
+          25
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1213,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 198,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.4681590119644925,
+          "correctCoverage": 0.4681590119644925,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.1554160125588697,
+          "conservativeAcceptedPrecisionFloor": 0.8596739900779589,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8159203980099502
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.28975265017667845
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.8644859813084113
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3217821782178218
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5861027190332326
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          9,
+          1e-05,
+          50
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1293,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 274,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.4990351215746816,
+          "correctCoverage": 0.4990351215746816,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.2150706436420722,
+          "conservativeAcceptedPrecisionFloor": 0.8251435864709636,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8557213930348259
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3712871287128713
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          9,
+          1e-05,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1305,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 286,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.50366653801621,
+          "correctCoverage": 0.50366653801621,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.22448979591836735,
+          "conservativeAcceptedPrecisionFloor": 0.8202388434946575,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.37623762376237624
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          9,
+          1,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 720,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 27,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.27788498649170207,
+          "correctCoverage": 0.27788498649170207,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.02119309262166405,
+          "conservativeAcceptedPrecisionFloor": 0.963855421686747,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.48756218905472637
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.13286219081272085
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.5714285714285714
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6214953271028038
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.1782178217821782
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.37462235649546827
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          9,
+          1,
+          25
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1213,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 198,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.4681590119644925,
+          "correctCoverage": 0.4681590119644925,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.1554160125588697,
+          "conservativeAcceptedPrecisionFloor": 0.8596739900779589,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8159203980099502
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.28975265017667845
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.8644859813084113
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3217821782178218
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5861027190332326
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          9,
+          1,
+          50
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1293,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 274,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.4990351215746816,
+          "correctCoverage": 0.4990351215746816,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.2150706436420722,
+          "conservativeAcceptedPrecisionFloor": 0.8251435864709636,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8557213930348259
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3712871287128713
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          9,
+          1,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1305,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 286,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.50366653801621,
+          "correctCoverage": 0.50366653801621,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.22448979591836735,
+          "conservativeAcceptedPrecisionFloor": 0.8202388434946575,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.37623762376237624
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          9,
+          3,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 720,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 27,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.27788498649170207,
+          "correctCoverage": 0.27788498649170207,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.02119309262166405,
+          "conservativeAcceptedPrecisionFloor": 0.963855421686747,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.48756218905472637
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.13286219081272085
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.5714285714285714
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6214953271028038
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.1782178217821782
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.37462235649546827
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          9,
+          3,
+          25
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1213,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 198,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.4681590119644925,
+          "correctCoverage": 0.4681590119644925,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.1554160125588697,
+          "conservativeAcceptedPrecisionFloor": 0.8596739900779589,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8159203980099502
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.28975265017667845
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.8644859813084113
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3217821782178218
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5861027190332326
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          9,
+          3,
+          50
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1293,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 274,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.4990351215746816,
+          "correctCoverage": 0.4990351215746816,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.2150706436420722,
+          "conservativeAcceptedPrecisionFloor": 0.8251435864709636,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8557213930348259
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3712871287128713
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          9,
+          3,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1305,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 286,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.50366653801621,
+          "correctCoverage": 0.50366653801621,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.22448979591836735,
+          "conservativeAcceptedPrecisionFloor": 0.8202388434946575,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3137809187279152
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7142857142857143
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.37623762376237624
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.6102719033232629
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          12,
+          1e-05,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 801,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 44,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.30914704747201854,
+          "correctCoverage": 0.30914704747201854,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.03453689167974882,
+          "conservativeAcceptedPrecisionFloor": 0.9479289940828403,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.48756218905472637
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.1469964664310954
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.6428571428571429
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6612149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.2079207920792079
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.486404833836858
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          12,
+          1e-05,
+          25
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1363,
+          "incorrectMaterial": 2,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 271,
+          "marks": 40,
+          "precision": 0.9985347985347985,
+          "coverage": 0.5268236202238518,
+          "correctCoverage": 0.526051717483597,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.21271585557299844,
+          "conservativeAcceptedPrecisionFloor": 0.8331295843520783,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8159203980099502
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3166077738515901
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7857142857142857
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3811881188118812
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.824773413897281
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          12,
+          1e-05,
+          50
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1446,
+          "incorrectMaterial": 3,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 357,
+          "marks": 40,
+          "precision": 0.9979296066252588,
+          "coverage": 0.5592435353145504,
+          "correctCoverage": 0.5580856812041682,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.2802197802197802,
+          "conservativeAcceptedPrecisionFloor": 0.8006644518272426,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8557213930348259
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.34063604240282686
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7857142857142857
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9579439252336449
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.44554455445544555
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.8489425981873112
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          12,
+          1e-05,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1459,
+          "incorrectMaterial": 8,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 371,
+          "marks": 40,
+          "precision": 0.994546693933197,
+          "coverage": 0.5661906599768429,
+          "correctCoverage": 0.563103049015824,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.29120879120879123,
+          "conservativeAcceptedPrecisionFloor": 0.79379760609358,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.34063604240282686
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7857142857142857
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9579439252336449
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.45544554455445546
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.8489425981873112
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          12,
+          1,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 801,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 44,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.30914704747201854,
+          "correctCoverage": 0.30914704747201854,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.03453689167974882,
+          "conservativeAcceptedPrecisionFloor": 0.9479289940828403,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.48756218905472637
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.1469964664310954
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.6428571428571429
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6612149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.2079207920792079
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.486404833836858
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          12,
+          1,
+          25
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1363,
+          "incorrectMaterial": 2,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 271,
+          "marks": 40,
+          "precision": 0.9985347985347985,
+          "coverage": 0.5268236202238518,
+          "correctCoverage": 0.526051717483597,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.21271585557299844,
+          "conservativeAcceptedPrecisionFloor": 0.8331295843520783,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8159203980099502
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3166077738515901
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7857142857142857
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3811881188118812
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.824773413897281
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          12,
+          1,
+          50
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1446,
+          "incorrectMaterial": 3,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 357,
+          "marks": 40,
+          "precision": 0.9979296066252588,
+          "coverage": 0.5592435353145504,
+          "correctCoverage": 0.5580856812041682,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.2802197802197802,
+          "conservativeAcceptedPrecisionFloor": 0.8006644518272426,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8557213930348259
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.34063604240282686
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7857142857142857
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9579439252336449
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.44554455445544555
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.8489425981873112
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          12,
+          1,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1459,
+          "incorrectMaterial": 8,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 371,
+          "marks": 40,
+          "precision": 0.994546693933197,
+          "coverage": 0.5661906599768429,
+          "correctCoverage": 0.563103049015824,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.29120879120879123,
+          "conservativeAcceptedPrecisionFloor": 0.79379760609358,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.34063604240282686
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7857142857142857
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9579439252336449
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.45544554455445546
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.8489425981873112
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          12,
+          3,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 799,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 44,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.3083751447317638,
+          "correctCoverage": 0.3083751447317638,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.03453689167974882,
+          "conservativeAcceptedPrecisionFloor": 0.9478054567022538,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.48756218905472637
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.1469964664310954
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.6428571428571429
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6612149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.19801980198019803
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.486404833836858
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          12,
+          3,
+          25
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1358,
+          "incorrectMaterial": 2,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 271,
+          "marks": 40,
+          "precision": 0.9985294117647059,
+          "coverage": 0.524893863373215,
+          "correctCoverage": 0.5241219606329602,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.21271585557299844,
+          "conservativeAcceptedPrecisionFloor": 0.8326180257510729,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8159203980099502
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.3166077738515901
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7857142857142857
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9112149532710281
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3564356435643564
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.824773413897281
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          12,
+          3,
+          50
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1440,
+          "incorrectMaterial": 3,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 357,
+          "marks": 40,
+          "precision": 0.997920997920998,
+          "coverage": 0.5569278270937862,
+          "correctCoverage": 0.5557699729834041,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.2802197802197802,
+          "conservativeAcceptedPrecisionFloor": 0.8,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8557213930348259
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.34063604240282686
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7857142857142857
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9579439252336449
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4158415841584158
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.8489425981873112
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          12,
+          3,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1452,
+          "incorrectMaterial": 8,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 371,
+          "marks": 40,
+          "precision": 0.9945205479452055,
+          "coverage": 0.5634890003859514,
+          "correctCoverage": 0.5604013894249325,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.29120879120879123,
+          "conservativeAcceptedPrecisionFloor": 0.793009284543965,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.34063604240282686
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7857142857142857
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9579439252336449
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4207920792079208
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.8489425981873112
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          18,
+          1e-05,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 890,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 45,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.3434967194133539,
+          "correctCoverage": 0.3434967194133539,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.03532182103610675,
+          "conservativeAcceptedPrecisionFloor": 0.9518716577540107,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.48756218905472637
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.17597173144876324
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7857142857142857
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6635514018691588
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3316831683168317
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5468277945619335
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          18,
+          1e-05,
+          25
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1781,
+          "incorrectMaterial": 2,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 303,
+          "marks": 40,
+          "precision": 0.9988782950084127,
+          "coverage": 0.6881512929370899,
+          "correctCoverage": 0.6873793901968352,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.23783359497645212,
+          "conservativeAcceptedPrecisionFloor": 0.8537871524448706,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8159203980099502
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5561837455830388
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 1.0
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9369158878504673
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.5148514851485149
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.9395770392749244
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          18,
+          1e-05,
+          50
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1864,
+          "incorrectMaterial": 3,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 407,
+          "marks": 40,
+          "precision": 0.998393144081414,
+          "coverage": 0.7205712080277885,
+          "correctCoverage": 0.7194133539174065,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.3194662480376766,
+          "conservativeAcceptedPrecisionFloor": 0.8197009674582234,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8557213930348259
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5802120141342756
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 1.0
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9836448598130841
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.5792079207920792
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.9637462235649547
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          18,
+          1e-05,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1877,
+          "incorrectMaterial": 8,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 421,
+          "marks": 40,
+          "precision": 0.9957559681697613,
+          "coverage": 0.727518332690081,
+          "correctCoverage": 0.7244307217290621,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.3304552590266876,
+          "conservativeAcceptedPrecisionFloor": 0.8139635732870771,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5802120141342756
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 1.0
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9836448598130841
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.5891089108910891
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.9637462235649547
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          18,
+          1,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 890,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 45,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.3434967194133539,
+          "correctCoverage": 0.3434967194133539,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.03532182103610675,
+          "conservativeAcceptedPrecisionFloor": 0.9518716577540107,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.48756218905472637
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.17597173144876324
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7857142857142857
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6635514018691588
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3316831683168317
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5468277945619335
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          18,
+          1,
+          25
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1781,
+          "incorrectMaterial": 2,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 303,
+          "marks": 40,
+          "precision": 0.9988782950084127,
+          "coverage": 0.6881512929370899,
+          "correctCoverage": 0.6873793901968352,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.23783359497645212,
+          "conservativeAcceptedPrecisionFloor": 0.8537871524448706,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8159203980099502
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5561837455830388
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 1.0
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9369158878504673
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.5148514851485149
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.9395770392749244
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          18,
+          1,
+          50
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1864,
+          "incorrectMaterial": 3,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 407,
+          "marks": 40,
+          "precision": 0.998393144081414,
+          "coverage": 0.7205712080277885,
+          "correctCoverage": 0.7194133539174065,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.3194662480376766,
+          "conservativeAcceptedPrecisionFloor": 0.8197009674582234,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8557213930348259
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5802120141342756
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 1.0
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9836448598130841
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.5792079207920792
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.9637462235649547
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          18,
+          1,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1877,
+          "incorrectMaterial": 8,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 421,
+          "marks": 40,
+          "precision": 0.9957559681697613,
+          "coverage": 0.727518332690081,
+          "correctCoverage": 0.7244307217290621,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.3304552590266876,
+          "conservativeAcceptedPrecisionFloor": 0.8139635732870771,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5802120141342756
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 1.0
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9836448598130841
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.5891089108910891
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.9637462235649547
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          18,
+          3,
+          10
+        ],
+        "safety": true,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 888,
+          "incorrectMaterial": 0,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 45,
+          "marks": 40,
+          "precision": 1.0,
+          "coverage": 0.3427248166730992,
+          "correctCoverage": 0.3427248166730992,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.03532182103610675,
+          "conservativeAcceptedPrecisionFloor": 0.9517684887459807,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.48756218905472637
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.17597173144876324
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 0.7857142857142857
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.6635514018691588
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.3217821782178218
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.5468277945619335
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          18,
+          3,
+          25
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1776,
+          "incorrectMaterial": 2,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 303,
+          "marks": 40,
+          "precision": 0.9988751406074241,
+          "coverage": 0.6862215360864531,
+          "correctCoverage": 0.6854496333461984,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.23783359497645212,
+          "conservativeAcceptedPrecisionFloor": 0.8534358481499279,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8159203980099502
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5561837455830388
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 1.0
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9369158878504673
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.4900990099009901
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.9395770392749244
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          18,
+          3,
+          50
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1858,
+          "incorrectMaterial": 3,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 407,
+          "marks": 40,
+          "precision": 0.9983879634605051,
+          "coverage": 0.7182554998070243,
+          "correctCoverage": 0.7170976456966422,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.3194662480376766,
+          "conservativeAcceptedPrecisionFloor": 0.8192239858906526,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.8557213930348259
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5802120141342756
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 1.0
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9836448598130841
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.5495049504950495
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.9637462235649547
+            }
+          ]
+        }
+      },
+      {
+        "params": [
+          18,
+          3,
+          100
+        ],
+        "safety": false,
+        "metrics": {
+          "material": 2591,
+          "unsupported": 136,
+          "unassessed": 1274,
+          "correct": 1870,
+          "incorrectMaterial": 8,
+          "falseUnsupported": 0,
+          "acceptedUnassessed": 421,
+          "marks": 40,
+          "precision": 0.9957401490947817,
+          "coverage": 0.7248166730991895,
+          "correctCoverage": 0.7217290621381706,
+          "knownUnsupportedFalseAccept": 0.0,
+          "unassessedAcceptedFraction": 0.3304552590266876,
+          "conservativeAcceptedPrecisionFloor": 0.8133971291866029,
+          "mixedUnsupportedFalseAccept": 0.0,
+          "classes": [
+            {
+              "class": "wood",
+              "n": 201,
+              "recall": 0.9104477611940298
+            },
+            {
+              "class": "stone",
+              "n": 1415,
+              "recall": 0.5802120141342756
+            },
+            {
+              "class": "vegetation",
+              "n": 14,
+              "recall": 1.0
+            },
+            {
+              "class": "cloth",
+              "n": 428,
+              "recall": 0.9836448598130841
+            },
+            {
+              "class": "metal",
+              "n": 202,
+              "recall": 0.5544554455445545
+            },
+            {
+              "class": "ceramic",
+              "n": 331,
+              "recall": 0.9637462235649547
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
