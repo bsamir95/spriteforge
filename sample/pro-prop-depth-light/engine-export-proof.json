@@ -1,0 +1,105 @@
+{
+  "scope": "Actual SDK existing Godot/Phaser Scene Editor export packages, decoded pixels and collision metadata verified. No actual engine playback or dynamic lights in this source-only pilot.",
+  "nativeTerrainMode": "tilemap",
+  "mapSize": [
+    384,
+    320
+  ],
+  "tileSize": 32,
+  "manifestParity": true,
+  "terrainFilesExact": true,
+  "allSourceStateExact": true,
+  "godotPreviewNativeExact": true,
+  "packages": {
+    "godot": {
+      "zipBytes": 138402,
+      "sha256": "d76734f2befecaec0bf8cee4f5a0d2d2c71c66793c587e130f8f025a24a761e3"
+    },
+    "phaser": {
+      "zipBytes": 463204,
+      "sha256": "635cd6acdd5447d7419f74f70dbf37028430cedee40e3ab6bff0105cb7d58582"
+    }
+  },
+  "rows": [
+    {
+      "target": "godot",
+      "slug": "stone-water-trough",
+      "rgbaSha256": "c51e9806f22f050140f9d79e96a581d0934887fb24a14c06ac2b0e44ba66a6f8",
+      "width": 62,
+      "height": 42,
+      "anchor": [
+        31,
+        32
+      ],
+      "collisionFootprints": [
+        {
+          "dx": 0,
+          "dy": -4,
+          "width": 42,
+          "height": 8
+        }
+      ],
+      "rgbaExact": true
+    },
+    {
+      "target": "godot",
+      "slug": "seedling-coldframe",
+      "rgbaSha256": "aefab1e1aa2907780a33a6708b11e6de343cc385f378e493668e3df03e626331",
+      "width": 64,
+      "height": 50,
+      "anchor": [
+        31,
+        40
+      ],
+      "collisionFootprints": [
+        {
+          "dx": 0,
+          "dy": -4,
+          "width": 44,
+          "height": 8
+        }
+      ],
+      "rgbaExact": true
+    },
+    {
+      "target": "phaser",
+      "slug": "stone-water-trough",
+      "rgbaSha256": "c51e9806f22f050140f9d79e96a581d0934887fb24a14c06ac2b0e44ba66a6f8",
+      "width": 62,
+      "height": 42,
+      "anchor": [
+        31,
+        32
+      ],
+      "collisionFootprints": [
+        {
+          "dx": 0,
+          "dy": -4,
+          "width": 42,
+          "height": 8
+        }
+      ],
+      "rgbaExact": true
+    },
+    {
+      "target": "phaser",
+      "slug": "seedling-coldframe",
+      "rgbaSha256": "aefab1e1aa2907780a33a6708b11e6de343cc385f378e493668e3df03e626331",
+      "width": 64,
+      "height": 50,
+      "anchor": [
+        31,
+        40
+      ],
+      "collisionFootprints": [
+        {
+          "dx": 0,
+          "dy": -4,
+          "width": 44,
+          "height": 8
+        }
+      ],
+      "rgbaExact": true
+    }
+  ]
+}
