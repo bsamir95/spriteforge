@@ -28,3 +28,7 @@ node --test tests/drawing-ink.test.js tests/drawing-path.test.js tests/editable-
 1× və 4× lövhələr ayrıca baxıldı: daş, taxta və şifer materialları ayırd edilir, sütunların hündürlüyü və səth istiqaməti oxunur. Nişin maili dam forması əhval yaradır, amma fundamentin simmetriyası və konturun vahid qalınlığı müəyyən qədər mexaniki görünür. Bazaltın şaquli üzləri bir-birinə yaxın olduğundan böyük səhnədə təkrar ritmi hələ yoxlanmalıdır. Nəticə texniki olaraq sağlam, stil baxımından tutarlı bir alət sınağıdır; premium iddiası və müstəqil bədii bal verilmir. Oyun mühərrikində runtime/collision testi bu dar sınağın tərkib hissəsi deyil.
 
 Yeni core funksiyasının lazım olduğunu sübut edən xəta bu ssenaridə tapılmadı. Mövcud alətlərlə məqsədə çatıldığı üçün core, runtime, API, default üslub, versiya və əvvəlki aktivlər dəyişdirilmədi.
+
+### Müstəqil vizual QA
+
+Native 1× və nearest-neighbor 4× üzrə ayrı bədii baxış: niş **7.5/10**, bazalt **7.8/10**. Nişin damı və pilləli bazası oxunur, amma damın şifer materialı və perspektiv dərinliyi daha aydın ola bilər. Bazaltın işıqlı üst səthi və kölgəli şaquli fasetlər həcmi göstərir; oxşar sütun zirvələri və hamar iri səthlər hələ cilalanmış görünüş verir. Oyunda ölçü/üslub uyğunluğu ayrıca yoxlanmamışdır. Bu, alət istifadəsi və bədii pilot sübutudur; 8.5+ reward verilmir.
