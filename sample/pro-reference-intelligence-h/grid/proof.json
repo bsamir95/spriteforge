@@ -1,0 +1,100 @@
+[
+  {
+    "name": "cottage",
+    "input": [
+      123,
+      72
+    ],
+    "native": [
+      40,
+      34
+    ],
+    "legacy": "abstain",
+    "legacyPreparedBounds": {
+      "x": 0,
+      "y": 5,
+      "w": 40,
+      "h": 23
+    },
+    "candidate": {
+      "scale": 3,
+      "scaleY": 2,
+      "phaseX": 1,
+      "phaseY": 1,
+      "crop": {
+        "x": 1,
+        "y": 3,
+        "width": 120,
+        "height": 68
+      },
+      "nativeWidth": 40,
+      "nativeHeight": 34,
+      "transparentPadding": {
+        "left": 1,
+        "top": 3,
+        "right": 2,
+        "bottom": 1,
+        "discardedPixels": 696
+      }
+    },
+    "rgbAlphaExact": true,
+    "sourceSha256": "3ada562819fb580a41c065138c7e5d13e705bd47b524045e9c9d59d3622b1193",
+    "nativeSha256": "952e1bf7e73216821f4fe29898ac4360d4ecbcf17b393e5a7fadf20e20ae82a5",
+    "legacyChangedPixels": 634,
+    "styleUnchanged": true,
+    "portableReopenExact": true,
+    "oneUndo": true
+  },
+  {
+    "name": "plant",
+    "input": [
+      48,
+      133
+    ],
+    "native": [
+      22,
+      26
+    ],
+    "legacy": "abstain",
+    "legacyPreparedBounds": {
+      "x": 6,
+      "y": 0,
+      "w": 9,
+      "h": 26
+    },
+    "candidate": {
+      "scale": 2,
+      "scaleY": 5,
+      "phaseX": 1,
+      "phaseY": 1,
+      "crop": {
+        "x": 3,
+        "y": 1,
+        "width": 44,
+        "height": 130
+      },
+      "nativeWidth": 22,
+      "nativeHeight": 26,
+      "transparentPadding": {
+        "left": 3,
+        "top": 1,
+        "right": 1,
+        "bottom": 2,
+        "discardedPixels": 664
+      }
+    },
+    "rgbAlphaExact": true,
+    "sourceSha256": "5474499b166153fd7419c9c082f25fa0bb5f7d6d2246f5bafaa4b6c3e6a502a6",
+    "nativeSha256": "9b7ab6a7af76e25185d004df869ca368451012e17f126013a81b7aa4dac9d328",
+    "legacyChangedPixels": 246,
+    "styleUnchanged": true,
+    "portableReopenExact": true,
+    "oneUndo": true
+  },
+  {
+    "name": "mixed-local-scales",
+    "legacy": "abstain",
+    "rectangular": "abstain",
+    "sourceSha256": "c2368683ba5fda05e22c817202dc01db6727a31e8e45519706e09ec4d1caf152"
+  }
+]

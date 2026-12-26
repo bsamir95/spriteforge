@@ -234,8 +234,19 @@ const rootedAnimationAdditions={
 const rootedAnimationGrowth=7*55
 const sharedIslandGrowth=2*257+134
 const silhouetteGrowth=2*53+252
+const rectangularGridAdditions={
+ 'pixel_refinement.grid_inspect':'8557270c00f491ca6ca9772a4908b9925e99070c5d9a132b218ecc5038dd62e7',
+ 'pixel_refinement.grid_preview':'ddae3c2fa32a4b1ef1da0c9c6a9daeac00e58fad82820e0657d166d736847ef4',
+ 'pixel_refinement.grid_create_copy':'1688886e042ebe317582861e1a921066e2f0f60863a1f463101ed432131ff557',
+}
+const rectangularGridGrowth=40+2*53
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(rectangularGridAdditions,x.name)){
+  assert.equal(hash(schema),rectangularGridAdditions[x.name]);const bytes=Buffer.byteLength(JSON.stringify(schema))
+  if(x.name.endsWith('inspect')){assert.deepEqual(schema.properties.includeRectangular,{type:'boolean'});assert.ok(!schema.required?.includes('includeRectangular'));delete schema.properties.includeRectangular;assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),40)}
+  else {const c=schema.properties.candidate;assert.deepEqual(c.properties.scaleY,{type:'integer',minimum:2,maximum:16});assert.ok(!c.required.includes('scaleY'));delete c.properties.scaleY;assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),53)}
+ }
  if(Object.hasOwn(rootedAnimationAdditions,x.name)){
   assert.equal(hash(schema),rootedAnimationAdditions[x.name])
   const anim=schema.properties.scene.properties.props.items.properties.animation
@@ -618,7 +629,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth+silhouetteGrowth),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth+silhouetteGrowth+rectangularGridGrowth),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

@@ -37,21 +37,21 @@ function inspect(image){
    content:visiblePixels?{minX,minY,maxX,maxY}:null}
 }
 const alignedAxis=(coords,k)=>coords.every(n=>mod(n,k)===mod(coords[0],k))
-function candidate(c,xs,ys,k,w,h){
- if(!alignedAxis(xs,k)||!alignedAxis(ys,k))return null
- const phaseX=mod(xs[0],k),phaseY=mod(ys[0],k)
+function candidate(c,xs,ys,k,w,h,ky=k){
+ if(!alignedAxis(xs,k)||!alignedAxis(ys,ky))return null
+ const phaseX=mod(xs[0],k),phaseY=mod(ys[0],ky)
  // Enclose all nontransparent pixels in whole blocks on the phase lattice.
  // A clipped nontransparent block is ineligible, even if its visible part
  // appears uniform. Removed padding is transparent by proof.
- const x=c.minX-mod(c.minX-phaseX,k),y=c.minY-mod(c.minY-phaseY,k)
- const right=c.maxX+1+mod(phaseX-c.maxX-1,k),bottom=c.maxY+1+mod(phaseY-c.maxY-1,k)
+ const x=c.minX-mod(c.minX-phaseX,k),y=c.minY-mod(c.minY-phaseY,ky)
+ const right=c.maxX+1+mod(phaseX-c.maxX-1,k),bottom=c.maxY+1+mod(phaseY-c.maxY-1,ky)
  if(x<0||y<0||right>w||bottom>h)return null
  const width=right-x,height=bottom-y
- if(width/k<3||height/k<3)return null
- return {scale:k,phaseX,phaseY,crop:{x,y,width,height},nativeWidth:width/k,nativeHeight:height/k,
+ if(width/k<3||height/ky<3)return null
+ return {scale:k,...(ky!==k?{scaleY:ky}:{}),phaseX,phaseY,crop:{x,y,width,height},nativeWidth:width/k,nativeHeight:height/ky,
    transparentPadding:{left:x,top:y,right:w-right,bottom:h-bottom,discardedPixels:w*h-width*height}}
 }
-function diagnose(image){
+function diagnose(image,{includeRectangular=false}={}){
  const {w,h}=input(image),r=inspect(image),{content,xs,ys,evidence}=r
  const base={width:w,height:h,evidence,candidates:[]}
  if(!content)return {...r,result:{...base,status:'abstain',reason:'empty-image'}}
@@ -65,12 +65,20 @@ function diagnose(image){
   const item=candidate(content,xs,ys,k,w,h)
   if(item)candidates.push(item)
  }
- candidates.sort((a,b)=>b.scale-a.scale)
+ // Optional exact rectangular screenshot correction. Both axes must be
+ // independently supported integer lattices. No approximate or one-axis fit.
+ if(includeRectangular){
+  for(let kx=2;kx<=16;kx++)for(let ky=2;ky<=16;ky++)if(kx!==ky){
+   const item=candidate(content,xs,ys,kx,w,h,ky)
+   if(item)candidates.push(item)
+  }
+ }
+ candidates.sort((a,b)=>b.scale*(b.scaleY??b.scale)-a.scale*(a.scaleY??a.scale)||b.scale-a.scale)
  if(!candidates.length)return {...r,result:{...base,status:'abstain',reason:'no-exact-grid'}}
  return {...r,result:{...base,candidates,status:candidates.length===1?'candidate':'ambiguous',
    reason:candidates.length===1?'one-exact-grid':'multiple-exact-grid-scales'}}
 }
-export function detectNativePixelGrid(image){return diagnose(image).result}
+export function detectNativePixelGrid(image,options){return diagnose(image,options).result}
 
 // Require an explicit reviewed lattice. Recalculate against the supplied
 // source; verify every canonical source RGBA pixel is recovered by exact
@@ -78,18 +86,21 @@ export function detectNativePixelGrid(image){return diagnose(image).result}
 export function unzoomExactPixelGrid(image,chosen){
  check(chosen&&Number.isInteger(chosen.scale)&&Number.isInteger(chosen.phaseX)&&Number.isInteger(chosen.phaseY),
   'Choose a reviewed exact grid scale and X/Y phases')
- const {pixels,result}=diagnose(image)
- const c=result.candidates.find(v=>v.scale===chosen.scale&&v.phaseX===chosen.phaseX&&v.phaseY===chosen.phaseY)
+ check(chosen.scaleY===undefined||(Number.isInteger(chosen.scaleY)&&chosen.scaleY!==chosen.scale),
+  'Rectangular recovery requires a different explicit Y scale')
+ const {pixels,result}=diagnose(image,{includeRectangular:chosen.scaleY!==undefined})
+ const c=result.candidates.find(v=>v.scale===chosen.scale&&v.scaleY===chosen.scaleY&&v.phaseX===chosen.phaseX&&v.phaseY===chosen.phaseY)
  check(c,'Chosen pixel grid is no longer an exact supported candidate')
  const {w,h}=image,{scale:k,crop,nativeWidth,nativeHeight}=c
+ const ky=c.scaleY??k
  const native=bitmap(nativeWidth,nativeHeight)
  for(let y=0;y<nativeHeight;y++)for(let x=0;x<nativeWidth;x++){
-  const source=(crop.y+y*k)*w+crop.x+x*k
+  const source=(crop.y+y*ky)*w+crop.x+x*k
   native.data.writeUInt32BE(pixels[source],(y*nativeWidth+x)*4)
  }
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const inCrop=x>=crop.x&&x<crop.x+crop.width&&y>=crop.y&&y<crop.y+crop.height
-  const reconstructed=inCrop?native.data.readUInt32BE((Math.floor((y-crop.y)/k)*nativeWidth+Math.floor((x-crop.x)/k))*4):0
+  const reconstructed=inCrop?native.data.readUInt32BE((Math.floor((y-crop.y)/ky)*nativeWidth+Math.floor((x-crop.x)/k))*4):0
   check(reconstructed===pixels[y*w+x],'Exact RGBA reconstruction failed; no unzoom output')
  }
  return {image:native,candidate:c,evidence:result.evidence,sourceWidth:w,sourceHeight:h,canonicalReconstructionExact:true}
