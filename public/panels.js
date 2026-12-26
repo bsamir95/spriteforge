@@ -1,3 +1,4 @@
+import {rasterClipboardLayer,decodeBytes,selectionAlpha,selectedArtwork,targetPlacement,artworkPasteSteps} from './raster-clipboard.js'
 import { projectFileLimit } from './project-file-limits.js'
 import { frameArtworkCopyPlan } from './frame-artwork-copy.js'
 import {openMaterialBrushStudio,supportsMaterialBrushStudio} from './material-brush-studio.js'
@@ -2366,8 +2367,49 @@ export async function panelAction(key, v, el) {
       }
       return
     }
+    case 'copySelectedRaster': {
+      const version=s.version,projectId=s.projectId,nonce=++s.rasterCopyNonce
+      if(!rasterClipboardLayer(a,l)||!a.hasSelection)throw Error(t('Choose an aligned static raster layer and select its pixels.'))
+      const args={projectId,assetId:id,expectedVersion:version,frame:0}
+      const [source,mask]=await Promise.all([
+        api('canvas.read_region',{...args,layerId:l.id,x:0,y:0,width:a.width,height:a.height}),
+        api('render.preview',{...args,selection:true}),
+      ])
+      const artwork=selectedArtwork(decodeBytes(source.result.rgba),await selectionAlpha(mask.result.data,a.width,a.height),a.width,a.height)
+      if(s.projectId!==projectId||s.version!==version||s.id!==id||s.layer!==l.id||s.rasterCopyNonce!==nonce)
+        throw Error(t('Source changed. Copy the selection again.'))
+      s.rasterClipboard={...artwork,projectId,sourceId:id,sourceName:a.name,layerName:l.name}
+      toast(t('Copied {count} native pixels to the local editor clipboard.',{count:artwork.pixels}))
+      return
+    }
+    case 'pasteSelectedRaster': {
+      const c=s.rasterClipboard,projectId=s.projectId,version=s.version
+      if(!c||c.projectId!==projectId||c.sourceId===id)throw Error(t('Copy selected pixels from another sprite in this project first.'))
+      if(!rasterClipboardLayer(a,l,{target:true}))throw Error(t('Paste requires an aligned unlocked static raster layer, without active selection or protected areas.'))
+      if(c.w>a.width||c.h>a.height)throw Error(t('The copied pixels must fit entirely inside the target canvas.'))
+      const sourceLabel=c.sourceName+' / '+c.layerName+' · '+c.w+' × '+c.h+' · '+c.pixels+' px'
+      return dialog('Paste copied pixels','clipboard',
+        '<p>'+esc(sourceLabel)+'</p><p>'+esc(a.name+' / '+l.name)+'</p>'+
+        info('Local editor clipboard · same project only. Only selected visible source pixels are placed on the active layer. Transparent holes and all other layers stay unchanged. Existing visible pixels are never overwritten.')+
+        split(num('x','Left · px',Math.min(c.x,a.width-c.w),0,a.width-c.w),num('y','Top · px',Math.min(c.y,a.height-c.h),0,a.height-c.h)),
+        'Paste',async ({x,y})=>{
+          if(s.projectId!==projectId||s.version!==version||s.id!==id||s.layer!==l.id||s.rasterClipboard!==c)
+            throw Error(t('Target changed. Reopen Paste copied pixels.'))
+          targetPlacement(c,a,x,y)
+          const {result}=await api('canvas.read_region',{projectId,assetId:id,layerId:l.id,frame:0,x,y,width:c.w,height:c.h,expectedVersion:version})
+          const steps=artworkPasteSteps(c,decodeBytes(result.rgba),a,l,x,y,st)
+          if(s.projectId!==projectId||s.version!==version||s.id!==id||s.layer!==l.id||s.rasterClipboard!==c)
+            throw Error(t('Target changed. Reopen Paste copied pixels.'))
+          const message=t('Pasted {count} native pixels. One Undo restores the target layer.',{count:c.pixels})
+          return steps.length===1
+            ?change(steps[0].tool,{...steps[0].args,projectId,expectedVersion:version},false,message)
+            :change('workflow.batch',{steps,projectId,expectedVersion:version},false,message)
+        })
+    }
     case 'selectionOptions':
       return menu(el, [
+        ...(rasterClipboardLayer(a,l)&&a.hasSelection?[['copySelectedRaster','copy','Copy selected pixels']]:[]),
+        ...(s.rasterClipboard?.projectId===s.projectId&&s.rasterClipboard.sourceId!==id?[['pasteSelectedRaster','clipboard','Paste copied pixels']]:[]),
         ['selectMode:rectangle', 'square-dashed', 'Rectangle'],
         ['selectMode:lasso', 'scan', 'Freehand lasso'],
         ['selectMode:ellipse', 'circle-dashed', 'Ellipse'],

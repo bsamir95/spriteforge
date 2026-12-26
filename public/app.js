@@ -54,6 +54,8 @@ export const s = {
   tabs: linked ? [linked] : ['cottage', 'oak', 'campfire'],
   layer: null,
   frame: 0,
+  rasterClipboard: null,
+  rasterCopyNonce: 0,
   frameSelection: new Set(),
   frameSelectionMode: false,
   frameAnchor: null,
@@ -194,6 +196,8 @@ export async function switchProject(id) {
   s.rigSelection = null
   s.rigOperation = 'move'
   s.rigChain = null
+  s.rasterClipboard = null
+  ++s.rasterCopyNonce
   s.projectId = id
   s.tabs = []
   s.id = null

@@ -1,0 +1,26 @@
+Focused tests: raster clipboard, existing selection/guard/discovery (13 total)
+✔ named mask stays reusable after project round trip; native contrast and palette respect the same canvas pixels (879.345195ms)
+✔ selection entirely protected cannot write; remove and Undo independently restore protection (298.720364ms)
+✔ portable import rejects missing and semantically malformed protection blobs (287.767339ms)
+✔ selected fractional alpha and crop, exact visible RGB, holes and native raw bytes untouched by one atomic paste; undo/redo and reopen (969.726914ms)
+✔ unsupported target layers, active selection, protection, masks, overlap, clipping and palette lock reject before any write (4.475128ms)
+✔ SDK and REST support clipped shape addition/subtraction, one Undo per edit and deterministic replay (1274.404017ms)
+✔ native lasso add/subtract keeps existing mask semantics and supports Undo (556.613148ms)
+✔ trim selection by composite alpha on the requested frame, with one Undo and explicit empty result (992.350176ms)
+✔ CLI, REST, SDK and compact lean MCP trim the same mask and undo without changing art (2991.097718ms)
+✔ e9f24c2 baseline plus reviewed optional fields: every prior registered ID, schema, annotation, effect and full/compact startup retained (5775.206534ms)
+✔ legacy exact, filter, keyword, pagination and no-match responses stay unchanged (476.045983ms)
+✔ curated workflow intent returns actual exact tools, filters and pages without unrelated fallback (153.751269ms)
+✔ agent intent discovery parity: actual SDK, CLI, REST, compact lean MCP; read-only project state (4506.856135ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15622.913045
+
+Actual Chromium (EN1440 / AZ390):
+PASS 1440 EN 484 native window pixels, one atomic paste and Undo/Redo
+PASS 390 AZ 484 native window pixels, one atomic paste and Undo/Redo
