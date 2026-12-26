@@ -1,0 +1,380 @@
+{
+  "baseFile": "sample/asset-production-pro/pilot2/willow-market.spriteforge",
+  "baseSha256": "e2eec2b7935c331bfa6e8fb8162d7e9792227e4697a2d89ac33ffd0f39f825aa",
+  "nativeSize": [
+    384,
+    320
+  ],
+  "scale": 1,
+  "tileSize": 32,
+  "scenes": [
+    {
+      "key": "all-seven",
+      "assetId": "4806eff2-c10",
+      "exactNativeExportProps": 12,
+      "exactImportedProps": 9,
+      "terrainExact": true,
+      "previewSha256": "81a38241a8cb9b7a18a87d71146d48147e70378053503cff13394c55e88bd3ee",
+      "propPlacements": [
+        {
+          "assetId": "fa17ee5d-a50",
+          "anchor": [
+            50,
+            81
+          ],
+          "collision": {
+            "width": 64,
+            "height": 24
+          },
+          "x": 50,
+          "y": 111
+        },
+        {
+          "assetId": "99b88632-91e",
+          "anchor": [
+            58,
+            71
+          ],
+          "collisionFootprints": [
+            {
+              "dx": -22,
+              "dy": 0,
+              "width": 43,
+              "height": 24
+            },
+            {
+              "dx": 21,
+              "dy": 0,
+              "width": 43,
+              "height": 24
+            }
+          ],
+          "x": 183,
+          "y": 122
+        },
+        {
+          "assetId": "94238996-ee6",
+          "anchor": [
+            56,
+            85
+          ],
+          "collisionFootprints": [
+            {
+              "dx": -20,
+              "dy": 0,
+              "width": 40,
+              "height": 24
+            },
+            {
+              "dx": 20,
+              "dy": 0,
+              "width": 40,
+              "height": 24
+            }
+          ],
+          "x": 309,
+          "y": 127
+        },
+        {
+          "assetId": "d90ae8e5-e98",
+          "x": 146,
+          "y": 210,
+          "collision": {
+            "width": 30,
+            "height": 24
+          },
+          "anchor": [
+            26,
+            50
+          ]
+        },
+        {
+          "assetId": "b658961a-b51",
+          "x": 319,
+          "y": 237,
+          "collisionFootprints": [
+            {
+              "dx": -18,
+              "dy": -1,
+              "width": 22,
+              "height": 8
+            },
+            {
+              "dx": 18,
+              "dy": -1,
+              "width": 18,
+              "height": 8
+            }
+          ],
+          "anchor": [
+            32,
+            55
+          ]
+        },
+        {
+          "assetId": "0ea42091-ebe",
+          "x": 27,
+          "y": 292,
+          "collision": {
+            "width": 28,
+            "height": 17
+          },
+          "anchor": [
+            20,
+            25
+          ]
+        },
+        {
+          "assetId": "b5fba391-b81",
+          "anchor": [
+            37,
+            69
+          ],
+          "collision": {
+            "width": 9,
+            "height": 7
+          },
+          "x": 43,
+          "y": 231
+        },
+        {
+          "assetId": "f5c506a9-076",
+          "anchor": [
+            25,
+            71
+          ],
+          "collision": {
+            "width": 5,
+            "height": 6
+          },
+          "x": 102,
+          "y": 305
+        },
+        {
+          "assetId": "43235ab6-c8d",
+          "anchor": [
+            19,
+            69
+          ],
+          "collision": {
+            "width": 7,
+            "height": 6
+          },
+          "x": 345,
+          "y": 305
+        },
+        {
+          "assetId": "355c5f4a-bd2",
+          "anchor": [
+            32,
+            55
+          ],
+          "collision": {
+            "width": 8,
+            "height": 7
+          },
+          "x": 226,
+          "y": 299
+        },
+        {
+          "assetId": "260c7f5a-b4a",
+          "anchor": [
+            16,
+            29
+          ],
+          "x": 81,
+          "y": 164
+        },
+        {
+          "assetId": "8eebcbe9-787",
+          "anchor": [
+            12,
+            30
+          ],
+          "x": 208,
+          "y": 179
+        }
+      ]
+    },
+    {
+      "key": "native-comparison",
+      "assetId": "d908c018-dd3",
+      "exactNativeExportProps": 12,
+      "exactImportedProps": 7,
+      "terrainExact": true,
+      "previewSha256": "457036df56cf144e1a30783cf2d8b92005778954341047b46d2419034c638dda",
+      "propPlacements": [
+        {
+          "assetId": "b004bb3c-bbc",
+          "x": 83,
+          "y": 112,
+          "collision": {
+            "width": 64,
+            "height": 32
+          },
+          "anchor": [
+            42,
+            84
+          ]
+        },
+        {
+          "assetId": "fa17ee5d-a50",
+          "anchor": [
+            50,
+            81
+          ],
+          "collision": {
+            "width": 64,
+            "height": 24
+          },
+          "x": 190,
+          "y": 123
+        },
+        {
+          "assetId": "94238996-ee6",
+          "anchor": [
+            56,
+            85
+          ],
+          "collisionFootprints": [
+            {
+              "dx": -20,
+              "dy": 0,
+              "width": 40,
+              "height": 24
+            },
+            {
+              "dx": 20,
+              "dy": 0,
+              "width": 40,
+              "height": 24
+            }
+          ],
+          "x": 311,
+          "y": 132
+        },
+        {
+          "assetId": "d90ae8e5-e98",
+          "x": 146,
+          "y": 210,
+          "collision": {
+            "width": 30,
+            "height": 24
+          },
+          "anchor": [
+            26,
+            50
+          ]
+        },
+        {
+          "assetId": "73efa1a1-22c",
+          "x": 46,
+          "y": 235,
+          "collision": {
+            "width": 10,
+            "height": 12
+          },
+          "anchor": [
+            32,
+            70
+          ]
+        },
+        {
+          "assetId": "b658961a-b51",
+          "x": 319,
+          "y": 237,
+          "collisionFootprints": [
+            {
+              "dx": -18,
+              "dy": -1,
+              "width": 22,
+              "height": 8
+            },
+            {
+              "dx": 18,
+              "dy": -1,
+              "width": 18,
+              "height": 8
+            }
+          ],
+          "anchor": [
+            32,
+            55
+          ]
+        },
+        {
+          "assetId": "0ea42091-ebe",
+          "x": 27,
+          "y": 292,
+          "collision": {
+            "width": 28,
+            "height": 17
+          },
+          "anchor": [
+            20,
+            25
+          ]
+        },
+        {
+          "assetId": "43235ab6-c8d",
+          "anchor": [
+            19,
+            69
+          ],
+          "collision": {
+            "width": 7,
+            "height": 6
+          },
+          "x": 345,
+          "y": 305
+        },
+        {
+          "assetId": "f5c506a9-076",
+          "anchor": [
+            25,
+            71
+          ],
+          "collision": {
+            "width": 5,
+            "height": 6
+          },
+          "x": 93,
+          "y": 305
+        },
+        {
+          "assetId": "355c5f4a-bd2",
+          "anchor": [
+            32,
+            55
+          ],
+          "collision": {
+            "width": 8,
+            "height": 7
+          },
+          "x": 225,
+          "y": 299
+        },
+        {
+          "assetId": "260c7f5a-b4a",
+          "anchor": [
+            16,
+            29
+          ],
+          "x": 81,
+          "y": 164
+        },
+        {
+          "assetId": "8eebcbe9-787",
+          "anchor": [
+            12,
+            30
+          ],
+          "x": 208,
+          "y": 179
+        }
+      ]
+    }
+  ],
+  "originalSceneStyleAndAssetsUnchanged": true,
+  "exactReopenedScenes": 2
+}
