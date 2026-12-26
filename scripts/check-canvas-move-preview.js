@@ -24,7 +24,15 @@ try{
  await api('draw.set_pixel',{assetId,layerId,x:8,y:10,color:'#20c0d080'});await api('draw.set_pixel',{assetId,layerId,x:9,y:10,color:'#20c0d080'});await draw(layerId,20,18,'#56c358')
  const {result:{layerId:upper}}=await api('layer.create',{assetId,name:'Upper'})
  await draw(upper,13,13,'#ffe38a',1)
- const ready=()=>page.waitForFunction(()=>{const c=document.querySelector('#canvas');return c?.dataset.url&&c.dataset.ready===c.dataset.url})
+ // The previous URL can still be marked ready while a mutation's new
+ // image is being scheduled. Wait for the actual asset/frame/version-specific
+ // URL (including playback's presented stamp), not for a self-equal old URL.
+ const ready=()=>page.waitForFunction(async()=>{
+  const a=await import('/app.js'),c=document.querySelector('#canvas')
+  if(!a.asset()||!c)return false
+  const expected=a.preview(a.s.id,a.s.frame,a.s.mode==='animation'&&a.s.solo?a.s.layer:'')
+  return c.dataset.url===expected&&c.dataset.ready===expected&&c.dataset.presented===expected
+ })
  const wait=tool=>page.waitForResponse(r=>r.url().endsWith('/api/call')&&r.request().postDataJSON()?.tool===tool)
  const version=async pending=>{const r=await(await pending).json();assert.ok(r.ok,r.error?.message);await page.waitForFunction(v=>import('/app.js').then(a=>a.s.version===v),r.version);await ready();return r.version}
  const pixels=selector=>page.locator(selector).evaluate(c=>[...c.getContext('2d').getImageData(0,0,c.width,c.height).data])
