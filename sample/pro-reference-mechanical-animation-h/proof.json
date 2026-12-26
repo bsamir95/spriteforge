@@ -1,0 +1,226 @@
+{
+  "scope": "original native winding station; reviewed visible parts only; moving spokes, fixed rim light and axle; no full mechanism physics/hidden surface inference",
+  "assetId": "9cc54ed4-244",
+  "sourceId": "078855f1-9b8",
+  "pivot": [
+    47,
+    24
+  ],
+  "anchor": [
+    36,
+    59
+  ],
+  "layerIds": [
+    "e4a32783-282",
+    "00356226-f39",
+    "50d72686-00b",
+    "fef70932-acf"
+  ],
+  "reviewParts": [
+    {
+      "name": "Moving spokes",
+      "source": "mask",
+      "maskSha256": "a09756ce7e145605a42eec051d605dcd62d5564d85e0952135f3a139a37afc2a",
+      "pixels": 328,
+      "bounds": {
+        "x": 31,
+        "y": 8,
+        "w": 32,
+        "h": 31
+      }
+    },
+    {
+      "name": "Fixed rim lighting",
+      "source": "mask",
+      "maskSha256": "664b295c7701c4d64a9840049bac3564858b5d9edef5f0b5eea97980c5562015",
+      "pixels": 485,
+      "bounds": {
+        "x": 27,
+        "y": 4,
+        "w": 42,
+        "h": 42
+      }
+    },
+    {
+      "name": "Front axle cap",
+      "source": "mask",
+      "maskSha256": "24afa1e64aec6107b93d0254bb4e2af18d500a48b358a54925ed32ad8de64286",
+      "pixels": 49,
+      "bounds": {
+        "x": 43,
+        "y": 20,
+        "w": 9,
+        "h": 9
+      }
+    }
+  ],
+  "sourceUnchanged": true,
+  "sourceFrameUnchanged": true,
+  "exactIsolatedSourceParts": 4,
+  "fixedLayerChecks": 24,
+  "actualManualEditIndependent": true,
+  "portableReopenExact": true,
+  "sdkFrames": 9,
+  "exports": {
+    "godot": {
+      "clips": 2,
+      "frames": 9
+    },
+    "phaser": {
+      "clips": 2,
+      "frames": 9
+    }
+  },
+  "frames": [
+    {
+      "index": 1,
+      "angle": 0,
+      "ms": 110,
+      "compositeSha": "0256395ff9cd0e7813ad45c6132b5ca749b5e459d6fe160c832645ca6758f9a5",
+      "rotorSha": "cc26e8d0e556b48c69b4e0b70375b2e549264638ca619f9bcf1d1025af8eafa5",
+      "fixedAxleCenter": [
+        226,
+        183,
+        101,
+        255
+      ],
+      "movingOpaque": 328,
+      "markerPixels": 5,
+      "wheelComponents": 1
+    },
+    {
+      "index": 2,
+      "angle": 45,
+      "ms": 110,
+      "compositeSha": "b986e3d331f6993fba31e2551e52af4c9a11d69fbf2a54873f11d2a7327b765b",
+      "rotorSha": "d3f6d0ac5d46933b31f96d3b6fe072ad569c2f7c7bde8dff18ac15ba7423b11e",
+      "fixedAxleCenter": [
+        226,
+        183,
+        101,
+        255
+      ],
+      "movingOpaque": 338,
+      "markerPixels": 4,
+      "wheelComponents": 1
+    },
+    {
+      "index": 3,
+      "angle": 90,
+      "ms": 110,
+      "compositeSha": "28ffabbb70272689fac92808cfc6a3f617abcfbd31a7d68583b6e974f727c27b",
+      "rotorSha": "4bebf17abf2cdb8e364bd4ae60d22264cea26b7cfa9ef1690957f67e116b2da0",
+      "fixedAxleCenter": [
+        226,
+        183,
+        101,
+        255
+      ],
+      "movingOpaque": 328,
+      "markerPixels": 5,
+      "wheelComponents": 1
+    },
+    {
+      "index": 4,
+      "angle": 135,
+      "ms": 110,
+      "compositeSha": "85e1fca8dcca18e7d2411d8d0d1d24804f1762082b7b4737d667af3ae5acc2ae",
+      "rotorSha": "9381047d804dbbae22e4afc4cb7c2118063d815d1845a0c2e816df943568310f",
+      "fixedAxleCenter": [
+        226,
+        183,
+        101,
+        255
+      ],
+      "movingOpaque": 338,
+      "markerPixels": 4,
+      "wheelComponents": 1
+    },
+    {
+      "index": 5,
+      "angle": 180,
+      "ms": 110,
+      "compositeSha": "12308e2f6813b83b7b9e68c5db72909e8bcdafe54107d0a9aac9187e4cea90ff",
+      "rotorSha": "1365176969f38161d63605b1f8486cad0f2d6dc7c5d7c2502b9a0c03d15a7e17",
+      "fixedAxleCenter": [
+        226,
+        183,
+        101,
+        255
+      ],
+      "movingOpaque": 328,
+      "markerPixels": 5,
+      "wheelComponents": 1
+    },
+    {
+      "index": 6,
+      "angle": 225,
+      "ms": 110,
+      "compositeSha": "b938912e95a1a64ff99b0b4d0edef1d689927e6ff1821ac5c0f0f75e43846a75",
+      "rotorSha": "799a16d26380bb57b2f53aa7c085bc1d31a0a91a0707a64536db2d6c046462ef",
+      "fixedAxleCenter": [
+        226,
+        183,
+        101,
+        255
+      ],
+      "movingOpaque": 338,
+      "markerPixels": 4,
+      "wheelComponents": 1
+    },
+    {
+      "index": 7,
+      "angle": 270,
+      "ms": 110,
+      "compositeSha": "ca52ace0d089c78a0df4df5ca1fbd73c58f29a20ec8d8f9b936f9b32e0eed935",
+      "rotorSha": "92bf8cd5842b6dd81685aea4d1c847c056f273eb0769d3ceece2bdb3f4502db0",
+      "fixedAxleCenter": [
+        226,
+        183,
+        101,
+        255
+      ],
+      "movingOpaque": 328,
+      "markerPixels": 5,
+      "wheelComponents": 1
+    },
+    {
+      "index": 8,
+      "angle": 315,
+      "ms": 110,
+      "compositeSha": "8b16a236ed9e361bb4356db469957e0364c1b0ccebb2bbec53d629608900fa15",
+      "rotorSha": "f2066244d78beb0f6377804ea6429ff0ebcb751ea12f0c902fedad66fd4db567",
+      "fixedAxleCenter": [
+        226,
+        183,
+        101,
+        255
+      ],
+      "movingOpaque": 338,
+      "markerPixels": 4,
+      "wheelComponents": 1
+    }
+  ],
+  "clip": {
+    "tag": "spin",
+    "frameOrder": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "durationMs": 880,
+    "angleStep": 45
+  },
+  "profileLocked": true,
+  "metadata": {
+    "pixelScale": 1,
+    "tileSize": 32,
+    "worldScale": 32
+  },
+  "sourceHash": "0256395ff9cd0e7813ad45c6132b5ca749b5e459d6fe160c832645ca6758f9a5"
+}
