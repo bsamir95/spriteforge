@@ -1,0 +1,517 @@
+{
+  "scope": "Independent native sources selected into original Misli Meşə terrain, actual scene stage and export only; runtime separate.",
+  "sourceArchiveHashes": {
+    "village-base.spriteforge": "812e133c955a0e2198a30116b034235911df9d6c5a003e0f00a61f2a52901900",
+    "misli-woodland-buildings.spriteforge": "e96b672894cb21cdff304af4e54f569b3cc90e531d5a0bbffc0d22796ca2212f",
+    "village-props.spriteforge": "961abd09e5e260b62f2d4d496f84d9a623d3de89734536ef7a93325e219960f8",
+    "humans-editable.spriteforge": "61d1588dd8863723b65185dba71aa838b5030863872c6178a265da79b2e31431",
+    "trees-final.spriteforge": "9ec95da8d5b725320ace75db541e8b244a19aa5032778b69ff21a00a4baeefe4"
+  },
+  "exactSourceAssets": 41,
+  "exactCompositeFrames": 140,
+  "exactIsolatedLayerFrames": 1731,
+  "sharedProfileExact": true,
+  "sourceOpaqueOutOfPalette": 0,
+  "opacityExceptions": [
+    {
+      "assetId": "49c5ccd8-c27",
+      "frame": 0,
+      "partial": 1252,
+      "outsidePartial": 0
+    },
+    {
+      "assetId": "04c7b8e3-173",
+      "frame": 0,
+      "partial": 1350,
+      "outsidePartial": 0
+    },
+    {
+      "assetId": "21990195-f59",
+      "frame": 0,
+      "partial": 1082,
+      "outsidePartial": 0
+    }
+  ],
+  "sceneOutsidePalettePixels": 3684,
+  "mapNative": [
+    640,
+    448
+  ],
+  "sceneId": "e6b73b66-523",
+  "placements": [
+    {
+      "alias": "cottage",
+      "assetId": "21990195-f59",
+      "name": "Misli Meşə · meşə gözətçi qülləsi",
+      "dimensions": [
+        96,
+        136
+      ],
+      "x": 116,
+      "y": 172,
+      "anchor": [
+        39,
+        121
+      ],
+      "sourceCollision": {
+        "x": 15,
+        "y": 106,
+        "width": 56,
+        "height": 15
+      },
+      "collisionFootprints": [
+        {
+          "dx": 4,
+          "dy": -11,
+          "width": 56,
+          "height": 8
+        },
+        {
+          "dx": 4,
+          "dy": -4,
+          "width": 56,
+          "height": 8
+        }
+      ],
+      "sourceCollisionExactUnion": true,
+      "animation": null,
+      "collisionScope": "Exact source footprint union",
+      "visible": 7848,
+      "roadOverlap": 1019,
+      "overlap": 0
+    },
+    {
+      "alias": "smithy",
+      "assetId": "49c5ccd8-c27",
+      "name": "Misli Meşə · daş dəmirçixana",
+      "dimensions": [
+        132,
+        116
+      ],
+      "x": 304,
+      "y": 172,
+      "anchor": [
+        53,
+        102
+      ],
+      "sourceCollision": {
+        "x": 16,
+        "y": 81,
+        "width": 99,
+        "height": 21
+      },
+      "collisionFootprints": [
+        {
+          "dx": -5,
+          "dy": -15,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "dx": -5,
+          "dy": -5,
+          "width": 64,
+          "height": 10
+        },
+        {
+          "dx": 44,
+          "dy": -15,
+          "width": 36,
+          "height": 12
+        },
+        {
+          "dx": 44,
+          "dy": -5,
+          "width": 36,
+          "height": 10
+        }
+      ],
+      "sourceCollisionExactUnion": true,
+      "animation": null,
+      "collisionScope": "Exact source footprint union",
+      "visible": 10609,
+      "roadOverlap": 1204,
+      "overlap": 0
+    },
+    {
+      "alias": "stable",
+      "assetId": "04c7b8e3-173",
+      "name": "Misli Meşə · geniş mis damlı tövlə",
+      "dimensions": [
+        146,
+        108
+      ],
+      "x": 509,
+      "y": 172,
+      "anchor": [
+        64,
+        94
+      ],
+      "sourceCollision": {
+        "x": 14,
+        "y": 73,
+        "width": 113,
+        "height": 21
+      },
+      "collisionFootprints": [
+        {
+          "dx": -18,
+          "dy": -15,
+          "width": 64,
+          "height": 12
+        },
+        {
+          "dx": -18,
+          "dy": -5,
+          "width": 64,
+          "height": 10
+        },
+        {
+          "dx": 38,
+          "dy": -15,
+          "width": 50,
+          "height": 12
+        },
+        {
+          "dx": 38,
+          "dy": -5,
+          "width": 50,
+          "height": 10
+        }
+      ],
+      "sourceCollisionExactUnion": true,
+      "animation": null,
+      "collisionScope": "Exact source footprint union",
+      "visible": 10319,
+      "roadOverlap": 946,
+      "overlap": 0
+    },
+    {
+      "alias": "treeA",
+      "assetId": "6458d30c-9f7",
+      "name": "Riverbank elm · summer",
+      "dimensions": [
+        86,
+        94
+      ],
+      "x": 75,
+      "y": 374,
+      "anchor": [
+        41,
+        85
+      ],
+      "sourceCollision": {
+        "x": 35,
+        "y": 80,
+        "width": 12,
+        "height": 10
+      },
+      "collisionFootprints": [],
+      "sourceCollisionExactUnion": false,
+      "animation": {
+        "tag": "breeze",
+        "phaseMs": 80
+      },
+      "collisionScope": "Source root collision retained, scene animated props do not support runtime collision.",
+      "visible": 3893,
+      "roadOverlap": 0,
+      "overlap": 0
+    },
+    {
+      "alias": "treeB",
+      "assetId": "b5fead18-de6",
+      "name": "Windward pine · summer",
+      "dimensions": [
+        52,
+        102
+      ],
+      "x": 138,
+      "y": 407,
+      "anchor": [
+        25,
+        93
+      ],
+      "sourceCollision": {
+        "x": 21,
+        "y": 88,
+        "width": 8,
+        "height": 10
+      },
+      "collisionFootprints": [],
+      "sourceCollisionExactUnion": false,
+      "animation": {
+        "tag": "breeze",
+        "phaseMs": 540
+      },
+      "collisionScope": "Source root collision retained, scene animated props do not support runtime collision.",
+      "visible": 1949,
+      "roadOverlap": 0,
+      "overlap": 0
+    },
+    {
+      "alias": "treeB",
+      "assetId": "b5fead18-de6",
+      "name": "Windward pine · summer",
+      "dimensions": [
+        52,
+        102
+      ],
+      "x": 586,
+      "y": 419,
+      "anchor": [
+        25,
+        93
+      ],
+      "sourceCollision": {
+        "x": 21,
+        "y": 88,
+        "width": 8,
+        "height": 10
+      },
+      "collisionFootprints": [],
+      "sourceCollisionExactUnion": false,
+      "animation": {
+        "tag": "breeze",
+        "phaseMs": 970
+      },
+      "collisionScope": "Source root collision retained, scene animated props do not support runtime collision.",
+      "visible": 1949,
+      "roadOverlap": 0,
+      "overlap": 0
+    },
+    {
+      "alias": "cart",
+      "assetId": "3d64c009-d62",
+      "name": "Misli Meşə · timber handcart",
+      "dimensions": [
+        72,
+        49
+      ],
+      "x": 472,
+      "y": 307,
+      "anchor": [
+        30,
+        40
+      ],
+      "sourceCollision": {
+        "x": 10,
+        "y": 30,
+        "width": 43,
+        "height": 10
+      },
+      "collisionFootprints": [
+        {
+          "dx": -9,
+          "dy": -5,
+          "width": 22,
+          "height": 10
+        },
+        {
+          "dx": 12,
+          "dy": -5,
+          "width": 22,
+          "height": 10
+        }
+      ],
+      "sourceCollisionExactUnion": true,
+      "animation": null,
+      "collisionScope": "Exact source footprint union",
+      "visible": 1536,
+      "roadOverlap": 0,
+      "overlap": 0
+    },
+    {
+      "alias": "lantern",
+      "assetId": "1b6e0b22-a9d",
+      "name": "Misli Meşə · hanging iron lantern",
+      "dimensions": [
+        40,
+        66
+      ],
+      "x": 210,
+      "y": 192,
+      "anchor": [
+        16,
+        59
+      ],
+      "sourceCollision": {
+        "x": 9,
+        "y": 53,
+        "width": 13,
+        "height": 7
+      },
+      "collisionFootprints": [
+        {
+          "dx": -3,
+          "dy": -4,
+          "width": 8,
+          "height": 4
+        },
+        {
+          "dx": -3,
+          "dy": -1,
+          "width": 8,
+          "height": 4
+        },
+        {
+          "dx": 3,
+          "dy": -4,
+          "width": 6,
+          "height": 4
+        },
+        {
+          "dx": 3,
+          "dy": -1,
+          "width": 6,
+          "height": 4
+        }
+      ],
+      "sourceCollisionExactUnion": true,
+      "animation": null,
+      "collisionScope": "Exact source footprint union",
+      "visible": 894,
+      "roadOverlap": 0,
+      "overlap": 0
+    },
+    {
+      "alias": "gate",
+      "assetId": "2cb21067-20b",
+      "name": "Misli Meşə · hinged timber gate",
+      "dimensions": [
+        72,
+        43
+      ],
+      "x": 560,
+      "y": 315,
+      "anchor": [
+        35,
+        35
+      ],
+      "sourceCollision": {
+        "x": 7,
+        "y": 28,
+        "width": 56,
+        "height": 7
+      },
+      "collisionFootprints": [
+        {
+          "dx": 0,
+          "dy": -5,
+          "width": 56,
+          "height": 4
+        },
+        {
+          "dx": 0,
+          "dy": -2,
+          "width": 56,
+          "height": 4
+        }
+      ],
+      "sourceCollisionExactUnion": true,
+      "animation": null,
+      "collisionScope": "Exact source footprint union",
+      "visible": 1760,
+      "roadOverlap": 0,
+      "overlap": 0
+    },
+    {
+      "alias": "rack",
+      "assetId": "f4157d6f-36a",
+      "name": "Misli Meşə · market produce rack",
+      "dimensions": [
+        62,
+        62
+      ],
+      "x": 235,
+      "y": 327,
+      "anchor": [
+        29,
+        54
+      ],
+      "sourceCollision": {
+        "x": 9,
+        "y": 44,
+        "width": 40,
+        "height": 10
+      },
+      "collisionFootprints": [
+        {
+          "dx": 0,
+          "dy": -5,
+          "width": 40,
+          "height": 10
+        }
+      ],
+      "sourceCollisionExactUnion": true,
+      "animation": null,
+      "collisionScope": "Exact source footprint union",
+      "visible": 1893,
+      "roadOverlap": 0,
+      "overlap": 0
+    },
+    {
+      "alias": "traveler",
+      "assetId": "e87fc1ce-029",
+      "name": "Misli Meşə · traveler · Front",
+      "dimensions": [
+        32,
+        32
+      ],
+      "x": 390,
+      "y": 236,
+      "anchor": [
+        16,
+        29
+      ],
+      "sourceCollision": null,
+      "collisionFootprints": [],
+      "sourceCollisionExactUnion": true,
+      "animation": null,
+      "collisionScope": "Exact source footprint union",
+      "visible": 281,
+      "roadOverlap": 281,
+      "overlap": 0
+    }
+  ],
+  "shoulderPass": {
+    "editableCopyId": "20419490-1fc",
+    "originalPathId": "f9b1dac3-306",
+    "originalPathUnchanged": true,
+    "changedPixels": 301,
+    "sceneChangedPixels": 298
+  },
+  "alternates": [
+    {
+      "state": "autumn",
+      "sceneId": "8fd97b5f-25e",
+      "changedPixels": 2862,
+      "terrainOriginal": true,
+      "scope": "Tree states only, no global seasonal terrain"
+    },
+    {
+      "state": "snow-tree",
+      "sceneId": "b5e9e44b-51f",
+      "changedPixels": 4366,
+      "terrainOriginal": true,
+      "scope": "Tree states only, no global seasonal terrain"
+    }
+  ],
+  "player": {
+    "assetId": "659d2289-07c",
+    "anchorMode": "authored",
+    "walkSpeed": 20
+  },
+  "playerFrameOccurrences": 36,
+  "staticPropOccurrences": 8,
+  "animatedPropFrameOccurrences": 24,
+  "engineExportParity": true,
+  "sourceUnchanged": true,
+  "portableReopenExact": true,
+  "archiveSha256": "843242b0d561d58ab339a1828f05f0d882b87a333f86efbcb3b2108e0092cc20",
+  "limitations": [
+    "Source authored shadow alpha may create composited terrain colors outside the shared palette; no destructive force recolor.",
+    "Traveler is a neutral static comparator, no extra animated NPC claim.",
+    "Two trees use authored breeze loops and independent phases; original collision metadata is kept but the existing animated scene prop API cannot make them solid. No automatic calendar.",
+    "Actual runtime next."
+  ]
+}
