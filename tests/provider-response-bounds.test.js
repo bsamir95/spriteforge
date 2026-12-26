@@ -32,6 +32,12 @@ test('bounded provider reader stops inaccurate/missing length streams and cancel
   assert.deepEqual(await readProviderJson(new Response('{"ok":true}'), 11), { ok: true })
   await assert.rejects(readProviderJson(new Response('raw-private-provider-text'), 100),
     { code: 'PROVIDER_ERROR', message: 'Provider did not return valid JSON' })
+  await assert.rejects(readProviderJson(new Response(null), 10, 'Vision provider'),
+    { code: 'PROVIDER_ERROR', message: 'Vision provider response was empty' })
+  await assert.rejects(readProviderJson(new Response('malformed'), 10, 'Vision provider'),
+    { code: 'PROVIDER_ERROR', message: 'Vision provider did not return valid JSON' })
+  await assert.rejects(readProviderJson(new Response('oversized'), 2, 'Vision provider'),
+    { code: 'PROVIDER_ERROR', message: 'Vision provider response exceeded the size limit' })
   const broken = new Response(new ReadableStream({ pull(c) { c.error(new Error('raw-private-stream-text')) } }))
   await assert.rejects(readProviderBody(broken, 100),
     { code: 'PROVIDER_ERROR', message: 'Provider response stream failed' })

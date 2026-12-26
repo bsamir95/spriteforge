@@ -91,7 +91,7 @@ function requestBody(provider,model,image,text){
 async function boundedResponse(response){
  require(response&&typeof response.status==='number'&&!response.redirected&&response.status>=200&&response.status<300,
   'PROVIDER_ERROR','Vision provider rejected the request')
- return readProviderJson(response,LIMITS.maxResponseBytes)
+ return readProviderJson(response,LIMITS.maxResponseBytes,'Vision provider')
 }
 function outputText(provider,body){
  require(body&&typeof body==='object'&&!body.error,'PROVIDER_ERROR','Vision provider returned an invalid response')

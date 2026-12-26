@@ -75,6 +75,7 @@ test('rejects stale provider/model, malformed PNG, oversized prompt before netwo
 test('refusal, incomplete, malformed and oversized responses are sanitized; no retries or raw body',async()=>{
  const bad=[
   [new Response(SECRET,{status:401}),'PROVIDER_ERROR'],
+  [new Response(null),'PROVIDER_ERROR'],
   [new Response('x',{status:200,headers:{'content-length':'9999999'}}),'PROVIDER_ERROR'],
   [new Response('x'.repeat(400000)),'PROVIDER_ERROR'],
   [json({status:'incomplete',incomplete_details:{reason:SECRET}}),'PROVIDER_INCOMPLETE'],
@@ -87,7 +88,7 @@ test('refusal, incomplete, malformed and oversized responses are sanitized; no r
  ]
  for(const [res,code] of bad){
   let calls=0
-  await assert.rejects(invokeVision(request,{env:base,fetchImpl:async()=>{calls++;return res}}),e=>redacted(e)&&e.code===code)
+  await assert.rejects(invokeVision(request,{env:base,fetchImpl:async()=>{calls++;return res}}),e=>redacted(e)&&e.code===code&&(code!=='PROVIDER_ERROR'||e.message==='Vision provider returned an invalid or oversized response'))
   assert.equal(calls,1)
  }
  await assert.rejects(invokeVision({...request,provider:'openai-compatible',kind:'initial'},{env:gw,fetchImpl:async()=>json({choices:[{finish_reason:'length',message:{role:'assistant',content:SECRET}}]})}),e=>redacted(e)&&e.code==='PROVIDER_INCOMPLETE')
