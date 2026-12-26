@@ -34,9 +34,9 @@
 test at tests/python-motion-phase.test.js:6:1
 ✖ declared Run phases compare disjoint native transitions instead of unrelated phase medians (83045.147878ms)
   AssertionError [ERR_ASSERTION]: Error: spawnSync /tmp/sf-d-python/bin/python ETIMEDOUT
-  
+
   null !== 0
-  
+
       at phaseProof (file:///workspace/scratch/b68c645bfaee/sf-q-human-art/scripts/python-nightly/motion-phase-proof.js:94:16)
       at async TestContext.<anonymous> (file:///workspace/scratch/b68c645bfaee/sf-q-human-art/tests/python-motion-phase.test.js:7:15)
       at async Test.run (node:internal/test_runner/test:1439:7)
