@@ -1,0 +1,67 @@
+{
+  "results": {
+    "summer": {
+      "godot": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nPASS: scene uses native editable Terrain TileMapLayer (120 cells), with no flattened backdrop.\nPASS: active CharacterBody2D walks from spawn and stops against 13 prop anchors, 0 blocked terrain tiles, 4 world edges (17 total).\nPASS: 12 props plus player share Godot Y-sort and bottom/foot anchors.\nPASS: CharacterBody2D walked 47+ px through the visible canopy region behind an anchored prop without collision.",
+      "phaser": {
+        "version": "4.0.0",
+        "sourceOpaqueChecks": 3504,
+        "nativeCropChecks": 6232,
+        "actualCropDifferences": 0,
+        "rootCollision": true,
+        "stop": [
+          36,
+          235
+        ],
+        "hit": {
+          "key": "prop-4",
+          "x": 41,
+          "y": 229,
+          "w": 10,
+          "h": 12
+        },
+        "origin": [
+          0.5,
+          0.926829268292683
+        ],
+        "depth": 235,
+        "allRequestsLocal": true,
+        "errors": []
+      }
+    },
+    "broken": {
+      "godot": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nPASS: scene uses native editable Terrain TileMapLayer (120 cells), with no flattened backdrop.\nPASS: active CharacterBody2D walks from spawn and stops against 13 prop anchors, 0 blocked terrain tiles, 4 world edges (17 total).\nPASS: 12 props plus player share Godot Y-sort and bottom/foot anchors.\nPASS: CharacterBody2D walked 47+ px through the visible canopy region behind an anchored prop without collision.",
+      "phaser": {
+        "version": "4.0.0",
+        "sourceOpaqueChecks": 633,
+        "nativeCropChecks": 6232,
+        "actualCropDifferences": 0,
+        "rootCollision": true,
+        "stop": [
+          36,
+          235
+        ],
+        "hit": {
+          "key": "prop-4",
+          "x": 41,
+          "y": 229,
+          "w": 10,
+          "h": 12
+        },
+        "origin": [
+          0.5,
+          0.926829268292683
+        ],
+        "depth": 235,
+        "allRequestsLocal": true,
+        "errors": []
+      }
+    }
+  },
+  "mode": "serial godot then phaser",
+  "scope": "Actual native static summer and broken tree scenes, same collision and anchor; other seasons export+QA only",
+  "recreatedSourceExact": {
+    "nativeStates": 5,
+    "nativeLayers": 45,
+    "nativeSceneHashes": 5
+  }
+}

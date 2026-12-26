@@ -10,11 +10,13 @@ import {decode} from '../../core/raster.js'
 import {scenePhaserProjectFiles} from '../../core/scene-phaser-project.js'
 import {watchProofServer,cleanupSceneProof} from '../../scripts/scene-proof-cleanup.js'
 const out=resolve(process.argv[2]??'output/native-tree-lifecycle'),work=await mkdtemp(join(tmpdir(),'sf-tree-lifecycle-'))
-const index=4,results={}
+const index=4,results={},mode=process.env.SF_TREE_RUNTIME??'both'
+assert.ok(['both','godot','phaser'].includes(mode),'Choose both, godot or phaser')
+const doGodot=mode!=='phaser',doPhaser=mode!=='godot'
 let browser
 async function unpack(data,dir){const files=unzipSync(data);for(const [n,b] of Object.entries(files)){const target=join(dir,n);await mkdir(dirname(target),{recursive:true});await writeFile(target,b)}return files}
 try{
- browser=await chromium.launch({executablePath:process.env.CHROMIUM??'/tmp/chromium',headless:true,args:['--no-sandbox']})
+ if(doPhaser)browser=await chromium.launch({executablePath:process.env.CHROMIUM??'/tmp/chromium',headless:true,args:['--no-sandbox']})
  for(const state of ['summer','broken']){
   const gdir=join(work,state,'godot'),pdir=join(work,state,'phaser')
   const gf=await unpack(await readFile(join(out,state+'-godot.zip')),gdir),pf=await unpack(await readFile(join(out,state+'-phaser.zip')),pdir)
@@ -27,9 +29,14 @@ try{
   for(const [name,b] of Object.entries(templates))assert.deepEqual(Buffer.from(b),Buffer.from(pf[name]))
   const godot=process.env.GODOT??'godot',env={...process.env,XDG_DATA_HOME:gdir,XDG_CACHE_HOME:gdir,XDG_CONFIG_HOME:gdir}
   const runGodot=args=>{const q=spawnSync(godot,['--headless','--path',gdir,...args],{encoding:'utf8',timeout:60000,env});assert.equal(q.status,0,q.stdout+'\n'+q.stderr);return q.stdout+'\n'+q.stderr}
-  runGodot(['--editor','--import'])
-  const g=runGodot(['--','--verify']);assert.match(g,/CharacterBody2D walked|CharacterBody2D walks/)
-  await writeFile(join(out,state+'-godot.log'),g)
+  results[state]={}
+  if(doGodot){
+   runGodot(['--editor','--import'])
+   const g=runGodot(['--','--verify']);assert.match(g,/CharacterBody2D walked|CharacterBody2D walks/)
+   await writeFile(join(out,state+'-godot.log'),g)
+   results[state].godot=g.trim()
+  }
+  if(!doPhaser)continue
   const server=spawn(process.execPath,['serve.mjs'],{cwd:pdir,env:{...process.env,PORT:'0'},stdio:['ignore','pipe','inherit']}),stopServer=watchProofServer(server)
   let page
   try{
@@ -67,12 +74,15 @@ try{
    assert.ok(Math.abs(at.x-(p.x-p.collision.width/2-5))<1.1)
    assert.ok(at.x>p.x-22)
    assert.deepEqual(errors,[]);assert.ok([...requests].every(u=>u.startsWith(url)))
-   results[state]={godot:g.trim(),phaser:{version:initial.version,sourceOpaqueChecks,nativeCropChecks:nativeChecks,actualCropDifferences:diffs,rootCollision:true,stop:[at.x,at.y],hit,origin:tree.origin,depth:tree.depth,allRequestsLocal:true,errors}}
+   results[state].phaser={version:initial.version,sourceOpaqueChecks,nativeCropChecks:nativeChecks,actualCropDifferences:diffs,rootCollision:true,stop:[at.x,at.y],hit,origin:tree.origin,depth:tree.depth,allRequestsLocal:true,errors}
   }finally{await page?.close();await stopServer()}
  }
- assert.deepEqual(results.summer.phaser.hit,results.broken.phaser.hit)
- assert.deepEqual(results.summer.phaser.origin,results.broken.phaser.origin)
- assert.deepEqual(results.summer.phaser.stop,results.broken.phaser.stop)
- await writeFile(join(out,'runtime-proof.json'),JSON.stringify({results,scope:'Actual native static summer and broken tree scenes, same collision and anchor; other seasons export+QA only'},null,2)+'\n')
+ if(doPhaser){
+  assert.deepEqual(results.summer.phaser.hit,results.broken.phaser.hit)
+  assert.deepEqual(results.summer.phaser.origin,results.broken.phaser.origin)
+  assert.deepEqual(results.summer.phaser.stop,results.broken.phaser.stop)
+ }
+ const file=mode==='both'?'runtime-proof.json':'runtime-'+mode+'-proof.json'
+ await writeFile(join(out,file),JSON.stringify({results,mode,scope:'Actual native static summer and broken tree scenes, same collision and anchor; other seasons export+QA only'},null,2)+'\n')
  console.log(JSON.stringify(results))
 }finally{await cleanupSceneProof({browser,work})}
