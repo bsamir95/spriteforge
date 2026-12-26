@@ -168,6 +168,23 @@ const server = createServer(async (req, res) => {
         backupBusy = false
       }
     }
+    if (req.method === 'POST' && path === '/api/canvas-move-preview') {
+      // Private editor route, fixed operation scope; no history, blobs or metadata
+      // survive the preview transaction. Limit input independently of general API.
+      if (req.headers['x-studio'] !== 'editor') return send(403, { error: 'Studio editor required' })
+      const chunks = []
+      let size = 0
+      for await (const chunk of req) {
+        size += chunk.length
+        if (size > 4096) return send(413, { error: 'Drag preview request too large' })
+        chunks.push(chunk)
+      }
+      const { tool, args, displayFrame, solo } = JSON.parse(Buffer.concat(chunks))
+      const r = engine.previewCanvasMove(tool,args,displayFrame,solo)
+      return r.ok
+        ? send(200,Buffer.from(r.result.data,'base64'),'image/png')
+        : send(r.error.code === 'CONFLICT' ? 409 : 400,r)
+    }
     if (req.method === 'GET') {
       if (Object.hasOwn(files, path)) {
         let [f, mime] = files[path]
