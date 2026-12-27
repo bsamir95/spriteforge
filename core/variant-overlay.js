@@ -59,21 +59,27 @@ function prepare({p,row,store}, recipe) {
   const pending=recipe.variants.map(v=>{
     const source=findAsset(p,v.sourceAssetId),donor=findAsset(p,v.donorAssetId),layer=findLayer(donor,v.donorLayerId)
     compatible(source);compatible(donor)
-    check(source.id!==donor.id,'Use a separate reviewed donor asset')
+    const ownHidden=source.id===donor.id
+    // A source may already contain author-reviewed dormant seasonal layers.
+    // Activate one in an independent copy instead of making a manual donor.
+    if(ownHidden)check(!layer.visible,'Use a separate reviewed donor asset or a hidden authored layer of the base asset')
     check(source.width===donor.width&&source.height===donor.height&&
       ['anchor','pivot','pixelScale','worldScale','tileSize','perspective'].every(k=>same(source[k],donor[k])),
       'Source and donor must share native canvas, anchor, pivot and scale')
-    check(layer.visible&&layer.opacity===1&&layer.blend==='normal'&&!layer.mask&&layer.x===0&&layer.y===0,
+    check((ownHidden||layer.visible)&&layer.opacity===1&&layer.blend==='normal'&&!layer.mask&&layer.x===0&&layer.y===0,
       'Choose a visible, normal, unmasked, full-opacity donor overlay without offsets')
     check(v.frameMap.length===source.frames.length,'Explicitly map every target frame to a reviewed donor frame')
+    if(ownHidden)check(v.frameMap.every((di,si)=>di===si),'A hidden base overlay must use its authored frame order')
     frames+=v.frameMap.length;area+=v.frameMap.length*source.width*source.height
     check(frames<=framesLimit&&area<=areaLimit,'Split the variant selection: native review is limited to 24 frames and 1 megapixel')
     const donorBase={...donor,layers:donor.layers.filter(l=>l.id!==layer.id)}
+    const shownDonor=ownHidden?{...donor,layers:donor.layers.map(l=>l.id===layer.id?{...l,visible:true}:l)}:donor
     const protection=protectedRasterMask(store,source)
     const comparisons=v.frameMap.map((di,si)=>{
       const f=donor.frames[di]
       check(f,'Mapped donor frame does not exist')
-      check(orderedLayers(donor.layers,f.layerOrder).at(-1)?.id===layer.id,'Donor overlay must be topmost on every mapped frame')
+      const ordered=orderedLayers(shownDonor.layers,f.layerOrder)
+      check((ownHidden?ordered.filter(l=>l.visible):ordered).at(-1)?.id===layer.id,'Donor overlay must be topmost on every mapped frame')
       const over=f.overrides[layer.id]??{}
       check((over.opacity??1)===1&&!(over.x??0)&&!(over.y??0),'Donor overlay cel must have normal opacity and zero offset')
       const before=store.render(source,si),under=store.render(donorBase,di)
@@ -84,12 +90,12 @@ function prepare({p,row,store}, recipe) {
       const delta=pixelsCompared(before,overlay,palette,protection,v.allowOnePixelGrowth)
       const after={w:before.w,h:before.h,data:Buffer.from(before.data)}
       blit(after,overlay)
-      check(after.data.equals(store.render(donor,di).data),'Overlay does not reproduce reviewed donor composite')
+      check(after.data.equals(store.render(shownDonor,di).data),'Overlay does not reproduce reviewed donor composite')
       return {before,after,overlay,sourceFrame:si,donorFrame:di,...delta,
         beforeSha256:digest(before.data), afterSha256:digest(after.data), overlaySha256:digest(overlay.data)}
     })
     check(comparisons.some(f=>f.changedPixels),'Overlay does not change any target frame')
-    return {v,source,donor,comparisons}
+    return {v,source,donor,comparisons,ownHidden}
   })
   const items=pending.map(({v,source,comparisons})=>({
     sourceAssetId:source.id,donorAssetId:v.donorAssetId,name:v.name,width:source.width,height:source.height,
@@ -124,13 +130,20 @@ register('workflow.variant_overlay_commit',
    const {pending,items,previewToken}=prepare(c,o.recipe)
    check(previewToken===o.previewToken,'Variant recipe or artwork changed; refresh preview','CONFLICT')
    const assetIds=[]
-   for(const [i,{v,source,comparisons}] of pending.entries()){
+   for(const [i,{v,source,comparisons,ownHidden}] of pending.entries()){
      const {assetId}=tools.get('asset.duplicate').run(c,{assetId:source.id,name:v.name})
-     const a=findAsset(c.p,assetId),layer=c.store.layer(v.layerName,comparisons[0].overlay)
-     a.layers.push(layer)
-     for(const f of comparisons.slice(1)) {
-       if(f.overlaySha256!==comparisons[0].overlaySha256)
-         a.frames[f.sourceFrame].overrides[layer.id]={pixels:c.store.put(f.overlay)}
+     const a=findAsset(c.p,assetId)
+     let layer
+     if(ownHidden){
+       layer=findLayer(a,v.donorLayerId)
+       layer.visible=true;layer.name=v.layerName
+     }else{
+       layer=c.store.layer(v.layerName,comparisons[0].overlay)
+       a.layers.push(layer)
+       for(const f of comparisons.slice(1)) {
+         if(f.overlaySha256!==comparisons[0].overlaySha256)
+           a.frames[f.sourceFrame].overrides[layer.id]={pixels:c.store.put(f.overlay)}
+       }
      }
      for(const f of comparisons)check(digest(c.store.render(a,f.sourceFrame).data)===f.afterSha256,'Committed variant differs from review')
      items[i].outputAssetId=assetId;items[i].overlayLayerId=layer.id;assetIds.push(assetId)

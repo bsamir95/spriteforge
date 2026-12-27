@@ -84,3 +84,26 @@ test('compact MCP discovery preserves native contact-sheet image once',async()=>
   assert.equal(c.structuredContent.result.assetIds.length,1)
  }finally{await client.close()}
 })
+
+test('already authored hidden overlay becomes visible on a new copy with no donor duplicate, preserving every native cel',t=>{
+ const {e,call,source,donor,layer,state,recipe}=fixture(t)
+ // The donor has an authored animated overlay; use that original asset directly.
+ call('layer.update',{assetId:donor,layerId:layer,patch:{visible:false}})
+ const before=state(),v={version:1,variants:[{...recipe.variants[0],sourceAssetId:donor,donorAssetId:donor}]}
+ const authored={...before.assets[donor],layers:before.assets[donor].layers.map(l=>l.id===layer?{...l,visible:true}:l)}
+ // Preserve later hidden layers and frame cels; no second visible copy of the overlay.
+ const valid=call('workflow.variant_overlay_preview',{recipe:v})
+ const out=call('workflow.variant_overlay_commit',{recipe:v,expectedVersion:valid.version,previewToken:valid.result.previewToken}).result.assetIds[0]
+ const a=state().assets[out];assert.equal(a.layers.length,before.assets[donor].layers.length);assert.deepEqual(a.frames,before.assets[donor].frames)
+ assert.equal(a.layers.find(l=>l.id===layer).visible,true)
+ for(let i=0;i<a.frames.length;i++)assert.deepEqual(e.store.render(a,i).data,e.store.render(authored,i).data)
+ assert.deepEqual(state().assets[donor],before.assets[donor]);assert.deepEqual(state().assets[source],before.assets[source])
+ call('history.undo');assert.deepEqual(state().assets,before.assets)
+ const invalid=structuredClone(v);invalid.variants[0].frameMap=[1,0]
+ assert.match(e.call('workflow.variant_overlay_preview',{recipe:invalid}).error.message,/authored frame order/)
+ call('layer.update',{assetId:donor,layerId:layer,patch:{visible:true}})
+ assert.match(e.call('workflow.variant_overlay_preview',{recipe:v}).error.message,/hidden authored layer/)
+ call('layer.update',{assetId:donor,layerId:layer,patch:{visible:false}})
+ call('layer.update',{assetId:donor,layerId:layer,patch:{index:0}})
+ assert.match(e.call('workflow.variant_overlay_preview',{recipe:v}).error.message,/topmost/)
+})
