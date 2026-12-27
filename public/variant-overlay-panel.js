@@ -14,10 +14,10 @@ export function openVariantOverlay({dialog,esc,api,change,project,s,back}) {
     '<input name="variantFrames" placeholder="0,1,2"></label>'+
     '<label class="toggle"><input name="variantGrowth" type="checkbox">'+label('Allow one-pixel silhouette growth')+'</label>'+
     '<p class="muted">'+label('Every base frame must match the donor underneath the overlay exactly.')+'</p>'+
-    '<div class="row"><button type="button" data-variant="preview">'+label('Preview edits')+'</button>'+
-    '<button type="button" data-variant="apply" disabled>'+label('Create edited copies (keep sources)')+'</button>'+
-    '<button type="button" data-variant="back">'+label('Kit Edit')+'</button></div>'+
-    '<p id="variant-status" role="status"></p><div class="row"><span>'+label('Before / After')+'</span><button type="button" data-variant="native">1×</button><button type="button" data-variant="zoom">3×</button></div><div id="variant-review" style="overflow:auto;max-height:50vh"></div>',
+    '<div class="row" style="flex-wrap:wrap;gap:6px"><button type="button" style="white-space:normal;flex:1 1 130px" data-variant="preview">'+label('Preview edits')+'</button>'+
+    '<button type="button" style="white-space:normal;flex:1 1 130px" data-variant="apply" disabled>'+label('Create edited copies (keep sources)')+'</button>'+
+    '<button type="button" style="white-space:normal;flex:1 1 130px" data-variant="back">'+label('Kit Edit')+'</button></div>'+
+    '<p id="variant-status" role="status"></p><div class="row"><span>'+label('Before')+' / '+label('After')+'</span><button type="button" data-variant="native">1×</button><button type="button" data-variant="zoom">3×</button></div><div id="variant-review" style="overflow:auto;max-height:50vh"></div>',
     undefined,undefined,true)
   const form=document.querySelector('#dialog-title').closest('form'),el=form.elements,$=q=>form.querySelector(q)
   const live=()=>form.isConnected&&s.projectId===project.id
