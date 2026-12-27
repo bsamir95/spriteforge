@@ -6209,6 +6209,7 @@ export const translations = {
   "Before and after, all mapped frames": ["Əvvəl və sonra, bütün uyğun kadrlar", "До и после, все сопоставленные кадры"],
   "Variant saved. Original artwork unchanged.": ["Variasiya saxlanıldı. Orijinal rəsm dəyişmədi.", "Вариант сохранён. Исходный рисунок не изменён."],
   "Add variant to queue": ["Variasiyanı növbəyə əlavə et", "Добавить вариант в очередь"],
+  "Before / After": ["Əvvəl / Sonra", "До / После"],
   "Preview queued variants": ["Növbədəki variasiyalara bax", "Проверить варианты в очереди"],
   "Preview includes only queued variants. Add the current mapping to include it.": ["Önizləmə yalnız növbədəki variasiyaları əhatə edir. Cari uyğunluğu daxil etmək üçün onu növbəyə əlavə edin.", "Предпросмотр показывает только очередь. Добавьте текущее соответствие, чтобы включить его."],
   "Queued: {count}/8 variants · {frames}/24 frames · {area}/1000000 pixels": ["Növbədə: {count}/8 variasiya · {frames}/24 kadr · {area}/1000000 piksel", "В очереди: {count}/8 вариантов · {frames}/24 кадров · {area}/1000000 пикселей"],
