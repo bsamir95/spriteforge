@@ -11,6 +11,7 @@ export function openVariantOverlay({dialog,esc,api,change,project,s,back}) {
   dialog('Layered variant transfer','layers',
     '<p>'+label('Transfer an authored overlay to matching artwork without flattening layers or animation.')+'</p>'+
     select('variantSource','Base asset')+select('variantDonor','Reviewed donor asset')+
+    '<div class="row">'+button('own','Use a hidden layer of the base',true)+'</div>'+
     '<label class="control">'+label('Donor overlay layer')+'<select name="variantLayer"></select></label>'+
     '<label class="control">'+label('Variant name')+'<input name="variantName" maxlength="96"></label>'+
     '<label class="control">'+label('Frame mapping (donor frame numbers, zero-based)')+
@@ -64,6 +65,7 @@ export function openVariantOverlay({dialog,esc,api,change,project,s,back}) {
   }
   const controls=()=>{
     for(const q of form.querySelectorAll('select,input,[data-variant=back],[data-variant-remove]'))q.disabled=busy
+    $('[data-variant=own]').disabled=busy||!el.variantSource.value
     $('[data-variant=add]').disabled=busy||!complete()||queue.length>=variantLimit||duplicate()
     $('[data-variant=preview]').disabled=busy||(!queue.length&&!complete())
     $('[data-variant=preview]').textContent=t(queue.length?'Preview queued variants':'Preview edits')
@@ -120,6 +122,12 @@ export function openVariantOverlay({dialog,esc,api,change,project,s,back}) {
     }
     $('#variant-review').replaceChildren(fragment);applyZoom()
   }
+  function showDonorLayers(a,own) {
+    const layers=own?a.layers.filter(l=>!l.visible):a.layers
+    el.variantLayer.innerHTML=layers.map(l=>'<option value="'+esc(l.id)+'">'+esc(l.name)+'</option>').join('')
+    if(!layers.length&&own)throw Error(t('This base has no hidden authored layers.'))
+    if(layers.length)el.variantLayer.value=(own?layers[0]:layers.at(-1)).id
+  }
   form.addEventListener('input',()=>invalidate())
   form.addEventListener('change',async ev=>{
     invalidate()
@@ -134,10 +142,8 @@ export function openVariantOverlay({dialog,esc,api,change,project,s,back}) {
       if(ev.target.name==='variantSource'){
         el.variantFrames.value=a.frames.map((_,i)=>i).join(',')
         el.variantName.value=a.name.slice(0,84)+' · variant'
-      }else{
-        el.variantLayer.innerHTML=a.layers.map(l=>'<option value="'+esc(l.id)+'">'+esc(l.name)+'</option>').join('')
-        if(a.layers.length)el.variantLayer.value=a.layers.at(-1).id
-      }
+        if(el.variantSource.value===el.variantDonor.value)showDonorLayers(a,true)
+      }else showDonorLayers(a,el.variantSource.value===el.variantDonor.value)
     }catch(e){error(e)}finally{busy=false;if(form.isConnected)controls()}
   })
   form.addEventListener('click',async ev=>{
@@ -151,7 +157,15 @@ export function openVariantOverlay({dialog,esc,api,change,project,s,back}) {
     }
     busy=true;controls()
     try{
-      if(key==='add'){
+      if(key==='own'){
+        invalidate()
+        el.variantDonor.value=el.variantSource.value
+        el.variantLayer.replaceChildren()
+        const {result}=await api('asset.inspect',{assetId:el.variantSource.value})
+        if(!live())return
+        showDonorLayers(result.asset,true)
+        el.variantFrames.value=result.asset.frames.map((_,i)=>i).join(',')
+      }else if(key==='add'){
         const v=draft()
         if(queue.some(q=>equal(q,v)))throw Error(t('This variant is already queued.'))
         bound([...queue,v])
