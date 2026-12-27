@@ -650,7 +650,11 @@ const motionPackAdditions=[
  {name:'timeline.preview_motion_pack',input:'ff1bc1456e525bda396af9aa32df4b5544a078e082e9868b4304fce2ad137a50',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'read',annotations:'eec6c1312a45135f2386e1db198a871a2188c31cd326bb86a4997a85cca52737'},
  {name:'timeline.apply_motion_pack',input:'ba45ba1b44d75867360ca61b5b808977256ace6d14ca64120022af5af2544b8f',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'write',annotations:'5947feb082ab1b2f594e76e29cb52d6cf668a6608c6f782e3ad9d71849f76853'},
 ]
-const fullExpected=[...frozen.full.flatMap(x=>x.name==='skeleton.add_chain'?[x,...rigTopologyAdditions]:[x]),stylePackAddition,...motionPackAdditions]
+const overlayAdditions=[
+ {name:'workflow.variant_overlay_preview',input:'34bd7f9dee5044ec2bddc34d81f068819c9cd3ca54da2dbfa4d0e154bbd0f915',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'read',annotations:'eec6c1312a45135f2386e1db198a871a2188c31cd326bb86a4997a85cca52737'},
+ {name:'workflow.variant_overlay_commit',input:'006194d496b203e57f3d956e80065c22a1a48a0ca8d7ddd9afea6de50fc3b335',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'write',annotations:'5947feb082ab1b2f594e76e29cb52d6cf668a6608c6f782e3ad9d71849f76853'},
+]
+const fullExpected=[...frozen.full.flatMap(x=>x.name==='skeleton.add_chain'?[x,...rigTopologyAdditions]:[x]),stylePackAddition,...motionPackAdditions,...overlayAdditions]
 const size=x=>Buffer.byteLength(JSON.stringify(x))
 async function conn(flags,env){
  const c=new Client({name:'workflow-contract-qa',version:'1'})
@@ -666,7 +670,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth+silhouetteGrowth+rectangularGridGrowth+partSilhouetteGrowth+reviewedSwatchGrowth+2*719+133),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth+silhouetteGrowth+rectangularGridGrowth+partSilhouetteGrowth+reviewedSwatchGrowth+2*719+133+5000),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
@@ -677,7 +681,7 @@ test('legacy exact, filter, keyword, pagination and no-match responses stay unch
    const out=e.call('system.search',args)
    assert.ok(out.ok,JSON.stringify(out.error))
    const expected=structuredClone(result)
-   if(args.query==='')expected.total+=5
+   if(args.query==='')expected.total+=7
    else if(args.query==='character'&&args.effect==='write')expected.total+=2
    assert.deepEqual(out.result,expected,JSON.stringify(args))
   }
@@ -688,6 +692,8 @@ test('legacy exact, filter, keyword, pagination and no-match responses stay unch
  }finally{e.store.db.close()}
 })
 const intents=[
+ ['layered variant transfer',['workflow.variant_overlay_preview','workflow.variant_overlay_commit']],
+ ['qar layını köçür',['workflow.variant_overlay_preview','workflow.variant_overlay_commit']],
  ['style pack audit',['quality.review_style_pack','reference_style.fit','quality.review_prop_kit']],
  ['animation pack',['timeline.preview_motion_pack','timeline.apply_motion_pack','skeleton.reuse']],
  ['animasiya paketi',['timeline.preview_motion_pack','timeline.apply_motion_pack','skeleton.reuse']],

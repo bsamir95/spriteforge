@@ -239,7 +239,7 @@ function batch(ctx, o, preview) {
     try {
       const entry = tools.get(step.tool)
       check(
-        entry?.effect === 'write' && !['workflow.batch', 'workflow.kit_edit_commit'].includes(step.tool),
+        entry?.effect === 'write' && !['workflow.batch', 'workflow.kit_edit_commit', 'workflow.variant_overlay_commit'].includes(step.tool),
         'Only direct local edits are supported',
       )
       if (step.as) check(step.as !== 'last' && !bindings.has(step.as), 'Step aliases must be unique')

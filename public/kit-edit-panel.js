@@ -1,4 +1,5 @@
 import { t, errorText } from './i18n.js'
+import { openVariantOverlay } from './variant-overlay-panel.js'
 
 const limit = 12
 const options = [
@@ -20,7 +21,7 @@ export function openKitEdit({ dialog, esc, api, change, action, download, projec
   const label = key => esc(t(key))
   const button = (id, key) => '<button type="button" data-kit="' + id + '">' + label(key) + '</button>'
   dialog('Kit Edit', 'sliders-horizontal',
-    '<p>' + label('Preview the same edits on up to 12 assets. Apply writes one undoable project revision.') + '</p>' +
+    '<p>' + label('Preview the same edits on up to 12 assets. Apply writes one undoable project revision.') + '</p>' + button('variant', 'Layered variant transfer') +
     '<details open><summary>' + label('Assets to edit') + '</summary><div class="kit-assets">' +
     project.assets.map(a => '<label class="toggle"><input type="checkbox" name="kitAsset" value="' + esc(a.id) + '">' + esc(a.name) + '</label>').join('') +
     '</div></details><p id="kit-count" role="status"></p>' +
@@ -155,6 +156,7 @@ export function openKitEdit({ dialog, esc, api, change, action, download, projec
         updateRecipe()
         return
       }
+      if (key === 'variant') return openVariantOverlay({dialog,esc,api,change,project,s,back:()=>openKitEdit({dialog,esc,api,change,action,download,project,s})})
       if (key === 'add') return addOperation()
       if (key === 'save') return fileRecipe()
       if (key === 'load') return loadRecipe(json.value)

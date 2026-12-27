@@ -6184,6 +6184,17 @@ export const translations = {
   "animation-tag:wave": ["Əl yelləmə", "Помахать рукой"],
   "animation-tag:laugh": ["Gülmə", "Смеяться"],
   "animation-tag:cry": ["Ağlama", "Плакать"],
-  "animation-tag:talk": ["Danışma", "Разговаривать"]
-
+  "animation-tag:talk": ["Danışma", "Разговаривать"],
+  "Layered variant transfer": ["Laylı variasiya köçürməsi", "Перенос слоя варианта"],
+  "Transfer an authored overlay to matching artwork without flattening layers or animation.": ["Hazır örtük layını uyğun rəsmə lay və animasiyaları birləşdirmədən köçürün.", "Перенесите готовый слой на совпадающий рисунок без сведения слоёв или анимации."],
+  "Base asset": ["Əsas asset", "Базовый ассет"],
+  "Reviewed donor asset": ["Yoxlanmış donor asset", "Проверенный донорский ассет"],
+  "Donor overlay layer": ["Donorun örtük layı", "Слой наложения донора"],
+  "Variant name": ["Variasiyanın adı", "Имя варианта"],
+  "Frame mapping (donor frame numbers, zero-based)": ["Kadr uyğunluğu (donor kadr nömrələri, sıfırdan başlayır)", "Соответствие кадров (индексы кадров донора с нуля)"],
+  "Allow one-pixel silhouette growth": ["Siluetin bir piksel genişlənməsinə icazə ver", "Разрешить рост силуэта на один пиксель"],
+  "Every base frame must match the donor underneath the overlay exactly.": ["Hər əsas kadr donorun örtük altındakı rəsmilə tam uyğun olmalıdır.", "Каждый базовый кадр должен точно совпадать с рисунком донора под наложением."],
+  "Enter every donor frame number separated by commas.": ["Bütün donor kadr nömrələrini vergüllə ayıraraq yazın.", "Введите номера всех кадров донора через запятую."],
+  "Before and after, all mapped frames": ["Əvvəl və sonra, bütün uyğun kadrlar", "До и после, все сопоставленные кадры"],
+  "Variant saved. Original artwork unchanged.": ["Variasiya saxlanıldı. Orijinal rəsm dəyişmədi.", "Вариант сохранён. Исходный рисунок не изменён."]
 }

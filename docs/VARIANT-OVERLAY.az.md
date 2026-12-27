@@ -1,0 +1,36 @@
+# Redaktə edilə bilən variasiya: hazır örtük layının köçürülməsi
+
+Bu iş axını qar, mövcud işıq, yosun, zədə və başqa **əvvəlcədən çəkilmiş** örtük layını uyğun baza rəsminə köçürür. Yeni sənət və ya avtomatik material seçimi yaratmır.
+
+## UI
+
+Asset Library → Paket redaktəsi → Laylı variasiya köçürməsi. Baza assetini, yoxlanılmış donor assetini, donordakı ən üst görünən örtük layını seçin. Hər baza kadrı üçün donor kadr nömrəsini sıfırdan başlayaraq yazın (məs. `0,1,2,3,4,5`). Native əvvəl/sonra görüntüsündə bütün kadrlar yuxarıdan aşağı göstərilir. Sol sütun baza, sağ sütun nəticədir. Yalnız baxışdan sonra kopiyanı saxlayın.
+
+## MCP, CLI, SDK
+
+`workflow.variant_overlay_preview` və `workflow.variant_overlay_commit` eyni core funksiyasını istifadə edir. `system.search` sorğusunda “layered variant transfer” və ya “qar layını köçür” yazın. CLI və SDK eyni resept JSON-u qəbul edir.
+
+```json
+{
+  "version": 1,
+  "variants": [{
+    "sourceAssetId": "normal-stump",
+    "donorAssetId": "snow-stump",
+    "donorLayerId": "snow-layer",
+    "name": "Stump · winter",
+    "layerName": "Snow",
+    "frameMap": [0],
+    "allowOnePixelGrowth": true
+  }]
+}
+```
+
+Commit üçün preview nəticəsindəki `previewToken` və cavabın layihə `version` dəyərini `expectedVersion` kimi ötürün. MCP compact `system.invoke` zamanı `expectedVersion` xarici dispatch parametridir, `args` daxilində deyil.
+
+## Təhlükəsizlik və məhdudiyyətlər
+
+- Eyni ölçü, anchor, pivot, piksel və dünya miqyası; donor örtükdən başqa baza rəsmi hər uyğun kadrda RGBA üzrə tam eyni olmalıdır. Tək statik örtüyü dəyişən külək kadrlarına kor-koranə köçürmək olmaz.
+- Örtük görünən, normal qarışım rejimli, tam qeyri-şəffaf lay olmalıdır; örtük pikselləri yalnız layihə palitrasından seçilir.
+- Standart olaraq siluet genişlənmir. Açıq opt-in yalnız baza siluetindən 1 piksel məsafədə genişlənmə verir. Qorunan sahələrə müdaxilə qəbul edilmir.
+- Hər kadrın əvvəl/sonra RGBA hash-i var; commit nəticəsi preview ilə dəqiq yoxlanılır. Köhnə laylar, kadr/clip vaxtları və anchor saxlanılır. Nəticə ayrı native assetdir; bir Undo bütün variasiyaları geri qaytarır.
+- Məhdudiyyət: 256×256, ümumilikdə 1 megapiksel və 24 kadr, 8 variasiya (UI-də bir variasiya). Riq, mesh, bağlı üslub/direction set, xəritə və atlas dəstəklənmir. Başqa pozaya örtük proyeksiya etmir və avtomatik fəsil generatoru deyil.

@@ -7,6 +7,7 @@ const normalize = value => value.toLowerCase().normalize('NFKD')
   .replace(/[^a-z0-9]+/g,' ').trim()
 
 const intents = [
+  { aliases:['layered variant transfer','seasonal overlay copy','authored overlay variants','laylı variasiya köçürməsi','qar layını köçür'], tools:['workflow.variant_overlay_preview','workflow.variant_overlay_commit'] },
   {
     aliases:['style pack audit','style dna audit','audit style pack','audit asset style consistency','üslub paketi auditi','assetlərin üslub uyğunluğunu yoxla'],
     tools:['quality.review_style_pack','reference_style.fit','quality.review_prop_kit'],
