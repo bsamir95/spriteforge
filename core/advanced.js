@@ -61,7 +61,9 @@ edit(
             Math.round(py - (x - px) * s + (y - py) * c),
           ),
         )
-        const previous = a.frames[frame].overrides[layer.id] || {}
+        // This is a new baked drawing, not a shared linked cel edit.
+        // Detach only the destination cel; preserve source and all other links.
+        const { celLink, ...previous } = a.frames[frame].overrides[layer.id] || {}
         a.frames[frame].overrides[layer.id] = {
           ...previous,
           pixels: store.put(image),

@@ -7,15 +7,24 @@ import {bitmap,check,png,hex} from './raster.js'
 import {findAsset,findLayer,digest} from './store.js'
 import {materialRasterTarget} from './material-samples.js'
 import {protectedRasterMask} from './protected-regions.js'
+import {namedMaterialMask} from './material-mask-validation.js'
 import {mergedRampEdges} from './material-ramp.js'
 import {oklab,rgbNumber,rgbHex} from './adaptive-palette.js'
 import {optimizeMaterialDetail,measureInternalStrongCollapse} from './material-detail-mapping.js'
 
-const part=z.strictObject({layerId:id,projectMaterial:z.enum(Object.keys(materials)),
+const part=z.strictObject({layerId:id,materialMaskId:id.optional().describe("Optional named material mask ID; only the reviewed canvas scope is used"),projectMaterial:z.enum(Object.keys(materials)),
  pinnedColors:z.array(rgb).max(32).default([]),outlineColors:z.array(rgb).max(16).default([]),
  mode:z.enum(['auto','absolute-lightness','relative-lightness','restore-ordered-contrast']).default('auto'),detailPalette:z.array(rgb).min(5).max(12).optional(),
  contrastPalette:z.array(rgb).min(3).max(12).optional(),preserveContacts:z.literal(true).optional()})
-const fields={...asset,parts:z.array(part).min(1).max(6).refine(parts=>new Set(parts.map(p=>p.layerId)).size===parts.length,'Choose each isolated part once')}
+const fields={...asset,parts:z.array(part).min(1).max(6).refine(parts=>{
+ const groups=new Map()
+ for(const p of parts){
+  const prior=groups.get(p.layerId)??[]
+  if(prior.length&&(!p.materialMaskId||prior.some(q=>!q||q===p.materialMaskId)))return false
+  prior.push(p.materialMaskId);groups.set(p.layerId,prior)
+ }
+ return true
+},'Choose each isolated part once')}
 const stamp=z.string().regex(/^[a-f0-9]{64}$/)
 const example={assetId:'reference',parts:[{layerId:'wood',projectMaterial:'wood',outlineColors:['#29242b']},
  {layerId:'glass',projectMaterial:'glass',pinnedColors:['#ffffff']}]}
@@ -112,7 +121,7 @@ function fixedContacts(before,eligible){
  }
  return {limits,metrics}
 }
-function buildPart(c,a,p,before,protection){
+function buildPart(c,a,p,before,protection,scope){
  const {layer}=materialRasterTarget(c.p,{assetId:a.id,layerId:p.layerId})
  check(layer.opacity===1&&layer.blend==='normal'&&!layer.nativeContour,
   'Adaptation needs an isolated normal-blend raster layer without linked contour')
@@ -124,7 +133,7 @@ function buildPart(c,a,p,before,protection){
   partialAlphaPixels:0,nonIsolatedPixels:0,unmappedPixels:0,retainedOutsidePalettePixels:0}
  const allowed=new Set(c.p.style.palette.map(rgbNumber))
  for(let i=0;i<w*h;i++){
-  const at=i*4,alpha=raw.data[at+3];if(!alpha)continue
+  const at=i*4,alpha=raw.data[at+3];if(!alpha||scope&&!scope.raster.data[at+3])continue
   metrics.visibleRawPixels++
   const n=raw.data.readUIntBE(at,3),rgba=raw.data.readUInt32BE(at);seen.add(n)
   if(protection?.data[at+3])metrics.protectedPixels++
@@ -171,7 +180,7 @@ function buildPart(c,a,p,before,protection){
  for(const [n,to] of m.mapping)rows.push({from:rgbHex(n),to:rgbHex(to),pixels:counts.get(n)})
  for(let i=0;i<w*h;i++){
   const at=i*4
-  if(!raw.data[at+3])continue
+  if(!raw.data[at+3]||scope&&!scope.raster.data[at+3])continue
   const n=raw.data.readUIntBE(at,3)
   if(eligible[i]){
    const to=m.mapping.get(n)
@@ -187,6 +196,7 @@ function buildPart(c,a,p,before,protection){
  metrics.lightnessMeanDelta=rounded(errors.reduce((sum,r)=>sum+r.delta*r.pixels,0)/(metrics.editablePixels||1))
  const ordered=rows.sort((a,b)=>b.pixels-a.pixels||a.from.localeCompare(b.from))
  return {layer,replacement,changed,meta:{layerId:layer.id,layerName:layer.name,projectMaterial:p.projectMaterial,
+   ...(scope?{materialMaskId:scope.meta.id,materialMaskName:scope.meta.name,materialMaskPixels:scope.pixels,materialMaskSha256:scope.meta.mask}:{}),
    projectRamp:ramp,sourceColors:seen.size,mappedColors:counts.size,usedRampColors:[...new Set(m.mapping.values())].map(rgbHex).sort(),
    pinnedColors:p.pinnedColors.map(c=>c.toLowerCase()),outlineColors:p.outlineColors.map(c=>c.toLowerCase()),
    requestedMode:p.mode,mappingMode:m.mode,sourceLightnessSpan:m.sourceLightnessSpan,mappingSummary:ordered.slice(0,24),
@@ -218,10 +228,29 @@ function plan(c,o){
  const before=c.store.render(a),protection=protectedRasterMask(c.store,a),changed=bitmap(a.width,a.height)
  check(!o.parts.some(p=>p.preserveContacts)||(o.parts.length===1&&!!o.parts[0].detailPalette),
   'Fixed contact preservation requires one explicit isolated material part with a detail palette')
- const parts=o.parts.map(p=>buildPart(c,a,p,before,protection))
- const replacements=new Map(parts.map(p=>[p.layer.id,p.replacement]))
- for(const part of parts)for(let at=3;at<changed.data.length;at+=4)if(part.changed.data[at]){
-  check(!changed.data[at],'Reviewed visible part pixels overlap');changed.data[at]=255
+ // Named material roles are explicit, fixed canvas masks. Reject ambiguous
+ // overlaps even if those pixels happen to be protected or transparent now.
+ const occupied=new Uint8Array(a.width*a.height)
+ const scopes=o.parts.map(p=>{
+  if(!p.materialMaskId)return undefined
+  const scope=namedMaterialMask(c.store,a,p.materialMaskId)
+  for(let i=0;i<occupied.length;i++)if(scope.raster.data[i*4+3]){
+   check(!occupied[i],'Named material masks overlap; choose disjoint roles')
+   occupied[i]=1
+  }
+  return scope
+ })
+ const parts=o.parts.map((p,i)=>buildPart(c,a,p,before,protection,scopes[i]))
+ const replacements=new Map()
+ for(const part of parts){
+  // For an ordinary layer keep the exact legacy replacement object. Multiple
+  // reviewed disjoint scopes on one layer combine only their changed pixels.
+  const prior=replacements.get(part.layer.id)
+  if(!prior)replacements.set(part.layer.id,part.replacement)
+  for(let at=3;at<changed.data.length;at+=4)if(part.changed.data[at]){
+   check(!changed.data[at],'Reviewed visible part pixels overlap');changed.data[at]=255
+   if(prior)part.replacement.data.copy(prior.data,at-3,at-3,at+1)
+  }
  }
  const after=c.store.render(a,0,undefined,replacements)
  const allowed=new Set(c.p.style.palette.map(s=>s.toLowerCase()))

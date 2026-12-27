@@ -16,7 +16,7 @@ import {scenePathOverlaySchema,prepareScenePathOverlay} from './scene-path-overl
 import {sceneCarrySchema,prepareNativeCarry} from './scene-carry.js'
 import {sceneFieldSchema,prepareNativeField} from './scene-field.js'
 import {drawInitialCultivation} from './scene-cultivation.js'
-import {scenePropAnimationPlan,scenePropAnimationMaxPixels} from '../public/scene-prop-animation.js'
+import {scenePropAnimationPlan,scenePropAnimationMaxPixels,validScenePropAnimationCollision} from '../public/scene-prop-animation.js'
 import {bindLinkedSceneRenderer} from './scene-linked-refresh.js'
 import {sceneEffectiveBlocked} from '../public/scene-terrain-collision.js'
 import {worldGraphSchema,prepareWorldSceneStage,worldSceneEngineFiles,validateGraphSceneBudget} from './scene-world-stage.js'
@@ -29,7 +29,7 @@ const point = int(0, stageSize * tileSize)
 const collisionSpec = z.strictObject({ width: int(1,64), height: int(1,64) })
 const localOffset=z.number().min(-256).max(256).multipleOf(0.5)
 const footprintSpec = z.strictObject({ dx:localOffset, dy:localOffset, width:int(1,256), height:int(1,256) })
-const propAnimationSpec = z.strictObject({ tag:label, phaseMs:int(0,1920000).optional() })
+const propAnimationSpec = z.strictObject({ tag:label, phaseMs:int(0,1920000).optional(), collisionMode:z.literal('fixed-root').optional() })
 export const sceneSchema = z.strictObject({
   mapId: id,
   pathOverlay: scenePathOverlaySchema.optional(),
@@ -59,11 +59,11 @@ function preparePlayer(ctx, player) {
   if (!player) return undefined
   check(player.walkProjectionY===undefined||player.walkSpeed!==undefined, 'Walk projection Y requires an explicit walk speed')
   const runEnabled = player.runSpeed !== undefined
-  check(!runEnabled || player.directionMode==='eight' && player.walkSpeed!==undefined && player.runSpeed>player.walkSpeed,
-    'Run requires eight directions, an explicit walk speed and a faster run speed')
+  check(!runEnabled || player.walkSpeed!==undefined && player.runSpeed>player.walkSpeed,
+    'Run requires an explicit walk speed and a faster run speed')
   const selected = findAsset(ctx.p, player.assetId)
   const views = scenePlayerViews(selected, id => ctx.p.assets[id], player.directionMode, runEnabled)
-  check(!runEnabled || views, 'Run requires a complete eight-direction set with valid looping Run clips in every view')
+  check(!runEnabled || views, 'Run requires a complete linked four- or eight-direction set with aligned anchors and valid looping Run clips in every view')
   check(player.directionMode!=='eight'||views,
     'Eight-direction playback requires eight distinct linked Idle and Walk views with identical native canvas and integer anchor')
   const asset = views?.down.asset ?? selected
@@ -137,6 +137,20 @@ function exportPlayer(ctx, player) {
   return { actor: { width: asset.width, height: asset.height, anchor,...speed, clips }, playerFrames }
 }
 
+function validateScenePropFootprints(asset,entry,width,height,playerX,playerY) {
+    check(!(entry.collision && entry.collisionFootprints), 'Choose either a legacy collision or native collision footprints')
+    const footprints=entry.collisionFootprints??(entry.collision?[{...entry.collision,dx:0,dy:0}]:[])
+    if(extendedFootprints(footprints)) check(asset.buildingConstruction,'Ordinary props support at most 4 collision footprints with integer offsets and 64px dimensions')
+    for(const footprint of footprints) {
+      const rx=footprint.width/2, ry=footprint.height/2
+      const x=entry.x+footprint.dx,y=entry.y+footprint.dy
+      check(x-rx>=0 && x+rx<=width && y-ry>=0 && y+ry<=height,
+        'Prop collision footprint extends outside the map')
+      const dx=Math.max(0,Math.abs(playerX-x)-rx),dy=Math.max(0,Math.abs(playerY-y)-ry)
+      check(dx*dx+dy*dy>25, 'Player start overlaps a prop collision footprint')
+    }
+}
+
 export function prepareSceneProp(ctx,scene,width,height,entry,i,propRasters=new Map()) {
   const {p,store}=ctx
   const playerX=scene.spawn[0]*tileSize+16,playerY=scene.spawn[1]*tileSize+16
@@ -147,7 +161,8 @@ export function prepareSceneProp(ctx,scene,width,height,entry,i,propRasters=new 
     if(entry.animation!==undefined) {
       const plan=scenePropAnimationPlan(asset,entry.animation)
       check(plan,'Choose an explicit looping decorative clip with 2–32 tagged native playback frames and a valid phase')
-      check(!entry.style&&!entry.collision&&!entry.collisionFootprints,'Animated decorative props do not support style or collision overrides')
+      check(!entry.style&&validScenePropAnimationCollision(asset,entry),'Animated decorative props do not support style or collision overrides; fixed-root needs the exact authored integer anchor and source collision rectangle')
+      if(plan.collisionMode==='fixed-root')validateScenePropFootprints(asset,entry,width,height,playerX,playerY)
       check(!scene.player?.carry&&!scene.player?.field,'Animated decorative props do not support native carry or field action scenes')
       check(entry.anchor&&entry.anchor[0]<=asset.width&&entry.anchor[1]<=asset.height,'Animated decorative props require an explicit native anchor inside the sprite')
       const animationFrames=plan.order.map(index=>{
@@ -160,19 +175,18 @@ export function prepareSceneProp(ctx,scene,width,height,entry,i,propRasters=new 
         return {raster:propRasters.get(key),duration:asset.frames[index].duration}
       })
       check(new Set(animationFrames.map(({raster})=>digest(raster.data))).size>=2,'Decorative clip must have at least two distinct rendered frames')
+      if(plan.collisionMode==='fixed-root'){
+        const c=asset.collision
+        let common=false
+        // At least one authored opaque root texel must stay visible in the
+        // identical fixed source rectangle for every playback occurrence.
+        for(let y=c.y;y<c.y+c.height&&!common;y++)for(let x=c.x;x<c.x+c.width&&!common;x++)
+          common=animationFrames.every(({raster})=>raster.data[(y*raster.w+x)*4+3]===255)
+        check(common,'Fixed-root animation needs a common opaque root pixel inside the authored footprint in every frame')
+      }
       return {...entry,raster:animationFrames[plan.initialIndex].raster,image:'prop-'+i+'.png',animationFrames,animationPlan:plan}
     }
-    check(!(entry.collision && entry.collisionFootprints), 'Choose either a legacy collision or native collision footprints')
-    const footprints=entry.collisionFootprints??(entry.collision?[{...entry.collision,dx:0,dy:0}]:[])
-    if(extendedFootprints(footprints)) check(asset.buildingConstruction,'Ordinary props support at most 4 collision footprints with integer offsets and 64px dimensions')
-    for(const footprint of footprints) {
-      const rx=footprint.width/2, ry=footprint.height/2
-      const x=entry.x+footprint.dx,y=entry.y+footprint.dy
-      check(x-rx>=0 && x+rx<=width && y-ry>=0 && y+ry<=height,
-        'Prop collision footprint extends outside the map')
-      const dx=Math.max(0,Math.abs(playerX-x)-rx),dy=Math.max(0,Math.abs(playerY-y)-ry)
-      check(dx*dx+dy*dy>25, 'Player start overlaps a prop collision footprint')
-    }
+    validateScenePropFootprints(asset,entry,width,height,playerX,playerY)
     check(!entry.style || asset.styleFamily, 'A prop style requires linked artwork')
     const style=asset.styleFamily ? entry.style ?? scene.style : undefined
     const key=asset.id+':'+(style??'')
@@ -343,7 +357,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
           files[image]=frameBytes
           return {image,sha256:digest(frameBytes),duration}
         })
-        info.animation={tag:animationPlan.tag,loop:true,phaseMs:animationPlan.phaseMs,frames}
+        info.animation={tag:animationPlan.tag,loop:true,phaseMs:animationPlan.phaseMs,...(animationPlan.collisionMode==='fixed-root'?{collisionMode:'fixed-root'}:{}),frames}
       }
       return {...info,width:raster.w,height:raster.h,sha256:digest(bytes)}
     })
@@ -369,7 +383,7 @@ register('scene.stage.export','Export a playable Godot 4 project or an offline P
       }
       Object.assign(entries,files,playerFrames,playerAudio)
       entries['scene.json']=jsonFile(manifest)
-      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedProps:props.some(prop=>prop.animation), animatedPlayer: !!actor, explicitWalkSpeed: actor?.walkSpeed!==undefined, explicitWalkProjectionY: actor?.walkProjectionY!==undefined, eightDirections:actor?.directionMode==='eight', explicitRunSpeed:actor?.runSpeed!==undefined, nativeCarry:!!actor?.carry, directionalCarry:actor?.carry?.mode==='three', nativeField:!!actor?.field, directionalField:actor?.field?.mode==='down-left-right', cultivationField:!!actor?.field?.cultivation, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
+      for (const [name,contents] of Object.entries(sceneGodotProjectFiles({ nativeTerrain: !!editable, pathOverlay:!!overlayInfo, animatedProps:props.some(prop=>prop.animation), rootedAnimatedProps:props.some(prop=>prop.animation?.collisionMode==='fixed-root'), animatedPlayer: !!actor, explicitWalkSpeed: actor?.walkSpeed!==undefined, explicitWalkProjectionY: actor?.walkProjectionY!==undefined, eightDirections:actor?.directionMode==='eight', explicitRunSpeed:actor?.runSpeed!==undefined, nativeCarry:!!actor?.carry, directionalCarry:actor?.carry?.mode==='three', nativeField:!!actor?.field, directionalField:actor?.field?.mode==='down-left-right', cultivationField:!!actor?.field?.cultivation, explicitPropAnchors: props.some(prop=>prop.anchor), multiPropFootprints:props.some(prop=>prop.collisionFootprints), extendedPropFootprints:props.some(prop=>extendedFootprints(prop.collisionFootprints)) }))) entries[name]=Buffer.from(contents,'utf8')
     }
     const archive=zip(entries,{mtime:new Date(2000,0,1)})
     return {...publicResult(p),target:o.target,terrainMode,data:archive.toString('base64'),mimeType:'application/zip',

@@ -1,0 +1,52 @@
+{
+  "fixture": {
+    "gear": 313,
+    "frame": 265,
+    "bolt": 12,
+    "source": 590
+  },
+  "sourceSha256": "b72c1fa22bae73a769d7e4f4ad5c5b1c9c5a81c959f9cb7c480b4529f79a373a",
+  "globalConnectedPixels": 578,
+  "colorROI": {
+    "tp": 33,
+    "fp": 0,
+    "fn": 280,
+    "precision": 1,
+    "coverage": 0.10543130990415335
+  },
+  "rawROI": {
+    "tp": 313,
+    "fp": 12,
+    "fn": 0,
+    "precision": 0.963076923076923,
+    "coverage": 1
+  },
+  "shapeROI": {
+    "tp": 313,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "coverage": 1
+  },
+  "shapeUnknown": true,
+  "scope": "Human-defined ROI with exact connected visible pixels; source fixture only, no semantic inference",
+  "copy": {
+    "parts": [
+      {
+        "name": "Gear",
+        "pixels": 313,
+        "sha256": "5d01363c907b2ce0852363348a603f522400af85f6458cd52f69f202c708b3b5"
+      },
+      {
+        "name": "Frame",
+        "pixels": 265,
+        "sha256": "e24d8a92de79449d613f5c320fbf78a8131ebe968231496bb85fb75b822209d0"
+      }
+    ],
+    "residualPixels": 12,
+    "oneRevision": true,
+    "exactComposite": true,
+    "portableReopenExact": true,
+    "protectionOverlayExact": true
+  }
+}

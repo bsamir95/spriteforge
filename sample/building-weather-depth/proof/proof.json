@@ -1,0 +1,134 @@
+{
+  "sourceSha": "e2eec2b7935c331bfa6e8fb8162d7e9792227e4697a2d89ac33ffd0f39f825aa",
+  "sourceId": "b004bb3c-bbc",
+  "snowId": "93525721-972",
+  "sourceOriginalUntouched": true,
+  "originalLayersExact": 6,
+  "weatherLayers": [
+    {
+      "name": "Snow · foundation pockets and contact shade",
+      "layerId": "cfd645b3-2ab",
+      "opaque": 510,
+      "colors": [
+        "#536b73",
+        "#829fa8",
+        "#b1cbd0",
+        "#d5e3e2"
+      ],
+      "hash": "a7aa9c49b6f6199e9a6298f39f3f1c231c5239c57be33108d770e6191f104048",
+      "strokes": 11
+    },
+    {
+      "name": "Snow · two roof planes and overhang",
+      "layerId": "ea29eae0-c1d",
+      "opaque": 1156,
+      "colors": [
+        "#f0f1e6",
+        "#88a8af",
+        "#d5e3e2",
+        "#65858f",
+        "#b1cbd0"
+      ],
+      "hash": "c8b8a75ee54c277aede4d0792ea0c054698c3731f12fb5abb72657d0d2c1c425",
+      "strokes": 24
+    },
+    {
+      "name": "Snow · chimney lee contact shading",
+      "layerId": "a53cf69c-77e",
+      "opaque": 55,
+      "colors": [
+        "#65858f",
+        "#88a8af",
+        "#b1cbd0"
+      ],
+      "hash": "6c936138b8187f1c69a0723b34ff91ec2ea302019b93d8293af16d4de98ac822",
+      "strokes": 3
+    },
+    {
+      "name": "Snow · exposed sill and steps",
+      "layerId": "370c1593-c96",
+      "opaque": 120,
+      "colors": [
+        "#88a8af",
+        "#d5e3e2",
+        "#65858f",
+        "#b1cbd0"
+      ],
+      "hash": "9d6ed94a9498504daf16922ce7d1f5eef13bf18f966fac232f6555212a2cfea3",
+      "strokes": 11
+    },
+    {
+      "name": "Snow · chimney crown",
+      "layerId": "d7cd3514-429",
+      "opaque": 35,
+      "colors": [
+        "#88a8af",
+        "#f0f1e6",
+        "#d5e3e2",
+        "#b1cbd0"
+      ],
+      "hash": "1bf41f16c97ae16ce304feb45ebddcd22f2f97a4b39744359549da15b31eb3aa",
+      "strokes": 5
+    }
+  ],
+  "dryHash": "6815835cc806eb0e1f7cf54aef4dc1e4b7851973086ec4b70a56749549916a24",
+  "snowHash": "6617cb6e1ed37ec0b9a9bc7cf368276720183a6b695e579e01920349b844ab97",
+  "geometry": {
+    "width": 96,
+    "height": 96,
+    "pivot": [
+      0.4375,
+      0.875
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "collision": {
+      "x": 15,
+      "y": 66,
+      "width": 66,
+      "height": 18
+    },
+    "pixelScale": 1,
+    "tileSize": 32
+  },
+  "dryBounds": {
+    "x": 8,
+    "y": 4,
+    "w": 82,
+    "h": 86
+  },
+  "snowBounds": {
+    "x": 8,
+    "y": 3,
+    "w": 82,
+    "h": 87
+  },
+  "roofSnowPixels": 1156,
+  "sourceRoofPixels": 1597,
+  "ridgeOverhang": [
+    [
+      60,
+      3
+    ],
+    [
+      61,
+      3
+    ],
+    [
+      62,
+      3
+    ],
+    [
+      63,
+      4
+    ]
+  ],
+  "changedPixels": 1397,
+  "unchangedDoorGlassChimney": true,
+  "openDoorApproach": true,
+  "hideAndOneUndoExact": true,
+  "portableReopenExact": true,
+  "portableLayerExact": 17
+}

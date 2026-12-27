@@ -66,3 +66,13 @@ Vision/generative provider: mövcud `provider.list`, `image.generate` (OpenAI/Im
 Əlavə dəyişdirilməmiş native holdout diaqnostikası: ağac 4, herbalist 2, farmstead 5 mümkün opaque-blend mark, daş cığır 0; bütün 4 grid statusu abstain, mixel/izolə 8 sıfır. Herbalist-in 165 yarı şəffaf pikseli orijinal kölgədir. Heç bir mark avtomatik bədii qüsur kimi qəbul edilməyib; marker sadəcə insana yoxlama sahəsi göstərir.
 
 Yekun regresiya: 38/38 final focused. Tam Linux 658 testdə 657 pass və bir köhnə HTTP socket close test infrastrukturu xətası; isolated əvvəlki transport testi 1/1 keçdi. Test harness keep-alive reuse qarşısı alınandan sonra normal tileset file 4/4 keçdi. Tam suite final test-only düzəlişdən sonra təkrar edilməyib. Bu, yalnız sınaqlar üzrə texniki qəbul, bədii “premium” balı və ya live AI provider təsdiqi deyil.
+
+## H — açıq seçilən düzbucaqlı piksel toru
+
+**İstifadə:** Reference Studio → Recover native pixel grid → lazım gələrsə «X/Y istiqamətlərində dartılmış piksel torlarını yoxla». Default kvadrat yoxlaması dəyişməyib. Məsələn, mənbə ixracında X üzrə 3×, Y üzrə 2× nearest böyütmə tətbiq edilibsə, əvvəlki kvadrat axtarış düzgün nisbətli nəticə verə bilmirdi. Yeni opt-in hər oxda 2–16 tamədəd miqyas namizədlərini yoxlayır, eyni rəngli RGBA blokları və bütün girişin dəqiq yenidən genişləndirilməsini təsdiqləyir; hər iki oxda ən azı 3 müxtəlif keçid koordinatı lazımdır. Kvadrat və harmonik alternativlər gizlədilmir, heç biri avtomatik seçilmir.
+
+CLI, MCP, SDK: mövcud `pixel_refinement.grid_inspect`-ə `{data,includeRectangular:true}` verin. Namizəddə `scale` üfüqi X miqyası, varsa `scaleY` fərqli şaquli Y miqyasıdır. Kvadrat namizəddə `scaleY` yoxdur. Qaytarılan namizədi bütöv şəkildə `grid_preview`-ə cari `expectedVersion` ilə ötürün; sonra həmin namizəd, version və preview fingerprint ilə `grid_create_copy`. Yeni alət ID-si və yeni asılılıq yoxdur.
+
+Bu, yalnız **bütün rasterdə eyni düzbucaqlı tam blokların mövcudluğunun** dəqiq sübutudur, müəllifin nəzərdə tutduğu dünya ölçüsü, kamera, fiziki proporsiya və ya orijinal miqyasının semantik tanınması deyil. Yerli qarışıq miqyas, qırıq blok, bir oxlu və ya səs-küylü təsvir imtina edir; bir piksel belə təxmin edilmir. Mənbə rəngləri, alpha və palitra dəyişdirilmir; nəticədə nativ kvadrat piksel və 1px pixelScale saxlanır.
+
+[İki yeni orijinal native test və sınaq sübutu](../sample/pro-reference-intelligence-h/grid/README.az.md).

@@ -1,0 +1,1650 @@
+{
+  "schema": "independent-reference-holdout-eval-v1",
+  "fixtureCommit": "46986b4",
+  "fixturesSha256": "1eeb0a95e0a653b209c16dedae3ea5fad60302783271b02c0d06e2106bc2a5ba",
+  "training": [
+    {
+      "slug": "training/wood-0.png",
+      "material": "wood",
+      "confirmed": true
+    },
+    {
+      "slug": "training/wood-1.png",
+      "material": "wood",
+      "confirmed": true
+    },
+    {
+      "slug": "training/glass-0.png",
+      "material": "glass",
+      "confirmed": true
+    },
+    {
+      "slug": "training/glass-1.png",
+      "material": "glass",
+      "confirmed": true
+    },
+    {
+      "slug": "training/metal-0.png",
+      "material": "metal",
+      "confirmed": true
+    },
+    {
+      "slug": "training/metal-1.png",
+      "material": "metal",
+      "confirmed": true
+    }
+  ],
+  "fixtures": [
+    {
+      "slug": "survey-gauge",
+      "preparation": {
+        "nativePixelExact": true,
+        "nativeMetrics": {
+          "input": {
+            "width": 48,
+            "height": 44
+          },
+          "output": {
+            "width": 43,
+            "height": 34
+          },
+          "inputFormat": "png",
+          "inputOrientation": 1,
+          "bounds": {
+            "x": 2,
+            "y": 2,
+            "w": 39,
+            "h": 30
+          },
+          "paletteUsed": [
+            "#45382e",
+            "#ad7950",
+            "#d3ab72",
+            "#79563c",
+            "#30353c",
+            "#8b9194",
+            "#45464a",
+            "#77a5ad",
+            "#d2e1d4",
+            "#565b62",
+            "#3e7182",
+            "#e3c264",
+            "#294a57",
+            "#cf6786"
+          ],
+          "thresholdedPixels": 0,
+          "recoloredPixels": 0,
+          "backgroundRemovedPixels": 0,
+          "backgroundColor": null,
+          "layerMode": "single",
+          "layerCount": 1,
+          "layerColors": []
+        },
+        "resize32": {
+          "metrics": {
+            "input": {
+              "width": 48,
+              "height": 44
+            },
+            "output": {
+              "width": 32,
+              "height": 32
+            },
+            "inputFormat": "png",
+            "inputOrientation": 1,
+            "bounds": {
+              "x": 2,
+              "y": 5,
+              "w": 28,
+              "h": 22
+            },
+            "paletteUsed": [
+              "#45382e",
+              "#ad7950",
+              "#d3ab72",
+              "#79563c",
+              "#8b9194",
+              "#45464a",
+              "#30353c",
+              "#77a5ad",
+              "#d2e1d4",
+              "#565b62",
+              "#3e7182",
+              "#294a57"
+            ],
+            "thresholdedPixels": 0,
+            "recoloredPixels": 0,
+            "backgroundRemovedPixels": 0,
+            "backgroundColor": null,
+            "layerMode": "single",
+            "layerCount": 1,
+            "layerColors": []
+          },
+          "sourceColors": 14,
+          "outputColors": 12,
+          "rareColors": [
+            {
+              "color": "#e3c264",
+              "sourcePixels": 1,
+              "outputPixels": 0
+            },
+            {
+              "color": "#cf6786",
+              "sourcePixels": 1,
+              "outputPixels": 0
+            }
+          ],
+          "rareColorsLost": [
+            "#e3c264",
+            "#cf6786"
+          ]
+        }
+      },
+      "segmentation": [
+        {
+          "policy": "seed-only",
+          "status": "ready",
+          "counts": {
+            "sourcePixels": 1140,
+            "safePixels": 1139,
+            "assignedPixels": 439,
+            "residualPixels": 701,
+            "protectedPixels": 1,
+            "overlapPixels": 0,
+            "partialAlphaPixels": 0,
+            "nonContributingPixels": 0,
+            "excludedPixels": 0,
+            "colorRestrictedPixels": 0,
+            "unseededPixels": 0,
+            "ambiguousPixels": 700
+          },
+          "disconnectedCandidates": null,
+          "sourceOpaque": 1140,
+          "eligibleVisible": 1139,
+          "protectedOrOccluded": 1,
+          "knownEligible": 1137,
+          "unknownEligible": 2,
+          "sharedEligible": 54,
+          "selected": 439,
+          "truePositive": 343,
+          "falsePositive": 96,
+          "wrongKnown": 95,
+          "unknownAccepted": 1,
+          "sharedAccepted": 0,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "wood": {
+              "eligible": 654,
+              "selected": 114,
+              "correct": 46,
+              "recallPct": 7.03
+            },
+            "metal": {
+              "eligible": 246,
+              "selected": 89,
+              "correct": 62,
+              "recallPct": 25.2
+            },
+            "glass": {
+              "eligible": 237,
+              "selected": 235,
+              "correct": 235,
+              "recallPct": 99.16
+            },
+            "other": {
+              "eligible": 2,
+              "selected": 1,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 78.13,
+          "coveragePct": 38.54,
+          "knownRecallPct": 30.17,
+          "unknownFalseAcceptPct": 50,
+          "sharedAcceptedPct": 0,
+          "residualEligible": 700
+        },
+        {
+          "policy": "swatches-local",
+          "status": "ready",
+          "counts": {
+            "sourcePixels": 1140,
+            "safePixels": 1139,
+            "assignedPixels": 1089,
+            "residualPixels": 51,
+            "protectedPixels": 1,
+            "overlapPixels": 0,
+            "partialAlphaPixels": 0,
+            "nonContributingPixels": 0,
+            "excludedPixels": 0,
+            "colorRestrictedPixels": 2,
+            "unseededPixels": 27,
+            "ambiguousPixels": 21
+          },
+          "disconnectedCandidates": null,
+          "sourceOpaque": 1140,
+          "eligibleVisible": 1139,
+          "protectedOrOccluded": 1,
+          "knownEligible": 1137,
+          "unknownEligible": 2,
+          "sharedEligible": 54,
+          "selected": 1089,
+          "truePositive": 1082,
+          "falsePositive": 7,
+          "wrongKnown": 7,
+          "unknownAccepted": 0,
+          "sharedAccepted": 33,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "wood": {
+              "eligible": 654,
+              "selected": 654,
+              "correct": 654,
+              "recallPct": 100
+            },
+            "metal": {
+              "eligible": 246,
+              "selected": 198,
+              "correct": 191,
+              "recallPct": 77.64
+            },
+            "glass": {
+              "eligible": 237,
+              "selected": 237,
+              "correct": 237,
+              "recallPct": 100
+            },
+            "other": {
+              "eligible": 2,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 99.36,
+          "coveragePct": 95.61,
+          "knownRecallPct": 95.16,
+          "unknownFalseAcceptPct": 0,
+          "sharedAcceptedPct": 61.11,
+          "residualEligible": 50
+        },
+        {
+          "policy": "swatches-residual",
+          "status": "ready",
+          "counts": {
+            "sourcePixels": 1140,
+            "safePixels": 1139,
+            "assignedPixels": 1056,
+            "residualPixels": 84,
+            "protectedPixels": 1,
+            "overlapPixels": 0,
+            "partialAlphaPixels": 0,
+            "nonContributingPixels": 0,
+            "excludedPixels": 0,
+            "colorRestrictedPixels": 2,
+            "unseededPixels": 27,
+            "ambiguousPixels": 0,
+            "sharedColorPixels": 54
+          },
+          "disconnectedCandidates": 1,
+          "sourceOpaque": 1140,
+          "eligibleVisible": 1139,
+          "protectedOrOccluded": 1,
+          "knownEligible": 1137,
+          "unknownEligible": 2,
+          "sharedEligible": 54,
+          "selected": 1056,
+          "truePositive": 1056,
+          "falsePositive": 0,
+          "wrongKnown": 0,
+          "unknownAccepted": 0,
+          "sharedAccepted": 0,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "wood": {
+              "eligible": 654,
+              "selected": 628,
+              "correct": 628,
+              "recallPct": 96.02
+            },
+            "metal": {
+              "eligible": 246,
+              "selected": 191,
+              "correct": 191,
+              "recallPct": 77.64
+            },
+            "glass": {
+              "eligible": 237,
+              "selected": 237,
+              "correct": 237,
+              "recallPct": 100
+            },
+            "other": {
+              "eligible": 2,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 100,
+          "coveragePct": 92.71,
+          "knownRecallPct": 92.88,
+          "unknownFalseAcceptPct": 0,
+          "sharedAcceptedPct": 0,
+          "residualEligible": 83,
+          "applyExact": true
+        }
+      ],
+      "sharedIslandReview": {
+        "status": "available",
+        "candidates": 1,
+        "confirmed": 0,
+        "abstained": [
+          {
+            "rgb": "#45464a",
+            "pixels": 54,
+            "truthLabels": [
+              "metal",
+              "wood"
+            ],
+            "decision": "abstain mixed material island"
+          }
+        ],
+        "policy": "Explicit author review only, never assign mixed-label complete island",
+        "metrics": {
+          "sourceOpaque": 1140,
+          "eligibleVisible": 1139,
+          "protectedOrOccluded": 1,
+          "knownEligible": 1137,
+          "unknownEligible": 2,
+          "sharedEligible": 54,
+          "selected": 1056,
+          "truePositive": 1056,
+          "falsePositive": 0,
+          "wrongKnown": 0,
+          "unknownAccepted": 0,
+          "sharedAccepted": 0,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "wood": {
+              "eligible": 654,
+              "selected": 628,
+              "correct": 628,
+              "recallPct": 96.02
+            },
+            "metal": {
+              "eligible": 246,
+              "selected": 191,
+              "correct": 191,
+              "recallPct": 77.64
+            },
+            "glass": {
+              "eligible": 237,
+              "selected": 237,
+              "correct": 237,
+              "recallPct": 100
+            },
+            "other": {
+              "eligible": 2,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 100,
+          "coveragePct": 92.71,
+          "knownRecallPct": 92.88,
+          "unknownFalseAcceptPct": 0,
+          "sharedAcceptedPct": 0,
+          "residualEligible": 83
+        }
+      },
+      "noExamples": {
+        "status": "abstain",
+        "reason": "insufficient-examples",
+        "counts": {
+          "sourcePixels": 1140,
+          "safePixels": 1139,
+          "protectedPixels": 1,
+          "unsafePixels": 0,
+          "classifiedPixels": 0,
+          "residualPixels": 1140,
+          "abstainedSmallPixels": 16,
+          "abstainedUncertainPixels": 1123,
+          "abstainedSharedPixels": 0,
+          "omittedBudgetPixels": 0,
+          "excludedMaterialsPixels": 0,
+          "groupsConsidered": 15,
+          "groupsTotal": 21,
+          "eligibleExamples": 0
+        }
+      },
+      "material": [
+        {
+          "method": "appearance-v2",
+          "status": "abstain",
+          "reason": "fewer-than-two-materials",
+          "counts": {
+            "sourcePixels": 1140,
+            "safePixels": 1139,
+            "protectedPixels": 1,
+            "unsafePixels": 0,
+            "classifiedPixels": 159,
+            "residualPixels": 981,
+            "abstainedSmallPixels": 16,
+            "abstainedUncertainPixels": 964,
+            "abstainedSharedPixels": 0,
+            "omittedBudgetPixels": 0,
+            "excludedMaterialsPixels": 0,
+            "groupsConsidered": 15,
+            "groupsTotal": 21,
+            "eligibleExamples": 6
+          },
+          "eligibleMaterials": [
+            "wood",
+            "metal",
+            "glass"
+          ],
+          "sourceOpaque": 1140,
+          "eligibleVisible": 1139,
+          "protectedOrOccluded": 1,
+          "knownEligible": 1137,
+          "unknownEligible": 2,
+          "sharedEligible": 54,
+          "selected": 159,
+          "truePositive": 159,
+          "falsePositive": 0,
+          "wrongKnown": 0,
+          "unknownAccepted": 0,
+          "sharedAccepted": 0,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "wood": {
+              "eligible": 654,
+              "selected": 159,
+              "correct": 159,
+              "recallPct": 24.31
+            },
+            "metal": {
+              "eligible": 246,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            },
+            "glass": {
+              "eligible": 237,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            },
+            "other": {
+              "eligible": 2,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 100,
+          "coveragePct": 13.96,
+          "knownRecallPct": 13.98,
+          "unknownFalseAcceptPct": 0,
+          "sharedAcceptedPct": 0,
+          "residualEligible": 980
+        },
+        {
+          "method": "local-prototypes",
+          "status": "ready",
+          "counts": {
+            "sourcePixels": 1140,
+            "safePixels": 1139,
+            "protectedPixels": 1,
+            "unsafePixels": 0,
+            "classifiedPixels": 243,
+            "residualPixels": 897,
+            "abstainedSmallPixels": 16,
+            "abstainedUncertainPixels": 880,
+            "abstainedSharedPixels": 0,
+            "omittedBudgetPixels": 0,
+            "excludedMaterialsPixels": 0,
+            "groupsConsidered": 15,
+            "groupsTotal": 21,
+            "eligibleExamples": 6,
+            "eligiblePrototypes": 12
+          },
+          "eligibleMaterials": [
+            "wood",
+            "metal",
+            "glass"
+          ],
+          "sourceOpaque": 1140,
+          "eligibleVisible": 1139,
+          "protectedOrOccluded": 1,
+          "knownEligible": 1137,
+          "unknownEligible": 2,
+          "sharedEligible": 54,
+          "selected": 243,
+          "truePositive": 243,
+          "falsePositive": 0,
+          "wrongKnown": 0,
+          "unknownAccepted": 0,
+          "sharedAccepted": 0,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "wood": {
+              "eligible": 654,
+              "selected": 227,
+              "correct": 227,
+              "recallPct": 34.71
+            },
+            "metal": {
+              "eligible": 246,
+              "selected": 16,
+              "correct": 16,
+              "recallPct": 6.5
+            },
+            "glass": {
+              "eligible": 237,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            },
+            "other": {
+              "eligible": 2,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 100,
+          "coveragePct": 21.33,
+          "knownRecallPct": 21.37,
+          "unknownFalseAcceptPct": 0,
+          "sharedAcceptedPct": 0,
+          "residualEligible": 896
+        }
+      ]
+    },
+    {
+      "slug": "brew-kettle",
+      "preparation": {
+        "nativePixelExact": true,
+        "nativeMetrics": {
+          "input": {
+            "width": 48,
+            "height": 44
+          },
+          "output": {
+            "width": 47,
+            "height": 33
+          },
+          "inputFormat": "png",
+          "inputOrientation": 1,
+          "bounds": {
+            "x": 2,
+            "y": 2,
+            "w": 43,
+            "h": 29
+          },
+          "paletteUsed": [
+            "#565b62",
+            "#bfc4bb",
+            "#30353c",
+            "#8b9194",
+            "#593638",
+            "#8f5749",
+            "#45382e",
+            "#d18a65",
+            "#ad7950",
+            "#e3c264",
+            "#e6c2a0",
+            "#45464a",
+            "#cf6786"
+          ],
+          "thresholdedPixels": 0,
+          "recoloredPixels": 0,
+          "backgroundRemovedPixels": 0,
+          "backgroundColor": null,
+          "layerMode": "single",
+          "layerCount": 1,
+          "layerColors": []
+        },
+        "resize32": {
+          "metrics": {
+            "input": {
+              "width": 48,
+              "height": 44
+            },
+            "output": {
+              "width": 32,
+              "height": 32
+            },
+            "inputFormat": "png",
+            "inputOrientation": 1,
+            "bounds": {
+              "x": 2,
+              "y": 6,
+              "w": 28,
+              "h": 19
+            },
+            "paletteUsed": [
+              "#bfc4bb",
+              "#565b62",
+              "#30353c",
+              "#8b9194",
+              "#593638",
+              "#8f5749",
+              "#45382e",
+              "#d18a65",
+              "#ad7950",
+              "#e6c2a0",
+              "#45464a"
+            ],
+            "thresholdedPixels": 0,
+            "recoloredPixels": 0,
+            "backgroundRemovedPixels": 0,
+            "backgroundColor": null,
+            "layerMode": "single",
+            "layerCount": 1,
+            "layerColors": []
+          },
+          "sourceColors": 13,
+          "outputColors": 11,
+          "rareColors": [
+            {
+              "color": "#bfc4bb",
+              "sourcePixels": 2,
+              "outputPixels": 2
+            },
+            {
+              "color": "#e3c264",
+              "sourcePixels": 1,
+              "outputPixels": 0
+            },
+            {
+              "color": "#cf6786",
+              "sourcePixels": 1,
+              "outputPixels": 0
+            }
+          ],
+          "rareColorsLost": [
+            "#e3c264",
+            "#cf6786"
+          ]
+        }
+      },
+      "segmentation": [
+        {
+          "policy": "seed-only",
+          "status": "ready",
+          "counts": {
+            "sourcePixels": 802,
+            "safePixels": 789,
+            "assignedPixels": 626,
+            "residualPixels": 176,
+            "protectedPixels": 1,
+            "overlapPixels": 12,
+            "partialAlphaPixels": 0,
+            "nonContributingPixels": 0,
+            "excludedPixels": 0,
+            "colorRestrictedPixels": 0,
+            "unseededPixels": 0,
+            "ambiguousPixels": 163
+          },
+          "disconnectedCandidates": null,
+          "sourceOpaque": 802,
+          "eligibleVisible": 789,
+          "protectedOrOccluded": 13,
+          "knownEligible": 787,
+          "unknownEligible": 2,
+          "sharedEligible": 20,
+          "selected": 626,
+          "truePositive": 580,
+          "falsePositive": 46,
+          "wrongKnown": 44,
+          "unknownAccepted": 2,
+          "sharedAccepted": 20,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "metal": {
+              "eligible": 136,
+              "selected": 133,
+              "correct": 107,
+              "recallPct": 78.68
+            },
+            "ceramic": {
+              "eligible": 564,
+              "selected": 404,
+              "correct": 386,
+              "recallPct": 68.44
+            },
+            "wood": {
+              "eligible": 87,
+              "selected": 87,
+              "correct": 87,
+              "recallPct": 100
+            },
+            "other": {
+              "eligible": 2,
+              "selected": 2,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 92.65,
+          "coveragePct": 79.34,
+          "knownRecallPct": 73.7,
+          "unknownFalseAcceptPct": 100,
+          "sharedAcceptedPct": 100,
+          "residualEligible": 163
+        },
+        {
+          "policy": "swatches-local",
+          "status": "ready",
+          "counts": {
+            "sourcePixels": 802,
+            "safePixels": 789,
+            "assignedPixels": 775,
+            "residualPixels": 27,
+            "protectedPixels": 1,
+            "overlapPixels": 12,
+            "partialAlphaPixels": 0,
+            "nonContributingPixels": 0,
+            "excludedPixels": 0,
+            "colorRestrictedPixels": 2,
+            "unseededPixels": 12,
+            "ambiguousPixels": 0
+          },
+          "disconnectedCandidates": null,
+          "sourceOpaque": 802,
+          "eligibleVisible": 789,
+          "protectedOrOccluded": 13,
+          "knownEligible": 787,
+          "unknownEligible": 2,
+          "sharedEligible": 20,
+          "selected": 775,
+          "truePositive": 761,
+          "falsePositive": 14,
+          "wrongKnown": 14,
+          "unknownAccepted": 0,
+          "sharedAccepted": 20,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "metal": {
+              "eligible": 136,
+              "selected": 124,
+              "correct": 110,
+              "recallPct": 80.88
+            },
+            "ceramic": {
+              "eligible": 564,
+              "selected": 564,
+              "correct": 564,
+              "recallPct": 100
+            },
+            "wood": {
+              "eligible": 87,
+              "selected": 87,
+              "correct": 87,
+              "recallPct": 100
+            },
+            "other": {
+              "eligible": 2,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 98.19,
+          "coveragePct": 98.23,
+          "knownRecallPct": 96.7,
+          "unknownFalseAcceptPct": 0,
+          "sharedAcceptedPct": 100,
+          "residualEligible": 14
+        },
+        {
+          "policy": "swatches-residual",
+          "status": "ready",
+          "counts": {
+            "sourcePixels": 802,
+            "safePixels": 789,
+            "assignedPixels": 755,
+            "residualPixels": 47,
+            "protectedPixels": 1,
+            "overlapPixels": 12,
+            "partialAlphaPixels": 0,
+            "nonContributingPixels": 0,
+            "excludedPixels": 0,
+            "colorRestrictedPixels": 2,
+            "unseededPixels": 12,
+            "ambiguousPixels": 0,
+            "sharedColorPixels": 20
+          },
+          "disconnectedCandidates": 1,
+          "sourceOpaque": 802,
+          "eligibleVisible": 789,
+          "protectedOrOccluded": 13,
+          "knownEligible": 787,
+          "unknownEligible": 2,
+          "sharedEligible": 20,
+          "selected": 755,
+          "truePositive": 755,
+          "falsePositive": 0,
+          "wrongKnown": 0,
+          "unknownAccepted": 0,
+          "sharedAccepted": 0,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "metal": {
+              "eligible": 136,
+              "selected": 110,
+              "correct": 110,
+              "recallPct": 80.88
+            },
+            "ceramic": {
+              "eligible": 564,
+              "selected": 558,
+              "correct": 558,
+              "recallPct": 98.94
+            },
+            "wood": {
+              "eligible": 87,
+              "selected": 87,
+              "correct": 87,
+              "recallPct": 100
+            },
+            "other": {
+              "eligible": 2,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 100,
+          "coveragePct": 95.69,
+          "knownRecallPct": 95.93,
+          "unknownFalseAcceptPct": 0,
+          "sharedAcceptedPct": 0,
+          "residualEligible": 34,
+          "applyExact": true
+        }
+      ],
+      "sharedIslandReview": {
+        "status": "available",
+        "candidates": 1,
+        "confirmed": 0,
+        "abstained": [
+          {
+            "rgb": "#45464a",
+            "pixels": 20,
+            "truthLabels": [
+              "ceramic",
+              "metal"
+            ],
+            "decision": "abstain mixed material island"
+          }
+        ],
+        "policy": "Explicit author review only, never assign mixed-label complete island",
+        "metrics": {
+          "sourceOpaque": 802,
+          "eligibleVisible": 789,
+          "protectedOrOccluded": 13,
+          "knownEligible": 787,
+          "unknownEligible": 2,
+          "sharedEligible": 20,
+          "selected": 755,
+          "truePositive": 755,
+          "falsePositive": 0,
+          "wrongKnown": 0,
+          "unknownAccepted": 0,
+          "sharedAccepted": 0,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "metal": {
+              "eligible": 136,
+              "selected": 110,
+              "correct": 110,
+              "recallPct": 80.88
+            },
+            "ceramic": {
+              "eligible": 564,
+              "selected": 558,
+              "correct": 558,
+              "recallPct": 98.94
+            },
+            "wood": {
+              "eligible": 87,
+              "selected": 87,
+              "correct": 87,
+              "recallPct": 100
+            },
+            "other": {
+              "eligible": 2,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 100,
+          "coveragePct": 95.69,
+          "knownRecallPct": 95.93,
+          "unknownFalseAcceptPct": 0,
+          "sharedAcceptedPct": 0,
+          "residualEligible": 34
+        }
+      },
+      "noExamples": {
+        "status": "abstain",
+        "reason": "insufficient-examples",
+        "counts": {
+          "sourcePixels": 802,
+          "safePixels": 789,
+          "protectedPixels": 1,
+          "unsafePixels": 12,
+          "classifiedPixels": 0,
+          "residualPixels": 802,
+          "abstainedSmallPixels": 19,
+          "abstainedUncertainPixels": 770,
+          "abstainedSharedPixels": 0,
+          "omittedBudgetPixels": 0,
+          "excludedMaterialsPixels": 0,
+          "groupsConsidered": 10,
+          "groupsTotal": 20,
+          "eligibleExamples": 0
+        }
+      },
+      "material": [
+        {
+          "method": "appearance-v2",
+          "status": "abstain",
+          "reason": "fewer-than-two-materials",
+          "counts": {
+            "sourcePixels": 802,
+            "safePixels": 789,
+            "protectedPixels": 1,
+            "unsafePixels": 12,
+            "classifiedPixels": 27,
+            "residualPixels": 775,
+            "abstainedSmallPixels": 19,
+            "abstainedUncertainPixels": 743,
+            "abstainedSharedPixels": 0,
+            "omittedBudgetPixels": 0,
+            "excludedMaterialsPixels": 0,
+            "groupsConsidered": 10,
+            "groupsTotal": 20,
+            "eligibleExamples": 6
+          },
+          "eligibleMaterials": [
+            "wood",
+            "metal",
+            "glass"
+          ],
+          "sourceOpaque": 802,
+          "eligibleVisible": 789,
+          "protectedOrOccluded": 13,
+          "knownEligible": 223,
+          "unknownEligible": 566,
+          "sharedEligible": 20,
+          "selected": 27,
+          "truePositive": 27,
+          "falsePositive": 0,
+          "wrongKnown": 0,
+          "unknownAccepted": 0,
+          "sharedAccepted": 0,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "metal": {
+              "eligible": 136,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            },
+            "ceramic": {
+              "eligible": 564,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            },
+            "wood": {
+              "eligible": 87,
+              "selected": 27,
+              "correct": 27,
+              "recallPct": 31.03
+            },
+            "other": {
+              "eligible": 2,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 100,
+          "coveragePct": 3.42,
+          "knownRecallPct": 12.11,
+          "unknownFalseAcceptPct": 0,
+          "sharedAcceptedPct": 0,
+          "residualEligible": 762
+        },
+        {
+          "method": "local-prototypes",
+          "status": "ready",
+          "counts": {
+            "sourcePixels": 802,
+            "safePixels": 789,
+            "protectedPixels": 1,
+            "unsafePixels": 12,
+            "classifiedPixels": 37,
+            "residualPixels": 765,
+            "abstainedSmallPixels": 19,
+            "abstainedUncertainPixels": 733,
+            "abstainedSharedPixels": 0,
+            "omittedBudgetPixels": 0,
+            "excludedMaterialsPixels": 0,
+            "groupsConsidered": 10,
+            "groupsTotal": 20,
+            "eligibleExamples": 6,
+            "eligiblePrototypes": 12
+          },
+          "eligibleMaterials": [
+            "wood",
+            "metal",
+            "glass"
+          ],
+          "sourceOpaque": 802,
+          "eligibleVisible": 789,
+          "protectedOrOccluded": 13,
+          "knownEligible": 223,
+          "unknownEligible": 566,
+          "sharedEligible": 20,
+          "selected": 37,
+          "truePositive": 37,
+          "falsePositive": 0,
+          "wrongKnown": 0,
+          "unknownAccepted": 0,
+          "sharedAccepted": 0,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "metal": {
+              "eligible": 136,
+              "selected": 10,
+              "correct": 10,
+              "recallPct": 7.35
+            },
+            "ceramic": {
+              "eligible": 564,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            },
+            "wood": {
+              "eligible": 87,
+              "selected": 27,
+              "correct": 27,
+              "recallPct": 31.03
+            },
+            "other": {
+              "eligible": 2,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 100,
+          "coveragePct": 4.69,
+          "knownRecallPct": 16.59,
+          "unknownFalseAcceptPct": 0,
+          "sharedAcceptedPct": 0,
+          "residualEligible": 752
+        }
+      ]
+    },
+    {
+      "slug": "field-satchel",
+      "preparation": {
+        "nativePixelExact": true,
+        "nativeMetrics": {
+          "input": {
+            "width": 48,
+            "height": 44
+          },
+          "output": {
+            "width": 40,
+            "height": 38
+          },
+          "inputFormat": "png",
+          "inputOrientation": 1,
+          "bounds": {
+            "x": 2,
+            "y": 2,
+            "w": 36,
+            "h": 34
+          },
+          "paletteUsed": [
+            "#35455a",
+            "#8795a3",
+            "#45382e",
+            "#d3ab72",
+            "#586680",
+            "#79563c",
+            "#45464a",
+            "#30353c",
+            "#bfc4bb",
+            "#8b9194",
+            "#e3c264",
+            "#cf6786"
+          ],
+          "thresholdedPixels": 0,
+          "recoloredPixels": 0,
+          "backgroundRemovedPixels": 0,
+          "backgroundColor": null,
+          "layerMode": "single",
+          "layerCount": 1,
+          "layerColors": []
+        },
+        "resize32": {
+          "metrics": {
+            "input": {
+              "width": 48,
+              "height": 44
+            },
+            "output": {
+              "width": 32,
+              "height": 32
+            },
+            "inputFormat": "png",
+            "inputOrientation": 1,
+            "bounds": {
+              "x": 2,
+              "y": 3,
+              "w": 28,
+              "h": 26
+            },
+            "paletteUsed": [
+              "#35455a",
+              "#8795a3",
+              "#45382e",
+              "#d3ab72",
+              "#586680",
+              "#45464a",
+              "#30353c",
+              "#bfc4bb",
+              "#8b9194",
+              "#e3c264",
+              "#cf6786"
+            ],
+            "thresholdedPixels": 0,
+            "recoloredPixels": 0,
+            "backgroundRemovedPixels": 0,
+            "backgroundColor": null,
+            "layerMode": "single",
+            "layerCount": 1,
+            "layerColors": []
+          },
+          "sourceColors": 12,
+          "outputColors": 11,
+          "rareColors": [
+            {
+              "color": "#e3c264",
+              "sourcePixels": 1,
+              "outputPixels": 1
+            },
+            {
+              "color": "#cf6786",
+              "sourcePixels": 1,
+              "outputPixels": 1
+            }
+          ],
+          "rareColorsLost": []
+        }
+      },
+      "segmentation": [
+        {
+          "policy": "seed-only",
+          "status": "ready",
+          "counts": {
+            "sourcePixels": 882,
+            "safePixels": 881,
+            "assignedPixels": 844,
+            "residualPixels": 38,
+            "protectedPixels": 1,
+            "overlapPixels": 0,
+            "partialAlphaPixels": 0,
+            "nonContributingPixels": 0,
+            "excludedPixels": 0,
+            "colorRestrictedPixels": 0,
+            "unseededPixels": 0,
+            "ambiguousPixels": 37
+          },
+          "disconnectedCandidates": null,
+          "sourceOpaque": 882,
+          "eligibleVisible": 881,
+          "protectedOrOccluded": 1,
+          "knownEligible": 880,
+          "unknownEligible": 1,
+          "sharedEligible": 33,
+          "selected": 844,
+          "truePositive": 819,
+          "falsePositive": 25,
+          "wrongKnown": 24,
+          "unknownAccepted": 1,
+          "sharedAccepted": 33,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "fabric": {
+              "eligible": 713,
+              "selected": 694,
+              "correct": 679,
+              "recallPct": 95.23
+            },
+            "wood": {
+              "eligible": 94,
+              "selected": 94,
+              "correct": 94,
+              "recallPct": 100
+            },
+            "metal": {
+              "eligible": 73,
+              "selected": 55,
+              "correct": 46,
+              "recallPct": 63.01
+            },
+            "other": {
+              "eligible": 1,
+              "selected": 1,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 97.04,
+          "coveragePct": 95.8,
+          "knownRecallPct": 93.07,
+          "unknownFalseAcceptPct": 100,
+          "sharedAcceptedPct": 100,
+          "residualEligible": 37
+        },
+        {
+          "policy": "swatches-local",
+          "status": "ready",
+          "counts": {
+            "sourcePixels": 882,
+            "safePixels": 881,
+            "assignedPixels": 865,
+            "residualPixels": 17,
+            "protectedPixels": 1,
+            "overlapPixels": 0,
+            "partialAlphaPixels": 0,
+            "nonContributingPixels": 0,
+            "excludedPixels": 0,
+            "colorRestrictedPixels": 1,
+            "unseededPixels": 15,
+            "ambiguousPixels": 0
+          },
+          "disconnectedCandidates": null,
+          "sourceOpaque": 882,
+          "eligibleVisible": 881,
+          "protectedOrOccluded": 1,
+          "knownEligible": 880,
+          "unknownEligible": 1,
+          "sharedEligible": 33,
+          "selected": 865,
+          "truePositive": 856,
+          "falsePositive": 9,
+          "wrongKnown": 9,
+          "unknownAccepted": 0,
+          "sharedAccepted": 33,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "fabric": {
+              "eligible": 713,
+              "selected": 698,
+              "correct": 698,
+              "recallPct": 97.9
+            },
+            "wood": {
+              "eligible": 94,
+              "selected": 94,
+              "correct": 94,
+              "recallPct": 100
+            },
+            "metal": {
+              "eligible": 73,
+              "selected": 73,
+              "correct": 64,
+              "recallPct": 87.67
+            },
+            "other": {
+              "eligible": 1,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 98.96,
+          "coveragePct": 98.18,
+          "knownRecallPct": 97.27,
+          "unknownFalseAcceptPct": 0,
+          "sharedAcceptedPct": 100,
+          "residualEligible": 16
+        },
+        {
+          "policy": "swatches-residual",
+          "status": "ready",
+          "counts": {
+            "sourcePixels": 882,
+            "safePixels": 881,
+            "assignedPixels": 832,
+            "residualPixels": 50,
+            "protectedPixels": 1,
+            "overlapPixels": 0,
+            "partialAlphaPixels": 0,
+            "nonContributingPixels": 0,
+            "excludedPixels": 0,
+            "colorRestrictedPixels": 1,
+            "unseededPixels": 15,
+            "ambiguousPixels": 0,
+            "sharedColorPixels": 33
+          },
+          "disconnectedCandidates": 1,
+          "sourceOpaque": 882,
+          "eligibleVisible": 881,
+          "protectedOrOccluded": 1,
+          "knownEligible": 880,
+          "unknownEligible": 1,
+          "sharedEligible": 33,
+          "selected": 832,
+          "truePositive": 832,
+          "falsePositive": 0,
+          "wrongKnown": 0,
+          "unknownAccepted": 0,
+          "sharedAccepted": 0,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "fabric": {
+              "eligible": 713,
+              "selected": 674,
+              "correct": 674,
+              "recallPct": 94.53
+            },
+            "wood": {
+              "eligible": 94,
+              "selected": 94,
+              "correct": 94,
+              "recallPct": 100
+            },
+            "metal": {
+              "eligible": 73,
+              "selected": 64,
+              "correct": 64,
+              "recallPct": 87.67
+            },
+            "other": {
+              "eligible": 1,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 100,
+          "coveragePct": 94.44,
+          "knownRecallPct": 94.55,
+          "unknownFalseAcceptPct": 0,
+          "sharedAcceptedPct": 0,
+          "residualEligible": 49,
+          "applyExact": true
+        }
+      ],
+      "sharedIslandReview": {
+        "status": "available",
+        "candidates": 1,
+        "confirmed": 0,
+        "abstained": [
+          {
+            "rgb": "#45464a",
+            "pixels": 33,
+            "truthLabels": [
+              "fabric",
+              "metal"
+            ],
+            "decision": "abstain mixed material island"
+          }
+        ],
+        "policy": "Explicit author review only, never assign mixed-label complete island",
+        "metrics": {
+          "sourceOpaque": 882,
+          "eligibleVisible": 881,
+          "protectedOrOccluded": 1,
+          "knownEligible": 880,
+          "unknownEligible": 1,
+          "sharedEligible": 33,
+          "selected": 832,
+          "truePositive": 832,
+          "falsePositive": 0,
+          "wrongKnown": 0,
+          "unknownAccepted": 0,
+          "sharedAccepted": 0,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "fabric": {
+              "eligible": 713,
+              "selected": 674,
+              "correct": 674,
+              "recallPct": 94.53
+            },
+            "wood": {
+              "eligible": 94,
+              "selected": 94,
+              "correct": 94,
+              "recallPct": 100
+            },
+            "metal": {
+              "eligible": 73,
+              "selected": 64,
+              "correct": 64,
+              "recallPct": 87.67
+            },
+            "other": {
+              "eligible": 1,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": 100,
+          "coveragePct": 94.44,
+          "knownRecallPct": 94.55,
+          "unknownFalseAcceptPct": 0,
+          "sharedAcceptedPct": 0,
+          "residualEligible": 49
+        }
+      },
+      "noExamples": {
+        "status": "abstain",
+        "reason": "insufficient-examples",
+        "counts": {
+          "sourcePixels": 882,
+          "safePixels": 881,
+          "protectedPixels": 1,
+          "unsafePixels": 0,
+          "classifiedPixels": 0,
+          "residualPixels": 882,
+          "abstainedSmallPixels": 13,
+          "abstainedUncertainPixels": 868,
+          "abstainedSharedPixels": 0,
+          "omittedBudgetPixels": 0,
+          "excludedMaterialsPixels": 0,
+          "groupsConsidered": 11,
+          "groupsTotal": 16,
+          "eligibleExamples": 0
+        }
+      },
+      "material": [
+        {
+          "method": "appearance-v2",
+          "status": "abstain",
+          "reason": "fewer-than-two-materials",
+          "counts": {
+            "sourcePixels": 882,
+            "safePixels": 881,
+            "protectedPixels": 1,
+            "unsafePixels": 0,
+            "classifiedPixels": 0,
+            "residualPixels": 882,
+            "abstainedSmallPixels": 13,
+            "abstainedUncertainPixels": 868,
+            "abstainedSharedPixels": 0,
+            "omittedBudgetPixels": 0,
+            "excludedMaterialsPixels": 0,
+            "groupsConsidered": 11,
+            "groupsTotal": 16,
+            "eligibleExamples": 6
+          },
+          "eligibleMaterials": [
+            "wood",
+            "metal",
+            "glass"
+          ],
+          "sourceOpaque": 882,
+          "eligibleVisible": 881,
+          "protectedOrOccluded": 1,
+          "knownEligible": 167,
+          "unknownEligible": 714,
+          "sharedEligible": 33,
+          "selected": 0,
+          "truePositive": 0,
+          "falsePositive": 0,
+          "wrongKnown": 0,
+          "unknownAccepted": 0,
+          "sharedAccepted": 0,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "fabric": {
+              "eligible": 713,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            },
+            "wood": {
+              "eligible": 94,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            },
+            "metal": {
+              "eligible": 73,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            },
+            "other": {
+              "eligible": 1,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": null,
+          "coveragePct": 0,
+          "knownRecallPct": 0,
+          "unknownFalseAcceptPct": 0,
+          "sharedAcceptedPct": 0,
+          "residualEligible": 881
+        },
+        {
+          "method": "local-prototypes",
+          "status": "abstain",
+          "reason": "fewer-than-two-materials",
+          "counts": {
+            "sourcePixels": 882,
+            "safePixels": 881,
+            "protectedPixels": 1,
+            "unsafePixels": 0,
+            "classifiedPixels": 0,
+            "residualPixels": 882,
+            "abstainedSmallPixels": 13,
+            "abstainedUncertainPixels": 868,
+            "abstainedSharedPixels": 0,
+            "omittedBudgetPixels": 0,
+            "excludedMaterialsPixels": 0,
+            "groupsConsidered": 11,
+            "groupsTotal": 16,
+            "eligibleExamples": 6,
+            "eligiblePrototypes": 12
+          },
+          "eligibleMaterials": [
+            "wood",
+            "metal",
+            "glass"
+          ],
+          "sourceOpaque": 882,
+          "eligibleVisible": 881,
+          "protectedOrOccluded": 1,
+          "knownEligible": 167,
+          "unknownEligible": 714,
+          "sharedEligible": 33,
+          "selected": 0,
+          "truePositive": 0,
+          "falsePositive": 0,
+          "wrongKnown": 0,
+          "unknownAccepted": 0,
+          "sharedAccepted": 0,
+          "protectedOrOccludedAccepted": 0,
+          "backgroundAccepted": 0,
+          "perClass": {
+            "fabric": {
+              "eligible": 713,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            },
+            "wood": {
+              "eligible": 94,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            },
+            "metal": {
+              "eligible": 73,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            },
+            "other": {
+              "eligible": 1,
+              "selected": 0,
+              "correct": 0,
+              "recallPct": 0
+            }
+          },
+          "precisionPct": null,
+          "coveragePct": 0,
+          "knownRecallPct": 0,
+          "unknownFalseAcceptPct": 0,
+          "sharedAcceptedPct": 0,
+          "residualEligible": 881
+        }
+      ]
+    }
+  ],
+  "geometry": {
+    "legacyError": "Source plane must be fully opaque, visible and isolated for every rectangular texel",
+    "optInError": " Unrecognized key: \"preserveSilhouette\""
+  },
+  "repositoryRevision": "0df4ed7"
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "rope-winch",
+    "name": "wheel",
+    "roi": {
+      "x": 19,
+      "y": 11,
+      "width": 31,
+      "height": 36
+    },
+    "seed": [
+      33,
+      27
+    ],
+    "exclude": [
+      49,
+      25
+    ]
+  },
+  {
+    "slug": "corner-apothecary",
+    "name": "window-front",
+    "roi": {
+      "x": 16,
+      "y": 53,
+      "width": 15,
+      "height": 11
+    },
+    "seed": [
+      21,
+      58
+    ]
+  },
+  {
+    "slug": "corner-apothecary",
+    "name": "window-right",
+    "roi": {
+      "x": 65,
+      "y": 42,
+      "width": 15,
+      "height": 18
+    },
+    "seed": [
+      70,
+      50
+    ]
+  },
+  {
+    "slug": "climbing-trellis",
+    "name": "foliage",
+    "roi": {
+      "x": 8,
+      "y": 10,
+      "width": 35,
+      "height": 33
+    },
+    "seed": [
+      19,
+      15
+    ],
+    "exclude": [
+      39,
+      17
+    ]
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "sceneId": "0b73287e-8d3",
+  "placements": [
+    {
+      "key": "smokehouse",
+      "assetId": "cdcd6149-c20",
+      "anchor": [
+        48,
+        94
+      ],
+      "x": 116,
+      "y": 172,
+      "canvas": [
+        96,
+        96
+      ],
+      "collisionFootprints": [
+        {
+          "dx": -6,
+          "dy": -11,
+          "width": 64,
+          "height": 14
+        },
+        {
+          "dx": 32,
+          "dy": -11,
+          "width": 12,
+          "height": 14
+        }
+      ],
+      "opaque": 5882,
+      "exactSourceRgba": "4eb6ad0bb61726221913f02157ad261d9192509bd0d3e0dfa2472a6ca1c9e9d6"
+    },
+    {
+      "key": "winnower",
+      "assetId": "c4ccfafe-002",
+      "anchor": [
+        32,
+        59
+      ],
+      "x": 204,
+      "y": 198,
+      "canvas": [
+        64,
+        64
+      ],
+      "collisionFootprints": [
+        {
+          "dx": 1,
+          "dy": -8,
+          "width": 42,
+          "height": 6
+        },
+        {
+          "dx": 1,
+          "dy": -4,
+          "width": 42,
+          "height": 4
+        }
+      ],
+      "opaque": 1989,
+      "exactSourceRgba": "88016630472ef9a292876304d162f2d0881cd260c475f4dab74ae3950d608e3b"
+    },
+    {
+      "key": "pear-trellis",
+      "assetId": "a66b1b83-0a0",
+      "anchor": [
+        40,
+        77
+      ],
+      "x": 256,
+      "y": 133,
+      "canvas": [
+        80,
+        80
+      ],
+      "collisionFootprints": [
+        {
+          "dx": -1,
+          "dy": -5,
+          "width": 16,
+          "height": 8
+        }
+      ],
+      "opaque": 3140,
+      "exactSourceRgba": "f2492abc56b002e4e5dffa9d38d6c62cf8c62695851b5d60e45a80a195291139"
+    }
+  ],
+  "sourceInputs": [
+    [
+      "sample/pro-style-world-f/scene/village-base.spriteforge",
+      "812e133c955a0e2198a30116b034235911df9d6c5a003e0f00a61f2a52901900"
+    ],
+    [
+      "sample/pro-reference-to-game-h/reviewed/H-visible-parts.spriteforge",
+      "d722b4f335a300ef5bed73711d46dd40085a4b03b68a70b00939a1fc038be9a2"
+    ],
+    [
+      "sample/pro-style-world-f/humans/humans-editable.spriteforge",
+      "61d1588dd8863723b65185dba71aa838b5030863872c6178a265da79b2e31431"
+    ]
+  ],
+  "frames": 39,
+  "layers": 586,
+  "portableExact": true,
+  "exportProof": [
+    {
+      "target": "godot",
+      "sceneMetadata": "6d5e27c8734bdec5b54750987b36506d331ffc55ac906da733fb8f161931300e",
+      "fileCount": 51,
+      "bytes": 120285
+    },
+    {
+      "target": "phaser",
+      "sceneMetadata": "6d5e27c8734bdec5b54750987b36506d331ffc55ac906da733fb8f161931300e",
+      "fileCount": 50,
+      "bytes": 467884
+    }
+  ],
+  "strictlyReviewDraft": true,
+  "collisionAuthored": true,
+  "runtimeTested": false
+}

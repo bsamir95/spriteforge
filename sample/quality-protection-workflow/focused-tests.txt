@@ -1,0 +1,31 @@
+✔ every statically imported browser module is served by the production HTTP router (1232.939355ms)
+✔ exact three-swatch mapping previews read-only, safely copies, and undoes atomically (646.051153ms)
+✔ portable recipe contains no scope or source colors and needs explicit source binding on a second asset (173.524931ms)
+✔ rejects absent selection, nonascending tones, invalid recipe fields, changed preview and locked palettes (222.052536ms)
+✔ protected-only and fully hidden raster edits are refused without a write (188.070894ms)
+✔ compact lean MCP returns two native PNGs and no duplicate image data (865.028286ms)
+✔ source swatches count exact visible selected colors, excluding uneditable and protected-only rows (227.667924ms)
+✔ source swatches sort by editable count then color, with a 24-row bound (165.522702ms)
+✔ project recipe explicitly maps ordered slots 1, 3 and 4, retains protection and portable replay, copy and Undo (170.603748ms)
+✔ project ramp rejects no explicit preset, competing manual input, bad shade ordering, locked mismatch and stale pins (219.483257ms)
+✔ four project slots preserve protection and require the complete locked ramp; v1 manual replay stays three-tone (210.08596ms)
+✔ named project ramp: CLI, SDK, REST and compact/lean MCP agree on native pixels and project provenance (2020.536811ms)
+✔ ramp warns about newly merged opaque edges, including protected or unselected neighboring pixels (285.993285ms)
+✔ many merged edges report every edge once and cap coordinate samples (225.100342ms)
+✔ named mask stays reusable after project round trip; native contrast and palette respect the same canvas pixels (660.83482ms)
+✔ selection entirely protected cannot write; remove and Undo independently restore protection (212.514597ms)
+✔ portable import rejects missing and semantically malformed protection blobs (169.284273ms)
+✔ Reference Quick Start admits real imports/reviewed outputs, independent of mutable category (1.959153ms)
+✔ Reference Quick Start does not route maps, animation, skeletal, vector-only or empty sprites into the static reference flow (0.392859ms)
+✔ only eligible supported independent material choices appear in preview args (1.931996ms)
+✔ missing opt-in, insufficient, unsupported, duplicated, stale inputs reject (0.665828ms)
+✔ bounded material choice defaults and explicit narrowing (0.350315ms)
+✔ experimental prototype method requires its independent eligibility and is never the default (0.480663ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6409.001291

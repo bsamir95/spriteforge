@@ -1,3 +1,4 @@
+import { bindAssetPickerSearch } from './asset-search.js'
 import {t as translate} from './i18n.js'
 
 export function supportsEditableAssetExport(a){
@@ -112,17 +113,22 @@ export function openEditableKitExport({assets,assetId,api,download,sameProject,t
   const modal=el('dialog'), form=el('form'), list=el('fieldset'), feedback=el('p'), actions=el('div')
   modal.setAttribute('aria-label',t('Export editable kit ZIP'))
   modal.style.cssText='width:min(540px,92vw);max-height:86vh;overflow:auto;padding:16px;box-sizing:border-box'
-  list.style.cssText='display:grid;gap:5px;min-width:0;max-height:245px;overflow:auto;margin:12px 0'
+  list.className='asset-picker-list'
+  list.style.margin='12px 0'
   list.append(el('legend','Choose 2–6 static assets'))
   const label=el('label','Kit name'),name=el('input')
   name.required=true;name.maxLength=96;name.value=t('Editable kit');label.className='control';label.append(name)
+  const searchLabel=el('label','Search assets'),search=el('input'),searchCount=el('p')
+  searchLabel.className='control'
+  search.type='search';search.autocomplete='off';searchLabel.append(search)
+  searchCount.className='muted';searchCount.setAttribute('role','status')
   const selected=new Set(),eligible=assets.filter(supportsEditableAssetExport)
   const items=[]
   for(const asset of eligible){
     const row=el('label'),box=el('input'),title=el('span')
-    row.style.cssText='display:flex;gap:8px;align-items:center;min-height:34px;overflow-wrap:anywhere'
+    row.className='asset-picker-row'
     box.type='checkbox';title.textContent=asset.name
-    row.append(box,title);list.append(row);items.push([asset.id,box])
+    row.append(box,title);list.append(row);items.push({asset,row,box})
     if(asset.id===assetId){box.checked=true;selected.add(asset.id)}
     box.addEventListener('change',()=>{
       if(box.checked)selected.add(asset.id)
@@ -137,8 +143,10 @@ export function openEditableKitExport({assets,assetId,api,download,sameProject,t
   actions.append(submit,cancel)
   feedback.setAttribute('role','status')
   let busy=false
+  const refreshSearch=bindAssetPickerSearch({input:search,status:searchCount,items,list,t})
   function reflect(){
-    for(const [,box] of items)box.disabled=!box.checked&&selected.size>=6
+    for(const {box} of items)box.disabled=!box.checked&&selected.size>=6
+    refreshSearch()
     submit.disabled=selected.size<2
     feedback.textContent=eligible.length<2?t('Add at least two supported static assets.'):t('{count} of 6 assets selected.',{count:selected.size})
   }
@@ -152,7 +160,7 @@ export function openEditableKitExport({assets,assetId,api,download,sameProject,t
     }catch(error){if(modal.open)feedback.textContent=t(error?.message??String(error))}
     finally{busy=false;form.inert=false;modal.removeAttribute('aria-busy')}
   }
-  form.append(el('p','Keep the layers of several sprites in one ZIP. Scene layouts, animation and project history are not included.'),label,list,feedback,actions)
+  form.append(el('p','Keep the layers of several sprites in one ZIP. Scene layouts, animation and project history are not included.'),label,searchLabel,searchCount,list,feedback,actions)
   modal.append(el('h2','Export editable kit ZIP'),form)
   modal.addEventListener('close',()=>modal.remove(),{once:true})
   document.body.append(modal);modal.showModal();reflect()

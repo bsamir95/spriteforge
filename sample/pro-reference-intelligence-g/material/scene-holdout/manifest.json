@@ -1,0 +1,101 @@
+{
+  "schema": "spriteforge-material-scene-holdout-v1",
+  "source": "sample/pro-style-world-f/scene/village-rooted.spriteforge",
+  "sourceSha256": "e0f15f8513114aaad85409601aaf6574034178ad8335d873b10fa6bf683cbe89",
+  "sceneId": "59c38677-797",
+  "baseId": "432e334c-43b",
+  "selection": "Fixed crops of actual integrated scene, exact reviewed material roles; conservative unknown; no model predictions",
+  "profile": "sample/pro-style-world-f/style-profile.json",
+  "labels": [
+    "wood",
+    "stone",
+    "vegetation",
+    "cloth",
+    "metal",
+    "ceramic",
+    "out-of-scope"
+  ],
+  "examples": [
+    {
+      "id": "scene-forge-lantern",
+      "image": "sample/pro-reference-intelligence-g/material/scene-holdout/scene-forge-lantern.png",
+      "reviewMask": "sample/pro-reference-intelligence-g/material/scene-holdout/scene-forge-lantern-mask.png",
+      "split": "test",
+      "authorDomain": "spriteforge-f-internal-scene",
+      "family": "spriteforge-f-village",
+      "rect": [
+        180,
+        50,
+        240,
+        165
+      ],
+      "pngSha256": "3a08e21dff93e52cd4f53fa4ecf86f3f83d937a4512930ddb9d3cdde70415e52",
+      "maskSha256": "d7d57ca571bd6b12bb12093ae411c2a89af1a176c356c7df12f52d444b92f632",
+      "rgbaSha256": "827bc542ffac337494dcce787611548f0dd9ff83c26363d0d1d1774d0e18351a",
+      "counts": {
+        "wood": 444,
+        "stone": 3131,
+        "vegetation": 24,
+        "cloth": 0,
+        "metal": 317,
+        "ceramic": 0,
+        "out-of-scope": 2896
+      },
+      "unassessedOpaque": 32788
+    },
+    {
+      "id": "scene-tree-bank",
+      "image": "sample/pro-reference-intelligence-g/material/scene-holdout/scene-tree-bank.png",
+      "reviewMask": "sample/pro-reference-intelligence-g/material/scene-holdout/scene-tree-bank-mask.png",
+      "split": "test",
+      "authorDomain": "spriteforge-f-internal-scene",
+      "family": "spriteforge-f-village",
+      "rect": [
+        22,
+        270,
+        176,
+        170
+      ],
+      "pngSha256": "bbdeeb9140139494f16e66aced813f2309ead4d42dfd7ca9cbe403f35edcdbb1",
+      "maskSha256": "3847a851b59208ccdaa81ea7bbd11f1e645389cb651d906367bad7ecbeae3a69",
+      "rgbaSha256": "5ab844f01906a59f75f1034b91b14ca0944de35f7582e49d636db5ba1bb0316d",
+      "counts": {
+        "wood": 1273,
+        "stone": 0,
+        "vegetation": 4281,
+        "cloth": 0,
+        "metal": 0,
+        "ceramic": 0,
+        "out-of-scope": 0
+      },
+      "unassessedOpaque": 24366
+    },
+    {
+      "id": "scene-cart-gate",
+      "image": "sample/pro-reference-intelligence-g/material/scene-holdout/scene-cart-gate.png",
+      "reviewMask": "sample/pro-reference-intelligence-g/material/scene-holdout/scene-cart-gate-mask.png",
+      "split": "test",
+      "authorDomain": "spriteforge-f-internal-scene",
+      "family": "spriteforge-f-village",
+      "rect": [
+        415,
+        246,
+        203,
+        108
+      ],
+      "pngSha256": "4f2e2279115daf1db69e6f97b957879821e772f989310a01d5e3dce13ab3d6c9",
+      "maskSha256": "1d694554d691f79b0f4c462570f25944b6d1ec1b9a0803c7a5698dedcc6811a6",
+      "rgbaSha256": "97cdf843e715c419b0e737b434124ac99953dc5fefa61b2df72806f453e9b0c8",
+      "counts": {
+        "wood": 1718,
+        "stone": 0,
+        "vegetation": 302,
+        "cloth": 0,
+        "metal": 127,
+        "ceramic": 0,
+        "out-of-scope": 3316
+      },
+      "unassessedOpaque": 16461
+    }
+  ]
+}

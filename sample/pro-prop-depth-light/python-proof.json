@@ -1,0 +1,43 @@
+{
+  "scope": "Independent Pillow QA of native authored visual results; no art acceptance or dynamic lighting claim",
+  "assets": [
+    {
+      "slug": "stone-water-trough",
+      "bodyVisible": 1310,
+      "reliefChanged": 120,
+      "lighter": 66,
+      "darker": 54,
+      "protectedPixelsExact": 2,
+      "knownNormalPixels": 94,
+      "flatUnknownNormalPixels": 1216,
+      "shadowOnlyPartialAlphaPixels": 295,
+      "southeastShadowExtent": true,
+      "alphaExact": true,
+      "nativePaletteExact": true,
+      "changedMaskExact": true
+    },
+    {
+      "slug": "seedling-coldframe",
+      "bodyVisible": 1705,
+      "reliefChanged": 80,
+      "lighter": 22,
+      "darker": 58,
+      "protectedPixelsExact": 2,
+      "knownNormalPixels": 78,
+      "flatUnknownNormalPixels": 1627,
+      "shadowOnlyPartialAlphaPixels": 303,
+      "southeastShadowExtent": true,
+      "alphaExact": true,
+      "nativePaletteExact": true,
+      "changedMaskExact": true
+    }
+  ],
+  "context": {
+    "changedPixels": 200,
+    "outsideExplicitMasks": 0,
+    "actualNativeSize": [
+      384,
+      320
+    ]
+  }
+}

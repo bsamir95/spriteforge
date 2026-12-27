@@ -1,5 +1,5 @@
 // Verify the actual npm tarball, not the source checkout. Source/pilot
-// evidence remains in Git; only the two built-in raster inputs are runtime.
+// evidence remains in Git; only the built-in rasters and a small style example ship.
 import assert from 'node:assert/strict'
 import {mkdtemp,mkdir,writeFile,readFile,rm,stat,copyFile,access,readdir,lstat} from 'node:fs/promises'
 import {spawnSync} from 'node:child_process'
@@ -15,7 +15,7 @@ const flags=new Set(process.argv.slice(2))
 assert.ok([...flags].every(x=>['--install','--browser'].includes(x))&&(!flags.has('--browser')||flags.has('--install')),'Use --install, optionally --browser')
 const root=await mkdtemp(join(tmpdir(),'spriteforge-runtime-package-'))
 const npm=process.env.npm_execpath
-const sampleFiles=['sample/PROMPTS.md','sample/cottage.png','sample/woodland.png']
+const sampleFiles=['sample/PROMPTS.md','sample/cottage.png','sample/pro-style-world-f/style-profile.json','sample/woodland.png']
 const limit={compressed:8*1024*1024,unpacked:16*1024*1024}
 const vendorSha=Object.fromEntries(vendorFiles.map(f=>[f.path.split('/').slice(2).join('/'),f.sha256]))
 function run(cmd,args,options={}){
@@ -70,6 +70,8 @@ try{
   const env={...process.env,SPRITEFORGE_DB:db}
   const packedManifest=JSON.parse(await readFile(join(installed,'package.json'),'utf8'))
   assert.equal(packedManifest.version,meta.version)
+  const exampleStyle='sample/pro-style-world-f/style-profile.json'
+  assert.deepEqual(await readFile(join(installed,exampleStyle)),await readFile(exampleStyle),'Packaged optional style profile must be exact')
   for(const name of ['lucide','phaser']){
    assert.equal(packedManifest.dependencies[name],undefined,'Unexpected full vendor npm dependency')
    for(const dir of [join(consumer,'node_modules'),join(installed,'node_modules')])await assert.rejects(access(join(dir,name)),{code:'ENOENT'})

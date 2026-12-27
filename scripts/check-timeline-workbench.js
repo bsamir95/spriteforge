@@ -5,7 +5,7 @@ import { testServer } from './test-server.js'
 const server = await testServer()
 let browser
 try {
-  browser = await chromium.launch({ channel: process.env.SPRITEFORGE_BROWSER || undefined })
+  browser = await chromium.launch({ channel: process.env.SPRITEFORGE_BROWSER || undefined, executablePath: process.env.SPRITEFORGE_BROWSER_PATH || undefined })
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
   page.setDefaultTimeout(12000)
   const errors = []

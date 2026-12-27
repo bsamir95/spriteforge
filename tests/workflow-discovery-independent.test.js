@@ -176,8 +176,115 @@ const buildingArchitectureAdditions={
  'building_constructor.apply':'597d78ab6806bdf2dc8c61693bdcb2c14bceb849fde74fd8734505bbaf262a0d',
 }
 const buildingSchemaGrowth=2*1104
+// One explicit optional mixed pond/creek motion profile extends only the
+// 16 shared waterway/world recipe descriptors. Prove the exact revised
+// inputs AND reconstruct the immutable historical inputs below. No new
+// tool, effect, output schema or compact startup descriptor is allowed.
+const mixedFlowAdditions={
+ 'terrain.waterway.preview':'9538c8fed0edfe9e8b1be8ff3cc023cb3df5e94c9a811f529cda4f7168c3cea6',
+ 'terrain.waterway.export':'9538c8fed0edfe9e8b1be8ff3cc023cb3df5e94c9a811f529cda4f7168c3cea6',
+ 'terrain.waterway.motion_preview':'864ede44a043e72919baf35eaa74e68ed45e0cfb470e9e85c1e97c99977263f4',
+ 'terrain.waterway.motion_export':'9538c8fed0edfe9e8b1be8ff3cc023cb3df5e94c9a811f529cda4f7168c3cea6',
+ 'terrain.world.preview':'4a625079c12b6446c1da4f92f1603fac4e48f73c5fb92470f4f26ae831b84d1e',
+ 'terrain.world.stroke':'ca49355e30d35ef4a1450689001af69c1672ce6accac9e68a7f49dbc2e565903',
+ 'terrain.world.material_stroke':'fe6e9e4e0d55d9bdc0c1f0440d4c35d355c43f3969446730143b9adb7eb5d9be',
+ 'terrain.world.save':'7111b9e322006b7f964696a99ec29353bef76fb67a22f67b6663e8d601bdbd95',
+ 'terrain.world.export':'4a625079c12b6446c1da4f92f1603fac4e48f73c5fb92470f4f26ae831b84d1e',
+ 'terrain.world.motion_preview':'ef1389861568fc22494ea85c99479fa92b5f567f8051b3d026b52f2acdd9ccd3',
+ 'terrain.world.motion_atlas_preview':'4a625079c12b6446c1da4f92f1603fac4e48f73c5fb92470f4f26ae831b84d1e',
+ 'terrain.world.motion_export':'4a625079c12b6446c1da4f92f1603fac4e48f73c5fb92470f4f26ae831b84d1e',
+ 'terrain.world.motion_godot_export':'4a625079c12b6446c1da4f92f1603fac4e48f73c5fb92470f4f26ae831b84d1e',
+ 'terrain.elevation.waterfall_preview':'75d51a3b1cb24965b0a627588e299fd4f3bb3cf58c5709b1634626e8d7a7c822',
+ 'terrain.elevation.waterfall_export':'1160e1e5205d7cf3e41c96d7e3e3d86eeb25f8c3ff9de9086a8f06f3befa17a9',
+ 'terrain.world.engine_export':'f98c78d031d7942b7d0346635b709fdadec4b76642be33782058b8f345b73d88',
+}
+const mixedFlowSchemaGrowth=16*58
+// Group palette review extends only the existing read preview. The copy
+// command and frozen historical default contract are still exact.
+const groupPaletteSchemaGrowth=325
+const terrainMotifSchemaGrowth=199,terrainMotifDescriptionGrowth=113
+// Optional mask scope only on the existing swatch and adaptation tools.
+// Strip exactly the revised property before comparing the immutable oracle.
+const materialMaskScopeAdditions={
+ 'reference_style.swatches':'6e925dc15dcdc06993ce13a9b0693dff6104ebfc7ac288b5f16f45abd36cc3dd',
+ 'reference_style.adapt_preview':'2a7658c216286c0d12274f97e76011d08de2c2438e2344876fea2954928b8c49',
+ 'reference_style.adapt_apply':'58baf7f78032841576e7ebfc19135dad31d61a071cd9add528509b7852881920',
+}
+const materialMaskScopeGrowth=3*157
+function normalizeMaterialMaskScope(name,schema){
+ if(!materialMaskScopeAdditions[name])return
+ assert.equal(hash(schema),materialMaskScopeAdditions[name])
+ const scope=name==='reference_style.swatches'?schema:schema.properties.parts.items
+ assert.deepEqual(scope.properties.materialMaskId,{description:'Optional named material mask ID; only the reviewed canvas scope is used',type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'})
+ assert.ok(!scope.required.includes('materialMaskId'))
+ const before=Buffer.byteLength(JSON.stringify(schema))
+ delete scope.properties.materialMaskId
+ assert.equal(before-Buffer.byteLength(JSON.stringify(schema)),157)
+}
+// Fixed root is one explicit optional literal on the existing scene animation.
+const rootedAnimationAdditions={
+ 'scene.stage.preview':'93fcc8a7c249dfac85e5cbc8ed0a49aa5fe36a6cc486a7735877054bc1a38872',
+ 'scene.stage.compare_styles':'654925dc19329af0b7d64e6dfb85e5b57baf06238f83d31c3039e2a27eaf498f',
+ 'scene.stage.save':'0cf1d6fc3ef0dee7a1cba0cc5625e8a411943a57c4ae458e5cdd07eefa070311',
+ 'scene.stage.export':'169d1bb885eb061181011f1c7fc2fb3e4381d3aaedc5ccf8160a353c39ccf5c4',
+ 'scene.prop_variants.preview':'77c82d0d5ab9048dd15e9f6dbb5f8b6f286cf362818cc229e1319e0d9843990d',
+ 'scene.prop_brush.preview':'c94255f587e1ca2eb779d1c9091da3c063b3d40dedf1e7e77d0d80746cff035f',
+ 'scene.prop_brush_preset.preview':'4a042991a1bb5e64f5df94482fdf0ca2bfcfc7c8a9d9ec8f19e3b68b11d7b44f',
+}
+const rootedAnimationGrowth=7*55
+const sharedIslandGrowth=2*257+134
+const silhouetteGrowth=2*53+252
+const rectangularGridAdditions={
+ 'pixel_refinement.grid_inspect':'8557270c00f491ca6ca9772a4908b9925e99070c5d9a132b218ecc5038dd62e7',
+ 'pixel_refinement.grid_preview':'ddae3c2fa32a4b1ef1da0c9c6a9daeac00e58fad82820e0657d166d736847ef4',
+ 'pixel_refinement.grid_create_copy':'1688886e042ebe317582861e1a921066e2f0f60863a1f463101ed432131ff557',
+}
+const rectangularGridGrowth=40+2*53
+const partSilhouetteGrowth=2*54+227
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(rectangularGridAdditions,x.name)){
+  assert.equal(hash(schema),rectangularGridAdditions[x.name]);const bytes=Buffer.byteLength(JSON.stringify(schema))
+  if(x.name.endsWith('inspect')){assert.deepEqual(schema.properties.includeRectangular,{type:'boolean'});assert.ok(!schema.required?.includes('includeRectangular'));delete schema.properties.includeRectangular;assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),40)}
+  else {const c=schema.properties.candidate;assert.deepEqual(c.properties.scaleY,{type:'integer',minimum:2,maximum:16});assert.ok(!c.required.includes('scaleY'));delete c.properties.scaleY;assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),53)}
+ }
+ if(Object.hasOwn(rootedAnimationAdditions,x.name)){
+  assert.equal(hash(schema),rootedAnimationAdditions[x.name])
+  const anim=schema.properties.scene.properties.props.items.properties.animation
+  assert.deepEqual(anim.properties.collisionMode,{type:'string',const:'fixed-root'})
+  assert.ok(!anim.required.includes('collisionMode'))
+  const bytes=Buffer.byteLength(JSON.stringify(schema))
+  delete anim.properties.collisionMode
+  assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),55)
+ }
+ normalizeMaterialMaskScope(x.name,schema)
+ if(x.name==='tilemap.paint'){
+  const legacyDescription='Paint cells in a scene or linked tilemap and retile their immediate neighbors. Optional diamond radius 0–2 or four-connected fill of one seed.'
+  assert.ok(x.description.startsWith(legacyDescription))
+  assert.equal(Buffer.byteLength(x.description)-Buffer.byteLength(legacyDescription),terrainMotifDescriptionGrowth)
+  assert.equal(hash(schema),'dbc7e913802f45071b24b62247e0b910c4b1288c71b601e854afc67206001922','reviewed terrain motif union')
+  const legacyTerrain={type:'integer',minimum:0,maximum:1}
+  assert.deepEqual(schema.properties.terrain,{anyOf:[legacyTerrain,{type:'object',properties:{motif:{minItems:1,maxItems:16,type:'array',items:{type:'string',pattern:'^[01.]{1,16}$'}}},required:['motif'],additionalProperties:false}]})
+  assert.ok(schema.required.includes('terrain'))
+  schema.properties.terrain=legacyTerrain
+  assert.equal(Buffer.byteLength(JSON.stringify(x.inputSchema))-Buffer.byteLength(JSON.stringify(schema)),terrainMotifSchemaGrowth)
+ }
+ if(x.name==='pixel_refinement.palette_preview'){
+  assert.equal(hash(schema),'db66f3aba24c65ee318274dc5081c4e9cba68b0bbfb323b2c0bcb64e7ed8e86c','reviewed group palette preview input')
+  assert.deepEqual(schema.properties.companionAssetIds,{description:'Read-only group review with 1–7 distinct extra static standalone raster assets. Only the active asset before/after images and per-asset metrics are returned; cannot save a group copy.',minItems:1,maxItems:7,type:'array',items:{type:'string',pattern:'^[a-zA-Z0-9_-]{1,64}$'}})
+  assert.ok(!schema.required.includes('companionAssetIds'))
+  delete schema.properties.companionAssetIds
+  assert.equal(Buffer.byteLength(JSON.stringify(x.inputSchema))-Buffer.byteLength(JSON.stringify(schema)),groupPaletteSchemaGrowth)
+ }
+ if(Object.hasOwn(mixedFlowAdditions,x.name)){
+  assert.equal(hash(schema),mixedFlowAdditions[x.name],x.name+' reviewed optional mixed-flow input')
+  const recipe=schema.properties.recipe
+  const parent=x.name.startsWith('terrain.waterway.')?recipe:recipe.properties.water
+  assert.deepEqual(parent.properties.motionProfile,{type:'string',const:'mixed-flow-v1'})
+  assert.ok(!parent.required?.includes('motionProfile'))
+  delete parent.properties.motionProfile
+  assert.equal(Buffer.byteLength(JSON.stringify(x.inputSchema))-Buffer.byteLength(JSON.stringify(schema)),58,'Water profile schema growth is exact')
+ }
  if(Object.hasOwn(buildingArchitectureAdditions,x.name)){
   assert.equal(hash(schema),buildingArchitectureAdditions[x.name],x.name+' reviewed architecture and character-clearance opt-ins')
   const recipe=schema.properties.recipe.properties,room=recipe.plan.properties.rooms.items,appearance=recipe.appearance
@@ -311,6 +418,25 @@ const entry=x=>{
   assert.ok(!schema.required?.includes('retarget'))
   delete schema.properties.retarget
  }
+ if(x.name==='reference_part.preview'||x.name==='reference_part.select'){
+  const shapeInputs={'reference_part.preview':'3b0d193035c31d48451b6eca304a9a5928da70eec48fb31435b2dfa9e550b867','reference_part.select':'e8aaa73a0ce3d7131c626ac7b203236bfd6aac0615036ffce4991ca2e70ac6b6'}
+  assert.equal(hash(schema),shapeInputs[x.name],x.name+' reviewed ROI silhouette input')
+  assert.deepEqual(schema.properties.connectivity,{type:'string',const:'silhouette'})
+  assert.ok(!schema.required?.includes('connectivity'))
+  const bytes=Buffer.byteLength(JSON.stringify(schema))
+  delete schema.properties.connectivity
+  assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),54)
+ }
+ if(x.name==='reference_plane.preview'||x.name==='reference_plane.apply'){
+  const silhouetteInputs={'reference_plane.preview':'c5316a8173f842dab8b0eb59cbbbe04a07c60d21559e85a4cf8eb40b61de8aa0','reference_plane.apply':'432b38b9d210c0ae474c3ae1a08cc107f13084701d96b14ea497ca03697840ab'}
+  assert.equal(hash(schema),silhouetteInputs[x.name],x.name+' reviewed opt-in silhouette input')
+  assert.deepEqual(schema.properties.preserveSilhouette,{type:'boolean',const:true})
+  assert.ok(!schema.required?.includes('preserveSilhouette'))
+  const bytes=Buffer.byteLength(JSON.stringify(schema))
+  delete schema.properties.preserveSilhouette
+  assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),53)
+  if(x.name==='reference_plane.apply')assert.equal(hash(schema),'705ee3fef77d7bfe3d7b232f0619646ebcf1d742ae54368785ba656161626717')
+ }
  if(x.name==='reference_plane.preview'){
   assert.equal(hash(schema),'86ff34560280f4d15016f667bdb5c00b20162b728560d80eb7f3503d57786df0','reviewed lost-source diagnostic input')
   assert.deepEqual(schema.properties.includeLostMask,{type:'boolean'})
@@ -318,6 +444,11 @@ const entry=x=>{
   delete schema.properties.includeLostMask
  }
  if(Object.hasOwn(disconnectedReviewAdditions,x.name)){
+  const sharedReviewed={'reference_segmentation.preview':'3ba47db719411a0a4edb03cb2f2329d320b9dbf0282bfec6ed86d80559adfee3','reference_segmentation.apply':'fc1f4007054c68139f0cd16f5d3f19db40e360f8c7a0e52dad305731cb51c45b'}
+  assert.equal(hash(schema),sharedReviewed[x.name],x.name+' reviewed shared RGB island input')
+  assert.deepEqual(schema.properties.disconnectedReview.properties.sharedAssignments,{maxItems:128,type:'array',items:{type:'object',properties:{id:{type:'string',pattern:'^[a-f0-9]{64}$'},partIndex:{type:'integer',minimum:0,maximum:5}},required:['id','partIndex'],additionalProperties:false}})
+  assert.ok(!schema.properties.disconnectedReview.required?.includes('sharedAssignments'))
+  delete schema.properties.disconnectedReview.properties.sharedAssignments
   assert.equal(hash(schema),disconnectedReviewAdditions[x.name],x.name+' reviewed disconnected region input')
   assert.deepEqual(schema.properties.disconnectedReview,{type:'object',properties:{selectedIds:{maxItems:128,type:'array',items:{type:'string',pattern:'^[a-f0-9]{64}$'}}},additionalProperties:false})
   assert.ok(!schema.required?.includes('disconnectedReview'))
@@ -508,7 +639,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth+silhouetteGrowth+rectangularGridGrowth+partSilhouetteGrowth),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
@@ -525,7 +656,7 @@ test('legacy exact, filter, keyword, pagination and no-match responses stay unch
   }
   for(const x of ['reference_style.adapt_preview','render.preview']){
    const r=e.call('system.describe',{tool:x});assert.ok(r.ok);assert.equal(r.result.name,x)
-   assert.equal(hash(r.result.inputSchema),frozen.full.find(t=>t.name===x).input)
+   const schema=structuredClone(r.result.inputSchema);normalizeMaterialMaskScope(x,schema);assert.equal(hash(schema),frozen.full.find(t=>t.name===x).input)
   }
  }finally{e.store.db.close()}
 })

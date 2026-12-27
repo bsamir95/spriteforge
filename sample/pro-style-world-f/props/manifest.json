@@ -1,0 +1,362 @@
+{
+  "assets": [
+    {
+      "slug": "timber-handcart",
+      "assetId": "3d64c009-d62",
+      "width": 72,
+      "height": 49,
+      "anchor": [
+        0.4166666666666667,
+        0.8163265306122449
+      ],
+      "anchorPixels": [
+        30,
+        40
+      ],
+      "collision": {
+        "x": 10,
+        "y": 30,
+        "width": 43,
+        "height": 10
+      },
+      "layers": [
+        {
+          "name": "Cast ground shadow · lower right",
+          "id": "daf9aca8-3cb",
+          "strokes": 2,
+          "sha256": "8af416c0571ddcdfbe5a0cfefc50f16d05b7ba890d2b1d5f7487b208259529c2",
+          "opaque": 370
+        },
+        {
+          "name": "Far wheel and axle",
+          "id": "b59fb50e-57f",
+          "strokes": 13,
+          "sha256": "901bc74cc26a3e530818939f2ccf76dc367726d4c06ceba4beeffe690098c99c",
+          "opaque": 233
+        },
+        {
+          "name": "Undercarriage and drawbars",
+          "id": "9fbf2315-b0a",
+          "strokes": 8,
+          "sha256": "efedc4a785289a0c36cb335d04323a2da236399a47e78f1711daa13415d4a64c",
+          "opaque": 455
+        },
+        {
+          "name": "Load box · floor and recessed inside",
+          "id": "39d6f4dc-f55",
+          "strokes": 5,
+          "sha256": "de0b61023136c50d2402a43c6e30629d967f2e9d5769bfcc3046fd4848a38750",
+          "opaque": 997
+        },
+        {
+          "name": "Crated cargo · exposed linen sack",
+          "id": "9ddb77ab-6d9",
+          "strokes": 8,
+          "sha256": "2109227017c6f8475a165de691f6bb74218de18f79f91f4b8779da97434c9f7e",
+          "opaque": 252
+        },
+        {
+          "name": "Cart front and far side · wooden boards",
+          "id": "f0eff206-13a",
+          "strokes": 15,
+          "sha256": "3bcad1a2ad847fe4f2fd4e606eb90260c759425e0b9e53d7fd955a2a3fc7cd1b",
+          "opaque": 563
+        },
+        {
+          "name": "Near spoked wheel · hub",
+          "id": "ee34f2cd-69e",
+          "strokes": 14,
+          "sha256": "5104aff40259a36152e6bcbd3d8f683e1bd51af8b06206eaf108a5f74cc54f26",
+          "opaque": 191
+        }
+      ],
+      "sha256": "edc23d9ebaff1ca0d49b81c2a27984021c502b3f534dc0a8a248db6e35f57efa",
+      "opaque": 1536,
+      "bounds": [
+        6,
+        11,
+        69,
+        46
+      ],
+      "colors": 12
+    },
+    {
+      "slug": "iron-lantern-post",
+      "assetId": "1b6e0b22-a9d",
+      "width": 40,
+      "height": 66,
+      "anchor": [
+        0.4,
+        0.8939393939393939
+      ],
+      "anchorPixels": [
+        16,
+        59
+      ],
+      "collision": {
+        "x": 9,
+        "y": 53,
+        "width": 13,
+        "height": 7
+      },
+      "layers": [
+        {
+          "name": "Cast ground shadow · lower right",
+          "id": "e02350be-cd5",
+          "strokes": 2,
+          "sha256": "04ab1a9f1e07d749ea95a08d1344a097bb5b23c65dd5e288e978ec234fdf7540",
+          "opaque": 144
+        },
+        {
+          "name": "Stone plinth · planes",
+          "id": "fed4386d-8c3",
+          "strokes": 6,
+          "sha256": "9f6fad80325f28a2d3b39e383e9f2ad501c79e5b89fe16ceef746810499c748f",
+          "opaque": 183
+        },
+        {
+          "name": "Iron upright · taper and bracket",
+          "id": "981696f7-1c5",
+          "strokes": 11,
+          "sha256": "3130ac1e811ab121bc3fc86a79c75be263abc7d036b12e0a1c8291d86a3623a6",
+          "opaque": 419
+        },
+        {
+          "name": "Lantern iron cap · cage",
+          "id": "c639191f-617",
+          "strokes": 4,
+          "sha256": "f85e0aca8396f45210312846c9356aa2fb2562977dc188233b45b8b43a7169c5",
+          "opaque": 280
+        },
+        {
+          "name": "Warm glass panes · no alpha glow",
+          "id": "c5c01e2b-5ce",
+          "strokes": 9,
+          "sha256": "aff55772e4bd02b59da675c2bcab80a0d526526ac3cbacb1637aa07871692732",
+          "opaque": 108
+        }
+      ],
+      "sha256": "8448be147b5ef8819da915683c18b03295ccf9874bfc9b308170c86906da2179",
+      "opaque": 894,
+      "bounds": [
+        7,
+        4,
+        36,
+        63
+      ],
+      "colors": 11
+    },
+    {
+      "slug": "timber-gate",
+      "assetId": "2cb21067-20b",
+      "width": 72,
+      "height": 43,
+      "anchor": [
+        0.4861111111111111,
+        0.813953488372093
+      ],
+      "anchorPixels": [
+        35,
+        35
+      ],
+      "collision": {
+        "x": 7,
+        "y": 28,
+        "width": 56,
+        "height": 7
+      },
+      "layers": [
+        {
+          "name": "Cast ground shadow · lower right",
+          "id": "71e3edad-417",
+          "strokes": 2,
+          "sha256": "0175bb7001feace43b6d6e56dd7a4a4cd98fbe9a1584747f083d849e19f6e6bd",
+          "opaque": 346
+        },
+        {
+          "name": "Far fence continuation · upper rail depth",
+          "id": "4ca68ab3-5dc",
+          "strokes": 7,
+          "sha256": "5ddf203f086954b9939fa47eeca333688e6994c6100397ad47514ef9db8352f4",
+          "opaque": 276
+        },
+        {
+          "name": "Posts · cap and timber planes",
+          "id": "abea70b4-a1c",
+          "strokes": 11,
+          "sha256": "930d9fc5f2e8b508392210b3f7ce8c389cfae5ff759f890276929d6d723c5f01",
+          "opaque": 616
+        },
+        {
+          "name": "Gate frame · closed split leaves",
+          "id": "12071538-c99",
+          "strokes": 14,
+          "sha256": "c8d459b957020d57203f4bf78b09fc1c49a28ba145af008e68d06f92343968e5",
+          "opaque": 710
+        },
+        {
+          "name": "Metal hinges, latch and tie bolts",
+          "id": "ade19dc9-bee",
+          "strokes": 12,
+          "sha256": "9d453c67a067fb1b27430fcf1d692359e4e9d1d6ba086b07c9c1c17b894ece07",
+          "opaque": 81
+        }
+      ],
+      "sha256": "53e98978c20992a46a94c28e4c5c8b0852f01938ad86e8bcb4de0943d31c7b70",
+      "opaque": 1760,
+      "bounds": [
+        5,
+        4,
+        70,
+        39
+      ],
+      "colors": 11
+    },
+    {
+      "slug": "produce-rack",
+      "assetId": "f4157d6f-36a",
+      "width": 62,
+      "height": 62,
+      "anchor": [
+        0.46774193548387094,
+        0.8709677419354839
+      ],
+      "anchorPixels": [
+        29,
+        54
+      ],
+      "collision": {
+        "x": 9,
+        "y": 44,
+        "width": 40,
+        "height": 10
+      },
+      "layers": [
+        {
+          "name": "Cast ground shadow · lower right",
+          "id": "9b300f69-892",
+          "strokes": 2,
+          "sha256": "8aa89b19b5198ff437732bdb5c19d78e66d24b453579cbf436371cffacf5f470",
+          "opaque": 266
+        },
+        {
+          "name": "Rear posts and bracing",
+          "id": "fe15a083-14a",
+          "strokes": 6,
+          "sha256": "916457848c3823aa79ceb3e48d8ae7b51549aa95e4708d9035f71df0e26e631a",
+          "opaque": 699
+        },
+        {
+          "name": "Lower display shelf · top depth",
+          "id": "fb910271-2bd",
+          "strokes": 5,
+          "sha256": "c538b48e887a0a5454f63866424281780240fe275e4390153fa19654e24fd7ab",
+          "opaque": 488
+        },
+        {
+          "name": "Lower produce · woven baskets and sack",
+          "id": "582e7d7f-89b",
+          "strokes": 11,
+          "sha256": "6f1c5403b888afa602ae586413782d603f6890bd29ac2e93e225a0066a07f755",
+          "opaque": 311
+        },
+        {
+          "name": "Upper shelf · supported plane and crates",
+          "id": "6a7a99a5-9df",
+          "strokes": 18,
+          "sha256": "f1868efa42f8ee4cb55d0ef68e9eafcfda6fb80b6c405e56df302b711874e197",
+          "opaque": 613
+        },
+        {
+          "name": "Near posts · overlap and lashing",
+          "id": "fbd4306e-bea",
+          "strokes": 14,
+          "sha256": "20640018bec95a47dc744c8fa1f206d2013e9859dcf7873b7405822704299f3f",
+          "opaque": 504
+        }
+      ],
+      "sha256": "2641ab4a9ed4e24d3119f1193e26d066ad9c8f04326ad3aebc9641cc854f506c",
+      "opaque": 1893,
+      "bounds": [
+        7,
+        7,
+        57,
+        59
+      ],
+      "colors": 16
+    }
+  ],
+  "palette": [
+    "#334b36",
+    "#49633b",
+    "#67804a",
+    "#8c9d59",
+    "#283f36",
+    "#405d3b",
+    "#638044",
+    "#90a35a",
+    "#302b2b",
+    "#514036",
+    "#79563f",
+    "#ad7950",
+    "#d2a36a",
+    "#373b40",
+    "#52575c",
+    "#7b8080",
+    "#aaac9c",
+    "#4e3336",
+    "#794441",
+    "#ac6550",
+    "#d18a65",
+    "#e3cea0",
+    "#294a57",
+    "#3c7080",
+    "#6a9ba0",
+    "#b2d1c2",
+    "#33374b",
+    "#4d556c",
+    "#6c8390",
+    "#adc3c1",
+    "#64798a",
+    "#92a9b1",
+    "#c0d4d0",
+    "#eef0df",
+    "#232932",
+    "#9c543b",
+    "#cf874a",
+    "#e2b765",
+    "#b57557",
+    "#db9c73",
+    "#f1cba0",
+    "#f1e1bf"
+  ],
+  "project": "village-props.spriteforge",
+  "archiveSha256": "961abd09e5e260b62f2d4d496f84d9a623d3de89734536ef7a93325e219960f8",
+  "calls": {
+    "project.create": 1,
+    "workspace.inspect": 1,
+    "style.update": 1,
+    "asset.create": 4,
+    "render.preview": 65,
+    "layer.update": 4,
+    "workflow.batch": 23,
+    "layer.create": 19,
+    "asset.update": 4,
+    "project.export_file": 1,
+    "project.import_file": 1,
+    "asset.inspect": 4,
+    "style.get": 1,
+    "draw.stroke": 1,
+    "history.undo": 1
+  },
+  "strokeCount": 199,
+  "roundTrip": {
+    "assets": 4,
+    "layers": 23,
+    "pixelExact": true
+  },
+  "styleLocked": true,
+  "undoPixelExact": true,
+  "nativeScale": 1,
+  "tileSize": 32
+}

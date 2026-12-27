@@ -1,0 +1,67 @@
+{
+  "scope": "declared visible planar isolated openwork only; no hidden inference or auto reconstruction",
+  "sourceRect": {
+    "x": 8,
+    "y": 7,
+    "width": 26,
+    "height": 28
+  },
+  "target": [
+    [
+      10,
+      12
+    ],
+    [
+      36,
+      5
+    ],
+    [
+      10,
+      40
+    ]
+  ],
+  "sourceId": "1b41a9d5-bb6",
+  "copyId": "02ba0bc1-c47",
+  "sourceUnchanged": true,
+  "legacyRefused": true,
+  "metadataNeedsReview": true,
+  "sourceHash": "7e1875a4a574f992edb180e9b411f2b7f14935a435d7bae28de9b30bc6daa7c7",
+  "projectedHash": "965ae685ec626207a6170901327a3f09a7ca995c727dcc296ac0b96632d0157a",
+  "sourceTexels": 728,
+  "projectedTexels": 728,
+  "metrics": {
+    "sourceTexels": 728,
+    "projectedTexels": 728,
+    "distinctSourceTexelsSampled": 728,
+    "droppedSourceTexels": 0,
+    "sampleFraction": 1,
+    "transparentHoles": 0,
+    "sourceColors": 5,
+    "projectedColors": 5,
+    "entireColorsLost": 0,
+    "lostColorSummary": [],
+    "lostColorOmitted": 0,
+    "rareColorTexelsLost": 0,
+    "rareColorLoss": [],
+    "rareColorOmitted": 0,
+    "lostSourceBounds": null,
+    "changedPixels": 503,
+    "changedBounds": {
+      "x": 8,
+      "y": 7,
+      "w": 28,
+      "h": 33
+    }
+  },
+  "silhouette": {
+    "sourceOpaqueTexels": 324,
+    "projectedOpaqueTexels": 324,
+    "sourceTransparentTexels": 404,
+    "projectedTransparentTexels": 404,
+    "sourceComponents": 1,
+    "projectedComponents": 1,
+    "sourceEnclosedHoles": 3,
+    "projectedEnclosedHoles": 3
+  },
+  "portableReopenExact": true
+}

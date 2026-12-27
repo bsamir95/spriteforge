@@ -1,0 +1,87 @@
+{
+  "scope": "Actual existing Willow Market Scene Editor native terrain/props; 3 static test figures. Not AI rig or inferred perspective. Left→right native tall body, compact AI reference, oversize eye-level AI reference.",
+  "sourceSceneFile": "sample/asset-production-pro/pilot2/willow-market.spriteforge",
+  "originalSha256": "e2eec2b7935c331bfa6e8fb8162d7e9792227e4697a2d89ac33ffd0f39f825aa",
+  "nativeSize": [
+    384,
+    320
+  ],
+  "tileSize": 32,
+  "scale": 1,
+  "items": [
+    {
+      "name": "Native authored tall human neutral",
+      "path": "sample/night-character-variations/proof/tall-down-idle.png",
+      "x": 76,
+      "y": 156,
+      "kind": "native existing",
+      "anchor": [
+        16,
+        29
+      ],
+      "assetId": "08cdfa0d-891",
+      "canvas": [
+        32,
+        32
+      ],
+      "visible": {
+        "x": 9,
+        "y": 2,
+        "w": 13,
+        "h": 28
+      },
+      "sha256": "8cda01eaf7078f1db8d4c96ed2b95081cf930d07659f6d540181a37de56742fb"
+    },
+    {
+      "name": "AI compact neutral prepared reference",
+      "path": "sample/pro-reference-character-fit/compact-24x32/down-prepared.png",
+      "x": 106,
+      "y": 156,
+      "kind": "AI reference derived (not native art)",
+      "anchor": [
+        12,
+        30
+      ],
+      "assetId": "0a82c9e1-51f",
+      "canvas": [
+        24,
+        32
+      ],
+      "visible": {
+        "x": 5,
+        "y": 2,
+        "w": 13,
+        "h": 28
+      },
+      "sha256": "cc66d8d4e0c9efcf53ff34b348dfcef1d15568f3eb9665cf6d0d35a4a4e369bf"
+    },
+    {
+      "name": "AI eye-level neutral prepared reference",
+      "path": "sample/pro-reference-character-fit/eye-level/down-prepared.png",
+      "x": 143,
+      "y": 156,
+      "kind": "AI reference derived (not native art)",
+      "anchor": [
+        16,
+        46
+      ],
+      "assetId": "ac5d07c5-095",
+      "canvas": [
+        32,
+        48
+      ],
+      "visible": {
+        "x": 7,
+        "y": 2,
+        "w": 18,
+        "h": 44
+      },
+      "sha256": "a4c0afba843c76b51e99e5524d4fa2339020c24dcd45d7769dffc3127aa0b67c"
+    }
+  ],
+  "changedPixels": 987,
+  "exactVisiblePixels": 987,
+  "originalSceneAndPaletteUnchanged": true,
+  "exportReopenExact": true,
+  "outputSha256": "411da5746418c11e543e01da12b092bfe3dd8915dd1f066a38c0d3787f0c7bd5"
+}

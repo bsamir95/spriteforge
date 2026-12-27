@@ -74,6 +74,10 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
   const bound=el('input'),boundLabel=el('label','Limit to current canvas selection')
   bound.type='checkbox';bound.disabled=!asset.hasSelection
   boundLabel.className='toggle';boundLabel.hidden=!asset.hasSelection;boundLabel.prepend(bound)
+  const silhouette=el('input'),silhouetteLabel=el('label','Follow connected shape inside selection')
+  silhouette.type='checkbox';silhouette.setAttribute('aria-label',t('Follow connected shape inside selection'));silhouette.disabled=true
+  silhouetteLabel.className='toggle';silhouetteLabel.hidden=!asset.hasSelection;silhouetteLabel.prepend(silhouette)
+  const silhouetteHint=el('p','Uses visible connected pixels, never color similarity or material recognition. Review the shape boundary.');silhouetteHint.hidden=true
   function button(label,fn){
     const n=el('button',label);n.type='button';n.addEventListener('click',fn);return n
   }
@@ -99,7 +103,7 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
   function drawGuidance(){
     for(const option of mode.options){
       if(option.value==='boundary')option.disabled=!!additional.length
-      if(option.value==='additional')option.disabled=!!boundary.length
+      if(option.value==='additional')option.disabled=!!boundary.length||silhouette.checked
     }
     guidance.textContent=t(tips[mode.value])
     syncSwatches()
@@ -107,7 +111,9 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     undoPoint.disabled=!boundary.length
     clearGuide.disabled=!exclude&&!boundary.length
     removeAnchor.hidden=clearAnchors.hidden=!additional.length
-    examples.disabled=!!additional.length
+    examples.disabled=!!additional.length||silhouette.checked
+    silhouette.disabled=!bound.checked||!!additional.length
+    silhouetteHint.hidden=!silhouette.checked
     extraSummary.hidden=!additional.length
     extraSummary.textContent=t('Extra wanted marks: {points}',{points:additional.map(p=>p.join(', ')).join(' · ')})
     summary.textContent=t('Wanted: {target} · Unwanted: {exclude} · Boundary points: {count}',{
@@ -189,7 +195,7 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     el('p','Adds matching pixels only inside your manual selection. Protection still applies. Review before confirming.'),
     swatchItems,swatchStatus)
   function syncSwatches(){
-    const active=Boolean(additional.length&&asset.hasSelection&&bound.checked)
+    const active=Boolean(!silhouette.checked&&additional.length&&asset.hasSelection&&bound.checked)
     swatchBox.hidden=!active
     if(!active){swatchBox.open=false;selectedColors.clear();swatchItems.replaceChildren();swatchStatus.textContent=''}
   }
@@ -257,8 +263,8 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
       status.textContent=t('Mark the unwanted neighbor and add at least two boundary points to preview a line.');return
     }
     const operations=corrections.operations
-    const args={assetId:asset.id,layerId:layer.id,x:wanted[0],y:wanted[1],useExamples:!additional.length&&examples.checked,
-      withinSelection:bound.checked,...(selectedColors.size?{addColors:[...selectedColors]}:{}),...(additional.length?{additionalAnchors:[...additional]}:{}),...(exclude?{exclude}:{}),...(boundary.length?{boundary:[...boundary]}:{}),
+    const args={assetId:asset.id,layerId:layer.id,x:wanted[0],y:wanted[1],useExamples:!silhouette.checked&&!additional.length&&examples.checked,
+      withinSelection:bound.checked,...(silhouette.checked?{connectivity:'silhouette'}:{}),...(selectedColors.size?{addColors:[...selectedColors]}:{}),...(additional.length?{additionalAnchors:[...additional]}:{}),...(exclude?{exclude}:{}),...(boundary.length?{boundary:[...boundary]}:{}),
       ...(operations.length?{[additional.length?'brushCorrections':'corrections']:operations}:{})}
     const {result,version}=await api('reference_part.preview',args)
     if(!modal.open||!sameTarget())return
@@ -325,11 +331,13 @@ export function openPartSuggestions({asset,layer,sourceUrl,api,change,t=translat
     input.addEventListener('input',()=>{clear();if(mode.value==='target')drawGuidance()})
     input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();place.click()}})
   }
-  for(const input of [examples,bound])input.addEventListener('input',()=>{clear();syncSwatches()})
+  examples.addEventListener('input',()=>{clear();syncSwatches()})
+  bound.addEventListener('input',()=>{if(!bound.checked)silhouette.checked=false;clear();drawGuidance()})
+  silhouette.addEventListener('input',()=>{if(silhouette.checked){examples.checked=false;if(mode.value==='additional'){mode.value='target';previousMode='target';setCoords(target)}}clear();drawGuidance()})
   const corrections=createPreviewCorrections({asset,image:overlay.img,t,preview:()=>scan.click(),
     status:message=>status.textContent=message,isBrush:()=>additional.length>0,allowInput:()=>!busy&&modal.open&&sameTarget()})
   actions.append(scan,apply,refineButton)
-  work.append(pictures,corrections.controls,guideLabel,guidance,coordinates,guideInputs,summary,extraSummary,exampleLabel,boundLabel,swatchBox,actions)
+  work.append(pictures,corrections.controls,guideLabel,guidance,coordinates,guideInputs,summary,extraSummary,exampleLabel,boundLabel,silhouetteLabel,silhouetteHint,swatchBox,actions)
   clear();drawGuidance()
   modal.append(el('h2',title),el('p',layer.name),
     el('p','Pick a pixel on the part, or enter its coordinates. Suggestions follow visible pixel boundaries, not object names.'),

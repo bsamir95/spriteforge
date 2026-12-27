@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: scene uses native editable Terrain TileMapLayer (80 cells), with no flattened backdrop.
+LIVE_DECORATION_PROOF {"anchor":true,"automaticTicks":160,"boundarySamples":435,"instances":18,"nativeChecks":10710,"rgbaExact":true,"seen":{"4":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"5":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"6":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"7":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"8":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"9":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"10":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"11":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"12":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"13":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"14":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"15":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"16":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"17":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"18":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"19":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"20":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true},"21":{"0":true,"1":true,"2":true,"3":true,"4":true,"5":true,"6":true,"7":true}},"wraps":{"4":true,"5":true,"6":true,"7":true,"8":true,"9":true,"10":true,"11":true,"12":true,"13":true,"14":true,"15":true,"16":true,"17":true,"18":true,"19":true,"20":true,"21":true},"ySort":true}
+
+
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+PASS: scene uses native editable Terrain TileMapLayer (80 cells), with no flattened backdrop.
+PASS: active CharacterBody2D walks from spawn and stops against 3 prop anchors, 2 blocked terrain tiles, 4 world edges (9 total).
+PASS: 22 props plus player share Godot Y-sort and bottom/foot anchors.
+PASS: CharacterBody2D walked 47+ px through the visible canopy region behind an anchored prop without collision.

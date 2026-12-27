@@ -22,7 +22,7 @@ export function openPixelDiagnostics({asset,api,change,getVersion,sameProject,sa
   const names={visible:'Visible pixels',transparentRgb:'Hidden RGB pixels',partialAlpha:'Partial alpha',isolated4:'Small 4-connected component (diagnostic only)',isolated8:'Small 8-connected component',opaqueBlend:'Possible blended opaque edge (diagnostic only)',mixel:'Possible mixed pixel grid (diagnostic only)',protected:'Protected pixel',protectedComponent:'Protected connected component'}
   let busy=false,inspected=null,fileData=null,selected=new Set(),protectedSet=new Set(),approved=null,sourceVersion=null,currentSource=false
   const layer=asset?.layers?.[0]
-  const canUseAsset=Boolean(asset&&asset.frames?.length===1&&asset.layers?.length===1&&asset.width<=2048&&asset.height<=2048&&layer.visible&&layer.opacity===1&&layer.blend==='normal'&&!layer.x&&!layer.y&&!layer.mask&&!layer.hasMask&&!layer.vector&&!layer.attachment&&!layer.hasNativeContour&&!asset.skeleton&&!asset.rigs?.length&&!asset.grid&&!asset.atlasId&&!asset.tileset&&!asset.sceneStage&&!asset.terrainPath&&!asset.styleFamily&&!asset.directionSet&&!asset.direction&&!asset.buildingConstruction&&!asset.modularComponent&&!asset.protectedRegionCount&&!asset.materialMaskCount&&!Object.keys(asset.frames[0].overrides??{}).length)
+  const canUseAsset=Boolean(asset&&asset.frames?.length===1&&asset.layers?.length===1&&asset.width<=2048&&asset.height<=2048&&layer.visible&&layer.opacity===1&&layer.blend==='normal'&&!layer.x&&!layer.y&&!layer.mask&&!layer.hasMask&&!layer.vector&&!layer.attachment&&!layer.hasNativeContour&&!asset.skeleton&&!asset.rigs?.length&&!asset.grid&&!asset.atlasId&&!asset.tileset&&!asset.sceneStage&&!asset.terrainPath&&!asset.styleFamily&&!asset.directionSet&&!asset.direction&&!asset.buildingConstruction&&!asset.modularComponent&&!asset.materialMaskCount&&!Object.keys(asset.frames[0].overrides??{}).length)
   const currentKind=()=>action.value==='remove-isolated'?'isolated8':'partialAlpha'
   const alive=()=>dialog.open&&sameProject()
   const button=(key,fn)=>{const n=el('button',key);n.type='button';n.onclick=fn;return n}
@@ -35,7 +35,7 @@ export function openPixelDiagnostics({asset,api,change,getVersion,sameProject,sa
       for(const i of selected){const n=el('span');n.style.left=((i%inspected.width)/inspected.width*100)+'%';n.style.top=(Math.floor(i/inspected.width)/inspected.height*100)+'%';n.style.width=(100/inspected.width)+'%';n.style.height=(100/inspected.height)+'%';frag.append(n)}
       selectionMarks.append(frag)
     }
-    selectedInfo.textContent=t('{selected} selected candidate pixels · {protected} protected pixels',{selected:selected.size,protected:protectedSet.size});updateButtons()
+    selectedInfo.textContent=t('{selected} selected candidate pixels · {protected} protected pixels',{selected:selected.size,protected:inspected?.counts?.protected?.total??protectedSet.size});updateButtons()
   }
   function invalid(){selected.clear();clearReview();marks()}
   function reset(){inspected=null;fileData=null;currentSource=false;sourceVersion=null;sourceInfo.textContent='';protectedSet.clear();invalid();review.hidden=true;pictures.hidden=true;legend.replaceChildren();counts.replaceChildren();info.textContent='';status.textContent=''}
@@ -80,7 +80,7 @@ export function openPixelDiagnostics({asset,api,change,getVersion,sameProject,sa
     if(!alive()||!sameTarget())return
     if(version!==expectedVersion||getVersion()!==version)throw Error(t('Current asset changed; load its native pixels again.'))
     currentSource=true;sourceVersion=version;fileData=r.data;before.src='data:image/png;base64,'+r.data
-    sourceInfo.textContent=t('Current native asset: {name}',{name:asset.name});await inspect()
+    sourceInfo.textContent=t('Current native asset: {name}',{name:asset.name})+(asset.protectedRegionCount?' · '+t('Saved protection is enforced and retained in the copy.'):'');await inspect()
   }))
   const toggle=button('Toggle selected candidate',()=>toggleIndex(coordinate()))
   const protect=button('Toggle protection at coordinate',()=>void run(async()=>{if(!inspected)return;const i=coordinate();if(i===null)return;if(protectedSet.has(i))protectedSet.delete(i);else{if(protectedSet.size>=4096)throw Error(t('Protection is limited to 4096 pixels.'));protectedSet.add(i)}await inspect()}))

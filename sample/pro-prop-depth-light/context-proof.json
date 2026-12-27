@@ -1,0 +1,87 @@
+{
+  "scope": "Native scene scale comparison only, same existing Willow scene and actor neutral; no gameplay physics/lighting claim.",
+  "source": "sample/asset-production-pro/pilot2/willow-market.spriteforge",
+  "sourceArchiveSha256": "e2eec2b7935c331bfa6e8fb8162d7e9792227e4697a2d89ac33ffd0f39f825aa",
+  "actorSource": "sample/human-native-visual-master/proof/compact-down.png",
+  "actorSourceSha256": "3141589222db9ccf3903478a02d044f28c37c6f016c8cc5b2649fa80807737e7",
+  "nativeSize": [
+    384,
+    320
+  ],
+  "actorVisibleHeight": 28,
+  "props": [
+    {
+      "slug": "stone-water-trough",
+      "base": "42c9bfcd-983",
+      "reviewed": "cea0b98d-835",
+      "x": 207,
+      "y": 212,
+      "anchor": [
+        31,
+        32
+      ],
+      "collisionFootprints": [
+        {
+          "dx": 0,
+          "dy": -4,
+          "width": 42,
+          "height": 8
+        }
+      ]
+    },
+    {
+      "slug": "seedling-coldframe",
+      "base": "ba6866d4-e98",
+      "reviewed": "6073a0e6-cec",
+      "x": 220,
+      "y": 280,
+      "anchor": [
+        31,
+        40
+      ],
+      "collisionFootprints": [
+        {
+          "dx": 0,
+          "dy": -4,
+          "width": 44,
+          "height": 8
+        }
+      ]
+    }
+  ],
+  "masksProof": [
+    {
+      "slug": "stone-water-trough",
+      "protectedMaskHashes": [
+        "368c8d5f9f44e4bd3e159d077be5ff64a2b7fb5c5132f54554884a9047015ff1"
+      ],
+      "materialMaskHashes": [
+        "33f8c41086852bd00a179a9b2ef7ddd974546f00682fc5748dc92015879705e2",
+        "2363f975bf7e67104950a352861ef986e716d32d9ace1bb879e6b396f494b697",
+        "fd1c7fb5cfd988696ed5f8bf257bc3a8afdf4e798bba68b89cdc747d2f012531"
+      ],
+      "bothVariantsExact": true,
+      "allIsolatedLayerHashesExact": true
+    },
+    {
+      "slug": "seedling-coldframe",
+      "protectedMaskHashes": [
+        "6cd9ffdcb0fc55406192e30e311aeb9436dcffe17d877fefd5e66acfcb43044b"
+      ],
+      "materialMaskHashes": [
+        "1be415c8fda3e5bf664148064014a56b7cf23a91b3315a79c25bc6aa5a3ec0f5",
+        "fe6c4ef76e02b049ed3d4f058df097a6b2ae846c8820fa946eeef1f36a8dabcf",
+        "6a9fd0be0d4ec52e4fd0d91ed631c0a5526a7490e10e6b0f4b300afb951b0981",
+        "89aef0237ca6419d0c78bdbf230d0e613e471b1bd3b1720b41eea80530a1baba"
+      ],
+      "bothVariantsExact": true,
+      "allIsolatedLayerHashesExact": true
+    }
+  ],
+  "originalSceneAndStyleExact": true,
+  "changedScenePixels": 200,
+  "outsideReliefLaneChanged": 0,
+  "portableReopenExact": true,
+  "sceneId": "e05683bf-936",
+  "sceneRgbaSha256": "4bd695f1278fda4e350e2a947124b7248bd5d354cc63f71a4b33f6cbfd75f8d8"
+}

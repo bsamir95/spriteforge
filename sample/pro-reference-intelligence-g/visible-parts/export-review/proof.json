@@ -1,0 +1,54 @@
+{
+  "sourceSha256": "fce4ccdccbc76d00ea5d49ff5650ee6f484544724b087ef34feef39833fcbbb3",
+  "reviewOnly": true,
+  "report": [
+    {
+      "key": "wheel",
+      "sourceId": "672a16a1-4af",
+      "sourceLayerCount": 5,
+      "reviewId": "bbd37456-3ee",
+      "canvas": [
+        56,
+        56
+      ],
+      "explicitPivot": [
+        28,
+        54
+      ],
+      "collision": "not authored/inferred",
+      "rgba": "a70bb48271d3c26486e827ef8050c62b1f144725fcd0b962c331c29a37bce267",
+      "paletteOutside": 0,
+      "alpha": {
+        "transparent": 1975,
+        "partial": 0,
+        "opaque": 1161
+      },
+      "exportAndImportExact": true,
+      "gameScaleAutomaticallyInferred": false
+    },
+    {
+      "key": "greenhouse",
+      "sourceId": "53c66296-4b9",
+      "sourceLayerCount": 4,
+      "reviewId": "4f71f2da-fa6",
+      "canvas": [
+        80,
+        72
+      ],
+      "explicitPivot": [
+        40,
+        70
+      ],
+      "collision": "not authored/inferred",
+      "rgba": "2aa66535553e390be93d18f196cf6b6e229ca499a7f1f0f65260a7210278f419",
+      "paletteOutside": 0,
+      "alpha": {
+        "transparent": 2674,
+        "partial": 0,
+        "opaque": 3086
+      },
+      "exportAndImportExact": true,
+      "gameScaleAutomaticallyInferred": false
+    }
+  ]
+}

@@ -8,6 +8,16 @@ const validDuration=d=>Number.isInteger(d)&&d>=10&&d<=60000
 function valid(condition,message){if(!condition)throw new Error(message)}
 function assetBytes(props,name){return props instanceof Map?props.get(name):props[name]}
 
+function validRootCollision(p){
+ const b=p.collisionFootprints?.[0],a=p.anchor
+ return p.animation?.collisionMode==='fixed-root'&&!p.collision&&!p.style&&Array.isArray(p.collisionFootprints)&&p.collisionFootprints.length===1&&
+  b&&Object.keys(b).length===4&&[b.dx,b.dy,b.width,b.height].every(Number.isInteger)&&
+  b.width>=1&&b.width<=64&&b.height>=1&&b.height<=64&&Array.isArray(a)&&a.length===2&&
+  a[0]+b.dx-b.width/2>=0&&a[1]+b.dy-b.height/2>=0&&
+  a[0]+b.dx+b.width/2<=p.width&&a[1]+b.dy+b.height/2<=p.height&&
+  Number.isInteger(a[0]+b.dx-b.width/2)&&Number.isInteger(a[1]+b.dy-b.height/2)
+}
+
 export function animatedPropFiles(manifest,props){
  const files=new Map()
  let pixels=0
@@ -15,7 +25,7 @@ export function animatedPropFiles(manifest,props){
   if(p.animation===undefined)continue
   const a=p.animation
   valid(a&&typeof a==='object'&&!Array.isArray(a)&&a.loop===true&&typeof a.tag==='string'&&a.tag.length>0,'Invalid animated prop loop')
-  valid(!p.collision&&!p.collisionFootprints&&!p.style,'Animated prop must be decorative')
+  valid(a.collisionMode===undefined?(!p.collision&&!p.collisionFootprints&&!p.style):validRootCollision(p),'Animated prop must be decorative or have an exact fixed-root footprint')
   valid(Number.isInteger(p.width)&&Number.isInteger(p.height)&&p.width>0&&p.height>0&&p.width<=256&&p.height<=256,'Invalid animated prop dimensions')
   valid(Array.isArray(p.anchor)&&p.anchor.length===2&&p.anchor.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=[p.width,p.height][i]),'Invalid animated prop anchor')
   valid(Array.isArray(a.frames)&&a.frames.length>=2&&a.frames.length<=32,'Invalid animated prop frame count')
@@ -46,7 +56,7 @@ function replace(source,from,to){
  return source.replace(from,to)
 }
 
-export function applyAnimatedPropRuntime(code){
+export function applyAnimatedPropRuntime(code,rooted=false){
  // Export validation above authenticates encoded PNGs. Browser validation also
  // bounds every local path and frame size before any frame is switched.
  code=replace(code,'    const playerArt = scene.player',`    const propAnimations = []
@@ -55,7 +65,7 @@ export function applyAnimatedPropRuntime(code){
       if (prop.animation === undefined) return
       const a = prop.animation
       requireFit(a && a.loop === true && typeof a.tag === 'string' && a.tag.length &&
-        !prop.collision && !prop.collisionFootprints && !prop.style &&
+        ${rooted?`(a.collisionMode === undefined ? !prop.collision && !prop.collisionFootprints && !prop.style : (${validRootCollision.toString()})(prop))`:'!prop.collision && !prop.collisionFootprints && !prop.style'} &&
         Array.isArray(a.frames) && a.frames.length >= 2 && a.frames.length <= 32, 'Invalid decorative prop animation.')
       requireFit([prop.width,prop.height].every(n=>Number.isInteger(n)&&n>0&&n<=256) &&
         Array.isArray(prop.anchor)&&prop.anchor.length===2&&prop.anchor.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=[prop.width,prop.height][i]),'Invalid animated prop dimensions or anchor.')
@@ -81,7 +91,22 @@ export function applyAnimatedPropRuntime(code){
             const texture = this.textures.get(frame.image).getSourceImage()
             requireFit(texture.width===animation.width && texture.height===animation.height,'Animated prop frame dimensions changed.')
           }
-          return {...animation,sprite:props[animation.index],time:animation.phaseMs,frame:-1}
+          const sprite=props[animation.index]
+          // Phaser 4 Canvas batchSprite expands destination width/height by
+          // half a pixel with roundPixels enabled. It duplicates edge-touch
+          // texels at 1×. These decorative positions and origins are native
+          // integer pixels, so no positional rounding is necessary.
+          const renderCanvas=sprite.renderCanvas
+          sprite.renderCanvas=function(renderer,source,camera,parentMatrix){
+            if(!camera.roundPixels || camera.zoom!==1 || camera.rotation!==0 ||
+              ![camera.x,camera.y,camera.scrollX,camera.scrollY,source.x,source.y,source.displayOriginX,source.displayOriginY].every(Number.isInteger) ||
+              source.scaleX!==1 || source.scaleY!==1 || source.rotation!==0 || parentMatrix)
+              return renderCanvas.call(this,renderer,source,camera,parentMatrix)
+            camera.roundPixels=false
+            try{return renderCanvas.call(this,renderer,source,camera,parentMatrix)}
+            finally{camera.roundPixels=true}
+          }
+          return {...animation,sprite,time:animation.phaseMs,frame:-1}
         })
         const selectLiveFrame = item => {
           let remaining=item.time, index=0

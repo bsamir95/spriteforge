@@ -1,0 +1,762 @@
+{
+  "scope": "Actual native Misli Meşə scene gameplay probe; no new art or inferred animation.",
+  "sourceSha256": "843242b0d561d58ab339a1828f05f0d882b87a333f86efbcb3b2108e0092cc20",
+  "godot": {
+    "collisions": [
+      {
+        "clip": "up_idle",
+        "expectedY": 177,
+        "x": 312,
+        "y": 177.000457763672
+      },
+      {
+        "clip": "up_idle",
+        "expectedY": 312,
+        "x": 480,
+        "y": 312.000427246094
+      }
+    ],
+    "rows": [
+      {
+        "clip": "right_walk",
+        "delta": [
+          24.000732421875,
+          0
+        ],
+        "frames": {
+          "0": "e55fddf6e73dd1e61d10e174b4bc2404b41a20f98e35adbcadf0d080ddf56ee3",
+          "1": "e6784cc14d86bae966357666731c4f34bf10f8375d5aab6ef199c97743a3e973",
+          "2": "d0a8d3720c943ad07c63a0359cbd31d7fd8991d7b56ae10aa43073e0767fa1f4",
+          "3": "f5f50d32b7621ad0a6a303ff2a2d06d5e78eac6557f096d8b451773fe3780c81",
+          "4": "d970faf0e704f09cf5ae5c1c60836ac4fe46184c68014de94daa38900a70d9fa",
+          "5": "5cb16f1de162379bc858e39f585dd3619d1e3eaab44045571aab07d9bd2ed2d1",
+          "6": "7f009dd6631edf3d030bf2f2729abf61587305607b9da9cdb0be658a002bd127",
+          "7": "3c8bfd1a2dc2822a0596e9226cc92c6e6878a3e7bb3f6db4dbaddefd10d598cf"
+        },
+        "released": "right_idle"
+      },
+      {
+        "clip": "down_walk",
+        "delta": [
+          0,
+          24
+        ],
+        "frames": {
+          "0": "fb2dd5925c5be30a1eb6c561db349c57a2a53c80fdc54d00d36672277b7aac69",
+          "1": "75136a9833987041f3b4845afa351e47b5df48f114d38e355f6058c7483c1db7",
+          "2": "70afcc19b5dcde691c031854be7faca467defd9ca145545ba89fe6dfd55f2291",
+          "3": "0334dfb078defe3d04adbf8b0794b64fd75e4000be9d20f333b2b409d57a3cc9",
+          "4": "846bfe2cca42fec192a02461975dd1ab55c7b5844c15419d7ef4eec87d7cad52",
+          "5": "b4cb008ea91f5ba408b89f049ea07c913f2e2882be25788469149378782ed666",
+          "6": "e772a8619538067526b7ee705e123471a16d31ed90584e0b76d0cb7cad92370a",
+          "7": "3921549577dfa0a7467bb45afacbadb88dbe37db4b7b1c33df5b49995015ed6f"
+        },
+        "released": "down_idle"
+      },
+      {
+        "clip": "left_walk",
+        "delta": [
+          -24.000732421875,
+          0
+        ],
+        "frames": {
+          "0": "512570a80daf38757e74b97d78992ec8dd57884b34df7a7a513e8b1c0a4dd80c",
+          "1": "7fe03ec63fadb2ab45b79533b96774b8e8a87a39675b9628a861d1ed05eb6255",
+          "2": "f13ca09e465482e3e737bd87ed62841be2efa33a1601a2be8c58113e2741c311",
+          "3": "f5b711ce7ff6b24701cf13507f645b5e8f2dca43e889746f006ff816a418de71",
+          "4": "cf4c61d14f040d6ea2d9971768716fa5f21b29f68c3837589bc92d425f86cded",
+          "5": "656313e12a4645feb73c9e99b1abfc4f310be0a77b2bb25ca17375135f2676bc",
+          "6": "ed4dd7984d54dfacb9d3868bbd721ed985e5c228b49b2b35948f7a95a0cdd05b",
+          "7": "f6075829f7b1e910ac93ba5c6cf1833f61f43aaff7e06c9636d29458b22a1916"
+        },
+        "released": "left_idle"
+      },
+      {
+        "clip": "up_walk",
+        "delta": [
+          0,
+          -23.9996337890625
+        ],
+        "frames": {
+          "0": "be52fe181fb0db42433dd46ea591beaf0b06bb02606bcc8a1b10d1cccfbc7b96",
+          "1": "798c40717ab08a0ff257675be76407813ba4db0f6dd1d28c96791f7eb45d696d",
+          "2": "325208be2d94ed0ce701a4be2f922683928e9dc5bd2ce286fd98fcfdb0800a2b",
+          "3": "fe6ce377e81ff5f227c3edbf024ce7049febd36b511f4c5cc0b01d9e163d6128",
+          "4": "0d6ab2fb0177a18215bd801a612128ebc9bdfd1df1330e788cd9fdfbccf1bc88",
+          "5": "e0957128d1da19ab739ede5fd34e8706edde71b48f7fafa4af147c03f26b1a6b",
+          "6": "94dbe92454c319ed2cf94d8c86af533ca89aab5059d9a5158828b39805b845f3",
+          "7": "6799a4c5d418584d63091c7dfad56ef0bfacc56d89b6eb924046cbeb5206f126"
+        },
+        "released": "up_idle"
+      }
+    ],
+    "seen": {
+      "3": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "4": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      },
+      "5": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true,
+        "7": true
+      }
+    },
+    "treeHashes": {
+      "3": {
+        "0": "aacf4b460214036222b5183dc7989bd39b92e511801cb8903a189b89404104c4",
+        "1": "7868b6ed64c4a432952732b08d426b495cd1d87d0691980b89b783264c545f14",
+        "2": "d3a6e6eb016e90e1f9431ffce6cad0f5996ab81a84d2b601fdb0cef3d529953d",
+        "3": "a21e3714c902a73db99cdba2cf747eeddc08b405e05c6220b637893389ea9f3a",
+        "4": "3fc205d237f2c828fd4fc1e98b25b85a38abae43cb5900842efe4e4e995c1d91",
+        "5": "4717ccdf8d44f5864136424ff5bb4ad40c9ab30120fb3e1b02c8295ec678dc56",
+        "6": "cb2e31663df5ab232d512a46f534c51233443946b9fde9af255fd05535764c28",
+        "7": "9901baa052cd0231cb5173ad0ccebf8044179d41670833bdbc8229365bd41b96"
+      },
+      "4": {
+        "0": "1adcae24e7eb959cac0035dc2e6a8c72d38cf152316a85199e36224750d990e0",
+        "1": "a74a55e74c982ff4b736fbed37d3e159e06e5775355e0c32b8654fae11101ddc",
+        "2": "5ebab21d8605e9fa451807a10c80809b9dc5428ef9e05fe6b4178fae18f78230",
+        "3": "06942f9e50614c5820e067275659eb4909d27c130d2dc9253048a74501765fb9",
+        "4": "6f00c5e194e8ee3d028ce8f68ad4c9f0b0555565a4107dec506e60728fbfa319",
+        "5": "997c3e72fd374ea08945b523f919587f569b08b51e9f78a59b29c577f444fa6a",
+        "6": "b217f743d1d877fa8f5008a4d19d8210d81fb66ae1cd114920225468f451e2a8",
+        "7": "f2274bf959a485d15b7946b73917bb4593724982af52ef8ecf9b28cf06c338c3"
+      },
+      "5": {
+        "0": "1adcae24e7eb959cac0035dc2e6a8c72d38cf152316a85199e36224750d990e0",
+        "1": "a74a55e74c982ff4b736fbed37d3e159e06e5775355e0c32b8654fae11101ddc",
+        "2": "5ebab21d8605e9fa451807a10c80809b9dc5428ef9e05fe6b4178fae18f78230",
+        "3": "06942f9e50614c5820e067275659eb4909d27c130d2dc9253048a74501765fb9",
+        "4": "6f00c5e194e8ee3d028ce8f68ad4c9f0b0555565a4107dec506e60728fbfa319",
+        "5": "997c3e72fd374ea08945b523f919587f569b08b51e9f78a59b29c577f444fa6a",
+        "6": "b217f743d1d877fa8f5008a4d19d8210d81fb66ae1cd114920225468f451e2a8",
+        "7": "f2274bf959a485d15b7946b73917bb4593724982af52ef8ecf9b28cf06c338c3"
+      }
+    },
+    "wraps": {
+      "3": true,
+      "4": true,
+      "5": true
+    },
+    "textureDiagnostics": [
+      {
+        "name": "player-19.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 397
+      },
+      {
+        "name": "player-20.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 370
+      },
+      {
+        "name": "player-21.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 341
+      },
+      {
+        "name": "player-22.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 357
+      },
+      {
+        "name": "player-23.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 410
+      },
+      {
+        "name": "player-24.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 363
+      },
+      {
+        "name": "player-25.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 335
+      },
+      {
+        "name": "player-26.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 360
+      },
+      {
+        "name": "player-1.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 418
+      },
+      {
+        "name": "player-2.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 406
+      },
+      {
+        "name": "player-3.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 400
+      },
+      {
+        "name": "player-4.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 396
+      },
+      {
+        "name": "player-5.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 419
+      },
+      {
+        "name": "player-6.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 406
+      },
+      {
+        "name": "player-7.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 401
+      },
+      {
+        "name": "player-8.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 395
+      },
+      {
+        "name": "player-10.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 397
+      },
+      {
+        "name": "player-11.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 370
+      },
+      {
+        "name": "player-12.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 341
+      },
+      {
+        "name": "player-13.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 357
+      },
+      {
+        "name": "player-14.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 410
+      },
+      {
+        "name": "player-15.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 363
+      },
+      {
+        "name": "player-16.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 335
+      },
+      {
+        "name": "player-17.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 360
+      },
+      {
+        "name": "player-28.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 419
+      },
+      {
+        "name": "player-29.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 405
+      },
+      {
+        "name": "player-30.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 400
+      },
+      {
+        "name": "player-31.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 391
+      },
+      {
+        "name": "player-32.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 420
+      },
+      {
+        "name": "player-33.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 404
+      },
+      {
+        "name": "player-34.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 398
+      },
+      {
+        "name": "player-35.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 391
+      },
+      {
+        "name": "prop-3-anim-0.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-3-anim-1.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-3-anim-2.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-3-anim-3.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-3-anim-4.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-3-anim-5.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-3-anim-6.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-3-anim-7.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-4-anim-0.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-4-anim-1.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-4-anim-2.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-4-anim-3.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-4-anim-4.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-4-anim-5.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-4-anim-6.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-4-anim-7.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-5-anim-0.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-5-anim-1.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-5-anim-2.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-5-anim-3.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-5-anim-4.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-5-anim-5.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-5-anim-6.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      },
+      {
+        "name": "prop-5-anim-7.png",
+        "changedAlpha": 0,
+        "changedVisible": 0,
+        "changedHiddenRGB": 0
+      }
+    ],
+    "hiddenRGBNote": "Godot imported Fix Alpha Border may change RGB underneath zero alpha; visible RGB and every alpha byte checked."
+  },
+  "phaser": {
+    "rows": [
+      {
+        "facing": "right",
+        "frames": {
+          "0": "player-19.png",
+          "1": "player-20.png",
+          "2": "player-21.png",
+          "3": "player-22.png",
+          "4": "player-23.png",
+          "5": "player-24.png",
+          "6": "player-25.png",
+          "7": "player-26.png"
+        },
+        "seen": {
+          "3": {
+            "0": "prop-3-anim-0.png",
+            "1": "prop-3-anim-1.png",
+            "2": "prop-3-anim-2.png",
+            "3": "prop-3-anim-3.png",
+            "4": "prop-3-anim-4.png",
+            "5": "prop-3-anim-5.png",
+            "6": "prop-3-anim-6.png",
+            "7": "prop-3-anim-7.png"
+          },
+          "4": {
+            "0": "prop-4-anim-0.png",
+            "1": "prop-4-anim-1.png",
+            "4": "prop-4-anim-4.png",
+            "5": "prop-4-anim-5.png",
+            "6": "prop-4-anim-6.png",
+            "7": "prop-4-anim-7.png"
+          },
+          "5": {
+            "0": "prop-5-anim-0.png",
+            "1": "prop-5-anim-1.png",
+            "2": "prop-5-anim-2.png",
+            "3": "prop-5-anim-3.png",
+            "4": "prop-5-anim-4.png",
+            "6": "prop-5-anim-6.png",
+            "7": "prop-5-anim-7.png"
+          }
+        },
+        "wraps": {
+          "4": true,
+          "5": true
+        },
+        "velocity": [
+          19.999999999998863,
+          0
+        ]
+      },
+      {
+        "facing": "down",
+        "frames": {
+          "0": "player-1.png",
+          "1": "player-2.png",
+          "2": "player-3.png",
+          "3": "player-4.png",
+          "4": "player-5.png",
+          "5": "player-6.png",
+          "6": "player-7.png",
+          "7": "player-8.png"
+        },
+        "seen": {
+          "3": {
+            "0": "prop-3-anim-0.png",
+            "1": "prop-3-anim-1.png",
+            "2": "prop-3-anim-2.png",
+            "3": "prop-3-anim-3.png",
+            "4": "prop-3-anim-4.png",
+            "5": "prop-3-anim-5.png",
+            "7": "prop-3-anim-7.png"
+          },
+          "4": {
+            "2": "prop-4-anim-2.png",
+            "3": "prop-4-anim-3.png",
+            "4": "prop-4-anim-4.png",
+            "5": "prop-4-anim-5.png",
+            "6": "prop-4-anim-6.png",
+            "7": "prop-4-anim-7.png"
+          },
+          "5": {
+            "0": "prop-5-anim-0.png",
+            "1": "prop-5-anim-1.png",
+            "2": "prop-5-anim-2.png",
+            "4": "prop-5-anim-4.png",
+            "5": "prop-5-anim-5.png",
+            "6": "prop-5-anim-6.png",
+            "7": "prop-5-anim-7.png"
+          }
+        },
+        "wraps": {
+          "3": true,
+          "5": true
+        },
+        "velocity": [
+          0,
+          20.00000000000057
+        ]
+      },
+      {
+        "facing": "left",
+        "frames": {
+          "0": "player-10.png",
+          "1": "player-11.png",
+          "2": "player-12.png",
+          "3": "player-13.png",
+          "4": "player-14.png",
+          "5": "player-15.png",
+          "6": "player-16.png",
+          "7": "player-17.png"
+        },
+        "seen": {
+          "3": {
+            "0": "prop-3-anim-0.png",
+            "1": "prop-3-anim-1.png",
+            "2": "prop-3-anim-2.png",
+            "3": "prop-3-anim-3.png",
+            "4": "prop-3-anim-4.png",
+            "5": "prop-3-anim-5.png",
+            "6": "prop-3-anim-6.png",
+            "7": "prop-3-anim-7.png"
+          },
+          "4": {
+            "0": "prop-4-anim-0.png",
+            "1": "prop-4-anim-1.png",
+            "2": "prop-4-anim-2.png",
+            "3": "prop-4-anim-3.png",
+            "4": "prop-4-anim-4.png",
+            "5": "prop-4-anim-5.png",
+            "6": "prop-4-anim-6.png",
+            "7": "prop-4-anim-7.png"
+          },
+          "5": {
+            "0": "prop-5-anim-0.png",
+            "1": "prop-5-anim-1.png",
+            "3": "prop-5-anim-3.png",
+            "4": "prop-5-anim-4.png",
+            "5": "prop-5-anim-5.png",
+            "6": "prop-5-anim-6.png",
+            "7": "prop-5-anim-7.png"
+          }
+        },
+        "wraps": {
+          "3": true,
+          "5": true
+        },
+        "velocity": [
+          -19.999999999998863,
+          0
+        ]
+      },
+      {
+        "facing": "up",
+        "frames": {
+          "0": "player-28.png",
+          "1": "player-29.png",
+          "2": "player-30.png",
+          "3": "player-31.png",
+          "4": "player-32.png",
+          "5": "player-33.png",
+          "6": "player-34.png",
+          "7": "player-35.png"
+        },
+        "seen": {
+          "3": {
+            "0": "prop-3-anim-0.png",
+            "1": "prop-3-anim-1.png",
+            "2": "prop-3-anim-2.png",
+            "4": "prop-3-anim-4.png",
+            "5": "prop-3-anim-5.png",
+            "6": "prop-3-anim-6.png",
+            "7": "prop-3-anim-7.png"
+          },
+          "4": {
+            "0": "prop-4-anim-0.png",
+            "1": "prop-4-anim-1.png",
+            "2": "prop-4-anim-2.png",
+            "3": "prop-4-anim-3.png",
+            "4": "prop-4-anim-4.png",
+            "5": "prop-4-anim-5.png",
+            "7": "prop-4-anim-7.png"
+          },
+          "5": {
+            "1": "prop-5-anim-1.png",
+            "2": "prop-5-anim-2.png",
+            "3": "prop-5-anim-3.png",
+            "4": "prop-5-anim-4.png",
+            "5": "prop-5-anim-5.png",
+            "6": "prop-5-anim-6.png",
+            "7": "prop-5-anim-7.png"
+          }
+        },
+        "wraps": {
+          "3": true,
+          "4": true
+        },
+        "velocity": [
+          0,
+          -20.00000000000057
+        ]
+      }
+    ],
+    "treeFrames": {
+      "3": {
+        "0": "prop-3-anim-0.png",
+        "1": "prop-3-anim-1.png",
+        "2": "prop-3-anim-2.png",
+        "3": "prop-3-anim-3.png",
+        "4": "prop-3-anim-4.png",
+        "5": "prop-3-anim-5.png",
+        "6": "prop-3-anim-6.png",
+        "7": "prop-3-anim-7.png"
+      },
+      "4": {
+        "0": "prop-4-anim-0.png",
+        "1": "prop-4-anim-1.png",
+        "2": "prop-4-anim-2.png",
+        "3": "prop-4-anim-3.png",
+        "4": "prop-4-anim-4.png",
+        "5": "prop-4-anim-5.png",
+        "6": "prop-4-anim-6.png",
+        "7": "prop-4-anim-7.png"
+      },
+      "5": {
+        "0": "prop-5-anim-0.png",
+        "1": "prop-5-anim-1.png",
+        "2": "prop-5-anim-2.png",
+        "3": "prop-5-anim-3.png",
+        "4": "prop-5-anim-4.png",
+        "5": "prop-5-anim-5.png",
+        "6": "prop-5-anim-6.png",
+        "7": "prop-5-anim-7.png"
+      }
+    },
+    "treeWraps": {
+      "3": true,
+      "4": true,
+      "5": true
+    },
+    "collisions": [
+      {
+        "x": 312,
+        "y": 177,
+        "clip": "idle"
+      },
+      {
+        "x": 480,
+        "y": 312,
+        "clip": "idle"
+      }
+    ],
+    "nativeScreenshot": [
+      640,
+      448
+    ],
+    "treeFramebufferOpaqueSamples": 72,
+    "pageErrors": []
+  }
+}

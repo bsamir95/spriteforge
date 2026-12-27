@@ -14,6 +14,9 @@ const files = {
   '/touch-icon.png': ['public/touch-icon.png', 'image/png'],
   '/locales.js': ['public/locales.js', 'text/javascript'],
   '/i18n.js': ['public/i18n.js', 'text/javascript'],
+  '/asset-search.js': ['public/asset-search.js', 'text/javascript'],
+  '/asset-library.js': ['public/asset-library.js', 'text/javascript'],
+  '/core/library-search.js': ['core/library-search.js', 'text/javascript'],
   '/preferences.js': ['public/preferences.js', 'text/javascript'],
   '/guidance.js': ['public/guidance.js', 'text/javascript'],
   '/reference-guide-target.js': ['public/reference-guide-target.js', 'text/javascript'],
@@ -34,6 +37,7 @@ const files = {
   '/studio.css': ['public/studio.css', 'text/css'],
   '/app.js': ['public/app.js', 'text/javascript'],
   '/draw-geometry.js': ['public/draw-geometry.js', 'text/javascript'],
+  '/raster-clipboard.js': ['public/raster-clipboard.js', 'text/javascript'],
   '/native-path-panel.js': ['public/native-path-panel.js', 'text/javascript'],
   '/mirror-guides.js': ['public/mirror-guides.js', 'text/javascript'],
   '/onion-skin.js': ['public/onion-skin.js', 'text/javascript'],
@@ -91,6 +95,7 @@ const files = {
   '/scene-editor-panel.js': ['public/scene-editor-panel.js', 'text/javascript'],
   '/scene-world-panel.js': ['public/scene-world-panel.js', 'text/javascript'],
   '/scene-player-clips.js': ['public/scene-player-clips.js', 'text/javascript'],
+  '/frame-artwork-copy.js': ['public/frame-artwork-copy.js', 'text/javascript'],
   '/scene-prop-animation.js': ['public/scene-prop-animation.js', 'text/javascript'],
   '/scene-terrain-collision.js': ['public/scene-terrain-collision.js', 'text/javascript'],
   '/kit-edit-panel.js': ['public/kit-edit-panel.js', 'text/javascript'],
@@ -166,6 +171,23 @@ const server = createServer(async (req, res) => {
       } finally {
         backupBusy = false
       }
+    }
+    if (req.method === 'POST' && path === '/api/canvas-move-preview') {
+      // Private editor route, fixed operation scope; no history, blobs or metadata
+      // survive the preview transaction. Limit input independently of general API.
+      if (req.headers['x-studio'] !== 'editor') return send(403, { error: 'Studio editor required' })
+      const chunks = []
+      let size = 0
+      for await (const chunk of req) {
+        size += chunk.length
+        if (size > 4096) return send(413, { error: 'Drag preview request too large' })
+        chunks.push(chunk)
+      }
+      const { tool, args, displayFrame, solo } = JSON.parse(Buffer.concat(chunks))
+      const r = engine.previewCanvasMove(tool,args,displayFrame,solo)
+      return r.ok
+        ? send(200,Buffer.from(r.result.data,'base64'),'image/png')
+        : send(r.error.code === 'CONFLICT' ? 409 : 400,r)
     }
     if (req.method === 'GET') {
       if (Object.hasOwn(files, path)) {

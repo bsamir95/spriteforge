@@ -14,13 +14,13 @@ export function raisedTrailFromPoints(points,level,width) {
 export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset,openScene}) {
   const q=x=>esc(t(x)), btn=(key,label)=>'<button type="button" data-world="'+key+'">'+q(label)+'</button>'
   const project=s.projectId
-  let savedWorld=selectedAsset?.worldSource?selectedAsset.id:undefined,savedFingerprint=selectedAsset?.worldSource?.fingerprint
+  let savedWorld=selectedAsset?.worldSource?selectedAsset.id:undefined,savedFingerprint=selectedAsset?.worldSource?.fingerprint,savedRecipe=selectedAsset?.worldSource?.recipe&&JSON.stringify(selectedAsset.worldSource.recipe)
   let accepted,working=false,points=[],stroke=null,undo=[],redo=[],motionTimer=null,motionPlaying=false
   dialog('Terrain World','map',
     '<p class="muted">'+q('Build a world with elevation, flowing water and trails. Edit logical cells on the left and inspect the projected world on the right. Elevated trails support organic relief on a single level. Ramp approaches require exact JSON controls.')+'</p>'+
     '<div class="row world-toolbar">'+btn('example','New example')+btn('open','Open selected world')+btn('undo','Undo draft')+btn('redo','Redo draft')+
     '<label class="control">'+q('World name')+'<input name="worldName" value="River world" maxlength="120"></label>'+btn('save','Save world copy')+btn('scene','Open saved world scene')+btn('export','Export world ZIP')+'</div>'+
-    '<div class="row world-toolbar"><label class="control">'+q('Engine target')+'<select name="worldEngine"><option value="godot">Godot</option><option value="phaser">Phaser</option><option value="tiled">Tiled</option></select></label>'+btn('engine','Export engine ZIP')+btn('motionExport','Export water motion ZIP')+btn('motionGodot','Export animated Godot ZIP')+'</div><p class="muted">'+q('Godot and Phaser exports are graph-step demos; Tiled exports a raster map with route objects, not a native editable tileset.')+'</p>'+
+    '<div class="row world-toolbar"><label class="control">'+q('Engine target')+'<select name="worldEngine"><option value="godot">Godot</option><option value="phaser">Phaser</option><option value="tiled">Tiled</option></select></label>'+btn('engine','Export engine ZIP')+'<label class="control">'+q('Water motion profile')+'<select name="worldMotionProfile"><option value="legacy">'+q('Classic')+'</option><option value="mixed-flow-v1">'+q('Mixed pond and stream flow')+'</option></select></label>'+btn('motionExport','Export water motion ZIP')+btn('motionGodot','Export animated Godot ZIP')+'</div><p class="muted">'+q('Godot and Phaser exports are graph-step demos; Tiled exports a raster map with route objects, not a native editable tileset.')+'</p>'+
     '<div class="world-layout"><section><h3>'+q('Logical map')+'</h3>'+
     '<div class="world-brushes"><label class="control">'+q('Tool')+'<select name="worldTool">'+
     [['height','Height'],['erase','Erase height'],['ramp','Ramp'],['remove-ramp','Remove ramp'],['soil','Soil brush'],['tilled','Tilled soil brush'],['gravel','Gravel brush'],['flagstone','Flagstone brush'],['grass','Grass erase'],['path','Trail points'],['elevated-path','Elevated trail points'],['river','River points'],['lake','Lake outline'],['bridge','Bridge endpoints']].map(([v,l])=>'<option value="'+v+'">'+q(l)+'</option>').join('')+'</select></label>'+
@@ -52,7 +52,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
       const k=b.dataset.world
       b.disabled=working||(!accepted&&!['example','open'].includes(k))||(k==='undo'&&!undo.length)||(k==='redo'&&!redo.length)||(k==='open'&&!selectedAsset)||(k==='points'&&(!isFeature()||points.length<2))||(k==='clearPoints'&&!points.length)
       if(['save','export','engine','motionExport','motionGodot','motionPlay'].includes(k)&&accepted?.version!==s.version)b.disabled=true
-      if(k==='scene')b.disabled=working||!savedWorld||!openScene||!accepted||accepted.fingerprint!==savedFingerprint
+      if(k==='scene')b.disabled=working||!savedWorld||!openScene||!accepted||(accepted.fingerprint!==savedFingerprint||JSON.stringify(accepted.recipe)!==savedRecipe)
       if(k==='motionPlay'&&(motionPlaying||!accepted?.recipe.water&&!accepted?.recipe.waterfall))b.disabled=true
       if(['motionExport','motionGodot'].includes(k)&&!accepted?.recipe.water&&!accepted?.recipe.waterfall)b.disabled=true
       if(k==='motionStop'&&!motionPlaying)b.disabled=true
@@ -64,6 +64,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
     e.worldMaterialArt.disabled=working||!accepted
     e.worldMeadow.disabled=working||!accepted
     e.worldEngine.disabled=working||!accepted
+    e.worldMotionProfile.disabled=working||!accepted?.recipe.water
     e.worldTrailLevel.disabled=working||!accepted||tool()!=='elevated-path'
     $('#world-trail-help').hidden=tool()!=='elevated-path'
     e.worldHeight.disabled=working||tool()!=='height'
@@ -87,6 +88,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
     e.worldCliffArt.value=String(result.recipe.elevation.artRevision??1)
     e.worldPathArt.value=result.recipe.pathArt??'classic'
     e.worldMaterialArt.value=result.recipe.materialArt??'classic'
+    e.worldMotionProfile.value=result.recipe.water?.motionProfile??'legacy'
     e.worldMeadow.checked=result.recipe.decoration==='meadow'
     const heights=result.recipe.elevation.heights,ramps=result.recipe.elevation.ramps||[],lateral=result.recipe.elevation.lateralRamps||[]
     grid.style.gridTemplateColumns='repeat('+heights[0].length+',minmax(20px,1fr))'
@@ -196,7 +198,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
   grid.addEventListener('pointerup',()=>{if(stroke){const cells=stroke;stroke=null;applyStroke(cells)}})
   grid.addEventListener('pointercancel',()=>{stroke=null})
   grid.addEventListener('click',ev=>{if(ev.detail!==0||working)return;const c=ev.target.closest('[data-x]');if(!c)return;const cell=[+c.dataset.x,+c.dataset.y];if(isFeature()){const p=cell.map(v=>v*32+16);if(points.length<32&&!points.some(a=>a.join()===p.join()))points.push(p);updatePoints()}else applyStroke([cell])})
-  form.addEventListener('change',async ev=>{if(ev.target.name==='worldTool'){points=[];updatePoints()}else if(['worldZoom','worldAnchors','worldBlocked'].includes(ev.target.name))zoom();else if(ev.target.name==='worldMaterialArt'&&accepted&&!working){const recipe=clone(accepted.recipe);recipe.materialArt=e.worldMaterialArt.value;if(!await request('terrain.world.preview',{recipe}))e.worldMaterialArt.value=accepted.recipe.materialArt??'classic'}else if(ev.target.name==='worldMeadow'&&accepted&&!working){const recipe=clone(accepted.recipe);if(e.worldMeadow.checked)recipe.decoration='meadow';else delete recipe.decoration;if(!await request('terrain.world.preview',{recipe}))e.worldMeadow.checked=accepted.recipe.decoration==='meadow'}else if(ev.target.name==='worldPathArt'&&accepted&&!working){const recipe=clone(accepted.recipe);if(e.worldPathArt.value==='natural')recipe.pathArt='natural';else delete recipe.pathArt;if(!await request('terrain.world.preview',{recipe}))e.worldPathArt.value=accepted.recipe.pathArt??'classic'}else if(ev.target.name==='worldCliffArt'&&accepted&&!working){const recipe=clone(accepted.recipe);recipe.elevation.artRevision=Number(e.worldCliffArt.value);if(!await request('terrain.world.preview',{recipe}))e.worldCliffArt.value=String(accepted.recipe.elevation.artRevision??1)}else if(ev.target.name==='worldRock'&&accepted&&!working){const recipe=clone(accepted.recipe);recipe.elevation.rock=e.worldRock.value;if(!await request('terrain.world.preview',{recipe}))e.worldRock.value=accepted.recipe.elevation.rock}controls()})
+  form.addEventListener('change',async ev=>{if(ev.target.name==='worldTool'){points=[];updatePoints()}else if(['worldZoom','worldAnchors','worldBlocked'].includes(ev.target.name))zoom();else if(ev.target.name==='worldMotionProfile'&&accepted?.recipe.water&&!working){const recipe=clone(accepted.recipe);if(e.worldMotionProfile.value==='mixed-flow-v1')recipe.water.motionProfile='mixed-flow-v1';else delete recipe.water.motionProfile;if(!await request('terrain.world.preview',{recipe}))e.worldMotionProfile.value=accepted.recipe.water.motionProfile??'legacy'}else if(ev.target.name==='worldMaterialArt'&&accepted&&!working){const recipe=clone(accepted.recipe);recipe.materialArt=e.worldMaterialArt.value;if(!await request('terrain.world.preview',{recipe}))e.worldMaterialArt.value=accepted.recipe.materialArt??'classic'}else if(ev.target.name==='worldMeadow'&&accepted&&!working){const recipe=clone(accepted.recipe);if(e.worldMeadow.checked)recipe.decoration='meadow';else delete recipe.decoration;if(!await request('terrain.world.preview',{recipe}))e.worldMeadow.checked=accepted.recipe.decoration==='meadow'}else if(ev.target.name==='worldPathArt'&&accepted&&!working){const recipe=clone(accepted.recipe);if(e.worldPathArt.value==='natural')recipe.pathArt='natural';else delete recipe.pathArt;if(!await request('terrain.world.preview',{recipe}))e.worldPathArt.value=accepted.recipe.pathArt??'classic'}else if(ev.target.name==='worldCliffArt'&&accepted&&!working){const recipe=clone(accepted.recipe);recipe.elevation.artRevision=Number(e.worldCliffArt.value);if(!await request('terrain.world.preview',{recipe}))e.worldCliffArt.value=String(accepted.recipe.elevation.artRevision??1)}else if(ev.target.name==='worldRock'&&accepted&&!working){const recipe=clone(accepted.recipe);recipe.elevation.rock=e.worldRock.value;if(!await request('terrain.world.preview',{recipe}))e.worldRock.value=accepted.recipe.elevation.rock}controls()})
   form.addEventListener('click',async ev=>{
     const k=ev.target.closest('[data-world]')?.dataset.world;if(!k||working)return
     try{
@@ -230,7 +232,7 @@ export function openTerrainWorld({dialog,esc,api,change,download,s,selectedAsset
       if(['save','export','engine','motionExport','motionGodot'].includes(k)){
         if(accepted.version!==s.version){status(q('Project changed. Preview again.'));return}
         working=true;controls()
-        try{if(k==='save'){const result=await change('terrain.world.save',{recipe:accepted.recipe,fingerprint:accepted.fingerprint,name:e.worldName.value,expectedVersion:accepted.version},true);if(active()){savedWorld=result.assetId;savedFingerprint=accepted.fingerprint;accepted.version=s.version;status(q('World copy saved.'))}}
+        try{if(k==='save'){const result=await change('terrain.world.save',{recipe:accepted.recipe,fingerprint:accepted.fingerprint,name:e.worldName.value,expectedVersion:accepted.version},true);if(active()){savedWorld=result.assetId;savedFingerprint=accepted.fingerprint;savedRecipe=JSON.stringify(accepted.recipe);accepted.version=s.version;status(q('World copy saved.'))}}
           else{const tool=k==='engine'?'terrain.world.engine_export':k==='motionExport'?'terrain.world.motion_export':k==='motionGodot'?'terrain.world.motion_godot_export':'terrain.world.export';const args={recipe:accepted.recipe,...(k==='engine'?{target:e.worldEngine.value}:{})};const {result}=await api(tool,args);if(active()){download(result);status(q('World ZIP downloaded.'))}}}
         finally{working=false;if(active())controls()}
       }

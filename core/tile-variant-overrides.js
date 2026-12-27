@@ -14,11 +14,21 @@ export function normalizeVariantOverrides(value,grid,info){
   const {x,y,tileId}=entry,key=y*grid[0].length+x
   check(grid[y]?.[x]!==undefined,'Manual variant cell is outside the map')
   check(!seen.has(key),'Duplicate manual variant cell');seen.add(key)
-  const mask=grid[y][x]==='0'?null:blob.masks[blob.lookup[maskAt(grid,x,y,Boolean(info.extend))]]
-  const baseId=mask===null?48:blob.masks.indexOf(mask)
-  check(tileId===baseId||(tileId>=49&&tileId-49<(info.authored.variants??[]).length&&info.authored.variants[tileId-49].mask===mask),'Manual variant must match the current material and neighbor mask')
+  check(variantFits(entry,grid,info,blob),'Manual variant must match the current material and neighbor mask')
  }
  return entries.sort((a,b)=>a.y-b.y||a.x-b.x)
+}
+// Motif edits re-evaluate the final material/role, not merely proximity to
+// changed cells. Retain a deliberate pin when its canonical role still fits.
+function variantFits({x,y,tileId},grid,info,blob=layout('blob47')){
+ const mask=grid[y][x]==='0'?null:blob.masks[blob.lookup[maskAt(grid,x,y,Boolean(info.extend))]]
+ const baseId=mask===null?48:blob.masks.indexOf(mask)
+ return tileId===baseId||(tileId>=49&&tileId-49<(info.authored.variants??[]).length&&info.authored.variants[tileId-49].mask===mask)
+}
+export function retainCompatibleVariantOverrides(entries,before,after,info){
+ const verified=normalizeVariantOverrides(entries,before,info)
+ const blob=layout('blob47')
+ return verified.filter(entry=>variantFits(entry,after,info,blob))
 }
 export function pruneVariantOverrides(entries,before,after){
  if(!entries?.length)return []

@@ -1,0 +1,52 @@
+{
+  "nativeSize": [
+    512,
+    512
+  ],
+  "roadComponentsBefore": [
+    16,
+    11,
+    3,
+    2,
+    2
+  ],
+  "roadComponentsAfter": [
+    58
+  ],
+  "motif": [
+    "..1..",
+    ".11..",
+    "11111",
+    "..11.",
+    "...1.",
+    "...1."
+  ],
+  "origins": [
+    [
+      9,
+      1
+    ],
+    [
+      9,
+      9
+    ]
+  ],
+  "changedCells": 24,
+  "canonicalCells": 256,
+  "seams": 0,
+  "decorationInstances": 15,
+  "editableUniqueAssets": 8,
+  "collisionInstances": 9,
+  "mapBefore": "04e636666acdaeddf1a635e2a2b2425a7b3a0caefdf8cc4898859f67cbd734b6",
+  "mapAfter": "b0b6e475cb05fee175a4f07bd04186fcd3fd9f8227aafd37ce501f3346c73a6d",
+  "sceneBefore": "9f9daeaa30491a762135e9b7099675e3df34dde57673a3398758174436e9b824",
+  "sceneAfter": "68dbcb2f5f49c1258c5cae71a7483a6e56cd422cb0a9630606637c04a8556893",
+  "atlasUnchanged": true,
+  "reviewExact": true,
+  "linkedSceneExact": true,
+  "portableReopenExact": true,
+  "nativeBoardRgbaSha256": {
+    "map-before-after-native.png": "72cbeef6566c52df8a43d3c22c046a19acf0d9b89f4aa2b2d93c3884154b6cb1",
+    "scene-before-after-native.png": "b4aa81194e97a3e7dd770a01934fcf94aef0a436b98779d839cc89263a96cf40"
+  }
+}

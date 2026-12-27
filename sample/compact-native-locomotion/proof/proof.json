@@ -1,0 +1,4462 @@
+{
+  "scope": "original compact authored 4 neutral + walk 32 + run 24 native cels; source masters untouched",
+  "sourceSha": "6845a5424867bab8f4cb95976a344daec16a8398149356252ed17705885f679a",
+  "oldSourceSha": "951fcabbc5d5c0313e69a7c116a7164b6affdc9990c140a1c22bfca68eeca921",
+  "adultSourceSha": "0c7e3a82b56b74ea09384c8485fff81d4da72e0c3e6a50a0928208998a75e042",
+  "root": [
+    16,
+    29
+  ],
+  "canvas": [
+    32,
+    32
+  ],
+  "bones": 17,
+  "layers": 16,
+  "frames": 60,
+  "clips": 12,
+  "walkSpeed": 20,
+  "runSpeed": 48,
+  "group": {
+    "down": "95954447-481",
+    "left": "fbe42854-6ff",
+    "right": "49f47b1e-4f7",
+    "up": "426e2e2a-344"
+  },
+  "facts": {
+    "down": {
+      "neutralHash": "3141589222db9ccf3903478a02d044f28c37c6f016c8cc5b2649fa80807737e7",
+      "walk": [
+        {
+          "index": 1,
+          "i": 0,
+          "phase": "Contact A",
+          "ms": 90,
+          "hash": "0c373a95d48353137ae0724eb7b3949c8e7b9a1372c1d51d83b1f9f04c2b6326",
+          "bounds": {
+            "x": 6,
+            "y": 2,
+            "w": 19,
+            "h": 28
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 0,
+              "sole": [
+                18,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 14,
+            "Near boot": 16,
+            "Far thigh": 1,
+            "Near thigh": 12
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 14,
+              "sole": [
+                12,
+                24
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                18,
+                29
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 2,
+          "i": 1,
+          "phase": "Weight A",
+          "ms": 110,
+          "hash": "9a84876b7e5723633cb95fc45b83d8fbff630bf57e537f08b800f5faff131962",
+          "bounds": {
+            "x": 7,
+            "y": 3,
+            "w": 17,
+            "h": 25
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            8
+          ],
+          "neck": [
+            15,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 1,
+              "sole": [
+                18,
+                27
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 14,
+            "Near boot": 16,
+            "Far thigh": 0,
+            "Near thigh": 4
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 14,
+              "sole": [
+                13,
+                25
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                18,
+                27
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 3,
+          "i": 2,
+          "phase": "Passing A",
+          "ms": 90,
+          "hash": "495e5355a4fe2538d22f7e1eb6be0b1b57997315e062483c24308af6097fb32e",
+          "bounds": {
+            "x": 7,
+            "y": 2,
+            "w": 17,
+            "h": 26
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 2,
+              "sole": [
+                18,
+                25
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 14,
+            "Near hand": 15,
+            "Far boot": 16,
+            "Near boot": 14,
+            "Far thigh": 3,
+            "Near thigh": 1
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                13,
+                27
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 14,
+              "sole": [
+                18,
+                25
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 4,
+          "i": 3,
+          "phase": "Toe-off A / swing B",
+          "ms": 110,
+          "hash": "ab80aa624fc3d95a0edec472f2fd0a5bb34b5979ffd4e338da0b4a97f7008ee7",
+          "bounds": {
+            "x": 7,
+            "y": 1,
+            "w": 17,
+            "h": 28
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            6
+          ],
+          "neck": [
+            15,
+            11
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 3,
+              "sole": [
+                18,
+                23
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 13,
+            "Near hand": 15,
+            "Far boot": 16,
+            "Near boot": 11,
+            "Far thigh": 7,
+            "Near thigh": 1
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                12,
+                28
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 11,
+              "sole": [
+                18,
+                23
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 5,
+          "i": 4,
+          "phase": "Contact B",
+          "ms": 90,
+          "hash": "04cb2c9b72da0decdf26aab873588a41cf9ff18a830d7d5b3ec082f35f6e9028",
+          "bounds": {
+            "x": 6,
+            "y": 2,
+            "w": 19,
+            "h": 28
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 0,
+              "sole": [
+                12,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 16,
+            "Near boot": 14,
+            "Far thigh": 9,
+            "Near thigh": 2
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                12,
+                29
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 14,
+              "sole": [
+                18,
+                24
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 6,
+          "i": 5,
+          "phase": "Weight B",
+          "ms": 110,
+          "hash": "e8b71f8bcc611dde45b0054fedb93db56b102f41f5d29138879d06b35c970a36",
+          "bounds": {
+            "x": 7,
+            "y": 3,
+            "w": 17,
+            "h": 25
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            8
+          ],
+          "neck": [
+            15,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 1,
+              "sole": [
+                12,
+                27
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 14,
+            "Near hand": 15,
+            "Far boot": 16,
+            "Near boot": 15,
+            "Far thigh": 3,
+            "Near thigh": 1
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                12,
+                27
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 15,
+              "sole": [
+                17,
+                25
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 7,
+          "i": 6,
+          "phase": "Passing B",
+          "ms": 90,
+          "hash": "9679554bc0ebf4311e32cfda5bf7cebcd9f19777c2625120b91e1865f1fc1137",
+          "bounds": {
+            "x": 7,
+            "y": 2,
+            "w": 17,
+            "h": 26
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 2,
+              "sole": [
+                12,
+                25
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 12,
+            "Near boot": 16,
+            "Far thigh": 0,
+            "Near thigh": 4
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 12,
+              "sole": [
+                12,
+                25
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                17,
+                27
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 8,
+          "i": 7,
+          "phase": "Toe-off B / swing A",
+          "ms": 110,
+          "hash": "03d6be6ecb22f4510145197d104a6dc57853cc42467ae54b9c53ac2be82bc3b3",
+          "bounds": {
+            "x": 7,
+            "y": 1,
+            "w": 17,
+            "h": 28
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            6
+          ],
+          "neck": [
+            15,
+            11
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 3,
+              "sole": [
+                12,
+                23
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 11,
+            "Near boot": 16,
+            "Far thigh": 0,
+            "Near thigh": 10
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 11,
+              "sole": [
+                12.5,
+                23
+              ],
+              "solePixels": 2
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                18,
+                28
+              ],
+              "solePixels": 3
+            }
+          }
+        }
+      ],
+      "run": [
+        {
+          "index": 9,
+          "i": 0,
+          "phase": "Contact A",
+          "ms": 65,
+          "hash": "f5d60863f7ea00de6279f1b30f3cb9f11c23d453c54780059694c05139a994a7",
+          "bounds": {
+            "x": 6,
+            "y": 2,
+            "w": 19,
+            "h": 28
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 0,
+              "sole": [
+                18,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 6,
+            "Near hand": 15,
+            "Far boot": 16,
+            "Near boot": 16,
+            "Far thigh": 0,
+            "Near thigh": 11
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                12,
+                24
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                18,
+                29
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 10,
+          "i": 1,
+          "phase": "Compression A",
+          "ms": 60,
+          "hash": "9fb694d71e40e5c68da82b16e4de1d64fce22b9b2aaaea8137d1e64476dfe990",
+          "bounds": {
+            "x": 7,
+            "y": 3,
+            "w": 17,
+            "h": 24
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            8
+          ],
+          "neck": [
+            15,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 1,
+              "sole": [
+                18,
+                26
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 13,
+            "Near hand": 15,
+            "Far boot": 16,
+            "Near boot": 16,
+            "Far thigh": 0,
+            "Near thigh": 1
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                13,
+                25
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                18,
+                26
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 11,
+          "i": 2,
+          "phase": "Flight A",
+          "ms": 65,
+          "hash": "23b185115bd80df0299ea781c3191b6cae790044c80a9360c9562c2cb134bf20",
+          "bounds": {
+            "x": 6,
+            "y": 1,
+            "w": 19,
+            "h": 27
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            6
+          ],
+          "neck": [
+            15,
+            11
+          ],
+          "contacts": [],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 16,
+            "Near boot": 16,
+            "Far thigh": 8,
+            "Near thigh": 5
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                13,
+                27
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                18,
+                25
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 12,
+          "i": 3,
+          "phase": "Contact B",
+          "ms": 65,
+          "hash": "2d14babc53363333cd3ecd21a825ad01d47e927477e6aa2ef4a3df13411116a5",
+          "bounds": {
+            "x": 6,
+            "y": 2,
+            "w": 19,
+            "h": 28
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 0,
+              "sole": [
+                12,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 16,
+            "Near boot": 16,
+            "Far thigh": 8,
+            "Near thigh": 2
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                12,
+                29
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                18,
+                24
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 13,
+          "i": 4,
+          "phase": "Compression B",
+          "ms": 60,
+          "hash": "6bc308b4265fa3a2304677a7b4bb8d951c8a6cddb9e60aee6a4d82b9f40b0c39",
+          "bounds": {
+            "x": 7,
+            "y": 3,
+            "w": 17,
+            "h": 24
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            8
+          ],
+          "neck": [
+            15,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 1,
+              "sole": [
+                12,
+                26
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 14,
+            "Near hand": 15,
+            "Far boot": 14,
+            "Near boot": 16,
+            "Far thigh": 0,
+            "Near thigh": 1
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 14,
+              "sole": [
+                12,
+                26
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                17,
+                25
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 14,
+          "i": 5,
+          "phase": "Flight B",
+          "ms": 65,
+          "hash": "a79bc83af99f01a05683c8c6f7e1afc30f35c94da771c9cb1fee6ec3d52d89e9",
+          "bounds": {
+            "x": 6,
+            "y": 1,
+            "w": 19,
+            "h": 27
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            6
+          ],
+          "neck": [
+            15,
+            11
+          ],
+          "contacts": [],
+          "visible": {
+            "Far hand": 8,
+            "Near hand": 15,
+            "Far boot": 16,
+            "Near boot": 16,
+            "Far thigh": 3,
+            "Near thigh": 11
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                12,
+                25
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                17,
+                27
+              ],
+              "solePixels": 3
+            }
+          }
+        }
+      ]
+    },
+    "left": {
+      "neutralHash": "1341647f4444ba42db2cae48463a97f1b593bbbc328e0a1f0547cd653bec0ec2",
+      "walk": [
+        {
+          "index": 1,
+          "i": 0,
+          "phase": "Contact A",
+          "ms": 90,
+          "hash": "3c7038aa563d2a759ea6af30152f47f0a0877025547466463b415d785858c583",
+          "bounds": {
+            "x": 7,
+            "y": 2,
+            "w": 17,
+            "h": 28
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            16,
+            7
+          ],
+          "neck": [
+            16,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 0,
+              "sole": [
+                12.5,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 18,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 11
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 18,
+              "sole": [
+                18.5,
+                26
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                12.5,
+                29
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 2,
+          "i": 1,
+          "phase": "Weight A",
+          "ms": 110,
+          "hash": "c9c5c387ef9beacd312a5d07dfaa70abd2baa574b459b9f8e6ae1613ed2fee2c",
+          "bounds": {
+            "x": 8,
+            "y": 3,
+            "w": 14,
+            "h": 27
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            16,
+            8
+          ],
+          "neck": [
+            16,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 1,
+              "sole": [
+                14.5,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 13,
+            "Near hand": 15,
+            "Far boot": 1,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 6
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 1,
+              "sole": [
+                17,
+                25
+              ],
+              "solePixels": 1
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                14.5,
+                29
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 3,
+          "i": 2,
+          "phase": "Passing A",
+          "ms": 90,
+          "hash": "5cb98c89e4488fcb78575a63fdca37c47bc9fdf196d65648ee447c7284bbe659",
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 12,
+            "h": 28
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            16,
+            7
+          ],
+          "neck": [
+            16,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 2,
+              "sole": [
+                16.5,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 10,
+            "Near hand": 15,
+            "Far boot": 7,
+            "Near boot": 19,
+            "Far thigh": 1,
+            "Near thigh": 3
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 7,
+              "sole": [
+                13,
+                25
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                16.5,
+                29
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 4,
+          "i": 3,
+          "phase": "Toe-off A / swing B",
+          "ms": 110,
+          "hash": "36e859741a14146e2ba8d3953da5c8d25107f24af99dc0d53cb17c0e2e9dcb73",
+          "bounds": {
+            "x": 9,
+            "y": 1,
+            "w": 13,
+            "h": 29
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            16,
+            6
+          ],
+          "neck": [
+            16,
+            11
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 3,
+              "sole": [
+                18.5,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 0,
+            "Near hand": 15,
+            "Far boot": 19,
+            "Near boot": 19,
+            "Far thigh": 5,
+            "Near thigh": 7
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 19,
+              "sole": [
+                11.5,
+                27
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                18.5,
+                29
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 5,
+          "i": 4,
+          "phase": "Contact B",
+          "ms": 90,
+          "hash": "def18fa828af1aca67db0c7184be9995126f8276975f0735880c073e30e9a551",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 16,
+            "h": 27
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            16,
+            7
+          ],
+          "neck": [
+            16,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 0,
+              "sole": [
+                10.5,
+                28
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 2,
+            "Near hand": 15,
+            "Far boot": 19,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 6
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 19,
+              "sole": [
+                10.5,
+                28
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                20.5,
+                27
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 6,
+          "i": 5,
+          "phase": "Weight B",
+          "ms": 110,
+          "hash": "d2187c7e0bb90ba92f0fea673e8cec4c7440cc8e2c04360481e4a18cb38e5477",
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 12,
+            "h": 26
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            16,
+            8
+          ],
+          "neck": [
+            16,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 1,
+              "sole": [
+                12.5,
+                28
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 0,
+            "Near hand": 15,
+            "Far boot": 19,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 3
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 19,
+              "sole": [
+                12.5,
+                28
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                18.5,
+                26
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 7,
+          "i": 6,
+          "phase": "Passing B",
+          "ms": 90,
+          "hash": "e20e8fb50e8ab4ca7f2d9f7db2de42a1f797f4c0feb860231b7baea09464bdd3",
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 12,
+            "h": 27
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            16,
+            7
+          ],
+          "neck": [
+            16,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 2,
+              "sole": [
+                14.5,
+                28
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 1,
+            "Near hand": 15,
+            "Far boot": 12,
+            "Near boot": 14,
+            "Far thigh": 0,
+            "Near thigh": 3
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 12,
+              "sole": [
+                14.5,
+                28
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 14,
+              "sole": [
+                15.5,
+                26
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 8,
+          "i": 7,
+          "phase": "Toe-off B / swing A",
+          "ms": 110,
+          "hash": "0ee494ca0cf088adfcd3eb5330f5ea32e24509110dfb5abdb2f0217730f4320a",
+          "bounds": {
+            "x": 9,
+            "y": 1,
+            "w": 14,
+            "h": 28
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            16,
+            6
+          ],
+          "neck": [
+            16,
+            11
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 3,
+              "sole": [
+                16.5,
+                28
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 10,
+            "Near hand": 15,
+            "Far boot": 12,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 10
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 12,
+              "sole": [
+                17,
+                28
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                13.5,
+                28
+              ],
+              "solePixels": 4
+            }
+          }
+        }
+      ],
+      "run": [
+        {
+          "index": 9,
+          "i": 0,
+          "phase": "Contact A",
+          "ms": 65,
+          "hash": "279c5ef86add27dcbd3bdf062a0b93d7ef8aaa1ee0182d8be8cc7fde8702ed23",
+          "bounds": {
+            "x": 5,
+            "y": 2,
+            "w": 20,
+            "h": 28
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 0,
+              "sole": [
+                10.5,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 19,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 9
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 19,
+              "sole": [
+                21.5,
+                25
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                10.5,
+                29
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 10,
+          "i": 1,
+          "phase": "Compression A",
+          "ms": 60,
+          "hash": "b5ea1a975ffc24b76ab1e88c52c6d36be245d1eac5c390ec645c61ad6f6335ba",
+          "bounds": {
+            "x": 7,
+            "y": 3,
+            "w": 15,
+            "h": 27
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            8
+          ],
+          "neck": [
+            15,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 1,
+              "sole": [
+                13.5,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 11,
+            "Near hand": 15,
+            "Far boot": 5,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 4
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 5,
+              "sole": [
+                17.5,
+                24
+              ],
+              "solePixels": 2
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                13.5,
+                29
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 11,
+          "i": 2,
+          "phase": "Flight A",
+          "ms": 65,
+          "hash": "539bbdab277711499721b87b0d5b8133e09db4f45bf50674511d1e8ebcf03de1",
+          "bounds": {
+            "x": 9,
+            "y": 1,
+            "w": 14,
+            "h": 26
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            6
+          ],
+          "neck": [
+            15,
+            11
+          ],
+          "contacts": [],
+          "visible": {
+            "Far hand": 2,
+            "Near hand": 15,
+            "Far boot": 19,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 7
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 19,
+              "sole": [
+                11.5,
+                25
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                19.5,
+                26
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 12,
+          "i": 3,
+          "phase": "Contact B",
+          "ms": 65,
+          "hash": "a980e37c9e4819bb9ef07a9239d8ba0a3b4b92b58ada59e26ef2cb68945d9ea5",
+          "bounds": {
+            "x": 6,
+            "y": 2,
+            "w": 21,
+            "h": 27
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 0,
+              "sole": [
+                8.5,
+                28
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 2,
+            "Near hand": 15,
+            "Far boot": 19,
+            "Near boot": 19,
+            "Far thigh": 4,
+            "Near thigh": 7
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 19,
+              "sole": [
+                8.5,
+                28
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                23.5,
+                26
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 13,
+          "i": 4,
+          "phase": "Compression B",
+          "ms": 60,
+          "hash": "910ccb3b3b8ab914eb8928385f6b0c28243ccdd0669fd0b702cd0e061e99946d",
+          "bounds": {
+            "x": 9,
+            "y": 3,
+            "w": 13,
+            "h": 26
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            8
+          ],
+          "neck": [
+            15,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 1,
+              "sole": [
+                11.5,
+                28
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 2,
+            "Near hand": 15,
+            "Far boot": 19,
+            "Near boot": 19,
+            "Far thigh": 3,
+            "Near thigh": 4
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 19,
+              "sole": [
+                11.5,
+                28
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                18.5,
+                25
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 14,
+          "i": 5,
+          "phase": "Flight B",
+          "ms": 65,
+          "hash": "d1646800227f37a854295c2c20d391336f669f5e2744d650e9ea16a0e609e8bb",
+          "bounds": {
+            "x": 6,
+            "y": 1,
+            "w": 18,
+            "h": 26
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            6
+          ],
+          "neck": [
+            15,
+            11
+          ],
+          "contacts": [],
+          "visible": {
+            "Far hand": 13,
+            "Near hand": 15,
+            "Far boot": 15,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 5
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 15,
+              "sole": [
+                18,
+                25
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                13.5,
+                26
+              ],
+              "solePixels": 4
+            }
+          }
+        }
+      ]
+    },
+    "right": {
+      "neutralHash": "73a206e8279ae40ae436236383c7019df26156b353a92e15b8562209a667e608",
+      "walk": [
+        {
+          "index": 1,
+          "i": 0,
+          "phase": "Contact A",
+          "ms": 90,
+          "hash": "96e2e81e7602809f0d10d5a313c0afacc1386f38fa6112c194c3ba559130fee0",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 17,
+            "h": 28
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 0,
+              "sole": [
+                18.5,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 18,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 11
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 18,
+              "sole": [
+                12.5,
+                26
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                18.5,
+                29
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 2,
+          "i": 1,
+          "phase": "Weight A",
+          "ms": 110,
+          "hash": "1e9b312649564a6fc88ac9915beda4fa9caadfb772de176c13284bedbc05b297",
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 14,
+            "h": 27
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            8
+          ],
+          "neck": [
+            15,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 1,
+              "sole": [
+                16.5,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 13,
+            "Near hand": 15,
+            "Far boot": 1,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 6
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 1,
+              "sole": [
+                14,
+                25
+              ],
+              "solePixels": 1
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                16.5,
+                29
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 3,
+          "i": 2,
+          "phase": "Passing A",
+          "ms": 90,
+          "hash": "b971ebca91442ec567080578aa1b6eead025b764ef011b29e4cc277ca7283836",
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 12,
+            "h": 28
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 2,
+              "sole": [
+                14.5,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 10,
+            "Near hand": 15,
+            "Far boot": 7,
+            "Near boot": 19,
+            "Far thigh": 1,
+            "Near thigh": 3
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 7,
+              "sole": [
+                18,
+                25
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                14.5,
+                29
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 4,
+          "i": 3,
+          "phase": "Toe-off A / swing B",
+          "ms": 110,
+          "hash": "f4abd461bcffadf6317048f032fc861cb3c8187c394dea1258b7b8f5e3d566e4",
+          "bounds": {
+            "x": 10,
+            "y": 1,
+            "w": 13,
+            "h": 29
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            6
+          ],
+          "neck": [
+            15,
+            11
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 3,
+              "sole": [
+                12.5,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 0,
+            "Near hand": 15,
+            "Far boot": 19,
+            "Near boot": 19,
+            "Far thigh": 5,
+            "Near thigh": 7
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 19,
+              "sole": [
+                19.5,
+                27
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                12.5,
+                29
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 5,
+          "i": 4,
+          "phase": "Contact B",
+          "ms": 90,
+          "hash": "69974364e4744063a20b68df7a30bdf1bdea3f56eebb3b14c9abeca07c6b9e43",
+          "bounds": {
+            "x": 8,
+            "y": 2,
+            "w": 16,
+            "h": 27
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 0,
+              "sole": [
+                20.5,
+                28
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 2,
+            "Near hand": 15,
+            "Far boot": 19,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 6
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 19,
+              "sole": [
+                20.5,
+                28
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                10.5,
+                27
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 6,
+          "i": 5,
+          "phase": "Weight B",
+          "ms": 110,
+          "hash": "4a562536b837a2d539ba1eae6ecc96bb211cedfcb344d111889c1a3934970e06",
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 12,
+            "h": 26
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            8
+          ],
+          "neck": [
+            15,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 1,
+              "sole": [
+                18.5,
+                28
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 0,
+            "Near hand": 15,
+            "Far boot": 19,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 3
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 19,
+              "sole": [
+                18.5,
+                28
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                12.5,
+                26
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 7,
+          "i": 6,
+          "phase": "Passing B",
+          "ms": 90,
+          "hash": "41f8ab11b11ae1c3ae22366eb9f869f4ed929ac21fb288adb6ca8a3aaf247e74",
+          "bounds": {
+            "x": 10,
+            "y": 2,
+            "w": 12,
+            "h": 27
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 2,
+              "sole": [
+                16.5,
+                28
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 1,
+            "Near hand": 15,
+            "Far boot": 12,
+            "Near boot": 14,
+            "Far thigh": 0,
+            "Near thigh": 3
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 12,
+              "sole": [
+                16.5,
+                28
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 14,
+              "sole": [
+                15.5,
+                26
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 8,
+          "i": 7,
+          "phase": "Toe-off B / swing A",
+          "ms": 110,
+          "hash": "2093bdc4845b6a7e9cb8d74f0b9e338619494bb5462b37cda19599c9b8194073",
+          "bounds": {
+            "x": 9,
+            "y": 1,
+            "w": 14,
+            "h": 28
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            6
+          ],
+          "neck": [
+            15,
+            11
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 3,
+              "sole": [
+                14.5,
+                28
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 10,
+            "Near hand": 15,
+            "Far boot": 12,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 10
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 12,
+              "sole": [
+                14,
+                28
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                17.5,
+                28
+              ],
+              "solePixels": 4
+            }
+          }
+        }
+      ],
+      "run": [
+        {
+          "index": 9,
+          "i": 0,
+          "phase": "Contact A",
+          "ms": 65,
+          "hash": "be210edd7af192bfddf81bffeacc9519896bc6541cbd34e11fdf6130f1490591",
+          "bounds": {
+            "x": 7,
+            "y": 2,
+            "w": 20,
+            "h": 28
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            16,
+            7
+          ],
+          "neck": [
+            16,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 0,
+              "sole": [
+                20.5,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 19,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 9
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 19,
+              "sole": [
+                9.5,
+                25
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                20.5,
+                29
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 10,
+          "i": 1,
+          "phase": "Compression A",
+          "ms": 60,
+          "hash": "bd576dd74d27e3a6b7ee8013a5532ff0648c622fa4952ab0ad24a0cbcf039e17",
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 15,
+            "h": 27
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            16,
+            8
+          ],
+          "neck": [
+            16,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 1,
+              "sole": [
+                17.5,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 11,
+            "Near hand": 15,
+            "Far boot": 5,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 4
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 5,
+              "sole": [
+                13.5,
+                24
+              ],
+              "solePixels": 2
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                17.5,
+                29
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 11,
+          "i": 2,
+          "phase": "Flight A",
+          "ms": 65,
+          "hash": "ff583e897e582cffcb17716bf4cd955bec7e6c8f2e4c401af64200a02d5ef17f",
+          "bounds": {
+            "x": 9,
+            "y": 1,
+            "w": 14,
+            "h": 26
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            16,
+            6
+          ],
+          "neck": [
+            16,
+            11
+          ],
+          "contacts": [],
+          "visible": {
+            "Far hand": 2,
+            "Near hand": 15,
+            "Far boot": 19,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 7
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 19,
+              "sole": [
+                19.5,
+                25
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                11.5,
+                26
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 12,
+          "i": 3,
+          "phase": "Contact B",
+          "ms": 65,
+          "hash": "0e38d0917279d17d43c3fd57315884fc8b61f19280cca2f6db4a79c9043f9596",
+          "bounds": {
+            "x": 5,
+            "y": 2,
+            "w": 21,
+            "h": 27
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            16,
+            7
+          ],
+          "neck": [
+            16,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 0,
+              "sole": [
+                22.5,
+                28
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 2,
+            "Near hand": 15,
+            "Far boot": 19,
+            "Near boot": 19,
+            "Far thigh": 4,
+            "Near thigh": 7
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 19,
+              "sole": [
+                22.5,
+                28
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                7.5,
+                26
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 13,
+          "i": 4,
+          "phase": "Compression B",
+          "ms": 60,
+          "hash": "a8cdc2eed3f7e9d995fa3201a87b586e9c30211a1837a5aee3d7768b8f27b6d3",
+          "bounds": {
+            "x": 10,
+            "y": 3,
+            "w": 13,
+            "h": 26
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            16,
+            8
+          ],
+          "neck": [
+            16,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 1,
+              "sole": [
+                19.5,
+                28
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 2,
+            "Near hand": 15,
+            "Far boot": 19,
+            "Near boot": 19,
+            "Far thigh": 3,
+            "Near thigh": 4
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 19,
+              "sole": [
+                19.5,
+                28
+              ],
+              "solePixels": 4
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                12.5,
+                25
+              ],
+              "solePixels": 4
+            }
+          }
+        },
+        {
+          "index": 14,
+          "i": 5,
+          "phase": "Flight B",
+          "ms": 65,
+          "hash": "1c703dceaa2381b0f54a1705ec1d98ad49930220672344b0eaeadb8350b2dcdb",
+          "bounds": {
+            "x": 8,
+            "y": 1,
+            "w": 18,
+            "h": 26
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            16,
+            6
+          ],
+          "neck": [
+            16,
+            11
+          ],
+          "contacts": [],
+          "visible": {
+            "Far hand": 13,
+            "Near hand": 15,
+            "Far boot": 15,
+            "Near boot": 19,
+            "Far thigh": 0,
+            "Near thigh": 5
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 15,
+              "sole": [
+                13,
+                25
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 19,
+              "sole": [
+                17.5,
+                26
+              ],
+              "solePixels": 4
+            }
+          }
+        }
+      ]
+    },
+    "up": {
+      "neutralHash": "cb836e80be6a6071ad2d4f8c25770c1194f6dea80b9afe46fdd4d55f6d31ef3e",
+      "walk": [
+        {
+          "index": 1,
+          "i": 0,
+          "phase": "Contact A",
+          "ms": 90,
+          "hash": "79e9a5597c0e07816680a4b7a33d5d428b9844d5bb0939c902b0dd8b7a64a741",
+          "bounds": {
+            "x": 6,
+            "y": 2,
+            "w": 19,
+            "h": 28
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 0,
+              "sole": [
+                12,
+                24
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 16,
+            "Near boot": 14,
+            "Far thigh": 12,
+            "Near thigh": 1
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                18,
+                29
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 14,
+              "sole": [
+                12,
+                24
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 2,
+          "i": 1,
+          "phase": "Weight A",
+          "ms": 110,
+          "hash": "1de1f04889d21c4ccbddac1f7f142e167824306dc92f3bce89f8231e3b286ba7",
+          "bounds": {
+            "x": 7,
+            "y": 3,
+            "w": 17,
+            "h": 26
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            8
+          ],
+          "neck": [
+            15,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 1,
+              "sole": [
+                12,
+                26
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 16,
+            "Near boot": 12,
+            "Far thigh": 4,
+            "Near thigh": 0
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                17,
+                28
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 12,
+              "sole": [
+                12,
+                26
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 3,
+          "i": 2,
+          "phase": "Passing A",
+          "ms": 90,
+          "hash": "ea5fdc157133100990942e6e5e71f018f27d72c0696147dca117e5f1a3241a69",
+          "bounds": {
+            "x": 7,
+            "y": 2,
+            "w": 17,
+            "h": 27
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 2,
+              "sole": [
+                12,
+                28
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 14,
+            "Far boot": 16,
+            "Near boot": 16,
+            "Far thigh": 4,
+            "Near thigh": 6
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                17,
+                26
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                12,
+                28
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 4,
+          "i": 3,
+          "phase": "Toe-off A / swing B",
+          "ms": 110,
+          "hash": "94da9d49fb97790bf6df8be627cafa854eff86fe66dffd85508c9369a646a038",
+          "bounds": {
+            "x": 7,
+            "y": 1,
+            "w": 17,
+            "h": 29
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            6
+          ],
+          "neck": [
+            15,
+            11
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 3,
+              "sole": [
+                12,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 13,
+            "Far boot": 14,
+            "Near boot": 16,
+            "Far thigh": 4,
+            "Near thigh": 7
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 14,
+              "sole": [
+                18,
+                25
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                12,
+                29
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 5,
+          "i": 4,
+          "phase": "Contact B",
+          "ms": 90,
+          "hash": "0b2c36227ebf453584990726ad6627ab85044f2f07b1fdd3d7bf319b0ea6e876",
+          "bounds": {
+            "x": 6,
+            "y": 2,
+            "w": 19,
+            "h": 28
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 0,
+              "sole": [
+                18,
+                24
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 14,
+            "Near boot": 16,
+            "Far thigh": 2,
+            "Near thigh": 9
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 14,
+              "sole": [
+                18,
+                24
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                12,
+                29
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 6,
+          "i": 5,
+          "phase": "Weight B",
+          "ms": 110,
+          "hash": "47c3e74d8e2703ac2e3f060223c69f0c9460f09dd73baa88557209600234470f",
+          "bounds": {
+            "x": 7,
+            "y": 3,
+            "w": 17,
+            "h": 26
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            8
+          ],
+          "neck": [
+            15,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 1,
+              "sole": [
+                18,
+                26
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 14,
+            "Far boot": 14,
+            "Near boot": 16,
+            "Far thigh": 1,
+            "Near thigh": 3
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 14,
+              "sole": [
+                18,
+                26
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                13,
+                28
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 7,
+          "i": 6,
+          "phase": "Passing B",
+          "ms": 90,
+          "hash": "62ba40fc9edb25fb5cc8dd84e38405aec1e7c6d00af8355ca6415f88919a1b93",
+          "bounds": {
+            "x": 7,
+            "y": 2,
+            "w": 17,
+            "h": 27
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 2,
+              "sole": [
+                18,
+                28
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 16,
+            "Near boot": 16,
+            "Far thigh": 8,
+            "Near thigh": 3
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                18,
+                28
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                13,
+                26
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 8,
+          "i": 7,
+          "phase": "Toe-off B / swing A",
+          "ms": 110,
+          "hash": "2abfb22e0d186ec8861dc5eb298b64208cee6147f6f5aba8b1d13df24911c9f2",
+          "bounds": {
+            "x": 7,
+            "y": 1,
+            "w": 17,
+            "h": 29
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            6
+          ],
+          "neck": [
+            15,
+            11
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 3,
+              "sole": [
+                18,
+                29
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 15,
+            "Far boot": 16,
+            "Near boot": 12,
+            "Far thigh": 10,
+            "Near thigh": 4
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                18,
+                29
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 12,
+              "sole": [
+                12,
+                25
+              ],
+              "solePixels": 3
+            }
+          }
+        }
+      ],
+      "run": [
+        {
+          "index": 9,
+          "i": 0,
+          "phase": "Contact A",
+          "ms": 65,
+          "hash": "bca305a879ed45679ce9c708f044592720aa59d23c59500cc9a86a2e0c1e5c23",
+          "bounds": {
+            "x": 6,
+            "y": 2,
+            "w": 19,
+            "h": 28
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 0,
+              "sole": [
+                12,
+                24
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 13,
+            "Far boot": 16,
+            "Near boot": 16,
+            "Far thigh": 5,
+            "Near thigh": 1
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                18,
+                29
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                12,
+                24
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 10,
+          "i": 1,
+          "phase": "Compression A",
+          "ms": 60,
+          "hash": "3ca2d49fddad073b3bf71f792da0c21e23f2f05291e572ae1e848dfb463474ee",
+          "bounds": {
+            "x": 7,
+            "y": 3,
+            "w": 17,
+            "h": 25
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            8
+          ],
+          "neck": [
+            15,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "near",
+              "phase": 1,
+              "sole": [
+                12,
+                27
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 13,
+            "Far boot": 16,
+            "Near boot": 16,
+            "Far thigh": 1,
+            "Near thigh": 3
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                17,
+                25
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                12,
+                27
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 11,
+          "i": 2,
+          "phase": "Flight A",
+          "ms": 65,
+          "hash": "247a1a80d37f0227632ea616427ea540529f3b0543ba95de7d7743f1b7d96cbf",
+          "bounds": {
+            "x": 6,
+            "y": 1,
+            "w": 19,
+            "h": 26
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            6
+          ],
+          "neck": [
+            15,
+            11
+          ],
+          "contacts": [],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 13,
+            "Far boot": 16,
+            "Near boot": 16,
+            "Far thigh": 8,
+            "Near thigh": 2
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                17,
+                25
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                12,
+                26
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 12,
+          "i": 3,
+          "phase": "Contact B",
+          "ms": 65,
+          "hash": "04071a88e3fb848f430a62b2e6932e85815c1569ee8b7a0e1ad29c834788e8da",
+          "bounds": {
+            "x": 6,
+            "y": 2,
+            "w": 19,
+            "h": 28
+          },
+          "bob": 0,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            7
+          ],
+          "neck": [
+            15,
+            12
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 0,
+              "sole": [
+                18,
+                24
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 13,
+            "Far boot": 16,
+            "Near boot": 16,
+            "Far thigh": 3,
+            "Near thigh": 4
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                18,
+                24
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                12,
+                29
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 13,
+          "i": 4,
+          "phase": "Compression B",
+          "ms": 60,
+          "hash": "c1925f8ce01a1357967ecb4d57199acc558223ef1f5cedaebd41e5eef6b69a56",
+          "bounds": {
+            "x": 7,
+            "y": 3,
+            "w": 17,
+            "h": 25
+          },
+          "bob": 1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            8
+          ],
+          "neck": [
+            15,
+            13
+          ],
+          "contacts": [
+            {
+              "role": "far",
+              "phase": 1,
+              "sole": [
+                18,
+                27
+              ]
+            }
+          ],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 13,
+            "Far boot": 16,
+            "Near boot": 16,
+            "Far thigh": 5,
+            "Near thigh": 0
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                18,
+                27
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                13,
+                25
+              ],
+              "solePixels": 3
+            }
+          }
+        },
+        {
+          "index": 14,
+          "i": 5,
+          "phase": "Flight B",
+          "ms": 65,
+          "hash": "949453417772197d9531286b9acd3d5a15c31f2f1fa7f7e5216f0676389fb92e",
+          "bounds": {
+            "x": 6,
+            "y": 1,
+            "w": 19,
+            "h": 26
+          },
+          "bob": -1,
+          "root": [
+            16,
+            29
+          ],
+          "head": [
+            15,
+            6
+          ],
+          "neck": [
+            15,
+            11
+          ],
+          "contacts": [],
+          "visible": {
+            "Far hand": 15,
+            "Near hand": 14,
+            "Far boot": 16,
+            "Near boot": 16,
+            "Far thigh": 2,
+            "Near thigh": 5
+          },
+          "soles": {
+            "far": {
+              "visibleCount": 16,
+              "sole": [
+                18,
+                26
+              ],
+              "solePixels": 3
+            },
+            "near": {
+              "visibleCount": 16,
+              "sole": [
+                13,
+                25
+              ],
+              "solePixels": 3
+            }
+          }
+        }
+      ]
+    }
+  },
+  "contacts": [
+    {
+      "direction": "down",
+      "kind": "walk",
+      "role": "near",
+      "theoreticalWorldDrift": 0.1999999999999993,
+      "visibleProjectedDrift": 0.1999999999999993,
+      "visibleSupportFrames": 4,
+      "totalSupportFrames": 4,
+      "rows": [
+        {
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            18,
+            29
+          ],
+          "i": 0,
+          "visible": {
+            "visibleCount": 16,
+            "sole": [
+              18,
+              29
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            18,
+            27
+          ],
+          "i": 1,
+          "visible": {
+            "visibleCount": 16,
+            "sole": [
+              18,
+              27
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "near",
+          "phase": 2,
+          "sole": [
+            18,
+            25
+          ],
+          "i": 2,
+          "visible": {
+            "visibleCount": 14,
+            "sole": [
+              18,
+              25
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "near",
+          "phase": 3,
+          "sole": [
+            18,
+            23
+          ],
+          "i": 3,
+          "visible": {
+            "visibleCount": 11,
+            "sole": [
+              18,
+              23
+            ],
+            "solePixels": 3
+          }
+        }
+      ]
+    },
+    {
+      "direction": "down",
+      "kind": "walk",
+      "role": "far",
+      "theoreticalWorldDrift": 0.1999999999999993,
+      "visibleProjectedDrift": 0.5385164807134502,
+      "visibleSupportFrames": 4,
+      "totalSupportFrames": 4,
+      "rows": [
+        {
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            12,
+            29
+          ],
+          "i": 4,
+          "visible": {
+            "visibleCount": 16,
+            "sole": [
+              12,
+              29
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            12,
+            27
+          ],
+          "i": 5,
+          "visible": {
+            "visibleCount": 16,
+            "sole": [
+              12,
+              27
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "far",
+          "phase": 2,
+          "sole": [
+            12,
+            25
+          ],
+          "i": 6,
+          "visible": {
+            "visibleCount": 12,
+            "sole": [
+              12,
+              25
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "far",
+          "phase": 3,
+          "sole": [
+            12,
+            23
+          ],
+          "i": 7,
+          "visible": {
+            "visibleCount": 11,
+            "sole": [
+              12.5,
+              23
+            ],
+            "solePixels": 2
+          }
+        }
+      ]
+    },
+    {
+      "direction": "down",
+      "kind": "run",
+      "role": "near",
+      "theoreticalWorldDrift": 0.120000000000001,
+      "visibleProjectedDrift": 0.120000000000001,
+      "visibleSupportFrames": 2,
+      "totalSupportFrames": 2,
+      "rows": [
+        {
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            18,
+            29
+          ],
+          "i": 0,
+          "visible": {
+            "visibleCount": 16,
+            "sole": [
+              18,
+              29
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            18,
+            26
+          ],
+          "i": 1,
+          "visible": {
+            "visibleCount": 16,
+            "sole": [
+              18,
+              26
+            ],
+            "solePixels": 3
+          }
+        }
+      ]
+    },
+    {
+      "direction": "down",
+      "kind": "run",
+      "role": "far",
+      "theoreticalWorldDrift": 0.120000000000001,
+      "visibleProjectedDrift": 0.120000000000001,
+      "visibleSupportFrames": 2,
+      "totalSupportFrames": 2,
+      "rows": [
+        {
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            12,
+            29
+          ],
+          "i": 3,
+          "visible": {
+            "visibleCount": 16,
+            "sole": [
+              12,
+              29
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            12,
+            26
+          ],
+          "i": 4,
+          "visible": {
+            "visibleCount": 14,
+            "sole": [
+              12,
+              26
+            ],
+            "solePixels": 3
+          }
+        }
+      ]
+    },
+    {
+      "direction": "left",
+      "kind": "walk",
+      "role": "near",
+      "theoreticalWorldDrift": 0.1999999999999993,
+      "visibleProjectedDrift": 0.1999999999999993,
+      "visibleSupportFrames": 4,
+      "totalSupportFrames": 4,
+      "rows": [
+        {
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            12.5,
+            29
+          ],
+          "i": 0,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              12.5,
+              29
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            14.5,
+            29
+          ],
+          "i": 1,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              14.5,
+              29
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "near",
+          "phase": 2,
+          "sole": [
+            16.5,
+            29
+          ],
+          "i": 2,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              16.5,
+              29
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "near",
+          "phase": 3,
+          "sole": [
+            18.5,
+            29
+          ],
+          "i": 3,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              18.5,
+              29
+            ],
+            "solePixels": 4
+          }
+        }
+      ]
+    },
+    {
+      "direction": "left",
+      "kind": "walk",
+      "role": "far",
+      "theoreticalWorldDrift": 0.1999999999999993,
+      "visibleProjectedDrift": 0.6999999999999993,
+      "visibleSupportFrames": 4,
+      "totalSupportFrames": 4,
+      "rows": [
+        {
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            10.5,
+            28
+          ],
+          "i": 4,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              10.5,
+              28
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            12.5,
+            28
+          ],
+          "i": 5,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              12.5,
+              28
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "far",
+          "phase": 2,
+          "sole": [
+            14.5,
+            28
+          ],
+          "i": 6,
+          "visible": {
+            "visibleCount": 12,
+            "sole": [
+              14.5,
+              28
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "far",
+          "phase": 3,
+          "sole": [
+            16.5,
+            28
+          ],
+          "i": 7,
+          "visible": {
+            "visibleCount": 12,
+            "sole": [
+              17,
+              28
+            ],
+            "solePixels": 3
+          }
+        }
+      ]
+    },
+    {
+      "direction": "left",
+      "kind": "run",
+      "role": "near",
+      "theoreticalWorldDrift": 0.120000000000001,
+      "visibleProjectedDrift": 0.120000000000001,
+      "visibleSupportFrames": 2,
+      "totalSupportFrames": 2,
+      "rows": [
+        {
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            10.5,
+            29
+          ],
+          "i": 0,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              10.5,
+              29
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            13.5,
+            29
+          ],
+          "i": 1,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              13.5,
+              29
+            ],
+            "solePixels": 4
+          }
+        }
+      ]
+    },
+    {
+      "direction": "left",
+      "kind": "run",
+      "role": "far",
+      "theoreticalWorldDrift": 0.120000000000001,
+      "visibleProjectedDrift": 0.120000000000001,
+      "visibleSupportFrames": 2,
+      "totalSupportFrames": 2,
+      "rows": [
+        {
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            8.5,
+            28
+          ],
+          "i": 3,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              8.5,
+              28
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            11.5,
+            28
+          ],
+          "i": 4,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              11.5,
+              28
+            ],
+            "solePixels": 4
+          }
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "kind": "walk",
+      "role": "near",
+      "theoreticalWorldDrift": 0.1999999999999993,
+      "visibleProjectedDrift": 0.1999999999999993,
+      "visibleSupportFrames": 4,
+      "totalSupportFrames": 4,
+      "rows": [
+        {
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            18.5,
+            29
+          ],
+          "i": 0,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              18.5,
+              29
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            16.5,
+            29
+          ],
+          "i": 1,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              16.5,
+              29
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "near",
+          "phase": 2,
+          "sole": [
+            14.5,
+            29
+          ],
+          "i": 2,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              14.5,
+              29
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "near",
+          "phase": 3,
+          "sole": [
+            12.5,
+            29
+          ],
+          "i": 3,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              12.5,
+              29
+            ],
+            "solePixels": 4
+          }
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "kind": "walk",
+      "role": "far",
+      "theoreticalWorldDrift": 0.1999999999999993,
+      "visibleProjectedDrift": 0.6999999999999993,
+      "visibleSupportFrames": 4,
+      "totalSupportFrames": 4,
+      "rows": [
+        {
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            20.5,
+            28
+          ],
+          "i": 4,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              20.5,
+              28
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            18.5,
+            28
+          ],
+          "i": 5,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              18.5,
+              28
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "far",
+          "phase": 2,
+          "sole": [
+            16.5,
+            28
+          ],
+          "i": 6,
+          "visible": {
+            "visibleCount": 12,
+            "sole": [
+              16.5,
+              28
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "far",
+          "phase": 3,
+          "sole": [
+            14.5,
+            28
+          ],
+          "i": 7,
+          "visible": {
+            "visibleCount": 12,
+            "sole": [
+              14,
+              28
+            ],
+            "solePixels": 3
+          }
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "kind": "run",
+      "role": "near",
+      "theoreticalWorldDrift": 0.120000000000001,
+      "visibleProjectedDrift": 0.120000000000001,
+      "visibleSupportFrames": 2,
+      "totalSupportFrames": 2,
+      "rows": [
+        {
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            20.5,
+            29
+          ],
+          "i": 0,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              20.5,
+              29
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            17.5,
+            29
+          ],
+          "i": 1,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              17.5,
+              29
+            ],
+            "solePixels": 4
+          }
+        }
+      ]
+    },
+    {
+      "direction": "right",
+      "kind": "run",
+      "role": "far",
+      "theoreticalWorldDrift": 0.120000000000001,
+      "visibleProjectedDrift": 0.120000000000001,
+      "visibleSupportFrames": 2,
+      "totalSupportFrames": 2,
+      "rows": [
+        {
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            22.5,
+            28
+          ],
+          "i": 3,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              22.5,
+              28
+            ],
+            "solePixels": 4
+          }
+        },
+        {
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            19.5,
+            28
+          ],
+          "i": 4,
+          "visible": {
+            "visibleCount": 19,
+            "sole": [
+              19.5,
+              28
+            ],
+            "solePixels": 4
+          }
+        }
+      ]
+    },
+    {
+      "direction": "up",
+      "kind": "walk",
+      "role": "near",
+      "theoreticalWorldDrift": 0.8000000000000007,
+      "visibleProjectedDrift": 0.8000000000000007,
+      "visibleSupportFrames": 4,
+      "totalSupportFrames": 4,
+      "rows": [
+        {
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            12,
+            24
+          ],
+          "i": 0,
+          "visible": {
+            "visibleCount": 14,
+            "sole": [
+              12,
+              24
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            12,
+            26
+          ],
+          "i": 1,
+          "visible": {
+            "visibleCount": 12,
+            "sole": [
+              12,
+              26
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "near",
+          "phase": 2,
+          "sole": [
+            12,
+            28
+          ],
+          "i": 2,
+          "visible": {
+            "visibleCount": 16,
+            "sole": [
+              12,
+              28
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "near",
+          "phase": 3,
+          "sole": [
+            12,
+            29
+          ],
+          "i": 3,
+          "visible": {
+            "visibleCount": 16,
+            "sole": [
+              12,
+              29
+            ],
+            "solePixels": 3
+          }
+        }
+      ]
+    },
+    {
+      "direction": "up",
+      "kind": "walk",
+      "role": "far",
+      "theoreticalWorldDrift": 0.8000000000000007,
+      "visibleProjectedDrift": 0.8000000000000007,
+      "visibleSupportFrames": 4,
+      "totalSupportFrames": 4,
+      "rows": [
+        {
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            18,
+            24
+          ],
+          "i": 4,
+          "visible": {
+            "visibleCount": 14,
+            "sole": [
+              18,
+              24
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            18,
+            26
+          ],
+          "i": 5,
+          "visible": {
+            "visibleCount": 14,
+            "sole": [
+              18,
+              26
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "far",
+          "phase": 2,
+          "sole": [
+            18,
+            28
+          ],
+          "i": 6,
+          "visible": {
+            "visibleCount": 16,
+            "sole": [
+              18,
+              28
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "far",
+          "phase": 3,
+          "sole": [
+            18,
+            29
+          ],
+          "i": 7,
+          "visible": {
+            "visibleCount": 16,
+            "sole": [
+              18,
+              29
+            ],
+            "solePixels": 3
+          }
+        }
+      ]
+    },
+    {
+      "direction": "up",
+      "kind": "run",
+      "role": "near",
+      "theoreticalWorldDrift": 0.120000000000001,
+      "visibleProjectedDrift": 0.120000000000001,
+      "visibleSupportFrames": 2,
+      "totalSupportFrames": 2,
+      "rows": [
+        {
+          "role": "near",
+          "phase": 0,
+          "sole": [
+            12,
+            24
+          ],
+          "i": 0,
+          "visible": {
+            "visibleCount": 16,
+            "sole": [
+              12,
+              24
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "near",
+          "phase": 1,
+          "sole": [
+            12,
+            27
+          ],
+          "i": 1,
+          "visible": {
+            "visibleCount": 16,
+            "sole": [
+              12,
+              27
+            ],
+            "solePixels": 3
+          }
+        }
+      ]
+    },
+    {
+      "direction": "up",
+      "kind": "run",
+      "role": "far",
+      "theoreticalWorldDrift": 0.120000000000001,
+      "visibleProjectedDrift": 0.120000000000001,
+      "visibleSupportFrames": 2,
+      "totalSupportFrames": 2,
+      "rows": [
+        {
+          "role": "far",
+          "phase": 0,
+          "sole": [
+            18,
+            24
+          ],
+          "i": 3,
+          "visible": {
+            "visibleCount": 16,
+            "sole": [
+              18,
+              24
+            ],
+            "solePixels": 3
+          }
+        },
+        {
+          "role": "far",
+          "phase": 1,
+          "sole": [
+            18,
+            27
+          ],
+          "i": 4,
+          "visible": {
+            "visibleCount": 16,
+            "sole": [
+              18,
+              27
+            ],
+            "solePixels": 3
+          }
+        }
+      ]
+    }
+  ],
+  "portableExact": true,
+  "sdkFrames": 60,
+  "exports": {
+    "godot": {
+      "clips": 12,
+      "frames": 60
+    },
+    "phaser": {
+      "clips": 12,
+      "frames": 60
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { uid, now, describe, editable, findAsset, findLayer, Store } from './store.js'
-import { check } from './raster.js'
+import { check, png } from './raster.js'
 import { dependencyIssueKeys, validateDependencyMutation } from './project-dependencies.js'
 export { z }
 export const id = z
@@ -163,7 +163,18 @@ export class Engine {
       return r
     }
   }
-  call(name, args = {}, actor = 'cli', prepared) {
+  // The editor's drag preview uses the real edit and render within the same
+  // rolled-back transaction. Do not expose this as another MCP/CLI tool.
+  previewCanvasMove(name, args, displayFrame, solo = false) {
+    const allowed = name === 'selection.transform' && ['move','copy'].includes(args?.mode) ||
+      name === 'layer.update' && args?.patch && Object.keys(args.patch).length === 2 &&
+      Object.hasOwn(args.patch,'x') && Object.hasOwn(args.patch,'y')
+    check(allowed && args.expectedVersion !== undefined && args.layerId &&
+      Number.isInteger(displayFrame) && displayFrame >= 0 && displayFrame <= 239 &&
+      typeof solo === 'boolean', 'Invalid canvas drag preview')
+    return this.call(name, args, 'ui', undefined, { frame: displayFrame, layerId: solo ? args.layerId : undefined })
+  }
+  call(name, args = {}, actor = 'cli', prepared, stagedRender) {
     const store = this.store,
       db = store.db
     let response = { ok: false, tool: name, projectId: args?.projectId || 'woodland', operationId: uid() }
@@ -187,15 +198,26 @@ export class Engine {
           ? Object.values(ctx.p.assets).filter(a=>a.styleFamily).map(a=>[a.id,familyVisualState(a)])
           : []
       const dependencyBefore = (tool.effect === 'write' || tool.effect === 'external' || tool.effect === 'preview') ? dependencyIssueKeys(ctx.p) : null
-      const result = tool.run(ctx, o)
+      if(stagedRender) {
+        // Bound interactive work separately from actual edits. Large projects
+        // can still commit their existing tool, with the original canvas held.
+        const a=findAsset(ctx.p,o.assetId), area=a.width*a.height
+        check(area<=1048576 && area*a.layers.length<=8388608,
+          'Canvas move preview exceeds the interactive pixel budget','PREVIEW_LIMIT')
+      }
+      let result = tool.run(ctx, o)
       for (const [key, previous] of linkedBefore)
         check(ctx.p.assets[key] && familyVisualState(ctx.p.assets[key]) === previous,
           'Edit linked geometry in Style Family, not with raster or timeline tools.', 'LINKED_GEOMETRY')
       if (dependencyBefore) validateDependencyMutation(dependencyBefore,ctx.p)
-      if (tool.effect === 'write' || tool.effect === 'external') store.save(ctx.p, ctx.row, name)
+      if (stagedRender) {
+        store.preflightMetadata(ctx.p,ctx.row)
+        const a = findAsset(ctx.p,o.assetId)
+        result = { data: png(store.render(a,stagedRender.frame,stagedRender.layerId)).toString('base64') }
+      } else if (tool.effect === 'write' || tool.effect === 'external') store.save(ctx.p, ctx.row, name)
       response.projectId = ctx.p.id
       response.version = store.row(ctx.p.id).version
-      if (!['read', 'preview'].includes(tool.effect))
+      if (!stagedRender && !['read', 'preview'].includes(tool.effect))
         store.record(ctx.p.id, {
           ...response,
           ok: true,
@@ -205,7 +227,7 @@ export class Engine {
           assetId: result.assetId,
           changedLayers: result.changedLayers,
         })
-      db.exec(tool.effect === 'preview' ? 'ROLLBACK' : 'COMMIT')
+      db.exec(stagedRender || tool.effect === 'preview' ? 'ROLLBACK' : 'COMMIT')
       active = false
       return { ...response, ok: true, result }
     } catch (e) {

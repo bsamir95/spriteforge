@@ -1,0 +1,95 @@
+{
+  "states": {
+    "summer": {
+      "nativeOpaquePixels": 3504,
+      "structuralWoodPixels": 1738,
+      "leafPixels": 2906,
+      "seasonPixels": 0,
+      "castShadowPixels": 213,
+      "rootedComponents": 1,
+      "detached": [],
+      "topY": 3,
+      "fixedAnchor": true,
+      "fixedRootLayerRGBA": true,
+      "transparentCollisionPaddingRows": 2,
+      "layerHashesExact": true,
+      "paletteAlphaExact": true
+    },
+    "autumn": {
+      "nativeOpaquePixels": 2547,
+      "structuralWoodPixels": 1738,
+      "leafPixels": 1503,
+      "seasonPixels": 10,
+      "castShadowPixels": 167,
+      "rootedComponents": 1,
+      "detached": [],
+      "topY": 4,
+      "fixedAnchor": true,
+      "fixedRootLayerRGBA": true,
+      "transparentCollisionPaddingRows": 2,
+      "layerHashesExact": true,
+      "paletteAlphaExact": true
+    },
+    "winter": {
+      "nativeOpaquePixels": 1759,
+      "structuralWoodPixels": 1738,
+      "leafPixels": 0,
+      "seasonPixels": 396,
+      "castShadowPixels": 79,
+      "rootedComponents": 1,
+      "detached": [],
+      "topY": 5,
+      "fixedAnchor": true,
+      "fixedRootLayerRGBA": true,
+      "transparentCollisionPaddingRows": 2,
+      "layerHashesExact": true,
+      "paletteAlphaExact": true
+    },
+    "dead": {
+      "nativeOpaquePixels": 1467,
+      "structuralWoodPixels": 1311,
+      "leafPixels": 0,
+      "seasonPixels": 317,
+      "castShadowPixels": 71,
+      "rootedComponents": 1,
+      "detached": [],
+      "topY": 13,
+      "fixedAnchor": true,
+      "fixedRootLayerRGBA": true,
+      "transparentCollisionPaddingRows": 2,
+      "layerHashesExact": true,
+      "paletteAlphaExact": true
+    },
+    "broken": {
+      "nativeOpaquePixels": 633,
+      "structuralWoodPixels": 542,
+      "leafPixels": 0,
+      "seasonPixels": 202,
+      "castShadowPixels": 53,
+      "rootedComponents": 1,
+      "detached": [],
+      "topY": 31,
+      "fixedAnchor": true,
+      "fixedRootLayerRGBA": true,
+      "transparentCollisionPaddingRows": 2,
+      "layerHashesExact": true,
+      "paletteAlphaExact": true
+    }
+  },
+  "foliageSummerAutumn": {
+    "oldOnly": 1406,
+    "newOnly": 3,
+    "iou": 0.515641
+  },
+  "winterDeadWood": {
+    "oldOnly": 427,
+    "newOnly": 0,
+    "iou": 0.754315
+  },
+  "winterBrokenWood": {
+    "oldOnly": 1196,
+    "newOnly": 0,
+    "iou": 0.311853
+  },
+  "scope": "Native palette, exact layer material, silhouette/anchor and visible geometry changes. Not an aesthetic score or biological simulation."
+}

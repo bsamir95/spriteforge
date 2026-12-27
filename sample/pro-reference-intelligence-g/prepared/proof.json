@@ -1,0 +1,353 @@
+{
+  "profile": {
+    "schema": "spriteforge.style-profile.v1",
+    "style": {
+      "name": "Misli Meşə",
+      "primary": "Detailed pixel art",
+      "secondary": "Temperate medieval woodland",
+      "renderer": "pixel",
+      "atmosphere": "Grounded muted woodland",
+      "perspective": "Three-quarter",
+      "lighting": "Upper left",
+      "shadow": "Lower right",
+      "shading": "Clustered",
+      "palette": [
+        "#334b36",
+        "#49633b",
+        "#67804a",
+        "#8c9d59",
+        "#283f36",
+        "#405d3b",
+        "#638044",
+        "#90a35a",
+        "#302b2b",
+        "#514036",
+        "#79563f",
+        "#ad7950",
+        "#d2a36a",
+        "#373b40",
+        "#52575c",
+        "#7b8080",
+        "#aaac9c",
+        "#4e3336",
+        "#794441",
+        "#ac6550",
+        "#d18a65",
+        "#e3cea0",
+        "#294a57",
+        "#3c7080",
+        "#6a9ba0",
+        "#b2d1c2",
+        "#33374b",
+        "#4d556c",
+        "#6c8390",
+        "#adc3c1",
+        "#64798a",
+        "#92a9b1",
+        "#c0d4d0",
+        "#eef0df",
+        "#232932",
+        "#9c543b",
+        "#cf874a",
+        "#e2b765",
+        "#b57557",
+        "#db9c73",
+        "#f1cba0",
+        "#f1e1bf"
+      ],
+      "locked": true,
+      "tileSize": 32,
+      "pixelScale": 1,
+      "worldScale": 32,
+      "outline": 1,
+      "outlineColor": "#232932",
+      "materials": {
+        "grass": [
+          "#334b36",
+          "#49633b",
+          "#67804a",
+          "#8c9d59"
+        ],
+        "leaves": [
+          "#283f36",
+          "#405d3b",
+          "#638044",
+          "#90a35a"
+        ],
+        "bark": [
+          "#302b2b",
+          "#514036",
+          "#79563f",
+          "#ad7950"
+        ],
+        "wood": [
+          "#514036",
+          "#79563f",
+          "#ad7950",
+          "#d2a36a"
+        ],
+        "stone": [
+          "#373b40",
+          "#52575c",
+          "#7b8080",
+          "#aaac9c"
+        ],
+        "brick": [
+          "#4e3336",
+          "#794441",
+          "#ac6550",
+          "#d18a65"
+        ],
+        "soil": [
+          "#514036",
+          "#79563f",
+          "#ad7950",
+          "#d2a36a"
+        ],
+        "sand": [
+          "#79563f",
+          "#ad7950",
+          "#d2a36a",
+          "#e3cea0"
+        ],
+        "water": [
+          "#294a57",
+          "#3c7080",
+          "#6a9ba0",
+          "#b2d1c2"
+        ],
+        "glass": [
+          "#294a57",
+          "#3c7080",
+          "#6a9ba0",
+          "#b2d1c2"
+        ],
+        "metal": [
+          "#373b40",
+          "#52575c",
+          "#7b8080",
+          "#aaac9c"
+        ],
+        "fabric": [
+          "#33374b",
+          "#4d556c",
+          "#6c8390",
+          "#adc3c1"
+        ],
+        "leather": [
+          "#302b2b",
+          "#514036",
+          "#79563f",
+          "#ad7950"
+        ],
+        "snow": [
+          "#64798a",
+          "#92a9b1",
+          "#c0d4d0",
+          "#eef0df"
+        ],
+        "ice": [
+          "#3c7080",
+          "#6a9ba0",
+          "#b2d1c2",
+          "#eef0df"
+        ],
+        "ceramic": [
+          "#4e3336",
+          "#794441",
+          "#ac6550",
+          "#d18a65"
+        ],
+        "mud": [
+          "#302b2b",
+          "#514036",
+          "#79563f",
+          "#ad7950"
+        ],
+        "marble": [
+          "#52575c",
+          "#7b8080",
+          "#aaac9c",
+          "#eef0df"
+        ]
+      }
+    }
+  },
+  "report": [
+    {
+      "key": "spinning-wheel",
+      "sourceSha256": "45df30ae91b0f18830bc66e76b7f16a494e4017d18f3c1f8f72632a43a7a850c",
+      "sourceDimensions": [
+        1312,
+        1199
+      ],
+      "assetId": "89ba38d3-81b",
+      "baselineSha256": "c7758588b123072ced79d25df85ea42db9762989b7f89845b24d3aa95ea284db",
+      "width": 56,
+      "height": 56,
+      "grid": {
+        "exact": {
+          "status": "abstain",
+          "reason": "no-exact-grid"
+        },
+        "approx": {
+          "status": "abstain",
+          "reason": "no-high-confidence-approximate-grid"
+        }
+      },
+      "metrics": {
+        "input": {
+          "width": 1312,
+          "height": 1199
+        },
+        "output": {
+          "width": 56,
+          "height": 56
+        },
+        "inputFormat": "png",
+        "inputOrientation": 1,
+        "bounds": {
+          "x": 6,
+          "y": 2,
+          "w": 43,
+          "h": 52
+        },
+        "paletteUsed": [
+          "#514036",
+          "#ac6550",
+          "#9c543b",
+          "#4e3336",
+          "#cf874a",
+          "#b57557",
+          "#794441",
+          "#302b2b",
+          "#e2b765",
+          "#d18a65",
+          "#ad7950",
+          "#d2a36a",
+          "#79563f",
+          "#eef0df",
+          "#e3cea0",
+          "#db9c73",
+          "#f1cba0",
+          "#f1e1bf",
+          "#aaac9c",
+          "#7b8080",
+          "#373b40",
+          "#232932",
+          "#52575c"
+        ],
+        "thresholdedPixels": 62039,
+        "recoloredPixels": 1158,
+        "backgroundRemovedPixels": 0,
+        "backgroundColor": null,
+        "layerMode": "single",
+        "layerCount": 1,
+        "layerColors": []
+      },
+      "bounds": {
+        "x": 6,
+        "y": 2,
+        "w": 43,
+        "h": 52
+      }
+    },
+    {
+      "key": "greenhouse",
+      "sourceSha256": "bf45e27e3a02997f4ed157051672a2edca45d04a03bd52aca45d17aba238884a",
+      "sourceDimensions": [
+        1322,
+        1190
+      ],
+      "assetId": "c82d2660-d62",
+      "baselineSha256": "728453e129d9efc77280d83921ff983ab4a2d00a1d6555ca7fbaa4c43eb88ad8",
+      "width": 80,
+      "height": 72,
+      "grid": {
+        "exact": {
+          "status": "abstain",
+          "reason": "no-exact-grid"
+        },
+        "approx": {
+          "status": "abstain",
+          "reason": "no-high-confidence-approximate-grid"
+        }
+      },
+      "metrics": {
+        "input": {
+          "width": 1322,
+          "height": 1190
+        },
+        "output": {
+          "width": 80,
+          "height": 72
+        },
+        "inputFormat": "png",
+        "inputOrientation": 1,
+        "bounds": {
+          "x": 7,
+          "y": 2,
+          "w": 65,
+          "h": 68
+        },
+        "paletteUsed": [
+          "#514036",
+          "#302b2b",
+          "#373b40",
+          "#7b8080",
+          "#52575c",
+          "#232932",
+          "#adc3c1",
+          "#ad7950",
+          "#ac6550",
+          "#b57557",
+          "#79563f",
+          "#4e3336",
+          "#d18a65",
+          "#3c7080",
+          "#9c543b",
+          "#638044",
+          "#64798a",
+          "#6a9ba0",
+          "#794441",
+          "#d2a36a",
+          "#92a9b1",
+          "#c0d4d0",
+          "#b2d1c2",
+          "#6c8390",
+          "#405d3b",
+          "#cf874a",
+          "#4d556c",
+          "#334b36",
+          "#294a57",
+          "#67804a",
+          "#90a35a",
+          "#f1cba0",
+          "#db9c73",
+          "#283f36",
+          "#8c9d59",
+          "#49633b",
+          "#e2b765",
+          "#aaac9c",
+          "#e3cea0",
+          "#f1e1bf"
+        ],
+        "thresholdedPixels": 21754,
+        "recoloredPixels": 3086,
+        "backgroundRemovedPixels": 0,
+        "backgroundColor": null,
+        "layerMode": "single",
+        "layerCount": 1,
+        "layerColors": []
+      },
+      "bounds": {
+        "x": 7,
+        "y": 2,
+        "w": 65,
+        "h": 68
+      }
+    }
+  ],
+  "sourceUnmodified": true,
+  "portableExact": 2
+}

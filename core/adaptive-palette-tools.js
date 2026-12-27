@@ -1,10 +1,10 @@
 import {createHash} from 'node:crypto'
-import {asset,frameIndex,int,label,register,result,rgb,z} from './registry.js'
+import {asset,frameIndex,id,int,label,register,result,rgb,z} from './registry.js'
 import {findAsset,digest} from './store.js'
 import {check,png} from './raster.js'
 import {frameGameMetadata,gameFrameSchema} from './game-metadata.js'
 import {protectedRasterMask} from './protected-regions.js'
-import {adaptivePalette,applyAdaptivePalette} from './adaptive-palette.js'
+import {adaptivePalette,adaptivePaletteImageMetrics,applyAdaptivePalette,rgbHex} from './adaptive-palette.js'
 
 const shape={...asset,maxColors:int(2,64),pinnedColors:z.array(rgb).max(64).default([]),
  previewFrame:frameIndex.default(0),acknowledgeRasterBake:z.boolean().default(false)}
@@ -51,9 +51,59 @@ function prepare(c,o){
 }
 function summary(r){return {palette:r.q.palette,mapping:r.q.mappingSummary,metrics:r.metrics,fingerprint:r.fingerprint}}
 
+// A separate read-only path inside the existing preview command. It is
+// deliberately not part of the create-copy input schema or fingerprint.
+function prepareGroup(c,o){
+ check(o.expectedVersion!==undefined,'Pin the current project version before previewing adaptive palette')
+ check(o.previewFrame===0&&!o.acknowledgeRasterBake,'Group palette review is read-only for static assets; no frame selection or raster bake')
+ const ids=[o.assetId,...[...o.companionAssetIds].sort()]
+ check(new Set(ids).size===ids.length,'Group palette assets must be distinct')
+ const assets=ids.map(assetId=>findAsset(c.p,assetId))
+ const requiresRasterBake=assets.map(a=>{
+  const composite=eligible(a)
+  check(a.frames.length===1&&!a.skeleton&&!a.rigs?.length&&a.layers.every(l=>!l.vector&&!l.attachment),
+   'Group palette review requires standalone static raster assets')
+  return composite
+ })
+ const totalCanvasPixels=assets.reduce((sum,a)=>sum+a.width*a.height,0)
+ check(totalCanvasPixels<=4194304&&assets.reduce((sum,a)=>sum+a.width*a.height*Math.max(1,a.layers.length),0)<=64000000,
+  'Palette refinement exceeds the 4 megapixel group or 64 megapixel layer budget')
+ const before=assets.map(a=>c.store.render(a,0))
+ const protectedMasks=assets.map(a=>protectedRasterMask(c.store,a))
+ const q=adaptivePalette(before,{maxColors:o.maxColors,pinnedColors:o.pinnedColors,
+  allowedColors:c.p.style.locked?c.p.style.palette:undefined,protectedMasks})
+ const rows=assets.map((a,i)=>({assetId:a.id,name:a.name,width:a.width,height:a.height,layerCount:a.layers.length,
+  compositePreview:requiresRasterBake[i],...adaptivePaletteImageMetrics(before[i],q.mapping,{protectedMask:protectedMasks[i],pinnedColors:o.pinnedColors})}))
+ const metrics={...q.metrics,targetColors:o.maxColors,alphaPreserved:true}
+ const groupReview={readOnly:true,activeAssetId:ids[0],totalCanvasPixels,weighting:'alpha-weighted-pixels',assets:rows}
+ const fingerprint=createHash('sha256').update(JSON.stringify(['adaptive-palette-group-review-v1',c.p.id,c.row.version,
+  assets.map((a,i)=>[a.id,digest(before[i].data),a.protectedRegions]),groupReview,metrics,q.palette,[...q.mapping].sort((a,b)=>a[0]-b[0])])).digest('hex')
+ // Reuse existing atomic duplicate + exact layer mapping only for flat
+ // imports/native single-layer sprites. The preview itself always stays read
+ // only; no palette/style mutation and no implicit layer bake. One complete
+ // bounded mapping, never the truncated 16-color display summary.
+ const canCopy=metrics.changedPixels>0&&metrics.changedSourceColors<=256&&assets.every((a,i)=>
+  !requiresRasterBake[i]&&!a.layers[0].locked&&!a.clips?.length&&a.status!=='Archived')
+ let groupCopyPlan
+ if(canCopy){
+  const mapping=[...q.mapping].filter(([from,to])=>from!==to).sort((a,b)=>a[0]-b[0])
+   .map(([from,to])=>({from:rgbHex(from),to:rgbHex(to)}))
+  const targets=assets.map((a,i)=>({assetId:a.id,layerId:a.layers[0].id,name:a.name,
+   changedPixels:rows[i].changedPixels,beforeRgbaSha256:digest(before[i].data),
+   afterRgbaSha256:digest(applyAdaptivePalette(before[i],q.mapping).data)}))
+   .sort((a,b)=>a.assetId.localeCompare(b.assetId))
+  const planFingerprint=digest(JSON.stringify(['adaptive-palette-group-copy-plan-v1',c.p.id,c.row.version,q.palette,mapping,targets]))
+  groupCopyPlan={expectedVersion:c.row.version,fingerprint:planFingerprint,mapping,targets}
+ }
+ return {...summary({q,metrics,fingerprint}),groupReview,...(groupCopyPlan?{groupCopyPlan}:{}),
+  mimeType:'image/png',fileName:'adaptive-palette-group-preview.png',
+  before:png(before[0]).toString('base64'),data:png(applyAdaptivePalette(before[0],q.mapping)).toString('base64')}
+}
+
 register('pixel_refinement.palette_preview',
  'Preview a shared perceptual RGB palette across unique rendered drawings of a standalone asset, 2–64 colors. Exact pins and protected RGB colors retained. Locked project restricts the candidate palette. Preserves alpha, uses no dithering; layered or animated copies require explicit raster bake consent. No writes.',
- shape,example,(c,o)=>{
+ {...shape,companionAssetIds:z.array(id).min(1).max(7).optional().describe('Read-only group review with 1–7 distinct extra static standalone raster assets. Only the active asset before/after images and per-asset metrics are returned; cannot save a group copy.')},example,(c,o)=>{
+ if(o.companionAssetIds!==undefined)return prepareGroup(c,o)
  const r=prepare(c,o)
  return {...summary(r),mimeType:'image/png',fileName:'adaptive-palette.png',
    data:png(r.after[o.previewFrame]).toString('base64'),before:png(r.before[o.previewFrame]).toString('base64')}

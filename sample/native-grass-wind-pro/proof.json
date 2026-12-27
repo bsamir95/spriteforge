@@ -1,0 +1,168 @@
+{
+  "native": [
+    320,
+    256
+  ],
+  "frames": [
+    {
+      "name": "Low meadow blades",
+      "dimensions": [
+        12,
+        12
+      ],
+      "stableRows": 4,
+      "frameHashes": [
+        "77da205d0222d692031ede38ed08ccacaa241f89cb6354379f0d854c5141b271",
+        "67e6f0816e067595e1a3b91b28e938b023031fcf610e2296e938f104609ef4b1",
+        "f6ae7e4681a77a959aa5b8c67f0af126859b2cefe4ae347ad395d5ff0e5aec26",
+        "2a7ed12555b4a2b01f88bb027d0a5ae0b0fd964ae5f08dc6d7eafb4299153f6c",
+        "b2474c4740ecc8939e0a545f9e57b0bc44f809c52e4be765fee04fbba79ec882",
+        "4b5ddc112e100693b265fcebe7f704886f96f9989fac114562af1c9fb0c51645",
+        "4b5ddc112e100693b265fcebe7f704886f96f9989fac114562af1c9fb0c51645",
+        "13d088b424984f9f87d0014996aa9306c472cd704fa41b70d6ec804f28750925"
+      ],
+      "uniqueFrames": 7,
+      "transitionPixels": [
+        10,
+        3,
+        7,
+        7,
+        11,
+        0,
+        8,
+        4
+      ],
+      "durationMs": [
+        180,
+        120,
+        150,
+        180,
+        150,
+        140,
+        180,
+        200
+      ]
+    },
+    {
+      "name": "Tall meadow blades",
+      "dimensions": [
+        16,
+        18
+      ],
+      "stableRows": 4,
+      "frameHashes": [
+        "d70ef39f2f057beac4fcefb43c4b884f292629aa2d3330aeb7c1a8c3150b20f8",
+        "61b65fc8eb0a531c229502a4dfae9341ab9693d97ab1854dabded7c2200a617b",
+        "a9a8039d743d4c255e1f1c9413f8e3f1ca5c04a89ca07b0605cadb3b9fd13ce6",
+        "c72d68a6faede1c3b170a196e51c46b33e08c288d03d741a0565fff92abed8fa",
+        "0358af791f61b002ac81b4623edaf5d4cc681722c8c690a30467b323d8dd7598",
+        "25a7b1279ecf9e9f2a2a4db560dbc956e4dd3bf6a49a3644888c97003b1be0ab",
+        "deade004cd3ddc4efa89cec8e6ecdf56a79cbea4963fbf27c50b3b0645d79373",
+        "360ae740445749ecfb7c7fd6999df6c9d501a44c6cec60d76f28b7dc1c8b9154"
+      ],
+      "uniqueFrames": 8,
+      "transitionPixels": [
+        43,
+        13,
+        10,
+        37,
+        39,
+        10,
+        6,
+        34
+      ],
+      "durationMs": [
+        180,
+        120,
+        150,
+        180,
+        150,
+        140,
+        180,
+        200
+      ]
+    },
+    {
+      "name": "Wide grass fan",
+      "dimensions": [
+        18,
+        14
+      ],
+      "stableRows": 4,
+      "frameHashes": [
+        "db8335cd43831aaf644309d863af55faff866ed5335bc0625bcdab99dd36bc03",
+        "f96a79a132671d1048d3d0d91995817aeacea2b7947a99fd1f1d4644519e4be4",
+        "45bba9ab5fda6c9431311ffdec0736abda28aed4cb3f56954e2faa1ab1326c02",
+        "0068d933faaa9c9af7b24e2682180573d9a156fe86f30e25245d1f55ba200e31",
+        "6db92ce81a835d0990a93c040184b8075e2c19ac750138001a5a9a857c0fabac",
+        "304667614a2460c080a4daccd86a2004431d22432a4f0233e88ab3a38e8f2a00",
+        "4530838f0faa7c540213cdd2f9c7b6ffd0f1e1babb7be1e3eb84cd76b45fe3cc",
+        "4530838f0faa7c540213cdd2f9c7b6ffd0f1e1babb7be1e3eb84cd76b45fe3cc"
+      ],
+      "uniqueFrames": 7,
+      "transitionPixels": [
+        22,
+        22,
+        2,
+        38,
+        20,
+        19,
+        0,
+        35
+      ],
+      "durationMs": [
+        180,
+        120,
+        150,
+        180,
+        150,
+        140,
+        180,
+        200
+      ]
+    }
+  ],
+  "instances": 18,
+  "phases": [
+    30,
+    310,
+    580,
+    110,
+    380,
+    660,
+    140,
+    460,
+    700,
+    220,
+    510,
+    840,
+    65,
+    410,
+    720,
+    170,
+    530,
+    930
+  ],
+  "staticProps": 4,
+  "terrainUnchanged": true,
+  "pathUnchanged": true,
+  "portableExact": true,
+  "sceneBefore": "5041cc342fb942d7e4a691e8a6ea55cc53f4018ef87925cc828dcd4ab953bb07",
+  "sceneAfter": "d816dc3a2b592d9a39825cf8de7f81c35af3ab6ab0c1d631e844fb03b151468c",
+  "changedNativePixels": 781,
+  "palette": [
+    "#68845A",
+    "#647F57",
+    "#6E895D",
+    "#506F4F",
+    "#7C9765",
+    "#A68A6B",
+    "#94775C",
+    "#9D8163",
+    "#AF9272",
+    "#B69A78",
+    "#7D7C6B",
+    "#9A9180",
+    "#B1A18B"
+  ]
+}

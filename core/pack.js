@@ -102,8 +102,13 @@ export function gif(inputs, scale, loop = true) {
   let encoder = gifenc.GIFEncoder()
   for (let { image, asset, frame } of inputs) {
     let b = resize(image, image.w * scale, image.h * scale)
-    let palette = gifenc.quantize(b.data, 255, { format: 'rgb444' })
-    let pixels = gifenc.applyPalette(b.data, palette, 'rgb444')
+    // gifenc 1.x constructs a Uint32Array from .buffer, ignoring the
+    // RGBA view's byteOffset/byteLength. Warm render-cache copies may be
+    // pooled Buffer views; give the encoder the exact raster window.
+    const rgba = b.data.byteOffset === 0 && b.data.byteLength === b.data.buffer.byteLength
+      ? b.data : Uint8Array.from(b.data)
+    let palette = gifenc.quantize(rgba, 255, { format: 'rgb444' })
+    let pixels = gifenc.applyPalette(rgba, palette, 'rgb444')
     const transparentIndex = palette.length
     palette.push([0, 0, 0])
     for (let i = 0; i < pixels.length; i++) if (b.data[4 * i + 3] < 128) pixels[i] = transparentIndex

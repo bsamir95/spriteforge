@@ -1,0 +1,122 @@
+{
+  "scope": "Manual visible arm split and limited front gesture only. Hidden geometry not reconstructed; not full rig, walk cycle or artistic acceptance.",
+  "sourceArchiveSha256": "6e19b2bf9b5af001e3c415381c7f891afa6ceaaaacd00adafcfb39302b022f3b",
+  "originalNativeSha256": "c51b6611557b11b479c12d63290daac92d39ec0e70af142a464d11fbdc193567",
+  "sourceAssetId": "00013870-aa1",
+  "pilotAssetId": "39e94343-d4a",
+  "sourceUnchanged": true,
+  "selection": {
+    "x": 15,
+    "y": 13,
+    "width": 3,
+    "height": 9
+  },
+  "shoulder": [
+    15,
+    14
+  ],
+  "root": [
+    12,
+    29
+  ],
+  "exactNeutralAfterSplit": true,
+  "exactNeutralAfterBind": true,
+  "records": [
+    {
+      "frame": 0,
+      "degrees": 0,
+      "bounds": {
+        "x": 5,
+        "y": 2,
+        "w": 13,
+        "h": 28
+      },
+      "sha256": "c51b6611557b11b479c12d63290daac92d39ec0e70af142a464d11fbdc193567",
+      "visibleComponents4": [
+        246
+      ],
+      "armComponents4": [
+        21
+      ]
+    },
+    {
+      "frame": 1,
+      "degrees": -10,
+      "bounds": {
+        "x": 5,
+        "y": 2,
+        "w": 14,
+        "h": 28
+      },
+      "sha256": "ea2c96acfccf0430f5d510c0500e42cc9572839dd5c3ec597b33868cb35444d8",
+      "visibleComponents4": [
+        246
+      ],
+      "armComponents4": [
+        21
+      ]
+    },
+    {
+      "frame": 2,
+      "degrees": -18,
+      "bounds": {
+        "x": 5,
+        "y": 2,
+        "w": 15,
+        "h": 28
+      },
+      "sha256": "a8c0be7c2dd8485b51dc53819e9fed2cfa4d35114306952a3fb7918b54f7cb64",
+      "visibleComponents4": [
+        245
+      ],
+      "armComponents4": [
+        20
+      ]
+    },
+    {
+      "frame": 3,
+      "degrees": -10,
+      "bounds": {
+        "x": 5,
+        "y": 2,
+        "w": 14,
+        "h": 28
+      },
+      "sha256": "ea2c96acfccf0430f5d510c0500e42cc9572839dd5c3ec597b33868cb35444d8",
+      "visibleComponents4": [
+        246
+      ],
+      "armComponents4": [
+        21
+      ]
+    },
+    {
+      "frame": 4,
+      "degrees": 0,
+      "bounds": {
+        "x": 5,
+        "y": 2,
+        "w": 13,
+        "h": 28
+      },
+      "sha256": "c51b6611557b11b479c12d63290daac92d39ec0e70af142a464d11fbdc193567",
+      "visibleComponents4": [
+        246
+      ],
+      "armComponents4": [
+        21
+      ]
+    }
+  ],
+  "engineProof": [
+    {
+      "target": "godot",
+      "exactFrames": 5
+    },
+    {
+      "target": "phaser",
+      "exactFrames": 5
+    }
+  ],
+  "portableReopenExact": 5
+}

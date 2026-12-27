@@ -21,8 +21,8 @@ import { styles, subjects } from './illustration.js'
 import { sample, adapt, materials, texture, library, random } from './content.js'
 import { tiles, validateTiles, renderMap, environment, layout } from './terrain.js'
 import { updateClipOrders, validateClip, validateClips } from './clip-edit.js'
-import { terrainStamp, terrainFill } from '../public/draw-geometry.js'
-import {writeVariantOverrides} from './tile-variant-overrides.js'
+import { terrainStamp, terrainFill, terrainMotifPoints } from '../public/draw-geometry.js'
+import {writeVariantOverrides,retainCompatibleVariantOverrides} from './tile-variant-overrides.js'
 import { linkedScenesToRefresh, verifyLinkedSceneSnapshot, refreshLinkedScenePreview } from './scene-linked-refresh.js'
 import { gameBoxSchema, resolvedSocketSchema, validateGameMetadata } from './game-metadata.js'
 
@@ -369,13 +369,13 @@ register(
 )
 edit(
   'tilemap.paint',
-  'Paint cells in a scene or linked tilemap and retile their immediate neighbors. Optional diamond radius 0–2 or four-connected fill of one seed.',
+  'Paint cells in a scene or linked tilemap and retile their immediate neighbors. Optional diamond radius 0–2 or four-connected fill of one seed. For a saved 32px Tileset Creator map, terrain:{motif:[rows]} stamps 0 erase, 1 paint, . skip at up to 16 points.',
   {
     points: z
       .array(z.tuple([int(0, 127), int(0, 127)]))
       .min(1)
       .max(4096),
-    terrain: int(0, 1),
+    terrain: z.union([int(0, 1),z.strictObject({motif:z.array(z.string().regex(/^[01.]{1,16}$/)).min(1).max(16)})]),
     continuous: z.boolean().default(false),
     radius: int(0, 2).default(0),
     mode: z.enum(['stroke','fill']).default('stroke'),
@@ -388,19 +388,24 @@ edit(
       s = a.tileSize
     editable(a, layer)
     check(a.width === a.grid[0].length * s && a.height === a.grid.length * s, 'Map dimensions changed')
-    const affected = new Set(),grid=[...a.grid]
-    function paint(x, y) {
+    const affected = new Set(),grid=[...a.grid],motif=typeof o.terrain==='object'
+    function paint(x, y, terrain=o.terrain) {
       check(grid[y]?.[x], 'Tile coordinate outside map')
       const row = grid[y]
-      if (row[x] === String(o.terrain)) return
-      grid[y] = row.slice(0, x) + String(o.terrain) + row.slice(x + 1)
+      if (row[x] === String(terrain)) return
+      grid[y] = row.slice(0, x) + String(terrain) + row.slice(x + 1)
       for (let v = y - 1; v <= y + 1; v++)
         for (let u = x - 1; u <= x + 1; u++) if (grid[v]?.[u]) affected.add(v * grid[0].length + u)
     }
     // Validate all supplied centers before any brush operation. Unlike the
     // centers, the outer cells of a radius stamp can safely clip at map bounds.
     o.points.forEach(([x,y]) => check(grid[y]?.[x] !== undefined, 'Tile coordinate outside map'))
-    if (o.mode === 'fill') {
+    if (motif) {
+      check(a.atlasId&&s===32&&!o.continuous&&o.radius===0&&o.mode==='stroke',
+        'Terrain motif requires a saved 32px Tileset Creator map and no radius, continuous or fill mode')
+      try { terrainMotifPoints(grid,o.terrain.motif,o.points,paint) }
+      catch(error){check(false,error.message)}
+    } else if (o.mode === 'fill') {
       check(o.points.length === 1 && !o.continuous && o.radius === 0, 'Fill requires one seed and no radius or continuous stroke')
       terrainFill(grid,...o.points[0],o.terrain,paint)
     } else {
@@ -422,11 +427,26 @@ edit(
         p.style,
       ))
     }
+    let retained
+    const blitPins=(target,pins,cells)=>{
+      for(const {x,y,tileId} of pins)if(!cells||cells.has(y*grid[0].length+x))
+        blit(target,region(image,(tileId%info.columns)*s,Math.floor(tileId/info.columns)*s,s,s),x*s,y*s)
+      return target
+    }
+    if(motif){
+      check(info.renderProfile&&a.layers.length===1&&a.frames.length===1&&!Object.keys(a.frames[0].overrides).length&&
+        !layer.mask&&!layer.vector&&!layer.attachment&&!layer.x&&!layer.y&&layer.visible&&layer.opacity===1&&layer.blend==='normal',
+        'Restore the saved Tileset Creator map before stamping')
+      retained=retainCompatibleVariantOverrides(a.variantOverrides??[],a.grid,grid,info)
+      const prior=blitPins(renderMap(a.grid,image,info,p.style),a.variantOverrides??[])
+      check(prior.data.equals(store.render(a).data),'Saved terrain pixels differ from the linked atlas; restore before stamping')
+    }
     const scenes=affected.size?linkedScenesToRefresh(ctx,new Set([a.id])):[]
     for(const scene of scenes)verifyLinkedSceneSnapshot(ctx,scene)
     a.grid=grid
-    if(a.variantOverrides?.length)writeVariantOverrides(a,a.variantOverrides.filter(({x,y})=>!affected.has(y*a.grid[0].length+x)))
+    if(a.variantOverrides?.length)writeVariantOverrides(a,motif?retained:a.variantOverrides.filter(({x,y})=>!affected.has(y*a.grid[0].length+x)))
     const base = renderMap(a.grid, image, info, p.style, store.pixels(a, layer.pixels), affected)
+    if(motif)blitPins(base,retained,affected)
     layer.pixels = store.put(base)
     for(const scene of scenes)refreshLinkedScenePreview(ctx,scene)
     return { changedLayers: [layer.id], cells: affected.size }

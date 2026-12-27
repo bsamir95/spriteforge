@@ -1,0 +1,34 @@
+{
+  "assets": [
+    {
+      "name": "Low meadow blades",
+      "authoredFrames": 8,
+      "gifEncodedFrames": 8,
+      "gifDurationMs": 1300,
+      "grounded8ConnectedComponents": 8,
+      "fixedBaseRGBA": true
+    },
+    {
+      "name": "Tall meadow blades",
+      "authoredFrames": 8,
+      "gifEncodedFrames": 8,
+      "gifDurationMs": 1300,
+      "grounded8ConnectedComponents": 8,
+      "fixedBaseRGBA": true
+    },
+    {
+      "name": "Wide grass fan",
+      "authoredFrames": 8,
+      "gifEncodedFrames": 8,
+      "gifDurationMs": 1300,
+      "grounded8ConnectedComponents": 8,
+      "fixedBaseRGBA": true
+    }
+  ],
+  "pathOpaqueOccurrenceChecks": 6744,
+  "groundedPathOverlap": 0,
+  "tipOverhangOccurrences": 86,
+  "runtimeNativeCaptureCount": 14,
+  "previewGifPixelsExact": true,
+  "scope": "8-connected grounded silhouette and fixed RGBA base; sampled screenshot GIF, no physical wind or biomechanical/art score"
+}

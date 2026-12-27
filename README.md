@@ -58,6 +58,8 @@ Use the **Generator Lab** to choose a subject, preview a seeded result, and save
 
 Bring the ZIP into another project with **Asset Library → Import → Import reusable asset ZIP**. The imported frame opens as one editable raster layer. Use **Duplicate** for a variant that leaves the imported original intact. Use a `.spriteforge` project file when layers or animation cels must travel with the art.
 
+**Use one art direction across a project:** import the optional [Misli Meşe style profile](sample/pro-style-world-f/style-profile.json) from **Palette options → Portable style profile**, review changes, then apply. It specifies 42 colors, 18 material ramps, 32px tiles, 1px native density and a consistent lighting direction. It constrains subsequent authoring but does not redraw or automatically reproject existing art. The [independent material audit (AZ)](docs/STYLE-WORLD-F-MATERIAL-AUDIT.az.md) distinguishes shared palette membership from explicitly reviewed material roles.
+
 For several assets, use the **Export reusable asset pack ZIP** button in the Asset Library to choose up to 12. In the destination, use **Import reusable asset pack ZIP**. The entire pack is validated before any asset is saved; one undo removes the whole import.
 
 Bring your own PNG or JPEG into [Reference Studio](#reference-studio).
@@ -76,9 +78,13 @@ The five-stage Reference Studio landing shows up to three contextual suggested a
 2. Select the area with the freehand lasso or rectangle. Refine it with add/subtract, **Keep selected colors**, or **Trim transparent from selection**. Save protected areas to skip them in supported adjustments.
 3. Open **Material tones** to map shadow, midtone, and highlight. Pick explicit colors or use a named project material ramp. The project ramp can map all four authored source shades when you opt in. Preview, save an editable copy, then export PNG + JSON or the editable project. The source stays intact.
 
+**Reviewed reference components:** use **Select → Saved material masks** to enter the existing mask studio directly (also discoverable through search). Seeded part separation can show shared-color islands for explicit, individual ownership review; ambiguous or mixed-material regions remain unassigned. Visible planar projection has an optional **Preserve exact silhouette and transparent gaps (no compression)** mode for isolated openwork flat faces. It preserves every native texel and enclosed opening, rejects partial alpha and topology changes, and does not infer unseen faces. [Guided segmentation evidence (AZ)](docs/REFERENCE-SHARED-ISLAND-REVIEW-G.az.md) · [Openwork projection (AZ)](docs/REFERENCE-PLANE-SILHOUETTE-G.az.md).
+
+**Reviewed shape regions:** inside an explicit canvas selection, opt in to **Follow connected shape inside selection** to grow a safe visible silhouette from a seed without relying on one RGB family. Review the mask before accepting; connected unrelated parts may still need a hand-drawn boundary. A saved captured part can be replaced by the current selection without discarding the last valid mask if the correction fails. [ROI selection evidence (AZ)](docs/REFERENCE-ROI-SILHOUETTE-H.az.md).
+
 ### Pixel Art Refinement (local, no API key)
 
-- **Recover native pixel grid** restores exact integer nearest-neighbor enlargement without changing visible RGBA. **Review approximate pixel grid** is a separate, explicitly lossy option for a strongly supported grid with sparse errors; it reports pixel and alpha changes and refuses weak evidence.
+- **Recover native pixel grid** restores exact integer nearest-neighbor enlargement without changing visible RGBA. An explicit opt-in also inspects unequal integer X/Y enlargement; review the candidate and its native dimensions before saving. **Review approximate pixel grid** is a separate, explicitly lossy option for a strongly supported grid with sparse errors; it reports pixel and alpha changes and refuses weak evidence.
 - **Inspect pixel defects** marks partial alpha, disconnected small components and possible mixed-grid/blended edges. Choose exact pixels to clean; it never removes all suspicious marks automatically. Load a PNG/JPEG or use an eligible current static raster asset.
 - **Adaptive shared palette** selects 2–64 colors across unique native animation drawings, keeps explicitly pinned colors, respects a locked project palette, and preserves alpha. Layered or animated copies require an explicit raster-bake acknowledgment. Compare color-loss metrics before saving.
 

@@ -3,13 +3,13 @@ import {png,check} from './raster.js'
 import {digest} from './store.js'
 import {zip,jsonFile} from './pack.js'
 import {waterwaySchema,waterwayExample} from './waterway-pilot.js'
-import {prepareWaterMotion,waterMotionFrame,waterMotionAtlas,shortFlowRippleCount,WATER_FRAMES,WATER_FRAME_MS} from './waterway-motion.js'
+import {prepareWaterMotion,waterMotionFrame,waterMotionAtlas,waterMotionProfileMetadata,WATER_FRAMES,WATER_FRAME_MS} from './waterway-motion.js'
 const fields={recipe:waterwaySchema.default(waterwayExample)}
 const prepare=recipe=>{const p=prepareWaterMotion(recipe);check(p.ripples.length,'No eligible visible deep-water ripple path');return p}
 const meta=(recipe,prepared)=>({
   schemaVersion:1,renderer:'waterway-ripple-v1',recipe,frameCount:WATER_FRAMES,
   frameWidth:recipe.width,frameHeight:recipe.height,frameDurationMs:WATER_FRAME_MS,loop:true,
-  rippleCount:prepared.ripples.length,...(shortFlowRippleCount(prepared)?{shortFlowRippleCount:shortFlowRippleCount(prepared),motionProfile:'narrow-flow-fallback-v1'}:{}),waterMaskSha256:digest(png(prepared.mask)),
+  rippleCount:prepared.ripples.length,...waterMotionProfileMetadata(prepared),waterMaskSha256:digest(png(prepared.mask)),
   ...(prepared.deckMask?{bridgeMaskSha256:digest(png(prepared.deckMask))}:{}),
 })
 register('terrain.waterway.motion_preview','Preview one frame of opt-in looping water ripples. Existing water and bridge geometry does not change.',{...fields,frame:int(0,5).default(0)},{recipe:waterwayExample,frame:0},(_,{recipe,frame})=>{

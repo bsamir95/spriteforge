@@ -9,7 +9,7 @@ const data=z.string().min(4).max(12000000).regex(/^[A-Za-z0-9+/]+={0,2}$/)
 const hash=z.string().regex(/^[a-f0-9]{64}$/)
 const crop=z.strictObject({x:int(0,2047),y:int(0,2047),width:int(1,2048),height:int(1,2048)})
 const padding=z.strictObject({left:int(0,2048),top:int(0,2048),right:int(0,2048),bottom:int(0,2048),discardedPixels:int(0,4194304)})
-const candidate=z.strictObject({scale:int(2,16),phaseX:int(0,15),phaseY:int(0,15),crop,
+const candidate=z.strictObject({scale:int(2,16),scaleY:int(2,16).optional(),phaseX:int(0,15),phaseY:int(0,15),crop,
  nativeWidth:int(1,1024).optional(),nativeHeight:int(1,1024).optional(),transparentPadding:padding.optional()})
 const input={data},reviewed={...input,candidate}
 const example={data:'<base64 PNG or JPEG>'}
@@ -42,9 +42,9 @@ function review(c,o){
 }
 register('pixel_refinement.grid_inspect',
  'Read-only exact decoded RGBA grid diagnosis for a PNG or JPEG. Tests integer scale 2–16 with X/Y phase. One-axis/low-evidence, noisy or clipped data abstain; exact divisors are reported as ambiguous, not automatically chosen. Not semantic pixel-art recognition.',
- input,example,(_c,o)=>{
+ {...input,includeRectangular:z.boolean().optional()},example,(_c,o)=>{
  const {image,inputFormat,inputOrientation,sourceSha256}=read(o)
- return {...detectNativePixelGrid(image),inputFormat,inputOrientation,sourceSha256}
+ return {...detectNativePixelGrid(image,{includeRectangular:o.includeRectangular}),inputFormat,inputOrientation,sourceSha256}
 },'read')
 register('pixel_refinement.grid_preview',
  'Preview exact recovery for one explicitly chosen grid candidate. Rechecks crop and phase against source, retains uniform alpha and colors, removes only fully transparent padding, verifies canonical RGBA round-trip. No interpolation, palette snapping or changes to the project.',

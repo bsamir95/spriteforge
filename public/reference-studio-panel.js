@@ -32,7 +32,8 @@ export function referenceStudioStages({asset,layer,assets}){
       route('Separate captured selections','referenceMultiCapture',editable&&component),
       route('Vision proposal review','referenceVision',editable&&component),
       route('Separate component','referenceComponent',selected&&component),
-      route('Protected areas','protectedRegions',editable)]},
+      route('Protected areas','protectedRegions',editable),
+      route('Material brush studio','materialBrushStudio',supportsMaterialBrushStudio(asset,layer),['Saved material masks','Preview material mask','Refine or update saved mask'])]},
     {key:'edit',label:'Edit asset',detail:'Change the selected shape, material or detail with the existing tools.',routes:[
       route('Project one visible flat face','referencePlane',supportsReferencePlane(asset,layer)),route('Rectify one visible flat face','referenceRectify',supportsReferencePlane(asset,layer)),route('Assemble three visible faces','referenceMultiface',supportsReferenceMultiface(assets)),route('Repair missing pixels from matching part','referenceRepair',supportsReferenceRepair(asset,layer)),route('Separate and reshape','referenceReshape',selected&&component),
       route('Reshape component','componentReshape',selected&&supportsComponentReshape(asset,layer)),route('Material tones','materialRamp',selected),route('Match several parts to project style','referenceStyleParts',raster&&asset.layers?.length>=2),route('Adapt full material tones','referenceStyleAdapt',supportsReferenceStyleAdapt(asset)),route('Detail contrast','detailContrast',selected),route('Material finish','materialFinish',selected)]},
@@ -61,7 +62,7 @@ export function openReferenceStudio({asset,layer,assets,go,t=translate}) {
     b.addEventListener('click',fn);return b
   }
   function action(route){
-    const b=button(route.label,()=>open(route.key));b.disabled=!route.enabled;b.dataset.referenceRoute=route.key
+    const b=button(route.label,()=>open(route.key==='materialBrushStudio'?'materialBrushStudio:mask':route.key));b.disabled=!route.enabled;b.dataset.referenceRoute=route.key
     if(route.aliases.length)b.title=route.aliases.map(t).join(' · ')
     return b
   }

@@ -1,0 +1,22 @@
+{
+  "godotStandard": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nPASS: scene uses native editable Terrain TileMapLayer (64 cells), with no flattened backdrop.\nPASS: active CharacterBody2D walks from spawn and stops against 1 prop anchors, 0 blocked terrain tiles, 4 world edges (5 total).\nPASS: 2 props plus player share Godot Y-sort and bottom/foot anchors.\nPASS: CharacterBody2D walked 47+ px through the visible canopy region behind an anchored prop without collision.",
+  "godotProof": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\nPASS: scene uses native editable Terrain TileMapLayer (64 cells), with no flattened backdrop.\nPASS root collision fixed while frame advanced (12.99873, 0.0), decorative twin pass-through (57.6001, 0.0)",
+  "phaser": {
+    "version": "4.0.0",
+    "initialFrame": 0,
+    "rootedFrame": 4,
+    "rootedX": 101,
+    "rootedContacts": [
+      "prop-0:0"
+    ],
+    "decorX": 226.5000000000003,
+    "block": {
+      "key": "prop-0:0",
+      "x": 106,
+      "y": 139,
+      "w": 12,
+      "h": 10
+    },
+    "errors": []
+  }
+}

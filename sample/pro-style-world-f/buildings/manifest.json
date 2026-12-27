@@ -1,0 +1,733 @@
+{
+  "scope": "Original native authored structures; fixed artistic shadow, not dynamic light; comparator character prior profile (scale only).",
+  "profilePath": "sample/pro-style-world-f/style-profile.json",
+  "profileSha256": "41349e24b3552549bf630ba275242c16e8df4dfa79097fb648b802dcb035cc99",
+  "profile": {
+    "name": "Misli Meşə",
+    "primary": "Detailed pixel art",
+    "secondary": "Temperate medieval woodland",
+    "renderer": "pixel",
+    "atmosphere": "Grounded muted woodland",
+    "perspective": "Three-quarter",
+    "lighting": "Upper left",
+    "shadow": "Lower right",
+    "shading": "Clustered",
+    "palette": [
+      "#334b36",
+      "#49633b",
+      "#67804a",
+      "#8c9d59",
+      "#283f36",
+      "#405d3b",
+      "#638044",
+      "#90a35a",
+      "#302b2b",
+      "#514036",
+      "#79563f",
+      "#ad7950",
+      "#d2a36a",
+      "#373b40",
+      "#52575c",
+      "#7b8080",
+      "#aaac9c",
+      "#4e3336",
+      "#794441",
+      "#ac6550",
+      "#d18a65",
+      "#e3cea0",
+      "#294a57",
+      "#3c7080",
+      "#6a9ba0",
+      "#b2d1c2",
+      "#33374b",
+      "#4d556c",
+      "#6c8390",
+      "#adc3c1",
+      "#64798a",
+      "#92a9b1",
+      "#c0d4d0",
+      "#eef0df",
+      "#232932",
+      "#9c543b",
+      "#cf874a",
+      "#e2b765",
+      "#b57557",
+      "#db9c73",
+      "#f1cba0",
+      "#f1e1bf"
+    ],
+    "locked": true,
+    "tileSize": 32,
+    "pixelScale": 1,
+    "worldScale": 32,
+    "outline": 1,
+    "outlineColor": "#232932",
+    "materials": {
+      "grass": [
+        "#334b36",
+        "#49633b",
+        "#67804a",
+        "#8c9d59"
+      ],
+      "leaves": [
+        "#283f36",
+        "#405d3b",
+        "#638044",
+        "#90a35a"
+      ],
+      "bark": [
+        "#302b2b",
+        "#514036",
+        "#79563f",
+        "#ad7950"
+      ],
+      "wood": [
+        "#514036",
+        "#79563f",
+        "#ad7950",
+        "#d2a36a"
+      ],
+      "stone": [
+        "#373b40",
+        "#52575c",
+        "#7b8080",
+        "#aaac9c"
+      ],
+      "brick": [
+        "#4e3336",
+        "#794441",
+        "#ac6550",
+        "#d18a65"
+      ],
+      "soil": [
+        "#514036",
+        "#79563f",
+        "#ad7950",
+        "#d2a36a"
+      ],
+      "sand": [
+        "#79563f",
+        "#ad7950",
+        "#d2a36a",
+        "#e3cea0"
+      ],
+      "water": [
+        "#294a57",
+        "#3c7080",
+        "#6a9ba0",
+        "#b2d1c2"
+      ],
+      "glass": [
+        "#294a57",
+        "#3c7080",
+        "#6a9ba0",
+        "#b2d1c2"
+      ],
+      "metal": [
+        "#373b40",
+        "#52575c",
+        "#7b8080",
+        "#aaac9c"
+      ],
+      "fabric": [
+        "#33374b",
+        "#4d556c",
+        "#6c8390",
+        "#adc3c1"
+      ],
+      "leather": [
+        "#302b2b",
+        "#514036",
+        "#79563f",
+        "#ad7950"
+      ],
+      "snow": [
+        "#64798a",
+        "#92a9b1",
+        "#c0d4d0",
+        "#eef0df"
+      ],
+      "ice": [
+        "#3c7080",
+        "#6a9ba0",
+        "#b2d1c2",
+        "#eef0df"
+      ],
+      "ceramic": [
+        "#4e3336",
+        "#794441",
+        "#ac6550",
+        "#d18a65"
+      ],
+      "mud": [
+        "#302b2b",
+        "#514036",
+        "#79563f",
+        "#ad7950"
+      ],
+      "marble": [
+        "#52575c",
+        "#7b8080",
+        "#aaac9c",
+        "#eef0df"
+      ]
+    }
+  },
+  "artifactSha256": "e96b672894cb21cdff304af4e54f569b3cc90e531d5a0bbffc0d22796ca2212f",
+  "report": [
+    {
+      "slug": "slate-smithy",
+      "assetId": "49c5ccd8-c27",
+      "width": 132,
+      "height": 116,
+      "anchor": [
+        53,
+        102
+      ],
+      "collision": {
+        "x": 16,
+        "y": 81,
+        "width": 99,
+        "height": 21
+      },
+      "worldFootprint": {
+        "dx": -37,
+        "dy": -21,
+        "width": 99,
+        "height": 21
+      },
+      "door": {
+        "x": 51,
+        "y": 73,
+        "width": 19,
+        "height": 28
+      },
+      "rgbaSha256": "59c1df980d66251c7f8bb9a29ede621c2e284e7bfc62bb9992f53e37571a3e19",
+      "layers": [
+        {
+          "id": "4f0b71d9-f72",
+          "name": "Cast shadow · southeast ground",
+          "sha256": "e5934db4c7c3f90de45d1fec15d972bc10c37d39670189fdc2543431447a89f9",
+          "strokes": 1,
+          "allowedColors": [
+            "#283f36"
+          ]
+        },
+        {
+          "id": "a29175d0-dd5",
+          "name": "Contact shadow · masonry footprint",
+          "sha256": "5204d287d3ccfed15bc959091fa24cdd2c5022f8da5f702f40a13abbc2726971",
+          "strokes": 1,
+          "allowedColors": [
+            "#283f36"
+          ]
+        },
+        {
+          "id": "3689b472-304",
+          "name": "Foundation · plinth",
+          "sha256": "33a39efe9d0fb6581663ba44d4655265b5e25f45d2071f9737bb2b415d2046c2",
+          "strokes": 5,
+          "allowedColors": [
+            "#373b40",
+            "#52575c",
+            "#7b8080"
+          ]
+        },
+        {
+          "id": "17c16ebf-6c5",
+          "name": "Side wall · receding masonry",
+          "sha256": "8d04680d9f7a65ccfc3678cfbb7c3a1a49f2a0765daafbb9c36c80f326c2d829",
+          "strokes": 12,
+          "allowedColors": [
+            "#294a57",
+            "#302b2b",
+            "#373b40",
+            "#3c7080",
+            "#514036",
+            "#52575c",
+            "#7b8080"
+          ]
+        },
+        {
+          "id": "3e667fb4-46f",
+          "name": "Front wall · lime worn stone",
+          "sha256": "546e6bc677a9bc4b287fc1c052700af065c3ab31daac77128ac87cff5fa18337",
+          "strokes": 24,
+          "allowedColors": [
+            "#373b40",
+            "#514036",
+            "#52575c",
+            "#79563f",
+            "#7b8080",
+            "#aaac9c"
+          ]
+        },
+        {
+          "id": "82bc685b-ce4",
+          "name": "Door and forge window · recessed arch and ember",
+          "sha256": "ba6a768fef1d95da88d357d64b950c707ac1b2cb29d5c3d03053f0ee0be3197b",
+          "strokes": 28,
+          "allowedColors": [
+            "#294a57",
+            "#302b2b",
+            "#373b40",
+            "#3c7080",
+            "#514036",
+            "#52575c",
+            "#6a9ba0",
+            "#794441",
+            "#79563f",
+            "#7b8080",
+            "#9c543b",
+            "#aaac9c",
+            "#ad7950",
+            "#cf874a",
+            "#e2b765"
+          ]
+        },
+        {
+          "id": "b4d6f7fa-dde",
+          "name": "Roof · deep slate planes and staggered courses",
+          "sha256": "47a91a685ecad33616a5af780912a5e8363fa055b70f7938b0077935e0bc8800",
+          "strokes": 81,
+          "allowedColors": [
+            "#33374b",
+            "#373b40",
+            "#4d556c",
+            "#514036",
+            "#52575c",
+            "#6c8390",
+            "#79563f",
+            "#7b8080",
+            "#adc3c1"
+          ]
+        },
+        {
+          "id": "d8cb69e0-d25",
+          "name": "Chimney stack · roof penetration and copper flashing",
+          "sha256": "49f958a1c1246643b01aded78e25a3f373976c986f4f229ee1825902876b7b01",
+          "strokes": 12,
+          "allowedColors": [
+            "#33374b",
+            "#4e3336",
+            "#52575c",
+            "#794441",
+            "#ac6550"
+          ]
+        },
+        {
+          "id": "23d24f7f-3da",
+          "name": "Chimney cap · masonry lip and fire soot",
+          "sha256": "bc8c7d94e9b89bc17ffe1d77bac977b6c439e15786c1603009d90d28309f60c8",
+          "strokes": 5,
+          "allowedColors": [
+            "#302b2b",
+            "#4e3336",
+            "#794441",
+            "#ac6550",
+            "#d18a65"
+          ]
+        },
+        {
+          "id": "545009d4-83e",
+          "name": "Wear · quiet foot moss and forged sign",
+          "sha256": "f355ef97a349a3135b639643d521853f9470f3eeb51a0c45828cfba3836cfc0d",
+          "strokes": 7,
+          "allowedColors": [
+            "#302b2b",
+            "#405d3b",
+            "#514036",
+            "#638044",
+            "#7b8080",
+            "#aaac9c"
+          ]
+        }
+      ],
+      "visible": 10609,
+      "partialShadowPixels": 1252,
+      "palette": [
+        "#283f36",
+        "#294a57",
+        "#302b2b",
+        "#33374b",
+        "#373b40",
+        "#3c7080",
+        "#405d3b",
+        "#4d556c",
+        "#4e3336",
+        "#514036",
+        "#52575c",
+        "#638044",
+        "#6a9ba0",
+        "#6c8390",
+        "#794441",
+        "#79563f",
+        "#7b8080",
+        "#9c543b",
+        "#aaac9c",
+        "#ac6550",
+        "#ad7950",
+        "#adc3c1",
+        "#cf874a",
+        "#d18a65",
+        "#e2b765"
+      ]
+    },
+    {
+      "slug": "copper-stable",
+      "assetId": "04c7b8e3-173",
+      "width": 146,
+      "height": 108,
+      "anchor": [
+        64,
+        94
+      ],
+      "collision": {
+        "x": 14,
+        "y": 73,
+        "width": 113,
+        "height": 21
+      },
+      "worldFootprint": {
+        "dx": -50,
+        "dy": -21,
+        "width": 113,
+        "height": 21
+      },
+      "door": {
+        "x": 49,
+        "y": 67,
+        "width": 36,
+        "height": 27
+      },
+      "rgbaSha256": "b946330f6440fc6119b328e496a9eaa25c887cad617732e83a68878bed40c1df",
+      "layers": [
+        {
+          "id": "56c9f5a2-297",
+          "name": "Cast shadow · broad southeast ground",
+          "sha256": "923b440673941aad6300a38cc85db1c1d3b156b69f709423d4da16edf46d5750",
+          "strokes": 1,
+          "allowedColors": [
+            "#283f36"
+          ]
+        },
+        {
+          "id": "60a05b9d-76b",
+          "name": "Contact shadow · footing",
+          "sha256": "666b49b72c41fa872e0db1174ff6572d22d008d5b66e733141896b1a21812f85",
+          "strokes": 1,
+          "allowedColors": [
+            "#283f36"
+          ]
+        },
+        {
+          "id": "abce2cb5-9db",
+          "name": "Foundation · low stone foot",
+          "sha256": "cfa10399474f68d07c4135f3074cb0face7474e28a0c48f5cd6a4a86c65ffaf2",
+          "strokes": 4,
+          "allowedColors": [
+            "#373b40",
+            "#52575c",
+            "#aaac9c"
+          ]
+        },
+        {
+          "id": "e46dc6e8-200",
+          "name": "Side wall · darker timber plank return",
+          "sha256": "fc1ff672cb349a6207fac9092cc90d00dacf1c2f417b892b1541d9fb9addbee1",
+          "strokes": 13,
+          "allowedColors": [
+            "#294a57",
+            "#3c7080",
+            "#514036",
+            "#79563f",
+            "#ad7950"
+          ]
+        },
+        {
+          "id": "4f1dfd15-1a0",
+          "name": "Front wall · lime infill and wide oak framing",
+          "sha256": "5eeca0dd26269fe20db46e6f77ab9dee09ba4494d0255901f817a85555f20402",
+          "strokes": 28,
+          "allowedColors": [
+            "#514036",
+            "#79563f",
+            "#ad7950",
+            "#d2a36a",
+            "#e3cea0"
+          ]
+        },
+        {
+          "id": "bbedf8d6-f3d",
+          "name": "Stable bay · dark interior and open doors",
+          "sha256": "ac2f939112f74c6093e04463e9ec2b9a0b70cef6c6e08e810e871ac4c9ed7297",
+          "strokes": 27,
+          "allowedColors": [
+            "#294a57",
+            "#302b2b",
+            "#373b40",
+            "#514036",
+            "#6a9ba0",
+            "#79563f",
+            "#7b8080",
+            "#ad7950",
+            "#d2a36a"
+          ]
+        },
+        {
+          "id": "b827e2af-49e",
+          "name": "Roof · low oxidised copper / ceramic tiles and end gable",
+          "sha256": "1bc585e2de0797143c6da51042b31fb8ddcdf0e5ed6a511cb80249f1fde1f3c7",
+          "strokes": 75,
+          "allowedColors": [
+            "#4e3336",
+            "#514036",
+            "#794441",
+            "#79563f",
+            "#ac6550",
+            "#ad7950",
+            "#d18a65"
+          ]
+        },
+        {
+          "id": "160e7fe8-838",
+          "name": "Lean-to wing · offset small shed roof and posts",
+          "sha256": "68f3fb92857cd46faebcea26a44363b198f3b9b3587224dd50f512b84da8da15",
+          "strokes": 13,
+          "allowedColors": [
+            "#4e3336",
+            "#514036",
+            "#794441",
+            "#79563f",
+            "#ac6550",
+            "#ad7950",
+            "#d18a65"
+          ]
+        },
+        {
+          "id": "70a1f7d7-406",
+          "name": "Wear · selected straw and moss on base",
+          "sha256": "2c0d9c3ffeef25886d135b681e1e48d5f3490bcade73c0a823ea1765e859909c",
+          "strokes": 5,
+          "allowedColors": [
+            "#405d3b",
+            "#638044",
+            "#ad7950",
+            "#d2a36a"
+          ]
+        }
+      ],
+      "visible": 10319,
+      "partialShadowPixels": 1350,
+      "palette": [
+        "#283f36",
+        "#294a57",
+        "#302b2b",
+        "#373b40",
+        "#3c7080",
+        "#405d3b",
+        "#4e3336",
+        "#514036",
+        "#638044",
+        "#6a9ba0",
+        "#794441",
+        "#79563f",
+        "#7b8080",
+        "#ac6550",
+        "#ad7950",
+        "#d18a65",
+        "#d2a36a",
+        "#e3cea0"
+      ]
+    },
+    {
+      "slug": "watch-cottage",
+      "assetId": "21990195-f59",
+      "width": 96,
+      "height": 136,
+      "anchor": [
+        39,
+        121
+      ],
+      "collision": {
+        "x": 15,
+        "y": 106,
+        "width": 56,
+        "height": 15
+      },
+      "worldFootprint": {
+        "dx": -24,
+        "dy": -15,
+        "width": 56,
+        "height": 15
+      },
+      "door": {
+        "x": 30,
+        "y": 94,
+        "width": 19,
+        "height": 26
+      },
+      "rgbaSha256": "57929aa2070a09c0e0284f1d08c4ddb130ae5837c412d5161a9dc345a8a2f386",
+      "layers": [
+        {
+          "id": "c8b64ca2-d40",
+          "name": "Cast shadow · high tower southeast footprint",
+          "sha256": "a6b86c486f01b33adbc01e8e3771127b321e8258add39cb2999e428b6cb9b2fe",
+          "strokes": 1,
+          "allowedColors": [
+            "#283f36"
+          ]
+        },
+        {
+          "id": "6e2fd414-b4c",
+          "name": "Contact shadow · foundation",
+          "sha256": "e63ea734f54168897ff4686cc4b183e91dd277ea17b1bf135ef924b1faa938c3",
+          "strokes": 1,
+          "allowedColors": [
+            "#283f36"
+          ]
+        },
+        {
+          "id": "2b5533a9-5fe",
+          "name": "Foundation · old stone plinth",
+          "sha256": "f4bbc355473da7db4d1adb5793a492ddba5b6c38df337c278fca90362fc864fb",
+          "strokes": 5,
+          "allowedColors": [
+            "#373b40",
+            "#52575c",
+            "#7b8080",
+            "#aaac9c"
+          ]
+        },
+        {
+          "id": "93f9f9cb-d0c",
+          "name": "Side wall · narrow stone return",
+          "sha256": "938e3b18bf178d0586a0920f942215d28d4b907ee5bca3afa6491292f9749aee",
+          "strokes": 9,
+          "allowedColors": [
+            "#294a57",
+            "#373b40",
+            "#514036",
+            "#52575c",
+            "#7b8080"
+          ]
+        },
+        {
+          "id": "a69d0a68-67b",
+          "name": "Front wall · compact tall masonry",
+          "sha256": "946ae80969591e1db336bc648d53b68177c99bd54c23c528c0c6c1f7c13bbb38",
+          "strokes": 32,
+          "allowedColors": [
+            "#373b40",
+            "#514036",
+            "#52575c",
+            "#79563f",
+            "#7b8080",
+            "#aaac9c",
+            "#ad7950",
+            "#e3cea0"
+          ]
+        },
+        {
+          "id": "7cf54f17-496",
+          "name": "Door and watch openings · recessed native details",
+          "sha256": "da5a60f2aa897624097ae52031b61afb95915d71bfb1948ea0e3b27b77f5cfc1",
+          "strokes": 20,
+          "allowedColors": [
+            "#294a57",
+            "#302b2b",
+            "#373b40",
+            "#3c7080",
+            "#514036",
+            "#6a9ba0",
+            "#79563f",
+            "#7b8080",
+            "#aaac9c",
+            "#ad7950"
+          ]
+        },
+        {
+          "id": "3926df2d-72c",
+          "name": "Balcony · timber supports, useful viewing ledge",
+          "sha256": "a12567463c77cc65418213a8389305e749fedc884535e410b7609eccf542bfdb",
+          "strokes": 13,
+          "allowedColors": [
+            "#514036",
+            "#79563f",
+            "#ad7950"
+          ]
+        },
+        {
+          "id": "6194322a-d37",
+          "name": "Roof · steep four-plane slate cap",
+          "sha256": "f9364e7f2639e2a39af23103722f7ec6630bc96873aa0e89a3ab617b196cd08f",
+          "strokes": 25,
+          "allowedColors": [
+            "#33374b",
+            "#4d556c",
+            "#514036",
+            "#6c8390",
+            "#adc3c1"
+          ]
+        },
+        {
+          "id": "d851e365-703",
+          "name": "Wear · stone footing moss",
+          "sha256": "462bebd51ff16c79510f96f97e1057a270f5b1d97af51f6edde013ce8c244507",
+          "strokes": 3,
+          "allowedColors": [
+            "#405d3b",
+            "#638044"
+          ]
+        }
+      ],
+      "visible": 7848,
+      "partialShadowPixels": 1082,
+      "palette": [
+        "#283f36",
+        "#294a57",
+        "#302b2b",
+        "#33374b",
+        "#373b40",
+        "#3c7080",
+        "#405d3b",
+        "#4d556c",
+        "#514036",
+        "#52575c",
+        "#638044",
+        "#6a9ba0",
+        "#6c8390",
+        "#79563f",
+        "#7b8080",
+        "#aaac9c",
+        "#ad7950",
+        "#adc3c1",
+        "#e3cea0"
+      ]
+    }
+  ],
+  "reopenExact": true,
+  "roofCorrection": {
+    "sourceArtifactSha256": "1aeae3034b737aaf562d575a068cc64f3aedb5551f86a67a287e21b01eefa512",
+    "originalIdsPreserved": true,
+    "other26LayersExact": true,
+    "diffs": [
+      {
+        "assetId": "49c5ccd8-c27",
+        "slug": "slate-smithy",
+        "layerId": "b4d6f7fa-dde",
+        "beforeSha256": "3d112a3c304096b4fd7e8e85f4ff191e7d40d5c911e584ae9d4fa964ddfb5733",
+        "afterSha256": "47a91a685ecad33616a5af780912a5e8363fa055b70f7938b0077935e0bc8800",
+        "changedPixels": 2293
+      },
+      {
+        "assetId": "04c7b8e3-173",
+        "slug": "copper-stable",
+        "layerId": "b827e2af-49e",
+        "beforeSha256": "1d21e7fb43d4260ea62449219e416924aaf0017b6ecd19853138e4366328ae1a",
+        "afterSha256": "1bc585e2de0797143c6da51042b31fb8ddcdf0e5ed6a511cb80249f1fde1f3c7",
+        "changedPixels": 1168
+      }
+    ]
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "schema": "spriteforge-h-native-part-holdout-v1",
+  "source": "Original hand-authored native pixel fixtures; visible ownership recorded at paint time, no inferred hidden material, no third-party data.",
+  "license": "Repository license applies; original QA artwork.",
+  "fixtures": [
+    {
+      "slug": "rope-winch",
+      "name": "Timber rope hoist with open wheel and hook",
+      "w": 72,
+      "h": 62,
+      "sourceHash": "80bd1fb766da1758942a22e18d36f565568986a056cfa63adefb4a069ba7c2b4",
+      "truthHash": "995b03890ddd6ae49749bf38e82b95b99ba67c031b0baec8c83192b39c56143c",
+      "sharedHash": "cd82db7e32fbd6900ccb02c38deb1eea0b3bfe3e1edb93cbf54ab6a63f9ec022",
+      "sharedPixels": 2221,
+      "protectedPoint": {
+        "x": 64,
+        "y": 39
+      },
+      "primary": "wheel",
+      "parts": [
+        {
+          "name": "frame",
+          "pixels": 1458,
+          "maskHash": "0d93eea47c91ca0ac758e1f2afd2f86b7edbc0d582d3a7b0dcc8a9f9710de3ec",
+          "anchor": {
+            "x": 13,
+            "y": 20
+          },
+          "strictSeedUnambiguous": false,
+          "allowedColors": [
+            "#302f34",
+            "#4e3c33",
+            "#79543c",
+            "#ad7650",
+            "#d6a571"
+          ]
+        },
+        {
+          "name": "wheel",
+          "pixels": 629,
+          "maskHash": "6ee34f992c5b8a90c26f90e1b0a159f6f5ca156628c9c1d5def0ab3a20257343",
+          "anchor": {
+            "x": 24,
+            "y": 28
+          },
+          "strictSeedUnambiguous": false,
+          "allowedColors": [
+            "#302f34",
+            "#4e3c33",
+            "#79543c",
+            "#ad7650",
+            "#d6a571"
+          ]
+        },
+        {
+          "name": "axle",
+          "pixels": 93,
+          "maskHash": "16e0f0ade38d26f5abb317837ebc5e50cb51c93fb41730c602027c6115153f39",
+          "anchor": {
+            "x": 31,
+            "y": 26
+          },
+          "strictSeedUnambiguous": false,
+          "allowedColors": [
+            "#363e46",
+            "#69747b",
+            "#b1b5a6"
+          ]
+        },
+        {
+          "name": "rope",
+          "pixels": 56,
+          "maskHash": "79ea07089017b295539597871b1bfd1b763f7af9c0773085d7626c9f344631ec",
+          "anchor": {
+            "x": 64,
+            "y": 31
+          },
+          "strictSeedUnambiguous": true,
+          "allowedColors": [
+            "#a5865d",
+            "#dfc990",
+            "#e6be70"
+          ]
+        },
+        {
+          "name": "hook",
+          "pixels": 41,
+          "maskHash": "c74a22cce43d49746191ef4a3c9683752105b995fa48641da44323a43be9bc4b",
+          "anchor": {
+            "x": 63,
+            "y": 46
+          },
+          "strictSeedUnambiguous": false,
+          "allowedColors": [
+            "#363e46",
+            "#69747b",
+            "#b1b5a6"
+          ]
+        }
+      ],
+      "labelLegend": {
+        "frame": "#ed6f45",
+        "wheel": "#41c1db",
+        "axle": "#a7aab2",
+        "rope": "#de8bad",
+        "hook": "#956ad4"
+      }
+    },
+    {
+      "slug": "corner-apothecary",
+      "name": "Small apothecary with roof, walls, door, windows and striped cloth cover",
+      "w": 96,
+      "h": 80,
+      "sourceHash": "bb461eace72d9131a0f015a23cd4abc73f9336ed3378faea7beebd5438e781bb",
+      "truthHash": "76d6819913c19249b7dfcf5152081ef2ef7ce603508c279ba22dacc8620692a9",
+      "sharedHash": "78de856f9108e551d589e718266bed76d7bc74b2526f93a9d9a1605ca3132ab4",
+      "sharedPixels": 3153,
+      "protectedPoint": {
+        "x": 47,
+        "y": 58
+      },
+      "primary": "window",
+      "parts": [
+        {
+          "name": "roof",
+          "pixels": 1995,
+          "maskHash": "633c7265477edba64fc96b8a1c9d157fa67c0c5394350a6cac532106d23f11b2",
+          "anchor": {
+            "x": 34,
+            "y": 12
+          },
+          "strictSeedUnambiguous": false,
+          "allowedColors": [
+            "#302f34",
+            "#573947",
+            "#915044",
+            "#c27854",
+            "#e1a577"
+          ]
+        },
+        {
+          "name": "wall",
+          "pixels": 1385,
+          "maskHash": "52f7086822ce999178caca8dce4d3b546ed0103295dd71d25ef25fcc61e60391",
+          "anchor": {
+            "x": 32,
+            "y": 59
+          },
+          "strictSeedUnambiguous": false,
+          "allowedColors": [
+            "#302f34",
+            "#363e46",
+            "#69747b",
+            "#a58b77",
+            "#d1bda0",
+            "#e5d4b9"
+          ]
+        },
+        {
+          "name": "trim",
+          "pixels": 509,
+          "maskHash": "c8ca9eb1f7d42eb3922927c26a92bb1dc2ff57c446d58a814592df81e2c3f6f7",
+          "anchor": {
+            "x": 13,
+            "y": 44
+          },
+          "strictSeedUnambiguous": false,
+          "allowedColors": [
+            "#4e3c33",
+            "#ad7650"
+          ]
+        },
+        {
+          "name": "door",
+          "pixels": 395,
+          "maskHash": "1fb07fac93fd4f88feab99d34820185c1c39be0a56be9bf277c78f9461728216",
+          "anchor": {
+            "x": 39,
+            "y": 62
+          },
+          "strictSeedUnambiguous": false,
+          "allowedColors": [
+            "#302f34",
+            "#4e3c33",
+            "#79543c",
+            "#ad7650",
+            "#d6a571",
+            "#e6be70"
+          ]
+        },
+        {
+          "name": "window",
+          "pixels": 324,
+          "maskHash": "f459536ecbaf8dc53a5f7c8f417dd6622b2be88f3eaca4ef4f6acf7bd92cdf64",
+          "anchor": {
+            "x": 72,
+            "y": 53
+          },
+          "strictSeedUnambiguous": false,
+          "allowedColors": [
+            "#294c55",
+            "#302f34",
+            "#427d84",
+            "#4e3c33",
+            "#88b3ac"
+          ]
+        },
+        {
+          "name": "awning",
+          "pixels": 226,
+          "maskHash": "939661710ff69682f920078fad01c2f64f2cb005839db0fa51035a6f15c02ccc",
+          "anchor": {
+            "x": 20,
+            "y": 47
+          },
+          "strictSeedUnambiguous": false,
+          "allowedColors": [
+            "#302f34",
+            "#915044",
+            "#c27854",
+            "#d1bda0",
+            "#e5d4b9"
+          ]
+        }
+      ],
+      "labelLegend": {
+        "roof": "#ed6f45",
+        "wall": "#41c1db",
+        "trim": "#a7aab2",
+        "door": "#de8bad",
+        "window": "#956ad4",
+        "awning": "#f2d35c"
+      }
+    },
+    {
+      "slug": "climbing-trellis",
+      "name": "Climbing plant with open wooden trellis, ceramic planter, hanging flowers",
+      "w": 50,
+      "h": 64,
+      "sourceHash": "512f9f3ef3b3442e07b9f2e8ad9d7b0bc1ad99d7568efbddb7306253c670fb50",
+      "truthHash": "d301171294baff204d16f129e5c4d2c7b58cedeff5bc9a64d84f604c11ae79eb",
+      "sharedHash": "ce09ea343dd1b2c2273c3eee57bbdedd9ad6cc51428c7c19c8793b34cd57c481",
+      "sharedPixels": 603,
+      "protectedPoint": {
+        "x": 17,
+        "y": 12
+      },
+      "primary": "foliage",
+      "parts": [
+        {
+          "name": "trellis",
+          "pixels": 466,
+          "maskHash": "4b81a7c039a883541a87cda9141b061e67915f4cd8181acc39db291323ccd0fd",
+          "anchor": {
+            "x": 10,
+            "y": 14
+          },
+          "strictSeedUnambiguous": true,
+          "allowedColors": [
+            "#4e3c33",
+            "#79543c",
+            "#ad7650",
+            "#d6a571"
+          ]
+        },
+        {
+          "name": "stem",
+          "pixels": 38,
+          "maskHash": "a36c47e1bf088a032e2de87fb13afcb3d004d38261610b469e124150f3bd17a8",
+          "anchor": {
+            "x": 24,
+            "y": 42
+          },
+          "strictSeedUnambiguous": false,
+          "allowedColors": [
+            "#2a473c",
+            "#497044",
+            "#4e3c33"
+          ]
+        },
+        {
+          "name": "foliage",
+          "pixels": 462,
+          "maskHash": "b3a562af864eaf79d6671fc8933dcbc161058bdd65024fb981f86bff43afd7b3",
+          "anchor": {
+            "x": 28,
+            "y": 22
+          },
+          "strictSeedUnambiguous": false,
+          "allowedColors": [
+            "#2a473c",
+            "#497044",
+            "#80a159"
+          ]
+        },
+        {
+          "name": "pot",
+          "pixels": 434,
+          "maskHash": "a3184c73583d57907c719893f0b5074165145d0f4b6a9390b555250b4576f0ed",
+          "anchor": {
+            "x": 16,
+            "y": 53
+          },
+          "strictSeedUnambiguous": true,
+          "allowedColors": [
+            "#302f34",
+            "#4e3c33",
+            "#6e433c",
+            "#a5624a",
+            "#d38a62"
+          ]
+        },
+        {
+          "name": "flower",
+          "pixels": 52,
+          "maskHash": "250e8884d4512eb1fe0d8a9f7bdef19a287bf1e4a5453037ef9e7879489ad1b3",
+          "anchor": {
+            "x": 17,
+            "y": 12
+          },
+          "strictSeedUnambiguous": true,
+          "allowedColors": [
+            "#96536f",
+            "#d48ba1",
+            "#f0c2c3"
+          ]
+        }
+      ],
+      "labelLegend": {
+        "trellis": "#ed6f45",
+        "stem": "#41c1db",
+        "foliage": "#a7aab2",
+        "pot": "#de8bad",
+        "flower": "#956ad4"
+      }
+    }
+  ]
+}

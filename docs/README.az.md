@@ -40,6 +40,10 @@ Layihə menyusundan **Redaktə edilən layihəni saxla** seçərək `.spriteforg
 
 Mənbə kodundan başladıqda layihələr `data/studio.sqlite` faylında saxlanır. npm arxivindən quraşdırılmış versiya istifadəçinin ev qovluğunda `.spriteforge/studio.sqlite` faylından istifadə edir. Tarixçəni köçürmək üçün bütün yazan prosesləri dayandırın, bazanın yerləşdiyi qovluğu kopyalayın və `SPRITEFORGE_DB` dəyişənini yeni faylın tam yoluna yönəldin.
 
+## Layihədə vahid üslub
+
+[Misli Meşə profili](../sample/pro-style-world-f/style-profile.json) seçimli, orijinal nümunədir. **Palitra seçimləri → Daşına bilən üslub profili** bölməsində JSON-u seç, önizləməyə bax, **Yoxlanmış profili tətbiq et**. Eyni 42 rəng, 18 material tonu, 32px tile, native 1× piksel və yuxarı-sol işıq yeni resurslar üçün ortaq başlanğıcdır. Mövcud rəsmlər avtomatik dəyişmir; görünən material hissələrini Reference Studio-da seçib ayrıca redaktə etmək olar. [Üslub müqaviləsi və qəbul meyarları](PRO-STYLE-WORLD-F.az.md) · [Material diaqnostikasının faktiki nəticələri](STYLE-WORLD-F-MATERIAL-AUDIT.az.md).
+
 ## İlk resurs
 
 1. **Yarat → Müqayisə et** seçin. Eyni obyekt və toxum üçün altı üsluba baxın.
@@ -62,7 +66,12 @@ Yeni sadə giriş: **Hazırla → Seç → Redaktə et → Yoxla → İxrac et**
 
 **Resurs kitabxanası → Reference Studio** bölməsində PNG/JPEG-i aç, ölçünü və layihənin palitrasını seç. İstədiyin hissəni kətanda əl ilə seç, lazım gələrsə rəngə görə daralt və **Material tonları** ilə üç tonu dəyiş. Nəticəni önizlə, redaktə olunan surəti saxla və PNG + JSON ixrac et. Orijinal yerində qalır.
 
-**Piksel təsvirini təkmilləşdir:** dəqiq/təxmini grid bərpası, seçilən piksel qüsurlarının diaqnostikası və təmizlənməsi, bütün kadrlar üçün vahid adaptiv palitra (2–64 rəng). Əvvəl/sonra görüntüsü və RGBA/rəng fərqlərini yoxla, yalnız təsdiqlənmiş ayrıca redaktə olunan nüsxəni saxla. Orijinal dəyişmir, API açarı tələb olunmur. Bu alətlər semantik AI rəssamı deyil; qeyri-müəyyən grid-də imtina edilir. [İş axını və sınaqlar](PIXEL-ART-REFINEMENT.az.md).
+**Seç → Saxlanmış material maskaları** yolu mövcud maska studiyasının birbaşa girişidir. İşarələnmiş material hissələrində ortaq RGB sahəsi yalnız istifadəçinin açıq təsdiqi ilə aid edilir; qarışıq sahəni naməlum saxla. İzolyasiya edilmiş açıq qəfəs, tağ, pəncərə çərçivəsi kimi görünən yastı səthdə **Silueti və şəffaf boşluqları dəqiq saxla (sıxılma yoxdur)** rejimi bütün native texelləri və boşluqları qoruyur. Gizli və əyri həndəsə çıxarmır. [Ortaq sahə auditi](REFERENCE-SHARED-ISLAND-REVIEW-G.az.md) · [Siluet proyeksiyası](REFERENCE-PLANE-SILHOUETTE-G.az.md) · [Material tanıma sınağının limitləri](PRO-REFERENCE-MATERIAL-GENERALIZATION-G.az.md).
+
+
+**Nəzarətli forma seçimi:** cari əl seçiminin içində rəng ailəsindən asılı olmayan əlaqəli görünən formanı seçmək mümkündür; sərhədi istifadəçi yoxlayır. Tutulmuş hissəni yeni seçimlə əvəz etdikdə uğursuz düzəliş əvvəlki maskanı silmir. [Sınaq və məhdudiyyətlər](REFERENCE-ROI-SILHOUETTE-H.az.md).
+
+**Piksel təsvirini təkmilləşdir:** dəqiq/təxmini grid bərpası (fərqli tam ədəd X/Y böyütməsini ayrıca yoxla), seçilən piksel qüsurlarının diaqnostikası və təmizlənməsi, bütün kadrlar üçün vahid adaptiv palitra (2–64 rəng). Əvvəl/sonra görüntüsü və RGBA/rəng fərqlərini yoxla, yalnız təsdiqlənmiş ayrıca redaktə olunan nüsxəni saxla. Orijinal dəyişmir, API açarı tələb olunmur. Bu alətlər semantik AI rəssamı deyil; qeyri-müəyyən grid-də imtina edilir. [İş axını və sınaqlar](PIXEL-ART-REFINEMENT.az.md).
 
 ![Əczaxana rəfi, yoxlanmış taxta və şüşə qatları](images/native/reference-material-parts.png)
 

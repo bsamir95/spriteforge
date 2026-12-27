@@ -1,0 +1,398 @@
+[
+  {
+    "name": "spinning-wheel",
+    "sourceSha256": "45df30ae91b0f18830bc66e76b7f16a494e4017d18f3c1f8f72632a43a7a850c",
+    "size": [
+      1312,
+      1199
+    ],
+    "canvas": [
+      56,
+      56
+    ],
+    "crop": [
+      916,
+      1116
+    ],
+    "fitted": [
+      43,
+      52
+    ],
+    "legacyActualApiExact": true,
+    "detailSwatchOutputCounts": {
+      "#e3cea0": [
+        3,
+        3,
+        4
+      ],
+      "#f1e1bf": [
+        3,
+        3,
+        3
+      ]
+    },
+    "isolated8NeighborPixels": [
+      315,
+      303,
+      301
+    ],
+    "majority": {
+      "method": "area-vote",
+      "silhouette": "legacy-nearest-binary-alpha",
+      "changedColorPixels": 48,
+      "detailPromotions": 0,
+      "detailConflicts": 0,
+      "detailUnrepresentedCells": 0,
+      "ambiguousCells": 726,
+      "centerDetailPreserved": 0,
+      "detailColors": [],
+      "nearestCoverageLoss": 626721540,
+      "outputCoverageLoss": 605370836,
+      "visibleArea": 1120375372,
+      "visibleCells": 1158,
+      "detailEvidenceCells": 0,
+      "nearestCoverageLossFraction": 0.5593853235824252,
+      "outputCoverageLossFraction": 0.5403285819460159
+    },
+    "details": {
+      "method": "area-vote",
+      "silhouette": "legacy-nearest-binary-alpha",
+      "changedColorPixels": 49,
+      "detailPromotions": 1,
+      "detailConflicts": 7,
+      "detailUnrepresentedCells": 7,
+      "ambiguousCells": 726,
+      "centerDetailPreserved": 6,
+      "detailColors": [
+        "#e3cea0",
+        "#f1e1bf"
+      ],
+      "nearestCoverageLoss": 626721540,
+      "outputCoverageLoss": 605367912,
+      "visibleArea": 1120375372,
+      "visibleCells": 1158,
+      "detailEvidenceCells": 10,
+      "nearestCoverageLossFraction": 0.5593853235824252,
+      "outputCoverageLossFraction": 0.5403259721064272
+    },
+    "alphaExact": true
+  },
+  {
+    "name": "greenhouse",
+    "sourceSha256": "bf45e27e3a02997f4ed157051672a2edca45d04a03bd52aca45d17aba238884a",
+    "size": [
+      1322,
+      1190
+    ],
+    "canvas": [
+      80,
+      72
+    ],
+    "crop": [
+      1123,
+      1181
+    ],
+    "fitted": [
+      65,
+      68
+    ],
+    "legacyActualApiExact": true,
+    "detailSwatchOutputCounts": {
+      "#c0d4d0": [
+        34,
+        34,
+        44
+      ],
+      "#eef0df": [
+        0,
+        0,
+        0
+      ]
+    },
+    "isolated8NeighborPixels": [
+      870,
+      826,
+      827
+    ],
+    "majority": {
+      "method": "area-vote",
+      "silhouette": "legacy-nearest-binary-alpha",
+      "changedColorPixels": 112,
+      "detailPromotions": 0,
+      "detailConflicts": 0,
+      "detailUnrepresentedCells": 0,
+      "ambiguousCells": 2106,
+      "centerDetailPreserved": 0,
+      "detailColors": [],
+      "nearestCoverageLoss": 2409559172,
+      "outputCoverageLoss": 2342401321,
+      "visibleArea": 4049883488,
+      "visibleCells": 3086,
+      "detailEvidenceCells": 0,
+      "nearestCoverageLossFraction": 0.5949699983072698,
+      "outputCoverageLossFraction": 0.5783873358185854
+    },
+    "details": {
+      "method": "area-vote",
+      "silhouette": "legacy-nearest-binary-alpha",
+      "changedColorPixels": 121,
+      "detailPromotions": 10,
+      "detailConflicts": 0,
+      "detailUnrepresentedCells": 24,
+      "ambiguousCells": 2106,
+      "centerDetailPreserved": 34,
+      "detailColors": [
+        "#c0d4d0",
+        "#eef0df"
+      ],
+      "nearestCoverageLoss": 2409559172,
+      "outputCoverageLoss": 2343965331,
+      "visibleArea": 4049883488,
+      "visibleCells": 3086,
+      "detailEvidenceCells": 63,
+      "nearestCoverageLossFraction": 0.5949699983072698,
+      "outputCoverageLossFraction": 0.5787735222371908
+    },
+    "alphaExact": true
+  },
+  {
+    "name": "survey-gauge",
+    "sourceSha256": "be12f2a51ae669d2c1a0e236e582d20df63a903e71dc75a83e1d9810da925fc3",
+    "size": [
+      48,
+      44
+    ],
+    "canvas": [
+      32,
+      32
+    ],
+    "crop": [
+      39,
+      30
+    ],
+    "fitted": [
+      28,
+      22
+    ],
+    "legacyActualApiExact": true,
+    "detailSwatchOutputCounts": {
+      "#e3c264": [
+        0,
+        0,
+        2
+      ],
+      "#cf6786": [
+        0,
+        0,
+        1
+      ]
+    },
+    "isolated8NeighborPixels": [
+      0,
+      2,
+      3
+    ],
+    "majority": {
+      "method": "area-vote",
+      "silhouette": "legacy-nearest-binary-alpha",
+      "changedColorPixels": 6,
+      "detailPromotions": 0,
+      "detailConflicts": 0,
+      "detailUnrepresentedCells": 0,
+      "ambiguousCells": 41,
+      "centerDetailPreserved": 0,
+      "detailColors": [],
+      "nearestCoverageLoss": 116320,
+      "outputCoverageLoss": 114224,
+      "visibleArea": 699848,
+      "visibleCells": 601,
+      "detailEvidenceCells": 0,
+      "nearestCoverageLossFraction": 0.1662075193470582,
+      "outputCoverageLossFraction": 0.16321258330380312
+    },
+    "details": {
+      "method": "area-vote",
+      "silhouette": "legacy-nearest-binary-alpha",
+      "changedColorPixels": 9,
+      "detailPromotions": 3,
+      "detailConflicts": 0,
+      "detailUnrepresentedCells": 1,
+      "ambiguousCells": 41,
+      "centerDetailPreserved": 0,
+      "detailColors": [
+        "#e3c264",
+        "#cf6786"
+      ],
+      "nearestCoverageLoss": 116320,
+      "outputCoverageLoss": 116358,
+      "visibleArea": 699848,
+      "visibleCells": 601,
+      "detailEvidenceCells": 4,
+      "nearestCoverageLossFraction": 0.1662075193470582,
+      "outputCoverageLossFraction": 0.16626181685165922
+    },
+    "alphaExact": true
+  },
+  {
+    "name": "apiary",
+    "sourceSha256": "95c663b47f1940f0a918067ba419bf3c3cd97426573fc53834b98312bd99afb1",
+    "size": [
+      1261,
+      1247
+    ],
+    "canvas": [
+      48,
+      48
+    ],
+    "crop": [
+      773,
+      1093
+    ],
+    "fitted": [
+      31,
+      44
+    ],
+    "legacyActualApiExact": true,
+    "detailSwatchOutputCounts": {
+      "#cf874a": [
+        11,
+        11,
+        20
+      ],
+      "#e2b765": [
+        0,
+        0,
+        4
+      ],
+      "#f1cba0": [
+        0,
+        0,
+        0
+      ]
+    },
+    "isolated8NeighborPixels": [
+      161,
+      156,
+      155
+    ],
+    "majority": {
+      "method": "area-vote",
+      "silhouette": "legacy-nearest-binary-alpha",
+      "changedColorPixels": 30,
+      "detailPromotions": 0,
+      "detailConflicts": 0,
+      "detailUnrepresentedCells": 0,
+      "ambiguousCells": 474,
+      "centerDetailPreserved": 0,
+      "detailColors": [],
+      "nearestCoverageLoss": 348164568,
+      "outputCoverageLoss": 339849417,
+      "visibleArea": 660133838,
+      "visibleCells": 798,
+      "detailEvidenceCells": 0,
+      "nearestCoverageLossFraction": 0.5274151209318859,
+      "outputCoverageLossFraction": 0.5148189616057828
+    },
+    "details": {
+      "method": "area-vote",
+      "silhouette": "legacy-nearest-binary-alpha",
+      "changedColorPixels": 43,
+      "detailPromotions": 13,
+      "detailConflicts": 7,
+      "detailUnrepresentedCells": 6,
+      "ambiguousCells": 474,
+      "centerDetailPreserved": 11,
+      "detailColors": [
+        "#cf874a",
+        "#e2b765",
+        "#f1cba0"
+      ],
+      "nearestCoverageLoss": 348164568,
+      "outputCoverageLoss": 340147406,
+      "visibleArea": 660133838,
+      "visibleCells": 798,
+      "detailEvidenceCells": 30,
+      "nearestCoverageLossFraction": 0.5274151209318859,
+      "outputCoverageLossFraction": 0.515270368552142
+    },
+    "alphaExact": true
+  },
+  {
+    "name": "clock",
+    "sourceSha256": "d2b59edb50642c54f8a806bc018f56713bf9363e1cf7897cdf6023ad64b3022d",
+    "size": [
+      420,
+      500
+    ],
+    "canvas": [
+      48,
+      64
+    ],
+    "crop": [
+      271,
+      419
+    ],
+    "fitted": [
+      39,
+      60
+    ],
+    "legacyActualApiExact": true,
+    "detailSwatchOutputCounts": {
+      "#232932": [
+        11,
+        11,
+        18
+      ],
+      "#e2b765": [
+        147,
+        150,
+        231
+      ]
+    },
+    "isolated8NeighborPixels": [
+      84,
+      74,
+      64
+    ],
+    "majority": {
+      "method": "area-vote",
+      "silhouette": "legacy-nearest-binary-alpha",
+      "changedColorPixels": 17,
+      "detailPromotions": 0,
+      "detailConflicts": 0,
+      "detailUnrepresentedCells": 0,
+      "ambiguousCells": 179,
+      "centerDetailPreserved": 0,
+      "detailColors": [],
+      "nearestCoverageLoss": 41965877,
+      "outputCoverageLoss": 41034896,
+      "visibleArea": 229192435,
+      "visibleCells": 2040,
+      "detailEvidenceCells": 0,
+      "nearestCoverageLossFraction": 0.1831032381151673,
+      "outputCoverageLossFraction": 0.17904123231641567
+    },
+    "details": {
+      "method": "area-vote",
+      "silhouette": "legacy-nearest-binary-alpha",
+      "changedColorPixels": 104,
+      "detailPromotions": 88,
+      "detailConflicts": 0,
+      "detailUnrepresentedCells": 14,
+      "ambiguousCells": 179,
+      "centerDetailPreserved": 158,
+      "detailColors": [
+        "#232932",
+        "#e2b765"
+      ],
+      "nearestCoverageLoss": 41965877,
+      "outputCoverageLoss": 42901543,
+      "visibleArea": 229192435,
+      "visibleCells": 2040,
+      "detailEvidenceCells": 263,
+      "nearestCoverageLossFraction": 0.1831032381151673,
+      "outputCoverageLossFraction": 0.18718568525178417
+    },
+    "alphaExact": true
+  }
+]

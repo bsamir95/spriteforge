@@ -1,0 +1,709 @@
+{
+  "scope": "Synthetic technical counterexample only, not native art score",
+  "profile": {
+    "profileSha256": "09298561d79b56d08948ae548b61d9b761516d4becf09097a00cf50e0a3d0bdc",
+    "paletteColors": 42,
+    "roles": [
+      {
+        "name": "bark",
+        "colors": [
+          "#302b2b",
+          "#514036",
+          "#79563f",
+          "#ad7950"
+        ],
+        "lightness": [
+          0.294452,
+          0.386595,
+          0.484581,
+          0.619732
+        ]
+      },
+      {
+        "name": "brick",
+        "colors": [
+          "#4e3336",
+          "#794441",
+          "#ac6550",
+          "#d18a65"
+        ],
+        "lightness": [
+          0.353949,
+          0.449638,
+          0.581371,
+          0.697399
+        ]
+      },
+      {
+        "name": "ceramic",
+        "colors": [
+          "#4e3336",
+          "#794441",
+          "#ac6550",
+          "#d18a65"
+        ],
+        "lightness": [
+          0.353949,
+          0.449638,
+          0.581371,
+          0.697399
+        ]
+      },
+      {
+        "name": "fabric",
+        "colors": [
+          "#33374b",
+          "#4d556c",
+          "#6c8390",
+          "#adc3c1"
+        ],
+        "lightness": [
+          0.341739,
+          0.451637,
+          0.596402,
+          0.799974
+        ]
+      },
+      {
+        "name": "glass",
+        "colors": [
+          "#294a57",
+          "#3c7080",
+          "#6a9ba0",
+          "#b2d1c2"
+        ],
+        "lightness": [
+          0.389504,
+          0.51556,
+          0.65651,
+          0.833639
+        ]
+      },
+      {
+        "name": "grass",
+        "colors": [
+          "#334b36",
+          "#49633b",
+          "#67804a",
+          "#8c9d59"
+        ],
+        "lightness": [
+          0.386463,
+          0.467819,
+          0.566373,
+          0.666435
+        ]
+      },
+      {
+        "name": "ice",
+        "colors": [
+          "#3c7080",
+          "#6a9ba0",
+          "#b2d1c2",
+          "#eef0df"
+        ],
+        "lightness": [
+          0.51556,
+          0.65651,
+          0.833639,
+          0.949021
+        ]
+      },
+      {
+        "name": "leather",
+        "colors": [
+          "#302b2b",
+          "#514036",
+          "#79563f",
+          "#ad7950"
+        ],
+        "lightness": [
+          0.294452,
+          0.386595,
+          0.484581,
+          0.619732
+        ]
+      },
+      {
+        "name": "leaves",
+        "colors": [
+          "#283f36",
+          "#405d3b",
+          "#638044",
+          "#90a35a"
+        ],
+        "lightness": [
+          0.345442,
+          0.445593,
+          0.562433,
+          0.683576
+        ]
+      },
+      {
+        "name": "marble",
+        "colors": [
+          "#52575c",
+          "#7b8080",
+          "#aaac9c",
+          "#eef0df"
+        ],
+        "lightness": [
+          0.454064,
+          0.595643,
+          0.738259,
+          0.949021
+        ]
+      },
+      {
+        "name": "metal",
+        "colors": [
+          "#373b40",
+          "#52575c",
+          "#7b8080",
+          "#aaac9c"
+        ],
+        "lightness": [
+          0.350419,
+          0.454064,
+          0.595643,
+          0.738259
+        ]
+      },
+      {
+        "name": "mud",
+        "colors": [
+          "#302b2b",
+          "#514036",
+          "#79563f",
+          "#ad7950"
+        ],
+        "lightness": [
+          0.294452,
+          0.386595,
+          0.484581,
+          0.619732
+        ]
+      },
+      {
+        "name": "sand",
+        "colors": [
+          "#79563f",
+          "#ad7950",
+          "#d2a36a",
+          "#e3cea0"
+        ],
+        "lightness": [
+          0.484581,
+          0.619732,
+          0.746405,
+          0.857574
+        ]
+      },
+      {
+        "name": "snow",
+        "colors": [
+          "#64798a",
+          "#92a9b1",
+          "#c0d4d0",
+          "#eef0df"
+        ],
+        "lightness": [
+          0.565441,
+          0.719747,
+          0.853766,
+          0.949021
+        ]
+      },
+      {
+        "name": "soil",
+        "colors": [
+          "#514036",
+          "#79563f",
+          "#ad7950",
+          "#d2a36a"
+        ],
+        "lightness": [
+          0.386595,
+          0.484581,
+          0.619732,
+          0.746405
+        ]
+      },
+      {
+        "name": "stone",
+        "colors": [
+          "#373b40",
+          "#52575c",
+          "#7b8080",
+          "#aaac9c"
+        ],
+        "lightness": [
+          0.350419,
+          0.454064,
+          0.595643,
+          0.738259
+        ]
+      },
+      {
+        "name": "water",
+        "colors": [
+          "#294a57",
+          "#3c7080",
+          "#6a9ba0",
+          "#b2d1c2"
+        ],
+        "lightness": [
+          0.389504,
+          0.51556,
+          0.65651,
+          0.833639
+        ]
+      },
+      {
+        "name": "wood",
+        "colors": [
+          "#514036",
+          "#79563f",
+          "#ad7950",
+          "#d2a36a"
+        ],
+        "lightness": [
+          0.386595,
+          0.484581,
+          0.619732,
+          0.746405
+        ]
+      }
+    ]
+  },
+  "globalPaletteStatus": "match",
+  "globalPaletteOutsidePixels": 0,
+  "materialAudit": {
+    "scope": "Explicit reviewed layer material palette, not classifier, composite, raw concealed/clipped pixel audit, or art score",
+    "profile": {
+      "profileSha256": "09298561d79b56d08948ae548b61d9b761516d4becf09097a00cf50e0a3d0bdc",
+      "paletteColors": 42,
+      "roles": [
+        {
+          "name": "bark",
+          "colors": [
+            "#302b2b",
+            "#514036",
+            "#79563f",
+            "#ad7950"
+          ],
+          "lightness": [
+            0.294452,
+            0.386595,
+            0.484581,
+            0.619732
+          ]
+        },
+        {
+          "name": "brick",
+          "colors": [
+            "#4e3336",
+            "#794441",
+            "#ac6550",
+            "#d18a65"
+          ],
+          "lightness": [
+            0.353949,
+            0.449638,
+            0.581371,
+            0.697399
+          ]
+        },
+        {
+          "name": "ceramic",
+          "colors": [
+            "#4e3336",
+            "#794441",
+            "#ac6550",
+            "#d18a65"
+          ],
+          "lightness": [
+            0.353949,
+            0.449638,
+            0.581371,
+            0.697399
+          ]
+        },
+        {
+          "name": "fabric",
+          "colors": [
+            "#33374b",
+            "#4d556c",
+            "#6c8390",
+            "#adc3c1"
+          ],
+          "lightness": [
+            0.341739,
+            0.451637,
+            0.596402,
+            0.799974
+          ]
+        },
+        {
+          "name": "glass",
+          "colors": [
+            "#294a57",
+            "#3c7080",
+            "#6a9ba0",
+            "#b2d1c2"
+          ],
+          "lightness": [
+            0.389504,
+            0.51556,
+            0.65651,
+            0.833639
+          ]
+        },
+        {
+          "name": "grass",
+          "colors": [
+            "#334b36",
+            "#49633b",
+            "#67804a",
+            "#8c9d59"
+          ],
+          "lightness": [
+            0.386463,
+            0.467819,
+            0.566373,
+            0.666435
+          ]
+        },
+        {
+          "name": "ice",
+          "colors": [
+            "#3c7080",
+            "#6a9ba0",
+            "#b2d1c2",
+            "#eef0df"
+          ],
+          "lightness": [
+            0.51556,
+            0.65651,
+            0.833639,
+            0.949021
+          ]
+        },
+        {
+          "name": "leather",
+          "colors": [
+            "#302b2b",
+            "#514036",
+            "#79563f",
+            "#ad7950"
+          ],
+          "lightness": [
+            0.294452,
+            0.386595,
+            0.484581,
+            0.619732
+          ]
+        },
+        {
+          "name": "leaves",
+          "colors": [
+            "#283f36",
+            "#405d3b",
+            "#638044",
+            "#90a35a"
+          ],
+          "lightness": [
+            0.345442,
+            0.445593,
+            0.562433,
+            0.683576
+          ]
+        },
+        {
+          "name": "marble",
+          "colors": [
+            "#52575c",
+            "#7b8080",
+            "#aaac9c",
+            "#eef0df"
+          ],
+          "lightness": [
+            0.454064,
+            0.595643,
+            0.738259,
+            0.949021
+          ]
+        },
+        {
+          "name": "metal",
+          "colors": [
+            "#373b40",
+            "#52575c",
+            "#7b8080",
+            "#aaac9c"
+          ],
+          "lightness": [
+            0.350419,
+            0.454064,
+            0.595643,
+            0.738259
+          ]
+        },
+        {
+          "name": "mud",
+          "colors": [
+            "#302b2b",
+            "#514036",
+            "#79563f",
+            "#ad7950"
+          ],
+          "lightness": [
+            0.294452,
+            0.386595,
+            0.484581,
+            0.619732
+          ]
+        },
+        {
+          "name": "sand",
+          "colors": [
+            "#79563f",
+            "#ad7950",
+            "#d2a36a",
+            "#e3cea0"
+          ],
+          "lightness": [
+            0.484581,
+            0.619732,
+            0.746405,
+            0.857574
+          ]
+        },
+        {
+          "name": "snow",
+          "colors": [
+            "#64798a",
+            "#92a9b1",
+            "#c0d4d0",
+            "#eef0df"
+          ],
+          "lightness": [
+            0.565441,
+            0.719747,
+            0.853766,
+            0.949021
+          ]
+        },
+        {
+          "name": "soil",
+          "colors": [
+            "#514036",
+            "#79563f",
+            "#ad7950",
+            "#d2a36a"
+          ],
+          "lightness": [
+            0.386595,
+            0.484581,
+            0.619732,
+            0.746405
+          ]
+        },
+        {
+          "name": "stone",
+          "colors": [
+            "#373b40",
+            "#52575c",
+            "#7b8080",
+            "#aaac9c"
+          ],
+          "lightness": [
+            0.350419,
+            0.454064,
+            0.595643,
+            0.738259
+          ]
+        },
+        {
+          "name": "water",
+          "colors": [
+            "#294a57",
+            "#3c7080",
+            "#6a9ba0",
+            "#b2d1c2"
+          ],
+          "lightness": [
+            0.389504,
+            0.51556,
+            0.65651,
+            0.833639
+          ]
+        },
+        {
+          "name": "wood",
+          "colors": [
+            "#514036",
+            "#79563f",
+            "#ad7950",
+            "#d2a36a"
+          ],
+          "lightness": [
+            0.386595,
+            0.484581,
+            0.619732,
+            0.746405
+          ]
+        }
+      ]
+    },
+    "reviewedVersion": 18,
+    "coverage": [
+      {
+        "assetId": "156d3eaf-c82",
+        "layerId": "c8358cc5-863",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1
+      },
+      {
+        "assetId": "156d3eaf-c82",
+        "layerId": "8174b422-89c",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1
+      },
+      {
+        "assetId": "156d3eaf-c82",
+        "layerId": "e3214541-051",
+        "frames": [
+          0
+        ],
+        "totalFrames": 1
+      }
+    ],
+    "summary": {
+      "assetCount": 1,
+      "layerFrames": 3,
+      "nativeCanvasPixels": 768,
+      "visible": 11,
+      "opaque": 11,
+      "partial": 0,
+      "rolePixels": 8,
+      "accentPixels": 1,
+      "outsideRole": 2,
+      "outsideGlobal": 1,
+      "mismatchRows": 2,
+      "emptyRows": 0,
+      "hiddenLayerRows": 1,
+      "authoredFrameHashExact": 0,
+      "authoredRecipeRows": 0,
+      "outsideAuthored": 0,
+      "explicitEffectRows": 0,
+      "explicitSpecialRoleRows": 0,
+      "materialBodyRows": 3,
+      "materialBodyVisible": 11,
+      "materialBodyOutsideRole": 2,
+      "effectVisible": 0
+    },
+    "rows": [
+      {
+        "assetId": "156d3eaf-c82",
+        "assetName": "Controlled material assignment",
+        "layerId": "c8358cc5-863",
+        "layerName": "Stone roof",
+        "frame": 0,
+        "layerVisible": true,
+        "layerOpacity": 1,
+        "frameOpacity": 1,
+        "declaredRoles": [
+          "stone"
+        ],
+        "declaredAccents": [],
+        "scope": "isolated placed layer PNG, masks/pose applied; visibility and opacity ignored by renderer; not raw source or composite",
+        "pngSha256": "22c1c06494bfa610bf4c50101cbcf7cebc2c0e4af27e6f6a3d526eeaa6a5057f",
+        "rgbaSha256": "f4e029fe5ba0d973af68fe96852e6885a83a11aaddcbee124f57b919eea17b19",
+        "visible": 4,
+        "opaque": 4,
+        "partial": 0,
+        "uniqueRGB": 4,
+        "rolePixels": 4,
+        "accentPixels": 0,
+        "outsideGlobal": 0,
+        "outsideRole": 0,
+        "outsideRoleColors": [],
+        "verdict": "role-match"
+      },
+      {
+        "assetId": "156d3eaf-c82",
+        "assetName": "Controlled material assignment",
+        "layerId": "8174b422-89c",
+        "layerName": "Snow role",
+        "frame": 0,
+        "layerVisible": true,
+        "layerOpacity": 1,
+        "frameOpacity": 1,
+        "declaredRoles": [
+          "snow"
+        ],
+        "declaredAccents": [
+          "#232932"
+        ],
+        "scope": "isolated placed layer PNG, masks/pose applied; visibility and opacity ignored by renderer; not raw source or composite",
+        "pngSha256": "e8cfff1145ef560744f003a3d088a7c5641ac1b4ccddf27e29dc4aef53773f55",
+        "rgbaSha256": "12954a7d1dfe926c60e57a420fef29b1b10063a138eca334689a6751b203992a",
+        "visible": 6,
+        "opaque": 6,
+        "partial": 0,
+        "uniqueRGB": 6,
+        "rolePixels": 4,
+        "accentPixels": 1,
+        "outsideGlobal": 0,
+        "outsideRole": 1,
+        "outsideRoleColors": [
+          {
+            "color": "#ad7950",
+            "pixels": 1
+          }
+        ],
+        "verdict": "role-mismatch"
+      },
+      {
+        "assetId": "156d3eaf-c82",
+        "assetName": "Controlled material assignment",
+        "layerId": "e3214541-051",
+        "layerName": "Old hidden guide",
+        "frame": 0,
+        "layerVisible": false,
+        "layerOpacity": 1,
+        "frameOpacity": 1,
+        "declaredRoles": [
+          "wood"
+        ],
+        "declaredAccents": [],
+        "scope": "isolated placed layer PNG, masks/pose applied; visibility and opacity ignored by renderer; not raw source or composite",
+        "pngSha256": "8aa4e18d6855701b8e53550cdc62690c605d8724593bb77a485d5b4e236a8b2d",
+        "rgbaSha256": "e049baaa791f434acdc28026c256e2b5b2a9fb706fecb742fa71a1caa986b48e",
+        "visible": 1,
+        "opaque": 1,
+        "partial": 0,
+        "uniqueRGB": 1,
+        "rolePixels": 0,
+        "accentPixels": 0,
+        "outsideGlobal": 1,
+        "outsideRole": 1,
+        "outsideRoleColors": [
+          {
+            "color": "#ff00ff",
+            "pixels": 1
+          }
+        ],
+        "verdict": "role-mismatch"
+      }
+    ]
+  },
+  "originalLayerAndCompositeHashesExact": true,
+  "portableLayerRowsExact": true,
+  "transport": "SDK, actual CLI, compact lean MCP"
+}

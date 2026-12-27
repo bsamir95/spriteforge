@@ -1,3 +1,5 @@
+import { assetMatches } from './asset-search.js'
+import { renderAssetCards } from './asset-library.js'
 import {supportsMaterialBrushStudio} from './material-brush-studio.js'
 import { supportsModularSpan } from './modular-span-panel.js'
 import { openReferenceWindow } from './reference-window.js'
@@ -54,6 +56,8 @@ export const s = {
   tabs: linked ? [linked] : ['cottage', 'oak', 'campfire'],
   layer: null,
   frame: 0,
+  rasterClipboard: null,
+  rasterCopyNonce: 0,
   frameSelection: new Set(),
   frameSelectionMode: false,
   frameAnchor: null,
@@ -147,7 +151,7 @@ async function applyChange(tool, args, open, msg) {
 }
 export function select(id) {
   stop()
-  if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+  if (drag?.tool === 'rig-joint' || drag?.tool === 'move') cancelCanvasDrag()
   s.rigEdit = false
   s.rigSelection = null
   s.rigOperation = 'move'
@@ -170,6 +174,7 @@ export async function load() {
   let ticket = ++loading
   let r = await api('workspace.inspect')
   if (ticket !== loading) return
+  if (playing && (r.version !== s.version || r.result.id !== s.projectId)) stop()
   s.p = r.result
   s.version = r.version
   s.tabs = s.tabs.filter((id) => s.p.assets.some((a) => a.id === id))
@@ -181,17 +186,20 @@ export async function load() {
   drawUI()
 }
 export async function switchProject(id) {
+  stop()
   if (params.has('project') || params.has('compare')) {
     history.replaceState(null, '', location.pathname)
     for (const k of ['project', 'asset', 'compare', 'kind']) params.delete(k)
   }
   remember('project', id)
   s.renderStyle = null
-  if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+  if (drag?.tool === 'rig-joint' || drag?.tool === 'move') cancelCanvasDrag()
   s.rigEdit = false
   s.rigSelection = null
   s.rigOperation = 'move'
   s.rigChain = null
+  s.rasterClipboard = null
+  ++s.rasterCopyNonce
   s.projectId = id
   s.tabs = []
   s.id = null
@@ -263,29 +271,38 @@ export function drawUI() {
     <button data-do="history">${I('cloud-check')}${esc(t('Saved locally'))}</button>${line}${B('toggleright', 'panel-right', 'Toggle inspector')}`
   icons()
 }
+let assetFilterMarkup
 function renderAssets() {
   let p = s.p
-  $('#filter').innerHTML =
+  const filter = $('#filter')
+  const filterMarkup =
     `<button data-do="filter"><span class="cut">${esc(t(s.filter))}</span>${I('chevron-down')}</button>${grow}${B('thumbs', 'layout-grid', 'Grid view', s.list ? '' : 'selected')}${B('list', 'list', 'List view', s.list ? 'selected' : '')}`
-  let items = p.assets.filter(
+  if (filterMarkup !== assetFilterMarkup) {
+    const focused = filter.contains(document.activeElement) ? document.activeElement.dataset.do : null
+    filter.innerHTML = filterMarkup
+    assetFilterMarkup = filterMarkup
+    if (focused) [...filter.querySelectorAll('button')].find(button => button.dataset.do === focused)?.focus({ preventScroll:true })
+  }
+  const inScope = p.assets.filter(
     (a) =>
-      (s.filter === 'All assets'
+      s.filter === 'All assets'
         ? a.status !== 'Archived'
         : s.filter === 'Favorites'
           ? a.favorite
           : s.filter === 'Archived'
             ? a.status === 'Archived'
-            : a.category === s.filter) &&
-      [a.name, a.category, ...a.tags].join(' ').toLowerCase().includes(s.query.toLowerCase()),
+            : a.category === s.filter,
   )
-  $('#assets').className = s.list ? 'list' : ''
-  $('#assets').innerHTML =
-    items
-      .map(
-        (a) =>
-          `<div class="asset ${a.id === s.id ? 'selected' : ''}" draggable="true" tabindex="0" data-id="${a.id}" data-do="open:${a.id}" title="${esc(a.name)} · ${a.width} × ${a.height}"><div class="thumb"><img loading="lazy" draggable="false" src="${preview(a.id)}" alt="">${B('favorite:' + a.id, 'star', 'Favorite', 'tiny star ' + (a.favorite ? 'on' : ''))}</div><span class="cut">${esc(a.name)}</span></div>`,
-      )
-      .join('') || `<small style="grid-column:1/-1;text-align:center">${esc(t('No assets found'))}</small>`
+  const items = inScope.filter(a => assetMatches(a, s.query, t(a.category)))
+  const count = t('{visible} of {total} assets', {visible:items.length,total:inScope.length})
+  if ($('#asset-search-count').textContent !== count) $('#asset-search-count').textContent = count
+  const container = $('#assets')
+  if (container.classList.contains('list') !== !!s.list) container.classList.toggle('list', !!s.list)
+  renderAssetCards(container, {
+    projectId: p.id, assets: p.assets, items, selectedId: s.id, preview,
+    favoriteLabel: t('Favorite'), emptyLabel: t('No assets found'),
+    makeStar: () => lucide.createElement(lucide.Star, { class:'lucide lucide-star', 'aria-hidden':'true' }),
+  })
 }
 const inkLabels={normal:'Normal ink', 'alpha-lock':'Alpha-lock ink', 'shade-ramp':'Shade-ramp ink'}
 function options() {
@@ -442,7 +459,7 @@ function dock() {
   $('#dock').className = s.fold ? 'folded' : ''
   if (s.mode === 'animation') {
     $('#dock').innerHTML =
-      `<div class="row">${B('play', playing ? 'pause' : 'play', 'Play / pause', 'accent')}<strong>${esc(t('Timeline'))}</strong>${B('prev', 'skip-back', 'Previous frame')}<span id="frameNo">${s.frame + 1} / ${a.frames.length}</span>${B('next', 'skip-forward', 'Next frame')}${B('time', 'timer', 'Frame settings', '', a.frames[s.frame].duration + ' ms')}${grow}${B('directionBoard', 'grid-2x2', 'Animation preview board')}${B('onion', 'layers', 'Onion skin', s.onion ? 'active' : '')}${B('onionSettings', 'settings-2', 'Onion skin settings')}${B('tracks', 'rows-3', 'Layer tracks', s.tracks ? 'active' : '')}${B('keyframe', 'diamond', 'Edit keyframe')}${B('timelineMenu', 'ellipsis', 'Timeline tools')}${B('ping', 'repeat', 'Ping-pong', s.ping ? 'active' : '')}${B('loop', 'wand-sparkles', 'Create loop', '', 'Loop')}${B('delFrame', 'trash-2', 'Delete frame')}</div>
+      `<div class="row">${B('play', playing ? 'pause' : 'play', 'Play / pause', 'accent')}<strong>${esc(t('Timeline'))}</strong>${B('prev', 'skip-back', 'Previous frame')}<span id="frameNo">${playing?.noVisible ? '—' : s.frame + 1} / ${a.frames.length}</span><span id="playbackStatus" role="status">${playing?.waiting ? esc(t('Buffering animation frame…')) : ''}</span>${B('next', 'skip-forward', 'Next frame')}${B('time', 'timer', 'Frame settings', '', a.frames[s.frame].duration + ' ms')}${grow}${B('directionBoard', 'grid-2x2', 'Animation preview board')}${B('onion', 'layers', 'Onion skin', s.onion ? 'active' : '')}${B('onionSettings', 'settings-2', 'Onion skin settings')}${B('tracks', 'rows-3', 'Layer tracks', s.tracks ? 'active' : '')}${B('keyframe', 'diamond', 'Edit keyframe')}${B('timelineMenu', 'ellipsis', 'Timeline tools')}${B('ping', 'repeat', 'Ping-pong', s.ping ? 'active' : '')}${B('loop', 'wand-sparkles', 'Create loop', '', 'Loop')}${B('delFrame', 'trash-2', 'Delete frame')}</div>
     <div class="row timeline-selection-controls">
       <label class="timeline-rate">${esc(t('Preview speed'))}
         <select id="playbackRate" aria-label="${esc(t('Preview speed'))}">${playbackRates.map((rate) =>
@@ -486,7 +503,7 @@ function dock() {
       $('#dock .timeline-selection-controls').after(controls)
       $('#rigOperation').value = operation
       $('#rigOperation').onchange = ({target}) => {
-        if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+        if (drag?.tool === 'rig-joint' || drag?.tool === 'move') cancelCanvasDrag()
         s.rigOperation = target.value
         dock()
         layout()
@@ -494,13 +511,13 @@ function dock() {
         icons()
       }
       $('#rigBone').onchange = ({ target }) => {
-        if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+        if (drag?.tool === 'rig-joint' || drag?.tool === 'move') cancelCanvasDrag()
         s.rigSelection = target.value ? { assetId: a.id, boneId: target.value } : null
         refreshRigControls(a)
         renderSkeletonOverlay(a)
       }
       if ($('#rigChain')) $('#rigChain').onchange = ({ target }) => {
-        if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+        if (drag?.tool === 'rig-joint' || drag?.tool === 'move') cancelCanvasDrag()
         s.rigChain = target.value ? { assetId: a.id, chainId: target.value } : null
         refreshRigControls(a)
         renderSkeletonOverlay(a)
@@ -620,7 +637,7 @@ function showImage(url, canvas, alpha = 1) {
     const ctx = canvas.getContext('2d')
     ctx.globalAlpha = alpha
     ctx.drawImage(img, 0, 0)
-    canvas.dataset.ready = url
+    canvas.dataset.ready = canvas.dataset.presented = url
   }
   img.onerror = () => {
     if (pendingPreview.get(canvas) === img) pendingPreview.delete(canvas)
@@ -780,6 +797,9 @@ function renderSkeletonOverlay(a, proposed, proposedFrame, invalid = false) {
   }
 }
 function renderImage() {
+  $('#canvas').style.visibility = ''
+  delete $('#overlay').dataset.movePreview
+  $('#board').removeAttribute('aria-busy')
   const a = asset()
   if (!a) return
   mirrorGuides.render()
@@ -796,12 +816,25 @@ function renderImage() {
 }
 
 function stop() {
-  clearTimeout(playing)
-  playing = null
+  clearTimeout(playbackTimer?.id)
   playbackTimer = null
+  if (playing?.pending?.image) {
+    const { image } = playing.pending
+    image.onload = image.onerror = null
+    if (playing.pending.state === 'loading') image.removeAttribute('src')
+  }
+  playing = null
+  const status = $('#playbackStatus')
+  if (status) status.textContent = ''
 }
 export function setFrame(i, refresh = true, position = null) {
-  if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+  stop()
+  return setVisibleFrame(i, refresh, position)
+}
+// A playback caller may update the timeline only after its frame raster has
+// been drawn. Manual navigation still requests its own preview as before.
+function setVisibleFrame(i, refresh = true, position = null) {
+  if (drag?.tool === 'rig-joint' || drag?.tool === 'move') cancelCanvasDrag()
   let a = asset()
   s.frame = (i + a.frames.length) % a.frames.length
   s.clipPosition = position
@@ -836,8 +869,13 @@ function clipPosition(frames) {
 }
 function queuePlayback(callback, remaining) {
   const rate = s.playbackRate
-  playbackTimer = { callback, remaining, started: performance.now(), rate }
-  playing = setTimeout(callback, Math.max(1, remaining / rate))
+  const timer = { callback, remaining, started: performance.now(), rate, id: null }
+  playbackTimer = timer
+  timer.id = setTimeout(() => {
+    if (playbackTimer !== timer || !playing) return
+    playbackTimer = null
+    callback()
+  }, Math.max(1, remaining / rate))
 }
 function updatePlaybackRate(rate) {
   if (!playbackRates.includes(rate)) return
@@ -845,7 +883,7 @@ function updatePlaybackRate(rate) {
   remember('spriteforge.playbackRate', String(rate))
   if (playbackTimer) {
     const { callback, remaining, started, rate: previous } = playbackTimer
-    clearTimeout(playing)
+    clearTimeout(playbackTimer.id)
     queuePlayback(callback, Math.max(0, remaining - (performance.now() - started) * previous))
   }
 }
@@ -868,10 +906,35 @@ function chooseFrame(index, event, focus = false) {
   setFrame(index)
   if (focus) $(`[data-do="frame:${index}"]`)?.focus({ preventScroll: true })
 }
+// One image ahead, no atlas-sized preload. An image is prepared without
+// touching canvas or timeline; at its turn both become visible together.
+function preparePlaybackImage(url) {
+  const image = new Image()
+  const pending = { url, image, state: 'loading', complete: null }
+  function finish(state) {
+    if (pending.state !== 'loading') return
+    pending.state = state
+    image.onload = image.onerror = null
+    pending.complete?.()
+  }
+  image.onload = () => finish('ready')
+  image.onerror = () => finish('failed')
+  image.src = url
+  if (image.complete && image.naturalWidth) finish('ready')
+  return pending
+}
+function showPlaybackImage(pending, canvas) {
+  // Cancel any ordinary preview that was still in flight for this canvas.
+  pendingPreview.delete(canvas)
+  canvas.width = pending.image.naturalWidth
+  canvas.height = pending.image.naturalHeight
+  const ctx = canvas.getContext('2d')
+  ctx.drawImage(pending.image, 0, 0)
+  canvas.dataset.url = canvas.dataset.ready = canvas.dataset.presented = pending.url
+}
 function play() {
-  if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+  if (drag?.tool === 'rig-joint' || drag?.tool === 'move') cancelCanvasDrag()
   if (playing) {
-    stop()
     setFrame(s.frame, true, s.clipPosition)
     return
   }
@@ -881,24 +944,96 @@ function play() {
   const frames = clipFrames()
   if (a.frames.length === 1 && frames.length === 1 && loop) return action('loop')
   if (frames.length < 2 && loop) return
-  let dir = 1, index = loop ? Math.max(0, clipPosition(frames)) : 0
-  if (s.frame !== frames[index]) setFrame(frames[index], false, index)
-  function tick() {
+  const solo = s.solo ? s.layer : ''
+  const session = { project: s.projectId, asset: a.id, version: s.version,
+    previewKey: a.previewKey, mode: s.mode, solo, pending: null, waiting: false }
+  const valid = () => playing === session && s.projectId === session.project &&
+    s.id === session.asset && s.version === session.version && asset()?.previewKey === session.previewKey &&
+    s.mode === session.mode && (s.solo ? s.layer : '') === session.solo
+  const waiting = value => {
+    session.waiting = value
+    const status = $('#playbackStatus')
+    if (status) status.textContent = value ? t('Buffering animation frame…') : ''
+  }
+  function failed() {
+    if (playing !== session) return
+    stop()
+    setFrame(s.frame, true, s.clipPosition)
+    toast('Animation frame preview failed. Playback stopped.')
+  }
+  function nextAt(index, dir) {
+    if (loop && s.ping && (index === frames.length - 1 || index === 0)) dir = index ? -1 : 1
+    return { index: (index + dir + frames.length) % frames.length, dir }
+  }
+  function imageFor(index) {
+    const url = preview(a.id, frames[index], solo)
+    if ($('#canvas').dataset.ready === url)
+      return { url, state: 'visible' }
+    return preparePlaybackImage(url)
+  }
+  function hold(index, dir) {
+    if (!valid()) return
     if (!loop && index === frames.length - 1) {
-      stop()
-      setFrame(frames[index], true, index)
+      queuePlayback(() => { if (valid()) setFrame(frames[index], true, index) }, a.frames[frames[index]].duration)
       return
     }
-    if (loop && s.ping && (index === frames.length - 1 || index === 0)) dir = index ? -1 : 1
-    index = (index + dir + frames.length) % frames.length
-    setFrame(frames[index], false, index)
-    queuePlayback(tick, asset().frames[s.frame].duration)
+    const next = nextAt(index, dir)
+    session.pending = imageFor(next.index)
+    queuePlayback(() => commit(next.index, next.dir), a.frames[frames[index]].duration)
   }
-  queuePlayback(tick, asset().frames[s.frame].duration)
+  function commit(index, dir) {
+    if (!valid()) return
+    let pending = session.pending
+    if (pending.state === 'visible' && $('#canvas').dataset.ready !== pending.url) {
+      pending = session.pending = preparePlaybackImage(pending.url)
+    }
+    if (pending.state === 'loading') {
+      waiting(true)
+      pending.complete = () => commit(index, dir)
+      return
+    }
+    if (pending.state === 'failed') return failed()
+    try {
+      if (pending.state !== 'visible') showPlaybackImage(pending, $('#canvas'))
+      session.pending = null
+      session.noVisible = false
+      waiting(false)
+      setVisibleFrame(frames[index], false, index)
+    } catch { return failed() }
+    hold(index, dir)
+  }
+  const index = loop ? Math.max(0, clipPosition(frames)) : 0
+  // A user can press Play immediately after clicking a still-loading frame.
+  // Do not let that ordinary image callback race the playback timeline.
+  const canvas = $('#canvas'), requested = preview(a.id, frames[index], solo)
+  if (canvas.dataset.ready !== requested) {
+    const shown = canvas.dataset.presented
+    const visibleIndex = shown ? Number(new URL(shown, location.origin).searchParams.get('frame')) : -1
+    pendingPreview.delete(canvas)
+    if (Number.isInteger(visibleIndex) && a.frames[visibleIndex] && preview(a.id, visibleIndex, solo) === shown) {
+      canvas.dataset.url = canvas.dataset.ready = shown
+      s.frame = visibleIndex
+      // This is the previously displayed image, not an occurrence of the
+      // new playback run yet.
+      s.clipPosition = null
+    } else {
+      // An image belonging to a previous asset/layer/revision is not a
+      // usable initial frame. Wait on blank rather than mislabel old pixels.
+      canvas.width = a.width
+      canvas.height = a.height
+      delete canvas.dataset.presented
+      delete canvas.dataset.ready
+      canvas.dataset.url = ''
+      session.noVisible = true
+    }
+  }
+  playing = session
   renderOnion(a)
   mirrorGuides.render()
   dock()
   icons()
+  session.pending = imageFor(index)
+  commit(index, 1)
 }
 function zoom(delta) {
   s.zoom = Math.min(64, Math.max(0.04, s.actual * (delta > 0 ? 1.25 : 0.8)))
@@ -941,7 +1076,7 @@ export async function action(cmd, el, event) {
   switch (key) {
     case 'studio':
     case 'animation':
-      if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+      if (drag?.tool === 'rig-joint' || drag?.tool === 'move') cancelCanvasDrag()
       s.rigEdit = false
       s.mode = key
       s.frameSelection.clear()
@@ -966,6 +1101,7 @@ export async function action(cmd, el, event) {
       chooseFrame(Number(rest[1]), event)
       break
     case 'selectLayer':
+      if(drag?.tool==='move')cancelCanvasDrag()
       s.layer = v
       if (s.solo) renderImage()
       else mirrorGuides.render()
@@ -1042,7 +1178,7 @@ export async function action(cmd, el, event) {
       await change('style.update', { patch: { palette: [...p.style.palette, s.fg] } })
       break
     case 'paintTiles':
-      if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+      if (drag?.tool === 'rig-joint' || drag?.tool === 'move') cancelCanvasDrag()
       if (s.rigEdit) { s.rigEdit = false; dock(); renderImage() }
       s.paintTiles = !s.paintTiles
       if (s.paintTiles) {
@@ -1055,7 +1191,7 @@ export async function action(cmd, el, event) {
       icons()
       break
     case 'tool':
-      if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+      if (drag?.tool === 'rig-joint' || drag?.tool === 'move') cancelCanvasDrag()
       if (s.rigEdit) { s.rigEdit = false; dock(); renderImage() }
       s.paintTiles = false
       s.tool = v
@@ -1153,7 +1289,7 @@ export async function action(cmd, el, event) {
     }
     case 'rigEdit':
       if (s.mode !== 'animation' || !canEditCanvasRig(a)) return
-      if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+      if (drag?.tool === 'rig-joint' || drag?.tool === 'move') cancelCanvasDrag()
       s.rigEdit = !s.rigEdit
       if (s.rigEdit) s.skeletonOverlay = true
       dock()
@@ -1170,9 +1306,10 @@ export async function action(cmd, el, event) {
     case 'ping':
     case 'onion':
     case 'skeletonOverlay':
+      if(key==='solo'&&drag?.tool==='move')cancelCanvasDrag()
       s[key] = !s[key]
       if (key === 'skeletonOverlay' && !s[key]) {
-        if (drag?.tool === 'rig-joint') cancelCanvasDrag()
+        if (drag?.tool === 'rig-joint' || drag?.tool === 'move') cancelCanvasDrag()
         s.rigEdit = false
         options()
       }
@@ -1560,6 +1697,11 @@ ws.onpointerdown = (e) => {
     selectMode:s.selectMode,
     previewUrl: cv.dataset.url,
     layerId: s.layer,
+    ...(tool==='move'?{
+      projectId:s.projectId,assetId:s.id,version:s.version,frameIndex:s.frame,
+      animation:s.mode==='animation',solo:s.mode==='animation'&&s.solo,
+      hasSelection:asset().hasSelection,layerX:layer().x,layerY:layer().y,
+    }:{}),
     x: e.clientX,
     y: e.clientY,
     dx: s.dx,
@@ -1605,9 +1747,74 @@ const mirrorAxes = a => a.skeleton ? {} : {
 const selectionBrush=mode=>['mask-add','mask-remove'].includes(mode)
 const selectionLasso=mode=>['lasso','lasso-add','lasso-remove'].includes(mode)
 const selectionCombine=mode=>['rectangle-add','lasso-add'].includes(mode)?'add':['rectangle-remove','lasso-remove'].includes(mode)?'subtract':undefined
+function sameMoveDrag(d) {
+  const cv=$('#canvas')
+  return Boolean(drag===d && d.projectId===s.projectId && d.assetId===s.id &&
+    d.version===s.version && d.layerId===s.layer && d.frameIndex===s.frame &&
+    d.animation===(s.mode==='animation') && d.solo===(s.mode==='animation'&&s.solo) &&
+    cv.dataset.ready===d.previewUrl && cv.dataset.url===d.previewUrl)
+}
+function moveArgs(d,dx,dy) {
+  const args={projectId:d.projectId,expectedVersion:d.version,assetId:d.assetId,layerId:d.layerId}
+  return d.hasSelection ? {tool:'selection.transform',
+    args:{...args,mode:d.right?'copy':'move',x:dx,y:dy,...(d.animation?{frame:d.frameIndex}:{})}}
+    : {tool:'layer.update',args:{...args,patch:{x:d.layerX+dx,y:d.layerY+dy}}}
+}
+function clearMoveStage() {
+  $('#canvas').style.visibility=''
+  const cv=$('#overlay')
+  delete cv.dataset.movePreview
+  $('#board').removeAttribute('aria-busy')
+  cv.getContext('2d').clearRect(0,0,cv.width,cv.height)
+}
+function previewMove(d,dx,dy) {
+  if (!sameMoveDrag(d)) return cancelCanvasDrag()
+  d.desired = {dx,dy}
+  clearMoveStage()
+  if (d.previewUnavailable || (!dx&&!dy)) return
+  $('#board').setAttribute('aria-busy','true')
+  if(d.previewBusy)return
+  const run=async()=>{
+    d.previewBusy=true
+    try {
+      // Only one request in flight per drag; intermediate positions are dropped.
+      // Commit does not depend on this preview arriving or on image decoding.
+      while(sameMoveDrag(d)) {
+        const desired=d.desired
+        if(!desired || (!desired.dx&&!desired.dy))break
+        const response=await fetch('/api/canvas-move-preview',{
+          method:'POST',headers:{'Content-Type':'application/json','X-Studio':'editor'},
+          signal:(d.previewAbort=new AbortController()).signal,
+          body:JSON.stringify({...moveArgs(d,desired.dx,desired.dy),displayFrame:d.frameIndex,solo:d.solo})
+        })
+        if(!response.ok){d.previewUnavailable=true;break}
+        const image=await createImageBitmap(await response.blob())
+        try {
+          if(sameMoveDrag(d) && desired===d.desired) {
+            const cv=$('#overlay'),ctx=cv.getContext('2d')
+            ctx.clearRect(0,0,cv.width,cv.height);ctx.globalAlpha=1
+            ctx.drawImage(image,0,0)
+            // Exact staged composite (including transparency), not an overlay of
+            // moved composite art. Display it atomically instead of the source.
+            $('#canvas').style.visibility='hidden'
+            cv.dataset.movePreview=desired.dx+','+desired.dy
+          }
+        }finally{image.close()}
+        if(desired===d.desired)break
+      }
+    }catch {
+      // Preview failure is not a write, nor a reason to show misleading art.
+    }finally{d.previewBusy=false;if(drag===d)$('#board').removeAttribute('aria-busy')}
+  }
+  void run()
+}
 function ghost() {
   let { points, tool, color, selectMode } = drag
   if (tool === 'hand') return
+  if(tool==='move') {
+    const [x,y]=points[0],[u,v]=points.at(-1)
+    return previewMove(drag,u-x,v-y)
+  }
   let cv = $('#overlay'),
     ctx = cv.getContext('2d'),
     [x, y] = points[0],
@@ -1662,11 +1869,7 @@ function ghost() {
   else if (tool === 'rectangle') ctx.rect(x, y, u - x + 1, v - y + 1)
   else if (tool === 'ellipse')
     ctx.ellipse((x + u) / 2, (y + v) / 2, Math.abs(x - u) / 2, Math.abs(y - v) / 2, 0, 0, 7)
-  else if (tool === 'move') {
-    ctx.globalAlpha = 0.4
-    ctx.drawImage($('#canvas'), u - x, v - y)
-    return
-  } else if (points.length === 1)
+  else if (points.length === 1)
     ctx.fillRect(x - Math.floor(s.size / 2), y - Math.floor(s.size / 2), s.size, s.size)
   else for (let [a, b] of points) ctx.lineTo(a + 0.5, b + 0.5)
   if (tool === 'select' || (!specialInk&&s.filled && ['rectangle', 'ellipse'].includes(tool))) ctx.fill()
@@ -1674,8 +1877,9 @@ function ghost() {
 }
 function cancelCanvasDrag() {
   if(!drag) return
-  const {pointerId,tool,selectMode}=drag
+  const {pointerId,tool,selectMode,previewAbort}=drag
   drag=null
+  if (tool==='move') {previewAbort?.abort();clearMoveStage()}
   if(ws.hasPointerCapture(pointerId)) ws.releasePointerCapture(pointerId)
   if(tool==='select'&&selectionLasso(selectMode)) resetLasso()
   renderImage()
@@ -1690,7 +1894,7 @@ ws.onpointercancel = e => {
   if(drag?.pointerId===e.pointerId) cancelCanvasDrag()
 }
 ws.onlostpointercapture = e => {
-  if(drag?.pointerId===e.pointerId&&(drag.tool==='rig-joint'||(drag.tool==='select'&&selectionLasso(drag.selectMode)))) cancelCanvasDrag()
+  if(drag?.pointerId===e.pointerId&&(drag.tool==='rig-joint'||drag.tool==='move'||(drag.tool==='select'&&selectionLasso(drag.selectMode)))) cancelCanvasDrag()
 }
 ws.onpointerup = e => {
   if (!drag || drag.pointerId!==e.pointerId) return
@@ -1717,6 +1921,16 @@ ws.onpointerup = e => {
     return run(d.operation==='ik'
       ? change('skeleton.target',{...args,chainId:d.chainId,target:proposal.target})
       : change('skeleton.pose',{...args,boneId:d.boneId,...proposal.pose}))
+  }
+  if(drag.tool==='move') {
+    const d=drag,valid=sameMoveDrag(d),[x,y]=d.points[0],[u,v]=d.points.at(-1)
+    drag=null
+    d.previewAbort?.abort()
+    clearMoveStage()
+    if(ws.hasPointerCapture(e.pointerId))ws.releasePointerCapture(e.pointerId)
+    if(!valid||(!((u-x)||(v-y))))return renderImage()
+    const {tool,args}=moveArgs(d,u-x,v-y)
+    return run(change(tool,args).catch(error=>{renderImage();throw error}))
   }
   let { tool, points, color, right, previewUrl, layerId, selectMode } = drag
   drag = null
@@ -1770,18 +1984,7 @@ ws.onpointerup = e => {
             width: Math.abs(x - u) + 1,
             height: Math.abs(y - v) + 1,
           })
-        : tool === 'move'
-          ? a.hasSelection
-            ? change('selection.transform', {
-                assetId: a.id,
-                layerId: l.id,
-                mode: right ? 'copy' : 'move',
-                x: u - x,
-                y: v - y,
-                frame: s.mode === 'animation' ? s.frame : undefined,
-              })
-            : patchLayer({ x: l.x + u - x, y: l.y + v - y })
-          : change('draw.stroke', {
+        : change('draw.stroke', {
               assetId: a.id,
               layerId: l.id,
               kind: tool,
@@ -1813,7 +2016,7 @@ ws.onpointerup = e => {
 document.onkeydown = (e) => {
   if (e.isComposing || e.altKey || $('dialog').open) return
   let k = e.key.toLowerCase()
-  if(k==='escape'&&(drag?.tool==='rig-joint'||(drag?.tool==='select'&&selectionLasso(drag.selectMode)))){
+  if(k==='escape'&&(drag?.tool==='rig-joint'||drag?.tool==='move'||(drag?.tool==='select'&&selectionLasso(drag.selectMode)))){
     e.preventDefault()
     return cancelCanvasDrag()
   }
@@ -1890,7 +2093,6 @@ run(
 setInterval(async () => {
   if (
     drag ||
-    playing ||
     !s.p ||
     $('dialog').open ||
     document.hidden ||
@@ -1898,7 +2100,9 @@ setInterval(async () => {
   )
     return
   try {
-    const { version } = await (await fetch('/api/version?projectId=' + s.projectId)).json()
+    const project = s.projectId, checkedVersion = s.version
+    const { version } = await (await fetch('/api/version?projectId=' + project)).json()
+    if (project !== s.projectId || checkedVersion !== s.version) return
     if (version !== s.version) {
       stop()
       s.frameSelection.clear()

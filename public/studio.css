@@ -454,6 +454,10 @@ aside {
   width: 15px;
   height: 15px;
 }
+#asset-search-count { flex: none; margin: -4px 15px 7px; font-size: 11px; }
+.asset-picker-list { display: grid; gap: 5px; min-width: 0; max-height: min(245px, 33vh); overflow: auto; }
+.asset-picker-row { display: flex; gap: 8px; align-items: center; min-height: 34px; overflow-wrap: anywhere; }
+.asset-picker-row[hidden] { display: none; }
 #assets {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1627,6 +1631,7 @@ body.focus {
 #terrain-map { display: grid; grid-template-columns: repeat(var(--terrain-cols, 1), minmax(14px, 1fr)); gap: 1px; max-width: 100%; overflow-x: auto; margin: 8px 0; }
 #terrain-map button { aspect-ratio: 1; width: 100%; min-width: 0; min-height: 0; height: auto; padding: 0; border: 1px solid #0003; border-radius: 1px; background: #37768a; }
 #terrain-map button[data-bit='1'] { background: #739955; }
+#terrain-map button[data-motif-pick='true'] { box-shadow: inset 0 0 0 2px #ffdb70; }
 #terrain-map button:focus-visible { outline: 2px solid currentColor; outline-offset: -1px; }
 #terrain-preview img, #terrain-atlas img { display: block; max-width: 100%; height: auto; image-rendering: pixelated; }
 #terrain-map:is([data-pair='grass-flagstone'], [data-pair='grass-soil'], [data-pair='grass-soil-organic']) button { background: #739955; }
@@ -1881,6 +1886,8 @@ body.focus #first-use { display: none; }
 .segmentation-candidate-thumb{display:block;image-rendering:pixelated;background:repeating-conic-gradient(#aaa 0% 25%,#ddd 0% 50%) 50%/8px 8px;max-width:none}
 .segmentation-candidate-anchor{position:absolute;pointer-events:none;transform:translate(-50%,-50%);border:1px solid white;box-shadow:0 0 0 1px black;border-radius:50%;width:5px;height:5px}
 .segmentation-candidate-label{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.segmentation-shared-candidate-label{display:grid;min-width:0;gap:4px}
+.segmentation-shared-candidate-label select{width:100%;min-width:0;max-width:100%}
 .segmentation-candidate-focus{position:absolute;box-sizing:border-box;outline:2px dashed #ffdf80;box-shadow:0 0 0 1px black;pointer-events:none}
 @media(max-width:580px){.segmentation-candidates{grid-template-columns:1fr}.segmentation-candidate-card{grid-template-columns:100px minmax(0,1fr)}.segmentation-candidate-thumb-wrap{justify-self:start}}
 

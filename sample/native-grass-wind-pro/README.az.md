@@ -1,0 +1,33 @@
+# Native külək — qıvrım cığırın çəmənliyi
+
+Məqsəd yeni generator deyil. Əvvəlki Featherbank pilotunda 32×32 ot, Scene Stage-də fazalı dekor, fəsil pilotunda laylı əvəzetmə, Living Creek-də suyun opt-in axını artıq mövcuddur. Bu sınaq onların zəifliyini konkret oyun miqyasında yoxlayır: çəmənin hər yerdə böyük qamış kimi görünməsi, bütün instansiyalar eyni vaxtda əyilməsi və ya yolun üstünə köklənməsi arzuolunmazdır. Mövcud native timeline, laylar və Scene Stage funksiyası bu işi bacarır; yeni core/MCP aləti əlavə edilməyib. Köhnə su/sahil, rampalar, mövsüm və pilotlar toxunulmazdır.
+
+## Orijinal material
+- 12×12 alçaq ot, 16×18 uzun ot, 18×14 enli ot klasteri; hər biri 8 native frame, ayrıca sabit kök və redaktə olunan yarpaq layı, 1300ms loop. 1–2 px tip hərəkəti, iki aşağı piksel sabit, bir-birindən fərqli siluet və lokal faza. Palitra əvvəlki Woodland materialından seçilib; təsadüfi rəng, noise və raster scale yoxdur.
+- 18 əl ilə yerləşdirilmiş dekor instansiyası, 18 fərqli phase offset, 3 siluet. Curved native terrain-path overlay + quiet meadow atlas, 80 native terrain xana, 4 mövcud native statik prop, 3 collider və 2 blocked terrain xana. Yer/path/əvvəlki prop pikselləri dəyişməyib. Yolda kök yoxdur, bir klasterin yuxarı yarpaqları yol kənarının üstünə təbii keçir.
+- `grass.mjs` eyni rəsm əməliyyatlarını başqa SDK layihəsində işlətməyə imkan verir: `authorGrass(go,{palette,colors,write})`. `go(tool,args)` SDK result qaytarmalıdır. Default Woodland rəngləri; başqa layihə üçün explicit 4 rəng rolu (`base`, `leaf`, `light`, `midtone`) hədəf palitradan seçilməlidir, səssiz recolor yoxdur. `forms[n].anchor` native point; `animation:{tag:'breeze',phaseMs:...}`. Ayrı `grass-only.spriteforge` replay ilə hazırlanır; editable single asset archive əvvəlki kimi static-only, ona görə portable project və ya müəllif resepti istifadə edilir.
+- Native 1× A/B: `before-after-native.png`, `grass-poses-native.png`. Şəkildə solda əvvəlki çəmən, sağda yalnız külək otu əlavə olunub. `grass-0/1/2.gif` native frame dövrləridir. Python alpha 0/255, palette, root RGBA, 24/24 connected frame və mənbə PNG SHA uyğunluğunu yoxlayır. 6744 opaque occurrence, 0 root-over-path, 86 blade-tip-overhang.
+
+## Sınanmış iş axını
+```sh
+node sample/native-grass-wind-pro/replay.mjs output/native-grass-wind
+CHROMIUM=/path/to/chromium node sample/native-grass-wind-pro/runtime.mjs output/native-grass-wind
+python sample/native-grass-wind-pro/native-qa.py output/native-grass-wind
+node --test tests/scene-animated-props.test.js tests/scene-animated-engine-adapters.test.js tests/scene-path-overlay.test.js tests/world-water-motion.test.js tests/waterway-mixed-flow.test.js
+```
+
+16/16 fokus regressiya, 0 skip/fail. SDK PNG/frame ZIP, portable reopen 24/24 frame və eyni scene, 4px kök sətirləri exact. Yeni MCP ID və generator yoxdur. Aşağıdakı real Phaser Canvas edge düzəlişi yalnız animated decor runtime-lane üçündür. Scene Stage-də explicit dekor yerləşdirmə mövcuddur; statik prop brush animated member qəbul etmir və graph-world səhnəsində canlı prop inteqrasiyası iddia edilmir. Animasiyalar fərdi editable native cels-dir; fiziki külək simulyasiyası, avtomatik season, otların personajla interaksiyası yoxdur.
+
+## Real Phaser Canvas problemi və məhdud düzəliş
+
+İlk grass proof-da rəng çaları deyil, mühərrik səhvi üzə çıxdı: native canvas sağ/alt kənarına toxunan rənglərdən kənarda əlavə bir piksel zolağı yaranırdı. Bundled Phaser 4 Canvas `batchSprite`, `roundPixels` aktiv olanda, integer mövqedən əlavə drawImage destination ölçüsünə 0.5 px artırır. 8×8, iki kadr, integer [4,7] anchor edge-touch control bunu təcrid etdi: hər iki kadrda tam 7 əlavə piksel (sağ 3, alt 4), daxili 3×3 material düzgün.
+- Explicit animated, native integer placement, integer anchor/camera, 1× zoom/scale, rotasiyasız  və parent-matrix olmayan render zamanı sprite-specific `renderCanvas` həmin draw üçün camera roundPixels-i qısa söndürür, finally ilə bərpa edir. Digər sprites, player, terrain və camera davranışı dəyişmir. Phaser vendor faylı dəyişdirilməyib.
+- `edge-before.json`: parent 405f7c3 runtime; `edge-after.json`: faktiki Chromium 2/2 frame 0 fərq. `edge-proof.mjs output/native-grass-wind after` təkrar edir. Köhnə statik Phaser game.js frozen hash, statik Godot hash exact. 9/9 post-fix animated+path focused tests. [Phaser 4 pixel art guide](https://github.com/phaserjs/phaser/blob/master/docs/Phaser%204%20Pixel%20Art%20Guide/Phaser%204%20Pixel%20Art%20Guide.md) ümumi integer rendering qaydası; vendor davranışı real testlə ölçüldü.
+- İstehsal grass cels-də 1 px şəffaf art təhlükəsizlik marjası da saxlanır. Edge-touch control margin-sizdir və real fix-in işini sübut edir; margin gizli maskalama deyil. Başqa non-animated edge-touch sprite, rotated/scaled/zoomed camera və WebGL renderer bu məhdud düzəlişin sınaq scope-u deyil.
+
+## Faktiki yekun runtime və vizual sərhəd
+
+- Godot 4.8: 80 native TileMapLayer xana, 18/18 dekor bütün 8 kadrı göstərdi və dövr etdi. 160 real tick, 435 timeline boundary, 10 710 exact RGBA/anchor/Y-sort yoxlaması. CharacterBody2D 3 prop collider +2 bloklanmış terrain +4 world bound (9 total), canopy traversal pass.
+- Phaser 4 actual Chromium Canvas: 18/18 instansiyada 8/8 frame + wrap, eyni anda maksimum 7 fərqli phase frame. 294 timeline boundary, 5940 timeline+anchor metadata yoxlaması, 2160 actual Canvas pixel yoxlaması. Real keyboard marker [144,144] → [173.33,144]. 14 gameplay native frame, 5108 rəng dəyişmə occurrence; animated source silhouette union-dan kənarda **0** dəyişiklik. Terrain/map/path bytes Godot/Phaser exact, local-only requests, 0 page error. Bu ölçü host load altında 3.3s ilk sampling-də bütün kadrlar görülmədiyinə görə 12s maksimum pəncərə ilə təkrarlandı; heç bir frame assertion silinmədi.
+- `actual-gameplay-native.gif`: 14 faktiki native 1× Canvas nümunəsi, 100ms nümayiş intervalı, Pillow GIF round-trip rənglər byte-exact. Dəqiq real-time recording və faza-perfect yekun loop iddiası deyil; fərdi native grass loops 1300ms exact. `native-frame-00.png`: actual Canvas snapshot. `runtime-proof.json`, `godot-proof.txt`, `python-qa.json`: real nəticələr. PNG-lər Git üçün lossless sıxılıb; proof.json-də replay orijinal PNG encoded SHA, native RGBA eyni.
+- Sakit ot klasterləri qıvrım yolu örtmür və əvvəlki iri qamışdan oyun miqyasında daha kiçikdir; dekor sayı məqsədli azdır. Vizual məhdudiyyət: 3 stilizə edilmiş fan silueti, aşağı kontrast və seyrək kompozisiya, fiziki külək və premium bədii keyfiyyət deyil. Heç bir reward və avtomatik training qəbul edilməyib. Windows/macOS, tam regression, digər renderer/kamera vəziyyətləri bu işdə icra edilməyib.

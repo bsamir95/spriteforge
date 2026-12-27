@@ -1706,7 +1706,7 @@ func set_cultivation(spec: Dictionary, field: Dictionary) -> bool:
 
 // Conditional decorative playback. Each item keeps its own normalized
 // millisecond position and swaps textures without moving its native anchor.
-function withAnimatedProps(base) {
+function withAnimatedProps(base, rooted=false) {
   const declaration='var props: Array[Sprite2D] = []'
   const append='        props.append(sprite)'
   if(!base.includes(declaration)||!base.includes(append))throw new Error('Animated Godot prop insertion point changed')
@@ -1740,7 +1740,7 @@ func _process(delta: float) -> void:
 
 func register_live_prop(obj: Dictionary, sprite: Sprite2D, index: int) -> bool:
     var spec: Variant = obj.get("animation")
-    if not spec is Dictionary or spec.get("loop") != true or not spec.get("tag") is String or spec.tag.is_empty() or obj.has("collision") or obj.has("collisionFootprints") or obj.has("style"):
+    if not spec is Dictionary or spec.get("loop") != true or not spec.get("tag") is String or spec.tag.is_empty() or ${rooted?'not valid_live_root(obj, spec)':'obj.has("collision") or obj.has("collisionFootprints") or obj.has("style")'}:
         return false
     var size := Vector2i(sprite.texture.get_size())
     if not integer(obj.get("width")) or not integer(obj.get("height")) or Vector2i(obj.width, obj.height) != size or size.x < 1 or size.y < 1 or size.x > 256 or size.y > 256:
@@ -1798,10 +1798,28 @@ func register_live_prop(obj: Dictionary, sprite: Sprite2D, index: int) -> bool:
     live_props.append(item)
     live_prop_frame(item)
     return true
-`
+` + (rooted?`
+func valid_live_root(obj: Dictionary, spec: Dictionary) -> bool:
+    if not spec.has("collisionMode"):
+        return not obj.has("collision") and not obj.has("collisionFootprints") and not obj.has("style")
+    if spec.collisionMode != "fixed-root" or obj.has("collision") or obj.has("style"):
+        return false
+    var boxes: Variant = obj.get("collisionFootprints")
+    var a: Variant = obj.get("anchor")
+    if not boxes is Array or boxes.size() != 1 or not point(a) or not integer(a[0]) or not integer(a[1]):
+        return false
+    var b: Variant = boxes[0]
+    if not b is Dictionary or b.size() != 4 or not integer(b.get("dx")) or not integer(b.get("dy")) or not integer(b.get("width")) or not integer(b.get("height")):
+        return false
+    if b.width < 1 or b.width > 64 or b.height < 1 or b.height > 64:
+        return false
+    var x: float = a[0] + b.dx - b.width / 2.0
+    var y: float = a[1] + b.dy - b.height / 2.0
+    return integer(x) and integer(y) and x >= 0 and y >= 0 and integer(obj.get("width")) and integer(obj.get("height")) and x + b.width <= obj.width and y + b.height <= obj.height
+`:'')
 }
 
-export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, eightDirections = false, explicitRunSpeed = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false, nativeCarry = false, directionalCarry = false, nativeField = false, directionalField = false, cultivationField = false, animatedProps = false } = {}) {
+export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = false, animatedPlayer = false, explicitWalkSpeed = false, explicitWalkProjectionY = false, eightDirections = false, explicitRunSpeed = false, explicitPropAnchors = false, multiPropFootprints = false, extendedPropFootprints = false, nativeCarry = false, directionalCarry = false, nativeField = false, directionalField = false, cultivationField = false, animatedProps = false, rootedAnimatedProps = false } = {}) {
   const legacy = nativeTerrain ? nativeScript : script
   const anchored = explicitPropAnchors ? withPropAnchors(legacy) : legacy
   const collisionBase = multiPropFootprints ? withPropFootprints(anchored,extendedPropFootprints) : anchored
@@ -1873,11 +1891,16 @@ export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = fa
     // Eight-way authoring may also use a reviewed low speed without projection.
     .replace('player.position.distance_squared_to(last) > 0.0225','player.position.distance_squared_to(last) > 0.00000001')
     :projectedRuntime
-  // Explicit native Run uses the same measured movement, projection, eight-view
+  // Explicit native Run uses the same measured movement, projection, linked-view
   // facing and action lock as Walk. Prior exports are unchanged when omitted.
-  if(explicitRunSpeed&&(!explicitWalkSpeed||!eightDirections||!animatedPlayer))
-    throw new Error('Run requires an explicit walk speed and an eight-direction library player')
-  const runRuntime=explicitRunSpeed?runtime
+  if(explicitRunSpeed&&(!explicitWalkSpeed||!animatedPlayer))
+    throw new Error('Run requires an explicit walk speed and a linked directional library player')
+  const runSource=explicitRunSpeed&&!eightDirections?runtime
+    .replace('    if player_directional and (not views is Dictionary or views.size() != 4):',
+      '    if not player_directional or not views is Dictionary or views.size() != 4:')
+    .replace('player.position.distance_squared_to(last) > 0.0225','player.position.distance_squared_to(last) > 0.00000001')
+    :runtime
+  const runRuntime=explicitRunSpeed?runSource
     .replace('var walk_speed := SPEED','var walk_speed := SPEED\nvar run_speed := SPEED')
     .replace('    walk_speed = float(configured_speed)',`    walk_speed = float(configured_speed)
     var configured_run_speed: Variant = spec.get("runSpeed")
@@ -1904,10 +1927,11 @@ export function sceneGodotProjectFiles({ nativeTerrain = false, pathOverlay = fa
   if(directionalField && !nativeField) throw new Error('Directional field requires the native field runtime')
   if(cultivationField && !directionalField) throw new Error('Cultivation requires the three-direction native field runtime')
   const fieldRuntime=cultivationField?withCultivationField(carryRuntime):directionalField?withDirectionalField(carryRuntime):nativeField?withNativeField(carryRuntime):carryRuntime
+  if(rootedAnimatedProps&&(!animatedProps||!multiPropFootprints))throw new Error('Fixed-root animation needs native footprints')
   if(animatedProps&&(!explicitPropAnchors||nativeCarry||nativeField))throw new Error('Animated decorations need explicit anchors and cannot coexist with carry/field')
   return {
     'project.godot': project,
     'scene-main.tscn': nativeTerrain ? nativeScene : scene,
-    'scene-main.gd': animatedProps ? withAnimatedProps(fieldRuntime) : fieldRuntime,
+    'scene-main.gd': animatedProps ? withAnimatedProps(fieldRuntime,rootedAnimatedProps) : fieldRuntime,
   }
 }

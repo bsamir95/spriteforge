@@ -21,22 +21,32 @@ function nearest(point,choices){
  return {best,d}
 }
 
-export function adaptivePalette(images,{maxColors,pinnedColors=[],allowedColors,protectedMask}={}){
+export function adaptivePalette(images,{maxColors,pinnedColors=[],allowedColors,protectedMask,protectedMasks}={}){
  check(Array.isArray(images)&&images.length&&Number.isInteger(maxColors)&&maxColors>=2&&maxColors<=64,'Choose 2–64 shared palette colors')
  const w=images[0].w,h=images[0].h
- check(Number.isInteger(w)&&Number.isInteger(h)&&w>0&&h>0&&w*h*images.length<=4194304&&
-  images.every(b=>b.w===w&&b.h===h&&b.data instanceof Uint8Array&&b.data.length===w*h*4),'Palette refinement exceeds the 4 megapixel unique-frame budget')
+ // Explicit per-image masks opt in to differently sized group artwork.
+ // Existing same-size unique-frame inputs retain their exact contract.
+ const mixed=protectedMasks!==undefined
+ if(mixed){
+  check(!protectedMask&&Array.isArray(protectedMasks)&&protectedMasks.length===images.length,'Supply one protection mask per group image')
+  check(images.every(b=>Number.isInteger(b.w)&&Number.isInteger(b.h)&&b.w>0&&b.h>0&&b.data instanceof Uint8Array&&b.data.length===b.w*b.h*4)&&
+   images.reduce((sum,b)=>sum+b.w*b.h,0)<=4194304,'Palette refinement exceeds the 4 megapixel group budget')
+ }else{
+  check(Number.isInteger(w)&&Number.isInteger(h)&&w>0&&h>0&&w*h*images.length<=4194304&&
+   images.every(b=>b.w===w&&b.h===h&&b.data instanceof Uint8Array&&b.data.length===w*h*4),'Palette refinement exceeds the 4 megapixel unique-frame budget')
+ }
  check(Array.isArray(pinnedColors)&&pinnedColors.every(c=>/^#[a-fA-F0-9]{6}$/.test(c))&&(!allowedColors||Array.isArray(allowedColors)&&allowedColors.length<=256&&allowedColors.every(c=>/^#[a-fA-F0-9]{6}$/.test(c))), 'Invalid adaptive palette RGB colors')
- check(!protectedMask||(protectedMask.w===w&&protectedMask.h===h&&protectedMask.data.length===w*h*4),'Protected palette mask dimensions differ')
+ if(mixed)check(protectedMasks.every((mask,i)=>!mask||(mask.w===images[i].w&&mask.h===images[i].h&&mask.data.length===mask.w*mask.h*4)),'Protected palette mask dimensions differ')
+ else check(!protectedMask||(protectedMask.w===w&&protectedMask.h===h&&protectedMask.data.length===w*h*4),'Protected palette mask dimensions differ')
  const histogram=new Map(),protectedColors=new Set()
  let visiblePixels=0
- for(const b of images)for(let i=0;i<b.data.length;i+=4){
+ for(const [index,b] of images.entries())for(let i=0;i<b.data.length;i+=4){
   const a=b.data[i+3];if(!a)continue
   const n=b.data[i]*65536+b.data[i+1]*256+b.data[i+2]
   let item=histogram.get(n)
   if(!item){check(histogram.size<cap,'Adaptive palette supports up to 8192 distinct visible RGB colors');item={rgb:n,lab:oklab(n),pixels:0,weight:0};histogram.set(n,item)}
   item.pixels++;item.weight+=a;visiblePixels++
-  if(protectedMask?.data[i+3])protectedColors.add(n)
+  if((mixed?protectedMasks[index]:protectedMask)?.data[i+3])protectedColors.add(n)
  }
  check(histogram.size,'No visible colors to refine')
  const source=[...histogram.values()].sort((a,b)=>a.rgb-b.rgb)
@@ -124,4 +134,37 @@ export function applyAdaptivePalette(image,mapping){
   out.data[i]=target>>>16;out.data[i+1]=(target>>>8)&255;out.data[i+2]=target&255;out.data[i+3]=a
  }
  return out
+}
+
+// Inspect one image under a solved, shared mapping. Weight fit uses the
+// solver histogram's alpha weights; visible-pixel error reporting mirrors
+// the original single-asset metrics and never hides a small asset's loss.
+export function adaptivePaletteImageMetrics(image,mapping,{protectedMask,pinnedColors=[]}={}){
+ const histogram=new Map(),protectedColors=new Set(),usedColors=new Set()
+ let visiblePixels=0,protectedVisiblePixels=0
+ for(let i=0;i<image.data.length;i+=4){
+  if(!image.data[i+3])continue
+  const rgb=image.data[i]*65536+image.data[i+1]*256+image.data[i+2]
+  histogram.set(rgb,(histogram.get(rgb)??0)+1);visiblePixels++
+  if(protectedMask?.data[i+3]){protectedColors.add(rgb);protectedVisiblePixels++}
+ }
+ check(visiblePixels,'No visible colors to refine in this group asset')
+ let changedPixels=0,changedSourceColors=0,sum=0,max=0
+ const errors=[]
+ for(const [rgb,count] of histogram){
+  const target=mapping.get(rgb);check(target!==undefined,'Palette mapping is missing a visible source color')
+  if(protectedColors.has(rgb))check(target===rgb,'Protected group palette color changed')
+  usedColors.add(target)
+  const delta=Math.sqrt(distance(oklab(rgb),oklab(target)))*100
+  sum+=delta*count;max=Math.max(max,delta);errors.push([delta,count])
+  if(target!==rgb){changedPixels+=count;changedSourceColors++}
+ }
+ errors.sort(([a],[b])=>a-b)
+ let accumulated=0,p95=0
+ for(const [delta,count] of errors){accumulated+=count;p95=delta;if(accumulated>=Math.ceil(visiblePixels*.95))break}
+ const pins=pinnedColors.map(rgbNumber).filter(rgb=>histogram.has(rgb)).sort((a,b)=>a-b)
+ check(pins.every(rgb=>mapping.get(rgb)===rgb),'Pinned group palette color changed')
+ return {sourceColors:histogram.size,outputColors:usedColors.size,changedSourceColors,changedPixels,visiblePixels,
+  protectedVisiblePixels,protectedColors:[...protectedColors].sort((a,b)=>a-b).map(rgbHex),pinnedColors:pins.map(rgbHex),
+  meanDeltaE:rounded(sum/visiblePixels),p95DeltaE:rounded(p95),maxDeltaE:rounded(max)}
 }

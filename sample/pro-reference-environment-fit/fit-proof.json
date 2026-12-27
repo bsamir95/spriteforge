@@ -1,0 +1,846 @@
+{
+  "sourceKind": "GPT ImageGen original artwork, reference-derived staging only",
+  "sources": {
+    "source-buildings.png": {
+      "sha256": "cd8e41159d624f358e871f5ac856a0578fd0e16529315246701e0397926f071c",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "alpha": {
+        "transparent": 851457,
+        "opaque": 634,
+        "partial": 720437,
+        "threshold128": 667160,
+        "threshold180": 664455
+      }
+    },
+    "source-trees.png": {
+      "sha256": "b07d039c6bb3b5afcfd33bdf3e0a100060f309ced346e5665efaa6ec3adae154",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "alpha": {
+        "transparent": 544,
+        "opaque": 217,
+        "partial": 1571767,
+        "threshold128": 324941,
+        "threshold180": 318158
+      }
+    }
+  },
+  "assets": [
+    {
+      "key": "cottage",
+      "source": "source-buildings.png",
+      "sourceBox": {
+        "x": 33,
+        "y": 161,
+        "w": 619,
+        "h": 448
+      },
+      "canvas": [
+        116,
+        88
+      ],
+      "sourceCropSha256": "6fbe019b8062c8388ed179ca71554cbfd037242f7fb0e949cf03cd7475c59ab2",
+      "grid": {
+        "exact": {
+          "status": "abstain",
+          "reason": "no-exact-grid"
+        },
+        "approx": {
+          "status": "abstain",
+          "reason": "no-high-confidence-approximate-grid"
+        }
+      },
+      "intermediateMetrics": {
+        "bounds": {
+          "x": 2,
+          "y": 3,
+          "w": 112,
+          "h": 81
+        },
+        "visible": 6734,
+        "changed": 6657,
+        "alphaDelta": 0,
+        "colors": 64,
+        "meanDeltaE": 0.953,
+        "p95": 1.85,
+        "max": 3.283
+      },
+      "sharedPalette": {
+        "bounds": {
+          "x": 2,
+          "y": 3,
+          "w": 112,
+          "h": 81
+        },
+        "visible": 6734,
+        "changed": 6717,
+        "alphaDelta": 0,
+        "colors": 32,
+        "meanDeltaE": 1.546,
+        "p95": 3.357,
+        "max": 9.514
+      },
+      "existingStylePalette": {
+        "bounds": {
+          "x": 2,
+          "y": 3,
+          "w": 112,
+          "h": 81
+        },
+        "visible": 6734,
+        "changed": 6734,
+        "alphaDelta": 0,
+        "colors": 24,
+        "meanDeltaE": 3.497,
+        "p95": 5.906,
+        "max": 11.378
+      },
+      "extensionPalette": {
+        "bounds": {
+          "x": 2,
+          "y": 3,
+          "w": 112,
+          "h": 81
+        },
+        "visible": 6734,
+        "changed": 6731,
+        "alphaDelta": 0,
+        "colors": 31,
+        "meanDeltaE": 2.963,
+        "p95": 5.547,
+        "max": 11.378
+      }
+    },
+    {
+      "key": "barn",
+      "source": "source-buildings.png",
+      "sourceBox": {
+        "x": 701,
+        "y": 216,
+        "w": 707,
+        "h": 389
+      },
+      "canvas": [
+        128,
+        80
+      ],
+      "sourceCropSha256": "25182df63c5323608befc3c0c10a3430314e39d18d06e7cb2c1df474193a13cd",
+      "grid": {
+        "exact": {
+          "status": "abstain",
+          "reason": "no-exact-grid"
+        },
+        "approx": {
+          "status": "abstain",
+          "reason": "no-high-confidence-approximate-grid"
+        }
+      },
+      "intermediateMetrics": {
+        "bounds": {
+          "x": 2,
+          "y": 6,
+          "w": 124,
+          "h": 68
+        },
+        "visible": 7509,
+        "changed": 7287,
+        "alphaDelta": 0,
+        "colors": 64,
+        "meanDeltaE": 0.555,
+        "p95": 1.152,
+        "max": 2.733
+      },
+      "sharedPalette": {
+        "bounds": {
+          "x": 2,
+          "y": 6,
+          "w": 124,
+          "h": 68
+        },
+        "visible": 7509,
+        "changed": 7449,
+        "alphaDelta": 0,
+        "colors": 23,
+        "meanDeltaE": 1.331,
+        "p95": 2.79,
+        "max": 6.964
+      },
+      "existingStylePalette": {
+        "bounds": {
+          "x": 2,
+          "y": 6,
+          "w": 124,
+          "h": 68
+        },
+        "visible": 7509,
+        "changed": 7509,
+        "alphaDelta": 0,
+        "colors": 14,
+        "meanDeltaE": 2.905,
+        "p95": 5.798,
+        "max": 10.041
+      },
+      "extensionPalette": {
+        "bounds": {
+          "x": 2,
+          "y": 6,
+          "w": 124,
+          "h": 68
+        },
+        "visible": 7509,
+        "changed": 7506,
+        "alphaDelta": 0,
+        "colors": 19,
+        "meanDeltaE": 2.801,
+        "p95": 5.774,
+        "max": 10.041
+      }
+    },
+    {
+      "key": "forge",
+      "source": "source-buildings.png",
+      "sourceBox": {
+        "x": 1460,
+        "y": 151,
+        "w": 678,
+        "h": 458
+      },
+      "canvas": [
+        128,
+        92
+      ],
+      "sourceCropSha256": "0b71d33013eb79205fed280ad8225ff428b9474d45a23808bb0491d5f1346146",
+      "grid": {
+        "exact": {
+          "status": "abstain",
+          "reason": "no-exact-grid"
+        },
+        "approx": {
+          "status": "abstain",
+          "reason": "no-high-confidence-approximate-grid"
+        }
+      },
+      "intermediateMetrics": {
+        "bounds": {
+          "x": 2,
+          "y": 4,
+          "w": 124,
+          "h": 84
+        },
+        "visible": 7219,
+        "changed": 7128,
+        "alphaDelta": 0,
+        "colors": 64,
+        "meanDeltaE": 0.837,
+        "p95": 1.562,
+        "max": 3.123
+      },
+      "sharedPalette": {
+        "bounds": {
+          "x": 2,
+          "y": 4,
+          "w": 124,
+          "h": 84
+        },
+        "visible": 7219,
+        "changed": 7190,
+        "alphaDelta": 0,
+        "colors": 27,
+        "meanDeltaE": 1.482,
+        "p95": 3.001,
+        "max": 20.148
+      },
+      "existingStylePalette": {
+        "bounds": {
+          "x": 2,
+          "y": 4,
+          "w": 124,
+          "h": 84
+        },
+        "visible": 7219,
+        "changed": 7219,
+        "alphaDelta": 0,
+        "colors": 21,
+        "meanDeltaE": 3.406,
+        "p95": 6.191,
+        "max": 14.988
+      },
+      "extensionPalette": {
+        "bounds": {
+          "x": 2,
+          "y": 4,
+          "w": 124,
+          "h": 84
+        },
+        "visible": 7219,
+        "changed": 7216,
+        "alphaDelta": 0,
+        "colors": 25,
+        "meanDeltaE": 2.994,
+        "p95": 6.146,
+        "max": 14.988
+      }
+    },
+    {
+      "key": "oak",
+      "source": "source-trees.png",
+      "sourceBox": {
+        "x": 47,
+        "y": 95,
+        "w": 519,
+        "h": 488
+      },
+      "canvas": [
+        76,
+        72
+      ],
+      "sourceCropSha256": "d74e4cd2288c7614e2afbbaaf18fcc91572c76f236dc99c21f08f4f9f57427e6",
+      "grid": {
+        "exact": {
+          "status": "abstain",
+          "reason": "no-exact-grid"
+        },
+        "approx": {
+          "status": "abstain",
+          "reason": "no-high-confidence-approximate-grid"
+        }
+      },
+      "intermediateMetrics": {
+        "bounds": {
+          "x": 2,
+          "y": 2,
+          "w": 72,
+          "h": 68
+        },
+        "visible": 2586,
+        "changed": 2470,
+        "alphaDelta": 0,
+        "colors": 64,
+        "meanDeltaE": 0.485,
+        "p95": 0.905,
+        "max": 1.551
+      },
+      "sharedPalette": {
+        "bounds": {
+          "x": 2,
+          "y": 2,
+          "w": 72,
+          "h": 68
+        },
+        "visible": 2586,
+        "changed": 2576,
+        "alphaDelta": 0,
+        "colors": 21,
+        "meanDeltaE": 1.768,
+        "p95": 3.592,
+        "max": 7.447
+      },
+      "existingStylePalette": {
+        "bounds": {
+          "x": 2,
+          "y": 2,
+          "w": 72,
+          "h": 68
+        },
+        "visible": 2586,
+        "changed": 2586,
+        "alphaDelta": 0,
+        "colors": 13,
+        "meanDeltaE": 3.868,
+        "p95": 6.678,
+        "max": 8.957
+      },
+      "extensionPalette": {
+        "bounds": {
+          "x": 2,
+          "y": 2,
+          "w": 72,
+          "h": 68
+        },
+        "visible": 2586,
+        "changed": 2581,
+        "alphaDelta": 0,
+        "colors": 17,
+        "meanDeltaE": 2.975,
+        "p95": 5.823,
+        "max": 6.929
+      }
+    },
+    {
+      "key": "birch",
+      "source": "source-trees.png",
+      "sourceBox": {
+        "x": 711,
+        "y": 59,
+        "w": 305,
+        "h": 524
+      },
+      "canvas": [
+        54,
+        74
+      ],
+      "sourceCropSha256": "d99e69846b93a3ea66472b08e62b37b67c6d0e38e285f8dbca841d77e1404adb",
+      "grid": {
+        "exact": {
+          "status": "abstain",
+          "reason": "no-exact-grid"
+        },
+        "approx": {
+          "status": "abstain",
+          "reason": "no-high-confidence-approximate-grid"
+        }
+      },
+      "intermediateMetrics": {
+        "bounds": {
+          "x": 6,
+          "y": 2,
+          "w": 41,
+          "h": 70
+        },
+        "visible": 1136,
+        "changed": 1060,
+        "alphaDelta": 0,
+        "colors": 64,
+        "meanDeltaE": 0.665,
+        "p95": 1.233,
+        "max": 1.983
+      },
+      "sharedPalette": {
+        "bounds": {
+          "x": 6,
+          "y": 2,
+          "w": 41,
+          "h": 70
+        },
+        "visible": 1136,
+        "changed": 1135,
+        "alphaDelta": 0,
+        "colors": 26,
+        "meanDeltaE": 1.987,
+        "p95": 4.091,
+        "max": 7.715
+      },
+      "existingStylePalette": {
+        "bounds": {
+          "x": 6,
+          "y": 2,
+          "w": 41,
+          "h": 70
+        },
+        "visible": 1136,
+        "changed": 1136,
+        "alphaDelta": 0,
+        "colors": 18,
+        "meanDeltaE": 4.24,
+        "p95": 7.148,
+        "max": 10.103
+      },
+      "extensionPalette": {
+        "bounds": {
+          "x": 6,
+          "y": 2,
+          "w": 41,
+          "h": 70
+        },
+        "visible": 1136,
+        "changed": 1135,
+        "alphaDelta": 0,
+        "colors": 21,
+        "meanDeltaE": 3.058,
+        "p95": 6.154,
+        "max": 10.103
+      }
+    },
+    {
+      "key": "pine",
+      "source": "source-trees.png",
+      "sourceBox": {
+        "x": 1181,
+        "y": 105,
+        "w": 366,
+        "h": 478
+      },
+      "canvas": [
+        58,
+        72
+      ],
+      "sourceCropSha256": "9daddb428c6ec40e7c1c64869aad8b8b56ffc021530f15da3b99b7629314640c",
+      "grid": {
+        "exact": {
+          "status": "abstain",
+          "reason": "no-exact-grid"
+        },
+        "approx": {
+          "status": "abstain",
+          "reason": "no-high-confidence-approximate-grid"
+        }
+      },
+      "intermediateMetrics": {
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "w": 52,
+          "h": 67
+        },
+        "visible": 1287,
+        "changed": 1215,
+        "alphaDelta": 0,
+        "colors": 64,
+        "meanDeltaE": 0.556,
+        "p95": 1.029,
+        "max": 1.476
+      },
+      "sharedPalette": {
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "w": 52,
+          "h": 67
+        },
+        "visible": 1287,
+        "changed": 1284,
+        "alphaDelta": 0,
+        "colors": 21,
+        "meanDeltaE": 1.772,
+        "p95": 3.268,
+        "max": 6.602
+      },
+      "existingStylePalette": {
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "w": 52,
+          "h": 67
+        },
+        "visible": 1287,
+        "changed": 1287,
+        "alphaDelta": 0,
+        "colors": 13,
+        "meanDeltaE": 3.788,
+        "p95": 6.706,
+        "max": 8.78
+      },
+      "extensionPalette": {
+        "bounds": {
+          "x": 3,
+          "y": 3,
+          "w": 52,
+          "h": 67
+        },
+        "visible": 1287,
+        "changed": 1286,
+        "alphaDelta": 0,
+        "colors": 17,
+        "meanDeltaE": 3.039,
+        "p95": 5.864,
+        "max": 7.355
+      }
+    },
+    {
+      "key": "apple",
+      "source": "source-trees.png",
+      "sourceBox": {
+        "x": 1708,
+        "y": 229,
+        "w": 406,
+        "h": 353
+      },
+      "canvas": [
+        66,
+        58
+      ],
+      "sourceCropSha256": "61ed9ec7e931c531476287935eff31e04a54e196a6c52a9ec9e5905dc4d03bdd",
+      "grid": {
+        "exact": {
+          "status": "abstain",
+          "reason": "no-exact-grid"
+        },
+        "approx": {
+          "status": "abstain",
+          "reason": "no-high-confidence-approximate-grid"
+        }
+      },
+      "intermediateMetrics": {
+        "bounds": {
+          "x": 2,
+          "y": 2,
+          "w": 62,
+          "h": 54
+        },
+        "visible": 1506,
+        "changed": 1434,
+        "alphaDelta": 0,
+        "colors": 64,
+        "meanDeltaE": 0.607,
+        "p95": 1.146,
+        "max": 1.814
+      },
+      "sharedPalette": {
+        "bounds": {
+          "x": 2,
+          "y": 2,
+          "w": 62,
+          "h": 54
+        },
+        "visible": 1506,
+        "changed": 1502,
+        "alphaDelta": 0,
+        "colors": 28,
+        "meanDeltaE": 1.851,
+        "p95": 3.78,
+        "max": 8.338
+      },
+      "existingStylePalette": {
+        "bounds": {
+          "x": 2,
+          "y": 2,
+          "w": 62,
+          "h": 54
+        },
+        "visible": 1506,
+        "changed": 1506,
+        "alphaDelta": 0,
+        "colors": 16,
+        "meanDeltaE": 4.11,
+        "p95": 7.132,
+        "max": 9.125
+      },
+      "extensionPalette": {
+        "bounds": {
+          "x": 2,
+          "y": 2,
+          "w": 62,
+          "h": 54
+        },
+        "visible": 1506,
+        "changed": 1504,
+        "alphaDelta": 0,
+        "colors": 19,
+        "meanDeltaE": 2.927,
+        "p95": 5.851,
+        "max": 7.799
+      }
+    }
+  ],
+  "originalSampledDistinctRGB": 17685,
+  "directGroup": {
+    "ok": false,
+    "error": "Adaptive palette supports up to 8192 distinct visible RGB colors"
+  },
+  "group": {
+    "palette": [
+      "#261f22",
+      "#303d32",
+      "#382c29",
+      "#3b4a39",
+      "#3f3d41",
+      "#48593e",
+      "#4a372c",
+      "#4d494d",
+      "#544f52",
+      "#59402f",
+      "#5a6a45",
+      "#5f5a5b",
+      "#664833",
+      "#664e42",
+      "#6a6262",
+      "#6f7d4d",
+      "#75543b",
+      "#78453c",
+      "#7a6a62",
+      "#854d40",
+      "#865e3d",
+      "#897870",
+      "#8f5543",
+      "#8f975d",
+      "#926743",
+      "#995b46",
+      "#9f8b7d",
+      "#a7664c",
+      "#b29c88",
+      "#c6a88c",
+      "#d4b99c",
+      "#e3cdb3"
+    ],
+    "metrics": {
+      "sourceColors": 440,
+      "outputColors": 32,
+      "changedSourceColors": 408,
+      "changedPixels": 22250,
+      "visiblePixels": 27977,
+      "pinnedColors": [],
+      "protectedColors": [],
+      "paletteLocked": false,
+      "meanDeltaE": 1.3338,
+      "maxDeltaE": 13.5931,
+      "p95DeltaE": 2.9545,
+      "transparentRgbCanonicalized": true,
+      "distanceMetric": "OKLab × 100",
+      "targetColors": 32,
+      "alphaPreserved": true
+    },
+    "groupReview": {
+      "readOnly": true,
+      "activeAssetId": "63de70b1-f4e",
+      "totalCanvasPixels": 49696,
+      "weighting": "alpha-weighted-pixels",
+      "assets": [
+        {
+          "assetId": "63de70b1-f4e",
+          "name": "Reference cottage 64-color diagnostic",
+          "width": 116,
+          "height": 88,
+          "layerCount": 1,
+          "compositePreview": false,
+          "sourceColors": 64,
+          "outputColors": 31,
+          "changedSourceColors": 55,
+          "changedPixels": 5055,
+          "visiblePixels": 6734,
+          "protectedVisiblePixels": 0,
+          "protectedColors": [],
+          "pinnedColors": [],
+          "meanDeltaE": 1.2379,
+          "p95DeltaE": 2.8717,
+          "maxDeltaE": 6.531
+        },
+        {
+          "assetId": "062c0988-be3",
+          "name": "Reference Spreading oak 64-color diagnostic",
+          "width": 76,
+          "height": 72,
+          "layerCount": 1,
+          "compositePreview": false,
+          "sourceColors": 64,
+          "outputColors": 18,
+          "changedSourceColors": 61,
+          "changedPixels": 2411,
+          "visiblePixels": 2586,
+          "protectedVisiblePixels": 0,
+          "protectedColors": [],
+          "pinnedColors": [],
+          "meanDeltaE": 1.6999,
+          "p95DeltaE": 3.7172,
+          "maxDeltaE": 5.0925
+        },
+        {
+          "assetId": "58f68196-837",
+          "name": "Reference Slender birch 64-color diagnostic",
+          "width": 54,
+          "height": 74,
+          "layerCount": 1,
+          "compositePreview": false,
+          "sourceColors": 64,
+          "outputColors": 22,
+          "changedSourceColors": 64,
+          "changedPixels": 1136,
+          "visiblePixels": 1136,
+          "protectedVisiblePixels": 0,
+          "protectedColors": [],
+          "pinnedColors": [],
+          "meanDeltaE": 1.8746,
+          "p95DeltaE": 3.672,
+          "maxDeltaE": 7.061
+        },
+        {
+          "assetId": "634e6462-c74",
+          "name": "Reference barn 64-color diagnostic",
+          "width": 128,
+          "height": 80,
+          "layerCount": 1,
+          "compositePreview": false,
+          "sourceColors": 64,
+          "outputColors": 23,
+          "changedSourceColors": 60,
+          "changedPixels": 6372,
+          "visiblePixels": 7509,
+          "protectedVisiblePixels": 0,
+          "protectedColors": [],
+          "pinnedColors": [],
+          "meanDeltaE": 1.2096,
+          "p95DeltaE": 2.629,
+          "maxDeltaE": 5.2167
+        },
+        {
+          "assetId": "9d2b343b-b96",
+          "name": "Reference Compact apple tree 64-color diagnostic",
+          "width": 66,
+          "height": 58,
+          "layerCount": 1,
+          "compositePreview": false,
+          "sourceColors": 64,
+          "outputColors": 22,
+          "changedSourceColors": 61,
+          "changedPixels": 1381,
+          "visiblePixels": 1506,
+          "protectedVisiblePixels": 0,
+          "protectedColors": [],
+          "pinnedColors": [],
+          "meanDeltaE": 1.7348,
+          "p95DeltaE": 3.7043,
+          "maxDeltaE": 6.8814
+        },
+        {
+          "assetId": "c2201439-8ee",
+          "name": "Reference forge 64-color diagnostic",
+          "width": 128,
+          "height": 92,
+          "layerCount": 1,
+          "compositePreview": false,
+          "sourceColors": 64,
+          "outputColors": 23,
+          "changedSourceColors": 52,
+          "changedPixels": 4645,
+          "visiblePixels": 7219,
+          "protectedVisiblePixels": 0,
+          "protectedColors": [],
+          "pinnedColors": [],
+          "meanDeltaE": 1.1916,
+          "p95DeltaE": 2.7785,
+          "maxDeltaE": 13.5931
+        },
+        {
+          "assetId": "fb6668d3-ad8",
+          "name": "Reference Wind-bent pine 64-color diagnostic",
+          "width": 58,
+          "height": 72,
+          "layerCount": 1,
+          "compositePreview": false,
+          "sourceColors": 64,
+          "outputColors": 19,
+          "changedSourceColors": 62,
+          "changedPixels": 1250,
+          "visiblePixels": 1287,
+          "protectedVisiblePixels": 0,
+          "protectedColors": [],
+          "pinnedColors": [],
+          "meanDeltaE": 1.677,
+          "p95DeltaE": 2.8106,
+          "maxDeltaE": 4.5318
+        }
+      ]
+    },
+    "readOnly": true
+  },
+  "extension": {
+    "addedColors": [
+      "#4d494d",
+      "#6a6262",
+      "#897870",
+      "#a7664c",
+      "#8f5543",
+      "#8f975d",
+      "#6f7d4d",
+      "#48593e"
+    ],
+    "retainedColors": 28,
+    "previewOnly": true,
+    "originalProjectUnchanged": true
+  },
+  "preparedPortableExact": 7
+}

@@ -1,0 +1,320 @@
+{
+  "assetId": "86fe52d8-8ec",
+  "engineExports": {
+    "godot": {
+      "nativeAtlasExact": true,
+      "durationsExact": true,
+      "loop": false,
+      "frames": 7
+    },
+    "phaser": {
+      "nativeAtlasExact": true,
+      "durationsExact": true,
+      "loop": false,
+      "frames": 7
+    }
+  },
+  "sourceSha": "951fcabbc5d5c0313e69a7c116a7164b6affdc9990c140a1c22bfca68eeca921",
+  "sourceOriginalFrames": 36,
+  "oldDuplicateFramesUnchanged": 9,
+  "frames": [
+    {
+      "index": 9,
+      "phase": "ready",
+      "duration": 180,
+      "head": [
+        15,
+        9
+      ],
+      "neck": [
+        15,
+        13
+      ],
+      "hips": [
+        15,
+        20
+      ],
+      "soleAnchor": [
+        16,
+        29
+      ],
+      "visibleSoles": {
+        "Near boot": {
+          "visibleCount": 24,
+          "y": 29,
+          "x": [
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "Far boot": {
+          "visibleCount": 14,
+          "y": 28,
+          "x": [
+            18,
+            19
+          ]
+        }
+      },
+      "hash": "b5e17b99dca97a90db939a379f5b89631a41e7c4f3fbde36e9e8ad7d80a31243"
+    },
+    {
+      "index": 10,
+      "phase": "anticipation",
+      "duration": 90,
+      "head": [
+        15,
+        10
+      ],
+      "neck": [
+        15,
+        14
+      ],
+      "hips": [
+        14,
+        21
+      ],
+      "soleAnchor": [
+        16,
+        29
+      ],
+      "visibleSoles": {
+        "Near boot": {
+          "visibleCount": 24,
+          "y": 29,
+          "x": [
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "Far boot": {
+          "visibleCount": 16,
+          "y": 28,
+          "x": [
+            18,
+            19
+          ]
+        }
+      },
+      "hash": "cd9ee70fb29c55383056fced4050a6ad70da4275193c9837b1850ae8e25a3c19"
+    },
+    {
+      "index": 11,
+      "phase": "descent",
+      "duration": 70,
+      "head": [
+        16,
+        11
+      ],
+      "neck": [
+        16,
+        15
+      ],
+      "hips": [
+        13,
+        22
+      ],
+      "soleAnchor": [
+        16,
+        29
+      ],
+      "visibleSoles": {
+        "Near boot": {
+          "visibleCount": 24,
+          "y": 29,
+          "x": [
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "Far boot": {
+          "visibleCount": 16,
+          "y": 28,
+          "x": [
+            18,
+            19
+          ]
+        }
+      },
+      "hash": "ea329a544ad07f355c14ee5d9922037ab982cf8284df74bcaa51d161770127ff"
+    },
+    {
+      "index": 12,
+      "phase": "weight held",
+      "duration": 290,
+      "head": [
+        17,
+        12
+      ],
+      "neck": [
+        17,
+        16
+      ],
+      "hips": [
+        13,
+        23
+      ],
+      "soleAnchor": [
+        16,
+        29
+      ],
+      "visibleSoles": {
+        "Near boot": {
+          "visibleCount": 24,
+          "y": 29,
+          "x": [
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "Far boot": {
+          "visibleCount": 13,
+          "y": 28,
+          "x": [
+            18,
+            19
+          ]
+        }
+      },
+      "hash": "54a733b964dec1665ca3490c6edbcfa560522a3b88787cc6646857e53da35d83"
+    },
+    {
+      "index": 13,
+      "phase": "rise",
+      "duration": 100,
+      "head": [
+        16,
+        11
+      ],
+      "neck": [
+        16,
+        15
+      ],
+      "hips": [
+        13,
+        22
+      ],
+      "soleAnchor": [
+        16,
+        29
+      ],
+      "visibleSoles": {
+        "Near boot": {
+          "visibleCount": 24,
+          "y": 29,
+          "x": [
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "Far boot": {
+          "visibleCount": 16,
+          "y": 28,
+          "x": [
+            18,
+            19
+          ]
+        }
+      },
+      "hash": "ea329a544ad07f355c14ee5d9922037ab982cf8284df74bcaa51d161770127ff"
+    },
+    {
+      "index": 14,
+      "phase": "settle",
+      "duration": 125,
+      "head": [
+        15,
+        10
+      ],
+      "neck": [
+        15,
+        14
+      ],
+      "hips": [
+        14,
+        21
+      ],
+      "soleAnchor": [
+        16,
+        29
+      ],
+      "visibleSoles": {
+        "Near boot": {
+          "visibleCount": 24,
+          "y": 29,
+          "x": [
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "Far boot": {
+          "visibleCount": 16,
+          "y": 28,
+          "x": [
+            18,
+            19
+          ]
+        }
+      },
+      "hash": "cd9ee70fb29c55383056fced4050a6ad70da4275193c9837b1850ae8e25a3c19"
+    },
+    {
+      "index": 15,
+      "phase": "ready again",
+      "duration": 190,
+      "head": [
+        15,
+        9
+      ],
+      "neck": [
+        15,
+        13
+      ],
+      "hips": [
+        15,
+        20
+      ],
+      "soleAnchor": [
+        16,
+        29
+      ],
+      "visibleSoles": {
+        "Near boot": {
+          "visibleCount": 24,
+          "y": 29,
+          "x": [
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        "Far boot": {
+          "visibleCount": 14,
+          "y": 28,
+          "x": [
+            18,
+            19
+          ]
+        }
+      },
+      "hash": "b5e17b99dca97a90db939a379f5b89631a41e7c4f3fbde36e9e8ad7d80a31243"
+    }
+  ],
+  "editableBones": 17,
+  "editableLayers": 16,
+  "portableExact": true,
+  "sdkHeldFrameExact": true
+}

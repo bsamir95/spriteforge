@@ -11,6 +11,7 @@ import { decodeAuthoredPng, readAuthoredAtlas } from './authored-tileset.js'
 import { baseTileAtlas, repairBaseTile } from './base-tile-atlas.js'
 import { organicBoundarySchema } from './organic-boundary.js'
 import {normalizeVariantOverrides,variantOverridesSchema,pruneVariantOverrides,writeVariantOverrides} from './tile-variant-overrides.js'
+import {linkedScenesToRefresh,verifyLinkedSceneSnapshot,refreshLinkedScenePreview} from './scene-linked-refresh.js'
 
 export const pilotGrid = Object.freeze([
   '11111111000000000000',
@@ -529,8 +530,13 @@ edit('tilemap.set_variant', 'Set a visual tile choice for one cell in a saved au
     if(o.tileId!==null)entries.push({x:o.x,y:o.y,tileId:o.tileId})
     const after=inspect({...source(ctx,{assetId:a.id}),variantOverrides:entries})
     permitted(after)
+    // Use the same bounded, transactional scene-cache refresh as terrain
+    // paint. A same-raster override changes only map metadata, not its scenes.
+    const scenes=before.preview.data.equals(after.preview.data)?[]:linkedScenesToRefresh(ctx,new Set([a.id]))
+    for(const scene of scenes)verifyLinkedSceneSnapshot(ctx,scene)
     writeVariantOverrides(a,after.map.variantOverrides??[])
     a.layers[0].pixels=ctx.store.put(after.preview)
+    for(const scene of scenes)refreshLinkedScenePreview(ctx,scene)
     return {changedLayers:[a.layers[0].id],map:after.map}
   })
 register('tileset.import', 'Import a SpriteForge terrain package after verifying pixels, mapping and metadata; never execute bundled project scripts.',

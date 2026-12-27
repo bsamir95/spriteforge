@@ -8,7 +8,7 @@ const point=z.strictObject({x:int(0,255),y:int(0,255)})
 const candidateLimit=128
 const stamp=z.string().regex(/^[a-f0-9]{64}$/)
 const shape={...asset,layerId:id,parts:z.array(z.strictObject({name:label,seeds:z.array(point).min(1).max(6),allowedColors:z.array(rgb).min(1).max(32).optional()})).min(2).max(6),
- excluded:z.array(point).max(256).default([]),sharedColorPolicy:z.enum(['local','residual']).default('local'),disconnectedReview:z.strictObject({selectedIds:z.array(stamp).max(candidateLimit).optional()}).optional(),includeContactSheet:z.boolean().default(false)}
+ excluded:z.array(point).max(256).default([]),sharedColorPolicy:z.enum(['local','residual']).default('local'),disconnectedReview:z.strictObject({selectedIds:z.array(stamp).max(candidateLimit).optional(),sharedAssignments:z.array(z.strictObject({id:stamp,partIndex:int(0,5)})).max(candidateLimit).optional()}).optional(),includeContactSheet:z.boolean().default(false)}
 const example={assetId:'reference',layerId:'artwork',expectedVersion:1,parts:[{name:'Handle',seeds:[{x:4,y:7}]},{name:'Panel',seeds:[{x:12,y:7}]}]}
 const colors=['#f15b64','#30d4c4','#e9c34a','#727ffc','#d382f5','#7ad66e']
 const encode=im=>png(im).toString('base64')
@@ -27,12 +27,14 @@ function sheet(source,groups,rest){
 // Strict swatches remove color ambiguity between declared labels, not between
 // known and unknown materials. Discover disconnected exact components for
 // explicit individual review; their colors alone never assign them.
-function reviewDisconnected({o,source,owner,allowedColors,version}){
+function reviewDisconnected({o,source,owner,allowedColors,sharedEligible,version}){
  if(o.disconnectedReview===undefined)return null
  check(o.sharedColorPolicy==='residual','Disconnected review requires shared-color residual policy')
  const {w,h,raw,sourceFingerprint}=source,n=w*h
  const requested=o.disconnectedReview.selectedIds??[],selected=new Set(requested)
- check(selected.size===requested.length,'Review each disconnected component once')
+ const explicitShared=o.disconnectedReview.sharedAssignments,sharedRequested=new Map((explicitShared??[]).map(({id,partIndex})=>[id,partIndex]))
+ check(selected.size===requested.length&&sharedRequested.size===(explicitShared??[]).length&&!requested.some(id=>sharedRequested.has(id)),'Review each disconnected component once')
+ check(selected.size+sharedRequested.size<=candidateLimit,'Review at most 128 disconnected components')
  const swatchOwners=new Map()
  for(let k=0;k<allowedColors.length;k++)for(const rgb of allowedColors[k]){
   swatchOwners.set(rgb,swatchOwners.has(rgb)?-1:k)
@@ -54,12 +56,43 @@ function reviewDisconnected({o,source,owner,allowedColors,version}){
   }
   components.push({k,queue,anchor:i,bounds:{x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1}})
  }
+ // Shared swatches have no inferred owner. Offer exact single-RGB residual
+ // islands only when requested; explicit user assignment may choose one of
+ // the labels which declared that swatch. Never propagate through the island.
+ if(explicitShared!==undefined){
+  const seen=new Uint8Array(n)
+  for(let i=0;i<n;i++)if(sharedEligible[i]&&!seen[i]){
+   const rgb=raw.data.readUInt32BE(i*4)>>>8,queue=[i];seen[i]=1
+   const partIndices=allowedColors.flatMap((set,k)=>set.has(rgb)?[k]:[])
+   let minX=i%w,maxX=minX,minY=Math.floor(i/w),maxY=minY
+   function add(j){if(sharedEligible[j]&&!seen[j]&&(raw.data.readUInt32BE(j*4)>>>8)===rgb){seen[j]=1;queue.push(j)}}
+   for(let head=0;head<queue.length;head++){
+    const j=queue[head],x=j%w,y=Math.floor(j/w)
+    minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)
+    if(x>0)add(j-1);if(x+1<w)add(j+1);if(y>0)add(j-w);if(y+1<h)add(j+w)
+   }
+   components.push({rgb,partIndices,queue,anchor:i,bounds:{x:minX,y:minY,w:maxX-minX+1,h:maxY-minY+1}})
+  }
+ }
  // A bounded, deterministic review packet. Unlisted components remain
  // residual (even if a caller forges an otherwise valid-looking SHA).
  components.sort((a,b)=>b.queue.length-a.queue.length||a.anchor-b.anchor)
  const context=hash(JSON.stringify(['disconnected-region-v1',sourceFingerprint,version,o.parts,o.excluded,o.sharedColorPolicy]))
- const candidates=[],known=new Set();let selectedPixels=0
- for(const {k,queue,anchor,bounds} of components.slice(0,candidateLimit)){
+ const candidates=[],known=new Set(),knownShared=new Set();let selectedPixels=0,selectedSharedPixels=0
+ for(const {k,rgb,partIndices,queue,anchor,bounds} of components.slice(0,candidateLimit)){
+  if(partIndices){
+   const componentId=hash(JSON.stringify([context,'shared-rgb-v1',rgb,queue])),chosen=sharedRequested.get(componentId)
+   knownShared.add(componentId)
+   const accept=sharedRequested.has(componentId)
+   if(accept){
+    check(partIndices.includes(chosen),'Shared component must be assigned to a part declaring its source color')
+    for(const i of queue)owner[i]=chosen
+    selectedPixels+=queue.length;selectedSharedPixels+=queue.length
+   }
+   candidates.push({id:componentId,shared:true,rgb:'#'+rgb.toString(16).padStart(6,'0'),partIndices,pixels:queue.length,bounds,
+    anchor:{x:anchor%w,y:Math.floor(anchor/w)},selected:accept,...(accept?{partIndex:chosen,partName:o.parts[chosen].name}:{})})
+   continue
+  }
   const componentId=hash(JSON.stringify([context,k,queue]))
   const accept=selected.has(componentId);known.add(componentId)
   if(accept){for(const i of queue)owner[i]=k;selectedPixels+=queue.length}
@@ -67,7 +100,8 @@ function reviewDisconnected({o,source,owner,allowedColors,version}){
    anchor:{x:anchor%w,y:Math.floor(anchor/w)},selected:accept})
  }
  check(requested.every(id=>known.has(id)),'Disconnected component review is stale or unknown; discover again','CONFLICT')
- return {candidates,totalCandidates:components.length,omittedCandidates:Math.max(0,components.length-candidateLimit),selectedPixels}
+ check([...sharedRequested.keys()].every(id=>knownShared.has(id)),'Shared component review is stale or unknown; discover again','CONFLICT')
+ return {candidates,totalCandidates:components.length,omittedCandidates:Math.max(0,components.length-candidateLimit),selectedPixels,...(explicitShared!==undefined?{selectedSharedPixels}:{})}
 }
 function plan(c,o){
  check(o.expectedVersion!==undefined,'Review seeded segmentation at its current project version')
@@ -105,7 +139,7 @@ function plan(c,o){
   check(!sharedColors.has(rgb),'Seed RGB is shared between declared parts; choose an unambiguous material swatch')
   claimed.add(i);return i
  }))
- const eligible=new Uint8Array(w*h)
+ const eligible=new Uint8Array(w*h),sharedEligible=new Uint8Array(w*h)
  const counts={sourcePixels:0,safePixels:0,assignedPixels:0,residualPixels:0,protectedPixels:0,overlapPixels:0,
   partialAlphaPixels:0,nonContributingPixels:0,excludedPixels:0,colorRestrictedPixels:0,unseededPixels:0,ambiguousPixels:0,...(strictShared?{sharedColorPixels:0}:{})}
  for(let i=0;i<w*h;i++){
@@ -120,11 +154,12 @@ function plan(c,o){
   }
   counts.safePixels++
   if(excluded.has(i)){counts.excludedPixels++;continue}
-  if(strictShared&&sharedColors.has(raw.data.readUInt32BE(at)>>>8)){counts.sharedColorPixels++;continue}
+  if(strictShared&&sharedColors.has(raw.data.readUInt32BE(at)>>>8)){counts.sharedColorPixels++;sharedEligible[i]=1;continue}
   eligible[i]=1
  }
  const owner=seededSegmentation({w,h,data:raw.data,eligible,seeds,allowedColors})
- const disconnectedReview=reviewDisconnected({o,source,owner,allowedColors,version:c.row.version})
+ const disconnectedReview=reviewDisconnected({o,source,owner,allowedColors,sharedEligible,version:c.row.version})
+ if(disconnectedReview?.selectedSharedPixels)counts.sharedColorPixels-=disconnectedReview.selectedSharedPixels
  const remainder={...raw,data:Buffer.from(raw.data)}
  const overlay={...before,data:Buffer.from(before.data)}
  const groups=o.parts.map((p,k)=>({mask:bitmap(w,h),image:bitmap(w,h),meta:{...p,pixels:0},
@@ -152,7 +187,7 @@ function plan(c,o){
  const fingerprint=hash(JSON.stringify(['seeded-segmentation-v1',o.parts,o.excluded,metadata,groups.map(g=>hash(g.mask.data)),inner?.fingerprint]))
  return {metadata,fingerprint,args,inner,overlay,groups,remainder,source}
 }
-register('reference_segmentation.preview','Conservative local segmentation using explicitly named positive seeds and optional excluded pixels and exact per-part RGB swatches. Competing 4-neighbor appearance/spatial distance; shared flat colors, unreliable boundaries, protected/nonopaque/overlapping pixels and disconnected unseeded artwork remain residual. Optional sharedColorPolicy: residual requires reviewed swatches for every part, leaves all multiply-declared RGBs as unassigned and disallows shared-color seeds. Optional disconnectedReview discovers disconnected exclusive-swatch candidates for individual review; selectedIds accept only exact current candidate pixels. No auto-ownership, semantic recognition or writes.',shape,example,(c,o)=>{
+register('reference_segmentation.preview','Conservative local segmentation using explicitly named positive seeds and optional excluded pixels and exact per-part RGB swatches. Competing 4-neighbor appearance/spatial distance; shared flat colors, unreliable boundaries, protected/nonopaque/overlapping pixels and disconnected unseeded artwork remain residual. Optional sharedColorPolicy: residual requires reviewed swatches for every part, leaves all multiply-declared RGBs as unassigned and disallows shared-color seeds. Optional disconnectedReview discovers disconnected exclusive-swatch candidates for individual review; selectedIds accept only exact current candidate pixels. Opt-in sharedAssignments: [] discovers unowned exact shared-RGB islands; explicitly assign a candidate ID to one declaring partIndex. No auto-ownership, semantic recognition or writes.',shape,example,(c,o)=>{
  const p=plan(c,o)
  const contact=o.includeContactSheet?(p.inner?{contactSheet:p.inner.data,layout:p.inner.layout}:
  sheet(p.source,p.groups,c.store.render(p.source.a,0,undefined,new Map([[p.source.layer.id,p.remainder]])))):{}

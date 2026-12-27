@@ -1,0 +1,490 @@
+{
+  "scope": "Original native strokes; explicit local fixed directional relief, source-only conservative normal diagnostic, manually authored shadow footprint (not simultaneous runtime lighting); no external art",
+  "styleSource": "sample/asset-production-pro/pilot2/willow-market.spriteforge",
+  "palette": [
+    "#342A32",
+    "#503C42",
+    "#694936",
+    "#896047",
+    "#B47B52",
+    "#D9A36A",
+    "#EAC58A",
+    "#51505B",
+    "#6B6870",
+    "#8A8580",
+    "#ADA49A",
+    "#D1C5B0",
+    "#28483D",
+    "#3E6548",
+    "#58804D",
+    "#79A15A",
+    "#A9BC72",
+    "#633E49",
+    "#94534D",
+    "#BD7459",
+    "#DE9B70",
+    "#31535A",
+    "#47777C",
+    "#70A2A0",
+    "#A4C7B8",
+    "#B18B52",
+    "#E0B969",
+    "#F1D79A"
+  ],
+  "materialRamps": {
+    "stone": [
+      "#51505b",
+      "#6b6870",
+      "#8a8580",
+      "#ada49a"
+    ],
+    "wood": [
+      "#694936",
+      "#896047",
+      "#b47b52",
+      "#d9a36a"
+    ],
+    "glass": [
+      "#31535a",
+      "#47777c",
+      "#70a2a0",
+      "#a4c7b8"
+    ],
+    "water": [
+      "#31535a",
+      "#47777c",
+      "#70a2a0",
+      "#a4c7b8"
+    ],
+    "metal": [
+      "#342a32",
+      "#51505b",
+      "#8a8580",
+      "#d1c5b0"
+    ],
+    "soil": [
+      "#694936",
+      "#896047",
+      "#b47b52",
+      "#d9a36a"
+    ],
+    "grass": [
+      "#28483d",
+      "#3e6548",
+      "#58804d",
+      "#79a15a"
+    ],
+    "leaves": [
+      "#28483d",
+      "#3e6548",
+      "#58804d",
+      "#79a15a"
+    ]
+  },
+  "profileLight": "Upper left",
+  "results": [
+    {
+      "slug": "stone-water-trough",
+      "sourceId": "a098ca92-f81",
+      "reviewedId": "1d2c22c7-c75",
+      "width": 62,
+      "height": 42,
+      "anchor": [
+        31,
+        32
+      ],
+      "collision": {
+        "x": 10,
+        "y": 24,
+        "width": 42,
+        "height": 8
+      },
+      "strokes": 42,
+      "materialRoles": [
+        {
+          "id": "e595bc7b-b8a",
+          "name": "Stone masonry and crown",
+          "pixels": 900,
+          "bounds": {
+            "x": 6,
+            "y": 6,
+            "w": 49,
+            "h": 27
+          }
+        },
+        {
+          "id": "f3a67ce1-fee",
+          "name": "Basin water",
+          "pixels": 171,
+          "bounds": {
+            "x": 14,
+            "y": 9,
+            "w": 35,
+            "h": 6
+          }
+        },
+        {
+          "id": "2a7eec9e-a79",
+          "name": "Localized moss",
+          "pixels": 34,
+          "bounds": {
+            "x": 9,
+            "y": 27,
+            "w": 38,
+            "h": 5
+          }
+        }
+      ],
+      "layerProof": [
+        {
+          "id": "d16bc4a3-d9b",
+          "name": "Cast shadow · short southeast ground projection",
+          "baseSha256": "c030821526c0bc1032c5b4c0aa5d75b240549870973c8fef9341d062bbbbc9eb",
+          "reviewedSha256": "c030821526c0bc1032c5b4c0aa5d75b240549870973c8fef9341d062bbbbc9eb",
+          "changed": false
+        },
+        {
+          "id": "5225a1e1-db1",
+          "name": "Footprint contact · under stone feet",
+          "baseSha256": "7206725c28becdbef0afecf73ed31074e8e6fa6dc14b4ffaf1ea18eb1ee37db6",
+          "reviewedSha256": "7206725c28becdbef0afecf73ed31074e8e6fa6dc14b4ffaf1ea18eb1ee37db6",
+          "changed": false
+        },
+        {
+          "id": "79367f5a-13c",
+          "name": "Stone body · front face, plinth and side wall",
+          "baseSha256": "7beeacfc0e57cac326591f20bb8f4e30d095454dbe9cfab9eb1d6c89bdcd0e26",
+          "reviewedSha256": "b988a68fc00b1ab4ddfc23c55ad20e598da9b84f1193485d899e501ff65df951",
+          "changed": true
+        },
+        {
+          "id": "7119141d-edd",
+          "name": "Cut stone crown · top bevel and inner basin walls",
+          "baseSha256": "8bd5d39b84d80c3ac8f8117f07d61e704ec108d2c72b524c9fb1f97554021193",
+          "reviewedSha256": "8bd5d39b84d80c3ac8f8117f07d61e704ec108d2c72b524c9fb1f97554021193",
+          "changed": false
+        },
+        {
+          "id": "4090daef-989",
+          "name": "Recessed water plane · muted depth and reflected light",
+          "baseSha256": "3f7aa8abe6a47b8dcb37e4335e4a977123683dd4267c6f645b58eeec680be22e",
+          "reviewedSha256": "3f7aa8abe6a47b8dcb37e4335e4a977123683dd4267c6f645b58eeec680be22e",
+          "changed": false
+        },
+        {
+          "id": "d22a11cd-ee4",
+          "name": "Sparse moss and worn chips · localized on stone foot",
+          "baseSha256": "e1f5d0691ca0b1ce5ad6f0432899d1da65073f9d4e0d5a6f95638307236ca1fe",
+          "reviewedSha256": "e1f5d0691ca0b1ce5ad6f0432899d1da65073f9d4e0d5a6f95638307236ca1fe",
+          "changed": false
+        },
+        {
+          "id": "096c1f9f-854",
+          "name": "Guide · explicit grayscale height (hidden data)",
+          "baseSha256": "7efc373008e4f490d40ad0ead2dbe71e4692afd05830a9b8e3c40adeb10e262b",
+          "reviewedSha256": "7efc373008e4f490d40ad0ead2dbe71e4692afd05830a9b8e3c40adeb10e262b",
+          "changed": false
+        },
+        {
+          "id": "24c23dea-a18",
+          "name": "Guide · explicit local plane IDs (hidden data)",
+          "baseSha256": "ba8b99284feb88e67d2cdc4f48002d3e4a3dd3846ba71cd96decb36c4962110a",
+          "reviewedSha256": "ba8b99284feb88e67d2cdc4f48002d3e4a3dd3846ba71cd96decb36c4962110a",
+          "changed": false
+        }
+      ],
+      "baseColors": [
+        "#28483d",
+        "#31535a",
+        "#342a32",
+        "#3e6548",
+        "#47777c",
+        "#51505b",
+        "#58804d",
+        "#6b6870",
+        "#70a2a0",
+        "#8a8580",
+        "#a4c7b8",
+        "#ada49a",
+        "#d1c5b0"
+      ],
+      "reviewedColors": [
+        "#28483d",
+        "#31535a",
+        "#342a32",
+        "#3e6548",
+        "#47777c",
+        "#51505b",
+        "#58804d",
+        "#6b6870",
+        "#70a2a0",
+        "#8a8580",
+        "#a4c7b8",
+        "#ada49a",
+        "#d1c5b0"
+      ],
+      "bodyVisible": 1310,
+      "shadowPartial": 295,
+      "outsideShadow": 295,
+      "guideOpaque": 225,
+      "normalKnown": 94,
+      "normalVisible": 1310,
+      "reliefMetrics": {
+        "matchingPixels": 383,
+        "geometryPixels": 225,
+        "guideOpaquePixels": 225,
+        "protectedPixels": 2,
+        "coveredPixels": 114,
+        "missingGuidePixels": 101,
+        "boundaryPixels": 99,
+        "flatPixels": 19,
+        "deadzonePixels": 25,
+        "clampedPixels": 2,
+        "changedPixels": 120,
+        "lightenedPixels": 66,
+        "darkenedPixels": 54,
+        "changedBounds": {
+          "x": 10,
+          "y": 19,
+          "w": 32,
+          "h": 8
+        },
+        "planeCount": 2,
+        "planeBoundaryPixels": 0
+      },
+      "baseRgbaSha256": "27ed2b858560e2dbb9da0ed7fbce12f6ba82487a1ccae8775f9bc4df3a5918ef",
+      "reviewedRgbaSha256": "c51e9806f22f050140f9d79e96a581d0934887fb24a14c06ac2b0e44ba66a6f8",
+      "protectionExact": true,
+      "allSiblingLayersExact": true,
+      "undoRedoExact": true,
+      "profileLight": "top-left",
+      "material": "stone",
+      "baseArchiveSha256": "38b67e3919954b04f02d3b3c873fcbc76e9e277a71277ef31b7709eb1d1a3fe5",
+      "reviewedArchiveSha256": "af5de0cfe154fbb5c5fa05115ee330647d2ce8e55228f92546a94a021ad1c082"
+    },
+    {
+      "slug": "seedling-coldframe",
+      "sourceId": "c54bb40c-ffd",
+      "reviewedId": "6210004d-d17",
+      "width": 64,
+      "height": 50,
+      "anchor": [
+        31,
+        40
+      ],
+      "collision": {
+        "x": 9,
+        "y": 32,
+        "width": 44,
+        "height": 8
+      },
+      "strokes": 57,
+      "materialRoles": [
+        {
+          "id": "4f633fbf-f90",
+          "name": "Timber shell and framing",
+          "pixels": 937,
+          "bounds": {
+            "x": 6,
+            "y": 8,
+            "w": 52,
+            "h": 34
+          }
+        },
+        {
+          "id": "5ffba310-f04",
+          "name": "Glazing reflections",
+          "pixels": 321,
+          "bounds": {
+            "x": 10,
+            "y": 10,
+            "w": 45,
+            "h": 12
+          }
+        },
+        {
+          "id": "073ff693-613",
+          "name": "Iron hinges and handle",
+          "pixels": 66,
+          "bounds": {
+            "x": 18,
+            "y": 8,
+            "w": 32,
+            "h": 21
+          }
+        },
+        {
+          "id": "05be03ce-664",
+          "name": "Seedling silhouettes",
+          "pixels": 66,
+          "bounds": {
+            "x": 14,
+            "y": 14,
+            "w": 33,
+            "h": 7
+          }
+        }
+      ],
+      "layerProof": [
+        {
+          "id": "9b1addc5-41c",
+          "name": "Cast shadow · pitched lid southeast ground projection",
+          "baseSha256": "6830619ff82fc5d3bf7250b9a53a8a645ca64391fe1e38e974e1469c1ebd6d6f",
+          "reviewedSha256": "6830619ff82fc5d3bf7250b9a53a8a645ca64391fe1e38e974e1469c1ebd6d6f",
+          "changed": false
+        },
+        {
+          "id": "af058836-8e9",
+          "name": "Footprint contact · timber base and feet",
+          "baseSha256": "976b0802492002c3db32e0ba514aa7566fa6314d54deb95ef219e150fb225ee3",
+          "reviewedSha256": "976b0802492002c3db32e0ba514aa7566fa6314d54deb95ef219e150fb225ee3",
+          "changed": false
+        },
+        {
+          "id": "19145756-fba",
+          "name": "Timber box · warm front, end grain and recessed east wall",
+          "baseSha256": "58d5d7de39e8e0d9d78ce45a90576f91f793981cced805b114d9642a891bbe88",
+          "reviewedSha256": "90a53ad60eca6da51831477638559f398ea8a994de094339981ff476543f7d68",
+          "changed": true
+        },
+        {
+          "id": "fde59fd3-724",
+          "name": "Hinged glazing · wooden perimeter and receding frame",
+          "baseSha256": "7fb6acef3b22ba1d306dce3f4ff79a121cd8f877d12e97cb4689bbacd69ef97d",
+          "reviewedSha256": "7fb6acef3b22ba1d306dce3f4ff79a121cd8f877d12e97cb4689bbacd69ef97d",
+          "changed": false
+        },
+        {
+          "id": "d7cfb0d1-0ac",
+          "name": "Glass planes · tinted panes, soil and seedling silhouettes",
+          "baseSha256": "3fc1e8a25d4b96435f65de19ce705c51c0fbeb9b76cfed4e825668266064fac6",
+          "reviewedSha256": "3fc1e8a25d4b96435f65de19ce705c51c0fbeb9b76cfed4e825668266064fac6",
+          "changed": false
+        },
+        {
+          "id": "e95fc555-417",
+          "name": "Mullion and iron fittings · separate editable joinery",
+          "baseSha256": "517c866e6e97639b05aee5e47eb1b70fb2e43ba9d01b6d8e65190d043eda7273",
+          "reviewedSha256": "517c866e6e97639b05aee5e47eb1b70fb2e43ba9d01b6d8e65190d043eda7273",
+          "changed": false
+        },
+        {
+          "id": "5b70b61d-d59",
+          "name": "Guide · explicit grayscale height (hidden data)",
+          "baseSha256": "4ba1fab3e2fabd5e2aedccf59e0818ae9eae0c42a1ade3dbbae41e6164b229db",
+          "reviewedSha256": "4ba1fab3e2fabd5e2aedccf59e0818ae9eae0c42a1ade3dbbae41e6164b229db",
+          "changed": false
+        },
+        {
+          "id": "ca7bdbfa-b57",
+          "name": "Guide · explicit local plane IDs (hidden data)",
+          "baseSha256": "9266fc7fe06a28402a7f3131091307e8c9b4993a3c73d3eedb38fb341cb433ec",
+          "reviewedSha256": "9266fc7fe06a28402a7f3131091307e8c9b4993a3c73d3eedb38fb341cb433ec",
+          "changed": false
+        }
+      ],
+      "baseColors": [
+        "#28483d",
+        "#31535a",
+        "#342a32",
+        "#3e6548",
+        "#47777c",
+        "#503c42",
+        "#51505b",
+        "#58804d",
+        "#694936",
+        "#70a2a0",
+        "#896047",
+        "#8a8580",
+        "#a4c7b8",
+        "#b47b52",
+        "#d9a36a"
+      ],
+      "reviewedColors": [
+        "#28483d",
+        "#31535a",
+        "#342a32",
+        "#3e6548",
+        "#47777c",
+        "#503c42",
+        "#51505b",
+        "#58804d",
+        "#694936",
+        "#70a2a0",
+        "#896047",
+        "#8a8580",
+        "#a4c7b8",
+        "#b47b52",
+        "#d9a36a"
+      ],
+      "bodyVisible": 1705,
+      "shadowPartial": 303,
+      "outsideShadow": 303,
+      "guideOpaque": 202,
+      "normalKnown": 78,
+      "normalVisible": 1705,
+      "reliefMetrics": {
+        "matchingPixels": 529,
+        "geometryPixels": 202,
+        "guideOpaquePixels": 202,
+        "protectedPixels": 2,
+        "coveredPixels": 157,
+        "missingGuidePixels": 174,
+        "boundaryPixels": 122,
+        "flatPixels": 116,
+        "deadzonePixels": 0,
+        "clampedPixels": 0,
+        "changedPixels": 80,
+        "lightenedPixels": 22,
+        "darkenedPixels": 58,
+        "changedBounds": {
+          "x": 12,
+          "y": 28,
+          "w": 31,
+          "h": 7
+        },
+        "planeCount": 2,
+        "planeBoundaryPixels": 0
+      },
+      "baseRgbaSha256": "fc319bf9bffedfadeebcda4b0775c27e37c85f216831ad4cd926b18aa4f08415",
+      "reviewedRgbaSha256": "aefab1e1aa2907780a33a6708b11e6de343cc385f378e493668e3df03e626331",
+      "protectionExact": true,
+      "allSiblingLayersExact": true,
+      "undoRedoExact": true,
+      "profileLight": "top-left",
+      "material": "wood",
+      "baseArchiveSha256": "b56d44141db5c6715fca69ce97025dddeb9af5451bdad07ef4b468837e3ad149",
+      "reviewedArchiveSha256": "9616ac68ba2b906e02ec71fad19fff486df1124b96c2d1df1695ab65a5bc69a2"
+    }
+  ],
+  "calls": {
+    "project.create": 1,
+    "workspace.inspect": 1,
+    "style.update": 1,
+    "asset.create": 2,
+    "layer.update": 8,
+    "workflow.batch": 12,
+    "layer.create": 14,
+    "asset.update": 2,
+    "render.preview": 100,
+    "canvas.write_region": 4,
+    "selection.create_mask": 8,
+    "protected_regions.save": 2,
+    "material_masks.preview": 7,
+    "material_masks.save": 7,
+    "material_masks.list": 2,
+    "asset.inspect": 6,
+    "asset.duplicate": 2,
+    "material_relief.preview": 2,
+    "material_relief.apply": 2,
+    "history.undo": 2,
+    "history.redo": 2,
+    "editable_asset.export": 4,
+    "editable_asset.preview": 4,
+    "project.export_file": 1,
+    "project.import_file": 1,
+    "style.get": 1
+  },
+  "reopenAllCompositeAndLayersExact": true,
+  "archiveSha256": "a4b5d862f684f422990d6d19fd8866bdd6804daee394bd09ff5a53f92a768032"
+}

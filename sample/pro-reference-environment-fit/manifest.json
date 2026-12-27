@@ -1,0 +1,95 @@
+{
+  "assets": [
+    {
+      "key": "cottage",
+      "name": "Reference cottage",
+      "source": "source-buildings.png",
+      "crop": [
+        0,
+        0,
+        678,
+        724
+      ],
+      "width": 116,
+      "height": 88
+    },
+    {
+      "key": "barn",
+      "name": "Reference barn",
+      "source": "source-buildings.png",
+      "crop": [
+        678,
+        0,
+        764,
+        724
+      ],
+      "width": 128,
+      "height": 80
+    },
+    {
+      "key": "forge",
+      "name": "Reference forge",
+      "source": "source-buildings.png",
+      "crop": [
+        1442,
+        0,
+        730,
+        724
+      ],
+      "width": 128,
+      "height": 92
+    },
+    {
+      "key": "oak",
+      "name": "Reference Spreading oak",
+      "source": "source-trees.png",
+      "crop": [
+        0,
+        0,
+        650,
+        724
+      ],
+      "width": 76,
+      "height": 72
+    },
+    {
+      "key": "birch",
+      "name": "Reference Slender birch",
+      "source": "source-trees.png",
+      "crop": [
+        650,
+        0,
+        440,
+        724
+      ],
+      "width": 54,
+      "height": 74
+    },
+    {
+      "key": "pine",
+      "name": "Reference Wind-bent pine",
+      "source": "source-trees.png",
+      "crop": [
+        1090,
+        0,
+        530,
+        724
+      ],
+      "width": 58,
+      "height": 72
+    },
+    {
+      "key": "apple",
+      "name": "Reference Compact apple tree",
+      "source": "source-trees.png",
+      "crop": [
+        1620,
+        0,
+        552,
+        724
+      ],
+      "width": 66,
+      "height": 58
+    }
+  ]
+}

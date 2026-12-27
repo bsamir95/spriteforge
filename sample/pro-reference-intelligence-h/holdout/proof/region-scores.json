@@ -1,0 +1,90 @@
+[
+  {
+    "asset": "rope-winch",
+    "part": "wheel",
+    "version": "old",
+    "truth": 629,
+    "selected": 23,
+    "correct": 0,
+    "false": 23,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  {
+    "asset": "rope-winch",
+    "part": "wheel",
+    "version": "new",
+    "truth": 629,
+    "selected": 0,
+    "correct": 0,
+    "false": 0,
+    "precision": null,
+    "recall": 0.0
+  },
+  {
+    "asset": "corner-apothecary",
+    "part": "window-front",
+    "version": "old",
+    "truth": 126,
+    "selected": 20,
+    "correct": 20,
+    "false": 0,
+    "precision": 100.0,
+    "recall": 15.87
+  },
+  {
+    "asset": "corner-apothecary",
+    "part": "window-front",
+    "version": "new",
+    "truth": 126,
+    "selected": 165,
+    "correct": 126,
+    "false": 39,
+    "precision": 76.36,
+    "recall": 100.0
+  },
+  {
+    "asset": "corner-apothecary",
+    "part": "window-right",
+    "version": "old",
+    "truth": 198,
+    "selected": 40,
+    "correct": 40,
+    "false": 0,
+    "precision": 100.0,
+    "recall": 20.2
+  },
+  {
+    "asset": "corner-apothecary",
+    "part": "window-right",
+    "version": "new",
+    "truth": 198,
+    "selected": 270,
+    "correct": 198,
+    "false": 72,
+    "precision": 73.33,
+    "recall": 100.0
+  },
+  {
+    "asset": "climbing-trellis",
+    "part": "foliage",
+    "version": "old",
+    "truth": 462,
+    "selected": 60,
+    "correct": 60,
+    "false": 0,
+    "precision": 100.0,
+    "recall": 12.99
+  },
+  {
+    "asset": "climbing-trellis",
+    "part": "foliage",
+    "version": "new",
+    "truth": 462,
+    "selected": 0,
+    "correct": 0,
+    "false": 0,
+    "precision": null,
+    "recall": 0.0
+  }
+]

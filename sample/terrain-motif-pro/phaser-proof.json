@@ -1,0 +1,24 @@
+{
+  "freeWalk": true,
+  "blockedCell": false,
+  "propFootCollision": true,
+  "behindCanopyTraversal": true,
+  "frontTraversal": true,
+  "worldBounds": true,
+  "framebufferYSort": true,
+  "phaser": "4.0.0",
+  "renderer": "Canvas",
+  "physicsFps": 60,
+  "nativePixels": 262144,
+  "grid": [
+    16,
+    16
+  ],
+  "spawn": [
+    208,
+    80
+  ],
+  "blockedCells": 0,
+  "props": 15,
+  "allRequestsLocal": true
+}

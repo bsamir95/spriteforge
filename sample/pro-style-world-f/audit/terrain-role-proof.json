@@ -1,0 +1,569 @@
+{
+  "scope": "Explicit reviewed layer material palette, not classifier, composite, raw concealed/clipped pixel audit, or art score",
+  "profile": {
+    "profileSha256": "09298561d79b56d08948ae548b61d9b761516d4becf09097a00cf50e0a3d0bdc",
+    "paletteColors": 42,
+    "roles": [
+      {
+        "name": "bark",
+        "colors": [
+          "#302b2b",
+          "#514036",
+          "#79563f",
+          "#ad7950"
+        ],
+        "lightness": [
+          0.294452,
+          0.386595,
+          0.484581,
+          0.619732
+        ]
+      },
+      {
+        "name": "brick",
+        "colors": [
+          "#4e3336",
+          "#794441",
+          "#ac6550",
+          "#d18a65"
+        ],
+        "lightness": [
+          0.353949,
+          0.449638,
+          0.581371,
+          0.697399
+        ]
+      },
+      {
+        "name": "ceramic",
+        "colors": [
+          "#4e3336",
+          "#794441",
+          "#ac6550",
+          "#d18a65"
+        ],
+        "lightness": [
+          0.353949,
+          0.449638,
+          0.581371,
+          0.697399
+        ]
+      },
+      {
+        "name": "fabric",
+        "colors": [
+          "#33374b",
+          "#4d556c",
+          "#6c8390",
+          "#adc3c1"
+        ],
+        "lightness": [
+          0.341739,
+          0.451637,
+          0.596402,
+          0.799974
+        ]
+      },
+      {
+        "name": "glass",
+        "colors": [
+          "#294a57",
+          "#3c7080",
+          "#6a9ba0",
+          "#b2d1c2"
+        ],
+        "lightness": [
+          0.389504,
+          0.51556,
+          0.65651,
+          0.833639
+        ]
+      },
+      {
+        "name": "grass",
+        "colors": [
+          "#334b36",
+          "#49633b",
+          "#67804a",
+          "#8c9d59"
+        ],
+        "lightness": [
+          0.386463,
+          0.467819,
+          0.566373,
+          0.666435
+        ]
+      },
+      {
+        "name": "ice",
+        "colors": [
+          "#3c7080",
+          "#6a9ba0",
+          "#b2d1c2",
+          "#eef0df"
+        ],
+        "lightness": [
+          0.51556,
+          0.65651,
+          0.833639,
+          0.949021
+        ]
+      },
+      {
+        "name": "leather",
+        "colors": [
+          "#302b2b",
+          "#514036",
+          "#79563f",
+          "#ad7950"
+        ],
+        "lightness": [
+          0.294452,
+          0.386595,
+          0.484581,
+          0.619732
+        ]
+      },
+      {
+        "name": "leaves",
+        "colors": [
+          "#283f36",
+          "#405d3b",
+          "#638044",
+          "#90a35a"
+        ],
+        "lightness": [
+          0.345442,
+          0.445593,
+          0.562433,
+          0.683576
+        ]
+      },
+      {
+        "name": "marble",
+        "colors": [
+          "#52575c",
+          "#7b8080",
+          "#aaac9c",
+          "#eef0df"
+        ],
+        "lightness": [
+          0.454064,
+          0.595643,
+          0.738259,
+          0.949021
+        ]
+      },
+      {
+        "name": "metal",
+        "colors": [
+          "#373b40",
+          "#52575c",
+          "#7b8080",
+          "#aaac9c"
+        ],
+        "lightness": [
+          0.350419,
+          0.454064,
+          0.595643,
+          0.738259
+        ]
+      },
+      {
+        "name": "mud",
+        "colors": [
+          "#302b2b",
+          "#514036",
+          "#79563f",
+          "#ad7950"
+        ],
+        "lightness": [
+          0.294452,
+          0.386595,
+          0.484581,
+          0.619732
+        ]
+      },
+      {
+        "name": "sand",
+        "colors": [
+          "#79563f",
+          "#ad7950",
+          "#d2a36a",
+          "#e3cea0"
+        ],
+        "lightness": [
+          0.484581,
+          0.619732,
+          0.746405,
+          0.857574
+        ]
+      },
+      {
+        "name": "snow",
+        "colors": [
+          "#64798a",
+          "#92a9b1",
+          "#c0d4d0",
+          "#eef0df"
+        ],
+        "lightness": [
+          0.565441,
+          0.719747,
+          0.853766,
+          0.949021
+        ]
+      },
+      {
+        "name": "soil",
+        "colors": [
+          "#514036",
+          "#79563f",
+          "#ad7950",
+          "#d2a36a"
+        ],
+        "lightness": [
+          0.386595,
+          0.484581,
+          0.619732,
+          0.746405
+        ]
+      },
+      {
+        "name": "stone",
+        "colors": [
+          "#373b40",
+          "#52575c",
+          "#7b8080",
+          "#aaac9c"
+        ],
+        "lightness": [
+          0.350419,
+          0.454064,
+          0.595643,
+          0.738259
+        ]
+      },
+      {
+        "name": "water",
+        "colors": [
+          "#294a57",
+          "#3c7080",
+          "#6a9ba0",
+          "#b2d1c2"
+        ],
+        "lightness": [
+          0.389504,
+          0.51556,
+          0.65651,
+          0.833639
+        ]
+      },
+      {
+        "name": "wood",
+        "colors": [
+          "#514036",
+          "#79563f",
+          "#ad7950",
+          "#d2a36a"
+        ],
+        "lightness": [
+          0.386595,
+          0.484581,
+          0.619732,
+          0.746405
+        ]
+      }
+    ]
+  },
+  "reviewedVersion": 1,
+  "coverage": [
+    {
+      "assetId": "911b5305-eb1",
+      "layerId": "43c89789-090",
+      "frames": [
+        0
+      ],
+      "totalFrames": 1
+    },
+    {
+      "assetId": "ca1e97d6-c66",
+      "layerId": "33a66e61-a6f",
+      "frames": [
+        0
+      ],
+      "totalFrames": 1
+    },
+    {
+      "assetId": "6de36493-09f",
+      "layerId": "195cdd12-875",
+      "frames": [
+        0
+      ],
+      "totalFrames": 1
+    },
+    {
+      "assetId": "7059faba-b39",
+      "layerId": "3aa2189b-edd",
+      "frames": [
+        0
+      ],
+      "totalFrames": 1
+    },
+    {
+      "assetId": "9cb09c66-42e",
+      "layerId": "c911801e-de0",
+      "frames": [
+        0
+      ],
+      "totalFrames": 1
+    },
+    {
+      "assetId": "22196bb0-0c3",
+      "layerId": "de11b48b-e25",
+      "frames": [
+        0
+      ],
+      "totalFrames": 1
+    }
+  ],
+  "summary": {
+    "assetCount": 6,
+    "layerFrames": 6,
+    "nativeCanvasPixels": 6144,
+    "visible": 6144,
+    "opaque": 6144,
+    "partial": 0,
+    "rolePixels": 6144,
+    "accentPixels": 0,
+    "outsideRole": 0,
+    "outsideGlobal": 0,
+    "mismatchRows": 0,
+    "emptyRows": 0,
+    "hiddenLayerRows": 0,
+    "authoredFrameHashExact": 6,
+    "authoredRecipeRows": 6,
+    "outsideAuthored": 0,
+    "explicitEffectRows": 0,
+    "explicitSpecialRoleRows": 0,
+    "materialBodyRows": 6,
+    "materialBodyVisible": 6144,
+    "materialBodyOutsideRole": 0,
+    "effectVisible": 0
+  },
+  "rows": [
+    {
+      "assetId": "911b5305-eb1",
+      "assetName": "Misli Meşə grass tile 1",
+      "layerId": "43c89789-090",
+      "layerName": "Layer 1",
+      "frame": 0,
+      "layerVisible": true,
+      "layerOpacity": 1,
+      "frameOpacity": 1,
+      "declaredRoles": [
+        "grass"
+      ],
+      "declaredAccents": [],
+      "scope": "isolated placed layer PNG, masks/pose applied; visibility and opacity ignored by renderer; not raw source or composite",
+      "declaredAuthoredColors": [
+        "#334b36",
+        "#49633b",
+        "#67804a"
+      ],
+      "pngSha256": "5de0c3fa8dee7ac5496e8e3de21ba156ee2fb100767988ec0243fdd3e96eb1a9",
+      "authoredFrameHashExact": true,
+      "rgbaSha256": "a8641382f1c60dcf2fedaecbda0c0d8778abc9461146bc3b2a5d146de7a069e7",
+      "visible": 1024,
+      "opaque": 1024,
+      "partial": 0,
+      "uniqueRGB": 3,
+      "rolePixels": 1024,
+      "accentPixels": 0,
+      "outsideGlobal": 0,
+      "outsideRole": 0,
+      "outsideRoleColors": [],
+      "verdict": "role-match",
+      "outsideAuthoredColors": [],
+      "outsideAuthored": 0
+    },
+    {
+      "assetId": "ca1e97d6-c66",
+      "assetName": "Misli Meşə grass tile 2",
+      "layerId": "33a66e61-a6f",
+      "layerName": "Layer 1",
+      "frame": 0,
+      "layerVisible": true,
+      "layerOpacity": 1,
+      "frameOpacity": 1,
+      "declaredRoles": [
+        "grass"
+      ],
+      "declaredAccents": [],
+      "scope": "isolated placed layer PNG, masks/pose applied; visibility and opacity ignored by renderer; not raw source or composite",
+      "declaredAuthoredColors": [
+        "#334b36",
+        "#49633b",
+        "#67804a"
+      ],
+      "pngSha256": "84b3395bec1cb92d692570ecc61c500dd8a92d79c40574828f0d5f3d93de1478",
+      "authoredFrameHashExact": true,
+      "rgbaSha256": "7f693b559a1382a54e55fcbdf0d97e8d87f0dc0dc41e190c45c321c15e423d92",
+      "visible": 1024,
+      "opaque": 1024,
+      "partial": 0,
+      "uniqueRGB": 3,
+      "rolePixels": 1024,
+      "accentPixels": 0,
+      "outsideGlobal": 0,
+      "outsideRole": 0,
+      "outsideRoleColors": [],
+      "verdict": "role-match",
+      "outsideAuthoredColors": [],
+      "outsideAuthored": 0
+    },
+    {
+      "assetId": "6de36493-09f",
+      "assetName": "Misli Meşə grass tile 3",
+      "layerId": "195cdd12-875",
+      "layerName": "Layer 1",
+      "frame": 0,
+      "layerVisible": true,
+      "layerOpacity": 1,
+      "frameOpacity": 1,
+      "declaredRoles": [
+        "grass"
+      ],
+      "declaredAccents": [],
+      "scope": "isolated placed layer PNG, masks/pose applied; visibility and opacity ignored by renderer; not raw source or composite",
+      "declaredAuthoredColors": [
+        "#334b36",
+        "#49633b",
+        "#67804a",
+        "#8c9d59"
+      ],
+      "pngSha256": "f541469070b6401ca1f70df7395c6757f903f9a82614bbd80432e6339eb4e3ec",
+      "authoredFrameHashExact": true,
+      "rgbaSha256": "545df06b748ecf2dd22234b33252a44b51944d37901cc69ceaf75abd07883ce1",
+      "visible": 1024,
+      "opaque": 1024,
+      "partial": 0,
+      "uniqueRGB": 4,
+      "rolePixels": 1024,
+      "accentPixels": 0,
+      "outsideGlobal": 0,
+      "outsideRole": 0,
+      "outsideRoleColors": [],
+      "verdict": "role-match",
+      "outsideAuthoredColors": [],
+      "outsideAuthored": 0
+    },
+    {
+      "assetId": "7059faba-b39",
+      "assetName": "Misli Meşə soil tile 1",
+      "layerId": "3aa2189b-edd",
+      "layerName": "Layer 1",
+      "frame": 0,
+      "layerVisible": true,
+      "layerOpacity": 1,
+      "frameOpacity": 1,
+      "declaredRoles": [
+        "soil"
+      ],
+      "declaredAccents": [],
+      "scope": "isolated placed layer PNG, masks/pose applied; visibility and opacity ignored by renderer; not raw source or composite",
+      "declaredAuthoredColors": [
+        "#514036",
+        "#79563f",
+        "#ad7950"
+      ],
+      "pngSha256": "e19fabc75dfe990e1a6f50b01053175bb7e89a6296cacfd8aadfc721615b35b5",
+      "authoredFrameHashExact": true,
+      "rgbaSha256": "44058d6c11a5fb8bf685237011b259d7a56fbd9761f9afde12532d9cf8b38647",
+      "visible": 1024,
+      "opaque": 1024,
+      "partial": 0,
+      "uniqueRGB": 3,
+      "rolePixels": 1024,
+      "accentPixels": 0,
+      "outsideGlobal": 0,
+      "outsideRole": 0,
+      "outsideRoleColors": [],
+      "verdict": "role-match",
+      "outsideAuthoredColors": [],
+      "outsideAuthored": 0
+    },
+    {
+      "assetId": "9cb09c66-42e",
+      "assetName": "Misli Meşə soil tile 2",
+      "layerId": "c911801e-de0",
+      "layerName": "Layer 1",
+      "frame": 0,
+      "layerVisible": true,
+      "layerOpacity": 1,
+      "frameOpacity": 1,
+      "declaredRoles": [
+        "soil"
+      ],
+      "declaredAccents": [],
+      "scope": "isolated placed layer PNG, masks/pose applied; visibility and opacity ignored by renderer; not raw source or composite",
+      "declaredAuthoredColors": [
+        "#514036",
+        "#79563f",
+        "#ad7950"
+      ],
+      "pngSha256": "7589f2dfaf86318cfabb7f659621eb5e47eb74f232b680fb40e07f7a706da9b1",
+      "authoredFrameHashExact": true,
+      "rgbaSha256": "3f2669109e4e0d41b386d1bd0713f7e007c7955e540a62b105d5d024157151fc",
+      "visible": 1024,
+      "opaque": 1024,
+      "partial": 0,
+      "uniqueRGB": 3,
+      "rolePixels": 1024,
+      "accentPixels": 0,
+      "outsideGlobal": 0,
+      "outsideRole": 0,
+      "outsideRoleColors": [],
+      "verdict": "role-match",
+      "outsideAuthoredColors": [],
+      "outsideAuthored": 0
+    },
+    {
+      "assetId": "22196bb0-0c3",
+      "assetName": "Misli Meşə soil tile 3",
+      "layerId": "de11b48b-e25",
+      "layerName": "Layer 1",
+      "frame": 0,
+      "layerVisible": true,
+      "layerOpacity": 1,
+      "frameOpacity": 1,
+      "declaredRoles": [
+        "soil"
+      ],
+      "declaredAccents": [],
+      "scope": "isolated placed layer PNG, masks/pose applied; visibility and opacity ignored by renderer; not raw source or composite",
+      "declaredAuthoredColors": [
+        "#514036",
+        "#79563f",
+        "#ad7950"
+      ],
+      "pngSha256": "be871992ac9647c9d5151c63fec7a724ca22606bade14b8e0529f6460847d06d",
+      "authoredFrameHashExact": true,
+      "rgbaSha256": "b3178521cb21031f2dab2f0c5b107986f2dc5e18e6083f5d9b04a0c2919ed5a4",
+      "visible": 1024,
+      "opaque": 1024,
+      "partial": 0,
+      "uniqueRGB": 3,
+      "rolePixels": 1024,
+      "accentPixels": 0,
+      "outsideGlobal": 0,
+      "outsideRole": 0,
+      "outsideRoleColors": [],
+      "verdict": "role-match",
+      "outsideAuthoredColors": [],
+      "outsideAuthored": 0
+    }
+  ],
+  "sourceArchiveSha256": "812e133c955a0e2198a30116b034235911df9d6c5a003e0f00a61f2a52901900",
+  "sourceArchiveUnchanged": true
+}

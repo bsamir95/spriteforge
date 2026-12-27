@@ -1,4 +1,7 @@
+import { bindAssetPickerSearch } from './asset-search.js'
+import {rasterClipboardLayer,decodeBytes,selectionAlpha,selectedArtwork,targetPlacement,artworkPasteSteps} from './raster-clipboard.js'
 import { projectFileLimit } from './project-file-limits.js'
+import { frameArtworkCopyPlan } from './frame-artwork-copy.js'
 import {openMaterialBrushStudio,supportsMaterialBrushStudio} from './material-brush-studio.js'
 import { openNativePath,supportsNativePath,supportsEditableNativeContour } from './native-path-panel.js'
 import { openBuildingConstructor } from './building-constructor-panel.js'
@@ -1605,7 +1608,7 @@ export async function panelAction(key, v, el) {
     }
     case 'adaptivePalette': {
       const projectId=s.projectId,assetId=a?.id
-      return openAdaptivePalette({asset:a,style:p.style,api,change,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId,t})
+      return openAdaptivePalette({asset:a,assets:p.assets,style:p.style,api,change,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId,t})
     }
     case 'approxGrid': {
       const projectId=s.projectId
@@ -2365,8 +2368,49 @@ export async function panelAction(key, v, el) {
       }
       return
     }
+    case 'copySelectedRaster': {
+      const version=s.version,projectId=s.projectId,nonce=++s.rasterCopyNonce
+      if(!rasterClipboardLayer(a,l)||!a.hasSelection)throw Error(t('Choose an aligned static raster layer and select its pixels.'))
+      const args={projectId,assetId:id,expectedVersion:version,frame:0}
+      const [source,mask]=await Promise.all([
+        api('canvas.read_region',{...args,layerId:l.id,x:0,y:0,width:a.width,height:a.height}),
+        api('render.preview',{...args,selection:true}),
+      ])
+      const artwork=selectedArtwork(decodeBytes(source.result.rgba),await selectionAlpha(mask.result.data,a.width,a.height),a.width,a.height)
+      if(s.projectId!==projectId||s.version!==version||s.id!==id||s.layer!==l.id||s.rasterCopyNonce!==nonce)
+        throw Error(t('Source changed. Copy the selection again.'))
+      s.rasterClipboard={...artwork,projectId,sourceId:id,sourceName:a.name,layerName:l.name}
+      toast(t('Copied {count} native pixels to the local editor clipboard.',{count:artwork.pixels}))
+      return
+    }
+    case 'pasteSelectedRaster': {
+      const c=s.rasterClipboard,projectId=s.projectId,version=s.version
+      if(!c||c.projectId!==projectId||c.sourceId===id)throw Error(t('Copy selected pixels from another sprite in this project first.'))
+      if(!rasterClipboardLayer(a,l,{target:true}))throw Error(t('Paste requires an aligned unlocked static raster layer, without active selection or protected areas.'))
+      if(c.w>a.width||c.h>a.height)throw Error(t('The copied pixels must fit entirely inside the target canvas.'))
+      const sourceLabel=c.sourceName+' / '+c.layerName+' · '+c.w+' × '+c.h+' · '+c.pixels+' px'
+      return dialog('Paste copied pixels','clipboard',
+        '<p>'+esc(sourceLabel)+'</p><p>'+esc(a.name+' / '+l.name)+'</p>'+
+        info('Local editor clipboard · same project only. Only selected visible source pixels are placed on the active layer. Transparent holes and all other layers stay unchanged. Existing visible pixels are never overwritten.')+
+        split(num('x','Left · px',Math.min(c.x,a.width-c.w),0,a.width-c.w),num('y','Top · px',Math.min(c.y,a.height-c.h),0,a.height-c.h)),
+        'Paste',async ({x,y})=>{
+          if(s.projectId!==projectId||s.version!==version||s.id!==id||s.layer!==l.id||s.rasterClipboard!==c)
+            throw Error(t('Target changed. Reopen Paste copied pixels.'))
+          targetPlacement(c,a,x,y)
+          const {result}=await api('canvas.read_region',{projectId,assetId:id,layerId:l.id,frame:0,x,y,width:c.w,height:c.h,expectedVersion:version})
+          const steps=artworkPasteSteps(c,decodeBytes(result.rgba),a,l,x,y,st)
+          if(s.projectId!==projectId||s.version!==version||s.id!==id||s.layer!==l.id||s.rasterClipboard!==c)
+            throw Error(t('Target changed. Reopen Paste copied pixels.'))
+          const message=t('Pasted {count} native pixels. One Undo restores the target layer.',{count:c.pixels})
+          return steps.length===1
+            ?change(steps[0].tool,{...steps[0].args,projectId,expectedVersion:version},false,message)
+            :change('workflow.batch',{steps,projectId,expectedVersion:version},false,message)
+        })
+    }
     case 'selectionOptions':
       return menu(el, [
+        ...(rasterClipboardLayer(a,l)&&a.hasSelection?[['copySelectedRaster','copy','Copy selected pixels']]:[]),
+        ...(s.rasterClipboard?.projectId===s.projectId&&s.rasterClipboard.sourceId!==id?[['pasteSelectedRaster','clipboard','Paste copied pixels']]:[]),
         ['selectMode:rectangle', 'square-dashed', 'Rectangle'],
         ['selectMode:lasso', 'scan', 'Freehand lasso'],
         ['selectMode:ellipse', 'circle-dashed', 'Ellipse'],
@@ -2651,7 +2695,10 @@ export async function panelAction(key, v, el) {
     case 'editSelected': {
       const indices = [...s.frameSelection].sort((x, y) => x - y)
       if (!indices.length) return
-      const version = s.version
+      const version = s.version, projectId = s.projectId
+      const artworkLayers=a.layers.filter(l=>!a.approved&&!a.styleFamily&&!l.locked&&!l.vector)
+      const artworkSources=a.frames.map((_,i)=>i).filter(i=>!indices.includes(i))
+      const artworkAvailable=artworkLayers.length>0&&artworkSources.length>0
       const rigged=!!(a.skeleton||a.rigs?.length)
       const bones=a.skeleton?.bones??[],chains=a.skeleton?.chains??[],rigs=a.rigs??[]
       const scopeList=(items,prefix)=>items.map((item,i)=>'<label class="toggle"><input name="'+prefix+i+'" type="checkbox">'+esc(item.id)+'</label>').join('')
@@ -2666,16 +2713,30 @@ export async function panelAction(key, v, el) {
       dialog('Edit selected frames', 'layers',
         info(t('{count} frames selected', { count: indices.length })) +
         opts('operation', 'Operation', [['update', 'Set frame timing or tag'], ['duplicate', 'Duplicate selected frames'],
+          ...(artworkAvailable?[['copy-artwork','Copy artwork to selected frames']]:[]),
           ...(rigged?[['apply-pose', 'Copy pose to selected frames'],['reset-pose','Reset selected poses']]:[]), ['delete', 'Delete selected frames']], 'update') +
         '<fieldset data-select-op="update">' + tick('setDuration', 'Set duration', true) +
           num('duration', 'Duration (ms)', a.frames[s.frame].duration, 10, 10000) +
           tick('setTag', 'Set tag', false) + field('tag', 'Tag', a.frames[s.frame].tag || '', 'text', 'maxlength="64"') + '</fieldset>' +
+        (artworkAvailable?'<fieldset data-select-op="copy-artwork" hidden disabled>'+
+          opts('artworkLayer','Raster layer',artworkLayers.map(l=>[l.id,l.name]),artworkLayers.find(l=>l.id===s.layer)?.id??artworkLayers[0].id,(label)=>label)+
+          opts('artworkSource','Source frame',artworkSources.map(i=>[String(i),t('Frame {index}',{index:i+1})]),String(artworkSources[0]),(label)=>label)+
+          info('Replaces the selected cels’ artwork on this layer only. Their timing, events, poses and layer keys stay unchanged. Each copied cel is independent.')+
+          '<p data-artwork-copy-count aria-live="polite"></p></fieldset>':'')+
         '<fieldset data-select-op="apply-pose" hidden disabled>' +
           num('source', 'Source frame', s.frame + 1, 1, a.frames.length) + info('Copies only the pose, not timing or artwork.') + '</fieldset>' +
         '<p data-select-op="reset-pose" hidden>'+esc(t('Reset selected pose keys to the rest pose; drawings, timing and events stay unchanged.'))+'</p>'+
         scopeControls+
         '<p data-select-op="delete" class="danger" hidden>' + esc(t('Deletes these frames. One Undo restores the entire selection.')) + '</p>',
         'Apply to selection', async (f) => {
+          if(f.operation==='copy-artwork'){
+            if(s.projectId!==projectId||s.id!==a.id)throw Error(t('Project changed'))
+            const plan=frameArtworkCopyPlan(a,f.artworkLayer,Number(f.artworkSource),indices)
+            await change('workflow.batch',{expectedVersion:version,steps:plan.steps})
+            s.frameSelection=new Set(plan.indices)
+            setFrame(plan.indices[0])
+            return
+          }
           const poseOp=['apply-pose','reset-pose'].includes(f.operation)
           let poseScope
           if(poseOp&&f.scopeEnabled){
@@ -2702,6 +2763,15 @@ export async function panelAction(key, v, el) {
         }
         form.elements.duration.disabled = !form.elements.setDuration.checked
         form.elements.tag.disabled = !form.elements.setTag.checked
+        const artwork=form.querySelector('[data-artwork-copy-count]')
+        const submit=form.querySelector('.actions .primary')
+        if(artwork&&form.elements.operation.value==='copy-artwork'){
+          try{
+            const plan=frameArtworkCopyPlan(a,form.elements.artworkLayer.value,Number(form.elements.artworkSource.value),indices)
+            artwork.textContent=t('{count} target frames · one Undo',{count:plan.indices.length})
+            submit.disabled=false
+          }catch(error){artwork.textContent=error.limit?t('{count} target frames maximum for one artwork copy',{count:error.limit}):t(error.message);submit.disabled=true}
+        }else submit.disabled=false
         const scope=form.querySelector('[data-select-scope]')
         if(scope){scope.hidden=!['apply-pose','reset-pose'].includes(form.elements.operation.value);scope.disabled=scope.hidden
           const choices=scope.querySelector('[data-scope-choices]');choices.hidden=!form.elements.scopeEnabled.checked}
@@ -3677,7 +3747,7 @@ export async function panelAction(key, v, el) {
     case 'materialBrushStudio': {
       if(!supportsMaterialBrushStudio(a,l))return toast('Material brush needs a visible static aligned raster layer.')
       const projectId=s.projectId,assetId=a.id,layerId=l.id
-      return openMaterialBrushStudio({asset:a,layer:l,assets:p.assets,api,change,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId&&s.layer===layerId,getAssets:()=>s.p.assets,restoreTarget:()=>{if(s.projectId===projectId&&s.id===assetId){s.layer=layerId;drawUI()}},style:p.style,t})
+      return openMaterialBrushStudio({asset:a,layer:l,assets:p.assets,api,change,getVersion:()=>s.version,sameTarget:()=>s.projectId===projectId&&s.id===assetId&&s.layer===layerId,getAssets:()=>s.p.assets,restoreTarget:()=>{if(s.projectId===projectId&&s.id===assetId){s.layer=layerId;drawUI()}},style:p.style,initialStep:v==='mask'?'mask':undefined,t})
     }
     case 'materialRamp': {
       if(!supportsDetailContrast(a,l))return
@@ -3687,8 +3757,10 @@ export async function panelAction(key, v, el) {
     }
     case 'protectedRegions': {
       if(!supportsDetailContrast(a,l)||a.approved)return
-      const projectId=s.projectId
-      return openProtectedRegions({asset:a,api,change,t,sameProject:()=>s.projectId===projectId})
+      const projectId=s.projectId,assetId=a.id,layerId=l.id
+      return openProtectedRegions({asset:a,api,change,t,sameProject:()=>s.projectId===projectId,
+        sameTarget:()=>s.projectId===projectId&&s.id===assetId&&s.layer===layerId,
+        selectOnCanvas:()=>run(action('referenceSelect'))})
     }
     case 'detailContrast': {
       if(!supportsDetailContrast(a,l))return
@@ -3742,8 +3814,10 @@ export async function panelAction(key, v, el) {
         'package',
         info(t('Select up to {limit} assets to include in the pack.', { limit })) +
           info('Each asset contributes only its first frame. Layers and animation stay in the editable project.') +
-          '<fieldset><legend>' + esc(t('Assets to export')) + '</legend>' +
-          p.assets.map(({ id, name }) => '<label class="toggle"><input type="checkbox" name="asset_' + esc(id) + '">' + esc(name) + '</label>').join('') +
+          field('assetSearch', 'Search assets', '', 'search', 'autocomplete="off"') +
+          '<p class="muted" id="pack-search-count" role="status"></p>' +
+          '<fieldset class="asset-picker-list"><legend>' + esc(t('Assets to export')) + '</legend>' +
+          p.assets.map(({ id, name }) => '<label class="toggle asset-picker-row"><input type="checkbox" name="asset_' + esc(id) + '">' + esc(name) + '</label>').join('') +
           '</fieldset><p id="pack-selection-count" role="status"></p>',
         'Download pack ZIP',
         async (values) => {
@@ -3757,11 +3831,17 @@ export async function panelAction(key, v, el) {
       )
       const form = $('dialog form')
       const boxes = [...form.querySelectorAll('input[type=checkbox]')]
+      const refreshSearch = bindAssetPickerSearch({
+        input:form.elements.assetSearch,status:form.querySelector('#pack-search-count'),
+        list:form.querySelector('.asset-picker-list'),t,
+        items:boxes.map((box,i)=>({asset:p.assets[i],row:box.closest('label'),box}))
+      })
       const sync = () => {
         const count = boxes.filter(box => box.checked).length
         form.querySelector('#pack-selection-count').textContent = t('Selected assets: {count}', { count })
         form.querySelector('.primary').disabled = count === 0
         for (const box of boxes) box.disabled = !box.checked && count >= limit
+        refreshSearch()
       }
       form.addEventListener('change', sync)
       sync()

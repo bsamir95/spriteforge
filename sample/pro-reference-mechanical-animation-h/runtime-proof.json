@@ -1,0 +1,57 @@
+{
+  "scope": "actual Godot and Phaser exported scene automatic wheel motion; stable placement/anchor, loop, no mechanical physics or timing accuracy claim",
+  "godot": {
+    "automaticFrames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      0
+    ],
+    "depth": 0,
+    "engine": "Godot",
+    "firstFrame": 0,
+    "loopObserved": true,
+    "offset": [
+      -36,
+      -59
+    ],
+    "position": [
+      300,
+      375
+    ],
+    "samples": 19
+  },
+  "phaser": {
+    "automaticFrames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "loopObserved": true,
+    "position": {
+      "x": 300,
+      "y": 375,
+      "depth": 375,
+      "origin": [
+        0.5,
+        0.921875
+      ]
+    },
+    "anchor": [
+      36,
+      59
+    ],
+    "errors": [],
+    "firstFrame": 0,
+    "sampleCount": 15
+  }
+}

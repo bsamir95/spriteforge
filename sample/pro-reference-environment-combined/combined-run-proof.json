@@ -1,0 +1,623 @@
+{
+  "scope": "Source-only actual scene union and engine payload. No arbitrary project merge API; no native style matching claim or live playback.",
+  "sceneId": "6ce144eb-a08",
+  "inputs": {
+    "context": "4f711cada5beb999ededd51fc32c27937274b8918ad6f40da9006435baf132db",
+    "actor": "3f1f2c2641ad7aa8abbe145b69e2cf4af1f4ea292b8202367fb8232fa8dc9ae3",
+    "grassRecipe": "e36bca5c6bf5afe5bae40474f8fafbf6d4d8639df50c7eed25a4901e99cc0676"
+  },
+  "actor": {
+    "views": {
+      "down": "95954447-481",
+      "left": "fbe42854-6ff",
+      "right": "49f47b1e-4f7",
+      "up": "426e2e2a-344"
+    },
+    "dependencyCount": 16,
+    "editableAssetRejected": "Editable archive requires a standalone static raster asset up to 256 px per side and 24 layers; animation, cels, rigs, vector and linked assets are unsupported",
+    "walkSpeed": 20,
+    "runSpeed": 48
+  },
+  "originalSourceAssetsUnchanged": true,
+  "originalSceneUnchanged": true,
+  "styleUnchanged": true,
+  "sourceCompositeExact": 170,
+  "sourceLayerExact": 2137,
+  "portableFrames": 165,
+  "exactStatic": 10,
+  "exactAnimatedOccurrences": 80,
+  "exactPlayerOccurrences": 60,
+  "grassPixelChecks": 3338,
+  "grass": [
+    {
+      "assetId": "4daf2f3f-b19",
+      "x": 25,
+      "y": 20,
+      "anchor": [
+        6,
+        11
+      ],
+      "animation": {
+        "tag": "breeze",
+        "phaseMs": 40
+      }
+    },
+    {
+      "assetId": "ac4e6ca7-ea5",
+      "x": 203,
+      "y": 29,
+      "anchor": [
+        8,
+        17
+      ],
+      "animation": {
+        "tag": "breeze",
+        "phaseMs": 330
+      }
+    },
+    {
+      "assetId": "4daf2f3f-b19",
+      "x": 261,
+      "y": 23,
+      "anchor": [
+        6,
+        11
+      ],
+      "animation": {
+        "tag": "breeze",
+        "phaseMs": 580
+      }
+    },
+    {
+      "assetId": "2b4667e6-2e0",
+      "x": 22,
+      "y": 259,
+      "anchor": [
+        9,
+        13
+      ],
+      "animation": {
+        "tag": "breeze",
+        "phaseMs": 130
+      }
+    },
+    {
+      "assetId": "4daf2f3f-b19",
+      "x": 72,
+      "y": 265,
+      "anchor": [
+        6,
+        11
+      ],
+      "animation": {
+        "tag": "breeze",
+        "phaseMs": 390
+      }
+    },
+    {
+      "assetId": "ac4e6ca7-ea5",
+      "x": 134,
+      "y": 282,
+      "anchor": [
+        8,
+        17
+      ],
+      "animation": {
+        "tag": "breeze",
+        "phaseMs": 690
+      }
+    },
+    {
+      "assetId": "4daf2f3f-b19",
+      "x": 191,
+      "y": 273,
+      "anchor": [
+        6,
+        11
+      ],
+      "animation": {
+        "tag": "breeze",
+        "phaseMs": 150
+      }
+    },
+    {
+      "assetId": "2b4667e6-2e0",
+      "x": 270,
+      "y": 291,
+      "anchor": [
+        9,
+        13
+      ],
+      "animation": {
+        "tag": "breeze",
+        "phaseMs": 520
+      }
+    },
+    {
+      "assetId": "4daf2f3f-b19",
+      "x": 257,
+      "y": 305,
+      "anchor": [
+        6,
+        11
+      ],
+      "animation": {
+        "tag": "breeze",
+        "phaseMs": 860
+      }
+    },
+    {
+      "assetId": "ac4e6ca7-ea5",
+      "x": 167,
+      "y": 291,
+      "anchor": [
+        8,
+        17
+      ],
+      "animation": {
+        "tag": "breeze",
+        "phaseMs": 1040
+      }
+    }
+  ],
+  "grassFrames": [
+    {
+      "name": "Low meadow blades",
+      "dimensions": [
+        12,
+        12
+      ],
+      "stableRows": 4,
+      "frameHashes": [
+        "e6f984ab635d17e8141a19f9fe50c9ab753d2cd3a3aeb0cf835b6bff7b4d120a",
+        "6984e5b932b316b11502926c4343feed8a94498be249a17556c6b7019384b39b",
+        "8f8456109e73320eaa4cc21d93af6fb78cc60da76b7d8455fbb3284bd90f0f21",
+        "267425b2c2d99a10a30dd5bbefc5f3770e20dfd7413833957027f2c89d6434bc",
+        "479989a83396368e819ea47496d277e4fbc7d676e3cdae76afb3fbf8d2f46fe0",
+        "7e4a14a18e20a9c42bf2ab1430bb8fe17073ee5f9a720f6f76dc1c89bbcc09e9",
+        "7e4a14a18e20a9c42bf2ab1430bb8fe17073ee5f9a720f6f76dc1c89bbcc09e9",
+        "1ee5bf33035a8997bd656fedb06b5bb8e71b0b56792f4148c07638e1e069d858"
+      ],
+      "uniqueFrames": 7,
+      "transitionPixels": [
+        10,
+        3,
+        7,
+        7,
+        11,
+        0,
+        8,
+        4
+      ],
+      "durationMs": [
+        180,
+        120,
+        150,
+        180,
+        150,
+        140,
+        180,
+        200
+      ]
+    },
+    {
+      "name": "Tall meadow blades",
+      "dimensions": [
+        16,
+        18
+      ],
+      "stableRows": 4,
+      "frameHashes": [
+        "5d62cbfe55caa40bb2a0610c7a0e89433929eccdb5984f726a2fe16ad9cdb7c4",
+        "ea7de3f36f75c5e9c4c48761624c1328fa944988f828bd9bbb92d9809d13747b",
+        "15c1a8dca84e227e758b8bbdd758167f349a50b415d3e5820947b11c3f991466",
+        "f359f701ee7622dac4fe7236ed3eb7efa69911541b8d4f25e9bc7efe186e5471",
+        "2fe25c6b053c14692755b385625dae80579ee7a5f9d4b8f9caeb86452dd51579",
+        "0f02f271465c3b155e89586721dbd3037b849494240d91527951aec82bd90318",
+        "1532d4a23d2222844d290e7023ba5cce776122a99224cc33b88051a158226f39",
+        "dbe040b9fcc0d8aa8dc75095f3439f973e552640f36640ae6f508cd71c05c67f"
+      ],
+      "uniqueFrames": 8,
+      "transitionPixels": [
+        43,
+        13,
+        10,
+        37,
+        39,
+        10,
+        6,
+        34
+      ],
+      "durationMs": [
+        180,
+        120,
+        150,
+        180,
+        150,
+        140,
+        180,
+        200
+      ]
+    },
+    {
+      "name": "Wide grass fan",
+      "dimensions": [
+        18,
+        14
+      ],
+      "stableRows": 4,
+      "frameHashes": [
+        "9190c4b3d0d522708010d347fdea9e8fec2f626b92d0a417f7898132a6b41a32",
+        "cf7cab5c7e0f1abd3046fdda64373c8ba998c340be9447f27639322019177aad",
+        "5b55db51126538cd03d82c5f1a32c262c20567bf6289c95d026513feefa2fcef",
+        "4cbac495286c5ee639ce35eb38377c7af9275fb8b31b358176c7e468e62d7292",
+        "934aadbd6498bcb43223cf77d60c2a43785ab794d2cde7e34c88bb36b540e722",
+        "f9a32e1c831d26592244dba1b2b94e6d5551df20507194b9c7ff249a744142a9",
+        "b7e1411027bd82432b9dd045b5779549447811163caeb884e4c93e05ad91a6f4",
+        "b7e1411027bd82432b9dd045b5779549447811163caeb884e4c93e05ad91a6f4"
+      ],
+      "uniqueFrames": 7,
+      "transitionPixels": [
+        22,
+        22,
+        2,
+        38,
+        20,
+        19,
+        0,
+        35
+      ],
+      "durationMs": [
+        180,
+        120,
+        150,
+        180,
+        150,
+        140,
+        180,
+        200
+      ]
+    }
+  ],
+  "paletteReport": {
+    "terrain": {
+      "visibleUniqueRGB": 44,
+      "outsideOriginalStyle": 40
+    },
+    "reference": {
+      "visibleUniqueRGB": 32,
+      "outsideOriginalStyle": 32
+    },
+    "nativeOther": {
+      "visibleUniqueRGB": 24,
+      "outsideOriginalStyle": 0
+    },
+    "actor": {
+      "visibleUniqueRGB": 21,
+      "outsideOriginalStyle": 21
+    },
+    "grass": {
+      "visibleUniqueRGB": 4,
+      "outsideOriginalStyle": 0
+    },
+    "composite": {
+      "visibleUniqueRGB": 123,
+      "outsideOriginalStyle": 99
+    },
+    "combined": {
+      "visibleUniqueRGB": 117,
+      "outsideOriginalStyle": 93
+    }
+  },
+  "renderSha256": "5784965a9eb52195ee2f489ce9616d97b734e4a4da2cafbfd43957f55e0e4332",
+  "native": [
+    384,
+    320
+  ],
+  "scene": {
+    "mapId": "32ff105b-e02",
+    "spawn": [
+      6,
+      5
+    ],
+    "props": [
+      {
+        "assetId": "fa17ee5d-a50",
+        "x": 50,
+        "y": 111,
+        "collision": {
+          "width": 64,
+          "height": 24
+        },
+        "anchor": [
+          50,
+          81
+        ]
+      },
+      {
+        "assetId": "99b88632-91e",
+        "x": 183,
+        "y": 122,
+        "collisionFootprints": [
+          {
+            "dx": -22,
+            "dy": 0,
+            "width": 43,
+            "height": 24
+          },
+          {
+            "dx": 21,
+            "dy": 0,
+            "width": 43,
+            "height": 24
+          }
+        ],
+        "anchor": [
+          58,
+          71
+        ]
+      },
+      {
+        "assetId": "94238996-ee6",
+        "x": 309,
+        "y": 127,
+        "collisionFootprints": [
+          {
+            "dx": -20,
+            "dy": 0,
+            "width": 40,
+            "height": 24
+          },
+          {
+            "dx": 20,
+            "dy": 0,
+            "width": 40,
+            "height": 24
+          }
+        ],
+        "anchor": [
+          56,
+          85
+        ]
+      },
+      {
+        "assetId": "d90ae8e5-e98",
+        "x": 146,
+        "y": 210,
+        "collision": {
+          "width": 30,
+          "height": 24
+        },
+        "anchor": [
+          26,
+          50
+        ]
+      },
+      {
+        "assetId": "b658961a-b51",
+        "x": 319,
+        "y": 237,
+        "collisionFootprints": [
+          {
+            "dx": -18,
+            "dy": -1,
+            "width": 22,
+            "height": 8
+          },
+          {
+            "dx": 18,
+            "dy": -1,
+            "width": 18,
+            "height": 8
+          }
+        ],
+        "anchor": [
+          32,
+          55
+        ]
+      },
+      {
+        "assetId": "0ea42091-ebe",
+        "x": 27,
+        "y": 292,
+        "collision": {
+          "width": 28,
+          "height": 17
+        },
+        "anchor": [
+          20,
+          25
+        ]
+      },
+      {
+        "assetId": "b5fba391-b81",
+        "x": 43,
+        "y": 231,
+        "collision": {
+          "width": 9,
+          "height": 7
+        },
+        "anchor": [
+          37,
+          69
+        ]
+      },
+      {
+        "assetId": "f5c506a9-076",
+        "x": 102,
+        "y": 305,
+        "collision": {
+          "width": 5,
+          "height": 6
+        },
+        "anchor": [
+          25,
+          71
+        ]
+      },
+      {
+        "assetId": "43235ab6-c8d",
+        "x": 345,
+        "y": 305,
+        "collision": {
+          "width": 7,
+          "height": 6
+        },
+        "anchor": [
+          19,
+          69
+        ]
+      },
+      {
+        "assetId": "355c5f4a-bd2",
+        "x": 226,
+        "y": 299,
+        "collision": {
+          "width": 8,
+          "height": 7
+        },
+        "anchor": [
+          32,
+          55
+        ]
+      },
+      {
+        "assetId": "4daf2f3f-b19",
+        "x": 25,
+        "y": 20,
+        "anchor": [
+          6,
+          11
+        ],
+        "animation": {
+          "tag": "breeze",
+          "phaseMs": 40
+        }
+      },
+      {
+        "assetId": "ac4e6ca7-ea5",
+        "x": 203,
+        "y": 29,
+        "anchor": [
+          8,
+          17
+        ],
+        "animation": {
+          "tag": "breeze",
+          "phaseMs": 330
+        }
+      },
+      {
+        "assetId": "4daf2f3f-b19",
+        "x": 261,
+        "y": 23,
+        "anchor": [
+          6,
+          11
+        ],
+        "animation": {
+          "tag": "breeze",
+          "phaseMs": 580
+        }
+      },
+      {
+        "assetId": "2b4667e6-2e0",
+        "x": 22,
+        "y": 259,
+        "anchor": [
+          9,
+          13
+        ],
+        "animation": {
+          "tag": "breeze",
+          "phaseMs": 130
+        }
+      },
+      {
+        "assetId": "4daf2f3f-b19",
+        "x": 72,
+        "y": 265,
+        "anchor": [
+          6,
+          11
+        ],
+        "animation": {
+          "tag": "breeze",
+          "phaseMs": 390
+        }
+      },
+      {
+        "assetId": "ac4e6ca7-ea5",
+        "x": 134,
+        "y": 282,
+        "anchor": [
+          8,
+          17
+        ],
+        "animation": {
+          "tag": "breeze",
+          "phaseMs": 690
+        }
+      },
+      {
+        "assetId": "4daf2f3f-b19",
+        "x": 191,
+        "y": 273,
+        "anchor": [
+          6,
+          11
+        ],
+        "animation": {
+          "tag": "breeze",
+          "phaseMs": 150
+        }
+      },
+      {
+        "assetId": "2b4667e6-2e0",
+        "x": 270,
+        "y": 291,
+        "anchor": [
+          9,
+          13
+        ],
+        "animation": {
+          "tag": "breeze",
+          "phaseMs": 520
+        }
+      },
+      {
+        "assetId": "4daf2f3f-b19",
+        "x": 257,
+        "y": 305,
+        "anchor": [
+          6,
+          11
+        ],
+        "animation": {
+          "tag": "breeze",
+          "phaseMs": 860
+        }
+      },
+      {
+        "assetId": "ac4e6ca7-ea5",
+        "x": 167,
+        "y": 291,
+        "anchor": [
+          8,
+          17
+        ],
+        "animation": {
+          "tag": "breeze",
+          "phaseMs": 1040
+        }
+      }
+    ],
+    "blocked": [],
+    "player": {
+      "assetId": "95954447-481",
+      "anchorMode": "authored",
+      "walkSpeed": 20,
+      "runSpeed": 48
+    }
+  }
+}
