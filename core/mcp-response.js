@@ -103,6 +103,10 @@ export function leanMcpResponse(response) {
     Object.assign(summary,pick(result,['status','detail','reviewedVersion','summary','flaggedFrameCount','entriesOmitted','detailHint']))
     summary.coverage={assetCount:result.coverage?.length??0,allAssets:result.coverage?.filter(row=>row.coverage==='all').length??0,sampledAssets:result.coverage?.filter(row=>row.coverage==='sampled').length??0}
     summary.examples=(result.examples??[]).slice(0,2)
+    if(result.page){
+      summary.page=result.page
+      summary.assetWarnings={assetsOnPage:result.coverage.length,anchorWarnings:result.page.anchorWarningAssets,contractWarningFrames:result.page.contractWarningFrames}
+    }
     summary.moreEvidence='Exact coverage and requested rows are in structuredContent'
   }
   if (Array.isArray(result.assets)) summary.assetCount = result.assets.length

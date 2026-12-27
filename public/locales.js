@@ -1,5 +1,16 @@
 // English UI text is the source key. User content and protocol values stay verbatim.
 export const translations = {
+  "Production pack preflight": ["Asset paketinin ilkin yoxlanışı", "Предварительная проверка набора ресурсов"],
+  "Read-only native frame audit. Review color, alpha, scale, anchor and raster metadata. Visual quality and engine exports still need testing.": ["Yalnız oxunan native kadr auditi. Rəng, alfa, miqyas, dayaq nöqtəsi və rastr metadatasını yoxlayın. Vizual keyfiyyət və oyun mühərriki ixracı ayrıca sınaq tələb edir.", "Проверка исходных кадров без изменений. Цвет, альфа, масштаб, якорь и метаданные растра. Визуальное качество и экспорт в движок требуют отдельной проверки."],
+  "Reviewing native frames…": ["Native kadrlar yoxlanılır…", "Проверка исходных кадров…"],
+  "Review pack from start": ["Paketi əvvəldən yoxla", "Проверить набор с начала"],
+  "Next review page": ["Növbəti yoxlama səhifəsi", "Следующая страница проверки"],
+  "{assets} assets · frames {from}–{to} of {total} · {mismatch} frame errors on this page": ["{assets} asset · {total} kadrdan {from}–{to} · Bu səhifədə {mismatch} kadr xətası", "{assets} ресурсов · кадры {from}–{to} из {total} · ошибок кадров: {mismatch}"],
+  "Frames {from}–{to} of {total}": ["{total} kadrdan {from}–{to}", "Кадры {from}–{to} из {total}"],
+  "No measured warning; visual review still required.": ["Ölçülmüş xəbərdarlıq yoxdur; vizual baxış yenə lazımdır.", "Измеренных предупреждений нет; визуальная проверка обязательна."],
+  "Review stopped. Restart to check the current project.": ["Yoxlama dayandı. Cari layihəni yoxlamaq üçün yenidən başladın.", "Проверка остановлена. Начните заново для текущего проекта."],
+  "Advisories": ["Tövsiyə", "Рекомендации"],
+
   "Group preview is read-only. Larger images may dominate the alpha-weighted color fit. Eligible flat raster groups can save separate copies after every native preview; other groups show active sprite pixels and per-asset errors only.": ["Qrup önizləməsi yalnız oxuma üçündür. Böyük şəkillər alpha çəkili rəng uyğunluğuna daha çox təsir edə bilər. Uyğun birqatlı rastr qruplarında bütün native önizləmələrdən sonra ayrı surətlər saxlanıla bilər; digər qruplarda yalnız aktiv sprite-ın pikselləri və hər aktivin fərqləri göstərilir.", "Групповой предпросмотр не изменяет данные. Большие изображения сильнее влияют на взвешенный подбор цветов. Для подходящих однослойных растров после всех предпросмотров можно сохранить отдельные копии; другие группы показывают пиксели активного спрайта и ошибки каждого."],
   "Group copy review changed; preview again.": ["Qrup surətlərinin baxışı dəyişib; yenidən önizləyin.", "План копирования изменился; повторите предпросмотр."],
   "All native previews are ready. Save separate copies only if the shared palette suits every sprite.": ["Bütün native önizləmələr hazırdır. Ortaq palitra hər sprite-a uyğundursa ayrı surətləri saxlayın.", "Все исходные предпросмотры готовы. Сохраните отдельные копии, только если общая палитра подходит каждому спрайту."],

@@ -643,7 +643,7 @@ const rigTopologyAdditions=[
  {name:'skeleton.rename_chain',input:'f67ae4aa2e9c3a71e4a2bee68790493954d5822a1c9010cdf0968640c4e60e45',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'write',annotations:'5947feb082ab1b2f594e76e29cb52d6cf668a6608c6f782e3ad9d71849f76853'},
 ]
 // One reviewed read-only direct pack audit, not in compact startup.
-const stylePackAddition={name:'quality.review_style_pack',input:'21023ec1cc1201f290060128e582f97c2c2173ade8b839892aa6b0dbda71e8a5',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'read',annotations:'eec6c1312a45135f2386e1db198a871a2188c31cd326bb86a4997a85cca52737'}
+const stylePackAddition={name:'quality.review_style_pack',input:'0ea493b23533113e0d75e6af539e1a1aee4df8d2637e26e97655265128e43b9e',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'read',annotations:'eec6c1312a45135f2386e1db198a871a2188c31cd326bb86a4997a85cca52737'}
 // Reviewed additive authored motion-pack operations; append without modifying
 // either historical descriptors or compact startup.
 const motionPackAdditions=[
@@ -664,13 +664,20 @@ async function conn(flags,env){
 test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID, schema, annotation, effect and full/compact startup retained',async()=>{
  assert.equal(frozen.base,'e9f24c2');assert.equal(frozen.full.length,369);assert.equal(frozen.compact.length,19)
  assert.deepEqual(list().map(entry),fullExpected)
+ // Optional whole-project scope preserves every former explicit item field,
+ // nested constraint and example. Only selector availability is relaxed.
+ const oldStyle=structuredClone(list().find(x=>x.name==='quality.review_style_pack').inputSchema)
+ assert.ok(oldStyle.properties.scope);assert.equal(oldStyle.required?.includes('items')??false,false)
+ delete oldStyle.properties.scope
+ const {additionalProperties,examples,...styleBase}=oldStyle
+ assert.equal(hash({...styleBase,required:['items'],additionalProperties,examples}),'21023ec1cc1201f290060128e582f97c2c2173ade8b839892aa6b0dbda71e8a5')
  const env={...process.env,SPRITEFORGE_DB:':memory:'}
  for(const flags of [[],['--compact'],['--compact','--lean']]){
   const c=await conn(flags,env)
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth+silhouetteGrowth+rectangularGridGrowth+partSilhouetteGrowth+reviewedSwatchGrowth+2*719+133+5000),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth+silhouetteGrowth+rectangularGridGrowth+partSilhouetteGrowth+reviewedSwatchGrowth+2*719+133+5000+1300),'startup contract payload grew')
   }finally{await c.close()}
  }
 })

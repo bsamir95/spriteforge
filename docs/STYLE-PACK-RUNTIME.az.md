@@ -46,3 +46,41 @@ Vaxt bu konkret ölçməyə aiddir, SLA deyil; cache və cihazdan asılıdır. `
 SDK/CLI/REST/compact lean MCP parity, legacy export-un içindəki PNG/JSON baytlarının eyniliyi (ZIP başlığının mövcud timestamp davranışı saxlanılır), read-only revision, limit/stale/missing/duplicate/hidden/empty, registry discovery və legacy contract sınaqları aparılıb. UI redesign bu mərhələdə edilməyib; yeni alət eyni REST core səthində mövcuddur.
 
 Müstəqil köhnə commit müqayisəsi: 13 Reference Style Fit JSON bayt-bayt eyni; 16 export metadata + ZIP **77 464 bayt** eyni (mövcud ZIP timestamp dəyəri dondurularaq), 12 prop-kit cavabı eyni, 12/12 render köhnə/yeni eyni. Bu yoxlanılan konkret səthlərə aiddir, bütün ixrac formatlarına ümumiləşdirilmir.
+
+## Böyük asset kolleksiyaları: səhifəli istehsal yoxlanışı
+
+Eyni `quality.review_style_pack` əməliyyatında explicit `items` seçiminə alternativ olaraq `scope` verin. Hər iki seçim eyni anda qəbul olunmur. Bu rejim bütün asset ID-lərini və kadrlarını əl ilə sadalamaq məcburiyyətini aradan qaldırır:
+
+```json
+{"scope":{"frames":"all","pageFrames":100,"requireBinaryAlpha":true}}
+```
+
+- `scope.assetIds` buraxıldıqda layihənin bütün assetləri stabil ID sırası ilə yoxlanılır; konkret ID siyahısı veriləndə onun sırası və seçimi saxlanır. `frames:"first"` yalnız birinci kadrı, default `"all"` bütün kadrları seçir.
+- Default 50, maksimum 100 kadr/səhifə; hər səhifə əvvəlki 16 MP toplu və 4 MP/kadr limitlərinə tabedir. Böyük animasiya səhifələrə bölünür; kadrlar atlanmır. Boş layihə 0 kadr qaytarır.
+- `page.nextCursor` növbəti çağırışın `scope.cursor` sahəsinə, `reviewedVersion` isə həmin çağırışın `expectedVersion` sahəsinə verilir. Layihə, seçim və audit siyasəti dəyişərsə davam etmir; yenidən başlamaq lazımdır. `page.remainingFrames` qalan kadrları göstərir, null cursor tamamlanmadır.
+- Default compact xülasə və tam coverage əvvəlki kimi saxlanır. `scope.includeAssetSummary:true` hər səhifədə asset adını, kadr intervalını, ölçülmüş palette/alpha/grid/scale/metadata problemlərini və deklarativ anchor koordinatlarını əlavə edir. Asset bir neçə səhifədə təkrarlana bilər; bu, **səhifə-lokal** nəticədir.
+- Anchor normalizə olunmuş canvas metadata-sıdır, ayağın və ya ağac kökünün həqiqi yerə oturuşunu sübut etmir. `page.anchorWarningAssets` və `page.contractWarningFrames` ayrıca göstərilir; köhnə texniki status tərifi və explicit cavab dəyişmir. Gizli qatlar, kadrarası anatomik/anchor hərəkəti, PNG/ZIP/Godot/Phaser ixracı, bədii qəbul ayrıca sınaq tələb edir.
+- Brauzerdə **Palitra seçimləri → Daşına bilən üslub profili → Asset paketinin ilkin yoxlanışı** bölməsini açın. 25 kadr/səhifə, əvvəlindən yoxlama və növbəti səhifə, yalnız oxu. İngilis/Azərbaycan interfeysi. Mənbə dəyişmir, yenidən rəngləmə və ixrac avtomatik aparılmır.
+
+### Real istehsal arxivlərində yoxlama
+
+Repo xaricindəki Forest V3 (258 asset, 458 kadr) və Wood (189 asset, 189 kadr) arxivləri ayrı müvəqqəti layihələrə import edildi; mənbə SHA və bütün workspace revision dəyişmədən saxlanıldı. 647/647 kadr tam və təkrarsız əhatə, explicit rows ilə dəqiq JSON uyğunluğu, SDK/CLI ilk səhifə parity. 7 səhifədə binary alpha və locked palette ilə 0 palette-xarici piksel, 0 hard texniki mismatch, 0 anchor və raster-metadata xəbərdarlığı. Bu nəticə bədii qəbul və runtime export sınağı deyil.
+
+| Eyni 647 kadr | Sorğu JSON | Cavab JSON | Lokal vaxt (şəbəkəsiz) |
+|---|---:|---:|---:|
+| Əvvəlki explicit summary (7 çağırış, rollar asset kateqoriyası) | 43 534 B* | 55 469 B | 1 054 ms |
+| Scope summary (7 çağırış) | 1 202 B | 58 122 B | 1 731 ms |
+| Scope + hər assetin səhifə-lokal xəbərdarlığı | — | 218 197 B | ayrıca benchmark deyil |
+| Scope detal rows | — | 1 476 315 B | 1 167 ms |
+
+* Explicit rows request-də əlavə `detail` sahəsi daxil. Eyni yoxlama məzmunu ilə əsas fayda seçim/kadr siyahılarının əl ilə qurulmaması və versiyaya bağlı iterasiya, daha az sorğu baytı və lazımi asset detalının istəyə bağlı olmasıdır. Compact cavab əvvəlki explicit summary-dən bir qədər böyükdür; vaxt cihaz/cache-dən asılıdır, sürət artımı iddia edilmir. Arxivlər və şəkillər repoya əlavə edilməyib.
+
+Təkrar yoxlama:
+
+```sh
+node --test tests/style-pack-scoped.test.js tests/style-pack-runtime.test.js tests/style-pack-runtime-adversarial.test.js
+node scripts/check-style-pack-scoped-real.js /path/to/forest.spriteforge /path/to/wood.spriteforge
+SPRITEFORGE_BROWSER_PATH=/path/to/chromium node scripts/check-style-pack-scoped-browser.js /path/to/forest.spriteforge /path/to/screenshots
+```
+
+Fokus: 7/7 test, stale cursor, scope/policy dəyişikliyi, boş layihə, 16 MP sərhədi, sonrakı kadrdakı palette xətası, compact lean MCP cursor text/structured parity. EN1440 və AZ390 actual browser: eyni layihə iki səhifədə yoxlanıldı, revision dəyişmədi.
