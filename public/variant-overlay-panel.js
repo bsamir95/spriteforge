@@ -24,7 +24,7 @@ export function openVariantOverlay({dialog,esc,api,change,project,s,back}) {
     '<ol id="variant-queue" style="padding-inline-start:1.65rem;overflow-wrap:anywhere"></ol></section>'+
     '<div class="row" style="flex-wrap:wrap;gap:6px">'+button('preview','Preview edits')+
     button('apply','Create edited copies (keep sources)',true)+button('back','Kit Edit')+'</div>'+
-    '<p id="variant-status" role="status"></p><div class="row"><span>'+label('Before')+' / '+label('After')+'</span><button type="button" data-variant="native">1×</button><button type="button" data-variant="zoom">3×</button></div><div id="variant-review" style="overflow:auto;max-height:50vh;max-width:100%"></div>',
+    '<p id="variant-status" role="status"></p><div class="row"><span>'+label('Before / After')+'</span><button type="button" data-variant="native">1×</button><button type="button" data-variant="zoom">3×</button></div><div id="variant-review" style="overflow:auto;max-height:50vh;max-width:100%"></div>',
     undefined,undefined,true)
   const form=document.querySelector('#dialog-title').closest('form'),el=form.elements,$=q=>form.querySelector(q)
   const live=()=>form.isConnected&&s.projectId===project.id
