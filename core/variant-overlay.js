@@ -56,7 +56,7 @@ function pixelsCompared(base,overlay,palette,protection,growth) {
 function prepare({p,row,store}, recipe) {
   let frames=0,area=0
   const palette=new Set((p.style.palette??[]).map(c=>c.toLowerCase()))
-  const pending=recipe.variants.map(v=>{
+  const build=v=>{
     const source=findAsset(p,v.sourceAssetId),donor=findAsset(p,v.donorAssetId),layer=findLayer(donor,v.donorLayerId)
     compatible(source);compatible(donor)
     const ownHidden=source.id===donor.id
@@ -96,6 +96,18 @@ function prepare({p,row,store}, recipe) {
     })
     check(comparisons.some(f=>f.changedPixels),'Overlay does not change any target frame')
     return {v,source,donor,comparisons,ownHidden}
+  }
+  const pending=recipe.variants.map((v,i)=>{
+    try { return build(v) } catch (error) {
+      // Keep the original error code/message and old single-variant behavior.
+      // A batch failure must identify the row rather than silently suggesting
+      // that all selected donors failed.
+      if(recipe.variants.length>1) {
+        const line=value=>String(value).replace(/\s+/g,' ')
+        error.message='Variant '+(i+1)+' ['+line(v.name)+' ← '+line(p.assets[v.sourceAssetId]?.name??v.sourceAssetId)+']\n'+error.message
+      }
+      throw error
+    }
   })
   const items=pending.map(({v,source,comparisons})=>({
     sourceAssetId:source.id,donorAssetId:v.donorAssetId,name:v.name,width:source.width,height:source.height,
