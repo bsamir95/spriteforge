@@ -258,6 +258,18 @@ const entry=x=>{
   delete schema.properties.swatches;schema.properties.method.enum.pop()
   assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),620)
  }
+ // Explicit ground-shadow effect union addition; legacy union entries, output
+ // and annotations still compared against the frozen baseline.
+ const groundShadowAdditions={'pixel_effect.preview':'d7c72482152d01cb03ac44e9b1e7f77f3a9e027c43d63f0ce9e39181a77705ae','pixel_effect.apply':'ec78d5567f174eaeefc3f4f4f442b32f69e4e3eabf114ef30a688783ab3632a6'}
+ if(Object.hasOwn(groundShadowAdditions,x.name)){
+  assert.equal(hash(schema),groundShadowAdditions[x.name])
+  const bytes=Buffer.byteLength(JSON.stringify(schema)),variants=schema.properties.effect.anyOf
+  assert.equal(variants[3].properties.type.const,'ground-shadow')
+  assert.deepEqual(variants[3].required,['type','color','light','profile','sourceAnchor','height'])
+  variants.splice(3,1)
+  assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),719)
+ }
+
  if(Object.hasOwn(rectangularGridAdditions,x.name)){
   assert.equal(hash(schema),rectangularGridAdditions[x.name]);const bytes=Buffer.byteLength(JSON.stringify(schema))
   if(x.name.endsWith('inspect')){assert.deepEqual(schema.properties.includeRectangular,{type:'boolean'});assert.ok(!schema.required?.includes('includeRectangular'));delete schema.properties.includeRectangular;assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),40)}
@@ -654,7 +666,7 @@ test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID,
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth+silhouetteGrowth+rectangularGridGrowth+partSilhouetteGrowth+reviewedSwatchGrowth),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth+silhouetteGrowth+rectangularGridGrowth+partSilhouetteGrowth+reviewedSwatchGrowth+2*719+133),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
