@@ -63,6 +63,23 @@ test('reject mismatched moving-frame mapping, palette, incompatible silhouette, 
  call('draw.stroke',{assetId:donor,layerId:layer,frame:0,points:[[5,5],[6,5]],color:'#123456'})
  fail('workflow.variant_overlay_preview',{recipe:grow},/outside the project palette/)
 })
+test('batch failure identifies its row and proposed name, preserves guard and version; two reviewed entries commit and undo atomically',t=>{
+ const {e,call,recipe,state,source,donor}=fixture(t),sourceBefore=state(),version=e.store.load('woodland').row.version
+ const first=recipe.variants[0],bad={...first,name:'Wrong mapped pose',frameMap:[0,0]},last={...first,name:'Second snow copy'}
+ const rejected=e.call('workflow.variant_overlay_preview',{recipe:{version:1,variants:[first,bad,last]},expectedVersion:version})
+ assert.equal(rejected.ok,false);assert.equal(rejected.error.code,'INVALID_ARGUMENT')
+ assert.match(rejected.error.message,/^Variant 2 \[Wrong mapped pose ← Tree\]\nDonor underlying artwork differs/)
+ assert.deepEqual(state(),sourceBefore);assert.equal(e.store.load('woodland').row.version,version)
+ const good={version:1,variants:[first,last]},p=call('workflow.variant_overlay_preview',{recipe:good,expectedVersion:version})
+ assert.equal(p.result.items.length,2);assert.equal(p.version,version)
+ const c=call('workflow.variant_overlay_commit',{recipe:good,expectedVersion:p.version,previewToken:p.result.previewToken})
+ assert.equal(c.version,version+1);assert.equal(c.result.assetIds.length,2)
+ for(const [i,id] of c.result.assetIds.entries())for(let f=0;f<2;f++)
+   assert.equal(digest(e.store.render(state().assets[id],f).data),p.result.items[i].frames[f].afterSha256)
+ assert.deepEqual(state().assets[source],sourceBefore.assets[source]);assert.deepEqual(state().assets[donor],sourceBefore.assets[donor])
+ call('history.undo');assert.deepEqual(state().assets,sourceBefore.assets)
+})
+
 test('compact MCP discovery preserves native contact-sheet image once',async()=>{
  const client=new Client({name:'overlay-test',version:'1'})
  await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env:{...process.env,SPRITEFORGE_DB:':memory:'}}))
