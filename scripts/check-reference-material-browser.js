@@ -65,7 +65,21 @@ try{
    await panel.getByRole('status').filter({hasText:'At least two different materials'}).waitFor()
    assert.ok(await b(panel,'Preview suggested material layers').isDisabled())
    assert.ok(await b(panel,'Review or add material examples').isEnabled())
-   await b(panel,'Close').click()
+   // Reviewed exact source swatches work without learned examples and
+   // preserve the original; old appearance workflow remains default.
+   await panel.getByLabel('Material suggestion method').selectOption('reviewed-swatches')
+   await panel.getByLabel('Reviewed source colors (one material per line)').fill(Object.entries(colors).map(([m,cs])=>m+' '+cs.map(c=>'#'+Buffer.from(c.slice(0,3)).toString('hex')).join(' ')).join('\n'))
+   await panel.getByLabel('Use these reviewed source colors.').check()
+   const previewExact=wait('reference_material.preview');await b(panel,'Preview suggested material layers').click()
+   const exact=await(await previewExact).json();assert.ok(exact.ok,exact.error?.message);assert.equal(exact.result.counts.classifiedPixels,864);assert.equal(exact.result.counts.residualPixels,2)
+   await panel.getByRole('img',{name:/Selected material layer preview/}).waitFor()
+   assert.ok(await b(panel,'Save reviewed material copy').isDisabled())
+   if(out)await panel.screenshot({path:out+'/swatches-'+width+'.png'})
+   await panel.getByLabel('I reviewed these material suggestions and want one editable copy.').check()
+   const saveExact=wait('reference_material.apply');await b(panel,'Save reviewed material copy').click()
+   const exactSaved=await(await saveExact).json();assert.ok(exactSaved.ok,exactSaved.error?.message)
+   assert.equal((await call('render.preview',{assetId:exactSaved.result.assetId})).result.data,(await call('render.preview',{assetId})).result.data)
+   await call('history.undo')
    for(const material of Object.keys(colors))for(let variant=0;variant<2;variant++){
     const sample=new PNG({width:18,height:16});patch(sample,3+variant,4,material,variant,variant?3:-3)
     set(sample,15,13,[210,40+variant*25,140,255])

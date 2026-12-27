@@ -1,0 +1,182 @@
+{
+  "calibration": "oak only: three separately authored exposed bark/wood/snow layers; all other species held out",
+  "swatches": [
+    {
+      "material": "bark",
+      "colors": [
+        "#282127",
+        "#3f2b25",
+        "#573a2d",
+        "#805237",
+        "#a67346",
+        "#cb9562"
+      ]
+    },
+    {
+      "material": "wood",
+      "colors": [
+        "#282127",
+        "#805237",
+        "#a67346",
+        "#cb9562",
+        "#e4bc86"
+      ]
+    },
+    {
+      "material": "snow",
+      "colors": [
+        "#b6c8c9",
+        "#dce1d6",
+        "#f4f1e3"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "key": "02-birch-stump-snow-heavy",
+      "eligible": 193,
+      "tp": 62,
+      "fp": 0,
+      "unknown": 0,
+      "wrong": {},
+      "ready": true,
+      "copy": true,
+      "residual": 131,
+      "shared": 11
+    },
+    {
+      "key": "02-birch-fallen-snow-heavy",
+      "eligible": 637,
+      "tp": 247,
+      "fp": 0,
+      "unknown": 0,
+      "wrong": {},
+      "ready": true,
+      "copy": true,
+      "residual": 390,
+      "shared": 45
+    },
+    {
+      "key": "02-birch-branch-snow-heavy",
+      "eligible": 137,
+      "tp": 97,
+      "fp": 0,
+      "unknown": 0,
+      "wrong": {},
+      "ready": true,
+      "copy": true,
+      "residual": 40,
+      "shared": 15
+    },
+    {
+      "key": "03-pine-stump-snow-heavy",
+      "eligible": 265,
+      "tp": 123,
+      "fp": 0,
+      "unknown": 0,
+      "wrong": {},
+      "ready": true,
+      "copy": true,
+      "residual": 142,
+      "shared": 139
+    },
+    {
+      "key": "03-pine-fallen-snow-heavy",
+      "eligible": 932,
+      "tp": 463,
+      "fp": 0,
+      "unknown": 0,
+      "wrong": {},
+      "ready": true,
+      "copy": true,
+      "residual": 469,
+      "shared": 432
+    },
+    {
+      "key": "03-pine-branch-snow-heavy",
+      "eligible": 168,
+      "tp": 122,
+      "fp": 0,
+      "unknown": 0,
+      "wrong": {},
+      "ready": true,
+      "copy": true,
+      "residual": 46,
+      "shared": 46
+    },
+    {
+      "key": "04-willow-stump-snow-heavy",
+      "eligible": 354,
+      "tp": 190,
+      "fp": 0,
+      "unknown": 0,
+      "wrong": {},
+      "ready": true,
+      "copy": true,
+      "residual": 164,
+      "shared": 164
+    },
+    {
+      "key": "04-willow-fallen-snow-heavy",
+      "eligible": 1118,
+      "tp": 542,
+      "fp": 0,
+      "unknown": 0,
+      "wrong": {},
+      "ready": true,
+      "copy": true,
+      "residual": 576,
+      "shared": 576
+    },
+    {
+      "key": "04-willow-branch-snow-heavy",
+      "eligible": 194,
+      "tp": 143,
+      "fp": 0,
+      "unknown": 0,
+      "wrong": {},
+      "ready": true,
+      "copy": true,
+      "residual": 51,
+      "shared": 51
+    },
+    {
+      "key": "20-yew-stump-snow-heavy",
+      "eligible": 425,
+      "tp": 208,
+      "fp": 0,
+      "unknown": 0,
+      "wrong": {},
+      "ready": true,
+      "copy": true,
+      "residual": 217,
+      "shared": 214
+    },
+    {
+      "key": "20-yew-fallen-snow-heavy",
+      "eligible": 676,
+      "tp": 378,
+      "fp": 4,
+      "unknown": 0,
+      "wrong": {
+        "wood→bark": 4
+      },
+      "ready": true,
+      "copy": false,
+      "residual": 294,
+      "shared": 262
+    },
+    {
+      "key": "20-yew-branch-snow-heavy",
+      "eligible": 302,
+      "tp": 168,
+      "fp": 0,
+      "unknown": 0,
+      "wrong": {},
+      "ready": true,
+      "copy": true,
+      "residual": 134,
+      "shared": 125
+    }
+  ]
+}

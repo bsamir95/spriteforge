@@ -8,7 +8,21 @@ export function eligibleMaterialChoices(summary,previous){
 export function materialMethodEligibility(summary,method){
   return method==='local-prototypes'?summary?.prototypeEligibility??null:method==='appearance-v2'?summary??null:null
 }
-export function materialPreviewArgs({assetId,layerId,eligibility,selected,optIn,method='appearance-v2'}){
+export function parseReviewedSwatches(text,supported){
+ const rows=text.trim().split(/\n+/).map(line=>{
+  const [material,...colors]=line.trim().split(/[\s,]+/)
+  if(!supported.includes(material)||!colors.length||colors.length>64||colors.some(c=>!/^#[0-9a-f]{6}$/i.test(c)))throw Error('Use material names followed by exact HEX colors.')
+  return {material,colors}
+ })
+ if(rows.length<2||rows.length>6||new Set(rows.map(r=>r.material)).size!==rows.length)throw Error('Choose two to six distinct material rows.')
+ return rows
+}
+export function materialPreviewArgs({assetId,layerId,eligibility,selected,optIn,method='appearance-v2',swatches}){
+  if(method==='reviewed-swatches'){
+   if(!optIn||!Number.isInteger(eligibility?.reviewedVersion))throw Error('Opt in and refresh first.')
+   const rows=parseReviewedSwatches(swatches,eligibility.supportedMaterials)
+   return {assetId,layerId,method,materials:rows.map(r=>r.material),swatches:rows,expectedVersion:eligibility.reviewedVersion}
+  }
   if(!['appearance-v2','local-prototypes'].includes(method)||eligibility?.method&&eligibility.method!==method)throw Error('Refresh the material examples first.')
   if(!optIn)throw Error('Opt in to reviewed example matching first.')
   const choices=eligibleMaterialChoices(eligibility,selected)
@@ -32,9 +46,15 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
   opt.type='checkbox';optLabel.className='toggle';optLabel.prepend(opt)
   const method=el('select'),methodLabel=el('label','Material suggestion method'),methodWarning=el('p')
   methodLabel.className='control';methodLabel.append(method);method.style.minHeight='44px'
-  method.append(new Option(t('Reviewed appearance v2'),'appearance-v2'),new Option(t('Experimental local prototypes'),'local-prototypes'))
+  method.append(new Option(t('Reviewed appearance v2'),'appearance-v2'),new Option(t('Experimental local prototypes'),'local-prototypes'),new Option(t('Reviewed source colors'),'reviewed-swatches'))
   methodWarning.textContent=t('Local prototypes are experimental and unproven on independent references. They can incorrectly label similar-looking materials; review every pixel.')
   methodWarning.hidden=true
+  const swatchBox=el('textarea'),swatchLabel=el('label','Reviewed source colors (one material per line)')
+  swatchBox.rows=5;swatchBox.style.cssText='width:100%;box-sizing:border-box'
+  swatchBox.placeholder='leaves #374a39 #516447 #6f8152\nbark #3f2b25 #805237 #a67346'
+  swatchLabel.className='control';swatchLabel.append(swatchBox);swatchLabel.hidden=true
+  swatchBox.addEventListener('input',()=>{invalidate();syncChoices()})
+
   let allSupport=null,eligibility=null,selected=[],review=null,busy=false,sequence=0
   const current=()=>modal.open&&sameTarget()
   const reviewBox=el('section'),groups=el('ul'),metrics=el('p'),remainder=el('p')
@@ -74,6 +94,10 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
     status.textContent=''
   }
   function syncChoices(){
+    if(method.value==='reviewed-swatches'){
+     opt.disabled=!allSupport;preview.disabled=!opt.checked||!allSupport||!swatchBox.value.trim()
+     return
+    }
     const enough=!!eligibility&&(eligibility.eligibleMaterials?.length??0)>=2
     opt.disabled=!enough
     for(const input of choices.querySelectorAll('input'))input.disabled=input.dataset.eligible!=='true'||!opt.checked||(!input.checked&&selected.length>=6)
@@ -116,6 +140,16 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
   }
   function selectMethod(){
     invalidate();opt.checked=false;selected=[];methodWarning.hidden=method.value!=='local-prototypes'
+    const explicit=method.value==='reviewed-swatches'
+    swatchLabel.hidden=!explicit;choices.hidden=explicit
+    optLabel.lastChild.textContent=t(explicit?'Use these reviewed source colors.':'Use reviewed independent material examples.')
+    if(explicit){
+     eligibility=allSupport;more.hidden=true;eligibilityLabel.textContent=''
+     methodWarning.hidden=false;methodWarning.textContent=t('Enter exact source colors you reviewed. Declare shared colors in every plausible material; shared and unknown colors remain unassigned.')
+     status.textContent=t('No semantic recognition: review the proposed layers before saving.')
+     syncChoices();return
+    }
+    methodWarning.textContent=t('Local prototypes are experimental and unproven on independent references. They can incorrectly label similar-looking materials; review every pixel.')
     eligibility=materialMethodEligibility(allSupport,method.value)
     if(!eligibility){choices.replaceChildren();needs.replaceChildren();more.hidden=true;eligibilityLabel.textContent='';syncChoices();return}
     selected=eligibleMaterialChoices(eligibility)
@@ -131,7 +165,7 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
   opt.addEventListener('change',()=>{invalidate();syncChoices()})
   const preview=button('Preview suggested material layers',()=>run(async()=>{
     invalidate()
-    const token=sequence,args=materialPreviewArgs({assetId:asset.id,layerId:layer.id,eligibility,selected,optIn:opt.checked,method:method.value})
+    const token=sequence,args=materialPreviewArgs({assetId:asset.id,layerId:layer.id,eligibility,selected,optIn:opt.checked,method:method.value,swatches:swatchBox.value})
     const {result,version}=await api('reference_material.preview',args)
     if(!current()||token!==sequence)return
     if(result.eligibility){eligibility={...result.eligibility,reviewedVersion:result.reviewedVersion??version}}
@@ -145,13 +179,13 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
     cell.value=preferred>=0?preferred:0;drawCell()
     for(const group of result.groups??[]){
       const item=el('li')
-      item.textContent=t('{material} · {pixels} pixels · {examples} reviewed examples',{
+      item.textContent=method.value==='reviewed-swatches'?t('{material} · {pixels} pixels', {material:t(group.material),pixels:group.pixels}):t('{material} · {pixels} pixels · {examples} reviewed examples',{
         material:t(group.material),pixels:group.pixels,examples:group.samples?.length??0})
       const keep=button('Exclude this material',()=>{
         selected=selected.filter(v=>v!==group.material);invalidate();renderChoices()
         status.textContent=t('Material choice changed. Preview again before saving.')
       })
-      item.append(' ',keep);groups.append(item)
+      if(method.value!=='reviewed-swatches')item.append(' ',keep);groups.append(item)
     }
     const c=result.counts??{}
     remainder.textContent=t('Unknown or unassigned pixels: {count}. They remain unchanged in the copy.',{count:c.residualPixels??0})
@@ -162,7 +196,7 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
     if(result.status==='ready'&&result.canApply===true){
       review={...args,expectedVersion:result.reviewedVersion??version,fingerprint:result.fingerprint,approved:true}
       approve.disabled=false
-      status.textContent=t('Review each suggested layer. These are appearance matches, not confirmed material identities.')
+      status.textContent=t(method.value==='reviewed-swatches'?'No semantic recognition: review the proposed layers before saving.':'Review each suggested layer. These are appearance matches, not confirmed material identities.')
     }else{
       approve.disabled=true
       const reasons={'insufficient-examples':'Teach more independent reviewed examples.', 'fewer-than-two-materials':'Fewer than two supported material layers were suggested.', 'no-unassigned-remainder':'No unknown source pixels would remain; review manually.', 'layer-limit':'The editable copy would exceed the layer limit.'}
@@ -179,7 +213,7 @@ export function openReferenceMaterial({asset,layer,api,change,sameTarget,teach,m
   const manualButton=button('Use manual captured selections instead',()=>{if(!busy&&current()){modal.close();manual()}})
   reviewBox.append(el('h3','Review proposed layers'),row(cellLabel,zoomLabel),cellScroll,sheetDetails,groups,remainder,metrics,approveLabel,apply)
   reviewBox.hidden=true
-  work.append(methodLabel,methodWarning,eligibilityLabel,refresh,optLabel,choices,more,preview,status,reviewBox)
+  work.append(methodLabel,methodWarning,eligibilityLabel,refresh,optLabel,swatchLabel,choices,more,preview,status,reviewBox)
   modal.append(el('h2',title),el('p',asset.name),
     el('p','This local tool compares visible pixel appearance with examples you previously reviewed. It does not recognize materials or objects with semantic certainty. The original artwork never changes.'),
     work,row(teachButton,manualButton,button('Close',()=>modal.close())))
