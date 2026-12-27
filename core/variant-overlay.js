@@ -129,14 +129,14 @@ function sheet(pending) {
     rowOrder:'recipe variant order, then source frame index',rowGap:1}
 }
 register('workflow.variant_overlay_preview',
- 'Review non-destructive seasonal or other authored overlay variants as native before/after for every mapped animation frame. Source/donor base artwork must match exactly, same anchor, palette and canvas. No generation or write.',
+ 'Review non-destructive seasonal or other authored overlay variants as native before/after for every mapped animation frame. Source/donor base artwork must match exactly, same anchor, palette and canvas. For an authored hidden layer of the base, use the same source and donor asset ID with the original frame order. No generation or write.',
  fields,example,(c,o)=>{
    const {pending,items,previewToken}=prepare(c,o.recipe)
    const {data,...layout}=sheet(pending)
    return {items,previewToken,mimeType:'image/png',data,layout,recipe:o.recipe}
  },'read')
 register('workflow.variant_overlay_commit',
- 'Create reviewed editable variant copies in one Undo revision, keeping source layers, timing, anchors and cels; append the reviewed authored overlay layer. Requires matching preview fingerprint and project version.',
+ 'Create reviewed editable variant copies in one Undo revision, keeping source layers, timing, anchors and cels; append a reviewed donor overlay or activate an existing hidden source overlay in the copy. Requires matching preview fingerprint and project version.',
  {...fields,previewToken:z.string().regex(/^[a-f0-9]{64}$/)},example,(c,o)=>{
    check(o.expectedVersion===c.row.version,'Provide the matching preview project version','CONFLICT')
    const {pending,items,previewToken}=prepare(c,o.recipe)
