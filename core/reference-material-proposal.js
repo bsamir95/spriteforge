@@ -3,14 +3,15 @@ import {sampleCandidates,sameMaterialOrigin,materialAppearanceNames,materialAppe
 import {target as extractionTarget} from './reference-multi-component.js'
 import {groupMaterialPixels} from './material-local-groups.js'
 import {bitmap,blit,bounds,check,png} from './raster.js'
-import {asset,id,register,tools,z} from './registry.js'
+import {asset,id,register,rgb,tools,z} from './registry.js'
 
 // Prototype appearance grouping is intentionally distinct from semantic part
 // segmentation. Labels come only from reviewed v2 sample records.
 const supportedMaterials=materialAppearanceNames
 const stamp=z.string().regex(/^[a-f0-9]{64}$/)
-const method=z.enum(['appearance-v2','local-prototypes']).default('appearance-v2')
-const shape={...asset,layerId:id,method,materials:z.array(z.enum(supportedMaterials)).min(2).max(6)}
+const method=z.enum(['appearance-v2','local-prototypes','reviewed-swatches']).default('appearance-v2')
+const swatchRow=z.strictObject({material:z.enum(supportedMaterials),colors:z.array(rgb).min(1).max(64)})
+const shape={...asset,layerId:id,method,materials:z.array(z.enum(supportedMaterials)).min(2).max(6),swatches:z.array(swatchRow).min(2).max(18).optional().describe('Exact source swatches explicitly reviewed by the author; include shared colors in every plausible material. Only reviewed-swatches mode.')}
 const sampleShape={...asset,layerId:id}
 const example={assetId:'reference',layerId:'artwork',materials:['wood','glass']}
 const encode=image=>png(image).toString('base64')
@@ -109,9 +110,61 @@ function contactSheet(source,groups,rest){
  return {data:encode(atlas),layout:{columns,rows,gap,width:atlas.w,height:atlas.h,cells}}
 }
 
+
+// Exact source color evidence, not semantic segmentation. A color declared
+// in multiple classes is never assigned, even when just one class is selected.
+// Unknown, protected, translucent and overlapping pixels stay in remainder.
+function swatchPlan(c,o){
+ check(o.swatches,'Supply explicitly reviewed source swatches')
+ check(new Set(o.swatches.map(r=>r.material)).size===o.swatches.length,'Choose each swatch material once')
+ const declarations=new Map(o.swatches.map(r=>[r.material,new Set(r.colors.map(v=>Number.parseInt(v.slice(1)+'ff',16)))]))
+ check(o.materials.every(m=>declarations.has(m)),'Supply source swatches for each selected material')
+ const reverse=new Map()
+ for(const [material,colors] of declarations)for(const color of colors){
+  if(!reverse.has(color))reverse.set(color,[])
+  reverse.get(color).push(material)
+ }
+ const source=extractionTarget(c,o),{raw,w,h,a,layer,sourceFingerprint}=source
+ const {safe,counts:base}=safeSource(source)
+ const counts={...base,classifiedPixels:0,residualPixels:base.sourcePixels,abstainedSmallPixels:0,
+  abstainedUncertainPixels:0,abstainedSharedPixels:0,omittedBudgetPixels:0,excludedMaterialsPixels:0,
+  groupsConsidered:0,groupsTotal:0,eligibleExamples:0}
+ const names=namesFor(a,o.materials),remainder={...raw,data:Buffer.from(raw.data)}
+ const collected=new Map(o.materials.map((material,i)=>[material,{mask:bitmap(w,h),image:bitmap(w,h),
+  meta:{material,name:names[i],pixels:0,regions:0,evidence:'explicit-reviewed-source-swatches',samples:[]}}]))
+ for(let i=0;i<safe.length;i++){
+  if(!safe[i])continue
+  const at=i*4,owners=reverse.get(raw.data.readUInt32BE(at))
+  if(!owners){counts.abstainedUncertainPixels++;continue}
+  if(owners.length!==1){counts.abstainedSharedPixels++;continue}
+  const g=collected.get(owners[0])
+  if(!g){counts.excludedMaterialsPixels++;continue}
+  g.mask.data.writeUInt32BE(0xffffffff,at);raw.data.copy(g.image.data,at,at,at+4)
+  remainder.data.fill(0,at,at+4);g.meta.pixels++
+ }
+ const groups=[...collected.values()].filter(g=>g.meta.pixels).map(g=>({...g,meta:{...g.meta,bounds:bounds(g.mask)}}))
+ counts.classifiedPixels=groups.reduce((n,g)=>n+g.meta.pixels,0)
+ counts.residualPixels=counts.sourcePixels-counts.classifiedPixels
+ check(counts.classifiedPixels+counts.abstainedUncertainPixels+counts.abstainedSharedPixels+counts.excludedMaterialsPixels===counts.safePixels,'Source swatch accounting mismatch')
+ const reason=groups.length<2?'fewer-than-two-materials':counts.residualPixels===0?'no-unassigned-remainder':a.layers.length+groups.length>24?'layer-limit':null
+ const metadata={method:o.method,status:reason?'abstain':'ready',canApply:!reason,...(reason?{reason}:{}),groups:groups.map(g=>g.meta),
+  counts,reviewedVersion:c.row.version,sourceFingerprint}
+ const args={assetId:o.assetId,layerId:o.layerId,mode:'color-family',useExamples:false,expectedVersion:o.expectedVersion,
+  parts:groups.map(g=>({name:g.meta.name,mask:encode(g.mask),sourceFingerprint}))}
+ let inner=null,sheet
+ if(!reason){
+  inner=tools.get('reference_component.multi_preview').run(c,args)
+  sheet={data:inner.data,layout:inner.layout}
+ }else sheet=contactSheet(source,groups,c.store.render(a,0,undefined,new Map([[layer.id,remainder]])))
+ const fingerprint=hash(JSON.stringify(['reviewed-swatches-v1',o.materials,o.swatches,c.row.version,metadata,groups.map(g=>hash(g.mask.data)),inner?.fingerprint]))
+ return {args,inner,metadata,sheet,fingerprint}
+}
+
 function plan(c,o){
  check(o.expectedVersion!==undefined,'Review material appearance at its current project version')
  check(new Set(o.materials).size===o.materials.length,'Choose distinct reviewed material labels')
+ if(o.method==='reviewed-swatches')return swatchPlan(c,o)
+ check(!o.swatches,'Reviewed source swatches require reviewed-swatches mode')
  const source=extractionTarget(c,o),{a,layer,w,h,raw,sourceFingerprint}=source
  const rows=sampleRows(c,source),support=allEligibility(rows,c.row.version,o.method)
  const {groups:candidates,owner,counts:base}=materialCandidateGroups(source)
@@ -189,14 +242,14 @@ function plan(c,o){
 }
 
 register('reference_material.preview',
- 'Experimental local material appearance proposal from confirmed v2 examples only. Optional local-prototypes method uses independently reviewed adjacency-scale prototypes, never whole-record fallback. Groups safe source pixels by bounded local continuity, classifies with reviewed examples and abstains on uncertain or shared boundary ink. Shows exact source, unknown remainder and selected material groups. No semantic part claim, no external call or write.',
+ 'Experimental local material appearance proposal from confirmed v2 examples only. Optional local-prototypes method uses independently reviewed adjacency-scale prototypes, never whole-record fallback. Groups safe source pixels by bounded local continuity, classifies with reviewed examples and abstains on uncertain or shared boundary ink. Shows exact source, unknown remainder and selected material groups. No semantic part claim, no external call or write. Optional reviewed-swatches method uses explicit exact source color ownership, leaves shared and unknown colors unassigned, without trained examples.',
  shape,example,(c,o)=>{
   const p=plan(c,o)
   return {mimeType:'image/png',fileName:'reference-material-proposal.png',...p.sheet,...p.metadata,fingerprint:p.fingerprint}
  },'read')
 
 register('reference_material.apply',
- 'Only after explicit human review, save the exact accepted material masks as one editable duplicate and one Undo. Requires matching fingerprint, current project version and approved:true. No semantic labels or learning records are attached.',
+ 'Only after explicit human review, save the exact accepted material masks as one editable duplicate and one Undo. Requires matching fingerprint, current project version and approved:true. No semantic labels or learning records are attached. Reviewed-swatches mode requires the same source color declarations as preview.',
  {...shape,fingerprint:stamp,approved:z.literal(true)}, {...example,approved:true},(c,o)=>{
   const p=plan(c,o)
   check(p.metadata.canApply,'No safe multi-material proposal to apply')

@@ -170,7 +170,7 @@ test('SDK, CLI, REST and compact/lean MCP eligibility and both material preview 
  const server=await testServer(database)
  try{
   await client.connect(new StdioClientTransport({command:process.execPath,args:['mcp.js','--compact','--lean'],env}))
-  for(const [tool,args] of [['reference_material.eligibility',input],['reference_material.preview',opts],['reference_material.preview',{...opts,method:'local-prototypes'}]]){
+  for(const [tool,args] of [['reference_material.eligibility',input],['reference_material.preview',opts],['reference_material.preview',{...opts,method:'local-prototypes'}],['reference_material.preview',{...opts,method:'reviewed-swatches',swatches:[['wood',wood],['glass',glass],['metal',metal]].map(([material,colors])=>({material,colors:colors.map(v=>'#'+Buffer.from(v.slice(0,3)).toString('hex'))}))}]]){
    const expected=call(tool,args).result
    assert.deepEqual((await sdk.call(tool,args)).result,expected)
    const out=spawnSync(process.execPath,['cli.js',tool,JSON.stringify(args)],{env,encoding:'utf8',maxBuffer:16_000_000})

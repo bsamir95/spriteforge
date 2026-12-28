@@ -63,6 +63,8 @@ export function errorText(error, code = error?.code) {
     CONFLICT: 'Project conflict',
     LOCKED: 'Unlock the layer first.',
   }
+  const variant=error?.message?.match(/^Variant (\d+) \[(.*)\]\n([\s\S]+)$/)
+  if(variant)return t('Variant {number}: {entry}',{number:variant[1],entry:variant[2]})+'\n'+t(variant[3])
   const painted=error?.message?.match(/^Target (.+) has painted cels in the selection\. Explicitly allow replacing them\.$/)
   if(painted)return t('Target {layer} has painted cels in the selection. Explicitly allow replacing them.',{layer:painted[1]})
   return t(messages[code] || error?.message || 'Network error')

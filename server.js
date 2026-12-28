@@ -99,6 +99,7 @@ const files = {
   '/scene-prop-animation.js': ['public/scene-prop-animation.js', 'text/javascript'],
   '/scene-terrain-collision.js': ['public/scene-terrain-collision.js', 'text/javascript'],
   '/kit-edit-panel.js': ['public/kit-edit-panel.js', 'text/javascript'],
+  '/variant-overlay-panel.js': ['public/variant-overlay-panel.js', 'text/javascript'],
   '/style-family.js': ['public/style-family.js', 'text/javascript'],
   '/vector-sketch.js': ['public/vector-sketch.js', 'text/javascript'],
   '/style-palette.js': ['public/style-palette.js', 'text/javascript'],

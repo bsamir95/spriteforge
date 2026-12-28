@@ -241,8 +241,35 @@ const rectangularGridAdditions={
 }
 const rectangularGridGrowth=40+2*53
 const partSilhouetteGrowth=2*54+227
+// Reviewed swatch partition adds one literal and one optional input per
+// existing material proposal descriptor; original frozen hashes stay exact.
+const reviewedSwatchGrowth=2*620+138+98
+const reviewedSwatchSchema={
+ 'reference_material.preview':'83bf5fb43f489598da0f85336fb5ef81f881d2e10edd504a610e735595b3a551',
+ 'reference_material.apply':'f530cd2febf7d690d8b9fcc3044d53a5f2c2b921e4057ce7e7bef1a471c8829c'
+}
 const entry=x=>{
  const schema=structuredClone(x.inputSchema)
+ if(Object.hasOwn(reviewedSwatchSchema,x.name)){
+  const bytes=Buffer.byteLength(JSON.stringify(schema))
+  assert.equal(hash(schema),reviewedSwatchSchema[x.name])
+  assert.ok(!schema.required.includes('swatches'))
+  assert.deepEqual(schema.properties.method.enum,['appearance-v2','local-prototypes','reviewed-swatches'])
+  delete schema.properties.swatches;schema.properties.method.enum.pop()
+  assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),620)
+ }
+ // Explicit ground-shadow effect union addition; legacy union entries, output
+ // and annotations still compared against the frozen baseline.
+ const groundShadowAdditions={'pixel_effect.preview':'d7c72482152d01cb03ac44e9b1e7f77f3a9e027c43d63f0ce9e39181a77705ae','pixel_effect.apply':'ec78d5567f174eaeefc3f4f4f442b32f69e4e3eabf114ef30a688783ab3632a6'}
+ if(Object.hasOwn(groundShadowAdditions,x.name)){
+  assert.equal(hash(schema),groundShadowAdditions[x.name])
+  const bytes=Buffer.byteLength(JSON.stringify(schema)),variants=schema.properties.effect.anyOf
+  assert.equal(variants[3].properties.type.const,'ground-shadow')
+  assert.deepEqual(variants[3].required,['type','color','light','profile','sourceAnchor','height'])
+  variants.splice(3,1)
+  assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),719)
+ }
+
  if(Object.hasOwn(rectangularGridAdditions,x.name)){
   assert.equal(hash(schema),rectangularGridAdditions[x.name]);const bytes=Buffer.byteLength(JSON.stringify(schema))
   if(x.name.endsWith('inspect')){assert.deepEqual(schema.properties.includeRectangular,{type:'boolean'});assert.ok(!schema.required?.includes('includeRectangular'));delete schema.properties.includeRectangular;assert.equal(bytes-Buffer.byteLength(JSON.stringify(schema)),40)}
@@ -616,14 +643,18 @@ const rigTopologyAdditions=[
  {name:'skeleton.rename_chain',input:'f67ae4aa2e9c3a71e4a2bee68790493954d5822a1c9010cdf0968640c4e60e45',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'write',annotations:'5947feb082ab1b2f594e76e29cb52d6cf668a6608c6f782e3ad9d71849f76853'},
 ]
 // One reviewed read-only direct pack audit, not in compact startup.
-const stylePackAddition={name:'quality.review_style_pack',input:'21023ec1cc1201f290060128e582f97c2c2173ade8b839892aa6b0dbda71e8a5',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'read',annotations:'eec6c1312a45135f2386e1db198a871a2188c31cd326bb86a4997a85cca52737'}
+const stylePackAddition={name:'quality.review_style_pack',input:'0ea493b23533113e0d75e6af539e1a1aee4df8d2637e26e97655265128e43b9e',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'read',annotations:'eec6c1312a45135f2386e1db198a871a2188c31cd326bb86a4997a85cca52737'}
 // Reviewed additive authored motion-pack operations; append without modifying
 // either historical descriptors or compact startup.
 const motionPackAdditions=[
  {name:'timeline.preview_motion_pack',input:'ff1bc1456e525bda396af9aa32df4b5544a078e082e9868b4304fce2ad137a50',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'read',annotations:'eec6c1312a45135f2386e1db198a871a2188c31cd326bb86a4997a85cca52737'},
  {name:'timeline.apply_motion_pack',input:'ba45ba1b44d75867360ca61b5b808977256ace6d14ca64120022af5af2544b8f',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'write',annotations:'5947feb082ab1b2f594e76e29cb52d6cf668a6608c6f782e3ad9d71849f76853'},
 ]
-const fullExpected=[...frozen.full.flatMap(x=>x.name==='skeleton.add_chain'?[x,...rigTopologyAdditions]:[x]),stylePackAddition,...motionPackAdditions]
+const overlayAdditions=[
+ {name:'workflow.variant_overlay_preview',input:'34bd7f9dee5044ec2bddc34d81f068819c9cd3ca54da2dbfa4d0e154bbd0f915',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'read',annotations:'eec6c1312a45135f2386e1db198a871a2188c31cd326bb86a4997a85cca52737'},
+ {name:'workflow.variant_overlay_commit',input:'006194d496b203e57f3d956e80065c22a1a48a0ca8d7ddd9afea6de50fc3b335',output:'0fa86dd1da985526afd6cb6327f7cdef56acd1f4cdcadbd55305ca8dae32dee3',effect:'write',annotations:'5947feb082ab1b2f594e76e29cb52d6cf668a6608c6f782e3ad9d71849f76853'},
+]
+const fullExpected=[...frozen.full.flatMap(x=>x.name==='skeleton.add_chain'?[x,...rigTopologyAdditions]:[x]),stylePackAddition,...motionPackAdditions,...overlayAdditions]
 const size=x=>Buffer.byteLength(JSON.stringify(x))
 async function conn(flags,env){
  const c=new Client({name:'workflow-contract-qa',version:'1'})
@@ -633,13 +664,20 @@ async function conn(flags,env){
 test('e9f24c2 baseline plus reviewed optional fields: every prior registered ID, schema, annotation, effect and full/compact startup retained',async()=>{
  assert.equal(frozen.base,'e9f24c2');assert.equal(frozen.full.length,369);assert.equal(frozen.compact.length,19)
  assert.deepEqual(list().map(entry),fullExpected)
+ // Optional whole-project scope preserves every former explicit item field,
+ // nested constraint and example. Only selector availability is relaxed.
+ const oldStyle=structuredClone(list().find(x=>x.name==='quality.review_style_pack').inputSchema)
+ assert.ok(oldStyle.properties.scope);assert.equal(oldStyle.required?.includes('items')??false,false)
+ delete oldStyle.properties.scope
+ const {additionalProperties,examples,...styleBase}=oldStyle
+ assert.equal(hash({...styleBase,required:['items'],additionalProperties,examples}),'21023ec1cc1201f290060128e582f97c2c2173ade8b839892aa6b0dbda71e8a5')
  const env={...process.env,SPRITEFORGE_DB:':memory:'}
  for(const flags of [[],['--compact'],['--compact','--lean']]){
   const c=await conn(flags,env)
   try{
    const rows=(await c.listTools()).tools,expected=flags.length?frozen.compact.map(n=>frozen.full.find(r=>r.name===n)):fullExpected
    assert.deepEqual(rows.map(entry),expected)
-   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth+silhouetteGrowth+rectangularGridGrowth+partSilhouetteGrowth),'startup contract payload grew')
+   assert.ok(size(rows)<=(flags.length?frozen.compactBytes:frozen.fullBytes+2030+441+350+203+3343+385+1547+287+3675+115+(7*19)+(7*477)+68+3001+600+4000+4000+1600+1800+300+1092+2709+1600+1987+600+buildingSchemaGrowth+mixedFlowSchemaGrowth+groupPaletteSchemaGrowth+terrainMotifSchemaGrowth+terrainMotifDescriptionGrowth+materialMaskScopeGrowth+rootedAnimationGrowth+sharedIslandGrowth+silhouetteGrowth+rectangularGridGrowth+partSilhouetteGrowth+reviewedSwatchGrowth+2*719+133+5000+1300),'startup contract payload grew')
   }finally{await c.close()}
  }
 })
@@ -650,7 +688,7 @@ test('legacy exact, filter, keyword, pagination and no-match responses stay unch
    const out=e.call('system.search',args)
    assert.ok(out.ok,JSON.stringify(out.error))
    const expected=structuredClone(result)
-   if(args.query==='')expected.total+=5
+   if(args.query==='')expected.total+=7
    else if(args.query==='character'&&args.effect==='write')expected.total+=2
    assert.deepEqual(out.result,expected,JSON.stringify(args))
   }
@@ -661,6 +699,8 @@ test('legacy exact, filter, keyword, pagination and no-match responses stay unch
  }finally{e.store.db.close()}
 })
 const intents=[
+ ['layered variant transfer',['workflow.variant_overlay_preview','workflow.variant_overlay_commit']],
+ ['qar layını köçür',['workflow.variant_overlay_preview','workflow.variant_overlay_commit']],
  ['style pack audit',['quality.review_style_pack','reference_style.fit','quality.review_prop_kit']],
  ['animation pack',['timeline.preview_motion_pack','timeline.apply_motion_pack','skeleton.reuse']],
  ['animasiya paketi',['timeline.preview_motion_pack','timeline.apply_motion_pack','skeleton.reuse']],

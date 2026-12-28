@@ -39,12 +39,14 @@ export function openStyleProfile({dialog,api,change,download,sameProject,afterAp
   status.setAttribute('role','status')
   const actions=el('div')
   actions.className='row'
-  let approved=null,busy=false
+  let approved=null,busy=false,auditCursor=null,auditVersion=null
   const live=()=>root.isConnected&&sameProject()
   const update=()=>{
     get.disabled=busy
     file.disabled=busy
     apply.disabled=busy||!approved
+    auditStart.disabled=busy
+    auditNext.disabled=busy||!auditCursor
   }
   const clear=()=>{
     approved=null
@@ -97,6 +99,42 @@ export function openStyleProfile({dialog,api,change,download,sameProject,afterAp
     table.append(head,rows)
     preview.append(table)
   }
+  // Review the whole project using bounded native pages; never write or
+  // silently remap the palette. A restart explicitly discards old results.
+  const audit=el('details'),auditTitle=el('summary',t('Production pack preflight'))
+  const auditHelp=el('p',t('Read-only native frame audit. Review color, alpha, scale, anchor and raster metadata. Visual quality and engine exports still need testing.'))
+  const auditStatus=el('p'),auditRows=el('div'),auditButtons=el('div')
+  auditStatus.setAttribute('role','status');auditButtons.className='row'
+  const auditScope={frames:'all',pageFrames:25,includeAssetSummary:true}
+  const reviewPage=async(reset)=>{
+    if(reset){auditCursor=null;auditVersion=null}
+    const pending=auditCursor,version=auditVersion
+    auditRows.replaceChildren();auditStatus.textContent=t('Reviewing native frames…')
+    try{
+      const {result:r}=await api('quality.review_style_pack',{scope:{...auditScope,...(pending?{cursor:pending}:{})},...(version!==null?{expectedVersion:version}:{})})
+      if(!live())return
+      auditVersion=r.reviewedVersion;auditCursor=r.page.nextCursor
+      auditStatus.textContent=t('{assets} assets · frames {from}–{to} of {total} · {mismatch} frame errors on this page',{assets:r.page.assetCount,from:r.page.reviewedFrames?r.page.offset+1:0,to:r.page.offset+r.page.reviewedFrames,total:r.page.totalFrames,mismatch:r.summary.technicalStatus.mismatch})
+      const list=el('ul')
+      for(const a of r.assetSummary){
+        const row=el('li'),title=el('strong',a.name)
+        const labels={palette:'Palette',alpha:'Alpha',grid:'Grid',physicalBounds:'Visible bounds',pixelScale:'Pixel scale',tileSize:'Tile size',worldScale:'World scale',perspective:'Perspective',lighting:'Lighting direction',assetContract:'Raster metadata'}
+        const problems=Object.entries(a.issues).map(([key,v])=>t(labels[key]??key)+': '+(v.mismatch?v.mismatch+' '+t('Errors'):'')+(v.advisory?' '+v.advisory+' '+t('Advisories'):''))
+        if(a.anchor.status!=='match')problems.push(t('Anchor')+': '+t(a.anchor.status==='unknown'?'Unknown':'Invalid'))
+        if(a.contractWarningFrames.length)problems.push(a.contractWarningFrames.map(x=>x.reason).join('; '))
+        row.append(title,el('div',t('Frames {from}–{to} of {total}',{from:a.firstFrame+1,to:a.lastFrame+1,total:a.frameCount})),el('small',problems.join(' · ')||t('No measured warning; visual review still required.')))
+        list.append(row)
+      }
+      auditRows.append(list)
+      auditStatus.scrollIntoView({block:'nearest'})
+    }catch(e){
+      if(live()){auditCursor=null;auditVersion=null;auditStatus.textContent=t('Review stopped. Restart to check the current project.')}
+      throw e
+    }
+  }
+  const auditStart=button('Review pack from start',()=>run(()=>reviewPage(true)))
+  const auditNext=button('Next review page',()=>run(()=>reviewPage(false)))
+  auditButtons.append(auditStart,auditNext);audit.append(auditTitle,auditHelp,auditButtons,auditStatus,auditRows)
   const get=button('Export style profile',()=>run(async()=>{
     const {result}=await api('style_profile.export')
     if(live())download(result)
@@ -136,5 +174,6 @@ export function openStyleProfile({dialog,api,change,download,sameProject,afterAp
   body.insertBefore(actions,err)
   body.insertBefore(status,err)
   body.insertBefore(preview,err)
+  body.insertBefore(audit,err)
   update()
 }
